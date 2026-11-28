@@ -101,6 +101,10 @@ Style suffix, prompt template, and negative prompt live in **`tools/art_manifest
 2. Generate it: `python tools/sd_local.py --only <id>` (local diffusers, CPU or GPU, no server), or `tools/sd_export.py` against A1111.
 3. Look at the result. If it is off, change the seed or subject and regenerate.
 
+### Framing (owner 2026-11-28)
+
+Character and enemy portraits show the figure from about the knees or waist up, with some of its setting around it. **Never an extreme close-up** where the face fills the frame. Write the framing into `subject` ("three-quarter length figure …, standing …" or "waist-up figure …") and put `close-up, extreme close-up, face only, cropped head` in `negative_extra`. If buildings take over the picture, add building words (`cathedral, spires, tower, landscape`) to the negative; don't fix it by asking for a close-up.
+
 ---
 
 ## Asset Categories

@@ -5058,10 +5058,10 @@
         512,
         512
       ],
-      "seed": 2521,
-      "subject": "waist-up close-up of the ghost of an old church sacristan, grey cracked skin covered in dust, torn black cassock, holding a huge rusty iron key, hollow glowing eyes, rubble behind him, colonial adobe church ruins",
+      "seed": 2580,
+      "subject": "three-quarter length figure of the ghost of an old church sacristan standing in rubble, grey cracked dusty skin, torn black cassock, holding a huge rusty iron key, hollow glowing eyes, broken adobe wall",
       "style": "dark gothic oil painting, folk horror, cold moonlight, deep black shadows, muted colors, painterly brushstrokes, game art",
-      "negative_extra": "candle, candles, signature, text, watermark, frame, border, gothic cathedral, spires, landscape, wide shot, small figure, building"
+      "negative_extra": "close-up, extreme close-up, face only, cropped head, candle, signature, text, watermark, frame, border, gothic cathedral, spires, landscape, small figure"
     },
     {
       "id": "enemy_mujer_de_la_ventana",
@@ -5154,10 +5154,10 @@
         512,
         512
       ],
-      "seed": 2563,
-      "subject": "close-up of a possessed carved wooden saint statue, cracked painted polychrome wood face, robed figure, glowing red eyes, dark tears running down, halo",
+      "seed": 2590,
+      "subject": "full figure of a possessed carved wooden saint statue standing on a broken altar plinth, cracked painted polychrome wood, robes, glowing red eyes, dark tears, halo",
       "style": "dark gothic oil painting, folk horror, cold moonlight, deep black shadows, muted colors, painterly brushstrokes, game art",
-      "negative_extra": "church, cathedral, building, tower, architecture, candle, candles, signature, text, watermark, frame, border"
+      "negative_extra": "close-up, extreme close-up, face only, cropped head, cathedral, building, tower, architecture, candle, signature, text, watermark, frame, border"
     },
     {
       "id": "enemy_campanera_sin_rostro",
