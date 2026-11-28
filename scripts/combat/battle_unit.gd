@@ -178,6 +178,7 @@ func setup(unit_data: Dictionary, hero: bool, fallback_path: String) -> void:
 	_name_label.add_theme_font_size_override("font_size", 13)
 	_name_label.clip_text = true
 	_name_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_name_label.resized.connect(_fit_name)
 	add_child(_name_label)
 
 	_load_textures(fallback_path)
@@ -252,6 +253,17 @@ func is_dead() -> bool:
 	return bool(data.get("dead", false))
 
 
+## Long names under a narrow portrait shrink (down to 10 pt) instead of being cut off at both ends.
+func _fit_name() -> void:
+	if _name_label == null or _name_label.size.x <= 0.0:
+		return
+	var font: Font = _name_label.get_theme_font("font")
+	var fs: int = 13
+	while fs > 10 and font.get_string_size(_name_label.text, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x > _name_label.size.x:
+		fs -= 1
+	_name_label.add_theme_font_size_override("font_size", fs)
+
+
 func refresh() -> void:
 	_hp_bar.max_value = maxi(int(data.get("hp_max", 1)), 1)
 	_hp_bar.value = int(data.get("hp", 0))
@@ -259,6 +271,7 @@ func refresh() -> void:
 		_stress_bar.max_value = 200
 		_stress_bar.value = int(data.get("stress", 0))
 	_name_label.text = str(data.get("name", "?"))
+	_fit_name()
 	_status_label.text = _status_text()
 	_refresh_status_icons()
 
