@@ -1,0 +1,16 @@
+{
+  "id": "enemy_campanera_sin_rostro",
+  "prompt": "dark fantasy painting, faceless bell ringer woman in a tattered black dress pulling a bell rope, smooth blank face with no features, huge bronze church bell above, ruined bell tower, boss, dark gothic oil painting, folk horror, cold moonlight, deep black shadows, muted colors, painterly brushstrokes, game art",
+  "negative_prompt": "candle, candles, signature, text, watermark, frame, border, eyes, mouth, nose, face features, nude, photograph, portrait photography, white background, sketch, pen drawing, lineart, signature, watermark, text, logo, photo, photorealistic, 3d render, anime, cartoon, blurry, lowres, deformed face, extra limbs, extra fingers, frame, border",
+  "seed": 2510,
+  "steps": 25,
+  "cfg_scale": 7.0,
+  "sampler": "DPM++ 2M Karras",
+  "resolution": "512x512",
+  "output_resolution": "512x512",
+  "post": "owner pick B of 4 (2510 / 2512 × 0.30 / 0.42)",
+  "model": "Lykon/dreamshaper-8",
+  "generator": "scratch scripts (diffusers), steps in the manifest _doc",
+  "timestamp": "2026-11-28T13:43:38+00:00",
+  "mode": "txt2img seed 2510, then the face painted out by hand (flat oval, soft edge) and img2img strength 0.42 (prompt: faceless bell-ringer woman, smooth blank featureless face; negative: eyes, nose, mouth, face). Every txt2img try drew a face."
+}

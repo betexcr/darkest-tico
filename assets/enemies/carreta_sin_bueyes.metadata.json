@@ -1,0 +1,16 @@
+{
+  "id": "enemy_carreta_sin_bueyes",
+  "prompt": "dark fantasy painting, haunted Costa Rican oxcart, carreta, big solid wooden wheel painted with a faded star mandala, slatted wooden bed, empty yoke on a long pole, no animals, pale ghost glow, fog, cobbled street at night, dark gothic oil painting, folk horror, cold moonlight, deep black shadows, muted colors, painterly brushstrokes, game art",
+  "negative_prompt": "horse, ox, oxen, cow, animal, person, rider, ghost figure, driver, carriage, bicycle, candle, signature, text, watermark, frame, border, photograph, portrait photography, white background, sketch, pen drawing, lineart, signature, watermark, text, logo, photo, photorealistic, 3d render, anime, cartoon, blurry, lowres, deformed face, extra limbs, extra fingers, frame, border",
+  "steps": 25,
+  "cfg_scale": 7.0,
+  "sampler": "DPM++ 2M Karras",
+  "resolution": "512x512",
+  "output_resolution": "512x512",
+  "model": "Lykon/dreamshaper-8",
+  "seed": 2571,
+  "mode": "txt2img + ControlNet canny (lllyasviel/sd-controlnet-canny, scale 0.7) from a hand-drawn line guide of a Costa Rican oxcart (big painted mandala wheel, slatted bed, pole with an empty yoke; drawn with PIL, not in the repo). Plain txt2img drew horses or carriages.",
+  "generator": "scratch scripts (diffusers), steps in the manifest _doc",
+  "timestamp": "2026-11-28T13:43:38+00:00",
+  "post": "owner pick B of 4 (2570-2573)"
+}

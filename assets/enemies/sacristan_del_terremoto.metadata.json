@@ -1,0 +1,15 @@
+{
+  "id": "enemy_sacristan_del_terremoto",
+  "prompt": "dark fantasy painting, waist-up close-up of the ghost of an old church sacristan, grey cracked skin covered in dust, torn black cassock, holding a huge rusty iron key, hollow glowing eyes, rubble behind him, colonial adobe church ruins, dark gothic oil painting, folk horror, cold moonlight, deep black shadows, muted colors, painterly brushstrokes, game art",
+  "negative_prompt": "candle, candles, signature, text, watermark, frame, border, gothic cathedral, spires, landscape, wide shot, small figure, building, photograph, portrait photography, white background, sketch, pen drawing, lineart, signature, watermark, text, logo, photo, photorealistic, 3d render, anime, cartoon, blurry, lowres, deformed face, extra limbs, extra fingers, frame, border",
+  "seed": 2521,
+  "steps": 25,
+  "cfg_scale": 7.0,
+  "sampler": "DPM++ 2M Karras",
+  "resolution": "512x512",
+  "output_resolution": "512x512",
+  "post": "owner pick B of 4 (2520-2523)",
+  "model": "Lykon/dreamshaper-8",
+  "generator": "tools/sd_local.py (diffusers)",
+  "timestamp": "2026-11-28T05:16:02+00:00"
+}

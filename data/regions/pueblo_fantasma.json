@@ -1,4 +1,6 @@
 {
+  "background": "res://assets/ui_bg/pueblo_bg.png",
+  "combat_background": "res://assets/ui_bg/pueblo_combat_bg.png",
   "region_id": "pueblo_fantasma",
   "name": "Pueblo Fantasma de Cartago Viejo",
   "boss_name": "La Campanera Sin Rostro",
