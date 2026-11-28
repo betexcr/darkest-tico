@@ -1363,6 +1363,8 @@ func _start_combat_from_context(node_id: String) -> void:
 		u.visible = not lost
 		if not lost:
 			fight_units.append(u)
+	if fight_units.size() == _hero_units.size():
+		fight_units = _hero_units  # nobody lost: share the row so formation changes stay in step
 	for h in GameState.party:
 		if GameState.is_lost(h):
 			note = ("%s " % note if note != "" else "") + "%s no está: se perdió en la niebla." % h.get("name", "?")

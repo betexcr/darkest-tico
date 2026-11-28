@@ -17,6 +17,15 @@ Newest entry first. Every agent session ends by adding an entry here (rules: [..
 
 ---
 
+## 2026-11-28 (61) — P6-12b: Pueblo Fantasma art (11 portraits, 2 backgrounds); formation test fix
+- **Agent / branch:** Claude Code (cloud) / `betomm/blissful-dijkstra-f06pdx`
+- **Status after session:** P6-12b review (owner look). P6-12a merged into main before it.
+- **Changed:** `assets/enemies/` (11 Pueblo Fantasma portraits, all owner picks), `assets/ui_bg/pueblo_bg.png` + `pueblo_combat_bg.png`, `data/regions/pueblo_fantasma.json` (backgrounds); `tools/art_manifest.json` (prompts rewritten for the Sacristán, bats, Carreta, Padre and Santo, seeds of the picks); `scripts/combat/battle_unit.gd` (`_fit_name`: long enemy names shrink to 10 pt instead of being cut off); `scripts/autoload/game_state.gd` + `scripts/expedition/expedition_screen.gd` (bug from P6-12a: with nobody lost in the fog, the fight again shares the party array and hero row, so "Atrás →" after a fight keeps rows in step; `test_formation` failed 5 of 6 runs before); `tools/screens/pueblo_screenshot.gd` (new); plan.
+- **Verified:** `validate_data.py` 0 errors 0 warnings; `godot --import`; full `tests/run_tests.gd` 28 of 28; screenshots of the Pueblo map and four fights (every new enemy framed, the Carreta two positions wide, all names readable).
+- **Not verified / risks:** three portraits can't be remade from the manifest alone: La Campanera and the Padre (face / head painted out of the pick, then img2img) and the Carreta (canny from a hand-drawn line guide); the steps are in their `.metadata.json`. Two container restarts this session came from running two SD pipelines at once on 15 GB: keep ONE SD process at a time, no side experiments while a job runs. Not played by hand.
+- **Decisions needed:** none new. Still open: delete the unused enemy pose sprites in `assets/sprites/`? Make the Capataz's Campeón harder?
+- **Next step:** P6-12c (Pueblo Fantasma balance + opening), same method as P6-11c (`docs/playtests/2026-11-28-p6-11c.md`): boss sims (`tools/sim_combat.gd -- --runs 2000 --node boss --region res://data/regions/pueblo_fantasma.json --difficulty <tier> --level <L> --ranks <R> --gear`; region level 2, so parties 2/4/6), then the same bot runs as the Sótanos (`scratchpad/p610c/bot.sh`-style, `--campaigns 3 --weeks 8`, seeds 1–4, one job at a time) until each tier is within ~±5 points of the Sótanos, a report in `docs/playtests/`, then remove `wip` from `data/regions.json` and flip the release-visibility check in `tests/test_regions.gd`.
+
 ## 2026-11-28 (60) — P6-12a: Pueblo Fantasma content (stress-to-damage, party split, 11 enemies, 21 events)
 - **Agent / branch:** Claude Code (cloud) / `betomm/blissful-dijkstra-f06pdx`
 - **Status after session:** P6-12a done; P6-12 split into a/b/c. P6-11c merged into main before it.

@@ -535,6 +535,9 @@ func is_lost(h: Dictionary) -> bool:
 
 ## The heroes who fight now (party order; lost heroes left out).
 func fight_party() -> Array:
+	# Nobody lost: the fight uses the party array itself, so its formation changes stay in step.
+	if not party.any(func(h): return is_lost(h)):
+		return party
 	return party.filter(func(h): return not is_lost(h))
 
 
