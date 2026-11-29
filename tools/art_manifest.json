@@ -5058,7 +5058,7 @@
         512,
         512
       ],
-      "seed": 2580,
+      "seed": 2582,
       "subject": "three-quarter length figure of the ghost of an old church sacristan standing in rubble, grey cracked dusty skin, torn black cassock, holding a huge rusty iron key, hollow glowing eyes, broken adobe wall",
       "style": "dark gothic oil painting, folk horror, cold moonlight, deep black shadows, muted colors, painterly brushstrokes, game art",
       "negative_extra": "close-up, extreme close-up, face only, cropped head, candle, signature, text, watermark, frame, border, gothic cathedral, spires, landscape, small figure"
@@ -5154,10 +5154,10 @@
         512,
         512
       ],
-      "seed": 2590,
-      "subject": "full figure of a possessed carved wooden saint statue standing on a broken altar plinth, cracked painted polychrome wood, robes, glowing red eyes, dark tears, halo",
+      "seed": 2600,
+      "subject": "full figure of a colonial carved wooden saint statue on a pedestal, painted and gilded robes, cracked paint, glowing red eyes, dark tears, folded hands, halo",
       "style": "dark gothic oil painting, folk horror, cold moonlight, deep black shadows, muted colors, painterly brushstrokes, game art",
-      "negative_extra": "close-up, extreme close-up, face only, cropped head, cathedral, building, tower, architecture, candle, signature, text, watermark, frame, border"
+      "negative_extra": "horns, wings, demon, bare chest, muscles, close-up, extreme close-up, face only, cropped head, cathedral, building, candle, signature, text, watermark, frame, border"
     },
     {
       "id": "enemy_campanera_sin_rostro",
