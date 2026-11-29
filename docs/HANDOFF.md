@@ -17,6 +17,15 @@ Newest entry first. Every agent session ends by adding an entry here (rules: [..
 
 ---
 
+## 2026-11-29 (63) — P6-12c: Pueblo Fantasma balance; the Pueblo opens after the Bosque or Cañaverales
+- **Agent / branch:** Claude Code (cloud) / `betomm/blissful-dijkstra-f06pdx`
+- **Status after session:** P6-12c review (owner playtest). P6-12b merged into main before it.
+- **Changed:** `data/enemies.json` (La Campanera 64 PV, echo stress 3, no second echo on Veterano; Espanto / Carreta / Padre fear attacks stress 6, Santo 5); `data/regions/pueblo_fantasma.json` (fog 3% / +5 stress); `data/regions.json` (Pueblo no longer `wip`); `tests/test_regions.gd` (open in release builds); `docs/playtests/2026-11-29-p6-12c.md` (new); doc 05 §1.5 numbers; doc 09 paragraph; plan.
+- **Verified:** `validate_data.py` 0 errors 0 warnings; full `tests/run_tests.gd` 28 of 28; 40+ bot jobs across five rounds, no script errors; a confirm job on the real data (arrival seed 1: 92%, the scratch copy gave 96%).
+- **Not verified / risks:** Campeón is measured only by the boss sim (93.7%): the bot never picks Campeón in the Pueblo, because level-6 heroes fit Veterano too and it takes the easier tier. Veterano tier-start campaigns clear 81% vs the Sótanos' 100% (owner accepted). Not played by hand.
+- **Decisions needed:** none new (owner 2026-11-29: measure regions with bot parties at the region's own levels; keep the Pueblo at 81% Veterano). Still open: delete the unused enemy pose sprites in `assets/sprites/`? Make the Capataz's Campeón harder?
+- **Next step:** P6-05 (Fragmentos Infernales; P6-13 Ruinas Volcánicas depends on it): claim it, read doc 04 §1.3 and doc 02 §11, then add the hub counter beside colones and Reliquias in `scripts/autoload/game_state.gd` (save field + `SAVE_VERSION` bump, after adding the outgoing version's fixture with `tools/dump_save.gd`), sources (roaming kills, bosses, Campeón expeditions) and sinks (gear rank 5, late upgrades) in data, the bot spending them, and tests. For P6-13 (region level 3) later: start bot parties at the region's own levels (Aprendiz 3, Veterano 6, Campeón 6) and the matching power.
+
 ## 2026-11-29 (62) — P6-12b: no extreme close-ups; Sacristán and Santo redone
 - **Agent / branch:** Claude Code (cloud) / `betomm/blissful-dijkstra-f06pdx`
 - **Status after session:** P6-12b review (owner look).
