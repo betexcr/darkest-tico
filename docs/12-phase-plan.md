@@ -920,7 +920,7 @@ Every region task includes: the generator and pools; 8–10 enemies following do
 - Done when: [ ] each mechanic in data + rules + validator; [ ] combat bar and tooltips show them; [ ] the sim policy can use them; [ ] tests
 
 ### P6-05 · M · Materials: Fragmentos Infernales
-- Status: `todo` · Depends: P6-10 · Spec: `04` §1.3, `02` §11
+- Status: `in-progress (claude, betomm/blissful-dijkstra-f06pdx, 2026-11-29)` · Depends: P6-10 · Spec: `04` §1.3, `02` §11
 - Sources: roaming kills, bosses, the Ruinas, Campeón expeditions. Sinks: gear rank 5 and late upgrades, where the docs ask for them instead of Reliquias. A hub counter beside colones and Reliquias.
 - Done when: [ ] sources and sinks in data; [ ] counter in the hub; [ ] save + fixture; [ ] bot spends them; [ ] tests
 
