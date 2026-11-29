@@ -17,6 +17,15 @@ Newest entry first. Every agent session ends by adding an entry here (rules: [..
 
 ---
 
+## 2026-11-29 (64) — P6-05: Fragmentos Infernales (second hacienda counter)
+- **Agent / branch:** Claude Code (cloud) / `betomm/blissful-dijkstra-f06pdx`
+- **Status after session:** P6-05 review (owner look at the amounts). P6-12c merged into main before it.
+- **Changed:** `scripts/autoload/game_state.gd` (`fragmentos`, `grant_fragmentos`, objective and roaming sources, curio outcome `fragmentos`, Taller and upgrade sinks, save v21); `scripts/domain/gear_ranks.gd` (`fragmentos_for`, was `reliquias_for`), `scripts/domain/building_upgrades.gd` (a level may list `fragmentos`); `scripts/hacienda/hacienda_hub.gd` (money line "₡ · Reliq. · Frag.", upgrade and Taller buttons), `scripts/expedition/victory_screen.gd`; `data/progression.json` (difficulties `fragmentos` 0/1/2), `data/balance.json` (`fragmentos.roaming_kill` 1, `taller.top_rank_fragmentos` 2 replaces `top_rank_reliquias`), `data/upgrades.json` (Maestría de Oficio level 2: 1 Fragmento); validator; `tools/playtest_campaign.gd` (reset, week-8 report); `tests/test_fragmentos.gd` (new), `tests/test_upgrades.gd`, `tests/test_regions.gd` (save version ≥ 20); `tests/fixtures/save_v20.json` (new); docs 02 / 04 / 05, AGENTS.md §4, plan.
+- **Verified:** `validate_data.py` 0 errors 0 warnings; `godot --import`; full `tests/run_tests.gd` 29 of 29; hub screenshot (money line fits); a 2 × 8-week Campeón bot run, no script errors, Fragmentos earned and kept/spent.
+- **Not verified / risks:** amounts are the agent's defaults (boss 0/1/2, roaming 1, Taller rank 5 costs 2, Maestría 2 costs 1); a campaign that never plays Veterano+ can't reach rank cap 5 or Taller rank 5 any more. Not played by hand.
+- **Decisions needed:** are those amounts right? (Doc 04 asked 3 for Taller rank 5; 2 chosen because sources are few until the Ruinas.) Still open: delete the unused enemy pose sprites? Make the Capataz's Campeón harder?
+- **Next step:** P6-13 (Ruinas Volcánicas, region level 3; doc 05 §1.4, §3.1): claim it and split it like P6-12 into a (content), b (portraits, no extreme close-ups), c (balance). Content as P6-12a (scratch script → `data/enemies.json` via `scratchpad/p610/add_enemies.py`, region file with `wip: true`, curios/traps, `tests/test_regions.gd` block); the Ruinas are a main Fragmentos source (a curio outcome `fragmentos` and/or a higher `difficulties[].fragmentos` via the region). For balance, start bot parties at the region's own levels (Aprendiz 3, Veterano 6, Campeón 6) from the start.
+
 ## 2026-11-29 (63) — P6-12c: Pueblo Fantasma balance; the Pueblo opens after the Bosque or Cañaverales
 - **Agent / branch:** Claude Code (cloud) / `betomm/blissful-dijkstra-f06pdx`
 - **Status after session:** P6-12c review (owner playtest). P6-12b merged into main before it.

@@ -75,7 +75,7 @@ func _run() -> void:
 	print("Saves")
 	gs.fragmentos = 7
 	var d: Dictionary = JSON.parse_string(JSON.stringify(gs.to_save_dict()))
-	_check(int(d["version"]) == 21 and int(d.get("fragmentos", -1)) == 7, "save v21 keeps the Fragmentos")
+	_check(int(d["version"]) >= 21 and int(d.get("fragmentos", -1)) == 7, "save v21 keeps the Fragmentos")
 	gs.fragmentos = 0
 	gs.apply_save_data(d)
 	_check(gs.fragmentos == 7, "…and loads them back")

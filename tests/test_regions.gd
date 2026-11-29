@@ -145,7 +145,7 @@ func _run() -> void:
 
 	print("Saves")
 	var d: Dictionary = JSON.parse_string(JSON.stringify(gs.to_save_dict()))
-	_check(int(d["version"]) == 20 and d.has("regions_cleared"), "save v20 keeps the clears")
+	_check(int(d["version"]) >= 20 and d.has("regions_cleared"), "the save (v20+) keeps the clears")
 	gs.regions_cleared = {}
 	gs.apply_save_data(d)
 	_check(int(gs.regions_cleared.get("sotanos", {}).get("aprendiz", 0)) == 2, "…and loads them back")
