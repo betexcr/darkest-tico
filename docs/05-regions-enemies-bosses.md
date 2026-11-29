@@ -258,7 +258,7 @@ Rules:
 - **Roaming:** every 3 party moves it moves to a neighbouring room of those kinds, never into the party's room. Once its room is revealed, the map marks it with a red dot (tooltip: *Rastro del Cadejo*).
 - **The fight:** entering its room starts it: the Cadejo (elite HP) and a pair of Ratas de troje. The room's own reward is not paid. A curio or trap room still holds its event afterwards.
 - **Flees:** if alive when round 5 starts (`flee_after 4`), it escapes, with no bounty.
-- **Bounty:** killing it pays 600–900 ₡ × the difficulty's reward × loot multiplier, plus one random piece of equipment. Infernal shards wait for the material system (doc 02 §11).
+- **Bounty:** killing it pays 600–900 ₡ × the difficulty's reward × loot multiplier, plus one random piece of equipment and 1 Fragmento Infernal (P6-05).
 - It is no longer in the regular elite pool; the Mandador en pena took its place.
 
 ## 3.3 Final Arc Boss Sequence

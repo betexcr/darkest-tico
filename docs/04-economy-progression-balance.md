@@ -65,6 +65,8 @@ Primary sources:
 - Regional apex bosses
 - Portal event chains
 
+Built (P6-05, 2026-11-29): a hacienda counter beside the colones and Reliquias (save v21). Sources: the region boss (the objective) gives 0 / 1 / 2 on Aprendiz / Veterano / Campeón (`progression.json difficulties[].fragmentos`), the roaming mini-boss 1 (`balance.json fragmentos.roaming_kill`), curios may give them (outcome `fragmentos`). Sinks: the Taller's rank 5 (2, `taller.top_rank_fragmentos`, instead of the Reliquia that stood in) and Maestría de Oficio's last level (rank cap 5, 1 on top of its Reliquias and colones; an upgrade level may list `fragmentos`). The Ruinas Volcánicas (P6-13) and portal events add more.
+
 ## 2) Expedition Reward Bands
 
 ## 2.1 Base Reward by Mission Length
@@ -125,7 +127,7 @@ Weapon/armor costs per hero:
 - Rank 3 -> 4: 3,400
 - Rank 4 -> 5: 5,600 + 3 infernal fragments
 
-Built (P3-05d, 2026-11-21) at 600 / 1,300 / 2,200 / 3,500 ₡ and 1 Reliquia del Abuelo for rank 5 (`balance.json` `taller.*`): the prices above would have cost about a week's income per rank next to skill ranks (300–2,700). Cap and discount come from the Taller's tracks (doc 02 §5).
+Built (P3-05d, 2026-11-21) at 600 / 1,300 / 2,200 / 3,500 ₡ and 1 Reliquia del Abuelo for rank 5 (P6-05: 2 Fragmentos Infernales instead) (`balance.json` `taller.*`): the prices above would have cost about a week's income per rank next to skill ranks (300–2,700). Cap and discount come from the Taller's tracks (doc 02 §5).
 
 ## 3.5 Trait and Disease Treatment
 

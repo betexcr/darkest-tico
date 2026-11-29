@@ -291,8 +291,7 @@ func _say(msg: String) -> void:
 
 
 func _refresh() -> void:
-	_gold.text = "%d ₡ · %d Reliquia%s · %d Fragmento%s" % [GameState.colones, GameState.reliquias, "" if GameState.reliquias == 1 else "s",
-		GameState.fragmentos, "" if GameState.fragmentos == 1 else "s"]
+	_gold.text = "%d ₡ · %d Reliq. · %d Frag." % [GameState.colones, GameState.reliquias, GameState.fragmentos]
 	_gold.tooltip_text = "Colones, Reliquias del Abuelo y Fragmentos Infernales\nLas Reliquias salen de los objetivos cumplidos, de las peleas de élite y de algunas curiosidades. Con colones, pagan las mejoras de los edificios.\nLos Fragmentos Infernales salen de los jefes vencidos en Veterano (1) y Campeón (2) y del mini-jefe errante cazado. Pagan el último rango del Taller y el último nivel de la Maestría de Oficio."
 	_week.text = "Semana %d" % GameState.week
 	_refresh_equipment()

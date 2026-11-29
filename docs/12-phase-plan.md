@@ -920,9 +920,10 @@ Every region task includes: the generator and pools; 8–10 enemies following do
 - Done when: [ ] each mechanic in data + rules + validator; [ ] combat bar and tooltips show them; [ ] the sim policy can use them; [ ] tests
 
 ### P6-05 · M · Materials: Fragmentos Infernales
-- Status: `in-progress (claude, betomm/blissful-dijkstra-f06pdx, 2026-11-29)` · Depends: P6-10 · Spec: `04` §1.3, `02` §11
+- Status: `review` · Depends: P6-10 · Spec: `04` §1.3, `02` §11
 - Sources: roaming kills, bosses, the Ruinas, Campeón expeditions. Sinks: gear rank 5 and late upgrades, where the docs ask for them instead of Reliquias. A hub counter beside colones and Reliquias.
-- Done when: [ ] sources and sinks in data; [ ] counter in the hub; [ ] save + fixture; [ ] bot spends them; [ ] tests
+- Done when: [x] sources and sinks in data; [x] counter in the hub; [x] save + fixture; [x] bot spends them; [x] tests
+- Result: `GameState.fragmentos` (save v21, fixture `save_v20.json`), shown beside colones and Reliquias. Sources: the region boss 0 / 1 / 2 by difficulty, the roaming mini-boss 1, curio outcome `fragmentos` (the Ruinas add more in P6-13). Sinks: Taller rank 5 (2, was a Reliquia) and Maestría de Oficio's last level (1). The bot buys through the same block checks. `tests/test_fragmentos.gd`. Defaults chosen by the agent (owner to confirm in the playtest).
 
 ### P6-06 · M · Boss ladder
 - Status: `done` (Claude Code, `betomm/blissful-dijkstra-f06pdx`, 2026-11-26) · Depends: P6-03 · Spec: `05` §3
