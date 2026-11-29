@@ -989,7 +989,7 @@ Every region task includes: the generator and pools; 8–10 enemies following do
 - Status: `review` · Depends: P6-12a
 - Portraits for the new enemies and La Campanera (owner picks of 4; enemies show only their portrait), exploration and combat backgrounds set in the region file. One SD job at a time.
 - Done when: [x] portraits; [x] backgrounds; [ ] owner look
-- Result: 11 portraits and 2 backgrounds, every one an owner pick. Plain txt2img kept failing the legend for three: La Campanera (face painted out of the pick, light img2img), the Padre sin Cabeza (head painted out, same), the Carreta sin Bueyes (canny ControlNet from a hand-drawn oxcart line guide; plain prompts drew horses). Steps in each `.metadata.json`. Long enemy names now shrink to fit under a portrait (`battle_unit.gd` `_fit_name`). `tools/screens/pueblo_screenshot.gd` shows the map and four fights.
+- Result: 11 portraits and 2 backgrounds, every one an owner pick. Plain txt2img kept failing the legend for three: La Campanera (face painted out of the pick, light img2img), the Padre sin Cabeza (head painted out, same), the Carreta sin Bueyes (canny ControlNet from a hand-drawn oxcart line guide; plain prompts drew horses). Steps in each `.metadata.json`. Owner 2026-11-29: no extreme close-ups (rule in AGENTS.md §4 and the SD rules); the Sacristán was redone as a three-quarter figure (pick C) and the Santo as a carved wooden saint (pick C). Long enemy names now shrink to fit under a portrait (`battle_unit.gd` `_fit_name`). `tools/screens/pueblo_screenshot.gd` shows the map and four fights.
 
 ### P6-12c · M · Pueblo Fantasma balance and opening
 - Status: `todo` · Depends: P6-12a, P6-12b

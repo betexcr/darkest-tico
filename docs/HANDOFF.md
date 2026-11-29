@@ -17,6 +17,15 @@ Newest entry first. Every agent session ends by adding an entry here (rules: [..
 
 ---
 
+## 2026-11-29 (62) — P6-12b: no extreme close-ups; Sacristán and Santo redone
+- **Agent / branch:** Claude Code (cloud) / `betomm/blissful-dijkstra-f06pdx`
+- **Status after session:** P6-12b review (owner look).
+- **Changed:** `AGENTS.md` §4 and `.cursor/rules/stable-diffusion-assets.mdc` (owner rule: portraits show the figure from knees or waist up, never an extreme close-up; prompt recipe); `tools/art_manifest.json` (Sacristán and Santo prompts and seeds); `assets/enemies/sacristan_del_terremoto.png` (pick C, full figure with the key) and `santo_poseido.png` (pick C, carved wooden saint; the first wider set came out as demons, so horns, wings and bare chests are in its negative); plan.
+- **Verified:** `validate_data.py` 0 errors 0 warnings; `godot --import`; full `tests/run_tests.gd` 28 of 28; Pueblo screenshots (both figures framed).
+- **Not verified / risks:** not played by hand.
+- **Decisions needed:** none new. Still open: delete the unused enemy pose sprites in `assets/sprites/`? Make the Capataz's Campeón harder?
+- **Next step:** P6-12c, as in entry (61): boss sims for `campanera_sin_rostro` on `res://data/regions/pueblo_fantasma.json`, then the Sótanos-matched bot runs one at a time, a report in `docs/playtests/`, then remove `wip` from `data/regions.json` and flip the release-visibility check in `tests/test_regions.gd`.
+
 ## 2026-11-28 (61) — P6-12b: Pueblo Fantasma art (11 portraits, 2 backgrounds); formation test fix
 - **Agent / branch:** Claude Code (cloud) / `betomm/blissful-dijkstra-f06pdx`
 - **Status after session:** P6-12b review (owner look). P6-12a merged into main before it.
