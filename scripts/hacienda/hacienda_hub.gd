@@ -278,7 +278,7 @@ func _act(sound: String, action: Callable) -> void:
 
 
 func _state_sig() -> String:
-	return var_to_str([GameState.colones, GameState.reliquias, GameState.inventory, GameState.roster.map(func(h): return [
+	return var_to_str([GameState.colones, GameState.reliquias, GameState.fragmentos, GameState.inventory, GameState.roster.map(func(h): return [
 		h.get("uid"), h.get("hp"), h.get("stress"), h.get("busy"), h.get("equipment"), h.get("skill_ids"), h.get("skill_known"),
 		h.get("skill_ranks"), h.get("gear_ranks"), h.get("quirks"), h.get("camp_skill_ids"), h.get("camp_known"), h.get("camp_fixed")]),
 		GameState.building_levels])
@@ -291,8 +291,9 @@ func _say(msg: String) -> void:
 
 
 func _refresh() -> void:
-	_gold.text = "%d ₡ · %d Reliquia%s" % [GameState.colones, GameState.reliquias, "" if GameState.reliquias == 1 else "s"]
-	_gold.tooltip_text = "Colones y Reliquias del Abuelo\nLas Reliquias salen de los objetivos cumplidos, de las peleas de élite y de algunas curiosidades. Con colones, pagan las mejoras de la Casa Comunal, la Iglesia, la Cantina y el Guardabosques."
+	_gold.text = "%d ₡ · %d Reliquia%s · %d Fragmento%s" % [GameState.colones, GameState.reliquias, "" if GameState.reliquias == 1 else "s",
+		GameState.fragmentos, "" if GameState.fragmentos == 1 else "s"]
+	_gold.tooltip_text = "Colones, Reliquias del Abuelo y Fragmentos Infernales\nLas Reliquias salen de los objetivos cumplidos, de las peleas de élite y de algunas curiosidades. Con colones, pagan las mejoras de los edificios.\nLos Fragmentos Infernales salen de los jefes vencidos en Veterano (1) y Campeón (2) y del mini-jefe errante cazado. Pagan el último rango del Taller y el último nivel de la Maestría de Oficio."
 	_week.text = "Semana %d" % GameState.week
 	_refresh_equipment()
 	_refresh_skills()
@@ -643,7 +644,7 @@ func _upgrade_row(bid: String, t: Dictionary) -> Control:
 		b.text = "Al máximo"
 		b.disabled = true
 	else:
-		b.text = "Mejorar — %d Reliq. + %d ₡" % [int(cost["reliquias"]), int(cost["colones"])]
+		b.text = "Mejorar — %d Reliq.%s + %d ₡" % [int(cost["reliquias"]), (" + %d Frag." % int(cost["fragmentos"])) if int(cost["fragmentos"]) > 0 else "", int(cost["colones"])]
 		var why: String = GameState.upgrade_block_reason(bid, tid)
 		b.disabled = why != ""
 		b.tooltip_text = "%s, nivel %d\n%s" % [t.get("name", tid), lv + 1, why if why != "" else "Pasa a: %s." % UpgradesScript.effect_text(eff, UpgradesScript.value_at(t, lv + 1))]
@@ -1837,8 +1838,8 @@ func _refresh_gear_ranks() -> void:
 			b.text = "Rango máximo"
 			b.disabled = true
 		else:
-			var rel: int = GearRanksScript.reliquias_for(r + 1)
-			b.text = "%s — %d ₡%s" % ["Afilar" if kind == "weapon" else "Reforzar", GameState.gear_rank_cost(h, kind), (" + %d Reliq." % rel) if rel > 0 else ""]
+			var frag: int = GearRanksScript.fragmentos_for(r + 1)
+			b.text = "%s — %d ₡%s" % ["Afilar" if kind == "weapon" else "Reforzar", GameState.gear_rank_cost(h, kind), (" + %d Frag." % frag) if frag > 0 else ""]
 			b.disabled = why != ""
 			b.tooltip_text = "Rango %d: %s%s" % [r + 1, GearRanksScript.bonus_text(kind, r + 1), ("\n" + why) if why != "" else ""]
 			b.pressed.connect(func(): _act("upgrade", func(): return GameState.buy_gear_rank(h, kind)))

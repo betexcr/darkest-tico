@@ -49,7 +49,7 @@ const DEFAULT_REGION_PATH := "res://data/regions/sotanos.json"
 ## scripts/domain/region_progress.gd. regions_cleared records each boss beaten.
 
 
-const SAVE_VERSION := 20
+const SAVE_VERSION := 21
 const PARTY_SIZE := 4
 ## EBAIS (hub clinic): colones per missing HP, with a minimum per visit.
 ## Items sell for half their buying price (owner, 2026-11-07).
@@ -220,6 +220,8 @@ var events_done_once: Array = []
 var event_flags: Dictionary = {}
 ## Reliquias del Abuelo (P3-16, doc 02 §11): the material building upgrades cost, with colones.
 var reliquias: int = 0
+## Fragmentos Infernales (P6-05, doc 04 §1.3): the late-game material, a hacienda counter like the Reliquias.
+var fragmentos: int = 0
 ## Bought building-upgrade levels {building: {track: level}} (data/upgrades.json).
 var building_levels: Dictionary = {}
 ## Fallen heroes (for Día de los Difuntos) and items taken by the Ladrón de gallinas.
@@ -471,6 +473,8 @@ func apply_event_outcome(outcome: Dictionary) -> PackedStringArray:
 		logs.append("+%d colones." % amt_c)
 	if outcome.has("reliquias"):
 		logs.append(grant_reliquias(int(outcome["reliquias"])))
+	if outcome.has("fragmentos"):
+		logs.append(grant_fragmentos(int(outcome["fragmentos"])))
 	if bool(outcome.get("random_equipment", false)):
 		var gear: Array = _item_order.filter(func(id): return is_equipment(str(id)) and not is_cursed(str(id)))
 		if not gear.is_empty():
@@ -954,7 +958,7 @@ func gear_rank_cost(hero: Dictionary, kind: String) -> int:
 func gear_rank_block_reason(hero: Dictionary, kind: String) -> String:
 	if TownEventsScript.is_closed(active_event(), "taller_compra"):
 		return "El taller está cerrado esta semana (%s)." % active_event().get("name", "")
-	return GearRanksScript.block_reason(hero, kind, gear_rank_cap(kind), colones, gear_rank_cost(hero, kind), reliquias)
+	return GearRanksScript.block_reason(hero, kind, gear_rank_cap(kind), colones, gear_rank_cost(hero, kind), fragmentos)
 
 
 ## Afilar el arma / Reforzar la armadura. Returns a message for the hub.
@@ -965,15 +969,15 @@ func buy_gear_rank(hero: Dictionary, kind: String) -> String:
 		return "%s — %s: %s" % [hero.get("name", "?"), what, why]
 	var r: int = GearRanksScript.rank(hero, kind) + 1
 	var cost: int = gear_rank_cost(hero, kind)
-	var rel: int = GearRanksScript.reliquias_for(r)
+	var frag: int = GearRanksScript.fragmentos_for(r)
 	colones -= cost
-	reliquias -= rel
+	fragmentos -= frag
 	if not hero.get("gear_ranks") is Dictionary:
 		hero["gear_ranks"] = {}
 	hero["gear_ranks"][kind] = r
 	recompute_stats(hero)
 	return "En el taller %s %s de %s: rango %d, %s (-%d ₡%s)." % ["afilan" if kind == "weapon" else "refuerzan", what,
-		hero.get("name", "?"), r, GearRanksScript.bonus_text(kind, r), cost, (", -%d Reliquia" % rel) if rel > 0 else ""]
+		hero.get("name", "?"), r, GearRanksScript.bonus_text(kind, r), cost, (", -%d Fragmento%s Infernal%s" % [frag, "" if frag == 1 else "s", "" if frag == 1 else "es"]) if frag > 0 else ""]
 
 
 # --- Guardabosques del Arenal (camp skills, P3-13, doc 02 §9) ------------------------------
@@ -1896,7 +1900,7 @@ func skill_rank_cap() -> int:
 func upgrade_block_reason(building_id: String, track_id: String) -> String:
 	if TownEventsScript.is_closed(active_event(), building_id):
 		return "Está cerrado esta semana (%s)." % active_event().get("name", "")
-	return BuildingUpgradesScript.block_reason(building_levels, building_id, track_id, reliquias, colones)
+	return BuildingUpgradesScript.block_reason(building_levels, building_id, track_id, reliquias, colones, fragmentos)
 
 
 func buy_upgrade(building_id: String, track_id: String) -> String:
@@ -1907,6 +1911,7 @@ func buy_upgrade(building_id: String, track_id: String) -> String:
 	var c: Dictionary = BuildingUpgradesScript.next_cost(building_levels, building_id, track_id)
 	reliquias -= int(c["reliquias"])
 	colones -= int(c["colones"])
+	fragmentos -= int(c["fragmentos"])
 	if not building_levels.get(building_id, null) is Dictionary:
 		building_levels[building_id] = {}
 	var lv: int = upgrade_level(building_id, track_id) + 1
@@ -1917,9 +1922,9 @@ func buy_upgrade(building_id: String, track_id: String) -> String:
 		_top_up_feria(int(upgrade_effect("feria", "extra_stock")) - extra_before)
 	elif building_id == "taller":
 		_top_up_taller(int(upgrade_effect("taller", "extra_gear_stock")) - gear_before)
-	return "%s sube a nivel %d: %s (-%d Reliquias, -%d ₡)." % [t.get("name", track_id), lv,
+	return "%s sube a nivel %d: %s (-%d Reliquias%s, -%d ₡)." % [t.get("name", track_id), lv,
 		BuildingUpgradesScript.effect_text(str(t.get("effect", "")), BuildingUpgradesScript.value_at(t, lv)),
-		int(c["reliquias"]), int(c["colones"])]
+		int(c["reliquias"]), (", -%d Fragmento%s Infernal%s" % [int(c["fragmentos"]), "" if int(c["fragmentos"]) == 1 else "s", "" if int(c["fragmentos"]) == 1 else "es"]) if int(c["fragmentos"]) > 0 else "", int(c["colones"])]
 
 
 ## Adds Reliquias (counted in the expedition ledger when one is running). Returns a log line.
@@ -1929,6 +1934,15 @@ func grant_reliquias(n: int) -> String:
 	reliquias += n
 	ledger_add("reliquias", n)
 	return "+%d Reliquia%s del Abuelo." % [n, "" if n == 1 else "s"]
+
+
+## Adds Fragmentos Infernales (P6-05; counted in the expedition ledger). Returns a log line.
+func grant_fragmentos(n: int) -> String:
+	if n <= 0:
+		return ""
+	fragmentos += n
+	ledger_add("fragmentos", n)
+	return "+%d Fragmento%s Infernal%s." % [n, "" if n == 1 else "s", "" if n == 1 else "es"]
 
 
 ## An elite fight won or a roaming mini-boss killed: maybe one Reliquia. "" if none.
@@ -2145,7 +2159,7 @@ func start_mission(region_path: String = "") -> bool:
 	mission_firewood = int(r.get("firewood", CampingSystemScript.data().get("firewood_per_expedition", 1))) + int(mission_event.get("firewood", 0))
 	camped_node_ids = []
 	mission_ledger = {"loot_colones": 0, "objective_colones": 0, "items": {}, "fights": 0, "elites": 0,
-		"bosses": 0, "ambushes": 0, "curios": 0, "camps": 0, "rooms": 0, "reliquias": 0}
+		"bosses": 0, "ambushes": 0, "curios": 0, "camps": 0, "rooms": 0, "reliquias": 0, "fragmentos": 0}
 	_prepare_party_for_mission()
 	mission_params = {
 		"light_decay": maxi(int(round(int(r.get("light_decay_per_move", 5)) * (1.0 + int(mission_event.get("light_decay_pct", 0)) / 100.0))), 1),
@@ -2448,6 +2462,9 @@ func finish_roaming(killed: bool) -> PackedStringArray:
 	var rel_line: String = roll_elite_reliquia()
 	if rel_line != "":
 		out.append(rel_line)
+	var frag_line: String = grant_fragmentos(BalanceScript.int_of("fragmentos.roaming_kill"))
+	if frag_line != "":
+		out.append(frag_line)
 	out.append_array(apply_event_outcome({"colones": pay, "random_equipment": bool(rc.get("bounty_equipment", false))}))
 	return out
 
@@ -2728,6 +2745,10 @@ func apply_objective_rewards() -> void:
 	var rq: int = int(ResolveSystemScript.difficulty(str(mission_difficulty.get("id", selected_difficulty_id))).get("reliquias", 0))
 	if rq > 0:
 		grant_reliquias(rq)
+	# P6-05: Fragmentos Infernales for the boss, by difficulty.
+	var fq: int = int(ResolveSystemScript.difficulty(str(mission_difficulty.get("id", selected_difficulty_id))).get("fragmentos", 0))
+	if fq > 0:
+		grant_fragmentos(fq)
 
 
 ## Objective done: pay out, give every survivor Resolve XP, build the victory summary.
@@ -2965,6 +2986,8 @@ func apply_save_data(data: Dictionary) -> void:
 	# v15 (P3-16): Reliquias and building upgrades. Older saves: none, except the Maestría de
 	# Oficio levels the best trained skill already needs (ranks bought before the cap existed).
 	reliquias = maxi(int(data.get("reliquias", 0)), 0)
+	# v21 (P6-05): Fragmentos Infernales (older saves: none).
+	fragmentos = maxi(int(data.get("fragmentos", 0)), 0)
 	if data.get("building_levels", null) is Dictionary:
 		building_levels = BuildingUpgradesScript.sanitize(data["building_levels"])
 	else:
@@ -3132,6 +3155,7 @@ func to_save_dict() -> Dictionary:
 		"inventory": inventory.duplicate(true),
 		"week_colones": {"in": week_colones_in, "out": week_colones_out},
 		"reliquias": reliquias,
+		"fragmentos": fragmentos,
 		"building_levels": building_levels.duplicate(true),
 	}
 

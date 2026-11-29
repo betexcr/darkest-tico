@@ -32,9 +32,9 @@ static func cost_for(target: int) -> int:
 	return int(c[target]) if target >= 0 and target < c.size() else 0
 
 
-## Reliquias the rank costs on top of colones (only the last rank).
-static func reliquias_for(target: int) -> int:
-	return BalanceScript.int_of("taller.top_rank_reliquias") if target >= max_rank() else 0
+## Fragmentos Infernales the rank costs on top of colones (only the last rank; P6-05, was a Reliquia).
+static func fragmentos_for(target: int) -> int:
+	return BalanceScript.int_of("taller.top_rank_fragmentos") if target >= max_rank() else 0
 
 
 ## Stat bonus of a slot at rank `r` (nothing at rank 1): {stat: amount}.
@@ -62,8 +62,8 @@ static func bonus_text(kind: String, r: int) -> String:
 
 
 ## "" when the next rank can be bought; otherwise why not (Spanish). `cap` = the Taller's
-## current cap for this kind; `price` / `reliquias_have` are what it costs and what is in hand.
-static func block_reason(hero: Dictionary, kind: String, cap: int, colones: int, price: int, reliquias_have: int) -> String:
+## current cap for this kind; `price` / `fragmentos_have` are what it costs and what is in hand.
+static func block_reason(hero: Dictionary, kind: String, cap: int, colones: int, price: int, fragmentos_have: int) -> String:
 	if bool(hero.get("dead", false)):
 		return "Ya no está entre los vivos."
 	var r: int = rank(hero, kind)
@@ -78,6 +78,7 @@ static func block_reason(hero: Dictionary, kind: String, cap: int, colones: int,
 		return "Necesita resolución %d." % need
 	if colones < price:
 		return "No alcanza: cuesta %d ₡." % price
-	if reliquias_have < reliquias_for(r + 1):
-		return "Necesita %d Reliquia%s del Abuelo." % [reliquias_for(r + 1), "" if reliquias_for(r + 1) == 1 else "s"]
+	var frag: int = fragmentos_for(r + 1)
+	if fragmentos_have < frag:
+		return "Necesita %d Fragmento%s Infernal%s (hay %d)." % [frag, "" if frag == 1 else "s", "" if frag == 1 else "es", fragmentos_have]
 	return ""

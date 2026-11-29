@@ -50,8 +50,11 @@ func _run() -> void:
 	_check(gs.upgrade_level("casa_comunal", "maestria_oficio") == 1 and gs.reliquias == 20 - int(cost["reliquias"]) \
 		and gs.colones == c0 - int(cost["colones"]), "a level costs its Reliquias and colones")
 	_check(gs.skill_rank_cap() == 4, "Maestría 1: rank cap 4")
+	gs.fragmentos = 0
+	_check(gs.buy_upgrade("casa_comunal", "maestria_oficio").contains("Fragmentos"), "Maestría 2 also needs a Fragmento Infernal (P6-05)")
+	gs.fragmentos = 1
 	gs.buy_upgrade("casa_comunal", "maestria_oficio")
-	_check(gs.skill_rank_cap() == 5, "Maestría 2: rank cap 5")
+	_check(gs.skill_rank_cap() == 5 and gs.fragmentos == 0, "Maestría 2: rank cap 5, the Fragmento spent")
 	_check(gs.buy_upgrade("casa_comunal", "maestria_oficio").contains("máximo"), "max level: refused")
 
 	# A town event that closes the building blocks its upgrades too.
@@ -230,11 +233,11 @@ func _run() -> void:
 	_check(gs.gear_rank_block_reason(young, "armor").begins_with("Necesita resolución"), "rank 3 needs resolve, as skill ranks do")
 	young["gear_ranks"]["armor"] = 4
 	young["resolve_level"] = 6
-	gs.reliquias = 0
-	_check(gs.gear_rank_block_reason(young, "armor").contains("Reliquia"), "rank 5 also costs a Reliquia")
-	gs.reliquias = 1
+	gs.fragmentos = 1
+	_check(gs.gear_rank_block_reason(young, "armor").contains("Fragmento"), "rank 5 also costs Fragmentos Infernales (P6-05)")
+	gs.fragmentos = 2
 	gs.buy_gear_rank(young, "armor")
-	_check(GearRanksScript.rank(young, "armor") == 5 and gs.reliquias == 0, "…paid: rank 5")
+	_check(GearRanksScript.rank(young, "armor") == 5 and gs.fragmentos == 0, "…paid: rank 5")
 	var gsave: Dictionary = JSON.parse_string(JSON.stringify(gs.to_save_dict()))
 	gs.apply_save_data(gsave)
 	_check(GearRanksScript.rank(gs.roster[1], "armor") == 5 and GearRanksScript.rank(gs.roster[0], "weapon") == 3, "weapon / armor ranks survive a save")

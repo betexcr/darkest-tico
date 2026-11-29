@@ -186,6 +186,7 @@ func _new_campaign() -> void:
 	_gs.active_event_id = ""
 	_gs.event_flags = {}
 	_gs.reliquias = 0
+	_gs.fragmentos = 0
 	_gs.building_levels = {}
 	_gs.selected_difficulty_id = str(_opts["difficulty"])
 	if not _opts["party"].is_empty():
@@ -249,6 +250,7 @@ func _play_week() -> Dictionary:
 	_gs.draw_town_event()
 	row["colones_end"] = _gs.colones
 	row["reliquias_end"] = _gs.reliquias
+	row["fragmentos_end"] = _gs.fragmentos
 	var up_lv: int = 0
 	for b in _gs.building_levels.values():
 		for lv in b.values():
@@ -1171,8 +1173,8 @@ func _print_economy() -> void:
 	for r in _all_rows:
 		last[r["campaign"]] = r
 	for c in last:
-		up_lines.append("campaign %d — wk %d: %d of %d levels, %d Reliquias left" % [c, int(last[c]["week"]),
-			int(last[c].get("upgrade_levels", 0)), total_lv, int(last[c].get("reliquias_end", 0))])
+		up_lines.append("campaign %d — wk %d: %d of %d levels, %d Reliquias and %d Fragmentos left" % [c, int(last[c]["week"]),
+			int(last[c].get("upgrade_levels", 0)), total_lv, int(last[c].get("reliquias_end", 0)), int(last[c].get("fragmentos_end", 0))])
 	print("- Building upgrades: %s." % "; ".join(up_lines))
 
 

@@ -6,7 +6,7 @@
         "desc": "Maestros de oficio que enseñan los rangos altos.",
         "levels": [
           { "reliquias": 2, "colones": 800, "value": 4 },
-          { "reliquias": 4, "colones": 1600, "value": 5 }
+          { "reliquias": 4, "colones": 1600, "fragmentos": 1, "value": 5 }
         ] },
       { "id": "plan_formacion", "name": "Plan de Formación", "effect": "rank_discount", "base": 0,
         "desc": "Clases ordenadas: los rangos salen más baratos.",

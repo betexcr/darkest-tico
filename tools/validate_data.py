@@ -163,6 +163,9 @@ def main() -> int:
         rq = d.get("reliquias")
         if not isinstance(rq, int) or isinstance(rq, bool) or rq < 0:
             errors.append(f"progression.json: difficulty '{d.get('id')}' needs reliquias (whole number >= 0, P3-16)")
+        fq = d.get("fragmentos")
+        if not isinstance(fq, int) or isinstance(fq, bool) or fq < 0:
+            errors.append(f"progression.json: difficulty '{d.get('id')}' needs fragmentos (whole number >= 0, P6-05)")
     if not prog.get("difficulties"):
         errors.append("progression.json: no difficulties")
     # P3-16/P3-18/P3-21 building upgrades (data/upgrades.json, scripts/domain/building_upgrades.gd).
@@ -209,6 +212,8 @@ def main() -> int:
             for x in lv:
                 if not isinstance(x.get("reliquias"), int) or x["reliquias"] < 0 or not isinstance(x.get("colones"), int) or x["colones"] < 0:
                     errors.append(f"{where}: each level needs reliquias and colones (whole numbers >= 0)")
+                if "fragmentos" in x and (not isinstance(x["fragmentos"], int) or isinstance(x["fragmentos"], bool) or x["fragmentos"] < 0):
+                    errors.append(f"{where}: fragmentos must be a whole number >= 0 (P6-05)")
             if eff in fractions and not all(0 <= v <= 1 for v in vals):
                 errors.append(f"{where}: {eff} values are fractions 0-1")
             if eff == "rank_cap" and not (1 <= vals[0] and vals[-1] == max_rank):
@@ -883,7 +888,7 @@ def main() -> int:
     # (GameState.apply_event_outcome); every key, status, stat and item must exist.
     outcome_keys = {"heal_party", "stress_party", "colones", "damage_random", "damage_party", "add_item",
                     "reveal_neighbors", "reveal_map", "random_equipment", "applies", "buff", "debuff",
-                    "ambush", "weight", "text", "light", "stress_random", "reliquias",
+                    "ambush", "weight", "text", "light", "stress_random", "reliquias", "fragmentos",
                     "shuffle_party", "send_back", "lose_hero"}
 
     def check_outcome(where: str, o) -> None:
@@ -1156,7 +1161,7 @@ BALANCE_KEYS = {
     "enemies.boss_hp_mult": "mult", "enemies.elite_hp_mult": "mult",
     "hub.start_colones": "int>=0", "hub.sell_rate": "chance", "hub.heal_cost_per_hp": "int>=0",
     "hub.heal_min_cost": "int>=0", "hub.idle_stress_relief": "int>=0", "hub.skill_learn_cost": "int>=0",
-    "upgrades.elite_reliquia_chance": "chance",
+    "upgrades.elite_reliquia_chance": "chance", "fragmentos.roaming_kill": "int>=0",
     "camp.known_at_hire": "pos", "camp.learn_price": "int>=0", "camp.fix_price": "int>=0",
     "camp.shared_swap_price": "int>=0",
     "limits.roster_cap": "pos", "limits.inventory_slots": "pos", "limits.recruit_pool": "pos",
@@ -1171,7 +1176,7 @@ BALANCE_KEYS = {
     "feria.full_stock_week": "pos", "feria.cursed_chance": "chance",
     "taller.stock_weapons": "pos", "taller.stock_armor": "pos", "taller.cheap_price": "int>=0",
     "taller.pricey_min_weight": "chance", "taller.full_stock_week": "pos",
-    "taller.max_rank": "pos", "taller.top_rank_reliquias": "int>=0", "taller.weapon_damage_per_rank": "int>=0",
+    "taller.max_rank": "pos", "taller.top_rank_fragmentos": "int>=0", "taller.weapon_damage_per_rank": "int>=0",
     "taller.weapon_accuracy_per_rank": "int>=0", "taller.armor_prot_per_rank": "int>=0", "taller.armor_hp_per_rank": "int>=0",
 }
 

@@ -73,7 +73,8 @@ static func effect_value(levels: Dictionary, building_id: String, effect: String
 	return value_at(t, level(levels, building_id, str(t.get("id", ""))))
 
 
-## {reliquias, colones} for the next level, or {} at max.
+## {reliquias, colones, fragmentos} for the next level, or {} at max. Fragmentos Infernales
+## (P6-05) are only on the levels that list them.
 static func next_cost(levels: Dictionary, building_id: String, track_id: String) -> Dictionary:
 	var t: Dictionary = track(building_id, track_id)
 	var lv: int = level(levels, building_id, track_id)
@@ -81,11 +82,12 @@ static func next_cost(levels: Dictionary, building_id: String, track_id: String)
 		return {}
 	var step: Dictionary = t["levels"][lv]
 	return {"reliquias": int(BalanceScript.req(step, "reliquias", "upgrades.json level")),
-		"colones": int(BalanceScript.req(step, "colones", "upgrades.json level"))}
+		"colones": int(BalanceScript.req(step, "colones", "upgrades.json level")),
+		"fragmentos": int(step["fragmentos"]) if step.has("fragmentos") else 0}  # structural: no Fragmentos unless listed
 
 
 ## "" when the next level can be bought; otherwise why not (Spanish, for the hub).
-static func block_reason(levels: Dictionary, building_id: String, track_id: String, reliquias: int, colones: int) -> String:
+static func block_reason(levels: Dictionary, building_id: String, track_id: String, reliquias: int, colones: int, fragmentos: int = 0) -> String:
 	var t: Dictionary = track(building_id, track_id)
 	if t.is_empty():
 		return "Esa mejora no existe."
@@ -94,6 +96,8 @@ static func block_reason(levels: Dictionary, building_id: String, track_id: Stri
 		return "Ya está al máximo."
 	if reliquias < int(c["reliquias"]):
 		return "Faltan Reliquias del Abuelo: cuesta %d (hay %d)." % [int(c["reliquias"]), reliquias]
+	if fragmentos < int(c["fragmentos"]):
+		return "Faltan Fragmentos Infernales: cuesta %d (hay %d)." % [int(c["fragmentos"]), fragmentos]
 	if colones < int(c["colones"]):
 		return "No alcanza: cuesta %d ₡." % int(c["colones"])
 	return ""

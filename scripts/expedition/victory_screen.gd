@@ -104,6 +104,9 @@ func _build_rewards() -> void:
 	var rel: int = int(led.get("reliquias", 0))
 	if rel > 0:
 		_body.add_child(_label("Reliquias del Abuelo: +%d (para mejorar los edificios de la hacienda)" % rel, 15, GOLD, true))
+	var frag: int = int(led.get("fragmentos", 0))
+	if frag > 0:
+		_body.add_child(_label("Fragmentos Infernales: +%d (para el último rango del Taller y la Maestría de Oficio)" % frag, 15, GOLD, true))
 	var items: Dictionary = led.get("items", {})
 	if items.is_empty():
 		_body.add_child(_label("Ningún artículo encontrado.", 14, DIM, true))
