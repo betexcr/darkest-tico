@@ -113,13 +113,13 @@ Squads: the zafra crew (Machetero, Boyero, Quemador), the swarm (Zompopas + Rata
 | `perro_de_la_ruina` | Perro de la ruina | Bestias | 1–2 | Bleed bite; howl that stresses the party |
 | `escribano_del_cabildo` | Escribano del cabildo | Penados | 3–4 | *Acta de defunción* (stress-to-damage); seal that roots |
 | `cofrade_del_porton` | Cofrade del Portón | Culto | 2–3 | Hits the most scared harder; buffs the front two |
-| `carreta_sin_bueyes` | La Carreta sin Bueyes | Espantos | 1–2, **large** | Tank (prot 15); creaking wheels: party stress + Susto; drags the front hero to the back (elite) |
-| `padre_sin_cabeza` | El Padre sin Cabeza | Espantos | 2–3 | *Responso al revés* (stress-to-damage); midnight mass: party stress + Susto (elite) |
-| `santo_poseido` | Santo de madera poseído | Culto | 1–2 | Tank (prot 20); hot wax tears: party stress + Susto (elite) |
+| `carreta_sin_bueyes` | La Carreta sin Bueyes | Espantos | 1–2, **large** | Tank (prot 15); creaking wheels: party stress (6) + Susto; drags the front hero to the back (elite) |
+| `padre_sin_cabeza` | El Padre sin Cabeza | Espantos | 2–3 | *Responso al revés* (stress-to-damage); midnight mass: party stress (6) + Susto (elite) |
+| `santo_poseido` | Santo de madera poseído | Culto | 1–2 | Tank (prot 20); hot wax tears: party stress (5) + Susto (elite) |
 | `espanto` | (Sótanos) | Espantos | 1–2 | — |
-| `campanera_sin_rostro` | **La Campanera Sin Rostro** | Espantos | 1–2 | Apex boss (72 PV): *Repique de difuntos* every 4th round (party stress, stacking Susto), *Campanada en la nuca* (stress-to-damage), at 50% one mirror image that stresses whoever hits it (illusion punish). Veterano: one more image at 25%. Campeón: *Toque a muerto* replaces the Campanada. No escort (an ánimas pair made Campeón unwinnable: 1.6% in the sim) |
+| `campanera_sin_rostro` | **La Campanera Sin Rostro** | Espantos | 1–2 | Apex boss (64 PV, P6-12c): *Repique de difuntos* every 4th round (party stress, stacking Susto), *Campanada en la nuca* (stress-to-damage), at 50% one mirror image that stresses whoever hits it (illusion punish, 3 stress). Veterano: no extra image (dropped in P6-12c). Campeón: *Toque a muerto* replaces the Campanada. No escort (an ánimas pair made Campeón unwinnable: 1.6% in the sim) |
 
-Hazards: *Salida falsa* (6%/move, back to the room before), *Niebla que separa* (5%/move, party split, +8 stress on return), *Campanas de noche* (+15% night ambush below Luz 50). Events: 15 new curios (cracked bell, possessed reliquary, town archive, saint's niche, confessional, font, wax procession, tower clock, police lieutenant's house, pilgrimage oxcart, plaza well, empty school, cult altar, mourning wardrobe, town photograph; three give Reliquias as archive fragments) + 4 Sótanos ones; 6 new traps + 1 Sótanos one. Sim (2000 fights, levels 2/4/6): regular 99.8–100%, elite 98–100%, boss 100 / 96.0 / 81.0%.
+Hazards: *Salida falsa* (6%/move, back to the room before), *Niebla que separa* (3%/move, party split, +5 stress on return; P6-12c), *Campanas de noche* (+15% night ambush below Luz 50). Events: 15 new curios (cracked bell, possessed reliquary, town archive, saint's niche, confessional, font, wax procession, tower clock, police lieutenant's house, pilgrimage oxcart, plaza well, empty school, cult altar, mourning wardrobe, town photograph; three give Reliquias as archive fragments) + 4 Sótanos ones; 6 new traps + 1 Sótanos one. Sim (2000 fights, levels 2/4/6): regular 99.8–100%, elite 98–100%, boss 100 / 96.0 / 81.0%.
 
 ## 2) Enemy Family Framework
 
