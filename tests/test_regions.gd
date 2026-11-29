@@ -120,6 +120,7 @@ func _run() -> void:
 	_check(not pf_row.is_empty() and not RegionProgressScript.is_unlocked(pf_row, {"sotanos": {"aprendiz": 1}})
 		and RegionProgressScript.is_unlocked(pf_row, {"bosque": {"aprendiz": 1}}) and RegionProgressScript.is_unlocked(pf_row, {"canaverales": {"veterano": 1}}),
 		"the Pueblo Fantasma opens once the Bosque or the Cañaverales is beaten")
+	_check(RegionProgressScript.visible(pf_row, false), "the Pueblo Fantasma is open in release builds (P6-12c)")
 	var pgen: Dictionary = gs.ExpeditionLoaderScript.load_region(PUEBLO)["generator"]
 	var pallowed: Array = pgen["enemy_pool"] + pgen["elite_pool"] + [pgen["boss_enemy_id"]] + pgen.get("boss_escort", [])
 	for sq in pgen["squads"]:

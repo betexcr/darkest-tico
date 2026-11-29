@@ -35,10 +35,10 @@
       "name": "Niebla que separa",
       "text": "Una niebla espesa baja del campanario y se lleva a uno de la cuadrilla por un rato.",
       "trigger": "move",
-      "chance_pct": 5,
+      "chance_pct": 3,
       "outcome": {
         "lose_hero": {
-          "stress": 8
+          "stress": 5
         }
       }
     },

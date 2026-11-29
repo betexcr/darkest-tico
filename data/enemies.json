@@ -49,7 +49,7 @@
             3
           ],
           "accuracy": 0,
-          "stress": 8,
+          "stress": 6,
           "target": "party",
           "weight": 20,
           "description": "Un alarido que se mete en los huesos de todos.",
@@ -4247,7 +4247,7 @@
             3
           ],
           "accuracy": 0,
-          "stress": 8,
+          "stress": 6,
           "target": "party",
           "weight": 25,
           "element": "viento",
@@ -4371,7 +4371,7 @@
             3
           ],
           "accuracy": 0,
-          "stress": 8,
+          "stress": 6,
           "target": "party",
           "weight": 20,
           "element": "oscuridad",
@@ -4453,7 +4453,7 @@
             4
           ],
           "accuracy": 0,
-          "stress": 6,
+          "stress": 5,
           "target": "party",
           "weight": 25,
           "element": "fuego",
@@ -4502,7 +4502,7 @@
         1,
         2
       ],
-      "hp_max": 72,
+      "hp_max": 64,
       "speed": 6,
       "dodge": 7,
       "accuracy": 10,
@@ -4519,24 +4519,13 @@
           "clones": {
             "count": 1,
             "hp_pct": 15,
-            "stress_on_hit": 5
+            "stress_on_hit": 3
           }
         }
       ],
       "tiers": {
         "veterano": {
-          "text": "Las campanas de todo el pueblo tocan con ella.",
-          "phases": [
-            {
-              "at_hp_pct": 25,
-              "text": "La Campanera toca a rebato: otra más aparece en el eco.",
-              "clones": {
-                "count": 1,
-                "hp_pct": 15,
-                "stress_on_hit": 5
-              }
-            }
-          ]
+          "text": "Las campanas de todo el pueblo tocan con ella."
         },
         "campeon": {
           "text": "Ya no toca a misa: toca a muerto, y cada campanada pesa más que la anterior.",
