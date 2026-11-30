@@ -5,11 +5,11 @@ extends RefCounted
 ##
 ## Stored on a unit dictionary as
 ##   unit["statuses"][id] = {"stacks": [{"turns": int, "value": int, "mods": {stat: delta}}], "by_uid": int}
-## Stacking effects (sangrado, veneno, susto, salado, chiva, sobado, espabilado) keep one stack per
+## Stacking effects (sangrado, veneno, quemado, susto, salado, chiva, sobado, espabilado) keep one stack per
 ## application, each expiring on its own; the rest keep a single stack that a new application refreshes.
 ## Cleared when a fight ends (Convaleciente is a hero flag that lasts the whole expedition).
 ##
-##   sangrado / veneno  lose the stacks' total value in HP at the start of each turn (ignores protection)
+##   sangrado / veneno / quemado  lose the stacks' total value in HP at the start of each turn (ignores protection)
 ##   sobado             heal its total value at the start of each turn, before bleed/blight
 ##   susto              heroes gain its total value in stress at the start of each turn
 ##   aturdido           skip the next turn, then gain Espabilado (+50% stun resist per stack) until a normal turn
@@ -182,7 +182,7 @@ static func apply(unit: Dictionary, status: String, turns: int, value: int, opts
 			return "%s resiste: no queda %s." % [who, display_name(status).to_lower()]
 	if turns <= 0:
 		turns = int(BalanceScript.req(data(), "default_turns", "statuses.json"))
-	if bool(opts.get("crit", false)) and status in ["sangrado", "veneno"]:
+	if bool(opts.get("crit", false)) and status in ["sangrado", "veneno", "quemado"]:
 		turns = maxi(turns, int(BalanceScript.req(data(), "crit_dot_turns", "statuses.json")))
 	if not unit.get("statuses") is Dictionary:
 		unit["statuses"] = {}
@@ -292,7 +292,7 @@ static func tick(unit: Dictionary) -> Dictionary:
 	if heal > 0:
 		res["heal"] = heal
 		res["logs"].append("%s recupera %d PV (sobado)." % [who, heal])
-	for id in ["sangrado", "veneno"]:
+	for id in ["sangrado", "veneno", "quemado"]:
 		var v: int = total_value(unit, id)
 		if v > 0:
 			res["damage"] = int(res["damage"]) + v

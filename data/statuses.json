@@ -11,6 +11,14 @@
       "letter": "S",
       "description": "Pierde PV al inicio de cada turno; atraviesa la protección. Se cura con venda."
     },
+    "quemado": {
+      "name": "Quemado",
+      "kind": "negative",
+      "stacks": true,
+      "color": "#e0701c",
+      "letter": "Q",
+      "description": "Pierde PV al inicio de cada turno por las quemaduras; atraviesa la protección. Se cura con sábila o ungüento (P6-13)."
+    },
     "veneno": {
       "name": "Envenenado",
       "kind": "negative",
@@ -226,6 +234,12 @@
       "name": "Sangrado",
       "desc": "Probabilidad de no quedar sangrando (pierde PV cada turno).",
       "icon": "sangrado"
+    },
+    {
+      "id": "quemado",
+      "name": "Quemaduras",
+      "desc": "Probabilidad de no quedar quemado (pierde PV cada turno).",
+      "icon": "quemado"
     },
     {
       "id": "salado",

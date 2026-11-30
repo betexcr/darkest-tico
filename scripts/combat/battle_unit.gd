@@ -330,7 +330,7 @@ func _make_status_icon(id: String, turns: int, value: int, stacks: int = 1) -> C
 	box.mouse_filter = Control.MOUSE_FILTER_PASS
 	var tip: String = str(d.get("name", id))
 	match id:
-		"sangrado", "veneno":
+		"sangrado", "veneno", "quemado":
 			tip += " (%d PV por turno)" % value
 		"sobado":
 			tip += " (+%d PV por turno)" % value

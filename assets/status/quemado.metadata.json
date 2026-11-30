@@ -1,0 +1,7 @@
+{
+  "id": "status_quemado",
+  "generator": "tools/sprite_edits/status_quemado_flame.py (hand-painted with PIL, no model)",
+  "note": "P6-13a: a flame for the Quemado (burn) status, drawn like the Sangrado drop.",
+  "resolution": "512x512 drawn, downsampled to 64x64",
+  "timestamp": "2026-11-30T18:30:28+00:00"
+}

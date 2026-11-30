@@ -105,6 +105,22 @@
       }
     },
     {
+      "id": "sabila",
+      "name": "Penca de sábila",
+      "description": "Del patio de la abuela, partida en dos: el gel fresco calma las quemaduras.",
+      "price": 200,
+      "max_stack": 6,
+      "uses_per_node": 1,
+      "usable": "both",
+      "target": "ally",
+      "effects": {
+        "heal": 4,
+        "cure": [
+          "quemado"
+        ]
+      }
+    },
+    {
       "id": "bombeta",
       "name": "Bombeta de turno",
       "description": "Pólvora de fiesta patronal. Hace más ruido que daño, pero hace daño.",
@@ -752,7 +768,8 @@
         "heal": 6,
         "cure": [
           "sangrado",
-          "veneno"
+          "veneno",
+          "quemado"
         ]
       }
     },
