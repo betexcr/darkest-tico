@@ -999,9 +999,24 @@ Every region task includes: the generator and pools; 8–10 enemies following do
 - Result: region level 2 raises each tier's minimum level by 2, so the owner chose bot parties at the region's own levels (2 / 5 / 6). Kept: La Campanera 64 PV, echo stress 3, no second echo on Veterano; fog 3% / +5 stress; four fear attacks 1–2 gentler. Arrival 98% (Sótanos 95.8%), Veterano tier-start 81% (100%; rested single expeditions 98%), Campeón boss sim 93.7%. Report: `docs/playtests/2026-11-29-p6-12c.md`.
 
 ### P6-13 · L · Ruinas Volcánicas
-- Status: `todo` · Depends: P6-12, P6-05 · Spec: `05` §1.4, §3.1
+- Status: split into P6-13a (content), P6-13b (portraits + backgrounds), P6-13c (balance + open) · Depends: P6-12, P6-05 · Spec: `05` §1.4, §3.1
 - Region level 3. Boss *El Herrero del Cráter* (armor phases, overheat detonations). Armored enemies, burn, high burst; heat-stress pulses, eruptions, falling-rock stuns. Rewards: Fragmentos Infernales, late crafting resources.
-- Done when: [ ] the region checklist
+- Owner 2026-11-30: burn is a new status, *Quemado* (fire damage each turn like Sangrado).
+
+### P6-13a · L · Ruinas Volcánicas content
+- Status: `in-progress (claude, betomm/blissful-dijkstra-f06pdx, 2026-11-30)` · Depends: P6-12c, P6-05
+- The Quemado status; enemies (armored, fire, burst) and El Herrero del Cráter with tiers; ≥ 20 events (some give Fragmentos); region file (`wip`, level 3) with heat, eruption and rockfall hazards; tests.
+- Done when: [ ] Quemado + test; [ ] content in data; [ ] region file + `test_regions` block; [ ] first sims and a bot run without script errors
+
+### P6-13b · M · Ruinas Volcánicas art (CPU)
+- Status: `todo` · Depends: P6-13a
+- Portraits (figures from the knees or waist up, never extreme close-ups) and the two backgrounds; owner picks of 4; one SD job at a time.
+- Done when: [ ] portraits; [ ] backgrounds; [ ] owner look
+
+### P6-13c · M · Ruinas Volcánicas balance and opening
+- Status: `todo` · Depends: P6-13a, P6-13b
+- Bot parties at the region's own levels (Aprendiz 3, Veterano 6, Campeón 6, P6-12c method); then remove `wip`.
+- Done when: [ ] report; [ ] `wip` removed; [ ] owner playtest
 
 ### P6-14 · M · Two more roaming mini-bosses
 - Status: `todo` · Depends: P6-11 · Spec: `05` §3.2
