@@ -5330,10 +5330,10 @@
         512,
         512
       ],
-      "seed": 2800,
-      "subject": "giant made of basalt columns with glowing lava cracks, full body, towering over volcanic ruins",
+      "seed": 2820,
+      "subject": "three-quarter length hulking humanoid golem made of black basalt rock, glowing lava cracks across its chest and arms, clenched stone fists, ruins behind",
       "style": "dark gothic oil painting, folk horror, ember glow, volcanic ash, deep black shadows, muted colors, painterly brushstrokes, game art",
-      "negative_extra": "close-up, extreme close-up, face only, cropped head, candle, signature, text, watermark, frame, border"
+      "negative_extra": "close-up, extreme close-up, face only, cropped head, candle, signature, text, watermark, frame, border, mountain, volcano, landscape, tower, small figure, wide shot"
     },
     {
       "id": "enemy_herrero_del_crater",
