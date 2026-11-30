@@ -5202,6 +5202,202 @@
       "subject": "wide view of an empty ruined colonial church plaza at night, fallen bell, cracked stone floor, broken arches, fog, moonlight, environment, no people",
       "style": "dark gothic oil painting, folk horror, cold moonlight, deep black shadows, muted colors, painterly brushstrokes, game art",
       "negative_extra": "candle, candles, signature, text, watermark, frame, border"
+    },
+    {
+      "id": "enemy_diablillo_del_crater",
+      "out": "assets/enemies/diablillo_del_crater.png",
+      "size": [
+        512,
+        512
+      ],
+      "seed": 2700,
+      "subject": "two small imp devils with glowing ember skin and tiny horns crouching on black rocks in yellow sulfur smoke, full bodies",
+      "style": "dark gothic oil painting, folk horror, ember glow, volcanic ash, deep black shadows, muted colors, painterly brushstrokes, game art",
+      "negative_extra": "close-up, extreme close-up, face only, cropped head, candle, signature, text, watermark, frame, border"
+    },
+    {
+      "id": "enemy_minero_del_azufre",
+      "out": "assets/enemies/minero_del_azufre.png",
+      "size": [
+        512,
+        512
+      ],
+      "seed": 2710,
+      "subject": "waist-up ghost of an old sulfur miner with a pickaxe, crusted in yellow sulfur, lamp helmet, volcanic mine tunnel",
+      "style": "dark gothic oil painting, folk horror, ember glow, volcanic ash, deep black shadows, muted colors, painterly brushstrokes, game art",
+      "negative_extra": "close-up, extreme close-up, face only, cropped head, candle, signature, text, watermark, frame, border"
+    },
+    {
+      "id": "enemy_zopilote_de_ceniza",
+      "out": "assets/enemies/zopilote_de_ceniza.png",
+      "size": [
+        512,
+        512
+      ],
+      "seed": 2720,
+      "subject": "two grey ash-covered vultures perched on a dead burnt branch, falling ash, volcanic slope",
+      "style": "dark gothic oil painting, folk horror, ember glow, volcanic ash, deep black shadows, muted colors, painterly brushstrokes, game art",
+      "negative_extra": "close-up, extreme close-up, face only, cropped head, candle, signature, text, watermark, frame, border"
+    },
+    {
+      "id": "enemy_guardian_de_obsidiana",
+      "out": "assets/enemies/guardian_de_obsidiana.png",
+      "size": [
+        512,
+        512
+      ],
+      "seed": 2730,
+      "subject": "three-quarter length humanoid guardian made of black obsidian glass, sharp shards on its arms, faint red glow inside, ruined lava temple",
+      "style": "dark gothic oil painting, folk horror, ember glow, volcanic ash, deep black shadows, muted colors, painterly brushstrokes, game art",
+      "negative_extra": "close-up, extreme close-up, face only, cropped head, candle, signature, text, watermark, frame, border"
+    },
+    {
+      "id": "enemy_salamandra_del_arenal",
+      "out": "assets/enemies/salamandra_del_arenal.png",
+      "size": [
+        512,
+        512
+      ],
+      "seed": 2740,
+      "subject": "big lava salamander with glowing cracks on cooling black lava rock, smoke, full body",
+      "style": "dark gothic oil painting, folk horror, ember glow, volcanic ash, deep black shadows, muted colors, painterly brushstrokes, game art",
+      "negative_extra": "close-up, extreme close-up, face only, cropped head, candle, signature, text, watermark, frame, border"
+    },
+    {
+      "id": "enemy_sacerdote_de_la_lava",
+      "out": "assets/enemies/sacerdote_de_la_lava.png",
+      "size": [
+        512,
+        512
+      ],
+      "seed": 2750,
+      "subject": "three-quarter length hooded cult priest with an obsidian knife at a black stone altar, lava glow behind",
+      "style": "dark gothic oil painting, folk horror, ember glow, volcanic ash, deep black shadows, muted colors, painterly brushstrokes, game art",
+      "negative_extra": "close-up, extreme close-up, face only, cropped head, candle, signature, text, watermark, frame, border"
+    },
+    {
+      "id": "enemy_fuellero_del_herrero",
+      "out": "assets/enemies/fuellero_del_herrero.png",
+      "size": [
+        512,
+        512
+      ],
+      "seed": 2760,
+      "subject": "three-quarter length ghostly forge worker with a leather bellows and iron tongs, burn scars, smithy in a volcano",
+      "style": "dark gothic oil painting, folk horror, ember glow, volcanic ash, deep black shadows, muted colors, painterly brushstrokes, game art",
+      "negative_extra": "close-up, extreme close-up, face only, cropped head, candle, signature, text, watermark, frame, border"
+    },
+    {
+      "id": "enemy_penitente_del_irazu",
+      "out": "assets/enemies/penitente_del_irazu.png",
+      "size": [
+        512,
+        512
+      ],
+      "seed": 2770,
+      "subject": "three-quarter length penitent pilgrim covered in grey ash, rope belt, wooden cross, grey volcanic crater slope",
+      "style": "dark gothic oil painting, folk horror, ember glow, volcanic ash, deep black shadows, muted colors, painterly brushstrokes, game art",
+      "negative_extra": "close-up, extreme close-up, face only, cropped head, candle, signature, text, watermark, frame, border"
+    },
+    {
+      "id": "enemy_toro_de_magma",
+      "out": "assets/enemies/toro_de_magma.png",
+      "size": [
+        512,
+        512
+      ],
+      "seed": 2780,
+      "subject": "huge bull made of cracked black rock with glowing magma between the cracks, steam from its nostrils, full body, lava field",
+      "style": "dark gothic oil painting, folk horror, ember glow, volcanic ash, deep black shadows, muted colors, painterly brushstrokes, game art",
+      "negative_extra": "close-up, extreme close-up, face only, cropped head, candle, signature, text, watermark, frame, border"
+    },
+    {
+      "id": "enemy_boticario_del_azufre",
+      "out": "assets/enemies/boticario_del_azufre.png",
+      "size": [
+        512,
+        512
+      ],
+      "seed": 2790,
+      "subject": "three-quarter length old apothecary in a stained coat holding boiling glass flasks, yellow sulfur fumes, ruined pharmacy",
+      "style": "dark gothic oil painting, folk horror, ember glow, volcanic ash, deep black shadows, muted colors, painterly brushstrokes, game art",
+      "negative_extra": "close-up, extreme close-up, face only, cropped head, candle, signature, text, watermark, frame, border"
+    },
+    {
+      "id": "enemy_coloso_de_basalto",
+      "out": "assets/enemies/coloso_de_basalto.png",
+      "size": [
+        512,
+        512
+      ],
+      "seed": 2800,
+      "subject": "giant made of basalt columns with glowing lava cracks, full body, towering over volcanic ruins",
+      "style": "dark gothic oil painting, folk horror, ember glow, volcanic ash, deep black shadows, muted colors, painterly brushstrokes, game art",
+      "negative_extra": "close-up, extreme close-up, face only, cropped head, candle, signature, text, watermark, frame, border"
+    },
+    {
+      "id": "enemy_herrero_del_crater",
+      "out": "assets/enemies/herrero_del_crater.png",
+      "size": [
+        512,
+        512
+      ],
+      "seed": 2810,
+      "subject": "huge armored blacksmith with a hammer at an anvil inside a volcano crater, armor plates glowing red hot, sparks, boss, full figure",
+      "style": "dark gothic oil painting, folk horror, ember glow, volcanic ash, deep black shadows, muted colors, painterly brushstrokes, game art",
+      "negative_extra": "close-up, extreme close-up, face only, cropped head, candle, signature, text, watermark, frame, border"
+    },
+    {
+      "id": "bg_ruinas_explore",
+      "out": "assets/ui_bg/ruinas_bg.png",
+      "size": [
+        904,
+        512
+      ],
+      "out_size": [
+        1280,
+        720
+      ],
+      "seed": 4140,
+      "subject": "wide view of volcanic ruins at night, black lava fields, broken stone walls, a smoking crater glowing red in the distance, ash in the air, environment, no people",
+      "style": "dark gothic oil painting, folk horror, ember glow, deep black shadows, muted colors, painterly brushstrokes, game art",
+      "negative_extra": "candle, candles, signature, text, watermark, frame, border, person"
+    },
+    {
+      "id": "bg_ruinas_combat",
+      "out": "assets/ui_bg/ruinas_combat_bg.png",
+      "size": [
+        904,
+        512
+      ],
+      "out_size": [
+        1280,
+        720
+      ],
+      "seed": 4150,
+      "subject": "open ground of cracked black rock inside a volcano crater, ruined stone forge and anvil in the background, rivers of lava, smoke, environment, no people",
+      "style": "dark gothic oil painting, folk horror, ember glow, deep black shadows, muted colors, painterly brushstrokes, game art",
+      "negative_extra": "candle, candles, signature, text, watermark, frame, border, person"
+    },
+    {
+      "id": "item_sabila",
+      "out": "assets/items/sabila.png",
+      "size": [
+        512,
+        512
+      ],
+      "out_size": [
+        128,
+        128
+      ],
+      "post": {
+        "brightness": 1.4,
+        "contrast": 1.15
+      },
+      "seed": 6300,
+      "subject": "one split aloe vera leaf showing clear gel inside, whole leaf fully visible, small in frame, isolated object, plain black background",
+      "style": "dark gothic oil painting, folk horror, dramatic rim lighting, deep shadows, muted earthy colors, painterly, game item icon",
+      "negative_extra": "candle, candles, fire, flame, table, scenery"
     }
   ],
   "sprites": {
