@@ -1004,9 +1004,10 @@ Every region task includes: the generator and pools; 8–10 enemies following do
 - Owner 2026-11-30: burn is a new status, *Quemado* (fire damage each turn like Sangrado).
 
 ### P6-13a · L · Ruinas Volcánicas content
-- Status: `in-progress (claude, betomm/blissful-dijkstra-f06pdx, 2026-11-30)` · Depends: P6-12c, P6-05
+- Status: `done` · Depends: P6-12c, P6-05
 - The Quemado status; enemies (armored, fire, burst) and El Herrero del Cráter with tiers; ≥ 20 events (some give Fragmentos); region file (`wip`, level 3) with heat, eruption and rockfall hazards; tests.
-- Done when: [ ] Quemado + test; [ ] content in data; [ ] region file + `test_regions` block; [ ] first sims and a bot run without script errors
+- Done when: [x] Quemado + test; [x] content in data; [x] region file + `test_regions` block; [x] first sims and a bot run without script errors
+- Result: 8 enemies + 3 elites + El Herrero del Cráter (doc 05 §1.4 table), 15 curios + 6 traps (four curios give Fragmentos), Quemado (status, *Quemaduras* resistance per class, flame icon, *Penca de sábila*). Fixed: `start_mission(path)` checked who refuses against the hub's selected region, not the one started (the sim couldn't start high-level parties in level-2/3 regions). Sim (levels 3/6/6): boss 99.9 / 99.9 / 94.3%. Bot (2 × 6 weeks, level 3): 83%, no script errors.
 
 ### P6-13b · M · Ruinas Volcánicas art (CPU)
 - Status: `todo` · Depends: P6-13a

@@ -88,6 +88,25 @@ Squads: the zafra crew (Machetero, Boyero, Quemador), the swarm (Zompopas + Rata
   - High infernal fragment yield
   - Late-tier crafting resources
 
+**Built (P6-13a, 2026-11-30): `data/regions/ruinas_volcanicas.json`** (region level 3, `wip` until P6-13c; opens after the Pueblo Fantasma). Burn is a new status, *Quemado* (owner 2026-11-30: fire damage each turn like Sangrado; resisted with *Quemaduras*, cured by the *Penca de sábila* and the *Ungüento de la abuela*). Fire beings resist fuego and take extra from agua and hielo.
+
+| id | Name | Family | Positions | Role |
+|---|---|---|---|---|
+| `diablillo_del_crater` | Diablillos del cráter | Infernales | 2–3, pack of 2 | Sparks that burn; sulfur laugh (party, accuracy down) |
+| `minero_del_azufre` | Minero del azufre | Penados | 1–2 | Armored (15); Poás gases (party, Envenenado) |
+| `zopilote_de_ceniza` | Zopilotes de ceniza | Bestias | 3–4, pack of 2 | Bleeding pecks; ash rain (party, accuracy down) |
+| `guardian_de_obsidiana` | Guardián de obsidiana | Infernales | 1–2 | Armored (30); obsidian shards: burst + Sangrado |
+| `salamandra_del_arenal` | Salamandra del Arenal | Bestias | 2–3 | Lava spit: burst + heavy Quemado |
+| `sacerdote_de_la_lava` | Sacerdote de la lava | Culto | 3–4 | Long-range burn; *Ofrenda al cráter* buffs the front two |
+| `fuellero_del_herrero` | Fuellero del Herrero | Penados | 2–3 | Bellows: party burn |
+| `penitente_del_irazu` | Penitente del Irazú | Penados | 1–2 | Ash in the eyes (stun) |
+| `toro_de_magma` | Toro de magma | Bestias | 1–2, **large** | Armored (25); charge pushes the front hero to the back; steam (party burn) (elite) |
+| `boticario_del_azufre` | Boticario del azufre | Culto | 3–4 | Boiling flasks (burn), sulfur fumes (party Envenenado), *Elixir* buffs allies (elite) |
+| `coloso_de_basalto` | Coloso de basalto | Infernales | 1–2 | Armored (35); quake (party stun); at 50% it cracks: −20 protection, +damage (elite) |
+| `herrero_del_crater` | **El Herrero del Cráter** | Infernales | 1–2 | Apex boss (78 PV, 35 protection): armor phases — at 66% and 33% his plates crack (−15 each), and at 33% he hits harder; *Detonación de la fragua* every 4th round (party fire + Quemado). Veterano: +5 protection. Campeón: *Lluvia de escoria* (party burn) replaces the sparks. No escort |
+
+Hazards: *Pulso de calor* (8%/move, +3 stress), *Erupción* (12% of fights start with party damage and Quemado), *Derrumbe* (4%/move, a hero hit and maybe stunned). Events: 15 new curios (obsidian altar, lava tube, abandoned forge, acid lake, ash niche, melted statue, volcanologist's camp, fumarole, sulfur mine, beating stone, crater cross, slag cart, volcano chapel, bones in the ash, glowing crack; four give **Fragmentos Infernales**) + 4 shared ones; 6 new traps (rockfall stun, steam vent, lava crust, sulfur cloud, volcanic glass, hot ash) + 2 shared. Sim (1000 fights; levels 3 / 6 / 6): regular 99.4–100%, elite 94–99.8%, boss 99.9 / 99.9 / 94.3%.
+
 ## 1.5 Pueblo Fantasma de Cartago Viejo
 
 - Theme: abandoned colonial town warped by collective fear.

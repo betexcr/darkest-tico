@@ -175,6 +175,16 @@ func _run() -> void:
 	_check(frag_curios >= 3, "the Ruinas are a Fragmentos region: %d curios give them" % frag_curios)
 	_check(gs.start_mission(RUINAS) and int(gs.mission_difficulty.get("level", 0)) == 4, "a Ruinas expedition starts at region level 3")
 	gs.end_mission_abandon()
+	# P6-13a: the region being started sets who refuses, not the region picked in the hub.
+	gs.selected_mission_region_path = SOTANOS
+	gs.selected_difficulty_id = "aprendiz"
+	for h in gs.party:
+		h["resolve_level"] = 4
+	_check(not gs.start_mission(SOTANOS), "level-4 heroes refuse the Sótanos on Aprendiz")
+	_check(gs.start_mission(RUINAS), "…but go to the Ruinas on Aprendiz (its levels 3-5), even with the Sótanos picked")
+	gs.end_mission_abandon()
+	for h in gs.party:
+		h["resolve_level"] = 0
 
 	print("Saves")
 	var d: Dictionary = JSON.parse_string(JSON.stringify(gs.to_save_dict()))

@@ -2124,7 +2124,8 @@ func start_mission(region_path: String = "") -> bool:
 	var path: String = region_path if region_path != "" else selected_mission_region_path
 	if living_party_count() <= 0:
 		return false
-	if not party_refusals().is_empty():
+	# The region being started sets the level limits (P6-13a: was the selected region's).
+	if not party_refusals("", path).is_empty():
 		return false
 	var r: Dictionary = ExpeditionLoaderScript.load_region(path)
 	if r.is_empty():
@@ -2234,16 +2235,16 @@ func region_level(path: String = "") -> int:
 
 
 ## The expedition the hub would start: picked difficulty + selected region's level.
-func selected_expedition(diff_id: String = "") -> Dictionary:
-	return ResolveSystemScript.expedition(diff_id if diff_id != "" else selected_difficulty_id, region_level())
+func selected_expedition(diff_id: String = "", region_path: String = "") -> Dictionary:
+	return ResolveSystemScript.expedition(diff_id if diff_id != "" else selected_difficulty_id, region_level(region_path))
 
 
 ## Heroes in the party who refuse the selected expedition (too seasoned for it).
-func party_refusals(diff_id: String = "") -> Array:
+func party_refusals(diff_id: String = "", region_path: String = "") -> Array:
 	# Mano vuelta (DD Helping Hand): nobody refuses this week.
 	if TownEventsScript.removes_level_limits(active_event()):
 		return []
-	var diff: Dictionary = selected_expedition(diff_id)
+	var diff: Dictionary = selected_expedition(diff_id, region_path)
 	return party.filter(func(h): return h is Dictionary and not h.get("dead", false) and ResolveSystemScript.refuses(h, diff))
 
 
