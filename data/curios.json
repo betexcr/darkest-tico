@@ -2221,6 +2221,622 @@
           ]
         }
       ]
+    },
+    {
+      "id": "altar_de_obsidiana",
+      "name": "Altar de obsidiana",
+      "text": "Una losa de vidrio negro con canales tallados. Todavía está tibia.",
+      "choices": [
+        {
+          "label": "Buscar entre las ofrendas",
+          "outcomes": [
+            {
+              "weight": 45,
+              "text": "Entre la ceniza, un pedazo de piedra que brilla por dentro: un Fragmento Infernal.",
+              "fragmentos": 1
+            },
+            {
+              "weight": 30,
+              "text": "Monedas fundidas y pegadas a la piedra.",
+              "colones": [
+                120,
+                240
+              ]
+            },
+            {
+              "weight": 25,
+              "text": "El altar se enciende al tocarlo.",
+              "applies": {
+                "status": "quemado",
+                "chance": 1.0,
+                "turns": 3,
+                "value": 2
+              },
+              "stress_random": 8
+            }
+          ]
+        },
+        {
+          "label": "Romper el altar",
+          "outcomes": [
+            {
+              "weight": 60,
+              "text": "La losa se parte y el calor se va. Algo descansó.",
+              "stress_party": -8
+            },
+            {
+              "weight": 40,
+              "text": "Del altar roto salen los que lo cuidaban.",
+              "ambush": [
+                1,
+                2
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tubo_de_lava",
+      "name": "Tubo de lava",
+      "text": "Un túnel redondo que dejó la lava al enfriarse. Por el fondo sopla un aire caliente.",
+      "blind": [
+        {
+          "weight": 40,
+          "text": "El tubo sale a otra parte de las ruinas.",
+          "reveal_neighbors": true
+        },
+        {
+          "weight": 35,
+          "text": "Adentro, la herramienta de un minero que no salió.",
+          "random_equipment": true
+        },
+        {
+          "weight": 25,
+          "text": "El aire caliente se vuelve fuego.",
+          "damage_party": 2,
+          "applies": {
+            "status": "quemado",
+            "chance": 1.0,
+            "turns": 2,
+            "value": 2,
+            "party": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "fragua_abandonada",
+      "name": "Fragua abandonada",
+      "text": "Una fragua de piedra con el carbón todavía rojo. Al lado, un yunque partido.",
+      "choices": [
+        {
+          "label": "Avivar la fragua",
+          "outcomes": [
+            {
+              "weight": 55,
+              "text": "Afilan las herramientas al calor del volcán.",
+              "buff": {
+                "name": "Filo de fragua",
+                "fights": 2,
+                "party": true,
+                "mods": {
+                  "dmg_pct": 10
+                }
+              }
+            },
+            {
+              "weight": 45,
+              "text": "La fragua escupe brasas.",
+              "applies": {
+                "status": "quemado",
+                "chance": 1.0,
+                "turns": 3,
+                "value": 2
+              }
+            }
+          ]
+        },
+        {
+          "label": "Revisar debajo del yunque",
+          "outcomes": [
+            {
+              "weight": 50,
+              "text": "Una piedra rojiza que no se enfría nunca: un Fragmento Infernal.",
+              "fragmentos": 1
+            },
+            {
+              "weight": 50,
+              "text": "Solo escoria y una tenaza vieja.",
+              "colones": [
+                60,
+                120
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "laguna_acida",
+      "name": "Laguna ácida",
+      "text": "Una laguna turquesa y quieta, como la del Poás. Huele a huevo podrido.",
+      "choices": [
+        {
+          "label": "Llenar un frasco",
+          "outcomes": [
+            {
+              "weight": 60,
+              "text": "Agua del volcán: dicen que cura la piel.",
+              "add_item": {
+                "id": "sabila",
+                "qty": 1
+              }
+            },
+            {
+              "weight": 40,
+              "text": "El frasco se derrite en la mano.",
+              "damage_random": 4,
+              "applies": {
+                "status": "veneno",
+                "chance": 1.0,
+                "turns": 3,
+                "value": 2
+              }
+            }
+          ]
+        },
+        {
+          "label": "Bordearla",
+          "outcomes": [
+            {
+              "weight": 80,
+              "text": "La bordean sin respirar.",
+              "stress_party": 2
+            },
+            {
+              "weight": 20,
+              "text": "En la orilla, cosas que la laguna devolvió.",
+              "colones": [
+                100,
+                200
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nicho_de_ceniza",
+      "name": "Nicho de ceniza",
+      "text": "Un nicho en la pared con cenizas del Irazú del 63 guardadas como reliquia.",
+      "key_item": "agua_bendita",
+      "key_text": "Bendicen las cenizas.",
+      "key_outcomes": [
+        {
+          "weight": 80,
+          "text": "La ceniza se asienta. Abajo hay una reliquia de verdad.",
+          "reliquias": 1,
+          "stress_party": -6
+        },
+        {
+          "weight": 20,
+          "text": "La ceniza se levanta en remolino.",
+          "stress_party": 6
+        }
+      ],
+      "blind": [
+        {
+          "weight": 45,
+          "text": "Unas monedas viejas entre la ceniza.",
+          "colones": [
+            80,
+            160
+          ]
+        },
+        {
+          "weight": 35,
+          "text": "La ceniza se mete en los ojos de todos.",
+          "applies": {
+            "status": "salado",
+            "chance": 1.0,
+            "turns": 2,
+            "mods": {
+              "accuracy": -5
+            },
+            "party": true
+          }
+        },
+        {
+          "weight": 20,
+          "text": "Algo dormía en la ceniza.",
+          "ambush": [
+            1,
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "id": "estatua_fundida",
+      "name": "Estatua fundida",
+      "text": "Una estatua de bronce medio derretida, con la cara de un santo y las manos de otra cosa.",
+      "blind": [
+        {
+          "weight": 40,
+          "text": "Detrás de la estatua, un cofre que la lava no alcanzó.",
+          "random_equipment": true
+        },
+        {
+          "weight": 35,
+          "text": "La estatua tiene la cara de alguien de la cuadrilla.",
+          "stress_random": 12
+        },
+        {
+          "weight": 25,
+          "text": "El bronce todavía está líquido por dentro.",
+          "damage_random": 5,
+          "applies": {
+            "status": "quemado",
+            "chance": 1.0,
+            "turns": 3,
+            "value": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "campamento_del_vulcanologo",
+      "name": "Campamento del vulcanólogo",
+      "text": "Una carpa rota, un sismógrafo de tambor y una libreta llena de números.",
+      "choices": [
+        {
+          "label": "Leer la libreta",
+          "outcomes": [
+            {
+              "weight": 60,
+              "text": "La libreta tiene un mapa de las ruinas.",
+              "reveal_map": true
+            },
+            {
+              "weight": 40,
+              "text": "La última página dice: «no subir otra vez». Está fechada mañana.",
+              "stress_party": 8
+            }
+          ]
+        },
+        {
+          "label": "Buscar provisiones",
+          "outcomes": [
+            {
+              "weight": 70,
+              "text": "Latas de comida y un termo.",
+              "add_item": {
+                "id": "gallo_pinto",
+                "qty": 2
+              }
+            },
+            {
+              "weight": 30,
+              "text": "Vendas y un frasco sin etiqueta.",
+              "add_item": {
+                "id": "unguento_de_la_abuela",
+                "qty": 1
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fumarola",
+      "name": "Fumarola",
+      "text": "Una grieta que suelta vapor caliente a pulsos, como una respiración.",
+      "choices": [
+        {
+          "label": "Calentarse un rato",
+          "outcomes": [
+            {
+              "weight": 60,
+              "text": "El calor les quita el frío y el cansancio.",
+              "stress_party": -8,
+              "heal_party": 3
+            },
+            {
+              "weight": 40,
+              "text": "El vapor sube de golpe.",
+              "applies": {
+                "status": "quemado",
+                "chance": 1.0,
+                "turns": 2,
+                "value": 2,
+                "party": true
+              }
+            }
+          ]
+        },
+        {
+          "label": "Taparla con piedras",
+          "outcomes": [
+            {
+              "weight": 70,
+              "text": "El silbido se calla. Se oye otra vez el viento.",
+              "stress_party": -4
+            },
+            {
+              "weight": 30,
+              "text": "Revienta. Una piedra caliente sale volando.",
+              "damage_random": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mina_de_azufre",
+      "name": "Mina de azufre",
+      "text": "La boca de una mina vieja, toda amarilla. Adentro hay carretillos volcados.",
+      "blind": [
+        {
+          "weight": 40,
+          "text": "Azufre del bueno y unas monedas de los mineros.",
+          "colones": [
+            150,
+            280
+          ]
+        },
+        {
+          "weight": 35,
+          "text": "El gas los marea a todos.",
+          "applies": {
+            "status": "veneno",
+            "chance": 1.0,
+            "turns": 2,
+            "value": 2,
+            "party": true
+          }
+        },
+        {
+          "weight": 25,
+          "text": "Los mineros siguen adentro.",
+          "ambush": [
+            1,
+            2
+          ]
+        }
+      ]
+    },
+    {
+      "id": "piedra_que_late",
+      "name": "Piedra que late",
+      "text": "Una piedra roja del tamaño de un puño, enterrada en la ceniza. Late como un corazón.",
+      "choices": [
+        {
+          "label": "Llevársela",
+          "outcomes": [
+            {
+              "weight": 55,
+              "text": "Pesa más de lo que debería: un Fragmento Infernal.",
+              "fragmentos": 1,
+              "stress_random": 6
+            },
+            {
+              "weight": 45,
+              "text": "Quema la mano del que la toca.",
+              "damage_random": 4,
+              "applies": {
+                "status": "quemado",
+                "chance": 1.0,
+                "turns": 3,
+                "value": 2
+              }
+            }
+          ]
+        },
+        {
+          "label": "Dejarla latir",
+          "outcomes": [
+            {
+              "weight": 70,
+              "text": "Siguen de largo. Atrás, la piedra late más fuerte.",
+              "stress_party": 3
+            },
+            {
+              "weight": 30,
+              "text": "Al alejarse, la piedra se calla. Un alivio raro.",
+              "stress_party": -4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cruz_del_mirador",
+      "name": "Cruz del mirador",
+      "text": "Una cruz de hierro en el borde del cráter, llena de cintas y promesas.",
+      "choices": [
+        {
+          "label": "Rezar",
+          "outcomes": [
+            {
+              "weight": 70,
+              "text": "Desde aquí se ve todo el valle. Respiran.",
+              "stress_party": -10
+            },
+            {
+              "weight": 30,
+              "text": "El viento se lleva el rezo hacia adentro del cráter.",
+              "stress_party": 4
+            }
+          ]
+        },
+        {
+          "label": "Amarrar una cinta",
+          "outcomes": [
+            {
+              "weight": 80,
+              "text": "Una promesa más. Se sienten acompañados.",
+              "buff": {
+                "name": "Promesa al volcán",
+                "fights": 2,
+                "party": true,
+                "mods": {
+                  "stress_pct": -10
+                }
+              }
+            },
+            {
+              "weight": 20,
+              "text": "La cinta se quema sola.",
+              "stress_random": 8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "carreton_de_escoria",
+      "name": "Carretón de escoria",
+      "text": "Un carretón lleno de escoria de la fragua, todavía humeando.",
+      "blind": [
+        {
+          "weight": 45,
+          "text": "Entre la escoria, herramientas que se pueden usar.",
+          "random_equipment": true
+        },
+        {
+          "weight": 35,
+          "text": "La escoria está hirviendo.",
+          "damage_random": 4,
+          "applies": {
+            "status": "quemado",
+            "chance": 1.0,
+            "turns": 3,
+            "value": 2
+          }
+        },
+        {
+          "weight": 20,
+          "text": "Debajo hay un frasco de agua de pipa.",
+          "add_item": {
+            "id": "agua_pipa",
+            "qty": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "capilla_del_volcan",
+      "name": "Capilla del volcán",
+      "text": "Una capillita de piedra que la lava rodeó sin tocar. Adentro hay una vela prendida.",
+      "choices": [
+        {
+          "label": "Dejar una ofrenda",
+          "outcomes": [
+            {
+              "weight": 70,
+              "text": "La vela crece. Los que entraron salen más tranquilos.",
+              "stress_party": -12,
+              "light": 15
+            },
+            {
+              "weight": 30,
+              "text": "La vela se apaga.",
+              "light": -15,
+              "stress_party": 4
+            }
+          ]
+        },
+        {
+          "label": "Llevarse la vela",
+          "outcomes": [
+            {
+              "weight": 60,
+              "text": "Alumbra más que cualquier candela.",
+              "light": 25
+            },
+            {
+              "weight": 40,
+              "text": "La capilla se enoja.",
+              "ambush": [
+                1,
+                1
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "huesos_en_la_ceniza",
+      "name": "Huesos en la ceniza",
+      "text": "Huesos de res y de gente, blanqueados por el calor, en un círculo perfecto.",
+      "blind": [
+        {
+          "weight": 40,
+          "text": "Entre los huesos, la medalla de alguien.",
+          "add_item": {
+            "id": "escapulario",
+            "qty": 1
+          }
+        },
+        {
+          "weight": 40,
+          "text": "El círculo se ve distinto desde adentro.",
+          "stress_party": 10
+        },
+        {
+          "weight": 20,
+          "text": "Los huesos se levantan.",
+          "ambush": [
+            1,
+            2
+          ]
+        }
+      ]
+    },
+    {
+      "id": "grieta_incandescente",
+      "name": "Grieta incandescente",
+      "text": "Una grieta en el piso que brilla rojo. Del otro lado hay algo que refleja la luz.",
+      "choices": [
+        {
+          "label": "Saltarla",
+          "outcomes": [
+            {
+              "weight": 55,
+              "text": "Del otro lado, una piedra del infierno: un Fragmento Infernal.",
+              "fragmentos": 1
+            },
+            {
+              "weight": 45,
+              "text": "No calcularon bien.",
+              "damage_random": 6,
+              "applies": {
+                "status": "quemado",
+                "chance": 1.0,
+                "turns": 3,
+                "value": 2
+              }
+            }
+          ]
+        },
+        {
+          "label": "Echar tierra",
+          "outcomes": [
+            {
+              "weight": 70,
+              "text": "La grieta se apaga un poco. Pasan con cuidado.",
+              "light": 5
+            },
+            {
+              "weight": 30,
+              "text": "La tierra se hunde y la grieta escupe una chispa.",
+              "damage_random": 3
+            }
+          ]
+        }
+      ]
     }
   ]
 }

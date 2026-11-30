@@ -725,8 +725,13 @@ func _check_phases(enemy: Dictionary) -> void:
 		for ap in _applies_list(ph.get("self_applies", null)):
 			_try_apply(enemy, ap, false, "  ")
 		if int(ph.get("prot", 0)) != 0:
-			enemy["prot"] = int(enemy.get("prot", 0)) + int(ph["prot"])
-			_log("  %s se endurece: +%d%% protección." % [enemy.get("name", "?"), int(ph["prot"])], "dd8844")
+			# P6-13a: a negative `prot` takes armor off (El Herrero's plates crack when he overheats).
+			var before: int = int(enemy.get("prot", 0))
+			enemy["prot"] = maxi(0, before + int(ph["prot"]))
+			if int(ph["prot"]) > 0:
+				_log("  %s se endurece: +%d%% protección." % [enemy.get("name", "?"), int(ph["prot"])], "dd8844")
+			else:
+				_log("  %s pierde %d%% de protección." % [enemy.get("name", "?"), before - int(enemy["prot"])], "dd8844")
 		if ph.get("clones", null) is Dictionary:
 			_spawn_clones(enemy, ph["clones"])
 

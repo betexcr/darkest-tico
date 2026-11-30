@@ -9,6 +9,7 @@ const SOTANOS := "res://data/regions/sotanos.json"
 const BOSQUE := "res://data/regions/bosque.json"
 const CANAVERALES := "res://data/regions/canaverales.json"
 const PUEBLO := "res://data/regions/pueblo_fantasma.json"
+const RUINAS := "res://data/regions/ruinas_volcanicas.json"
 
 var _fail: int = 0
 
@@ -141,6 +142,38 @@ func _run() -> void:
 	_check(only_pf and boss_pf, "20 Pueblo Fantasma maps hold only its enemies and events, with La Campanera in the boss room")
 	_check((pgen["curios"] as Array).size() + (pgen["traps"] as Array).size() >= 20 and (pgen["enemy_pool"] as Array).size() >= 8, "the Pueblo Fantasma has >= 20 events and >= 8 regular enemies")
 	_check(gs.start_mission(PUEBLO) and int(gs.mission_difficulty.get("level", 0)) == 3, "a Pueblo Fantasma expedition starts at region level 2")
+	gs.end_mission_abandon()
+
+	print("Ruinas Volcánicas on the generator (P6-13a)")
+	var rv_row: Dictionary = RegionProgressScript.entry_by_id("ruinas_volcanicas")
+	_check(not rv_row.is_empty() and not RegionProgressScript.is_unlocked(rv_row, {"bosque": {"campeon": 1}})
+		and RegionProgressScript.is_unlocked(rv_row, {"pueblo_fantasma": {"aprendiz": 1}}),
+		"the Ruinas open once the Pueblo Fantasma is beaten")
+	var rgen: Dictionary = gs.ExpeditionLoaderScript.load_region(RUINAS)["generator"]
+	var rallowed: Array = rgen["enemy_pool"] + rgen["elite_pool"] + [rgen["boss_enemy_id"]] + rgen.get("boss_escort", [])
+	for sq in rgen["squads"]:
+		rallowed += sq
+	var only_rv: bool = true
+	var boss_rv: bool = true
+	for seed in 20:
+		var m: Dictionary = gs.MapGeneratorScript.generate(gs.ExpeditionLoaderScript.load_region(RUINAS), seed)
+		for nd in m["nodes"]:
+			for id in nd.get("enemy_ids", [nd.get("enemy_id", "")] if nd.has("enemy_id") else []):
+				only_rv = only_rv and rallowed.has(id)
+			if bool(nd.get("is_boss", false)):
+				boss_rv = boss_rv and str(nd.get("enemy_id", "")) == "herrero_del_crater"
+			if nd.has("curio_id"):
+				only_rv = only_rv and (rgen["curios"] as Array).has(nd["curio_id"])
+			if nd.has("trap_id"):
+				only_rv = only_rv and (rgen["traps"] as Array).has(nd["trap_id"])
+	_check(only_rv and boss_rv, "20 Ruinas maps hold only their enemies and events, with El Herrero in the boss room")
+	_check((rgen["curios"] as Array).size() + (rgen["traps"] as Array).size() >= 20 and (rgen["enemy_pool"] as Array).size() >= 8, "the Ruinas have >= 20 events and >= 8 regular enemies")
+	var frag_curios: int = 0
+	for cid in rgen["curios"]:
+		if JSON.stringify(gs.get_curio(str(cid))).contains("\"fragmentos\""):
+			frag_curios += 1
+	_check(frag_curios >= 3, "the Ruinas are a Fragmentos region: %d curios give them" % frag_curios)
+	_check(gs.start_mission(RUINAS) and int(gs.mission_difficulty.get("level", 0)) == 4, "a Ruinas expedition starts at region level 3")
 	gs.end_mission_abandon()
 
 	print("Saves")

@@ -4652,6 +4652,1230 @@
           "chance": 0.2
         }
       ]
+    },
+    "diablillo_del_crater": {
+      "id": "diablillo_del_crater",
+      "name": "Diablillos del cráter",
+      "family": "infernales",
+      "ranks": [
+        2,
+        3
+      ],
+      "pack": 2,
+      "hp_max": 16,
+      "speed": 8,
+      "dodge": 12,
+      "accuracy": 9,
+      "skills": [
+        {
+          "id": "chispazo",
+          "name": "Chispazo",
+          "basic": true,
+          "type": "magical",
+          "damage": [
+            2,
+            5
+          ],
+          "accuracy": 0,
+          "stress": 2,
+          "target": "single",
+          "target_ranks": [
+            1,
+            2,
+            3
+          ],
+          "weight": 50,
+          "element": "fuego",
+          "applies": {
+            "status": "quemado",
+            "chance": 0.35,
+            "turns": 3,
+            "value": 1
+          },
+          "description": "Escupen una chispa del cráter."
+        },
+        {
+          "id": "risa_de_azufre",
+          "name": "Risa de azufre",
+          "type": "magical",
+          "damage": [
+            1,
+            2
+          ],
+          "accuracy": 0,
+          "stress": 4,
+          "target": "party",
+          "weight": 20,
+          "element": "fuego",
+          "applies": {
+            "status": "salado",
+            "chance": 0.4,
+            "turns": 2,
+            "mods": {
+              "accuracy": -5
+            }
+          },
+          "description": "Se ríen entre el humo amarillo: el olor no deja ver bien."
+        }
+      ],
+      "elements": {
+        "fuego": 0.25,
+        "agua": 1.5,
+        "hielo": 1.5,
+        "sagrado": 1.5
+      },
+      "status_resist": {
+        "aturdido": 20,
+        "veneno": 60,
+        "sangrado": 40,
+        "quemado": 100,
+        "salado": 20,
+        "movimiento": 20
+      },
+      "drops": [
+        {
+          "item": "sabila",
+          "chance": 0.07
+        },
+        {
+          "item": "caja_de_fosforos",
+          "chance": 0.05
+        },
+        {
+          "item": "pulsera_de_azabache",
+          "chance": 0.03
+        }
+      ]
+    },
+    "minero_del_azufre": {
+      "id": "minero_del_azufre",
+      "name": "Minero del azufre",
+      "family": "penados",
+      "ranks": [
+        1,
+        2
+      ],
+      "hp_max": 42,
+      "speed": 4,
+      "dodge": 4,
+      "accuracy": 8,
+      "prot": 15,
+      "skills": [
+        {
+          "id": "picazo",
+          "name": "Picazo",
+          "basic": true,
+          "type": "physical",
+          "damage": [
+            6,
+            10
+          ],
+          "accuracy": 0,
+          "stress": 2,
+          "target": "single",
+          "target_ranks": [
+            1,
+            2
+          ],
+          "weight": 50,
+          "description": "El pico de la mina de azufre del Poás, todavía amarillo."
+        },
+        {
+          "id": "gases_del_poas",
+          "name": "Gases del Poás",
+          "type": "magical",
+          "damage": [
+            1,
+            3
+          ],
+          "accuracy": 0,
+          "stress": 4,
+          "target": "party",
+          "weight": 25,
+          "element": "tierra",
+          "applies": {
+            "status": "veneno",
+            "chance": 0.4,
+            "turns": 3,
+            "value": 2
+          },
+          "description": "Abre una grieta y sale el gas de la laguna ácida."
+        }
+      ],
+      "elements": {
+        "agua": 1.25,
+        "sagrado": 1.25,
+        "tierra": 0.5,
+        "fuego": 0.75
+      },
+      "status_resist": {
+        "aturdido": 50,
+        "veneno": 80,
+        "sangrado": 40,
+        "quemado": 50,
+        "salado": 30,
+        "movimiento": 60
+      },
+      "drops": [
+        {
+          "item": "pico_de_abangares",
+          "chance": 0.05
+        },
+        {
+          "item": "botas_de_hule",
+          "chance": 0.07
+        },
+        {
+          "item": "agua_pipa",
+          "chance": 0.08
+        }
+      ]
+    },
+    "zopilote_de_ceniza": {
+      "id": "zopilote_de_ceniza",
+      "name": "Zopilotes de ceniza",
+      "family": "bestias",
+      "ranks": [
+        3,
+        4
+      ],
+      "pack": 2,
+      "hp_max": 17,
+      "speed": 7,
+      "dodge": 10,
+      "accuracy": 8,
+      "skills": [
+        {
+          "id": "picotazo_de_ceniza",
+          "name": "Picotazo de ceniza",
+          "basic": true,
+          "type": "physical",
+          "damage": [
+            3,
+            6
+          ],
+          "accuracy": 0,
+          "stress": 2,
+          "target": "single",
+          "target_ranks": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "weight": 50,
+          "applies": {
+            "status": "sangrado",
+            "chance": 0.3,
+            "turns": 2,
+            "value": 2
+          },
+          "description": "Bajan en círculos sobre los que no se mueven."
+        },
+        {
+          "id": "lluvia_de_ceniza",
+          "name": "Lluvia de ceniza",
+          "type": "physical",
+          "damage": [
+            1,
+            2
+          ],
+          "accuracy": 0,
+          "stress": 3,
+          "target": "party",
+          "weight": 20,
+          "applies": {
+            "status": "salado",
+            "chance": 0.45,
+            "turns": 2,
+            "mods": {
+              "accuracy": -6
+            }
+          },
+          "description": "Sacuden las alas y cae la ceniza del Irazú como en el 63."
+        }
+      ],
+      "elements": {
+        "rayo": 1.5,
+        "hielo": 1.25,
+        "viento": 0.5,
+        "fuego": 0.75
+      },
+      "status_resist": {
+        "aturdido": 20,
+        "veneno": 50,
+        "sangrado": 30,
+        "quemado": 40,
+        "salado": 20,
+        "movimiento": 20
+      },
+      "drops": [
+        {
+          "item": "sombrero_de_lona",
+          "chance": 0.06
+        },
+        {
+          "item": "agua_dulce",
+          "chance": 0.06
+        },
+        {
+          "item": "chaqueta_de_chirripo",
+          "chance": 0.03
+        }
+      ]
+    },
+    "guardian_de_obsidiana": {
+      "id": "guardian_de_obsidiana",
+      "name": "Guardián de obsidiana",
+      "family": "infernales",
+      "ranks": [
+        1,
+        2
+      ],
+      "hp_max": 40,
+      "speed": 3,
+      "dodge": 2,
+      "accuracy": 8,
+      "prot": 30,
+      "skills": [
+        {
+          "id": "puno_de_vidrio_negro",
+          "name": "Puño de vidrio negro",
+          "basic": true,
+          "type": "physical",
+          "damage": [
+            5,
+            8
+          ],
+          "accuracy": 0,
+          "stress": 2,
+          "target": "single",
+          "target_ranks": [
+            1,
+            2
+          ],
+          "weight": 50,
+          "description": "Un puño de vidrio volcánico, frío por fuera."
+        },
+        {
+          "id": "esquirlas_de_obsidiana",
+          "name": "Esquirlas de obsidiana",
+          "type": "physical",
+          "damage": [
+            7,
+            11
+          ],
+          "accuracy": -5,
+          "stress": 3,
+          "target": "single",
+          "target_ranks": [
+            1,
+            2,
+            3
+          ],
+          "weight": 25,
+          "applies": {
+            "status": "sangrado",
+            "chance": 0.5,
+            "turns": 3,
+            "value": 2
+          },
+          "description": "Se rompe un pedazo del brazo y lo tira como navaja."
+        }
+      ],
+      "elements": {
+        "fuego": 0.25,
+        "agua": 1.5,
+        "hielo": 1.5,
+        "rayo": 1.25,
+        "tierra": 0.75
+      },
+      "status_resist": {
+        "aturdido": 60,
+        "veneno": 100,
+        "sangrado": 100,
+        "quemado": 100,
+        "salado": 30,
+        "movimiento": 70
+      },
+      "drops": [
+        {
+          "item": "cuchillo_del_irazu",
+          "chance": 0.06
+        },
+        {
+          "item": "pulsera_de_azabache",
+          "chance": 0.07
+        },
+        {
+          "item": "coraza_de_comal",
+          "chance": 0.04
+        }
+      ]
+    },
+    "salamandra_del_arenal": {
+      "id": "salamandra_del_arenal",
+      "name": "Salamandra del Arenal",
+      "family": "bestias",
+      "ranks": [
+        2,
+        3
+      ],
+      "hp_max": 30,
+      "speed": 6,
+      "dodge": 8,
+      "accuracy": 9,
+      "skills": [
+        {
+          "id": "mordida_de_brasa",
+          "name": "Mordida de brasa",
+          "basic": true,
+          "type": "physical",
+          "damage": [
+            3,
+            6
+          ],
+          "accuracy": 0,
+          "stress": 2,
+          "target": "single",
+          "target_ranks": [
+            1,
+            2,
+            3
+          ],
+          "weight": 50,
+          "applies": {
+            "status": "quemado",
+            "chance": 0.35,
+            "turns": 3,
+            "value": 2
+          },
+          "description": "Una mordida con la boca al rojo vivo."
+        },
+        {
+          "id": "escupitajo_de_lava",
+          "name": "Escupitajo de lava",
+          "type": "magical",
+          "damage": [
+            6,
+            10
+          ],
+          "accuracy": 0,
+          "stress": 3,
+          "target": "single",
+          "target_ranks": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "weight": 25,
+          "element": "fuego",
+          "applies": {
+            "status": "quemado",
+            "chance": 0.6,
+            "turns": 3,
+            "value": 3
+          },
+          "description": "Escupe lava del Arenal: quema hondo."
+        }
+      ],
+      "elements": {
+        "fuego": 0.25,
+        "agua": 1.5,
+        "hielo": 1.5
+      },
+      "status_resist": {
+        "aturdido": 30,
+        "veneno": 50,
+        "sangrado": 30,
+        "quemado": 100,
+        "salado": 30,
+        "movimiento": 40
+      },
+      "drops": [
+        {
+          "item": "sabila",
+          "chance": 0.08
+        },
+        {
+          "item": "collar_de_lagarto",
+          "chance": 0.05
+        },
+        {
+          "item": "guantes_de_vaquero",
+          "chance": 0.06
+        }
+      ]
+    },
+    "sacerdote_de_la_lava": {
+      "id": "sacerdote_de_la_lava",
+      "name": "Sacerdote de la lava",
+      "family": "culto",
+      "ranks": [
+        3,
+        4
+      ],
+      "hp_max": 30,
+      "speed": 6,
+      "dodge": 7,
+      "accuracy": 9,
+      "skills": [
+        {
+          "id": "navaja_de_obsidiana",
+          "name": "Navaja de obsidiana",
+          "basic": true,
+          "type": "physical",
+          "damage": [
+            3,
+            6
+          ],
+          "accuracy": 0,
+          "stress": 2,
+          "target": "single",
+          "target_ranks": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "weight": 50,
+          "description": "Una navaja de vidrio negro, de las del altar."
+        },
+        {
+          "id": "sangre_al_volcan",
+          "name": "Sangre al volcán",
+          "type": "magical",
+          "damage": [
+            4,
+            7
+          ],
+          "accuracy": 0,
+          "stress": 4,
+          "target": "single",
+          "target_ranks": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "weight": 25,
+          "element": "fuego",
+          "applies": {
+            "status": "quemado",
+            "chance": 0.5,
+            "turns": 3,
+            "value": 2
+          },
+          "description": "Le pide al volcán la sangre de uno: el volcán contesta."
+        },
+        {
+          "id": "ofrenda_al_crater",
+          "name": "Ofrenda al cráter",
+          "type": "magical",
+          "target": "allies",
+          "ally_ranks": [
+            1,
+            2
+          ],
+          "weight": 20,
+          "applies": {
+            "status": "chiva",
+            "chance": 1.0,
+            "turns": 3,
+            "mods": {
+              "dmg_pct": 15
+            }
+          },
+          "description": "Tira una ofrenda al cráter: los de adelante pegan con el calor de abajo."
+        }
+      ],
+      "elements": {
+        "sagrado": 1.5,
+        "agua": 1.25,
+        "fuego": 0.5
+      },
+      "status_resist": {
+        "aturdido": 30,
+        "veneno": 50,
+        "sangrado": 40,
+        "quemado": 60,
+        "salado": 40,
+        "movimiento": 30
+      },
+      "drops": [
+        {
+          "item": "cuchilla_del_rincon",
+          "chance": 0.04
+        },
+        {
+          "item": "manto_de_cofradia",
+          "chance": 0.06
+        },
+        {
+          "item": "unguento_de_la_abuela",
+          "chance": 0.07
+        }
+      ]
+    },
+    "fuellero_del_herrero": {
+      "id": "fuellero_del_herrero",
+      "name": "Fuellero del Herrero",
+      "family": "penados",
+      "ranks": [
+        2,
+        3
+      ],
+      "hp_max": 34,
+      "speed": 5,
+      "dodge": 5,
+      "accuracy": 8,
+      "prot": 10,
+      "skills": [
+        {
+          "id": "tenazazo",
+          "name": "Tenazazo",
+          "basic": true,
+          "type": "physical",
+          "damage": [
+            4,
+            7
+          ],
+          "accuracy": 0,
+          "stress": 2,
+          "target": "single",
+          "target_ranks": [
+            1,
+            2,
+            3
+          ],
+          "weight": 50,
+          "description": "Las tenazas de la fragua, con un carbón todavía prendido."
+        },
+        {
+          "id": "soplo_del_fuelle",
+          "name": "Soplo del fuelle",
+          "type": "magical",
+          "damage": [
+            2,
+            4
+          ],
+          "accuracy": 0,
+          "stress": 3,
+          "target": "party",
+          "weight": 20,
+          "element": "fuego",
+          "applies": {
+            "status": "quemado",
+            "chance": 0.35,
+            "turns": 2,
+            "value": 2
+          },
+          "description": "Le da al fuelle de cuero: sale un soplo de brasas."
+        }
+      ],
+      "elements": {
+        "agua": 1.5,
+        "hielo": 1.25,
+        "fuego": 0.5
+      },
+      "status_resist": {
+        "aturdido": 40,
+        "veneno": 50,
+        "sangrado": 40,
+        "quemado": 70,
+        "salado": 30,
+        "movimiento": 40
+      },
+      "drops": [
+        {
+          "item": "delantal_de_herreria",
+          "chance": 0.07
+        },
+        {
+          "item": "tizon_de_fogon",
+          "chance": 0.05
+        },
+        {
+          "item": "balde_agua_de_pila",
+          "chance": 0.07
+        }
+      ]
+    },
+    "penitente_del_irazu": {
+      "id": "penitente_del_irazu",
+      "name": "Penitente del Irazú",
+      "family": "penados",
+      "ranks": [
+        1,
+        2
+      ],
+      "hp_max": 36,
+      "speed": 4,
+      "dodge": 4,
+      "accuracy": 8,
+      "prot": 10,
+      "skills": [
+        {
+          "id": "golpe_de_cilicio",
+          "name": "Golpe de cilicio",
+          "basic": true,
+          "type": "physical",
+          "damage": [
+            5,
+            8
+          ],
+          "accuracy": 0,
+          "stress": 3,
+          "target": "single",
+          "target_ranks": [
+            1,
+            2
+          ],
+          "weight": 50,
+          "description": "Subió al volcán a pagar una promesa y se quedó."
+        },
+        {
+          "id": "ceniza_en_los_ojos",
+          "name": "Ceniza en los ojos",
+          "type": "magical",
+          "damage": [
+            2,
+            4
+          ],
+          "accuracy": 0,
+          "stress": 4,
+          "target": "single",
+          "target_ranks": [
+            1,
+            2,
+            3
+          ],
+          "weight": 25,
+          "element": "tierra",
+          "applies": {
+            "status": "aturdido",
+            "chance": 0.4,
+            "turns": 1
+          },
+          "description": "Le tira un puño de ceniza del 63 a la cara."
+        }
+      ],
+      "elements": {
+        "sagrado": 1.25,
+        "agua": 1.25,
+        "tierra": 0.5
+      },
+      "status_resist": {
+        "aturdido": 50,
+        "veneno": 60,
+        "sangrado": 50,
+        "quemado": 60,
+        "salado": 40,
+        "movimiento": 50
+      },
+      "drops": [
+        {
+          "item": "bordon_de_peregrino",
+          "chance": 0.05
+        },
+        {
+          "item": "escapulario",
+          "chance": 0.06
+        },
+        {
+          "item": "agua_bendita",
+          "chance": 0.08
+        }
+      ]
+    },
+    "toro_de_magma": {
+      "id": "toro_de_magma",
+      "name": "Toro de magma",
+      "family": "bestias",
+      "size": 2,
+      "ranks": [
+        1,
+        2
+      ],
+      "hp_max": 84,
+      "speed": 5,
+      "dodge": 3,
+      "accuracy": 8,
+      "prot": 25,
+      "skills": [
+        {
+          "id": "cornada_ardiente",
+          "name": "Cornada ardiente",
+          "basic": true,
+          "type": "physical",
+          "damage": [
+            7,
+            11
+          ],
+          "accuracy": 0,
+          "stress": 4,
+          "target": "single",
+          "target_ranks": [
+            1,
+            2
+          ],
+          "weight": 50,
+          "applies": {
+            "status": "quemado",
+            "chance": 0.4,
+            "turns": 3,
+            "value": 2
+          },
+          "description": "Los cuernos al rojo vivo."
+        },
+        {
+          "id": "embestida_de_lava",
+          "name": "Embestida de lava",
+          "type": "physical",
+          "damage": [
+            9,
+            13
+          ],
+          "accuracy": 0,
+          "stress": 4,
+          "target": "single",
+          "target_ranks": [
+            1
+          ],
+          "weight": 20,
+          "move_target": 2,
+          "description": "Arranca y se lleva al de adelante hasta el fondo de la cuadrilla."
+        },
+        {
+          "id": "bufido_de_vapor",
+          "name": "Bufido de vapor",
+          "type": "magical",
+          "damage": [
+            2,
+            4
+          ],
+          "accuracy": 0,
+          "stress": 4,
+          "target": "party",
+          "weight": 20,
+          "element": "fuego",
+          "applies": {
+            "status": "quemado",
+            "chance": 0.3,
+            "turns": 2,
+            "value": 2
+          },
+          "description": "Bufa vapor hirviendo por las narices."
+        }
+      ],
+      "elements": {
+        "fuego": 0.25,
+        "agua": 1.5,
+        "hielo": 1.5
+      },
+      "status_resist": {
+        "aturdido": 70,
+        "veneno": 80,
+        "sangrado": 60,
+        "quemado": 100,
+        "salado": 30,
+        "movimiento": 80
+      },
+      "drops": [
+        {
+          "item": "coraza_de_cuero_de_res",
+          "chance": 0.12
+        },
+        {
+          "item": "ojo_de_buey",
+          "chance": 0.1
+        },
+        {
+          "item": "uniforme_de_bombero",
+          "chance": 0.1
+        }
+      ]
+    },
+    "boticario_del_azufre": {
+      "id": "boticario_del_azufre",
+      "name": "Boticario del azufre",
+      "family": "culto",
+      "ranks": [
+        3,
+        4
+      ],
+      "hp_max": 52,
+      "speed": 6,
+      "dodge": 7,
+      "accuracy": 10,
+      "crit": 7,
+      "skills": [
+        {
+          "id": "frasco_hirviendo",
+          "name": "Frasco hirviendo",
+          "basic": true,
+          "type": "magical",
+          "damage": [
+            4,
+            7
+          ],
+          "accuracy": 0,
+          "stress": 3,
+          "target": "single",
+          "target_ranks": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "weight": 50,
+          "element": "fuego",
+          "applies": {
+            "status": "quemado",
+            "chance": 0.4,
+            "turns": 3,
+            "value": 2
+          },
+          "description": "Un frasco de botica lleno de algo que hierve."
+        },
+        {
+          "id": "vapores_de_azufre",
+          "name": "Vapores de azufre",
+          "type": "magical",
+          "damage": [
+            2,
+            4
+          ],
+          "accuracy": 0,
+          "stress": 5,
+          "target": "party",
+          "weight": 25,
+          "element": "tierra",
+          "applies": {
+            "status": "veneno",
+            "chance": 0.45,
+            "turns": 3,
+            "value": 2
+          },
+          "description": "Destapa la botella grande: azufre del Poás."
+        },
+        {
+          "id": "elixir_del_crater",
+          "name": "Elixir del cráter",
+          "type": "magical",
+          "target": "allies",
+          "ally_ranks": [
+            1,
+            2,
+            3
+          ],
+          "weight": 15,
+          "applies": {
+            "status": "chiva",
+            "chance": 1.0,
+            "turns": 3,
+            "mods": {
+              "dmg_pct": 20
+            }
+          },
+          "description": "Reparte tragos de un elixir que quema por dentro."
+        }
+      ],
+      "elements": {
+        "agua": 1.5,
+        "sagrado": 1.25,
+        "fuego": 0.5,
+        "tierra": 0.75
+      },
+      "status_resist": {
+        "aturdido": 40,
+        "veneno": 100,
+        "sangrado": 60,
+        "quemado": 80,
+        "salado": 40,
+        "movimiento": 40
+      },
+      "drops": [
+        {
+          "item": "bata_del_san_juan",
+          "chance": 0.12
+        },
+        {
+          "item": "agua_de_la_negrita",
+          "chance": 0.1
+        },
+        {
+          "item": "termo_de_cafe",
+          "chance": 0.1
+        }
+      ]
+    },
+    "coloso_de_basalto": {
+      "id": "coloso_de_basalto",
+      "name": "Coloso de basalto",
+      "family": "infernales",
+      "ranks": [
+        1,
+        2
+      ],
+      "hp_max": 70,
+      "speed": 2,
+      "dodge": 1,
+      "accuracy": 8,
+      "prot": 35,
+      "phases": [
+        {
+          "at_hp_pct": 50,
+          "text": "Al coloso se le abren grietas y por dentro brilla la lava.",
+          "prot": -20,
+          "self_applies": {
+            "status": "chiva",
+            "chance": 1.0,
+            "turns": 99,
+            "mods": {
+              "dmg_pct": 15
+            }
+          }
+        }
+      ],
+      "skills": [
+        {
+          "id": "mazazo_de_basalto",
+          "name": "Mazazo de basalto",
+          "basic": true,
+          "type": "physical",
+          "damage": [
+            8,
+            12
+          ],
+          "accuracy": 0,
+          "stress": 4,
+          "target": "single",
+          "target_ranks": [
+            1,
+            2
+          ],
+          "weight": 50,
+          "description": "Un brazo de piedra negra del tamaño de un poste."
+        },
+        {
+          "id": "temblor_de_tierra",
+          "name": "Temblor de tierra",
+          "type": "physical",
+          "damage": [
+            2,
+            4
+          ],
+          "accuracy": 0,
+          "stress": 4,
+          "target": "party",
+          "weight": 25,
+          "applies": {
+            "status": "aturdido",
+            "chance": 0.25,
+            "turns": 1
+          },
+          "description": "Pisa fuerte: tiembla como en Cartago."
+        }
+      ],
+      "elements": {
+        "agua": 1.5,
+        "hielo": 1.25,
+        "rayo": 1.25,
+        "fuego": 0.25,
+        "tierra": 0.5
+      },
+      "status_resist": {
+        "aturdido": 80,
+        "veneno": 100,
+        "sangrado": 100,
+        "quemado": 100,
+        "salado": 30,
+        "movimiento": 90
+      },
+      "drops": [
+        {
+          "item": "peto_de_adobe",
+          "chance": 0.12
+        },
+        {
+          "item": "mazo_de_trapiche",
+          "chance": 0.1
+        },
+        {
+          "item": "cota_de_cadenas",
+          "chance": 0.08
+        }
+      ]
+    },
+    "herrero_del_crater": {
+      "id": "herrero_del_crater",
+      "name": "El Herrero del Cráter",
+      "family": "infernales",
+      "ranks": [
+        1,
+        2
+      ],
+      "hp_max": 78,
+      "speed": 4,
+      "dodge": 3,
+      "accuracy": 10,
+      "crit": 8,
+      "prot": 35,
+      "cycle": {
+        "skill": "detonacion_de_la_fragua",
+        "every": 4
+      },
+      "phases": [
+        {
+          "at_hp_pct": 66,
+          "text": "Las placas de la armadura se ponen al rojo vivo y se le caen a pedazos.",
+          "prot": -15
+        },
+        {
+          "at_hp_pct": 33,
+          "text": "El Herrero se recalienta del todo: la armadura se le funde encima y pega con todo.",
+          "prot": -15,
+          "self_applies": {
+            "status": "chiva",
+            "chance": 1.0,
+            "turns": 99,
+            "mods": {
+              "dmg_pct": 20
+            }
+          }
+        }
+      ],
+      "tiers": {
+        "veterano": {
+          "text": "El yunque está más caliente: las chispas queman más hondo.",
+          "prot": 5
+        },
+        "campeon": {
+          "text": "Ya no forja herramientas: forja el fin de la cuadrilla.",
+          "replace_skills": {
+            "chispas_del_yunque": {
+              "id": "lluvia_de_escoria",
+              "name": "Lluvia de escoria",
+              "type": "magical",
+              "damage": [
+                3,
+                5
+              ],
+              "accuracy": 0,
+              "stress": 3,
+              "target": "party",
+              "weight": 25,
+              "element": "fuego",
+              "applies": {
+                "status": "quemado",
+                "chance": 0.35,
+                "turns": 3,
+                "value": 2
+              },
+              "description": "Golpea el yunque y llueve escoria encendida sobre todos."
+            }
+          }
+        }
+      },
+      "skills": [
+        {
+          "id": "martillazo_de_yunque",
+          "name": "Martillazo de yunque",
+          "basic": true,
+          "type": "physical",
+          "damage": [
+            8,
+            12
+          ],
+          "accuracy": 0,
+          "stress": 4,
+          "target": "single",
+          "target_ranks": [
+            1,
+            2
+          ],
+          "weight": 50,
+          "description": "El martillo de la fragua del volcán."
+        },
+        {
+          "id": "chispas_del_yunque",
+          "name": "Chispas del yunque",
+          "type": "magical",
+          "damage": [
+            3,
+            6
+          ],
+          "accuracy": 0,
+          "stress": 3,
+          "target": "single",
+          "target_ranks": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "weight": 25,
+          "element": "fuego",
+          "applies": {
+            "status": "quemado",
+            "chance": 0.5,
+            "turns": 3,
+            "value": 2
+          },
+          "description": "Las chispas del yunque saltan hasta el fondo de la cuadrilla."
+        },
+        {
+          "id": "detonacion_de_la_fragua",
+          "name": "Detonación de la fragua",
+          "type": "magical",
+          "damage": [
+            4,
+            7
+          ],
+          "accuracy": 0,
+          "stress": 5,
+          "target": "party",
+          "weight": 10,
+          "element": "fuego",
+          "applies": {
+            "status": "quemado",
+            "chance": 0.4,
+            "turns": 3,
+            "value": 3
+          },
+          "description": "Cada cuarta ronda la fragua revienta: fuego para todos."
+        }
+      ],
+      "elements": {
+        "agua": 1.5,
+        "hielo": 1.5,
+        "fuego": 0.0,
+        "tierra": 0.75
+      },
+      "status_resist": {
+        "aturdido": 60,
+        "veneno": 80,
+        "sangrado": 70,
+        "quemado": 100,
+        "salado": 40,
+        "movimiento": 80
+      },
+      "drops": [
+        {
+          "item": "delantal_de_herreria",
+          "chance": 0.25
+        },
+        {
+          "item": "cuchilla_del_rincon",
+          "chance": 0.25
+        },
+        {
+          "item": "antorcha_de_canfin",
+          "chance": 0.2
+        }
+      ]
     }
   }
 }

@@ -1,0 +1,207 @@
+{
+  "region_id": "ruinas_volcanicas",
+  "name": "Ruinas Volcánicas",
+  "boss_name": "El Herrero del Cráter",
+  "initial_light": 90,
+  "provisions": {
+    "short": {
+      "gallo_pinto": 12,
+      "candela_sebo": 4,
+      "sabila": 2
+    },
+    "full": {
+      "gallo_pinto": 18,
+      "candela_sebo": 6,
+      "sabila": 3
+    }
+  },
+  "light_decay_per_move": 10,
+  "objective_reward_colones": 1700,
+  "region_level": 3,
+  "hazards": [
+    {
+      "id": "pulso_de_calor",
+      "name": "Pulso de calor",
+      "text": "El suelo respira calor desde abajo: el aire quema la garganta.",
+      "trigger": "move",
+      "chance_pct": 8,
+      "outcome": {
+        "stress_party": 3
+      }
+    },
+    {
+      "id": "erupcion",
+      "name": "Erupción",
+      "text": "El cráter retumba y llueve fuego justo cuando empieza la pelea.",
+      "trigger": "fight_start",
+      "chance_pct": 12,
+      "outcome": {
+        "damage_party": 2,
+        "applies": {
+          "status": "quemado",
+          "chance": 1.0,
+          "turns": 2,
+          "value": 1,
+          "party": true
+        }
+      }
+    },
+    {
+      "id": "derrumbe",
+      "name": "Derrumbe",
+      "text": "Una ladera de ceniza se viene abajo sobre la cuadrilla.",
+      "trigger": "move",
+      "chance_pct": 4,
+      "outcome": {
+        "damage_random": 4,
+        "applies": {
+          "status": "aturdido",
+          "chance": 0.5,
+          "turns": 1
+        }
+      }
+    }
+  ],
+  "generator": {
+    "_doc": "Ruinas Volcánicas (P6-13a, doc 05 §1.4): lava-scarred ruins, obsidian altars and an old forge inside the crater. Armored enemies (protection), burn (Quemado, owner 2026-11-30), high burst; heat pulses, eruptions at the start of fights and rockfalls. The main Fragmentos Infernales region: four curios give them. Same generator as the Sótanos. The Toro de magma is large (two positions).",
+    "rooms": [
+      10,
+      13
+    ],
+    "min_boss_distance": 5,
+    "extra_links": 1,
+    "branch_newest_chance": 0.6,
+    "max_exits": 3,
+    "camps": 1,
+    "elites": 1,
+    "min_combat": 3,
+    "weights": {
+      "combat": 40,
+      "trap": 15,
+      "curio": 25,
+      "empty": 20
+    },
+    "enemy_pool": [
+      "diablillo_del_crater",
+      "minero_del_azufre",
+      "zopilote_de_ceniza",
+      "guardian_de_obsidiana",
+      "salamandra_del_arenal",
+      "sacerdote_de_la_lava",
+      "fuellero_del_herrero",
+      "penitente_del_irazu"
+    ],
+    "elite_pool": [
+      "toro_de_magma",
+      "boticario_del_azufre",
+      "coloso_de_basalto"
+    ],
+    "boss_enemy_id": "herrero_del_crater",
+    "reward_colones": [
+      580,
+      780
+    ],
+    "elite_reward_colones": [
+      900,
+      1100
+    ],
+    "boss_reward_colones": 1700,
+    "labels": {
+      "safe": [
+        "Mirador del cráter"
+      ],
+      "combat": [
+        "Ladera de ceniza",
+        "Colada vieja",
+        "Patio de la fragua",
+        "Cañada de azufre",
+        "Escalinata de obsidiana",
+        "Puente de basalto"
+      ],
+      "elite": [
+        "Cámara de magma",
+        "Taller del volcán"
+      ],
+      "trap": [
+        "Ladera suelta",
+        "Respiradero",
+        "Piso de costra",
+        "Cañada amarilla"
+      ],
+      "curio": [
+        "Altar negro",
+        "Tubo de lava",
+        "Fragua",
+        "Laguna ácida",
+        "Nicho de ceniza"
+      ],
+      "camp": [
+        "Fogata al abrigo de la roca"
+      ],
+      "empty": [
+        "Campo de ceniza",
+        "Roca humeante",
+        "Paso entre coladas"
+      ],
+      "boss": [
+        "Fragua del cráter"
+      ]
+    },
+    "curios": [
+      "altar_de_obsidiana",
+      "tubo_de_lava",
+      "fragua_abandonada",
+      "laguna_acida",
+      "nicho_de_ceniza",
+      "estatua_fundida",
+      "campamento_del_vulcanologo",
+      "fumarola",
+      "mina_de_azufre",
+      "piedra_que_late",
+      "cruz_del_mirador",
+      "carreton_de_escoria",
+      "capilla_del_volcan",
+      "huesos_en_la_ceniza",
+      "grieta_incandescente",
+      "grieta_que_susurra",
+      "horno_de_lena",
+      "retrato_del_abuelo",
+      "caminante_perdido"
+    ],
+    "traps": [
+      "derrumbe_de_piedras",
+      "respiradero_de_vapor",
+      "costra_de_lava",
+      "nube_de_azufre",
+      "vidrio_volcanico",
+      "lluvia_de_ceniza_caliente",
+      "vapor_de_cava",
+      "piso_hundido"
+    ],
+    "squad_template_pct": 50,
+    "squads": [
+      [
+        "guardian_de_obsidiana",
+        "salamandra_del_arenal",
+        "sacerdote_de_la_lava"
+      ],
+      [
+        "minero_del_azufre",
+        "fuellero_del_herrero"
+      ],
+      [
+        "diablillo_del_crater",
+        "zopilote_de_ceniza"
+      ],
+      [
+        "toro_de_magma",
+        "diablillo_del_crater"
+      ]
+    ],
+    "squad_size": [
+      1,
+      3
+    ],
+    "boss_escort": []
+  }
+}

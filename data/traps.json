@@ -334,6 +334,98 @@
           "fights": 2
         }
       }
+    },
+    {
+      "id": "derrumbe_de_piedras",
+      "name": "Derrumbe de piedras",
+      "text": "Piedras sueltas en la ladera, justo encima del paso.",
+      "difficulty": 20,
+      "fail_text": "¡Se viene la ladera!",
+      "effects": {
+        "damage_random": 6,
+        "applies": {
+          "status": "aturdido",
+          "chance": 0.6,
+          "turns": 1
+        }
+      }
+    },
+    {
+      "id": "respiradero_de_vapor",
+      "name": "Respiradero de vapor",
+      "text": "Un agujero en la roca que silba bajito.",
+      "difficulty": 15,
+      "fail_text": "Sale un chorro de vapor hirviendo.",
+      "effects": {
+        "damage_random": 4,
+        "applies": {
+          "status": "quemado",
+          "turns": 3,
+          "value": 2
+        }
+      }
+    },
+    {
+      "id": "costra_de_lava",
+      "name": "Costra de lava",
+      "text": "El piso se ve firme, pero suena hueco.",
+      "difficulty": 20,
+      "fail_text": "La costra se quiebra y abajo hay lava.",
+      "effects": {
+        "damage_random": 7,
+        "applies": {
+          "status": "quemado",
+          "turns": 3,
+          "value": 3
+        }
+      }
+    },
+    {
+      "id": "nube_de_azufre",
+      "name": "Nube de azufre",
+      "text": "Una nube amarilla baja por la cañada.",
+      "difficulty": 15,
+      "fail_text": "Les llega de lleno.",
+      "effects": {
+        "damage_random": 3,
+        "applies": {
+          "status": "veneno",
+          "turns": 3,
+          "value": 2
+        }
+      }
+    },
+    {
+      "id": "vidrio_volcanico",
+      "name": "Vidrio volcánico",
+      "text": "Un campo de obsidiana rota, filosa como navajas.",
+      "difficulty": 15,
+      "fail_text": "El vidrio corta las botas y los pies.",
+      "effects": {
+        "damage_random": 4,
+        "applies": {
+          "status": "sangrado",
+          "turns": 3,
+          "value": 2
+        }
+      }
+    },
+    {
+      "id": "lluvia_de_ceniza_caliente",
+      "name": "Lluvia de ceniza caliente",
+      "text": "El cielo se pone gris y empieza a caer ceniza tibia.",
+      "difficulty": 20,
+      "fail_text": "La ceniza quema y no deja ver.",
+      "effects": {
+        "damage_random": 3,
+        "applies": {
+          "status": "salado",
+          "turns": 2,
+          "mods": {
+            "accuracy": -6
+          }
+        }
+      }
     }
   ]
 }

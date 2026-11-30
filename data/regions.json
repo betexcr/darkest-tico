@@ -33,6 +33,16 @@
           "canaverales"
         ]
       }
+    },
+    {
+      "id": "ruinas_volcanicas",
+      "path": "res://data/regions/ruinas_volcanicas.json",
+      "unlock": {
+        "cleared_any": [
+          "pueblo_fantasma"
+        ]
+      },
+      "wip": true
     }
   ]
 }
