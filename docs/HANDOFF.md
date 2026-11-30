@@ -17,6 +17,15 @@ Newest entry first. Every agent session ends by adding an entry here (rules: [..
 
 ---
 
+## 2026-11-30 (65) — P6-13a: Ruinas Volcánicas content; Quemado (burn); start_mission refusal fix
+- **Agent / branch:** Claude Code (cloud) / `betomm/blissful-dijkstra-f06pdx`
+- **Status after session:** P6-13a done; P6-13 split into a/b/c. P6-05 merged into main before it.
+- **Changed:** `data/statuses.json` (`quemado` + *Quemaduras* resist category), `data/heroes.json` (a `quemado` resist per class), `data/items.json` (*Penca de sábila*, new Pulpería consumable; the Ungüento also cures Quemado), `assets/status/quemado.png` (+ `tools/sprite_edits/status_quemado_flame.py`), `scripts/domain/status_effects.gd` + `scripts/combat/battle_unit.gd` (Quemado ticks like Sangrado); `data/enemies.json` (+12), `data/curios.json` (+15), `data/traps.json` (+6), `data/regions/ruinas_volcanicas.json` (new, `wip`), `data/regions.json` (opens after the Pueblo); `scripts/combat/combat_controller.gd` (a phase with negative `prot` logs "pierde N% de protección"); `scripts/autoload/game_state.gd` (`start_mission(path)` checks refusals against that region; `party_refusals` / `selected_expedition` take a region path); tests (`test_status` Quemado, `test_regions` Ruinas block + refusal check); doc 05 §1.4, AGENTS.md §4, plan.
+- **Verified:** `validate_data.py` 0 errors 0 warnings; `godot --import`; full `tests/run_tests.gd` 29 of 29; sims (1000 fights, levels 3/6/6) regular 99.4–100%, elite 94–99.8%, boss 99.9 / 99.9 / 94.3%; bot 2 × 6 weeks at level 3: 83%, no script errors.
+- **Not verified / risks:** no art yet (new enemies fall back to the default look; the Sábila has no icon). Balance is first-pass (P6-13c). The refusal fix changes behavior only when `start_mission` is given a region other than the hub's selected one (tools and tests). Not played by hand.
+- **Decisions needed:** none new. Still open: are the Fragmentos amounts right (P6-05)? Delete the unused enemy pose sprites? Make the Capataz's Campeón harder?
+- **Next step:** P6-13b (Ruinas art on CPU): add `enemy_<id>` portrait entries for the 12 new ids (`diablillo_del_crater` … `herrero_del_crater`; figures from the knees or waist up — put `close-up, extreme close-up, face only, cropped head` in each `negative_extra`, moonlight/ember light, no candles), `bg_ruinas_explore` / `bg_ruinas_combat` (out `assets/ui_bg/ruinas_bg.png` / `ruinas_combat_bg.png`, size like the Pueblo ones) and `item_sabila` (copy the `item_venda_manta` entry's style) to `tools/art_manifest.json`; run `tools/sd_local.py --only … --try-seeds 4 --preview-dir <scratchpad>` as ONE job at a time (never two SD processes: two OOM restarts on 2026-11-28/29); show the owner 2×2 grids (`scratchpad/grid4.py`), install picks with metadata, set `background` / `combat_background` in `ruinas_volcanicas.json`; screenshot with a copy of `tools/screens/pueblo_screenshot.gd`.
+
 ## 2026-11-29 (64) — P6-05: Fragmentos Infernales (second hacienda counter)
 - **Agent / branch:** Claude Code (cloud) / `betomm/blissful-dijkstra-f06pdx`
 - **Status after session:** P6-05 review (owner look at the amounts). P6-12c merged into main before it.
