@@ -5342,10 +5342,10 @@
         512,
         512
       ],
-      "seed": 2810,
-      "subject": "huge armored blacksmith with a hammer at an anvil inside a volcano crater, armor plates glowing red hot, sparks, boss, full figure",
+      "seed": 2830,
+      "subject": "huge blacksmith in a leather apron over red-hot plate armor, sledgehammer raised over an anvil, tongs, forge fire and sparks, volcano crater, boss",
       "style": "dark gothic oil painting, folk horror, ember glow, volcanic ash, deep black shadows, muted colors, painterly brushstrokes, game art",
-      "negative_extra": "close-up, extreme close-up, face only, cropped head, candle, signature, text, watermark, frame, border"
+      "negative_extra": "close-up, extreme close-up, face only, cropped head, candle, signature, text, watermark, frame, border, knight, sword, spear, axe"
     },
     {
       "id": "bg_ruinas_explore",
