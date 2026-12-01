@@ -5394,10 +5394,10 @@
         "brightness": 1.4,
         "contrast": 1.15
       },
-      "seed": 6300,
-      "subject": "one split aloe vera leaf showing clear gel inside, whole leaf fully visible, small in frame, isolated object, plain black background",
+      "seed": 6310,
+      "subject": "one thick fleshy aloe vera succulent leaf with spiky serrated edges, cut open showing clear gel, whole leaf, small in frame, isolated object, plain black background",
       "style": "dark gothic oil painting, folk horror, dramatic rim lighting, deep shadows, muted earthy colors, painterly, game item icon",
-      "negative_extra": "candle, candles, fire, flame, table, scenery"
+      "negative_extra": "candle, candles, fire, flame, table, scenery, hand, fingers, flat leaf, tree leaf"
     }
   ],
   "sprites": {
