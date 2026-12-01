@@ -1,0 +1,15 @@
+{
+  "id": "enemy_salamandra_del_arenal",
+  "prompt": "dark fantasy painting, big lava salamander with glowing cracks on cooling black lava rock, smoke, full body, dark gothic oil painting, folk horror, ember glow, volcanic ash, deep black shadows, muted colors, painterly brushstrokes, game art",
+  "negative_prompt": "close-up, extreme close-up, face only, cropped head, candle, signature, text, watermark, frame, border, photograph, portrait photography, white background, sketch, pen drawing, lineart, signature, watermark, text, logo, photo, photorealistic, 3d render, anime, cartoon, blurry, lowres, deformed face, extra limbs, extra fingers, frame, border",
+  "seed": 2742,
+  "steps": 25,
+  "cfg_scale": 7.0,
+  "sampler": "DPM++ 2M Karras",
+  "resolution": "512x512",
+  "output_resolution": "512x512",
+  "post": "owner pick C of 4 (2740-2743)",
+  "model": "Lykon/dreamshaper-8",
+  "generator": "tools/sd_local.py (diffusers)",
+  "timestamp": "2026-11-30T22:49:33+00:00"
+}

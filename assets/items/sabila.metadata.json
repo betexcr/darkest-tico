@@ -1,0 +1,15 @@
+{
+  "id": "item_sabila",
+  "prompt": "dark fantasy painting, one thick fleshy aloe vera succulent leaf with spiky serrated edges, cut open showing clear gel, whole leaf, small in frame, isolated object, plain black background, dark gothic oil painting, folk horror, dramatic rim lighting, deep shadows, muted earthy colors, painterly, game item icon",
+  "negative_prompt": "candle, candles, fire, flame, table, scenery, hand, fingers, flat leaf, tree leaf, photograph, portrait photography, white background, sketch, pen drawing, lineart, signature, watermark, text, logo, photo, photorealistic, 3d render, anime, cartoon, blurry, lowres, deformed face, extra limbs, extra fingers, frame, border",
+  "seed": 6312,
+  "steps": 25,
+  "cfg_scale": 7.0,
+  "sampler": "DPM++ 2M Karras",
+  "resolution": "512x512",
+  "output_resolution": "128x128",
+  "post": "owner pick C of 4 (6310-6313)",
+  "model": "Lykon/dreamshaper-8",
+  "generator": "tools/sd_local.py (diffusers)",
+  "timestamp": "2026-12-01T00:23:20+00:00"
+}

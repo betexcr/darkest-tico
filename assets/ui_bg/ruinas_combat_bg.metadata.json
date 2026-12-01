@@ -1,0 +1,15 @@
+{
+  "id": "bg_ruinas_combat",
+  "prompt": "dark fantasy painting, open ground of cracked black rock inside a volcano crater, ruined stone forge and anvil in the background, rivers of lava, smoke, environment, no people, dark gothic oil painting, folk horror, ember glow, deep black shadows, muted colors, painterly brushstrokes, game art",
+  "negative_prompt": "candle, candles, signature, text, watermark, frame, border, person, photograph, portrait photography, white background, sketch, pen drawing, lineart, signature, watermark, text, logo, photo, photorealistic, 3d render, anime, cartoon, blurry, lowres, deformed face, extra limbs, extra fingers, frame, border",
+  "seed": 4150,
+  "steps": 25,
+  "cfg_scale": 7.0,
+  "sampler": "DPM++ 2M Karras",
+  "resolution": "904x512",
+  "output_resolution": "1280x720",
+  "post": "owner pick A of 4 (4150-4153); two fake logos (bottom corners) painted over with the nearby ground",
+  "model": "Lykon/dreamshaper-8",
+  "generator": "tools/sd_local.py (diffusers)",
+  "timestamp": "2026-12-01T00:00:50+00:00"
+}

@@ -1,0 +1,15 @@
+{
+  "id": "enemy_fuellero_del_herrero",
+  "prompt": "dark fantasy painting, three-quarter length ghostly forge worker with a leather bellows and iron tongs, burn scars, smithy in a volcano, dark gothic oil painting, folk horror, ember glow, volcanic ash, deep black shadows, muted colors, painterly brushstrokes, game art",
+  "negative_prompt": "close-up, extreme close-up, face only, cropped head, candle, signature, text, watermark, frame, border, photograph, portrait photography, white background, sketch, pen drawing, lineart, signature, watermark, text, logo, photo, photorealistic, 3d render, anime, cartoon, blurry, lowres, deformed face, extra limbs, extra fingers, frame, border",
+  "seed": 2762,
+  "steps": 25,
+  "cfg_scale": 7.0,
+  "sampler": "DPM++ 2M Karras",
+  "resolution": "512x512",
+  "output_resolution": "512x512",
+  "post": "owner pick C of 4 (2760-2763)",
+  "model": "Lykon/dreamshaper-8",
+  "generator": "tools/sd_local.py (diffusers)",
+  "timestamp": "2026-11-30T23:03:39+00:00"
+}

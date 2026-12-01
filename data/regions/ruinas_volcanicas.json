@@ -1,4 +1,6 @@
 {
+  "background": "res://assets/ui_bg/ruinas_bg.png",
+  "combat_background": "res://assets/ui_bg/ruinas_combat_bg.png",
   "region_id": "ruinas_volcanicas",
   "name": "Ruinas Volcánicas",
   "boss_name": "El Herrero del Cráter",
