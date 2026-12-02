@@ -17,6 +17,15 @@ Newest entry first. Every agent session ends by adding an entry here (rules: [..
 
 ---
 
+## 2026-12-02 (68) — P6-14: Monje del Filo and Recolector de Diezmos (roaming mini-bosses)
+- **Agent / branch:** Claude Code (cloud) / `betomm/blissful-dijkstra-f06pdx`
+- **Status after session:** P6-14 review (owner playtest). P6-13c merged into main before it.
+- **Changed:** `data/enemies.json` (+2), `data/regions/{bosque,canaverales,pueblo_fantasma,ruinas_volcanicas}.json` (`generator.roaming`); `scripts/autoload/game_state.gd` (`roaming_enemy_name`), `scripts/expedition/map_view.gd` (tooltip names the region's mini-boss), `scripts/combat/combat_controller.gd` (generic flee line); `tools/sim_combat.gd` (`--node roaming`); `tests/test_enemies.gd` (new-roamers block); `assets/enemies/monje_del_filo.png`, `recolector_de_diezmos.png` (owner picks) + manifest; doc 05 §3.2; plan.
+- **Verified:** `validate_data.py` 0 errors 0 warnings; `godot --import`; full `tests/run_tests.gd` 29 of 29; roaming sims in all five regions (98–100% won or fled).
+- **Not verified / risks:** the sim counts a fled mini-boss as a won fight (no separate kill rate). The Monje's Bosque fight costs ~92 party stress on Campeón (the Cadejo ~44), mostly from its two Monos. Not played by hand.
+- **Decisions needed:** none new. Still open: the Fragmentos economy (P6-05, they pile up in the Ruinas); El Herrero's Campeón (94.5%) and the Capataz's Campeón difficulty; delete the unused enemy pose sprites?
+- **Next step:** the next `todo` P6 task whose dependencies are done is **P6-20** (classes Shaman Bribri + Maestra de Escuela Rural, doc 03 nos. 7–8, doc 08): claim it, read the class checklist at the top of P6 in `docs/12-phase-plan.md`, doc 03's entries and doc 08 (the Bribri class needs care: respectful, no caricature; ask the owner about naming and depiction before writing flavor text), then add both classes to `data/heroes.json` (7 skills each: 4 known + 3 to learn, own basic attack, an ally/party skill, names_m/names_f ≥ 15), skills, portraits and pose sprites (art on CPU, owner picks).
+
 ## 2026-12-02 (67) — P6-13c: Ruinas Volcánicas balance; the Ruinas open after the Pueblo
 - **Agent / branch:** Claude Code (cloud) / `betomm/blissful-dijkstra-f06pdx`
 - **Status after session:** P6-13c review (owner playtest). P6-13b merged into main before it.

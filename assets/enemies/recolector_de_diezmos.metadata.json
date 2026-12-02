@@ -1,0 +1,15 @@
+{
+  "id": "enemy_recolector_de_diezmos",
+  "prompt": "dark fantasy painting, three-quarter length gaunt old tax collector in a dark frock coat and hat, ledger book under his arm, cane, coins, colonial street at night, dark gothic oil painting, folk horror, cold moonlight, deep black shadows, muted colors, painterly brushstrokes, game art",
+  "negative_prompt": "close-up, extreme close-up, face only, cropped head, candle, signature, text, watermark, frame, border, photograph, portrait photography, white background, sketch, pen drawing, lineart, signature, watermark, text, logo, photo, photorealistic, 3d render, anime, cartoon, blurry, lowres, deformed face, extra limbs, extra fingers, frame, border",
+  "seed": 2911,
+  "steps": 25,
+  "cfg_scale": 7.0,
+  "sampler": "DPM++ 2M Karras",
+  "resolution": "512x512",
+  "output_resolution": "512x512",
+  "post": "owner pick B of 4 (2910-2913)",
+  "model": "Lykon/dreamshaper-8",
+  "generator": "tools/sd_local.py (diffusers)",
+  "timestamp": "2026-12-02T10:40:41+00:00"
+}

@@ -280,6 +280,11 @@ Rules:
 - **Bounty:** killing it pays 600–900 ₡ × the difficulty's reward × loot multiplier, plus one random piece of equipment and 1 Fragmento Infernal (P6-05).
 - It is no longer in the regular elite pool; the Mandador en pena took its place.
 
+**Built (P6-14, 2026-12-02): Monje del Filo and Recolector de Diezmos**, same rules as the Cadejo (`generator.roaming` in each region file; chances 0 / 50 / 75%, move every 3, flee after round 4, bounty with equipment and 1 Fragmento).
+- **Monje del Filo** (`monje_del_filo`, culto) roams the **Bosque** (escort: two Monos congo; bounty 700–1000 ₡) and the **Ruinas** (two Diablillos; 900–1200 ₡). *Tajo de penitencia* and *Rosario de navajas* bleed; *Voto de silencio* (party stress) makes him riposte for 2 turns.
+- **Recolector de Diezmos** (`recolector_de_diezmos`, penados, protection 10) roams the **Cañaverales** (two Ratas cañeras; 700–1000 ₡) and the **Pueblo Fantasma** (two Murciélagos; 800–1100 ₡). *El diezmo del mes* steals 80 colones; *Embargo de salud* puts Embargado (no healing) on a hero.
+- The map tooltip and the flee line name whichever mini-boss the region has. Sim (`tools/sim_combat.gd -- --node roaming`, 1000 fights, Campeón level 6): 98–100% won or fled, like the Cadejo.
+
 ## 3.3 Final Arc Boss Sequence
 
 1. `Los Tres Notarios del Pacto` (multi-phase council fight)
