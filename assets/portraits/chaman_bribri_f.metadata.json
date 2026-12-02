@@ -1,0 +1,15 @@
+{
+  "id": "portrait_chaman_bribri_f",
+  "prompt": "dark fantasy painting, portrait of a dignified Indigenous Bribri woman healer from Talamanca, Costa Rica, long black hair, plain cotton dress, woven bag, carved wooden staff, cacao pods, calm wise face, rainforest at night, dark gothic oil painting, folk horror, dramatic candlelight, deep black shadows, muted earthy colors, painterly brushstrokes, game art",
+  "negative_prompt": "headdress, feathers, war paint, face paint, costume, mask, caricature, cartoon, signature, text, watermark, frame, border, photograph, portrait photography, white background, sketch, pen drawing, lineart, signature, watermark, text, logo, photo, photorealistic, 3d render, anime, cartoon, blurry, lowres, deformed face, extra limbs, extra fingers, frame, border",
+  "seed": 1221,
+  "steps": 25,
+  "cfg_scale": 7.0,
+  "sampler": "DPM++ 2M Karras",
+  "resolution": "512x512",
+  "output_resolution": "512x512",
+  "post": "owner pick B of 4 (1220-1223)",
+  "model": "Lykon/dreamshaper-8",
+  "generator": "tools/sd_local.py (diffusers)",
+  "timestamp": "2026-12-02T14:00:56+00:00"
+}
