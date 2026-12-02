@@ -179,7 +179,8 @@ static func preview_lines(skill: Dictionary, from_rank: int) -> PackedStringArra
 
 ## Display names of status mods (statuses.json "mods" keys) for the rank preview.
 const MOD_NAMES := {"prot": "de protección", "dmg_pct": "% de daño", "accuracy": "de precisión", "dodge": "de esquiva",
-	"crit": "% de crítico", "speed": "de velocidad", "stress_pct": "% de estrés"}
+	"crit": "% de crítico", "speed": "de velocidad", "stress_pct": "% de estrés",
+	"trap_pct": "% para desarmar trampas", "loot_pct": "% de botín", "scout_pct": "% de explorar salas"}
 
 
 static func _diff_line(lines: PackedStringArray, before: int, after: int, what: String) -> void:

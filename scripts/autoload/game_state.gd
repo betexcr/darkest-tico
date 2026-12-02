@@ -174,6 +174,8 @@ var regions_cleared: Dictionary = {}
 ## P6-02: what region hazards did on the last room move, for the expedition screen
 ## ([{name, text, lines}]); the screen shows and clears it.
 var pending_hazards: Array = []
+## P6-04 scouting: a line for the expedition log when entering a room revealed more of the map.
+var pending_scout_note: String = ""
 ## Enemy family id -> Spanish name (data/enemies.json "families", P6-03).
 var _family_names: Dictionary = {}
 
@@ -492,10 +494,7 @@ func apply_event_outcome(outcome: Dictionary) -> PackedStringArray:
 		if got > 0:
 			logs.append("Encuentran: %s." % get_item(str(add.get("id", ""))).get("name", ""))
 	if bool(outcome.get("reveal_neighbors", false)):
-		for n in mission_neighbors():
-			for m in ExpeditionLoaderScript.neighbors(mission_region_data, str(n)):
-				if not scouted_node_ids.has(str(m)):
-					scouted_node_ids.append(str(m))
+		scout_from(current_node_id)
 		logs.append("Se revelan las salas cercanas.")
 	# P6-02: forced-movement terrain shuffles the formation; a false exit leads back.
 	if bool(outcome.get("shuffle_party", false)) and party.size() > 1:
@@ -2273,7 +2272,7 @@ func ledger_item(item_id: String, qty: int) -> void:
 func roll_drops(enemies: Array) -> Dictionary:
 	var got: Array = []
 	var lost: Array = []
-	var mult: float = LootDropsScript.difficulty_mult(selected_difficulty_id) * loot_mult()
+	var mult: float = drop_mult()
 	for e in enemies:
 		# P6-03: mirror images (illusion) drop nothing.
 		if not (e is Dictionary) or not bool(e.get("dead", false)) or bool(e.get("fled", false)) or bool(e.get("illusion", false)):
@@ -2288,6 +2287,13 @@ func roll_drops(enemies: Array) -> Dictionary:
 		else:
 			lost.append(id)
 	return {"got": got, "lost": lost}
+
+
+## Drop-chance multiplier: difficulty × Luz/event loot × Negocio Redondo-style buffs
+## (P6-04 loot_pct, the party's best).
+func drop_mult() -> float:
+	return LootDropsScript.difficulty_mult(selected_difficulty_id) * loot_mult() \
+		* (1.0 + TrapRulesScript.party_best(party, "loot_pct") / 100.0)
 
 
 ## Colones a won fight in this room pays (room reward × difficulty).
@@ -2342,10 +2348,32 @@ func move_to_node(target_id: String) -> bool:
 	rooms_since_fight += 1
 	if not visited_node_ids.has(target_id):
 		visited_node_ids.append(target_id)
+		# P6-04: Vista de Águila-style buffs (scout_pct) may reveal the rooms beyond this one.
+		if randi() % 100 < scout_chance():
+			if scout_from(target_id) > 0:
+				pending_scout_note = "Desde aquí se ve más allá: se revelan las salas cercanas."
 	_apply_low_light_stress_on_travel()
 	roaming_tick()
 	_roll_move_hazards()
 	return true
+
+
+## Reveal the rooms two steps from `node_id` (the neighbours of its neighbours); returns how
+## many were new. Curio "reveal_neighbors" and scouting (P6-04) share it.
+func scout_from(node_id: String) -> int:
+	var added: int = 0
+	for n in ExpeditionLoaderScript.neighbors(mission_region_data, node_id):
+		for m in [n] + ExpeditionLoaderScript.neighbors(mission_region_data, str(n)):
+			if not scouted_node_ids.has(str(m)):
+				scouted_node_ids.append(str(m))
+				added += 1
+	return added
+
+
+## Chance in % to scout on entering a new room: the party's best scout_pct (P6-04 buffs such
+## as Vista de Águila), capped by balance scouting.max_pct.
+func scout_chance() -> int:
+	return mini(TrapRulesScript.party_best(party, "scout_pct"), BalanceScript.int_of("scouting.max_pct"))
 
 
 # --- Region hazards (P6-02, doc 05 §1) ----------------------------------------------------

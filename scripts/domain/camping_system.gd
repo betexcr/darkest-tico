@@ -293,6 +293,7 @@ static func tick_fight(hero: Dictionary) -> void:
 const MOD_LABELS := {
 	"accuracy": "precisión", "dodge": "esquiva", "speed": "velocidad", "crit": "crítico",
 	"prot": "% protección", "dmg_pct": "% daño", "stress_pct": "% estrés recibido",
+	"trap_pct": "% desarmar trampas", "loot_pct": "% botín", "scout_pct": "% explorar salas",
 }
 
 

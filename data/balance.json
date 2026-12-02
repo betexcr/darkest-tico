@@ -164,5 +164,9 @@
     "_doc": "Taller weapon and armor ranks (P3-05d, doc 04 §3.4, DD blacksmith): each hero's weapon slot and armor slot go from rank 1 to max_rank; rank N costs rank_costs[N] colones (doc 04 had 900/1900/3400/5600, lowered to sit next to skill ranks) and the last rank also top_rank_fragmentos Fragmentos Infernales (doc 04 §3.4; P6-05, was 1 Reliquia). Each rank above 1 adds the per_rank numbers while something is worn in that slot. The Taller's upgrade tracks (data/upgrades.json) cap the rank and discount the price.",
     "max_rank": 5, "rank_costs": [0, 0, 600, 1300, 2200, 3500], "top_rank_fragmentos": 2,
     "weapon_damage_per_rank": 1, "weapon_accuracy_per_rank": 1, "armor_prot_per_rank": 3, "armor_hp_per_rank": 2
+  },
+  "scouting": {
+    "_doc": "Scouting (P6-04, doc 03 Cazadora / Vista de Águila): buffs with the mod scout_pct give that % chance, on entering a room not yet visited, to reveal the rooms two steps beyond it (the party's best counts). max_pct caps it.",
+    "max_pct": 75
   }
 }

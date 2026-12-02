@@ -79,6 +79,9 @@ def main() -> int:
     status_defs = statuses_raw.get("statuses", {})
     ailments = {k for k, v in status_defs.items() if v.get("kind") == "negative"}
     stat_keys = {"accuracy", "dodge", "speed", "crit", "prot", "dmg_pct", "stress_pct"}
+    # P6-04: fight-count buffs (camp, events, town, skills' expedition_buff) may also carry
+    # out-of-combat mods: trap disarm, loot drops and scouting.
+    buff_keys = stat_keys | {"trap_pct", "loot_pct", "scout_pct"}
     for k, v in status_defs.items():
         for f in ("name", "kind", "description", "color"):
             if not v.get(f):
@@ -109,7 +112,7 @@ def main() -> int:
             if not buff.get("mods") or int(buff.get("fights", 0)) < 1:
                 errors.append(f"{where}: buff needs mods and fights >= 1")
             for mk in buff.get("mods", {}):
-                if mk not in stat_keys:
+                if mk not in buff_keys:
                     errors.append(f"{where}: unknown stat '{mk}' in buff mods")
 
     if not isinstance(camp_raw.get("no_firewood_relief"), int) or camp_raw["no_firewood_relief"] < 0:
@@ -449,7 +452,7 @@ def main() -> int:
                     if not se.get("name") or not mods or not isinstance(se.get("fights"), int) or se["fights"] < 1:
                         errors.append(f"{sw}: needs name, mods and fights >= 1")
                     for mk in mods:
-                        if mk not in stat_keys:
+                        if mk not in buff_keys:
                             errors.append(f"{sw}: unknown stat '{mk}'")
                     score = sum(-v if mk == "stress_pct" else v for mk, v in mods.items())
                     if (score < 0) != (k == "debuff"):
@@ -572,10 +575,56 @@ def main() -> int:
             if not x.get("name"):
                 errors.append(f"enemies.json: '{eid}.{x.get('id')}' has no name")
 
+    def is_int(v) -> bool:
+        return isinstance(v, int) and not isinstance(v, bool)
+
+    # P6-04 hero engine keys (doc 03 nos. 11-16): self_move, after_move, multi-target attacks,
+    # pierce_pct, vs_large_pct, on_kill, trinket_boost_pct, expedition_buff.
+    def check_engine_keys(where: str, sk: dict) -> None:
+        attack = sk.get("kind") == "attack"
+        for k in ("self_move", "after_move", "pierce_pct", "vs_large_pct", "on_kill"):
+            if k in sk and not attack:
+                errors.append(f"{where}: {k} only on attacks")
+        if sk.get("target") == "enemies" and (not attack or not sk.get("target_ranks")):
+            errors.append(f"{where}: target 'enemies' needs kind attack and target_ranks")
+        if "self_move" in sk:
+            mv = sk["self_move"]
+            if not is_int(mv) or mv == 0 or not -3 <= mv <= 3:
+                errors.append(f"{where}: self_move must be a non-zero int in -3..3 (negative = forward)")
+            elif not sk.get("use_ranks"):
+                errors.append(f"{where}: self_move needs use_ranks")
+            elif (mv < 0 and min(sk["use_ranks"]) == 1) or (mv > 0 and max(sk["use_ranks"]) == 4):
+                errors.append(f"{where}: self_move can't move from every use_ranks position (lunge from 2+, retreat from 3-)")
+        am = sk.get("after_move")
+        if am is not None and not (isinstance(am, dict) and am and all(k in ("crit", "accuracy", "dmg_pct") and is_int(v) and v > 0 for k, v in am.items())):
+            errors.append(f"{where}: after_move must be {{crit|accuracy|dmg_pct: int > 0}}")
+        for k, lo, hi in (("pierce_pct", 1, 100), ("vs_large_pct", 1, 300), ("trinket_boost_pct", 1, 200)):
+            if k in sk and not (is_int(sk[k]) and lo <= sk[k] <= hi):
+                errors.append(f"{where}: {k} must be a whole number in {lo}..{hi}")
+        ok = sk.get("on_kill")
+        if ok is not None:
+            if not isinstance(ok, dict) or not (set(ok) <= {"heal_min", "heal_max", "stress_relief", "marked_only"}) \
+                    or not ("heal_min" in ok or "stress_relief" in ok):
+                errors.append(f"{where}: on_kill needs heal_min/heal_max and/or stress_relief (+ marked_only)")
+            elif "heal_min" in ok and not (is_int(ok["heal_min"]) and is_int(ok.get("heal_max", ok["heal_min"])) and 0 < ok["heal_min"] <= ok.get("heal_max", ok["heal_min"])):
+                errors.append(f"{where}: on_kill heal_min..heal_max must be 0 < min <= max")
+        if "trinket_boost_pct" in sk and (sk.get("kind") != "buff" or not is_int(sk.get("turns"))):
+            errors.append(f"{where}: trinket_boost_pct only on buff skills, with turns")
+        eb = sk.get("expedition_buff")
+        if eb is not None:
+            if sk.get("kind") == "attack":
+                errors.append(f"{where}: expedition_buff only on support skills")
+            if not isinstance(eb, dict) or not eb.get("name") or not eb.get("mods") or not is_int(eb.get("fights")) or eb["fights"] < 1:
+                errors.append(f"{where}: expedition_buff needs name, mods and fights >= 1")
+            else:
+                for mk, mv in eb["mods"].items():
+                    if mk not in buff_keys or not is_int(mv):
+                        errors.append(f"{where}: expedition_buff unknown stat or non-integer '{mk}'")
+
     for sid, sk in skills.items():
         if sk.get("kind") not in ("attack", "heal", "buff"):
             errors.append(f"skills.json: '{sid}' has invalid kind '{sk.get('kind')}'")
-        if sk.get("target", "self") not in ("enemy", "self", "ally", "party"):
+        if sk.get("target", "self") not in ("enemy", "enemies", "self", "ally", "party"):
             errors.append(f"skills.json: '{sid}' has invalid target '{sk.get('target')}'")
         check_applies(f"skills.json: '{sid}'", sk.get("applies"))
         check_applies(f"skills.json: '{sid}' self", sk.get("self_applies"))
@@ -587,6 +636,7 @@ def main() -> int:
             errors.append(f"skills.json: '{sid}' vs_family must be {{family: pct > 0}} with known families")
         if vf is not None and sk.get("kind") != "attack":
             errors.append(f"skills.json: '{sid}' vs_family only on attacks")
+        check_engine_keys(f"skills.json: '{sid}'", sk)
         for k in sk.get("rank_bonus", {}):
             if k not in rank_keys:
                 errors.append(f"skills.json: '{sid}' rank_bonus unknown key '{k}'")
@@ -909,7 +959,7 @@ def main() -> int:
             if not b.get("name") or not b.get("mods") or not isinstance(b.get("fights"), int) or b["fights"] < 1:
                 errors.append(f"{where}: {bk} needs name, mods and fights >= 1")
             for mk in b.get("mods", {}):
-                if mk not in stat_keys:
+                if mk not in buff_keys:
                     errors.append(f"{where}: unknown stat '{mk}' in {bk} mods")
         amb = o.get("ambush")
         if amb is not None and amb is not True and not (isinstance(amb, list) and len(amb) == 2 and 1 <= amb[0] <= amb[1] <= 4):
@@ -1178,6 +1228,7 @@ BALANCE_KEYS = {
     "taller.pricey_min_weight": "chance", "taller.full_stock_week": "pos",
     "taller.max_rank": "pos", "taller.top_rank_fragmentos": "int>=0", "taller.weapon_damage_per_rank": "int>=0",
     "taller.weapon_accuracy_per_rank": "int>=0", "taller.armor_prot_per_rank": "int>=0", "taller.armor_hp_per_rank": "int>=0",
+    "scouting.max_pct": "pos",
 }
 
 # P1-17: every Luz tier needs these keys (numbers are percent points / stress; may be negative).

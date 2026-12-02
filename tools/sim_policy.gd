@@ -24,6 +24,7 @@ const StatusEffectsScript := preload("res://scripts/domain/status_effects.gd")
 const ItemEffectsScript := preload("res://scripts/domain/item_effects.gd")
 const StressSystemScript := preload("res://scripts/domain/stress_system.gd")
 const FormationScript := preload("res://scripts/domain/formation.gd")
+const CombatControllerScript := preload("res://scripts/combat/combat_controller.gd")
 
 ## Smart policy: heal an ally below this share of PV (or Al Borde)…
 const HEAL_BELOW := 0.4
@@ -83,8 +84,17 @@ func act(hero: Dictionary) -> void:
 			best = sk
 			best_t = cc.current_target(sk)
 			break
-		for t in cc.targets_for(sk):
-			var s: float = attack_score(hero, sk, t)
+		if not _self_move_ok(hero, sk):
+			continue
+		var reach: Array = cc.targets_for(sk)
+		# P6-04: a multi-target attack is worth the sum over everyone it reaches.
+		var multi: bool = str(sk.get("target", "")) == "enemies"
+		var total: float = 0.0
+		if multi:
+			for t in reach:
+				total += attack_score(hero, sk, t)
+		for t in reach:
+			var s: float = total if multi else attack_score(hero, sk, t)
 			if s > best_score:
 				best_score = s
 				best = sk
@@ -147,6 +157,26 @@ func _smart_support(hero: Dictionary, usable: Array) -> bool:
 			if str(sk.get("kind", "")) != "attack" and int(sk.get("stress_relief", 0)) > 0 and _reaches(sk, hero, tense):
 				_count(hero, str(sk.get("name", "?")))
 				cc.use_skill(sk, tense)
+				return true
+	# P6-04: Pulido de Reliquia opens the fight on whoever wears accessories.
+	if int(cc._round) == 1:
+		for sk in usable:
+			if int(sk.get("trinket_boost_pct", 0)) > 0:
+				for h in living:
+					if _reaches(sk, hero, h) and not StatusEffectsScript.has(h, "chiva") \
+							and not CombatControllerScript.trinket_boost_mods(h, int(sk["trinket_boost_pct"])).is_empty():
+						_count(hero, str(sk.get("name", "?")))
+						cc.use_skill(sk, h)
+						return true
+	# P6-04: expedition buffs (traps, loot, scouting) when the fight is as good as won: one
+	# enemy left on its last legs, and the buff isn't already on.
+	var foes: Array = cc.enemies.filter(func(e): return not e.get("dead", false))
+	if foes.size() == 1 and float(foes[0].get("hp", 0)) < float(foes[0].get("hp_max", 1)) * 0.4:
+		for sk in usable:
+			var eb = sk.get("expedition_buff", null)
+			if eb is Dictionary and not _has_camp_buff(hero, str(eb.get("name", ""))):
+				_count(hero, str(sk.get("name", "?")))
+				cc.use_skill(sk, hero)
 				return true
 	if int(cc._round) == 1:
 		for sk in usable:
@@ -249,16 +279,46 @@ func _support_target(hero: Dictionary, sk: Dictionary) -> Dictionary:
 	return {}
 
 
+func _has_camp_buff(h: Dictionary, name: String) -> bool:
+	return h.get("camp_buffs", []).any(func(b): return b is Dictionary and str(b.get("name", "")) == name)
+
+
+## A self_move attack (P6-04) only if the hero can still attack from where it leaves them.
+func _self_move_ok(hero: Dictionary, sk: Dictionary) -> bool:
+	var mv: int = int(sk.get("self_move", 0))
+	if mv == 0:
+		return true
+	var alive: int = FormationScript.living(cc.party).size()
+	var pos: int = FormationScript.position_of(hero, cc.party)
+	var to: int = clampi(pos + mv, 1, alive)
+	return to == pos or _attacks_from(hero, to)
+
+
 ## Expected damage of `sk` on `t`; a likely kill is worth more, then the weaker target.
 func attack_score(hero: Dictionary, sk: Dictionary, t: Dictionary) -> float:
 	var avg: float = (int(sk.get("damage_min", 1)) + int(sk.get("damage_max", sk.get("damage_min", 1)))) / 2.0 + int(hero.get("dmg_bonus", 0))
 	if StatusEffectsScript.has(t, "fichado"):
 		avg *= 1.0 + int(sk.get("vs_marked_pct", 0)) / 100.0
+	# P6-04 engine keys: large targets, the after-move bonus, armor pierce.
+	if int(t.get("size", 1)) > 1:
+		avg *= 1.0 + int(sk.get("vs_large_pct", 0)) / 100.0
+	var am = sk.get("after_move", null)
+	var moved: bool = bool(hero.get("_moved", false)) and am is Dictionary
+	if moved:
+		avg *= 1.0 + int(am.get("dmg_pct", 0)) / 100.0
+	# (Protection isn't counted for other skills, so only the pierce's gain is.)
+	var prot: int = clampi(int(t.get("prot", 0)) + StatusEffectsScript.stat(t, "prot"), 0, 90)
+	if prot > 0 and int(sk.get("pierce_pct", 0)) > 0:
+		avg *= (1.0 - CombatControllerScript.pierced_prot(prot, int(sk["pierce_pct"])) / 100.0) / (1.0 - prot / 100.0)
 	var el: String = str(hero.get("element", ""))
 	if el != "" and t.get("elements", null) is Dictionary:
 		avg *= float(t["elements"].get(el, 1.0))
 	var acc: int = int(hero.get("accuracy", 0)) + StatusEffectsScript.stat(hero, "accuracy") + load("res://scripts/domain/light_system.gd").val(gs.mission_light, "hero_accuracy")
 	var dod: int = int(t.get("dodge", 0)) + StatusEffectsScript.stat(t, "dodge")
-	var exp_dmg: float = avg * CombatResolverScript.hit_chance(acc, int(sk.get("skill_accuracy", 0)), dod)
+	var sk_acc: int = int(sk.get("skill_accuracy", 0)) + (int(am.get("accuracy", 0)) if moved else 0)
+	var exp_dmg: float = avg * CombatResolverScript.hit_chance(acc, sk_acc, dod)
 	var kill: float = 100.0 if avg >= float(t.get("hp", 0)) else 0.0
+	# An on_kill skill (Aguas Tranquilas) is the one to finish a marked enemy with.
+	if kill > 0.0 and sk.get("on_kill", null) is Dictionary and (not bool(sk["on_kill"].get("marked_only", false)) or StatusEffectsScript.has(t, "fichado")):
+		kill += 10.0
 	return exp_dmg + kill - float(t.get("hp", 0)) * 0.01

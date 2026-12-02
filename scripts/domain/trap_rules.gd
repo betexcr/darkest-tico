@@ -47,9 +47,20 @@ static func spotter(party: Array) -> Dictionary:
 	return best
 
 
+## The highest `key` stat (StatusEffects.stat: camp / skill buffs, quirks…) among the living.
+static func party_best(party: Array, key: String) -> int:
+	var best: int = 0
+	for h in party:
+		if h is Dictionary and not h.get("dead", false):
+			best = maxi(best, StatusEffectsScript.stat(h, key))
+	return best
+
+
 ## Chance in % that Desarmar works.
 static func disarm_chance(trap: Dictionary, party: Array, light: int) -> int:
 	var who: Dictionary = spotter(party)
 	var sense: int = StatusEffectsScript.resist_value(who, "trampa") if not who.is_empty() else 0
 	var c: int = sense + LightSystemScript.val(light, "trap_pct") - int(BalanceScript.req(trap, "difficulty", "traps.json trap"))
+	# P6-04: Herramienta Fina-style buffs (expedition_buff mod trap_pct); the party's best counts.
+	c += party_best(party, "trap_pct")
 	return clampi(c, num("disarm_min"), num("disarm_max"))

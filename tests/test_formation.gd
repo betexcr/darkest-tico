@@ -239,7 +239,7 @@ func _test_forced_moves(fm, gs, screen, cc) -> void:
 	var bal = load("res://scripts/domain/balance.gd")
 	bal.override("combat.hit_min", 1.0)
 	bal.override("combat.hit_max", 1.0)
-	cc._resolve_hero_attack(mont, patada, e1)
+	cc._resolve_hero_attack(mont, patada, [e1])
 	bal.reset()
 	await cc._apply_queued_moves()
 	_check(fm.position_of(e1, cc.enemies) == 2, "Patada de Corral pushes the enemy it hits back one position")

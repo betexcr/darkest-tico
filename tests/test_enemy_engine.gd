@@ -145,7 +145,7 @@ func _run() -> void:
 	for _k in 20:
 		mirror["dead"] = false
 		mirror["hp"] = mirror["hp_max"]
-		cc._resolve_hero_attack(h, atk, mirror)
+		cc._resolve_hero_attack(h, atk, [mirror])
 		if bool(mirror.get("dead", false)):
 			hit = true
 			break

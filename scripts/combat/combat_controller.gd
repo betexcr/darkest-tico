@@ -92,7 +92,7 @@ func skill_usable(hero: Dictionary, skill: Dictionary) -> bool:
 
 
 static func hits_enemy(skill: Dictionary) -> bool:
-	return str(skill.get("target", "enemy" if str(skill.get("kind", "")) == "attack" else "self")) == "enemy"
+	return ["enemy", "enemies"].has(str(skill.get("target", "enemy" if str(skill.get("kind", "")) == "attack" else "self")))
 
 
 ## Battlefield position (1-4) of a hero or enemy; 0 if dead.
@@ -196,8 +196,13 @@ func use_skill(skill: Dictionary, ally: Dictionary = {}) -> void:
 		await _after_action(enemy_before, party_before)
 		return
 	await _unit_for_hero(hero).play_action("attack" if kind == "attack" else "cast")
+	# P6-04: a hero who changed position since their last action gets the skill's after_move bonus.
+	var moved: bool = bool(hero.get("_moved", false))
+	hero["_moved"] = false
 	if kind == "attack":
-		_resolve_hero_attack(hero, skill, current_target(skill))
+		var foes: Array = targets_for(skill) if str(skill.get("target", "")) == "enemies" else [current_target(skill)]
+		_resolve_hero_attack(hero, skill, foes, moved)
+		await _self_move(hero, int(skill.get("self_move", 0)))
 	else:
 		_resolve_support(hero, skill, ally)
 	await _after_action(enemy_before, party_before)
@@ -327,6 +332,8 @@ func move_hero(other: Dictionary) -> void:
 		return
 	_awaiting_hero = false
 	_busy = true
+	hero["_moved"] = true
+	other["_moved"] = true
 	_swap_units(party, hero_units, hero, other)
 	_log("%s pasa a la posición %d (%s, a la %d)." % [hero.get("name", "?"), FormationScript.position_of(hero, party),
 		other.get("name", "?"), FormationScript.position_of(other, party)], "88aacc")
@@ -607,14 +614,30 @@ func _resolve_support(hero: Dictionary, skill: Dictionary, ally: Dictionary) -> 
 		if bool(skill.get("grant_guard", false)):
 			t["guarding"] = true
 			_log("  %s queda en guardia" % t.get("name", "?"), "88aacc")
+		# P6-04: Pulido de Reliquia — a Chiva worth part of the target's accessory bonuses.
+		if int(skill.get("trinket_boost_pct", 0)) > 0:
+			var tm: Dictionary = trinket_boost_mods(t, int(skill["trinket_boost_pct"]))
+			if tm.is_empty():
+				_log("  %s no lleva accesorios que pulir." % t.get("name", "?"), "999999")
+			else:
+				StatusEffectsScript.apply(t, "chiva", int(skill.get("turns", 2)), 0, {"mods": tm})
+				_log("  %s: accesorios pulidos (%s)" % [t.get("name", "?"), CampingSystemScript.mods_text(tm)], "88bb88")
+		# P6-04: a buff that lasts a few fights (trap disarm, loot, scouting…), like a camp buff.
+		if skill.get("expedition_buff", null) is Dictionary:
+			add_expedition_buff(t, skill)
 	for ap in _applies_list(skill.get("self_applies", null)):
 		_try_apply(hero, ap, false, "  ")
 	if skill.has("heal_min"):
 		_on_hero_healed(hero)
 
 
-func _resolve_hero_attack(hero: Dictionary, skill: Dictionary, enemy: Dictionary) -> void:
-	if enemy.is_empty():
+## `foes`: the chosen target, or every enemy in reach for a `target: "enemies"` skill (P6-04).
+## Hiding, Ira ciega, Bravata, self effects and the skill's stress cost happen once; each
+## enemy gets its own hit roll (`_strike`). `moved`: the hero changed position since their
+## last action (after_move bonus).
+func _resolve_hero_attack(hero: Dictionary, skill: Dictionary, foes: Array, moved: bool = false) -> void:
+	foes = foes.filter(func(e): return e is Dictionary and not e.is_empty())
+	if foes.is_empty():
 		return
 	# Attacking gives away a hidden hero.
 	if StatusEffectsScript.remove(hero, "agazapado"):
@@ -630,13 +653,30 @@ func _resolve_hero_attack(hero: Dictionary, skill: Dictionary, enemy: Dictionary
 	if light_cost > 0:
 		GameState.mission_light = maxi(GameState.mission_light - light_cost, 0)
 		_log("%s (bravata) agita la candela para lucirse: Luz -%d." % [hero.get("name", "?"), light_cost], "cc7744")
-	var sk_acc: int = int(skill.get("skill_accuracy", 0))
+	for ap in _applies_list(skill.get("self_applies", null)):
+		_try_apply(hero, ap, false, "")
+	var am: Dictionary = skill.get("after_move", {}) if moved and skill.get("after_move", null) is Dictionary else {}
+	if not am.is_empty():
+		_log("  %s viene en movimiento: %s." % [hero.get("name", "?"), skill.get("name", "?")], "88aacc")
+	var hit_any: bool = false
+	for enemy in foes:
+		if _strike(hero, skill, enemy, am):
+			hit_any = true
+	# The stress cost is paid on a hit (as before P6-04), once per use.
+	var cost: int = int(skill.get("self_stress", 0))
+	if cost > 0 and hit_any:
+		_log_all(StressSystemScript.add_stress(hero, cost))
+		_log("  %s: estrés +%d (costo)" % [hero.get("name", "?"), cost], "aa88cc")
+
+
+## One hit of a hero attack on one enemy. `am`: the after_move bonus in force ({} if none).
+## Returns whether it hit.
+func _strike(hero: Dictionary, skill: Dictionary, enemy: Dictionary, am: Dictionary) -> bool:
+	var sk_acc: int = int(skill.get("skill_accuracy", 0)) + int(am.get("accuracy", 0))
 	# Luz tiers (owner 2026-11-12): heroes aim worse in the dark.
 	var acc: int = int(hero.get("accuracy", 5)) + StatusEffectsScript.stat(hero, "accuracy") + LightSystemScript.val(GameState.mission_light, "hero_accuracy")
 	var dod: int = int(enemy.get("dodge", 5)) + StatusEffectsScript.stat(enemy, "dodge")
 	var p: float = CombatResolverScript.hit_chance(acc, sk_acc, dod)
-	for ap in _applies_list(skill.get("self_applies", null)):
-		_try_apply(hero, ap, false, "")
 	if randf() > p:
 		_log("%s falla %s." % [hero.get("name", "?"), skill.get("name", "")], "")
 		var mu = _unit_for_enemy(enemy)
@@ -645,14 +685,19 @@ func _resolve_hero_attack(hero: Dictionary, skill: Dictionary, enemy: Dictionary
 		_sfx("miss")
 		_log_all(StressSystemScript.add_stress(hero, BalanceScript.int_of("combat.miss_stress")))
 		_enemy_riposte(enemy, hero)
-		return
+		return false
 	var raw: int = CombatResolverScript.roll_damage(skill) + int(hero.get("dmg_bonus", 0))
-	var crit: bool = CombatResolverScript.roll_crit(int(hero.get("crit", 5)) + StatusEffectsScript.stat(hero, "crit") + int(skill.get("skill_crit", 0)), 0)
+	var crit: bool = CombatResolverScript.roll_crit(int(hero.get("crit", 5)) + StatusEffectsScript.stat(hero, "crit") + int(skill.get("skill_crit", 0)) + int(am.get("crit", 0)), 0)
 	var dmg: int = CombatResolverScript.resolve_attack_damage(maxi(raw, 1), crit)
 	dmg = _scaled_damage(dmg, hero, enemy, skill)
+	if int(am.get("dmg_pct", 0)) != 0:
+		dmg = maxi(int(round(dmg * (1.0 + int(am["dmg_pct"]) / 100.0))), 1)
 	# A skill's own element (P3-17, e.g. Agua Bendita del Tubo) beats the weapon's.
 	dmg = _elemental(dmg, str(skill.get("element", hero.get("element", ""))), enemy)
 	var eprot: int = int(enemy.get("prot", 0)) + StatusEffectsScript.stat(enemy, "prot")
+	# P6-04: armor pierce ignores part of the protection.
+	eprot = pierced_prot(eprot, int(skill.get("pierce_pct", 0)))
+	var was_marked: bool = StatusEffectsScript.has(enemy, "fichado")
 	if eprot > 0:
 		dmg = CombatResolverScript.final_damage(dmg, 0, eprot)
 	if crit:
@@ -676,15 +721,103 @@ func _resolve_hero_attack(hero: Dictionary, skill: Dictionary, enemy: Dictionary
 	if bool(enemy.get("illusion", false)) and int(enemy.get("illusion_stress", 0)) > 0:
 		_log("  ¡Era un reflejo! %s se asusta." % hero.get("name", "?"), "aa88cc")
 		_log_all(StressSystemScript.add_stress(hero, int(enemy["illusion_stress"])))
-	var cost: int = int(skill.get("self_stress", 0))
-	if cost > 0:
-		_log_all(StressSystemScript.add_stress(hero, cost))
-		_log("  %s: estrés +%d (costo)" % [hero.get("name", "?"), cost], "aa88cc")
 	if crit:
 		_log("%s — %s a %s ¡CRÍTICO! %d" % [hero.get("name", "?"), skill.get("name", "?"), enemy.get("name", "?"), dmg], "ddbb55")
 		_crit_relief()
 	else:
 		_log("%s — %s a %s: %d" % [hero.get("name", "?"), skill.get("name", "?"), enemy.get("name", "?"), dmg], "")
+	if bool(enemy.get("dead", false)):
+		_on_kill(hero, skill, was_marked)
+	return true
+
+
+## Chiva mods for Pulido de Reliquia: `pct`% of the combat bonuses on the hero's accessories
+## (accuracy, crit, dodge, speed, prot), each rounded, zeros left out.
+static func trinket_boost_mods(hero: Dictionary, pct: int) -> Dictionary:
+	var sums: Dictionary = {}
+	var eq = hero.get("equipment", {})
+	if eq is Dictionary:
+		for slot in ["accessory1", "accessory2"]:
+			var item: Dictionary = GameState.get_item(str(eq.get(slot, "")))
+			var bonus = item.get("bonus", {})
+			if bonus is Dictionary:
+				for k in ["accuracy", "crit", "dodge", "speed", "prot"]:
+					sums[k] = int(sums.get(k, 0)) + int(bonus.get(k, 0))
+	var out: Dictionary = {}
+	for k in sums:
+		var v: int = int(round(int(sums[k]) * pct / 100.0))  # structural: percent
+		if v > 0:
+			out[k] = v
+	return out
+
+
+## expedition_buff (P6-04): a camp-style buff for `fights` fights; the same name replaces.
+static func add_expedition_buff(hero: Dictionary, skill: Dictionary) -> void:
+	var eb: Dictionary = skill["expedition_buff"]
+	var name: String = str(eb.get("name", skill.get("name", "")))
+	if hero.get("camp_buffs", null) is Array:
+		hero["camp_buffs"] = (hero["camp_buffs"] as Array).filter(func(b): return not (b is Dictionary and str(b.get("name", "")) == name))
+	CampingSystemScript.add_buff(hero, str(skill.get("id", "")), name, eb.get("mods", {}), int(eb.get("fights", 1)), str(skill.get("name", "")))
+
+
+## Protection left after a skill's armor pierce (P6-04 pierce_pct, e.g. Espuela Corta).
+static func pierced_prot(prot: int, pierce_pct: int) -> int:
+	if pierce_pct <= 0 or prot <= 0:
+		return prot
+	return maxi(int(round(prot * (1.0 - clampi(pierce_pct, 0, 100) / 100.0))), 0)  # structural: percent
+
+
+## on_kill (P6-04, e.g. Aguas Tranquilas): the attacker heals / calms when this attack kills;
+## `marked_only` asks that the enemy was Fichado.
+func _on_kill(hero: Dictionary, skill: Dictionary, was_marked: bool) -> void:
+	var ok = skill.get("on_kill", null)
+	if not (ok is Dictionary) or (bool(ok.get("marked_only", false)) and not was_marked):
+		return
+	if hero.get("dead", false):
+		return
+	if ok.has("heal_min"):
+		var amt: int = randi_range(int(ok["heal_min"]), int(ok.get("heal_max", ok["heal_min"])))
+		if _heal(hero, amt):
+			_log("  %s se repone: +%d PV" % [hero.get("name", "?"), amt], "88bb88")
+	var rel: int = int(ok.get("stress_relief", 0))
+	if rel > 0:
+		_log_all(StressSystemScript.add_stress(hero, -rel))
+		_log("  %s estrés -%d" % [hero.get("name", "?"), rel], "88bb88")
+
+
+## self_move (P6-04: Derrape lunges forward, Patinazo steps back): the attacker moves `delta`
+## positions after the attack (negative = toward the front). Amarrado holds them; Empujones
+## does not, the move is their own.
+func _self_move(hero: Dictionary, delta: int) -> void:
+	if delta == 0 or not FormationScript.is_alive(hero):
+		return
+	var alive: int = FormationScript.living(party).size()
+	var before: int = FormationScript.position_of(hero, party)
+	var to: int = clampi(before + delta, 1, alive)
+	if to == before:
+		return
+	if StatusEffectsScript.has(hero, "amarrado"):
+		_log("  %s está amarrado: no se mueve." % hero.get("name", "?"), "999999")
+		return
+	var order: Array = FormationScript.move_to(party, hero, to)
+	_mark_moved(party, order)
+	_reorder_side(party, hero_units, order)
+	_log("  %s %s a la posición %d." % [hero.get("name", "?"), "avanza" if to < before else "retrocede", to], "88aacc")
+	var u = _unit_for_hero(hero)
+	if u != null:
+		u.float_text("¡Avanza!" if to < before else "¡Atrás!", COLOR_MOVE)
+	_refresh_units()
+	_refresh_markers()
+	await _pause(0.25)
+
+
+## Flag (`_moved`) every living unit whose position changes from `side`'s order to
+## `new_order`: the after_move bonus of their next attack (P6-04).
+func _mark_moved(side: Array, new_order: Array) -> void:
+	for k in side.size():
+		var u = side[k]
+		if u is Dictionary and FormationScript.is_alive(u) and not is_same(new_order[k], u):
+			u["_moved"] = true
 
 
 func _apply_damage_to_enemy(enemy: Dictionary, dmg: int) -> void:
@@ -1004,6 +1137,9 @@ func _scaled_damage(dmg: int, attacker: Dictionary, target: Dictionary, skill: D
 	var pct: int = StatusEffectsScript.stat(attacker, "dmg_pct")
 	if StatusEffectsScript.has(target, "fichado"):
 		pct += int(skill.get("vs_marked_pct", 0))
+	# P6-04: Domador-style skills hit large (size 2) enemies harder.
+	if int(target.get("size", 1)) > 1:  # structural: size 2 = large
+		pct += int(skill.get("vs_large_pct", 0))
 	# P6-03: some hero skills hit one enemy family harder (e.g. the Sabanero against bestias).
 	var vf = skill.get("vs_family", null)
 	if vf is Dictionary:
@@ -1284,7 +1420,9 @@ func _force_move(unit: Dictionary, skill: Dictionary) -> void:
 		if u != null:
 			u.float_text("Aguanta", COLOR_MISS)
 		return
-	_reorder_side(side, units, FormationScript.move_to(side, unit, target_pos))
+	var order: Array = FormationScript.move_to(side, unit, target_pos)
+	_mark_moved(side, order)
+	_reorder_side(side, units, order)
 	var word: String = "¡Revuelto!" if shuffle else ("¡Jalado!" if target_pos < before else "¡Empujado!")
 	_log("  %s pasa a la posición %d (%s)." % [who, target_pos, word.trim_prefix("¡").trim_suffix("!").to_lower()], "88aacc")
 	if u != null:

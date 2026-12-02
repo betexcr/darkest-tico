@@ -759,6 +759,9 @@ func _enter_room() -> void:
 	_mode = Mode.EXPLORE
 	_refresh_all()
 	_show_explore_actions()
+	if GameState.pending_scout_note != "":
+		_log_line(GameState.pending_scout_note, "88aacc")
+		GameState.pending_scout_note = ""
 	# P6-02: a region hazard hit on the way in (poison flora, falling rocks, a false exit…).
 	if not GameState.pending_hazards.is_empty():
 		var hzs: Array = GameState.pending_hazards.duplicate()

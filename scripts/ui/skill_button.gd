@@ -8,6 +8,7 @@ const TooltipCardScript := preload("res://scripts/ui/tooltip_card.gd")
 const SkillRanksScript := preload("res://scripts/domain/skill_ranks.gd")
 const StatusEffectsScript := preload("res://scripts/domain/status_effects.gd")
 const FormationScript := preload("res://scripts/domain/formation.gd")
+const CampingSystemScript := preload("res://scripts/domain/camping_system.gd")
 const SIZE := Vector2(52, 52)
 ## How an effects line starts (see `body_for`).
 const EFFECT_PREFIXES := ["Ataque:", "Cura ", "Alivia ", "Objetivo:", "Desde posición"]
@@ -108,7 +109,8 @@ static func body_for(sk: Dictionary) -> String:
 				for m in ap["mods"]:
 					if ap["mods"][m] is float or ap["mods"][m] is int:
 						parts.append("%s: %+d %s" % [nm, int(ap["mods"][m]), SkillRanksScript.MOD_NAMES.get(str(m), str(m))])
-	var who: String = {"self": "a sí mismo", "ally": "al aliado elegido", "party": "a toda la cuadrilla"}.get(str(sk.get("target", "")), "")
+	var who: String = {"self": "a sí mismo", "ally": "al aliado elegido", "party": "a toda la cuadrilla",
+		"enemies": "todos los enemigos a su alcance"}.get(str(sk.get("target", "")), "")
 	if who != "":
 		parts.append("Objetivo: " + who)
 	# Forced moves (P1-03b).
@@ -119,6 +121,34 @@ static func body_for(sk: Dictionary) -> String:
 		parts.append("Lo empuja %d posición%s hacia atrás" % [mt, "" if mt == 1 else "es"])
 	if bool(sk.get("shuffle_target", false)):
 		parts.append("Lo revuelve a otra posición")
+	# P6-04 hero engine (doc 03 nos. 11-16).
+	var sm: int = int(sk.get("self_move", 0))
+	if sm != 0:
+		parts.append("%s %d posición%s" % ["Avanza" if sm < 0 else "Retrocede", absi(sm), "" if absi(sm) == 1 else "es"])
+	var am = sk.get("after_move", null)
+	if am is Dictionary:
+		var bits: PackedStringArray = PackedStringArray()
+		for k in am:
+			bits.append("%+d %s" % [int(am[k]), SkillRanksScript.MOD_NAMES.get(str(k), str(k))])
+		parts.append("Si se movió: " + ", ".join(bits))
+	if int(sk.get("pierce_pct", 0)) > 0:
+		parts.append("Ignora %d%% de protección" % int(sk["pierce_pct"]))
+	if int(sk.get("vs_large_pct", 0)) > 0:
+		parts.append("+%d%% de daño a enemigos grandes" % int(sk["vs_large_pct"]))
+	var ok = sk.get("on_kill", null)
+	if ok is Dictionary:
+		var gain: PackedStringArray = PackedStringArray()
+		if ok.has("heal_min"):
+			gain.append("cura %d–%d PV" % [int(ok["heal_min"]), int(ok.get("heal_max", ok["heal_min"]))])
+		if int(ok.get("stress_relief", 0)) > 0:
+			gain.append("alivia %d de estrés" % int(ok["stress_relief"]))
+		parts.append("%s: %s" % ["Si mata a un fichado" if bool(ok.get("marked_only", false)) else "Si mata", ", ".join(gain)])
+	if int(sk.get("trinket_boost_pct", 0)) > 0:
+		parts.append("Potencia los accesorios un %d%% (%d turnos)" % [int(sk["trinket_boost_pct"]), int(sk.get("turns", 2))])
+	var eb = sk.get("expedition_buff", null)
+	if eb is Dictionary:
+		parts.append("Por %d pelea%s: %s" % [int(eb.get("fights", 1)), "" if int(eb.get("fights", 1)) == 1 else "s",
+			CampingSystemScript.mods_text(eb.get("mods", {}))])
 	# P6-03: more damage against one enemy family.
 	var vf = sk.get("vs_family", null)
 	if vf is Dictionary:
