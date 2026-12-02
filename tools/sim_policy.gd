@@ -24,7 +24,6 @@ const StatusEffectsScript := preload("res://scripts/domain/status_effects.gd")
 const ItemEffectsScript := preload("res://scripts/domain/item_effects.gd")
 const StressSystemScript := preload("res://scripts/domain/stress_system.gd")
 const FormationScript := preload("res://scripts/domain/formation.gd")
-const CombatControllerScript := preload("res://scripts/combat/combat_controller.gd")
 
 ## Smart policy: heal an ally below this share of PV (or Al Borde)…
 const HEAL_BELOW := 0.4
@@ -164,7 +163,7 @@ func _smart_support(hero: Dictionary, usable: Array) -> bool:
 			if int(sk.get("trinket_boost_pct", 0)) > 0:
 				for h in living:
 					if _reaches(sk, hero, h) and not StatusEffectsScript.has(h, "chiva") \
-							and not CombatControllerScript.trinket_boost_mods(h, int(sk["trinket_boost_pct"])).is_empty():
+							and not cc.trinket_boost_mods(h, int(sk["trinket_boost_pct"])).is_empty():
 						_count(hero, str(sk.get("name", "?")))
 						cc.use_skill(sk, h)
 						return true
@@ -309,7 +308,7 @@ func attack_score(hero: Dictionary, sk: Dictionary, t: Dictionary) -> float:
 	# (Protection isn't counted for other skills, so only the pierce's gain is.)
 	var prot: int = clampi(int(t.get("prot", 0)) + StatusEffectsScript.stat(t, "prot"), 0, 90)
 	if prot > 0 and int(sk.get("pierce_pct", 0)) > 0:
-		avg *= (1.0 - CombatControllerScript.pierced_prot(prot, int(sk["pierce_pct"])) / 100.0) / (1.0 - prot / 100.0)
+		avg *= (1.0 - cc.pierced_prot(prot, int(sk["pierce_pct"])) / 100.0) / (1.0 - prot / 100.0)
 	var el: String = str(hero.get("element", ""))
 	if el != "" and t.get("elements", null) is Dictionary:
 		avg *= float(t["elements"].get(el, 1.0))

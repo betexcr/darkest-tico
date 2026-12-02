@@ -35,12 +35,13 @@ Newest entry first. Every agent session ends by adding an entry here (rules: [..
   - `tools/sim_policy.gd`: multi-target sum, after-move / pierce / large / on_kill scoring, safe `self_move`, trinket boost in round 1, expedition buffs when one weak enemy is left.
   - Tests: `tests/test_hero_engine.gd` (new); `test_formation.gd` / `test_enemy_engine.gd` callers now pass an Array.
   - Docs: doc 03 note, AGENTS.md §4, plan.
-- **Verified:** `validate_data.py` 0 errors 0 warnings; `godot --import`; full `tests/run_tests.gd` 30 of 30; `test_hero_engine` passed 4 runs in a row. Combat sim (300 runs, default party) running at handoff time; result in the next commit.
+- **Verified:** `validate_data.py` 0 errors 0 warnings; `godot --import`; full `tests/run_tests.gd` 30 of 30; `test_hero_engine` passed 4 runs in a row. `sim_combat --runs 2000 --node all`: identical numbers to 971c4a5 (no catalog skill uses the keys). `playtest_campaign` starts.
 - **Not verified / risks:**
   - No catalog skill uses the keys yet, so none of this has been played. P6-21–23 will be the first real use.
   - A multi-target skill fires at once on click (no target to pick), and the stage doesn't highlight every enemy it will hit (the tooltip says "Objetivo: todos los enemigos a su alcance").
   - The validator requires a `self_move` skill to be movable from every `use_ranks` (a lunge not from position 1, a retreat not from 4).
   - A skill's `self_stress` cost is still paid only on a hit.
+  - `tools/sim_policy.gd` must not preload `combat_controller.gd`: under `-s` the GameState autoload doesn't exist at compile time. Call the controller's static helpers through `cc.` instead (this broke the sims once).
 - **Decisions needed:** none new. Still open:
   - the Fragmentos economy;
   - El Herrero's and the Capataz's Campeón;
