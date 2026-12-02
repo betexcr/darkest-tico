@@ -127,6 +127,8 @@ Role model follows DD tactical ranks and FF-style clarity.
   - `Raices Vivas`: root/pull.
   - `Llamado Ancestral`: team resist aura.
 
+- **Built (P6-20, 2026-12-02)** as `chaman_bribri` ("Chamán Bribri" / "Chamana Bribri", art base sex m). Owner 2026-11-26: written and drawn respectfully, no caricature — a healer-guide (awá) of Talamanca who works with the forest, Sibú and cacao; plain Costa Rican first names; portraits and sprites ban headdresses, feathers and face paint. Basic attack *Marca del Bosque* (carved staff: fichado + Salado −8 esquiva); *Susurro de Sibú* (sagrado, may stun, +30% vs fichados); *Raíces Vivas* (pull 1, may root); *Llamado Ancestral* (party: quita susto, +8 protección). To learn: `Bendición del Cacao` (party heal + calm), `Lluvia de Talamanca` (agua, +40% vs fichados, from 3–4), `Ojo del Gavilán` (ally: +6 precisión, +5 crítico).
+
 ## 8) Maestra de Escuela Rural
 
 - Role: Control / Support
@@ -137,6 +139,8 @@ Role model follows DD tactical ranks and FF-style clarity.
   - `Regla en Mano`: stun chance vs low resolve enemies.
   - `Tarea Pendiente`: accuracy debuff and stress chip.
   - `Clase de Repaso`: party accuracy buff.
+
+- **Built (P6-20, 2026-12-02)** as `maestra_rural` ("Maestra de Escuela Rural" / "Maestro de Escuela Rural", art base sex f; names "Niña …" / "Profe …"). Basic attack *Regla en Mano* (wooden ruler, may stun); *Lista de Asistencia* (party +2 velocidad); *Tarea Pendiente* (Salado −8 precisión); *Clase de Repaso* (party +6 precisión, calm). To learn: `Tiza Voladora` (+5 precisión, from 3–4), `Merienda del Comedor` (party heal + calm), `Nota para los Papás` (fichado + −15% daño). "Stun vs low resolve" has no enemy resolve to read, so the stun is a flat 20%.
 
 ## 9) Exorcista de Barrio
 
