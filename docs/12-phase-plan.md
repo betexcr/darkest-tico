@@ -1028,7 +1028,7 @@ Every region task includes: the generator and pools; 8–10 enemies following do
 - Result: Monje in the Bosque and the Ruinas, Recolector in the Cañaverales and the Pueblo (doc 05 §3.2). New `--node roaming` in `tools/sim_combat.gd`; `GameState.roaming_enemy_name()` for the map tooltip; `tests/test_enemies.gd` block over the four regions. Portraits are owner picks.
 
 ### P6-20 · M · Classes: Shaman Bribri + Maestra de Escuela Rural
-- Status: `todo` · Depends: — (uses P6-03 families if done) · Spec: `03` nos. 7, 8; `08`
+- Status: `in-progress (claude, betomm/blissful-dijkstra-f06pdx, 2026-12-02)` · Depends: — (uses P6-03 families if done) · Spec: `03` nos. 7, 8; `08`
 - Done when: [ ] the class checklist at the top of P6 for both
 
 ### P6-21 · M · Classes: Pistero de Motocross + Cazadora de Cerro

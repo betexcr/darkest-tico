@@ -1193,6 +1193,343 @@
         "aturdido"
       ],
       "description": "Un power bank y un cable pelado: cura al aliado elegido y le quita lo atarantado."
+    },
+    {
+      "id": "marca_del_bosque",
+      "name": "Marca del Bosque",
+      "kind": "attack",
+      "target": "enemy",
+      "use_ranks": [
+        2,
+        3,
+        4
+      ],
+      "target_ranks": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "damage_min": 3,
+      "damage_max": 6,
+      "skill_accuracy": 2,
+      "applies": [
+        {
+          "status": "fichado",
+          "chance": 1.0,
+          "turns": 3
+        },
+        {
+          "status": "salado",
+          "chance": 0.8,
+          "turns": 3,
+          "mods": {
+            "dodge": -8
+          }
+        }
+      ],
+      "description": "Un golpe con el bastón de madera de pejibaye que deja la marca del bosque: queda fichado y esquiva menos."
+    },
+    {
+      "id": "susurro_de_sibu",
+      "name": "Susurro de Sibú",
+      "kind": "attack",
+      "target": "enemy",
+      "use_ranks": [
+        2,
+        3,
+        4
+      ],
+      "target_ranks": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "damage_min": 4,
+      "damage_max": 7,
+      "skill_accuracy": 0,
+      "element": "sagrado",
+      "vs_marked_pct": 30,
+      "applies": {
+        "status": "aturdido",
+        "chance": 0.3,
+        "turns": 1
+      },
+      "description": "Pide en voz baja la protección de Sibú: lo que no es de este mundo tiembla y puede quedar atarantado. +30% de daño a fichados."
+    },
+    {
+      "id": "raices_vivas",
+      "name": "Raíces Vivas",
+      "kind": "attack",
+      "target": "enemy",
+      "use_ranks": [
+        2,
+        3,
+        4
+      ],
+      "target_ranks": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "damage_min": 2,
+      "damage_max": 4,
+      "skill_accuracy": 2,
+      "move_target": -1,
+      "applies": {
+        "status": "amarrado",
+        "chance": 0.6,
+        "turns": 2
+      },
+      "description": "Las raíces del monte salen del suelo, lo jalan hacia adelante y lo pueden dejar amarrado."
+    },
+    {
+      "id": "llamado_ancestral",
+      "name": "Llamado Ancestral",
+      "kind": "buff",
+      "target": "party",
+      "use_ranks": [
+        2,
+        3,
+        4
+      ],
+      "stress_relief": 3,
+      "cure": [
+        "susto"
+      ],
+      "applies": {
+        "status": "chiva",
+        "turns": 2,
+        "mods": {
+          "prot": 8
+        }
+      },
+      "description": "Llama a los que cuidaron estas montañas antes: la cuadrilla pierde el susto y queda chiva, +8 protección por 2 turnos."
+    },
+    {
+      "id": "bendicion_del_cacao",
+      "name": "Bendición del Cacao",
+      "kind": "heal",
+      "target": "party",
+      "use_ranks": [
+        2,
+        3,
+        4
+      ],
+      "heal_min": 2,
+      "heal_max": 4,
+      "stress_relief": 3,
+      "description": "Reparte cacao preparado como se hace en Talamanca: cura un poco y calma a toda la cuadrilla."
+    },
+    {
+      "id": "lluvia_de_talamanca",
+      "name": "Lluvia de Talamanca",
+      "kind": "attack",
+      "target": "enemy",
+      "use_ranks": [
+        3,
+        4
+      ],
+      "target_ranks": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "damage_min": 5,
+      "damage_max": 8,
+      "skill_accuracy": 1,
+      "element": "agua",
+      "vs_marked_pct": 40,
+      "description": "La lluvia de la cordillera cae de golpe sobre uno solo: daño de agua, +40% a fichados."
+    },
+    {
+      "id": "ojo_del_gavilan",
+      "name": "Ojo del Gavilán",
+      "kind": "buff",
+      "target": "ally",
+      "use_ranks": [
+        2,
+        3,
+        4
+      ],
+      "stress_relief": 2,
+      "applies": {
+        "status": "chiva",
+        "turns": 2,
+        "mods": {
+          "accuracy": 6,
+          "crit": 5
+        }
+      },
+      "description": "Le presta al aliado elegido la vista del gavilán: queda chiva, +6 precisión y +5 crítico por 2 turnos."
+    },
+    {
+      "id": "regla_en_mano",
+      "name": "Regla en Mano",
+      "kind": "attack",
+      "target": "enemy",
+      "use_ranks": [
+        1,
+        2,
+        3
+      ],
+      "target_ranks": [
+        1,
+        2
+      ],
+      "damage_min": 5,
+      "damage_max": 8,
+      "skill_accuracy": 2,
+      "applies": {
+        "status": "aturdido",
+        "chance": 0.2,
+        "turns": 1
+      },
+      "description": "Un reglazo de madera en la mano, como en los tiempos de antes: puede dejarlo atarantado."
+    },
+    {
+      "id": "lista_de_asistencia",
+      "name": "Lista de Asistencia",
+      "kind": "buff",
+      "target": "party",
+      "use_ranks": [
+        2,
+        3,
+        4
+      ],
+      "stress_relief": 2,
+      "applies": {
+        "status": "chiva",
+        "turns": 2,
+        "mods": {
+          "speed": 2
+        }
+      },
+      "description": "¡Presente! Pasa lista y nadie se queda atrás: toda la cuadrilla queda chiva, +2 velocidad por 2 turnos."
+    },
+    {
+      "id": "tarea_pendiente",
+      "name": "Tarea Pendiente",
+      "kind": "attack",
+      "target": "enemy",
+      "use_ranks": [
+        2,
+        3,
+        4
+      ],
+      "target_ranks": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "damage_min": 3,
+      "damage_max": 5,
+      "skill_accuracy": 3,
+      "applies": {
+        "status": "salado",
+        "chance": 0.8,
+        "turns": 3,
+        "mods": {
+          "accuracy": -8
+        }
+      },
+      "description": "Le deja una tarea larguísima para mañana: queda salado, -8 precisión por 3 turnos."
+    },
+    {
+      "id": "clase_de_repaso",
+      "name": "Clase de Repaso",
+      "kind": "buff",
+      "target": "party",
+      "use_ranks": [
+        2,
+        3,
+        4
+      ],
+      "stress_relief": 3,
+      "applies": {
+        "status": "chiva",
+        "turns": 2,
+        "mods": {
+          "accuracy": 6
+        }
+      },
+      "description": "Repasan juntos lo que ya saben hacer: toda la cuadrilla se calma y queda chiva, +6 precisión por 2 turnos."
+    },
+    {
+      "id": "tiza_voladora",
+      "name": "Tiza Voladora",
+      "kind": "attack",
+      "target": "enemy",
+      "use_ranks": [
+        3,
+        4
+      ],
+      "target_ranks": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "damage_min": 4,
+      "damage_max": 7,
+      "skill_accuracy": 5,
+      "vs_marked_pct": 30,
+      "description": "La tiza sale volando desde la pizarra y nunca falla: +5 precisión, +30% de daño a fichados."
+    },
+    {
+      "id": "merienda_del_comedor",
+      "name": "Merienda del Comedor",
+      "kind": "heal",
+      "target": "party",
+      "use_ranks": [
+        2,
+        3,
+        4
+      ],
+      "heal_min": 2,
+      "heal_max": 4,
+      "stress_relief": 2,
+      "description": "Arroz con leche del comedor escolar para todos: cura un poco y calma."
+    },
+    {
+      "id": "nota_para_los_papas",
+      "name": "Nota para los Papás",
+      "kind": "attack",
+      "target": "enemy",
+      "use_ranks": [
+        2,
+        3,
+        4
+      ],
+      "target_ranks": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "damage_min": 1,
+      "damage_max": 3,
+      "skill_accuracy": 4,
+      "applies": [
+        {
+          "status": "fichado",
+          "chance": 1.0,
+          "turns": 3
+        },
+        {
+          "status": "salado",
+          "chance": 0.7,
+          "turns": 3,
+          "mods": {
+            "dmg_pct": -15
+          }
+        }
+      ],
+      "description": "Una nota en el cuaderno para que la firmen en la casa: queda fichado y pega con menos ganas."
     }
   ]
 }

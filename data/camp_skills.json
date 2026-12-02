@@ -121,6 +121,18 @@
     {"id": "novena_expres", "name": "Novena exprés", "cost": 4, "target": "party", "classes": ["exorcista"],
       "desc": "Cuadrilla: -10 estrés.", "effects": {"stress": -10}},
     {"id": "estampita_en_la_bolsa", "name": "Estampita en la bolsa", "cost": 2, "target": "ally", "classes": ["exorcista"],
-      "desc": "Un compañero: +5 esquiva por 4 peleas.", "effects": {"buff": {"mods": {"dodge": 5}, "fights": 4}}}
+      "desc": "Un compañero: +5 esquiva por 4 peleas.", "effects": {"buff": {"mods": {"dodge": 5}, "fights": 4}}},
+    {"id": "fogata_de_cacao", "name": "Fogata de cacao", "cost": 3, "target": "party", "classes": ["chaman_bribri"], "desc": "Cuadrilla: -10 estrés.", "effects": {"stress": -10}},
+    {"id": "hojas_de_bijagua", "name": "Hojas de bijagua", "cost": 2, "target": "ally", "classes": ["chaman_bribri"], "desc": "Un compañero: cura 20% PV y quita sangrado.", "effects": {"heal_pct": 20, "cure": ["sangrado"]}},
+    {"id": "escuchar_el_monte", "name": "Escuchar el monte", "cost": 3, "target": "self", "classes": ["chaman_bribri"], "desc": "Evita la emboscada. Propio: -8 estrés.", "effects": {"stress": -8}, "prevent_ambush": true},
+    {"id": "historias_de_sibu", "name": "Historias de Sibú", "cost": 4, "target": "party", "classes": ["chaman_bribri"], "desc": "Cuadrilla: -15% estrés recibido por 4 peleas.", "effects": {"buff": {"mods": {"stress_pct": -15}, "fights": 4}}},
+    {"id": "pintura_de_achiote", "name": "Pintura de achiote", "cost": 3, "target": "ally", "classes": ["chaman_bribri"], "desc": "Un compañero: +5 esquiva por 4 peleas.", "effects": {"buff": {"mods": {"dodge": 5}, "fights": 4}}},
+    {"id": "rastro_del_tapir", "name": "Rastro de la danta", "cost": 2, "target": "party", "classes": ["chaman_bribri"], "desc": "Cuadrilla: +4 precisión por 4 peleas.", "effects": {"buff": {"mods": {"accuracy": 4}, "fights": 4}}},
+    {"id": "dictado_junto_al_fuego", "name": "Dictado junto al fuego", "cost": 2, "target": "party", "classes": ["maestra_rural"], "desc": "Cuadrilla: -6 estrés.", "effects": {"stress": -6}},
+    {"id": "botiquin_de_la_escuela", "name": "Botiquín de la escuela", "cost": 3, "target": "ally", "classes": ["maestra_rural"], "desc": "Un compañero: cura 25% PV.", "effects": {"heal_pct": 25}},
+    {"id": "cuento_antes_de_dormir", "name": "Cuento antes de dormir", "cost": 2, "target": "ally", "classes": ["maestra_rural"], "desc": "Un compañero: -18 estrés.", "effects": {"stress": -18}},
+    {"id": "plan_de_leccion", "name": "Plan de lección", "cost": 4, "target": "party", "classes": ["maestra_rural"], "desc": "Cuadrilla: +5 precisión por 4 peleas.", "effects": {"buff": {"mods": {"accuracy": 5}, "fights": 4}}},
+    {"id": "turno_de_vigilancia", "name": "Turno de vigilancia", "cost": 3, "target": "self", "classes": ["maestra_rural"], "desc": "Evita la emboscada. Propio: -6 estrés.", "effects": {"stress": -6}, "prevent_ambush": true},
+    {"id": "himno_de_la_escuela", "name": "Himno de la escuela", "cost": 3, "target": "party", "classes": ["maestra_rural"], "desc": "Cuadrilla: +8% daño por 4 peleas.", "effects": {"buff": {"mods": {"dmg_pct": 8}, "fights": 4}}}
   ]
 }
