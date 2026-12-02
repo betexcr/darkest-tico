@@ -6815,7 +6815,11 @@
         ],
         "dead_rotate": 180,
         "negative_extra": "antelope, goat, bison, yak, horse"
-      }
+      },
+      {"id": "chaman_bribri", "look": "dignified elderly Indigenous man healer, grey hair pulled back, plain dark cotton shirt and trousers, woven bag across the chest", "seed": 5300, "body": "humanoid", "weapon": "a carved wooden staff", "weapon_shape": {"kind": "line", "angle": 110, "length": 0.45, "hand": "right"}, "negative_extra": "headdress, feathers, war paint, face paint, costume, mask, caricature, dancing, woman"},
+      {"id": "chaman_bribri_f", "look": "dignified Indigenous woman healer, long straight black hair, plain dark cotton dress, woven bag across the chest", "seed": 5310, "body": "humanoid", "weapon": "a carved wooden staff", "weapon_shape": {"kind": "line", "angle": 110, "length": 0.45, "hand": "right"}, "negative_extra": "headdress, feathers, war paint, face paint, costume, mask, caricature, dancing, man, beard"},
+      {"id": "maestra_rural", "look": "rural schoolteacher woman, dark hair in a bun, white high-collared blouse, long dark skirt", "seed": 5320, "body": "humanoid", "weapon": "a wooden ruler", "weapon_shape": {"kind": "line", "angle": 30, "length": 0.22, "hand": "right"}, "negative_extra": "man, beard, nun, sword"},
+      {"id": "maestra_rural_m", "look": "rural schoolteacher man, black mustache, slicked dark hair, white shirt, dark tie, dark waistcoat and trousers", "seed": 5330, "body": "humanoid", "weapon": "a wooden ruler", "weapon_shape": {"kind": "line", "angle": 30, "length": 0.22, "hand": "right"}, "negative_extra": "woman, sword, priest"}
     ]
   }
 }
