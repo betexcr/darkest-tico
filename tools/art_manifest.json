@@ -5422,6 +5422,50 @@
       "subject": "three-quarter length gaunt old tax collector in a dark frock coat and hat, ledger book under his arm, cane, coins, colonial street at night",
       "style": "dark gothic oil painting, folk horror, cold moonlight, deep black shadows, muted colors, painterly brushstrokes, game art",
       "negative_extra": "close-up, extreme close-up, face only, cropped head, candle, signature, text, watermark, frame, border"
+    },
+    {
+      "id": "portrait_chaman_bribri",
+      "out": "assets/portraits/chaman_bribri.png",
+      "size": [
+        512,
+        512
+      ],
+      "seed": 1210,
+      "subject": "portrait of a dignified Indigenous Bribri elder healer from Talamanca, Costa Rica, short black hair, plain cotton shirt, woven bag on his shoulder, carved wooden staff, cacao pods, calm wise face, rainforest at night",
+      "negative_extra": "headdress, feathers, war paint, face paint, costume, mask, caricature, cartoon, signature, text, watermark, frame, border"
+    },
+    {
+      "id": "portrait_chaman_bribri_f",
+      "out": "assets/portraits/chaman_bribri_f.png",
+      "size": [
+        512,
+        512
+      ],
+      "seed": 1220,
+      "subject": "portrait of a dignified Indigenous Bribri woman healer from Talamanca, Costa Rica, long black hair, plain cotton dress, woven bag, carved wooden staff, cacao pods, calm wise face, rainforest at night",
+      "negative_extra": "headdress, feathers, war paint, face paint, costume, mask, caricature, cartoon, signature, text, watermark, frame, border"
+    },
+    {
+      "id": "portrait_maestra_rural",
+      "out": "assets/portraits/maestra_rural.png",
+      "size": [
+        512,
+        512
+      ],
+      "seed": 1230,
+      "subject": "portrait of a strict but kind rural Costa Rican schoolteacher woman, hair in a bun, white blouse, holding a wooden ruler, old chalkboard and school desks behind, candle light",
+      "negative_extra": "signature, text, letters, writing on chalkboard, watermark, frame, border"
+    },
+    {
+      "id": "portrait_maestra_rural_m",
+      "out": "assets/portraits/maestra_rural_m.png",
+      "size": [
+        512,
+        512
+      ],
+      "seed": 1240,
+      "subject": "portrait of a strict but kind rural Costa Rican schoolteacher man, mustache, white shirt and dark tie, holding a wooden ruler, old chalkboard and school desks behind, candle light",
+      "negative_extra": "signature, text, letters, writing on chalkboard, watermark, frame, border, woman"
     }
   ],
   "sprites": {
