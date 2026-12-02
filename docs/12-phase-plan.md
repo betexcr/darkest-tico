@@ -1022,7 +1022,7 @@ Every region task includes: the generator and pools; 8–10 enemies following do
 - Result: arrival 96%, Veterano 98% (Sótanos 95.8% / 100%) with no data changes; El Herrero boss sim 100 / 99.3 / 94.5%. Fragmentos pile up on Veterano (7–11 unspent at week 8). Report: `docs/playtests/2026-12-02-p6-13c.md`.
 
 ### P6-14 · M · Two more roaming mini-bosses
-- Status: `todo` · Depends: P6-11 · Spec: `05` §3.2
+- Status: `in-progress (claude, betomm/blissful-dijkstra-f06pdx, 2026-12-02)` · Depends: P6-11 · Spec: `05` §3.2
 - *Monje del Filo* and *Recolector de Diezmos*, placed across the new regions the way the Cadejo is in the Sótanos (roaming, flee timer, bounty).
 - Done when: [ ] both in data with art; [ ] placed per region; [ ] sims; [ ] tests
 

@@ -90,6 +90,24 @@
       "tulevieja"
     ],
     "boss_enemy_id": "capataz_de_ceniza",
+    "roaming": {
+      "enemy_id": "recolector_de_diezmos",
+      "encounter_text": "Un hombre de saco y sombrero, con una libreta bajo el brazo, los espera en el camino: viene a cobrar el diezmo de la cosecha.",
+      "escort": [
+        "rata_canera"
+      ],
+      "chance_pct": {
+        "aprendiz": 0,
+        "veterano": 50,
+        "campeon": 75
+      },
+      "move_every": 3,
+      "bounty_colones": [
+        700,
+        1000
+      ],
+      "bounty_equipment": true
+    },
     "reward_colones": [
       440,
       600

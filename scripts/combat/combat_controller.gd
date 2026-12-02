@@ -1157,7 +1157,7 @@ func _call_reinforcements() -> void:
 
 
 ## Round start for bosses and mini-bosses (P2-05): the Mayordomo rings for servants
-## ("summon": {id, every, max_alive, max_total}); the Cadejo runs off if not killed fast ("flee_after").
+## ("summon": {id, every, max_alive, max_total}); a roaming mini-boss runs off if not killed fast ("flee_after").
 func _boss_round_start() -> void:
 	for e in enemies.duplicate():
 		if e.get("dead", false):
@@ -1167,7 +1167,7 @@ func _boss_round_start() -> void:
 			e["dead"] = true
 			e["fled"] = true
 			e["hp"] = maxi(int(e["hp"]), 1)
-			_log("¡%s se escapa por los túneles! Ya no lo van a alcanzar." % e.get("name", "?"), "dd8866")
+			_log("¡%s se escapa! Ya no lo van a alcanzar." % e.get("name", "?"), "dd8866")
 			var fu = _unit_for_enemy(e)
 			if fu != null:
 				fu.float_text("¡Se escapó!", COLOR_MISS)

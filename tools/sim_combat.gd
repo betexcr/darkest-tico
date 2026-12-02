@@ -10,7 +10,8 @@ extends SceneTree
 ##
 ## Options (after the "--"):
 ##   --runs N            fights per room kind (default 10000)
-##   --node K            combat | elite | boss | all (default all)
+##   --node K            combat | elite | boss | roaming | all (default all; roaming = the region's
+##                       roaming mini-boss with its escort, elite HP; it flees at its flee_after round, P6-14)
 ##   --policy P          smart (heals, calms, focuses the weakest) | basic (first usable attack)
 ##   --seed S            RNG seed (default 1)
 ##   --region PATH       region JSON (default the Sótanos)
@@ -307,6 +308,9 @@ func _squad_for(kind: String) -> Dictionary:
 		"boss":
 			var boss: String = str(_gen.get("boss_enemy_id", ""))
 			return {"enemy_ids": [boss] + Array(_gen.get("boss_escort", [])), "is_boss": true}
+		"roaming":
+			var rm: Dictionary = _gen.get("roaming", {})
+			return {"enemy_ids": [str(rm.get("enemy_id", ""))] + Array(rm.get("escort", [])), "is_elite": true}
 		"elite":
 			var lead: String = MapGeneratorScript._pick(_gen.get("elite_pool", []), _rng)
 			return {"enemy_ids": MapGeneratorScript._squad(lead, _gen, _rng), "is_elite": true}

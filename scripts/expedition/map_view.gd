@@ -180,6 +180,6 @@ func _get_tooltip(at_position: Vector2) -> String:
 			var nd: Dictionary = GameState.mission_nodes_index[id]
 			var tag: String = " (despejado)" if GameState.is_node_cleared(id) else ""
 			if id == GameState.roaming_node():
-				tag += "\n¡Rastro del Cadejo! Anda rondando: se mueve de sala en sala."
+				tag += "\n¡Rastro del %s! Anda rondando: se mueve de sala en sala." % GameState.roaming_enemy_name()
 			return "%s%s" % [nd.get("label", id), tag]
 	return ""

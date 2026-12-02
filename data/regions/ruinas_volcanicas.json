@@ -99,6 +99,24 @@
       "coloso_de_basalto"
     ],
     "boss_enemy_id": "herrero_del_crater",
+    "roaming": {
+      "enemy_id": "monje_del_filo",
+      "encounter_text": "Entre el humo aparece un monje con el hábito chamuscado. Afila el machete en una piedra de obsidiana, sin mirarlos.",
+      "escort": [
+        "diablillo_del_crater"
+      ],
+      "chance_pct": {
+        "aprendiz": 0,
+        "veterano": 50,
+        "campeon": 75
+      },
+      "move_every": 3,
+      "bounty_colones": [
+        900,
+        1200
+      ],
+      "bounty_equipment": true
+    },
     "reward_colones": [
       580,
       780

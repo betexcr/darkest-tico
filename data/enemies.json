@@ -5876,6 +5876,232 @@
           "chance": 0.2
         }
       ]
+    },
+    "monje_del_filo": {
+      "id": "monje_del_filo",
+      "name": "Monje del Filo",
+      "family": "culto",
+      "ranks": [
+        1,
+        2
+      ],
+      "hp_max": 46,
+      "speed": 8,
+      "dodge": 10,
+      "accuracy": 10,
+      "crit": 12,
+      "skills": [
+        {
+          "id": "tajo_de_penitencia",
+          "name": "Tajo de penitencia",
+          "basic": true,
+          "type": "physical",
+          "damage": [
+            6,
+            10
+          ],
+          "accuracy": 0,
+          "stress": 3,
+          "target": "single",
+          "target_ranks": [
+            1,
+            2
+          ],
+          "weight": 50,
+          "applies": {
+            "status": "sangrado",
+            "chance": 0.4,
+            "turns": 3,
+            "value": 2
+          },
+          "description": "Un machete afilado en la piedra del convento, sin decir palabra."
+        },
+        {
+          "id": "rosario_de_navajas",
+          "name": "Rosario de navajas",
+          "type": "physical",
+          "damage": [
+            4,
+            7
+          ],
+          "accuracy": 0,
+          "stress": 4,
+          "target": "single",
+          "target_ranks": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "weight": 25,
+          "applies": {
+            "status": "sangrado",
+            "chance": 0.6,
+            "turns": 3,
+            "value": 3
+          },
+          "description": "Tira las cuentas de su rosario: cada una es una navaja."
+        },
+        {
+          "id": "voto_de_silencio",
+          "name": "Voto de silencio",
+          "type": "magical",
+          "damage": [
+            0,
+            0
+          ],
+          "accuracy": 0,
+          "stress": 4,
+          "target": "party",
+          "weight": 20,
+          "element": "oscuridad",
+          "self_applies": {
+            "status": "respondon",
+            "turns": 2
+          },
+          "description": "Se queda quieto, en silencio total: el que lo toque, recibe filo."
+        }
+      ],
+      "elements": {
+        "sagrado": 1.25,
+        "rayo": 1.25,
+        "oscuridad": 0.5
+      },
+      "status_resist": {
+        "aturdido": 40,
+        "veneno": 50,
+        "sangrado": 30,
+        "quemado": 40,
+        "salado": 40,
+        "movimiento": 60
+      },
+      "flee_after": 4,
+      "drops": [
+        {
+          "item": "cutacha_de_monte",
+          "chance": 0.2
+        },
+        {
+          "item": "habito_franciscano",
+          "chance": 0.15
+        },
+        {
+          "item": "rosario_de_semillas",
+          "chance": 0.1
+        }
+      ]
+    },
+    "recolector_de_diezmos": {
+      "id": "recolector_de_diezmos",
+      "name": "Recolector de Diezmos",
+      "family": "penados",
+      "ranks": [
+        1,
+        2
+      ],
+      "hp_max": 50,
+      "speed": 6,
+      "dodge": 6,
+      "accuracy": 9,
+      "crit": 8,
+      "prot": 10,
+      "skills": [
+        {
+          "id": "cobro_a_la_puerta",
+          "name": "Cobro a la puerta",
+          "basic": true,
+          "type": "physical",
+          "damage": [
+            6,
+            9
+          ],
+          "accuracy": 0,
+          "stress": 3,
+          "target": "single",
+          "target_ranks": [
+            1,
+            2
+          ],
+          "weight": 50,
+          "description": "Toca la puerta con el bastón de cobrador. Y no se va."
+        },
+        {
+          "id": "el_diezmo_del_mes",
+          "name": "El diezmo del mes",
+          "type": "magical",
+          "damage": [
+            2,
+            4
+          ],
+          "accuracy": 0,
+          "stress": 4,
+          "target": "single",
+          "target_ranks": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "weight": 25,
+          "element": "oscuridad",
+          "steal_colones": 80,
+          "description": "Saca la libreta, anota y se cobra: se lleva colones de la alforja."
+        },
+        {
+          "id": "embargo_de_salud",
+          "name": "Embargo de salud",
+          "type": "magical",
+          "damage": [
+            3,
+            6
+          ],
+          "accuracy": 0,
+          "stress": 5,
+          "target": "single",
+          "target_ranks": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "weight": 20,
+          "element": "oscuridad",
+          "applies": {
+            "status": "embargado",
+            "chance": 0.8,
+            "turns": 3
+          },
+          "description": "Si no pagan en plata, pagan en salud: no hay curación que le llegue."
+        }
+      ],
+      "elements": {
+        "sagrado": 1.5,
+        "fuego": 1.25,
+        "oscuridad": 0.5
+      },
+      "status_resist": {
+        "aturdido": 50,
+        "veneno": 60,
+        "sangrado": 50,
+        "quemado": 50,
+        "salado": 40,
+        "movimiento": 60
+      },
+      "flee_after": 4,
+      "drops": [
+        {
+          "item": "reloj_del_abuelo",
+          "chance": 0.2
+        },
+        {
+          "item": "anillo_de_la_abuela",
+          "chance": 0.15
+        },
+        {
+          "item": "gabardina_del_oij",
+          "chance": 0.1
+        }
+      ]
     }
   }
 }

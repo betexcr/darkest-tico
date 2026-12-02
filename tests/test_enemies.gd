@@ -79,6 +79,7 @@ func _run() -> void:
 	await _test_stage_spawn()
 	_test_mayordomo()
 	await _test_cadejo()
+	_test_new_roamers()
 	_test_drops()
 	load("res://scripts/domain/balance.gd").reset()
 	print("%d failure(s)" % _fail)
@@ -325,6 +326,47 @@ func _test_mayordomo() -> void:
 	h["guarding"] = false
 	_check(vs_guard == 30 and plain == 20, "Golpe al escudo: +50%% against a guarding hero (%d vs %d)" % [vs_guard, plain])
 
+
+## P6-14: the Monje del Filo (Bosque, Ruinas) and the Recolector de Diezmos (Cañaverales, Pueblo) roam like the Cadejo.
+func _test_new_roamers() -> void:
+	print("Monje del Filo and Recolector de Diezmos, roaming mini-bosses (P6-14)")
+	var want := {"bosque": "monje_del_filo", "ruinas_volcanicas": "monje_del_filo", "canaverales": "recolector_de_diezmos", "pueblo_fantasma": "recolector_de_diezmos"}
+	gs.selected_difficulty_id = "campeon"
+	for r in want:
+		var path: String = "res://data/regions/%s.json" % r
+		var gen: Dictionary = gs.ExpeditionLoaderScript.load_region(path)["generator"]
+		var met: bool = false
+		for _k in 30:
+			gs.reset_party_from_catalog()
+			for h in gs.party:
+				h["resolve_level"] = 6
+			gs.start_mission(path)
+			if not gs.mission_roaming.is_empty():
+				met = true
+				break
+			gs.end_mission_abandon()
+		_check(met, "%s: it roams Campeón expeditions" % r)
+		if not met:
+			continue
+		_check(gs.roaming_enemy_name() == str(gs._enemies_by_id[want[r]]["name"]), "%s: the map calls it %s" % [r, gs.roaming_enemy_name()])
+		gs.current_node_id = gs.roaming_node()
+		gs.build_roaming_context(gs.current_node_id)
+		var ids: Array = gs.combat_context["enemies"].map(func(e): return str(e["id"]))
+		_check(ids[0] == want[r] and ids.size() >= 2 and gen["roaming"]["escort"].has(ids[1]), "%s: %s leads with its escort (%s)" % [r, want[r], str(ids)])
+		var boss: Dictionary = gs.combat_context["enemies"][0]
+		_setup(gs.combat_context["enemies"])
+		for rnd in range(1, 6):
+			cc._round = rnd
+			cc._boss_round_start()
+		_check(bool(boss.get("fled", false)), "%s: it flees at round 5 if still alive" % r)
+		gs.end_mission_abandon()
+		if cc != null:
+			cc.queue_free()
+			cc = null
+	var rec: Dictionary = gs._enemies_by_id["recolector_de_diezmos"]
+	_check(rec["skills"].any(func(sk): return int(sk.get("steal_colones", 0)) > 0) and JSON.stringify(rec).contains("embargado"), "the Recolector takes colones and embargoes healing")
+	_check(JSON.stringify(gs._enemies_by_id["monje_del_filo"]).contains("respondon"), "the Monje's vow of silence makes him riposte")
+	gs.selected_difficulty_id = "aprendiz"
 
 func _test_cadejo() -> void:
 	print("Cadejo Negro, roaming mini-boss (P2-05)")

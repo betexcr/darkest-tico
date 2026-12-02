@@ -87,6 +87,24 @@
       "santo_poseido"
     ],
     "boss_enemy_id": "campanera_sin_rostro",
+    "roaming": {
+      "enemy_id": "recolector_de_diezmos",
+      "encounter_text": "En la esquina del cabildo los espera el cobrador del diezmo, con la libreta abierta en la página de ustedes.",
+      "escort": [
+        "murcielagos_campanario"
+      ],
+      "chance_pct": {
+        "aprendiz": 0,
+        "veterano": 50,
+        "campeon": 75
+      },
+      "move_every": 3,
+      "bounty_colones": [
+        800,
+        1100
+      ],
+      "bounty_equipment": true
+    },
     "reward_colones": [
       520,
       700

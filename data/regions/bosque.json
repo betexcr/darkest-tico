@@ -90,6 +90,25 @@
       "viejo_del_monte"
     ],
     "boss_enemy_id": "segua_boss",
+    "roaming": {
+      "enemy_id": "monje_del_filo",
+      "encounter_text": "Un monje de hábito gris, con un machete al cinto, camina entre la neblina sin hacer ruido. Les corta el paso.",
+      "escort": [
+        "mono_congo_poseido",
+        "mono_congo_poseido"
+      ],
+      "chance_pct": {
+        "aprendiz": 0,
+        "veterano": 50,
+        "campeon": 75
+      },
+      "move_every": 3,
+      "bounty_colones": [
+        700,
+        1000
+      ],
+      "bounty_equipment": true
+    },
     "reward_colones": [
       380,
       520

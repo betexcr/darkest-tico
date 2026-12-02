@@ -2376,6 +2376,11 @@ func _roaming_cfg() -> Dictionary:
 	return rc if rc is Dictionary else {}
 
 
+## The region's roaming mini-boss's name (P6-14: the Cadejo, the Monje del Filo, the Recolector…); "" if none.
+func roaming_enemy_name() -> String:
+	return str(_enemies_by_id.get(str(_roaming_cfg().get("enemy_id", "")), {}).get("name", ""))
+
+
 ## Rooms the mini-boss may stand in: fights, empty rooms, curios and traps, away from the
 ## entrance, the camp and the boss.
 func _roaming_rooms() -> Array:
