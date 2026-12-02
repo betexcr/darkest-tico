@@ -17,6 +17,15 @@ Newest entry first. Every agent session ends by adding an entry here (rules: [..
 
 ---
 
+## 2026-12-02 (69) — P6-20: Chamán Bribri and Maestra de Escuela Rural
+- **Agent / branch:** Claude Code (cloud) / `betomm/blissful-dijkstra-f06pdx`
+- **Status after session:** P6-20 review (owner playtest). P6-14 merged into main before it.
+- **Changed:** `data/heroes.json` (+2 classes), `data/skills.json` (+14), `data/camp_skills.json` (+12); `assets/portraits/` (chaman_bribri, chaman_bribri_f, maestra_rural, maestra_rural_m — owner picks), `assets/sprites/<those four>/` (six poses each); `tools/art_manifest.json` (portraits and sprite characters, redo settings); doc 03 notes; plan.
+- **Verified:** `validate_data.py` 0 errors 0 warnings; `godot --import`; full `tests/run_tests.gd` 29 of 29; combat sims (Veterano level 3 and Campeón level 5) with each class in and out of the healer slot.
+- **Not verified / risks:** sprites after three passes still have small inconsistencies (the Chamán carries his bag, not the staff, outside attack; the Chamana's attack staff is faint; the Maestro's ruler reads like a pointer). Not played by hand; the new classes have not been through a bot campaign. The starter party draw (2 warriors + 2 supports) now has 6 supports to draw from.
+- **Decisions needed:** the in-game class name is "Chamán Bribri" / "Chamana Bribri" (doc 03 says "Shaman Bribri"; Spanish in-game) — keep? Still open: the Fragmentos economy, El Herrero's and the Capataz's Campeón, the unused enemy pose sprites.
+- **Next step:** **P6-21** (classes Pistero de Motocross + Cazadora de Cerro, doc 03 nos. 11–12; depends on P6-04 — check its status first; if P6-04 is not done, take the next `todo` task whose dependencies are done). Same recipe as P6-20: a scratch `classes.py` (stats, 4 + 3 skills with Tico names, 6 camp skills, names_m/f ≥ 15 not used elsewhere), insert into `data/heroes.json` / `skills.json` / `camp_skills.json` keeping their layout, validator, viability sims with `--party`, then portraits (`tools/sd_local.py`, owner picks of 4) and sprites (`tools/sd_sprites.py`; give the weapon a raised 135° `weapon_shape` from the start — thin or forward-held weapons vanish).
+
 ## 2026-12-02 (68) — P6-14: Monje del Filo and Recolector de Diezmos (roaming mini-bosses)
 - **Agent / branch:** Claude Code (cloud) / `betomm/blissful-dijkstra-f06pdx`
 - **Status after session:** P6-14 review (owner playtest). P6-13c merged into main before it.

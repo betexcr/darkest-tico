@@ -1028,8 +1028,9 @@ Every region task includes: the generator and pools; 8–10 enemies following do
 - Result: Monje in the Bosque and the Ruinas, Recolector in the Cañaverales and the Pueblo (doc 05 §3.2). New `--node roaming` in `tools/sim_combat.gd`; `GameState.roaming_enemy_name()` for the map tooltip; `tests/test_enemies.gd` block over the four regions. Portraits are owner picks.
 
 ### P6-20 · M · Classes: Shaman Bribri + Maestra de Escuela Rural
-- Status: `in-progress (claude, betomm/blissful-dijkstra-f06pdx, 2026-12-02)` · Depends: — (uses P6-03 families if done) · Spec: `03` nos. 7, 8; `08`
-- Done when: [ ] the class checklist at the top of P6 for both
+- Status: `review` · Depends: — (uses P6-03 families if done) · Spec: `03` nos. 7, 8; `08`
+- Done when: [x] the class checklist at the top of P6 for both
+- Result: `chaman_bribri` (Chamán / Chamana Bribri) and `maestra_rural` (Maestra / Maestro de Escuela Rural) in `data/heroes.json`, 14 skills, 12 camp skills, names (doc 03 notes). Sim (Campeón, level 5, ranks 4, gear): with the Abuela, Chamán 98.7% boss (as the base party, shorter fights) and Maestra 97.5% (after +1 damage on her two attacks); in a no-healer slot the Chamán beats the existing options (69.6% vs 38–47%). Portraits and battle sprites for both sexes (owner picks; three sprite passes: the staff and ruler needed a weapon guide).
 
 ### P6-21 · M · Classes: Pistero de Motocross + Cazadora de Cerro
 - Status: `todo` · Depends: P6-04 · Spec: `03` nos. 11, 12
