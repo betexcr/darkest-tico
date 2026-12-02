@@ -149,6 +149,7 @@ func _run() -> void:
 	_check(not rv_row.is_empty() and not RegionProgressScript.is_unlocked(rv_row, {"bosque": {"campeon": 1}})
 		and RegionProgressScript.is_unlocked(rv_row, {"pueblo_fantasma": {"aprendiz": 1}}),
 		"the Ruinas open once the Pueblo Fantasma is beaten")
+	_check(RegionProgressScript.visible(rv_row, false), "the Ruinas are open in release builds (P6-13c)")
 	var rgen: Dictionary = gs.ExpeditionLoaderScript.load_region(RUINAS)["generator"]
 	var rallowed: Array = rgen["enemy_pool"] + rgen["elite_pool"] + [rgen["boss_enemy_id"]] + rgen.get("boss_escort", [])
 	for sq in rgen["squads"]:

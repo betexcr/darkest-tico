@@ -17,6 +17,15 @@ Newest entry first. Every agent session ends by adding an entry here (rules: [..
 
 ---
 
+## 2026-12-02 (67) — P6-13c: Ruinas Volcánicas balance; the Ruinas open after the Pueblo
+- **Agent / branch:** Claude Code (cloud) / `betomm/blissful-dijkstra-f06pdx`
+- **Status after session:** P6-13c review (owner playtest). P6-13b merged into main before it.
+- **Changed:** `data/regions.json` (Ruinas no longer `wip`); `tests/test_regions.gd` (open in release builds); `docs/playtests/2026-12-02-p6-13c.md` (new); doc 09; plan. No game-data numbers changed.
+- **Verified:** `validate_data.py` 0 errors 0 warnings; full `tests/run_tests.gd` 29 of 29; 8 bot campaigns (arrival level 3 and Veterano level 6, seeds 1–4): 96% / 98%, no deaths, no script errors; El Herrero boss sim 100 / 99.3 / 94.5%.
+- **Not verified / risks:** Campeón measured only by the boss sim (the bot never picks it here). Fragmentos pile up on Veterano (7–11 unspent at week 8). Not played by hand.
+- **Decisions needed:** the Fragmentos economy (P6-05): add sinks or cut sources? Is El Herrero's Campeón (94.5%) too easy next to La Segua and the Capataz (~84%)? Still open: delete the unused enemy pose sprites? Make the Capataz's Campeón harder?
+- **Next step:** P6-14 (two more roaming mini-bosses, doc 05 §3.2: *Monje del Filo* and *Recolector de Diezmos*): claim it in `docs/12-phase-plan.md`, read doc 05 §3.2 and how the Cadejo is built (`generator.roaming` in `data/regions/sotanos.json`, `GameState.finish_roaming`, `CombatController._boss_round_start`), then add both as enemies with a region each (the roaming block takes one `enemy_id`), drops (~45%), a Fragmento on the kill (already in `finish_roaming`), tests in the roaming test, portraits later as a separate art task.
+
 ## 2026-12-02 (66) — P6-13b: Ruinas Volcánicas art
 - **Agent / branch:** Claude Code (cloud) / `betomm/blissful-dijkstra-f06pdx`
 - **Status after session:** P6-13b review (owner look). P6-13a merged into main before it.

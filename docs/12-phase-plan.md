@@ -1016,9 +1016,10 @@ Every region task includes: the generator and pools; 8–10 enemies following do
 - Result: 12 portraits, both backgrounds and the *Penca de sábila* icon, all owner picks. Redone once: the Coloso (first set drew volcanoes), the Sábila (ordinary leaves) and, at the owner's request, El Herrero as a blacksmith (first set were knights). Two fake logos painted out of the combat background. `tools/screens/ruinas_screenshot.gd` (five fights, uses fight / elite / boss rooms).
 
 ### P6-13c · M · Ruinas Volcánicas balance and opening
-- Status: `in-progress (claude, betomm/blissful-dijkstra-f06pdx, 2026-12-02)` · Depends: P6-13a, P6-13b
+- Status: `review` · Depends: P6-13a, P6-13b
 - Bot parties at the region's own levels (Aprendiz 3, Veterano 6, Campeón 6, P6-12c method); then remove `wip`.
-- Done when: [ ] report; [ ] `wip` removed; [ ] owner playtest
+- Done when: [x] report; [x] `wip` removed; [ ] owner playtest
+- Result: arrival 96%, Veterano 98% (Sótanos 95.8% / 100%) with no data changes; El Herrero boss sim 100 / 99.3 / 94.5%. Fragmentos pile up on Veterano (7–11 unspent at week 8). Report: `docs/playtests/2026-12-02-p6-13c.md`.
 
 ### P6-14 · M · Two more roaming mini-bosses
 - Status: `todo` · Depends: P6-11 · Spec: `05` §3.2
