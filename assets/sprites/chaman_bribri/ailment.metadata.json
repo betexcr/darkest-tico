@@ -1,6 +1,6 @@
 {
   "id": "sprite_chaman_bribri_ailment",
-  "prompt": "character sheet, dignified elderly Indigenous man healer, grey hair pulled back, plain dark cotton shirt and trousers, woven bag across the chest, six poses, same clothes and a carved wooden staff in each, full body, plain flat grey background, dark gothic oil painting, folk horror, rim lighting, muted earthy colors, painterly",
+  "prompt": "character sheet, dignified elderly Indigenous man healer, grey hair pulled back, plain dark cotton shirt and trousers, woven bag across the chest, six poses, same clothes and a plain straight wooden walking staff in each, full body, plain flat grey background, dark gothic oil painting, folk horror, rim lighting, muted earthy colors, painterly",
   "negative_prompt": "headdress, feathers, war paint, face paint, costume, mask, caricature, dancing, woman, jungle, plants, foliage, trees, building, scenery, room, multiple characters, duplicate, candle, fire, cropped, close-up, sketch, signature, text, watermark, photo, 3d render, anime, blurry, lowres, deformed face, extra limbs, extra fingers",
   "seed": 5300,
   "steps": 20,
@@ -17,5 +17,11 @@
   "cutout": "isnet-general-use",
   "model": "Lykon/dreamshaper-8",
   "generator": "tools/sd_sprites.py (diffusers)",
-  "timestamp": "2026-12-02T15:21:16+00:00"
+  "timestamp": "2026-12-02T16:23:06+00:00",
+  "redo": {
+    "prompt": "dignified elderly Indigenous man healer, grey hair pulled back, plain dark cotton shirt and trousers, woven bag across the chest, hunched over in pain, trembling, sickly and afraid, full body, plain grey background, dark gothic oil painting, folk horror, rim lighting, muted earthy colors, painterly",
+    "seed": 5402,
+    "mode": "txt2img + openpose + portrait",
+    "strength": 0.75
+  }
 }
