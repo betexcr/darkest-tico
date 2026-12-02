@@ -17,6 +17,42 @@ Newest entry first. Every agent session ends by adding an entry here (rules: [..
 
 ---
 
+## 2026-12-02 (70) — P6-04: hero engine for the new classes
+- **Agent / branch:** Claude Code (cloud) / `betomm/blissful-dijkstra-f06pdx`
+- **Status after session:** P6-04 review. `main` already held P6-20 (971c4a5), so the "merge to main" had nothing new to merge.
+- **Changed:**
+  - `scripts/combat/combat_controller.gd`:
+    - `_resolve_hero_attack` takes an Array of foes; per-target `_strike`.
+    - New: `_self_move`, `_mark_moved` / `_moved` flags, `_on_kill`, `pierced_prot`, `trinket_boost_mods`, `add_expedition_buff`.
+    - `vs_large_pct` in `_scaled_damage`.
+  - `scripts/ui/skill_button.gd`: tooltip lines.
+  - `scripts/domain/trap_rules.gd`: `party_best`, `trap_pct` in Desarmar.
+  - `scripts/autoload/game_state.gd`: `drop_mult` with `loot_pct`; `scout_from` / `scout_chance` / `pending_scout_note` on entering a new room. The curio `reveal_neighbors` uses `scout_from` and now also reveals the neighbours themselves.
+  - `scripts/expedition/expedition_screen.gd`: logs the scouting line.
+  - `scripts/domain/camping_system.gd` / `skill_ranks.gd`: mod labels.
+  - `data/balance.json`: `scouting.max_pct` 75.
+  - `tools/validate_data.py`: shapes for every key; buff mods may use `trap_pct` / `loot_pct` / `scout_pct`.
+  - `tools/sim_policy.gd`: multi-target sum, after-move / pierce / large / on_kill scoring, safe `self_move`, trinket boost in round 1, expedition buffs when one weak enemy is left.
+  - Tests: `tests/test_hero_engine.gd` (new); `test_formation.gd` / `test_enemy_engine.gd` callers now pass an Array.
+  - Docs: doc 03 note, AGENTS.md §4, plan.
+- **Verified:** `validate_data.py` 0 errors 0 warnings; `godot --import`; full `tests/run_tests.gd` 30 of 30; `test_hero_engine` passed 4 runs in a row. Combat sim (300 runs, default party) running at handoff time; result in the next commit.
+- **Not verified / risks:**
+  - No catalog skill uses the keys yet, so none of this has been played. P6-21–23 will be the first real use.
+  - A multi-target skill fires at once on click (no target to pick), and the stage doesn't highlight every enemy it will hit (the tooltip says "Objetivo: todos los enemigos a su alcance").
+  - The validator requires a `self_move` skill to be movable from every `use_ranks` (a lunge not from position 1, a retreat not from 4).
+  - A skill's `self_stress` cost is still paid only on a hit.
+- **Decisions needed:** none new. Still open:
+  - the Fragmentos economy;
+  - El Herrero's and the Capataz's Campeón;
+  - the unused enemy pose sprites;
+  - "Chamán Bribri" naming.
+- **Next step:** **P6-21**, classes Pistero de Motocross + Cazadora de Cerro (doc 03 nos. 11–12). Same recipe as P6-20 (handoff 69). Use the P6-04 keys:
+  - Derrape: `self_move: -1`, `use_ranks` 2–3.
+  - Patinazo: `self_move: 1`, `use_ranks` 1–2.
+  - Punto Ciego: `after_move {crit}`.
+  - Aceleración: a self Chiva with speed/dodge.
+  - Vista de Águila: `expedition_buff {mods: {scout_pct}}`.
+
 ## 2026-12-02 (69) — P6-20: Chamán Bribri and Maestra de Escuela Rural
 - **Agent / branch:** Claude Code (cloud) / `betomm/blissful-dijkstra-f06pdx`
 - **Status after session:** P6-20 review (owner playtest). P6-14 merged into main before it.

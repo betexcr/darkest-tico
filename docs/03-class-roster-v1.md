@@ -243,6 +243,21 @@ Role model follows DD tactical ranks and FF-style clarity.
 
 ---
 
+### Engine support for classes 11–16 (P6-04)
+
+Skill keys in `data/skills.json` (rules in `scripts/combat/combat_controller.gd`, checks in `tools/validate_data.py`):
+- `self_move`: −1 = lunge forward (Derrape), +1 = step back (Patinazo), after the attack. Amarrado holds it.
+- `after_move` {crit, accuracy, dmg_pct}: added if the hero changed position since their last action (Punto Ciego).
+- `target: "enemies"`: hits every enemy in `target_ranks`, one roll each (Red Enredada).
+- `pierce_pct`: ignores part of the protection (Espuela Corta).
+- `vs_large_pct`: bonus against size-2 enemies (Domador).
+- `on_kill` {heal_min/max, stress_relief, marked_only} (Aguas Tranquilas).
+- `trinket_boost_pct`: a Chiva worth part of the target's accessory bonuses (Pulido de Reliquia).
+- `expedition_buff` {name, mods, fights}: a camp-style buff for a few fights. Its mods may include:
+  - `trap_pct` (Herramienta Fina, added to Desarmar);
+  - `loot_pct` (Negocio Redondo, enemy drop odds);
+  - `scout_pct` (Vista de Águila: the chance, on entering a new room, to reveal the rooms beyond it; capped by `balance.json` `scouting.max_pct`).
+
 ## Team Composition Guidelines
 
 - Stable beginner teams:

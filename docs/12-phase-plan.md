@@ -915,9 +915,10 @@ Every region task includes: the generator and pools; 8–10 enemies following do
 - Done when: [x] each mechanic in the combat controller + data + validator; [x] every existing enemy gets a family; [x] sim runs clean (Sótanos 2000 fights per room kind: 100 / 100 / 99.9%, as before); [x] tests (`test_enemy_engine`)
 
 ### P6-04 · M · Hero engine for the new classes
-- Status: `in-progress (Claude Code, betomm/blissful-dijkstra-f06pdx, 2026-12-02)` · Depends: — · Spec: `03` nos. 7, 8, 11–16
+- Status: `review` · Depends: — · Spec: `03` nos. 7, 8, 11–16
 - Self-moving attacks (lunge forward, strike while stepping back), multi-target hero skills, bonuses after moving, trap-disarm and post-fight loot bonuses from skills, a trinket-boost buff, scouting (reveal rooms on the map).
-- Done when: [ ] each mechanic in data + rules + validator; [ ] combat bar and tooltips show them; [ ] the sim policy can use them; [ ] tests
+- Done when: [x] each mechanic in data + rules + validator; [x] combat bar and tooltips show them; [x] the sim policy can use them; [x] tests
+- Result: skill keys `self_move`, `after_move`, `target: "enemies"`, `pierce_pct`, `vs_large_pct`, `on_kill`, `trinket_boost_pct`, `expedition_buff` (mods `trap_pct` / `loot_pct` / `scout_pct`; `balance.json scouting.max_pct`), listed in doc 03. No class uses them yet (P6-21–23). `tests/test_hero_engine.gd`.
 
 ### P6-05 · M · Materials: Fragmentos Infernales
 - Status: `review` · Depends: P6-10 · Spec: `04` §1.3, `02` §11
