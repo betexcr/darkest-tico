@@ -17,6 +17,15 @@ Newest entry first. Every agent session ends by adding an entry here (rules: [..
 
 ---
 
+## 2026-12-02 (66) — P6-13b: Ruinas Volcánicas art
+- **Agent / branch:** Claude Code (cloud) / `betomm/blissful-dijkstra-f06pdx`
+- **Status after session:** P6-13b review (owner look). P6-13a merged into main before it.
+- **Changed:** `assets/enemies/` (12 Ruinas portraits), `assets/ui_bg/ruinas_bg.png` + `ruinas_combat_bg.png`, `assets/items/sabila.png`, all owner picks with metadata; `tools/art_manifest.json` (entries, seeds; the Coloso, Sábila and Herrero prompts rewritten); `data/regions/ruinas_volcanicas.json` (backgrounds); `tools/screens/ruinas_screenshot.gd` (new); plan.
+- **Verified:** `validate_data.py` 0 errors 0 warnings; `godot --import`; full `tests/run_tests.gd` 29 of 29; screenshots of the Ruinas map and five fights (every new enemy framed as a figure, the Toro two positions wide, El Herrero in the boss room).
+- **Not verified / risks:** the combat background had two fake logos painted over by hand (noted in its metadata). A screenshot taken mid-attack shows the attacker's 45 px lunge over its neighbour for ~0.3 s — the normal attack animation, not a layout fault. Not played by hand.
+- **Decisions needed:** none new. Still open: are the Fragmentos amounts right (P6-05)? Delete the unused enemy pose sprites? Make the Capataz's Campeón harder?
+- **Next step:** P6-13c (Ruinas balance + opening), P6-12c method (`docs/playtests/2026-11-29-p6-12c.md`): bot parties at the region's own levels and power — arrival Aprendiz level 3 (ranks 3, 2 gear), Veterano level 6 (ranks 4, 4 gear, 9000 ₡); the bot never picks Campeón where level-6 heroes fit Veterano, so Campeón by boss sim (`tools/sim_combat.gd -- --node boss --region res://data/regions/ruinas_volcanicas.json --difficulty campeon --level 6 --ranks 4 --gear`). Run bot jobs from a frozen copy of the job script, 4 at a time, and test data changes in a scratch git worktree so running jobs never read half-edited data. Compare with the Sótanos (arrival 95.8%, Veterano 100%) and the Pueblo (98% / 81%), write the report, then remove `wip` from `data/regions.json` and add the release-visibility check in `tests/test_regions.gd`.
+
 ## 2026-11-30 (65) — P6-13a: Ruinas Volcánicas content; Quemado (burn); start_mission refusal fix
 - **Agent / branch:** Claude Code (cloud) / `betomm/blissful-dijkstra-f06pdx`
 - **Status after session:** P6-13a done; P6-13 split into a/b/c. P6-05 merged into main before it.

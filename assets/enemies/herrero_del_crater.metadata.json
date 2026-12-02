@@ -1,0 +1,15 @@
+{
+  "id": "enemy_herrero_del_crater",
+  "prompt": "dark fantasy painting, huge blacksmith in a leather apron over red-hot plate armor, sledgehammer raised over an anvil, tongs, forge fire and sparks, volcano crater, boss, dark gothic oil painting, folk horror, ember glow, volcanic ash, deep black shadows, muted colors, painterly brushstrokes, game art",
+  "negative_prompt": "close-up, extreme close-up, face only, cropped head, candle, signature, text, watermark, frame, border, knight, sword, spear, axe, photograph, portrait photography, white background, sketch, pen drawing, lineart, signature, watermark, text, logo, photo, photorealistic, 3d render, anime, cartoon, blurry, lowres, deformed face, extra limbs, extra fingers, frame, border",
+  "seed": 2830,
+  "steps": 25,
+  "cfg_scale": 7.0,
+  "sampler": "DPM++ 2M Karras",
+  "resolution": "512x512",
+  "output_resolution": "512x512",
+  "post": "owner pick A of 4 (2830-2833; redone as a blacksmith, the first set 2810-2813 drew knights)",
+  "model": "Lykon/dreamshaper-8",
+  "generator": "tools/sd_local.py (diffusers)",
+  "timestamp": "2026-12-01T07:07:29+00:00"
+}

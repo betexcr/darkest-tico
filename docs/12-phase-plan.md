@@ -1010,9 +1010,10 @@ Every region task includes: the generator and pools; 8–10 enemies following do
 - Result: 8 enemies + 3 elites + El Herrero del Cráter (doc 05 §1.4 table), 15 curios + 6 traps (four curios give Fragmentos), Quemado (status, *Quemaduras* resistance per class, flame icon, *Penca de sábila*). Fixed: `start_mission(path)` checked who refuses against the hub's selected region, not the one started (the sim couldn't start high-level parties in level-2/3 regions). Sim (levels 3/6/6): boss 99.9 / 99.9 / 94.3%. Bot (2 × 6 weeks, level 3): 83%, no script errors.
 
 ### P6-13b · M · Ruinas Volcánicas art (CPU)
-- Status: `in-progress (claude, betomm/blissful-dijkstra-f06pdx, 2026-11-30)` · Depends: P6-13a
+- Status: `review` · Depends: P6-13a
 - Portraits (figures from the knees or waist up, never extreme close-ups) and the two backgrounds; owner picks of 4; one SD job at a time.
-- Done when: [ ] portraits; [ ] backgrounds; [ ] owner look
+- Done when: [x] portraits; [x] backgrounds; [ ] owner look
+- Result: 12 portraits, both backgrounds and the *Penca de sábila* icon, all owner picks. Redone once: the Coloso (first set drew volcanoes), the Sábila (ordinary leaves) and, at the owner's request, El Herrero as a blacksmith (first set were knights). Two fake logos painted out of the combat background. `tools/screens/ruinas_screenshot.gd` (five fights, uses fight / elite / boss rooms).
 
 ### P6-13c · M · Ruinas Volcánicas balance and opening
 - Status: `todo` · Depends: P6-13a, P6-13b
