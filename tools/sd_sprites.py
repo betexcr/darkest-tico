@@ -129,6 +129,16 @@ def reference_image(cfg: dict, c: dict):
     return img
 
 
+def _crop_square(img, box):
+    from PIL import Image
+
+    part = img.crop(tuple(int(v) for v in box))
+    side = max(part.size)
+    sq = Image.new("RGB", (side, side), (128, 128, 128))
+    sq.paste(part, ((side - part.width) // 2, side - part.height))
+    return sq.resize(img.size)
+
+
 def _reference_image(cfg: dict, c: dict):
     from PIL import Image
 
@@ -139,16 +149,24 @@ def _reference_image(cfg: dict, c: dict):
         p = ROOT / d / f'{c.get("portrait", c["id"])}.png'
         if not p.exists():
             continue
+        src = Image.open(p).convert("RGB")
+        # `ref_crop` [x0, y0, x1, y1]: only that box of the portrait is the reference, so
+        # props that belong to the portrait alone (the Pistero's dirt bike) stay out of the
+        # sprites. The box is padded back to a square on grey.
+        crop = c.get("ref_crop")
+        if crop:
+            src = _crop_square(src, crop)
         if not ref.get("cutout", True):
-            return Image.open(p).convert("RGB")
+            return src
         # The portrait's own background (jungle, rooms) would leak into the sprite, so the
         # reference is the portrait cut out and placed on flat grey. Cached per character.
-        cached = CACHE / f'{c["id"]}_ref.png'
+        tag = "_crop" + "-".join(str(int(v)) for v in crop) if crop else ""
+        cached = CACHE / f'{c["id"]}_ref{tag}.png'
         if cached.exists() and cached.stat().st_mtime >= p.stat().st_mtime:
             return Image.open(cached).convert("RGB")
         from rembg import new_session, remove
 
-        cut = remove(Image.open(p).convert("RGB"), session=new_session(cfg.get("cutout_model", "isnet-general-use")))
+        cut = remove(src, session=new_session(cfg.get("cutout_model", "isnet-general-use")))
         grey = Image.new("RGBA", cut.size, (128, 128, 128, 255))
         grey.alpha_composite(cut)
         CACHE.mkdir(parents=True, exist_ok=True)
