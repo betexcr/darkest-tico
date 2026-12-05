@@ -11,7 +11,7 @@ silhouette and alpha stay as they were; only the face changes.
   python tools/sd_faces.py --only abuela campesino_f                            # write assets + metadata
 
 Per character in tools/art_manifest.json sprites.characters (optional):
-  "face_pass": {"strength": 0.45, "skip": ["dead"], "look": "text used instead of look"}
+  "face_pass": {"strength": 0.5, "skip": ["dead"], "look": "text used instead of look"}
 Never called from game code (.cursor/rules/stable-diffusion-assets.mdc).
 """
 from __future__ import annotations
@@ -28,7 +28,7 @@ DETECTOR = ("opencv/face_detection_yunet", "face_detection_yunet_2023mar.onnx")
 PROMPT = "close-up of the face of {look}, detailed face, clear eyes, {style}"
 NEGATIVE = ("deformed face, asymmetric eyes, extra eyes, melted face, blurry, lowres, bad anatomy, "
             "text, watermark, signature, photo, 3d render, anime, mask")
-DEFAULTS = {"strength": 0.45, "steps": 30, "guidance": 6.0, "seed": 7100, "ref_scale": 0.5,
+DEFAULTS = {"strength": 0.5, "steps": 30, "guidance": 6.0, "seed": 7100, "ref_scale": 0.5,
             "box": 2.1, "oval": 1.25, "feather": 0.18}
 
 
