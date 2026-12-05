@@ -15,8 +15,9 @@
         512,
         512
       ],
-      "seed": 1122,
-      "subject": "portrait of a weathered Costa Rican farm worker raising a long steel machete blade, straw hat, sweat-stained work shirt, determined face, dark background"
+      "seed": 1400,
+      "subject": "half-length portrait of a weathered Costa Rican farm worker raising a long machete, straw hat pushed back, short black mustache, sweaty work shirt, determined face lit by warm lantern light, dark background",
+      "negative_extra": "glowing eyes, face in shadow, shadowed face, close-up, extreme close-up, face only, candle, candles"
     },
     {
       "id": "portrait_montador",
@@ -55,8 +56,9 @@
         512,
         512
       ],
-      "seed": 1105,
-      "subject": "portrait of an old retired night watchman, faded security guard uniform and cap, flashlight and whistle, grey mustache, tired vigilant eyes, lantern light, dark background"
+      "seed": 1420,
+      "subject": "half-length portrait of an old retired night watchman, faded security guard uniform and cap, flashlight and whistle, thick grey walrus mustache, tired vigilant eyes, lantern light, dark background",
+      "negative_extra": "earrings, rings, piercing, nose ring, close-up, extreme close-up, face only, candle, candles"
     },
     {
       "id": "portrait_medica_josefina",
@@ -4926,10 +4928,10 @@
         512,
         512
       ],
-      "seed": 2402,
-      "subject": "macro close-up of giant leafcutter ants, insects, huge red-brown heads with sharp mandibles, six legs, segmented bodies, antennae, carrying green leaf pieces, crawling toward the viewer, dark background",
+      "seed": 2410,
+      "subject": "painting of one giant leafcutter ant soldier, insect, six jointed legs, huge red-brown head with sharp mandibles, antennae, carrying a leaf piece on a dark forest floor at night",
       "style": "dark gothic oil painting, folk horror, moonlight and firelight, deep black shadows, muted earthy colors, painterly brushstrokes, game art",
-      "negative_extra": "candle, candles, signature, text, watermark, frame, border, spider, scorpion, beetle, wasp, moon, forest, trees, path, landscape, wide shot, person",
+      "negative_extra": "photo, photograph, macro photography, blurry, extra legs, two heads, candle, candles, signature, text, watermark, frame, border, spider, scorpion, beetle, wasp, person",
       "_doc": "owner pick 2026-11-27: img2img 0.6 + canny from an owner-supplied ant photo (not in the repo); not reproducible from this entry alone"
     },
     {
@@ -5082,10 +5084,10 @@
         512,
         512
       ],
-      "seed": 2530,
-      "subject": "close-up of two vampire bats flying toward the viewer, animals, wings spread wide, open mouths with sharp fangs, red eyes, a bronze church bell behind them, night",
+      "seed": 2540,
+      "subject": "close-up of two separate vampire bats flying toward the viewer, animals, wings spread wide, open mouths with sharp fangs, red eyes, a bronze church bell behind them, night",
       "style": "dark gothic oil painting, folk horror, cold moonlight, deep black shadows, muted colors, painterly brushstrokes, game art",
-      "negative_extra": "candle, candles, signature, text, watermark, frame, border, person, woman, gothic cathedral, spires, tower, landscape, wide shot, building, moon"
+      "negative_extra": "three heads, extra head, conjoined, merged bodies, candle, candles, signature, text, watermark, frame, border, person, woman, gothic cathedral, spires, tower, landscape, wide shot, building, moon"
     },
     {
       "id": "enemy_perro_de_la_ruina",
@@ -5342,10 +5344,10 @@
         512,
         512
       ],
-      "seed": 2830,
-      "subject": "huge blacksmith in a leather apron over red-hot plate armor, sledgehammer raised over an anvil, tongs, forge fire and sparks, volcano crater, boss",
+      "seed": 2840,
+      "subject": "huge scarred bearded blacksmith in a leather apron over red-hot plate armor, face lit by forge fire, sledgehammer raised over an anvil, sparks, volcano crater, boss",
       "style": "dark gothic oil painting, folk horror, ember glow, volcanic ash, deep black shadows, muted colors, painterly brushstrokes, game art",
-      "negative_extra": "close-up, extreme close-up, face only, cropped head, candle, signature, text, watermark, frame, border, knight, sword, spear, axe"
+      "negative_extra": "mask, featureless face, blank face, red face, close-up, extreme close-up, face only, cropped head, candle, signature, text, watermark, frame, border, knight, sword, spear, axe"
     },
     {
       "id": "bg_ruinas_explore",
@@ -5474,9 +5476,9 @@
         512,
         512
       ],
-      "seed": 1314,
-      "subject": "portrait of a bareheaded young Costa Rican motocross rider man, messy black hair, muddy riding jersey and knee guards, tire wrench in his hand, standing beside his dirt bike on a muddy mountain trail at night",
-      "negative_extra": "helmet, visor, goggles, signature, text, logo, watermark, frame, border, close-up, face only, woman"
+      "seed": 1430,
+      "subject": "waist-up portrait of a bareheaded young Costa Rican motocross rider man, messy black hair, muddy riding jersey, tire wrench in his hand, his dirt bike behind him, muddy mountain trail at night",
+      "negative_extra": "helmet, visor, goggles, full body, wide shot, feet, small figure, signature, text, logo, watermark, frame, border, extreme close-up, face only, woman"
     },
     {
       "id": "portrait_pistero_motocross_f",
@@ -5485,9 +5487,9 @@
         512,
         512
       ],
-      "seed": 1326,
-      "subject": "portrait of a bareheaded young Costa Rican motocross rider woman, dark ponytail, muddy riding jersey and knee guards, tire wrench in her hand, standing beside her dirt bike on a muddy mountain trail at night",
-      "negative_extra": "helmet, visor, goggles, signature, text, logo, watermark, frame, border, close-up, face only, man"
+      "seed": 1440,
+      "subject": "waist-up portrait of a bareheaded young Costa Rican motocross rider woman, dark ponytail, muddy riding jersey, tire wrench in her hand, her dirt bike behind her, muddy mountain trail at night",
+      "negative_extra": "helmet, visor, goggles, full body, wide shot, feet, small figure, profile, signature, text, logo, watermark, frame, border, extreme close-up, face only, man"
     },
     {
       "id": "portrait_cazadora_cerro",
@@ -5507,9 +5509,9 @@
         512,
         512
       ],
-      "seed": 1345,
-      "subject": "portrait of a weathered Costa Rican mountain hunter man, mustache, wide straw hat, plaid shirt, leather cartridge belt, old hunting shotgun on his shoulder, misty forested hill at night",
-      "negative_extra": "signature, text, letters, logo, watermark, frame, border, close-up, extreme close-up, face only, woman"
+      "seed": 1410,
+      "subject": "portrait of a weathered Costa Rican mountain hunter man, thick black mustache, wide straw hat, plaid shirt, leather cartridge belt, old hunting shotgun on his shoulder, misty forested hill at night",
+      "negative_extra": "white beard, white mustache, double mustache, goatee, signature, text, letters, logo, watermark, frame, border, close-up, extreme close-up, face only, woman"
     }
   ],
   "sprites": {

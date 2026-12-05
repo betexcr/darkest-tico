@@ -1057,6 +1057,14 @@ Every region task includes: the generator and pools; 8–10 enemies following do
 - 8 classes at the start; the rest unlock from region quests, building milestones and story beats; the Terminal de Buses offers only unlocked classes; the starter party stays as today.
 - Done when: [ ] unlock rules in data; [ ] Terminal respects them and says what unlocks the rest; [ ] save + fixture; [ ] tests
 
+### P6-25 · M · Face and deformity pass (CPU art)
+- Status: `in-progress (Claude Code, betomm/blissful-dijkstra-f06pdx, 2026-12-05)` · Depends: P6-21 sprites · Spec: owner 2026-12-05 ("improve their faces, revise the face of all characters, portrait AND sprites, check for deformities")
+- Owner-approved list (2026-12-05):
+  - Portraits to redo (A–D grids): `campesino` (black smeared face, glowing eyes), `cazadora_cerro_m` (double moustache), `guachiman` (moustache ends in rings), `pistero_motocross` / `_f` (full body, tiny face; reframe waist-up), enemies `murcielagos_campanario` (third fused head), `herrero_del_crater` (featureless red face), `zompopas_de_mayo` (muddled ant, photo style).
+  - Every hero sprite: `tools/sd_faces.py` face pass (YuNet detect → head crop ×4 → img2img with the portrait face as IP-Adapter reference → feathered oval blend; alpha unchanged).
+- Not on the list (owner to decide): borderline portraits `exorcista`, `exorcista_m`, `curandero_m`; old portraits with candles; small full-body enemy portraits.
+- Done when: [ ] the 8 portraits replaced (owner picks); [ ] face pass on every hero sprite, before/after checked; [ ] sprites of redone portraits regenerated
+
 ### P6-30 · M · Events to 120+
 - Status: `todo` · Depends: P6-10–P6-13 · Spec: `07`, `05` §5
 - Dungeon events (curios + traps) total ≥ 120 across all regions, plus one new hacienda (town) event type per boss defeat. The validator counts events per region.
