@@ -908,6 +908,172 @@
         "Niña Fresia",
         "Niña Consuelo"
       ]
+    },
+    {
+      "id": "pistero_motocross",
+      "name": "Pistero de Motocross",
+      "class_id": "pistero_motocross",
+      "ranks": [
+        1,
+        2,
+        3
+      ],
+      "hp_max": 29,
+      "stress_max": 200,
+      "speed": 7,
+      "accuracy": 7,
+      "dodge": 9,
+      "crit": 7,
+      "resolve_level": 0,
+      "skill_ids": [
+        "llave_de_cruz",
+        "derrape",
+        "patinazo",
+        "pita_de_aviso"
+      ],
+      "extra_skill_ids": [
+        "punto_ciego",
+        "aceleracion",
+        "polvazo"
+      ],
+      "camp_skill_ids": [
+        "palabras_de_animo",
+        "vendaje_de_trapo"
+      ],
+      "role": "warrior",
+      "base_sex": "m",
+      "class_names": {
+        "m": "Pistero de Motocross",
+        "f": "Pistera de Motocross"
+      },
+      "status_resist": {
+        "aturdido": 40,
+        "veneno": 30,
+        "sangrado": 40,
+        "quemado": 40,
+        "salado": 30,
+        "susto": 40,
+        "golpe_de_gracia": 67,
+        "trampa": 30,
+        "movimiento": 50
+      },
+      "names_m": [
+        "Jostin",
+        "Kendall",
+        "Yordan",
+        "Bryner",
+        "Jeremy",
+        "Anthony",
+        "Stuart",
+        "Erick",
+        "Kristopher",
+        "Alexis",
+        "Junior",
+        "Cristopher",
+        "Jairo",
+        "Ariel",
+        "Yerlin"
+      ],
+      "names_f": [
+        "Kiara",
+        "Britany",
+        "Allison",
+        "Génesis",
+        "Keyla",
+        "Mishel",
+        "Yariela",
+        "Jazmín",
+        "Kendy",
+        "Fabiana",
+        "Yeimy",
+        "Naomi",
+        "Tracy",
+        "Karol",
+        "Valery"
+      ]
+    },
+    {
+      "id": "cazadora_cerro",
+      "name": "Cazadora de Cerro",
+      "class_id": "cazadora_cerro",
+      "ranks": [
+        2,
+        3,
+        4
+      ],
+      "hp_max": 26,
+      "stress_max": 200,
+      "speed": 6,
+      "accuracy": 9,
+      "dodge": 7,
+      "crit": 7,
+      "resolve_level": 0,
+      "skill_ids": [
+        "disparo_de_sendero",
+        "marca_de_presa",
+        "trampa_de_lazo",
+        "vista_de_aguila"
+      ],
+      "extra_skill_ids": [
+        "tiro_al_corazon",
+        "lluvia_de_perdigones",
+        "silbido_del_cerro"
+      ],
+      "camp_skill_ids": [
+        "palabras_de_animo",
+        "vendaje_de_trapo"
+      ],
+      "role": "warrior",
+      "base_sex": "f",
+      "class_names": {
+        "m": "Cazador de Cerro",
+        "f": "Cazadora de Cerro"
+      },
+      "status_resist": {
+        "aturdido": 30,
+        "veneno": 50,
+        "sangrado": 40,
+        "quemado": 30,
+        "salado": 40,
+        "susto": 40,
+        "golpe_de_gracia": 67,
+        "trampa": 60,
+        "movimiento": 30
+      },
+      "names_m": [
+        "Chendo",
+        "Chito",
+        "Lucho",
+        "Meño",
+        "Macario",
+        "Ovidio",
+        "Eladio",
+        "Cornelio",
+        "Anacleto",
+        "Benigno",
+        "Fulgencio",
+        "Nicanor",
+        "Pastor",
+        "Rosendo",
+        "Teófilo"
+      ],
+      "names_f": [
+        "Eugenia",
+        "Teodora",
+        "Petronila",
+        "Clotilde",
+        "Encarnación",
+        "Luzmilda",
+        "Hermelinda",
+        "Guadalupe",
+        "Anselma",
+        "Visitación",
+        "Rafaela",
+        "Bárbara",
+        "Erundina",
+        "Marcelina",
+        "Zenobia"
+      ]
     }
   ]
 }

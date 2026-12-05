@@ -133,6 +133,18 @@
     {"id": "cuento_antes_de_dormir", "name": "Cuento antes de dormir", "cost": 2, "target": "ally", "classes": ["maestra_rural"], "desc": "Un compañero: -18 estrés.", "effects": {"stress": -18}},
     {"id": "plan_de_leccion", "name": "Plan de lección", "cost": 4, "target": "party", "classes": ["maestra_rural"], "desc": "Cuadrilla: +5 precisión por 4 peleas.", "effects": {"buff": {"mods": {"accuracy": 5}, "fights": 4}}},
     {"id": "turno_de_vigilancia", "name": "Turno de vigilancia", "cost": 3, "target": "self", "classes": ["maestra_rural"], "desc": "Evita la emboscada. Propio: -6 estrés.", "effects": {"stress": -6}, "prevent_ambush": true},
-    {"id": "himno_de_la_escuela", "name": "Himno de la escuela", "cost": 3, "target": "party", "classes": ["maestra_rural"], "desc": "Cuadrilla: +8% daño por 4 peleas.", "effects": {"buff": {"mods": {"dmg_pct": 8}, "fights": 4}}}
+    {"id": "himno_de_la_escuela", "name": "Himno de la escuela", "cost": 3, "target": "party", "classes": ["maestra_rural"], "desc": "Cuadrilla: +8% daño por 4 peleas.", "effects": {"buff": {"mods": {"dmg_pct": 8}, "fights": 4}}},
+    {"id": "cuentos_de_carrera", "name": "Cuentos de carrera", "cost": 2, "target": "party", "classes": ["pistero_motocross"], "desc": "Cuadrilla: -8 estrés.", "effects": {"stress": -8}},
+    {"id": "parche_de_llanta", "name": "Parche de llanta", "cost": 2, "target": "ally", "classes": ["pistero_motocross"], "desc": "Un compañero: cura 20% PV.", "effects": {"heal_pct": 20}},
+    {"id": "gasolina_de_reserva", "name": "Gasolina de reserva", "cost": 3, "target": "self", "classes": ["pistero_motocross"], "desc": "Propio: +3 velocidad por 4 peleas.", "effects": {"buff": {"mods": {"speed": 3}, "fights": 4}}},
+    {"id": "revision_de_frenos", "name": "Revisión de frenos", "cost": 3, "target": "party", "classes": ["pistero_motocross"], "desc": "Cuadrilla: +3 esquiva por 4 peleas.", "effects": {"buff": {"mods": {"dodge": 3}, "fights": 4}}},
+    {"id": "ronda_en_moto", "name": "Ronda en moto", "cost": 3, "target": "self", "classes": ["pistero_motocross"], "desc": "Evita la emboscada. Propio: -5 estrés.", "effects": {"stress": -5}, "prevent_ambush": true},
+    {"id": "radio_de_baterias", "name": "Radio de baterías", "cost": 4, "target": "party", "classes": ["pistero_motocross"], "desc": "Cuadrilla: -12 estrés.", "effects": {"stress": -12}},
+    {"id": "cecina_de_monte", "name": "Cecina del monte", "cost": 3, "target": "party", "classes": ["cazadora_cerro"], "desc": "Cuadrilla: cura 10% PV.", "effects": {"heal_pct": 10}},
+    {"id": "rastreo_nocturno", "name": "Rastreo nocturno", "cost": 3, "target": "self", "classes": ["cazadora_cerro"], "desc": "Evita la emboscada. Propio: -6 estrés.", "effects": {"stress": -6}, "prevent_ambush": true},
+    {"id": "leer_las_huellas", "name": "Leer las huellas", "cost": 3, "target": "party", "classes": ["cazadora_cerro"], "desc": "Cuadrilla: +50% explorar salas por 4 peleas.", "effects": {"buff": {"mods": {"scout_pct": 50}, "fights": 4}}},
+    {"id": "afilar_el_cuchillo", "name": "Afilar el cuchillo", "cost": 2, "target": "self", "classes": ["cazadora_cerro"], "desc": "Propio: +6 crítico por 4 peleas.", "effects": {"buff": {"mods": {"crit": 6}, "fights": 4}}},
+    {"id": "te_de_juanilama", "name": "Té de juanilama", "cost": 2, "target": "ally", "classes": ["cazadora_cerro"], "desc": "Un compañero: -15 estrés.", "effects": {"stress": -15}},
+    {"id": "trampas_alrededor", "name": "Trampas alrededor", "cost": 3, "target": "party", "classes": ["cazadora_cerro"], "desc": "Cuadrilla: -10% estrés recibido por 4 peleas.", "effects": {"buff": {"mods": {"stress_pct": -10}, "fights": 4}}}
   ]
 }

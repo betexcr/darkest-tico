@@ -1034,7 +1034,7 @@ Every region task includes: the generator and pools; 8–10 enemies following do
 - Result: `chaman_bribri` (Chamán / Chamana Bribri) and `maestra_rural` (Maestra / Maestro de Escuela Rural) in `data/heroes.json`, 14 skills, 12 camp skills, names (doc 03 notes). Sim (Campeón, level 5, ranks 4, gear): with the Abuela, Chamán 98.7% boss (as the base party, shorter fights) and Maestra 97.5% (after +1 damage on her two attacks); in a no-healer slot the Chamán beats the existing options (69.6% vs 38–47%). Portraits and battle sprites for both sexes (owner picks; three sprite passes: the staff and ruler needed a weapon guide).
 
 ### P6-21 · M · Classes: Pistero de Motocross + Cazadora de Cerro
-- Status: `todo` · Depends: P6-04 · Spec: `03` nos. 11, 12
+- Status: `in-progress (Claude Code, betomm/blissful-dijkstra-f06pdx, 2026-12-05)` · Depends: P6-04 · Spec: `03` nos. 11, 12
 - Done when: [ ] the class checklist for both
 
 ### P6-22 · M · Classes: Artesano de Sarchí + Cafetalera

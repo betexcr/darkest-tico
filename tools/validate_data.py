@@ -704,9 +704,9 @@ def main() -> int:
     for sid, sk in skills.items():
         if not positions_ok(sk.get("use_ranks")):
             errors.append(f"skills.json: '{sid}' needs use_ranks (positions 1-4)")
-        if sk.get("target") == "enemy" and not positions_ok(sk.get("target_ranks")):
+        if sk.get("target") in ("enemy", "enemies") and not positions_ok(sk.get("target_ranks")):
             errors.append(f"skills.json: '{sid}' (enemy target) needs target_ranks (positions 1-4)")
-        if sk.get("target") != "enemy" and "target_ranks" in sk:
+        if sk.get("target") not in ("enemy", "enemies") and "target_ranks" in sk:
             errors.append(f"skills.json: '{sid}' has target_ranks but does not target an enemy")
     for hid, hero in heroes.items():
         if not positions_ok(hero.get("ranks")):

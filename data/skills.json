@@ -1530,6 +1530,343 @@
         }
       ],
       "description": "Una nota en el cuaderno para que la firmen en la casa: queda fichado y pega con menos ganas."
+    },
+    {
+      "id": "llave_de_cruz",
+      "name": "Llave de Cruz",
+      "kind": "attack",
+      "target": "enemy",
+      "use_ranks": [
+        1,
+        2,
+        3
+      ],
+      "target_ranks": [
+        1,
+        2
+      ],
+      "damage_min": 4,
+      "damage_max": 8,
+      "skill_accuracy": 1,
+      "stress_on_hit_target": 2,
+      "description": "Un golpe con la llave de cruz que siempre anda en la mochila, por si se pincha una llanta."
+    },
+    {
+      "id": "derrape",
+      "name": "Derrape",
+      "kind": "attack",
+      "target": "enemy",
+      "use_ranks": [
+        2,
+        3
+      ],
+      "target_ranks": [
+        1,
+        2
+      ],
+      "damage_min": 5,
+      "damage_max": 9,
+      "skill_accuracy": 2,
+      "skill_crit": 4,
+      "self_move": -1,
+      "description": "Mete el derrape en el barro y entra de frente: golpea y avanza una posición."
+    },
+    {
+      "id": "patinazo",
+      "name": "Patinazo",
+      "kind": "attack",
+      "target": "enemy",
+      "use_ranks": [
+        1,
+        2
+      ],
+      "target_ranks": [
+        1,
+        2,
+        3
+      ],
+      "damage_min": 3,
+      "damage_max": 6,
+      "skill_accuracy": 3,
+      "self_move": 1,
+      "applies": {
+        "status": "salado",
+        "chance": 0.6,
+        "turns": 2,
+        "mods": {
+          "accuracy": -6
+        }
+      },
+      "description": "Pega y se tira para atrás en un patinazo que levanta barro: retrocede una posición y el enemigo queda salado, -6 precisión."
+    },
+    {
+      "id": "punto_ciego",
+      "name": "Punto Ciego",
+      "kind": "attack",
+      "target": "enemy",
+      "use_ranks": [
+        1,
+        2,
+        3
+      ],
+      "target_ranks": [
+        1,
+        2
+      ],
+      "damage_min": 4,
+      "damage_max": 7,
+      "skill_accuracy": 2,
+      "after_move": {
+        "crit": 25,
+        "dmg_pct": 20
+      },
+      "description": "Se mete por donde no lo están viendo. Si se movió desde su último turno: +25% crítico y +20% de daño."
+    },
+    {
+      "id": "aceleracion",
+      "name": "Aceleración",
+      "kind": "buff",
+      "target": "self",
+      "use_ranks": [
+        1,
+        2,
+        3
+      ],
+      "self_applies": {
+        "status": "chiva",
+        "turns": 3,
+        "mods": {
+          "speed": 4,
+          "dodge": 10
+        }
+      },
+      "stress_relief": 3,
+      "description": "Le da todo el acelerador: queda chiva, +4 velocidad y +10 esquiva por 3 turnos."
+    },
+    {
+      "id": "pita_de_aviso",
+      "name": "Pita de Aviso",
+      "kind": "buff",
+      "target": "party",
+      "use_ranks": [
+        1,
+        2,
+        3
+      ],
+      "stress_relief": 2,
+      "applies": {
+        "status": "chiva",
+        "turns": 2,
+        "mods": {
+          "speed": 2,
+          "dodge": 5
+        }
+      },
+      "description": "Pita dos veces para que todos se pongan pilas: la cuadrilla queda chiva, +2 velocidad y +5 esquiva por 2 turnos."
+    },
+    {
+      "id": "polvazo",
+      "name": "Polvazo",
+      "kind": "attack",
+      "target": "enemies",
+      "use_ranks": [
+        1,
+        2
+      ],
+      "target_ranks": [
+        1,
+        2
+      ],
+      "damage_min": 2,
+      "damage_max": 4,
+      "skill_accuracy": 2,
+      "applies": {
+        "status": "salado",
+        "chance": 0.7,
+        "turns": 2,
+        "mods": {
+          "accuracy": -8
+        }
+      },
+      "description": "Arranca la moto en seco y le tira tierra a los de adelante: golpea a las posiciones 1 y 2 y pueden quedar salados, -8 precisión."
+    },
+    {
+      "id": "disparo_de_sendero",
+      "name": "Disparo de Sendero",
+      "kind": "attack",
+      "target": "enemy",
+      "use_ranks": [
+        2,
+        3,
+        4
+      ],
+      "target_ranks": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "damage_min": 4,
+      "damage_max": 7,
+      "skill_accuracy": 8,
+      "stress_on_hit_target": 2,
+      "description": "Un tiro limpio con la escopeta vieja, como quien caza en el sendero: muy preciso."
+    },
+    {
+      "id": "marca_de_presa",
+      "name": "Marca de Presa",
+      "kind": "attack",
+      "target": "enemy",
+      "use_ranks": [
+        2,
+        3,
+        4
+      ],
+      "target_ranks": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "damage_min": 2,
+      "damage_max": 4,
+      "skill_accuracy": 6,
+      "applies": {
+        "status": "fichado",
+        "chance": 1.0,
+        "turns": 3
+      },
+      "self_applies": {
+        "status": "chiva",
+        "turns": 2,
+        "mods": {
+          "crit": 10
+        }
+      },
+      "description": "Le apunta a la presa y ya no le quita el ojo: queda fichado, y ella queda chiva, +10% crítico por 2 turnos."
+    },
+    {
+      "id": "trampa_de_lazo",
+      "name": "Trampa de Lazo",
+      "kind": "attack",
+      "target": "enemy",
+      "use_ranks": [
+        2,
+        3,
+        4
+      ],
+      "target_ranks": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "damage_min": 2,
+      "damage_max": 4,
+      "skill_accuracy": 4,
+      "applies": [
+        {
+          "status": "amarrado",
+          "chance": 0.7,
+          "turns": 2
+        },
+        {
+          "status": "sangrado",
+          "chance": 0.8,
+          "turns": 3,
+          "value": 2
+        }
+      ],
+      "description": "Un lazo de alambre escondido en la hojarasca: puede quedar amarrado y sangrando."
+    },
+    {
+      "id": "vista_de_aguila",
+      "name": "Vista de Águila",
+      "kind": "buff",
+      "target": "party",
+      "use_ranks": [
+        2,
+        3,
+        4
+      ],
+      "applies": {
+        "status": "chiva",
+        "turns": 2,
+        "mods": {
+          "accuracy": 5
+        }
+      },
+      "expedition_buff": {
+        "name": "Vista de Águila",
+        "mods": {
+          "scout_pct": 40
+        },
+        "fights": 3
+      },
+      "description": "Se sube a una piedra y mira todo el cerro: la cuadrilla queda chiva, +5 precisión, y por 3 peleas tiene 40% de ver las salas de más allá al entrar a una nueva."
+    },
+    {
+      "id": "tiro_al_corazon",
+      "name": "Tiro al Corazón",
+      "kind": "attack",
+      "target": "enemy",
+      "use_ranks": [
+        3,
+        4
+      ],
+      "target_ranks": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "damage_min": 5,
+      "damage_max": 9,
+      "skill_accuracy": 3,
+      "skill_crit": 5,
+      "vs_marked_pct": 50,
+      "description": "Espera el momento justo y no falla donde duele: +50% de daño a fichados."
+    },
+    {
+      "id": "lluvia_de_perdigones",
+      "name": "Lluvia de Perdigones",
+      "kind": "attack",
+      "target": "enemies",
+      "use_ranks": [
+        2,
+        3
+      ],
+      "target_ranks": [
+        1,
+        2
+      ],
+      "damage_min": 2,
+      "damage_max": 5,
+      "skill_accuracy": 2,
+      "description": "Un cartucho de perdigones a los de adelante: golpea a las posiciones 1 y 2."
+    },
+    {
+      "id": "silbido_del_cerro",
+      "name": "Silbido del Cerro",
+      "kind": "buff",
+      "target": "party",
+      "use_ranks": [
+        2,
+        3,
+        4
+      ],
+      "stress_relief": 4,
+      "cure": [
+        "susto"
+      ],
+      "applies": {
+        "status": "chiva",
+        "turns": 2,
+        "mods": {
+          "dodge": 5
+        }
+      },
+      "description": "Un silbido largo que se oye en todo el cerro: la cuadrilla se calma, pierde el susto y queda chiva, +5 esquiva por 2 turnos."
     }
   ]
 }
