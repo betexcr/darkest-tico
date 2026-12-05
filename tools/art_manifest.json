@@ -5466,6 +5466,50 @@
       "seed": 1243,
       "subject": "portrait of a strict but kind rural Costa Rican schoolteacher man, mustache, white shirt and dark tie, holding a wooden ruler, old chalkboard and school desks behind, candle light",
       "negative_extra": "signature, text, letters, writing on chalkboard, watermark, frame, border, woman"
+    },
+    {
+      "id": "portrait_pistero_motocross",
+      "out": "assets/portraits/pistero_motocross.png",
+      "size": [
+        512,
+        512
+      ],
+      "seed": 1311,
+      "subject": "portrait of a young Costa Rican motocross rider man, muddy riding jersey and knee guards, helmet under one arm, tire wrench in his hand, dirt bike behind him on a muddy mountain trail at night",
+      "negative_extra": "signature, text, letters, logo, watermark, frame, border, close-up, extreme close-up, face only, woman"
+    },
+    {
+      "id": "portrait_pistero_motocross_f",
+      "out": "assets/portraits/pistero_motocross_f.png",
+      "size": [
+        512,
+        512
+      ],
+      "seed": 1323,
+      "subject": "portrait of a young Costa Rican motocross rider woman, ponytail, muddy riding jersey and knee guards, helmet under one arm, tire wrench in her hand, dirt bike behind her on a muddy mountain trail at night",
+      "negative_extra": "signature, text, letters, logo, watermark, frame, border, close-up, extreme close-up, face only, man"
+    },
+    {
+      "id": "portrait_cazadora_cerro",
+      "out": "assets/portraits/cazadora_cerro.png",
+      "size": [
+        512,
+        512
+      ],
+      "seed": 1331,
+      "subject": "portrait of a weathered Costa Rican mountain hunter woman, braid, wide straw hat, plaid shirt, leather cartridge belt, old hunting shotgun on her shoulder, misty forested hill at night",
+      "negative_extra": "signature, text, letters, logo, watermark, frame, border, close-up, extreme close-up, face only, man"
+    },
+    {
+      "id": "portrait_cazadora_cerro_m",
+      "out": "assets/portraits/cazadora_cerro_m.png",
+      "size": [
+        512,
+        512
+      ],
+      "seed": 1343,
+      "subject": "portrait of a weathered Costa Rican mountain hunter man, mustache, wide straw hat, plaid shirt, leather cartridge belt, old hunting shotgun on his shoulder, misty forested hill at night",
+      "negative_extra": "signature, text, letters, logo, watermark, frame, border, close-up, extreme close-up, face only, woman"
     }
   ],
   "sprites": {

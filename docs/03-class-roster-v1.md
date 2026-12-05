@@ -186,6 +186,8 @@ Role model follows DD tactical ranks and FF-style clarity.
   - `Punto Ciego`: crit bonus after movement.
   - `Aceleracion`: self speed and dodge buff.
 
+- **Built (P6-21, 2026-12-05)** as `pistero_motocross` ("Pistero de Motocross" / "Pistera de Motocross", art base sex m). Basic attack *Llave de Cruz* (the tire wrench he always carries); *Derrape* (from 2–3, hits then moves forward 1, `self_move: -1`); *Patinazo* (from 1–2, hits then steps back 1, Salado −6 precisión); *Pita de Aviso* (party +2 velocidad, +5 esquiva: the class's party skill, so it is among the four known at hire). To learn: `Punto Ciego` (+25% crítico, +20% daño if he moved since his last action, `after_move`), `Aceleración` (self +4 velocidad, +10 esquiva), `Polvazo` (hits positions 1–2, `target: "enemies"`, Salado −8 precisión).
+
 ## 12) Cazadora de Cerro
 
 - Role: Striker / Scout
@@ -196,6 +198,8 @@ Role model follows DD tactical ranks and FF-style clarity.
   - `Marca de Presa`: mark + crit setup.
   - `Trampa de Lazo`: root and bleed.
   - `Vista de Aguila`: scouting chance buff.
+
+- **Built (P6-21, 2026-12-05)** as `cazadora_cerro` ("Cazadora de Cerro" / "Cazador de Cerro", art base sex f). Basic attack *Disparo de Sendero* (old hunting shotgun, +8 precisión, reaches 1–4); *Marca de Presa* (fichado, and herself +10% crítico); *Trampa de Lazo* (may root and bleed); *Vista de Águila* (party +5 precisión, and `expedition_buff` scout_pct 40 for 3 fights). To learn: `Tiro al Corazón` (+50% vs fichados, from 3–4), `Lluvia de Perdigones` (hits positions 1–2), `Silbido del Cerro` (party calm, quita susto, +5 esquiva). Camp skill *Leer las huellas* gives scout_pct 50 for 4 fights.
 
 ## 13) Artesano de Sarchi
 
