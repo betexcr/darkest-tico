@@ -1,0 +1,15 @@
+{
+  "id": "portrait_cazadora_cerro_m",
+  "prompt": "dark fantasy painting, portrait of a weathered Costa Rican mountain hunter man, mustache, wide straw hat, plaid shirt, leather cartridge belt, old hunting shotgun on his shoulder, misty forested hill at night, dark gothic oil painting, folk horror, dramatic candlelight, deep black shadows, muted earthy colors, painterly brushstrokes, game art",
+  "negative_prompt": "signature, text, letters, logo, watermark, frame, border, close-up, extreme close-up, face only, woman, photograph, portrait photography, white background, sketch, pen drawing, lineart, signature, watermark, text, logo, photo, photorealistic, 3d render, anime, cartoon, blurry, lowres, deformed face, extra limbs, extra fingers, frame, border",
+  "seed": 1345,
+  "steps": 25,
+  "cfg_scale": 7.0,
+  "sampler": "DPM++ 2M Karras",
+  "resolution": "512x512",
+  "output_resolution": "512x512",
+  "post": "owner pick C of 4 (1343-1346)",
+  "model": "Lykon/dreamshaper-8",
+  "generator": "tools/sd_local.py (diffusers)",
+  "timestamp": "2026-12-05T11:16:14+00:00"
+}
