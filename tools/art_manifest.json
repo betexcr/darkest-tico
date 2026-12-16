@@ -15,7 +15,7 @@
         512,
         512
       ],
-      "seed": 1400,
+      "seed": 1401,
       "subject": "half-length portrait of a weathered Costa Rican farm worker raising a long machete, straw hat pushed back, short black mustache, sweaty work shirt, determined face lit by warm lantern light, dark background",
       "negative_extra": "glowing eyes, face in shadow, shadowed face, close-up, extreme close-up, face only, candle, candles"
     },
@@ -56,7 +56,7 @@
         512,
         512
       ],
-      "seed": 1420,
+      "seed": 1421,
       "subject": "half-length portrait of an old retired night watchman, faded security guard uniform and cap, flashlight and whistle, thick grey walrus mustache, tired vigilant eyes, lantern light, dark background",
       "negative_extra": "earrings, rings, piercing, nose ring, close-up, extreme close-up, face only, candle, candles"
     },
@@ -5344,10 +5344,10 @@
         512,
         512
       ],
-      "seed": 2840,
-      "subject": "huge scarred bearded blacksmith in a leather apron over red-hot plate armor, face lit by forge fire, sledgehammer raised over an anvil, sparks, volcano crater, boss",
+      "seed": 2850,
+      "subject": "huge infernal blacksmith, ash-grey skin cracked with embers, scarred bearded face, glowing eyes, leather apron, sledgehammer over an anvil, volcano crater, boss",
       "style": "dark gothic oil painting, folk horror, ember glow, volcanic ash, deep black shadows, muted colors, painterly brushstrokes, game art",
-      "negative_extra": "mask, featureless face, blank face, red face, close-up, extreme close-up, face only, cropped head, candle, signature, text, watermark, frame, border, knight, sword, spear, axe"
+      "negative_extra": "3d render, cgi, plastic, smooth skin, mask, featureless face, blank face, extreme close-up, face only, candle, signature, text, watermark, frame, border, knight, sword, axe"
     },
     {
       "id": "bg_ruinas_explore",
@@ -5476,9 +5476,9 @@
         512,
         512
       ],
-      "seed": 1430,
-      "subject": "waist-up portrait of a bareheaded young Costa Rican motocross rider man, messy black hair, muddy riding jersey, tire wrench in his hand, his dirt bike behind him, muddy mountain trail at night",
-      "negative_extra": "helmet, visor, goggles, full body, wide shot, feet, small figure, signature, text, logo, watermark, frame, border, extreme close-up, face only, woman"
+      "seed": 1450,
+      "subject": "waist-up portrait of a bareheaded young Costa Rican man, motocross rider, healthy tanned skin, short messy black hair, muddy jersey, holding a tire wrench, dirt bike behind him, night",
+      "negative_extra": "pale skin, zombie, undead, dark eye sockets, long hair, helmet, goggles, full body, wide shot, small figure, text, logo, watermark, frame, extreme close-up, face only, woman"
     },
     {
       "id": "portrait_pistero_motocross_f",
@@ -5487,7 +5487,7 @@
         512,
         512
       ],
-      "seed": 1440,
+      "seed": 1443,
       "subject": "waist-up portrait of a bareheaded young Costa Rican motocross rider woman, dark ponytail, muddy riding jersey, tire wrench in her hand, her dirt bike behind her, muddy mountain trail at night",
       "negative_extra": "helmet, visor, goggles, full body, wide shot, feet, small figure, profile, signature, text, logo, watermark, frame, border, extreme close-up, face only, man"
     },
@@ -5509,7 +5509,7 @@
         512,
         512
       ],
-      "seed": 1410,
+      "seed": 1411,
       "subject": "portrait of a weathered Costa Rican mountain hunter man, thick black mustache, wide straw hat, plaid shirt, leather cartridge belt, old hunting shotgun on his shoulder, misty forested hill at night",
       "negative_extra": "white beard, white mustache, double mustache, goatee, signature, text, letters, logo, watermark, frame, border, close-up, extreme close-up, face only, woman"
     }
@@ -6867,7 +6867,7 @@
       {"id": "maestra_rural", "look": "rural schoolteacher woman, dark hair in a bun, white high-collared blouse, long dark skirt", "seed": 5320, "body": "humanoid", "weapon": "a long flat wooden school ruler", "weapon_shape": {"kind": "line", "angle": 135, "length": 0.3, "width": 0.045, "hand": "right"}, "negative_extra": "man, beard, nun, sword, bare legs, slit skirt, thigh, empty hands, feather duster", "redo_states": ["attack"], "redo_modes": {"attack": "txt"}, "redo_seeds": {"attack": 5441}},
       {"id": "maestra_rural_m", "look": "rural schoolteacher man, black mustache, slicked dark hair, white shirt, dark tie, dark waistcoat and trousers", "seed": 5330, "body": "humanoid", "weapon": "a long flat wooden school ruler", "weapon_shape": {"kind": "line", "angle": 135, "length": 0.3, "width": 0.045, "hand": "right"}, "negative_extra": "woman, sword, priest, empty hands, feather duster", "redo_states": ["attack"], "redo_modes": {"attack": "txt"}, "redo_seeds": {"attack": 5451}},
       {"id": "pistero_motocross", "look": "young man, messy black hair, dark long-sleeve riding jersey caked in mud, muddy riding trousers, knee guards, tall motocross boots", "seed": 5340, "body": "humanoid", "weapon": "a steel tire wrench", "weapon_shape": {"kind": "line", "angle": 135, "length": 0.25, "width": 0.04, "hand": "right"}, "negative_extra": "wheel, wheels, tire, spokes, woman, helmet, goggles, motorcycle, bicycle, empty hands, dancing", "ref_crop": [165, 25, 330, 285]},
-      {"id": "pistero_motocross_f", "look": "young woman, long dark ponytail, sleeveless muddy brown riding top, long arm guards, muddy riding trousers, knee guards, tall motocross boots", "seed": 5350, "body": "humanoid", "weapon": "a steel tire wrench", "weapon_shape": {"kind": "line", "angle": 135, "length": 0.25, "width": 0.04, "hand": "right"}, "negative_extra": "wheel, wheels, tire, spokes, man, beard, helmet, goggles, motorcycle, bicycle, skirt, bare legs, empty hands, dancing", "ref_crop": [190, 15, 345, 230]},
+      {"id": "pistero_motocross_f", "look": "young woman, long dark ponytail, sleeveless muddy brown riding top, long arm guards, muddy riding trousers, knee guards, tall motocross boots", "seed": 5350, "body": "humanoid", "weapon": "a steel tire wrench", "weapon_shape": {"kind": "line", "angle": 135, "length": 0.25, "width": 0.04, "hand": "right"}, "negative_extra": "wheel, wheels, tire, spokes, man, beard, helmet, goggles, motorcycle, bicycle, skirt, bare legs, empty hands, dancing"},
       {"id": "cazadora_cerro", "look": "weathered woman hunter, two long black braids, wide straw hat, green plaid shirt, brown leather straps and cartridge belt, dark trousers", "seed": 5360, "body": "humanoid", "weapon": "an old double-barrel hunting shotgun", "weapon_shape": {"kind": "line", "angle": 135, "length": 0.45, "width": 0.05, "hand": "right"}, "negative_extra": "man, beard, skirt, bare legs, bow, sword, empty hands, dancing"},
       {"id": "cazadora_cerro_m", "look": "weathered man hunter, thick grey mustache, wide straw hat, green plaid shirt, brown leather straps and cartridge belt, dark trousers", "seed": 5370, "body": "humanoid", "weapon": "an old double-barrel hunting shotgun", "weapon_shape": {"kind": "line", "angle": 135, "length": 0.45, "width": 0.05, "hand": "right"}, "negative_extra": "woman, bow, sword, empty hands, dancing"}
     ]
