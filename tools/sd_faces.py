@@ -9,6 +9,8 @@ silhouette and alpha stay as they were; only the face changes.
 
   python tools/sd_faces.py --only abuela campesino_f --preview-dir /tmp/faces   # before/after sheets, assets untouched
   python tools/sd_faces.py --only abuela campesino_f                            # write assets + metadata
+  python tools/sd_faces.py --asset enemy_x --face 213 148 62 64 --look "..." --preview-dir /tmp/f   # portrait: 4 tries
+  python tools/sd_faces.py --asset enemy_x --face 213 148 62 64 --look "..." --seed 7302           # write the pick
 
 Per character in tools/art_manifest.json sprites.characters (optional):
   "face_pass": {"strength": 0.5, "skip": ["dead"], "look": "text used instead of look"}
@@ -137,12 +139,64 @@ def fix_face(pipe, torch, sprite, face, ref_img, look, style, opt, seed):
     return res, (crop, merged)
 
 
+def repair_asset(args, manifest, cfg, torch) -> int:
+    """Redraw only the face of one manifest image (an enemy or hero portrait).
+
+    Without --seed: --tries variants (seed 7300, 7301, ...) go to --preview-dir for the owner.
+    With --seed: that variant is written into the asset and its metadata gets a face_pass entry.
+    No IP-Adapter reference (scale 0): the face is new, the rest of the picture stays.
+    """
+    from PIL import Image
+
+    a = next(x for x in manifest["assets"] if x["id"] == args.asset)
+    p = ROOT / a["out"]
+    img = Image.open(p).convert("RGBA")
+    if args.face:
+        face = tuple(args.face)
+    else:
+        cv2, model = detector()
+        face = find_face(img.convert("RGB"), cv2, model)
+        if face is None:
+            print("no face found: pass --face X Y W H")
+            return 1
+    style = a.get("style", manifest["style_suffix"])
+    look = args.look or a["subject"]
+    opt = dict(DEFAULTS, ref_scale=0.0, box=3.0, oval=1.3, **({"strength": args.strength[0]} if args.strength else {}))
+    pipe = load_pipe(manifest, cfg, torch)
+    seeds = [args.seed] if args.seed else [7300 + k for k in range(args.tries)]
+    for seed in seeds:
+        new, _ = fix_face(pipe, torch, img, face, img.convert("RGB"), look, style, opt, seed)
+        if not args.seed:
+            out = Path(args.preview_dir or ".") / f"{args.asset}_face_{seed}.png"
+            out.parent.mkdir(parents=True, exist_ok=True)
+            new.convert("RGB").save(out)
+            print(f"[{args.asset}] seed {seed} -> {out}", flush=True)
+            continue
+        new.convert("RGB").save(p)
+        mp = p.with_suffix(".metadata.json")
+        meta = json.loads(mp.read_text(encoding="utf-8"))
+        meta["face_pass"] = {
+            "tool": "tools/sd_faces.py --asset", "face_box": list(face),
+            "prompt": PROMPT.format(look=look, style=style), "negative_prompt": NEGATIVE, "seed": seed,
+            "strength": opt["strength"], "steps": opt["steps"], "cfg_scale": opt["guidance"], "model": manifest["model"],
+        }
+        mp.write_text(json.dumps(meta, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+        print(f"[{args.asset}] seed {seed} written to {a['out']}", flush=True)
+    return 0
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--only", nargs="*", help="sprite character ids (default: every humanoid hero)")
     ap.add_argument("--states", nargs="*", default=STATES)
     ap.add_argument("--preview-dir", default="", help="write before/after sheets here instead of assets")
     ap.add_argument("--strength", type=float, nargs="*", help="override strength (several = compare in preview)")
+    ap.add_argument("--asset", default="", help="portrait mode: a tools/art_manifest.json asset id (its `out` image)")
+    ap.add_argument("--face", type=int, nargs=4, metavar=("X", "Y", "W", "H"),
+                    help="portrait mode: the face box, when the detector can't find a broken face")
+    ap.add_argument("--look", default="", help="portrait mode: what the face should look like")
+    ap.add_argument("--tries", type=int, default=4, help="portrait mode: seeds to render into --preview-dir")
+    ap.add_argument("--seed", type=int, default=0, help="portrait mode: write this seed's result into the asset")
     args = ap.parse_args()
 
     import torch
@@ -154,6 +208,8 @@ def main() -> int:
     chars = [c for c in cfg["characters"]
              if (args.only and c["id"] in args.only)
              or (not args.only and (ROOT / "assets" / "portraits" / f'{c.get("portrait", c["id"])}.png').exists())]
+    if args.asset:
+        return repair_asset(args, manifest, cfg, torch)
     cv2, model = detector()
     pipe = load_pipe(manifest, cfg, torch)
     prev = Path(args.preview_dir) if args.preview_dir else None
