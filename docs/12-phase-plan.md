@@ -1047,7 +1047,13 @@ Every region task includes: the generator and pools; 8–10 enemies following do
 ### P6-22 · M · Classes: Artesano de Sarchí + Cafetalera
 - Status: `in-progress (Claude Code, betomm/blissful-dijkstra-f06pdx, 2026-12-17)` · Depends: P6-04 · Spec: `03` nos. 13, 14
 - Done when: [ ] the class checklist for both
-- So far: `artesano_sarchi` (Artesano / Artesana de Sarchí) and `cafetalera` (Cafetalera / Cafetalero) in `data/heroes.json`, 14 skills (trinket_boost_pct, expedition_buff trap_pct / loot_pct, pierce_pct), 12 camp skills, names (doc 03 notes). Sims running; portraits and sprites not started.
+- So far: `artesano_sarchi` (Artesano / Artesana de Sarchí) and `cafetalera` (Cafetalera / Cafetalero) in `data/heroes.json`, 14 skills (trinket_boost_pct, expedition_buff trap_pct / loot_pct, pierce_pct), 12 camp skills, names (doc 03 notes).
+  - Sims, boss fights at Campeón, level 5, ranks 4, with gear, 2000 runs each. The base party wins 98.6%:
+    - Artesano in position 4 / 3: 98.0 / 97.0%; in 3 with Formón Certero: 97.1%.
+    - Cafetalera in position 4 / 3: 97.6 / 97.0%; with Ronda de Termo: 97.3%. (With only Tajo known at hire she couldn't attack from 4: 39.4%, so Cajuelazo is now known at hire.)
+    - As the only healer: Cafetalera 62.0%, 76.7% with Agua Dulce con Limón; Chamán 71.0%.
+    - The bot never casts single-ally chiva buffs (Mano de Taller, like the Abuela's Bendición), so those aren't measured.
+  - Portraits queued (after the P6-25 art jobs); sprites not started.
 
 ### P6-23 · M · Classes: Pescador del Pacífico + Sabanero de Guanacaste
 - Status: `todo` · Depends: P6-03, P6-04 · Spec: `03` nos. 15, 16
