@@ -1113,6 +1113,7 @@ Every region task includes: the generator and pools; 8–10 enemies following do
     - `ends_fight` (the Corazón's death wins the fight).
   - **The finale.** Three endings (`firmar` +₡10 000; `romper` −50% colones and the mutations end; `cerrar` needs 5 memories and also ends them). They are chosen on `scripts/expedition/ending_screen.gd`, which `main.gd` shows whenever `GameState.finale_pending()`; `GameState.choose_ending`.
   - **Sims** (`sim_combat.gd --act N`, Lv 4 R3 Veterano / Lv 6 R4 Campeón, 300 fights): Act I 92 / 87%, Act II 84 / 78%, Act III 80 / 70% (the Ruinas boss: 99.7%). `sim_policy.gd` now always takes its best attack (before, a hero whose attacks all scored below −1, e.g. 0 damage against a 196-PV immune boss, stood still).
+- Owner 2026-12-17: the endings, their texts and the difficulty are OK.
 - Done when: [ ] the three fights with art (fights done; portraits, backgrounds and ending pictures queued); [x] branching finale + ending; [x] sims; [x] tests (`tests/test_final_arc.gd`)
 
 ### P6-50 · M · Full meta progression

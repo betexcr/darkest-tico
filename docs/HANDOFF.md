@@ -65,11 +65,7 @@ Newest entry first. Every agent session ends by adding an entry here (rules: [..
   3. the P6-30 retry grids (`$S/p630/por`);
   4. the P6-42 grids (`$S/p642/por`, 4 seeds each).
 - **Decisions needed:**
-  - Are the final-arc texts and the three endings OK?
-    - *Firmar*: +₡10 000, the pact goes on.
-    - *Romper*: half the colones, the mutations end.
-    - *Cerrar*: needs all 5 memories.
-  - Is Act III at 70% on Campeón the right weight for the last fight?
+  - ~~Are the final-arc texts and the three endings OK?~~ Owner 2026-12-17: "Endings look good" (texts, endings and the Act III weight accepted).
 - **Next step:** commit face-passed sprites as they land. When `$S/p642/por` has the grids, pick a seed per entry and install it with its metadata (`assets/enemies/`, `assets/ui_bg/`). Add `"background": "res://assets/ui_bg/porton_bg.png"` and `"combat_background"` to `data/regions/porton.json`. Then P6-50 (full meta progression, `data/upgrades.json`).
 
 ## 2026-12-17 (75) — P6-30: events (counts, five boss town events); P6-23 portraits
