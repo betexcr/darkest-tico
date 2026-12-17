@@ -1,5 +1,5 @@
 {
-  "_doc": "Items. usable: explore | combat | both | curio (key only) | equip. Consumables: target ally | party | enemy | none; effects heal, stress, light, damage [min,max] (+element), hp_risk, cure. Equipment (usable equip, max_stack 1): slot weapon | armor | accessory; bonus {damage, accuracy, crit, dodge, speed, hp_max, prot (% less physical damage), stress_resist (% less stress)}; weapon element (its attacks deal that element); resist {element: multiplier, <1 resists, 0 immune}; immune [ailments]; scout true (accessory): the party sees full enemy data; cursed true (accessory, P3-05b): a strong bonus with a real drawback, only sold at the Feria Nocturna (balance.json feria.cursed_chance), never dropped or given. Consumable effects may include applies {status, chance, turns, value} for enemy-target items. Heroes: 1 weapon, 1 armor, 2 accessories. uses_per_node: per hero per room outside combat.",
+  "_doc": "Items. usable: explore | combat | both | curio (key only) | equip. Consumables: target ally | party | enemy | none; effects heal, stress, light, damage [min,max] (+element), hp_risk, cure. Equipment (usable equip, max_stack 1): slot weapon | armor | accessory; bonus {damage, accuracy, crit, dodge, speed, hp_max, prot (% less physical damage), stress_resist (% less stress)}; weapon element (its attacks deal that element); resist {element: multiplier, <1 resists, 0 immune}; immune [ailments]; scout true (accessory): the party sees full enemy data; cursed true (accessory, P3-05b): a strong bonus with a real drawback, only sold at the Feria Nocturna (balance.json feria.cursed_chance), never dropped or given. fragmentos N (P6-50, late gear): an infernal piece that also costs N Fragmentos Infernales; it is never in the ordinary stock, only on top of it once the Taller's Fragua Infernal / the Feria's Puesto de Medianoche is bought (data/upgrades.json late_gear: that many a week), and never dropped or given; selling it back pays half its colones. Consumable effects may include applies {status, chance, turns, value} for enemy-target items. Heroes: 1 weapon, 1 armor, 2 accessories. uses_per_node: per hero per room outside combat.",
   "starter_inventory": [
     {
       "id": "gallo_pinto",
@@ -2599,6 +2599,228 @@
         "stress": -10,
         "cure_all": true
       }
+    },
+    {
+      "id": "machete_templado",
+      "name": "Machete templado en agua bendita",
+      "description": "Templado en la pila de la Basílica y afilado en piedra del cráter. A lo infernal le arde.",
+      "price": 2800,
+      "max_stack": 1,
+      "uses_per_node": 1,
+      "usable": "equip",
+      "target": "none",
+      "slot": "weapon",
+      "effects": {},
+      "bonus": {
+        "damage": 5,
+        "crit": 2
+      },
+      "element": "sagrado",
+      "fragmentos": 2
+    },
+    {
+      "id": "mandador_del_porton",
+      "name": "Mandador del Portón",
+      "description": "Trenzado con alambre de púas del Portón. Cada latigazo deja sangre.",
+      "price": 2600,
+      "max_stack": 1,
+      "uses_per_node": 1,
+      "usable": "equip",
+      "target": "none",
+      "slot": "weapon",
+      "effects": {},
+      "bonus": {
+        "damage": 4,
+        "accuracy": 3
+      },
+      "on_hit": {
+        "status": "sangrado",
+        "chance": 0.4,
+        "turns": 3,
+        "value": 2
+      },
+      "fragmentos": 1
+    },
+    {
+      "id": "trabuco_de_azufre",
+      "name": "Trabuco de azufre",
+      "description": "Carga pólvora con azufre del cráter. Huele a infierno y quema igual.",
+      "price": 3000,
+      "max_stack": 1,
+      "uses_per_node": 1,
+      "usable": "equip",
+      "target": "none",
+      "slot": "weapon",
+      "effects": {},
+      "bonus": {
+        "damage": 6,
+        "accuracy": 1,
+        "speed": -2
+      },
+      "element": "fuego",
+      "on_hit": {
+        "status": "quemado",
+        "chance": 0.3,
+        "turns": 3,
+        "value": 2
+      },
+      "fragmentos": 2
+    },
+    {
+      "id": "pluma_del_notario",
+      "name": "Pluma de hierro del notario",
+      "description": "La pluma con que firmaban los Notarios del Pacto. Escribe en carne, y rápido.",
+      "price": 2400,
+      "max_stack": 1,
+      "uses_per_node": 1,
+      "usable": "equip",
+      "target": "none",
+      "slot": "weapon",
+      "effects": {},
+      "bonus": {
+        "damage": 3,
+        "accuracy": 4,
+        "speed": 2,
+        "crit": 3
+      },
+      "fragmentos": 1
+    },
+    {
+      "id": "coraza_de_basalto",
+      "name": "Coraza de basalto",
+      "description": "Lajas de basalto del cráter amarradas con cuero. Pesa como un pecado, pero aguanta.",
+      "price": 2800,
+      "max_stack": 1,
+      "uses_per_node": 1,
+      "usable": "equip",
+      "target": "none",
+      "slot": "armor",
+      "effects": {},
+      "bonus": {
+        "prot": 30,
+        "hp_max": 4,
+        "speed": -2
+      },
+      "resist": {
+        "fuego": 0.5
+      },
+      "fragmentos": 2
+    },
+    {
+      "id": "poncho_de_ceniza",
+      "name": "Poncho de ceniza",
+      "description": "Tejido con hilo y ceniza del Portón. Quien lo lleva se pierde en el humo.",
+      "price": 2400,
+      "max_stack": 1,
+      "uses_per_node": 1,
+      "usable": "equip",
+      "target": "none",
+      "slot": "armor",
+      "effects": {},
+      "bonus": {
+        "prot": 10,
+        "dodge": 6,
+        "stress_resist": 10
+      },
+      "fragmentos": 1
+    },
+    {
+      "id": "capa_de_la_cofradia",
+      "name": "Capa de la cofradía de ánimas",
+      "description": "De la cofradía que rezaba por las ánimas del Portón. Lo oscuro le resbala.",
+      "price": 2600,
+      "max_stack": 1,
+      "uses_per_node": 1,
+      "usable": "equip",
+      "target": "none",
+      "slot": "armor",
+      "effects": {},
+      "bonus": {
+        "prot": 12,
+        "stress_resist": 20
+      },
+      "resist": {
+        "oscuridad": 0.5
+      },
+      "status_resist": {
+        "susto": 30
+      },
+      "fragmentos": 1
+    },
+    {
+      "id": "cuera_del_cadejo",
+      "name": "Cuera del Cadejo",
+      "description": "Cuero negro curtido a la sombra. Huele a perro mojado y a medianoche.",
+      "price": 2700,
+      "max_stack": 1,
+      "uses_per_node": 1,
+      "usable": "equip",
+      "target": "none",
+      "slot": "armor",
+      "effects": {},
+      "bonus": {
+        "prot": 18,
+        "dodge": 3,
+        "hp_max": 6
+      },
+      "status_resist": {
+        "sangrado": 30
+      },
+      "fragmentos": 2
+    },
+    {
+      "id": "llavecita_del_porton",
+      "name": "Llavecita del Portón",
+      "description": "Una copia chiquitica de la llave del Portón. Abre los huecos en la guardia de cualquiera.",
+      "price": 1600,
+      "max_stack": 1,
+      "uses_per_node": 1,
+      "usable": "equip",
+      "target": "none",
+      "slot": "accessory",
+      "effects": {},
+      "bonus": {
+        "accuracy": 3,
+        "crit": 4
+      },
+      "fragmentos": 1
+    },
+    {
+      "id": "escapulario_de_ceniza",
+      "name": "Escapulario de ceniza",
+      "description": "Ceniza del Pacto quemado cosida en tela café. Lo que ya ardió no asusta.",
+      "price": 1500,
+      "max_stack": 1,
+      "uses_per_node": 1,
+      "usable": "equip",
+      "target": "none",
+      "slot": "accessory",
+      "effects": {},
+      "bonus": {
+        "stress_resist": 20,
+        "hp_max": 4
+      },
+      "status_resist": {
+        "susto": 30
+      },
+      "fragmentos": 1
+    },
+    {
+      "id": "reloj_de_la_notaria",
+      "name": "Reloj de la notaría",
+      "description": "El reloj de la notaría, que siempre se adelanta cinco minutos. Quien lo lleva también.",
+      "price": 1400,
+      "max_stack": 1,
+      "uses_per_node": 1,
+      "usable": "equip",
+      "target": "none",
+      "slot": "accessory",
+      "effects": {},
+      "bonus": {
+        "speed": 3,
+        "dodge": 3
+      },
+      "fragmentos": 1
     }
   ],
   "elements": [

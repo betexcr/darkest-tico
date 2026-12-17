@@ -1117,9 +1117,16 @@ Every region task includes: the generator and pools; 8–10 enemies following do
 - Done when: [ ] the three fights with art (fights done; portraits, backgrounds and ending pictures queued); [x] branching finale + ending; [x] sims; [x] tests (`tests/test_final_arc.gd`)
 
 ### P6-50 · M · Full meta progression
-- Status: `todo` · Depends: P6-05 · Spec: `02`, `04`
+- Status: `in-progress (Claude Code, betomm/blissful-dijkstra-f06pdx, 2026-12-17)` · Depends: P6-05 · Spec: `02`, `04`
 - Upgrade trees for every hub building (the buildings without tracks, and late tiers paid with Fragmentos), late gear tiers.
-- Done when: [ ] tracks in `data/upgrades.json`; [ ] late gear; [ ] bot buys them; [ ] tests
+- Built (doc 02 §3 / §6 / §9 / §11, doc 04 §1.3):
+  - **Terminal:** *Rutas Regionales* (+1 / +2 candidates), *Dormitorios de Cuadrilla* (the beds: the owner's 30, then 35 / 40 / 45; replaces `limits.roster_cap`), *Veteranos Recomendados* (candidates at Resolución up to 1 / 2 / 3, ranks to match; `upgrades.veteran_recruit_chance`).
+  - **Clínica:** *Archivo de Costumbres* (-15 / -30 / -45% on treatments), *Equipo Médico-Ritual* (-15 / -30% at the EBAIS), *Sala de Pacientes* (two treatments of each kind a week).
+  - **Pulpería:** *Despensa Central* (+4 / +8 alforja slots), *Cuenta en la Pulpería* (-10 / -20% on consumables).
+  - **Fragmentos tiers:** a last level costing 1 Fragmento on *Bancas de Cedro*, *Marimba de Planta*, *Tamaño de Puestos*, *Bodega de Hierros* and *Guía de Supervivencia*.
+  - **Late gear:** 11 infernal pieces (`fragmentos` in `data/items.json`). *Fragua Infernal* (Taller) and *Puesto de Medianoche* (Feria) put 1 / 2 a week on top of the stock.
+  - **Bot** (`tools/playtest_campaign.gd`): buys the new tracks (`UPGRADE_ORDER`) and swaps a worn piece for a dearer infernal one; the report counts them.
+- Done when: [x] tracks in `data/upgrades.json`; [x] late gear (icons queued in the art chain); [x] bot buys them; [x] tests (`tests/test_upgrades.gd` P6-50 block)
 
 ### P6-51 · M · Campaign bot for the whole campaign
 - Status: `todo` · Depends: P6-11, P6-41 · Spec: `09`

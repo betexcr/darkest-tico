@@ -177,9 +177,15 @@ def main() -> int:
                   "iglesia": {"relief_bonus", "cost_discount", "extra_slots"},
                   "cantina": {"relief_bonus", "cost_discount", "extra_slots"},
                   "guardabosques": {"camp_extra_class_skills", "lesson_discount"},
-                  "feria": {"extra_stock", "cost_discount"},
-                  "taller": {"weapon_rank_cap", "armor_rank_cap", "cost_discount", "extra_gear_stock"}}
-    fractions = {"rank_discount", "cost_discount", "lesson_discount", "relief_bonus"}
+                  "feria": {"extra_stock", "cost_discount", "late_gear"},
+                  "taller": {"weapon_rank_cap", "armor_rank_cap", "cost_discount", "extra_gear_stock", "late_gear"},
+                  # P6-50: the Terminal, the Clínica (and the EBAIS) and the Pulpería.
+                  "terminal": {"extra_recruits", "roster_cap", "recruit_level"},
+                  "clinica": {"cost_discount", "heal_discount", "extra_treatments"},
+                  "pulperia": {"extra_inventory", "cost_discount"}}
+    fractions = {"rank_discount", "cost_discount", "lesson_discount", "relief_bonus", "heal_discount"}
+    whole = {"extra_recruits", "roster_cap", "recruit_level", "extra_treatments", "extra_inventory", "late_gear",
+             "extra_slots", "extra_stock", "extra_gear_stock", "camp_extra_class_skills"}
     max_rank = int(prog.get("skill_ranks", {}).get("max_rank", 5))
     ub = up.get("buildings")
     if not isinstance(ub, dict) or not ub:
@@ -219,11 +225,19 @@ def main() -> int:
                     errors.append(f"{where}: fragmentos must be a whole number >= 0 (P6-05)")
             if eff in fractions and not all(0 <= v <= 1 for v in vals):
                 errors.append(f"{where}: {eff} values are fractions 0-1")
+            if eff in whole and not all(isinstance(v, int) and not isinstance(v, bool) and v >= 0 for v in vals):
+                errors.append(f"{where}: {eff} values are whole numbers >= 0")
+            if eff == "roster_cap" and not (vals[0] >= 8 and vals[-1] <= 60):  # structural sanity: 2-15 parties of beds
+                errors.append(f"{where}: roster_cap must start at 8 or more (two parties) and stay at 60 or less")
+            if eff == "recruit_level" and vals[-1] > int(prog.get("max_level", 6)):
+                errors.append(f"{where}: recruit_level can't pass the highest Resolución")
             if eff == "rank_cap" and not (1 <= vals[0] and vals[-1] == max_rank):
                 errors.append(f"{where}: rank_cap must start >= 1 and end at progression.json max_rank ({max_rank})")
             gear_max = ((load(DATA / "balance.json") or {}).get("taller") or {}).get("max_rank")
             if eff in ("weapon_rank_cap", "armor_rank_cap") and not (1 <= vals[0] and vals[-1] == gear_max):
                 errors.append(f"{where}: {eff} must start >= 1 and end at balance.json taller.max_rank ({gear_max})")
+    if not any(t.get("effect") == "roster_cap" for t in ub.get("terminal", [])):
+        errors.append("upgrades.json: the terminal needs a roster_cap track (Dormitorios de Cuadrilla: the hacienda's beds, P6-50)")
     # Casa Comunal skill ranks (doc 02 §4, doc 04 §3.3); keys match skill_ranks.gd BONUS_KEYS.
     rank_keys = {"damage_min", "damage_max", "skill_accuracy", "skill_crit", "heal_min", "heal_max",
                  "stress_relief", "status_chance", "status_value", "status_mods"}
@@ -291,6 +305,8 @@ def main() -> int:
                 errors.append(f"{where}: unknown item '{d.get('item')}'")
             elif item_map[d.get("item")].get("cursed"):
                 errors.append(f"{where}: '{d.get('item')}' is cursed (only the Feria Nocturna sells those, P3-05b)")
+            elif "fragmentos" in item_map[d.get("item")]:
+                errors.append(f"{where}: '{d.get('item')}' is infernal gear (only the Fragua Infernal / Puesto de Medianoche sell it, P6-50)")
             c = d.get("chance")
             if not isinstance(c, (int, float)) or not 0 < c < 1:
                 errors.append(f"{where}: chance must be between 0 and 1 ({d.get('item')})")
@@ -992,6 +1008,13 @@ def main() -> int:
                 good = any(v > 0 for v in it.get("bonus", {}).values()) or any(v > 0 for v in it.get("status_resist", {}).values())
                 if it.get("slot") != "accessory" or not bad or not good:
                     errors.append(f"items.json: cursed '{iid}' must be an accessory with a bonus and a drawback (a negative bonus or status resist, or an element weakness > 1)")
+            # P6-50 late gear: infernal pieces cost Fragmentos too; never cursed.
+            if "fragmentos" in it:
+                fr = it["fragmentos"]
+                if not isinstance(fr, int) or isinstance(fr, bool) or fr < 1:
+                    errors.append(f"items.json: '{iid}' fragmentos must be a whole number >= 1")
+                if it.get("cursed"):
+                    errors.append(f"items.json: '{iid}' can't be both cursed and infernal")
             continue
         fx = it.get("effects", {})
         if fx.get("element") and fx["element"] not in elements:
@@ -1000,6 +1023,8 @@ def main() -> int:
         for c in fx.get("cure", []):
             if c not in status_defs:
                 errors.append(f"items.json: '{iid}' cures unknown status '{c}'")
+        if "fragmentos" in it:
+            errors.append(f"items.json: '{iid}' fragmentos is only for equipment (P6-50 late gear)")
         if it.get("usable") not in ("explore", "combat", "both", "curio"):
             errors.append(f"items.json: '{iid}' has invalid usable '{it.get('usable')}'")
         if it.get("target") not in ("ally", "party", "enemy", "none"):
@@ -1300,10 +1325,10 @@ BALANCE_KEYS = {
     "enemies.boss_hp_mult": "mult", "enemies.elite_hp_mult": "mult",
     "hub.start_colones": "int>=0", "hub.sell_rate": "chance", "hub.heal_cost_per_hp": "int>=0",
     "hub.heal_min_cost": "int>=0", "hub.idle_stress_relief": "int>=0", "hub.skill_learn_cost": "int>=0",
-    "upgrades.elite_reliquia_chance": "chance", "fragmentos.roaming_kill": "int>=0",
+    "upgrades.elite_reliquia_chance": "chance", "upgrades.veteran_recruit_chance": "chance", "fragmentos.roaming_kill": "int>=0",
     "camp.known_at_hire": "pos", "camp.learn_price": "int>=0", "camp.fix_price": "int>=0",
     "camp.shared_swap_price": "int>=0",
-    "limits.roster_cap": "pos", "limits.inventory_slots": "pos", "limits.recruit_pool": "pos",
+    "limits.inventory_slots": "pos", "limits.recruit_pool": "pos",
     "limits.graveyard_cap": "pos", "light.max": "pos", "light.snuff": "int>=0",
     "hunger.every_moves": "pos", "hunger.hp_pct": "pct", "hunger.stress": "int>=0",
     "quirks.positive_chance": "chance", "quirks.negative_chance": "chance", "quirks.disease_chance": "chance",

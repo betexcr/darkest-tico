@@ -247,6 +247,7 @@ func _run() -> void:
 	gs.apply_save_data(gsave)
 	_check(GearRanksScript.rank(gs.roster[1], "armor") == 1, "v16 save: everyone at rank 1")
 
+	_p650(gs)
 	print("%d failure(s)" % _fail)
 	quit(1 if _fail > 0 else 0)
 
@@ -264,3 +265,106 @@ func _closing_event(gs, building: String) -> String:
 		if (e.get("effects", {}).get("closed", []) as Array).has(building):
 			return str(e["id"])
 	return ""
+
+
+## P6-50: the Terminal, the Clínica and the Pulpería tracks, the Fragmentos tiers and the
+## infernal gear.
+func _p650(gs) -> void:
+	print("P6-50 full meta progression")
+	gs.reset_party_from_catalog()
+	gs.active_event_id = ""
+	gs.building_levels = {}
+	gs.reliquias = 100
+	gs.fragmentos = 0
+	gs.colones = 200000
+	for bid in ["terminal", "clinica", "pulperia"]:
+		_check(not UpgradesScript.tracks(bid).is_empty(), "%s has upgrade tracks" % bid)
+	# Terminal.
+	_check(gs.roster_cap() == 30, "a new campaign has the owner's 30 beds")
+	gs.buy_upgrade("terminal", "dormitorios_cuadrilla")
+	_check(gs.roster_cap() == 35, "Dormitorios de Cuadrilla: 35 beds")
+	gs.refresh_recruits()
+	var pool0: int = gs.recruit_pool.size()
+	gs.buy_upgrade("terminal", "rutas_regionales")
+	_check(gs.recruit_pool_size() == pool0 + 1 and gs.recruit_pool.size() == pool0 + 1, "Rutas Regionales: one more candidate, at once")
+	BalanceScript.override("upgrades.veteran_recruit_chance", 1.0)
+	gs.refresh_recruits()
+	_check(gs.recruit_pool.all(func(r): return int(r["resolve_level"]) == 0), "no veterans before Veteranos Recomendados")
+	gs.buy_upgrade("terminal", "veteranos_recomendados")
+	gs.buy_upgrade("terminal", "veteranos_recomendados")
+	gs.refresh_recruits()
+	_check(gs.recruit_pool.all(func(r): return int(r["resolve_level"]) in [1, 2]), "with it, candidates arrive at Resolución 1-2")
+	var vet: Dictionary = gs.recruit_pool[0]
+	var vr: int = gs.SkillRanksScript.default_rank_for_level(int(vet["resolve_level"]))
+	_check((vet["skill_ids"] as Array).all(func(sid): return int(vet["skill_ranks"].get(str(sid), 1)) == vr), "…with their skills ranked to match")
+	_check(gs.upgrade_block_reason("terminal", "veteranos_recomendados").contains("Fragmento"), "the last level costs Fragmentos Infernales")
+	BalanceScript.override("upgrades.veteran_recruit_chance", 0.5)
+	# Clínica + EBAIS.
+	var h: Dictionary = gs.roster[0]
+	h["hp"] = maxi(1, int(h["hp_max"]) - 20)
+	var heal0: int = gs.heal_cost(h)
+	gs.buy_upgrade("clinica", "equipo_medico_ritual")
+	_check(gs.heal_cost(h) == int(round(heal0 * 0.85)), "Equipo Médico-Ritual: the EBAIS costs 15%% less (%d → %d)" % [heal0, gs.heal_cost(h)])
+	gs.QuirksScript.add(h, "pachorra")
+	gs.QuirksScript.add(h, "delicadito")
+	var price0: int = _clinic_price(gs, h, "pachorra")
+	gs.buy_upgrade("clinica", "archivo_costumbres")
+	_check(_clinic_price(gs, h, "pachorra") == int(round(price0 * 0.85)), "Archivo de Costumbres: treatments cost 15% less")
+	gs.clinic_treat(h, "pachorra", "remove")
+	_check(gs.clinic_treat(h, "delicadito", "remove").contains("ya tuvo"), "one negative treatment a week")
+	gs.buy_upgrade("clinica", "sala_pacientes")
+	gs.clinic_treat(h, "delicadito", "remove")
+	_check(not gs.QuirksScript.of(h).any(func(e): return str(e["id"]) == "delicadito"), "Sala de Pacientes: a second one the same week")
+	var old: Dictionary = {"week": gs.week, "remove_negative": true}
+	var oh: Dictionary = {"clinic": old}
+	_check(gs.QuirksScript.used_this_week(oh, "remove_negative", gs.week, 1) and not gs.QuirksScript.used_this_week(oh, "remove_negative", gs.week, 2), "an old save's true counts as one")
+	# Pulpería.
+	var slots0: int = gs.inventory_slots()
+	gs.buy_upgrade("pulperia", "despensa_central")
+	_check(gs.inventory_slots() == slots0 + 4, "Despensa Central: +4 alforja slots")
+	var cafe: String = "cafe_chorreado" if not gs.get_item("cafe_chorreado").is_empty() else ""
+	if cafe != "":
+		var p0: int = gs.item_price(cafe)
+		gs.buy_upgrade("pulperia", "cuenta_pulperia")
+		_check(gs.item_price(cafe) == int(round(p0 * 0.9)), "Cuenta en la Pulpería: consumables 10% cheaper")
+	# Fragmentos tiers on older tracks.
+	for t in [["iglesia", "iglesia_alivio"], ["cantina", "cantina_alivio"], ["feria", "feria_puestos"], ["taller", "bodega_hierros"], ["guardabosques", "guia_supervivencia"]]:
+		var tr: Dictionary = UpgradesScript.track(t[0], t[1])
+		_check(int((tr["levels"] as Array)[-1].get("fragmentos", 0)) > 0, "%s's last level costs Fragmentos" % t[1])
+	# Infernal gear: never in the ordinary stock; on top of it once the Fragua is lit.
+	var infernal: Array = gs.all_item_ids().filter(func(id): return gs.is_infernal(str(id)))
+	_check(infernal.size() >= 9, "there is infernal gear (%d pieces)" % infernal.size())
+	for _w in 5:
+		gs.refresh_taller()
+		gs.refresh_feria()
+		_check(not (gs.taller_stock + gs.feria_stock).any(func(id): return gs.is_infernal(str(id))), "no infernal piece without the late-gear tracks")
+	gs.fragmentos = 2
+	gs.buy_upgrade("taller", "fragua_infernal")
+	var late: Array = gs.taller_stock.filter(func(id): return gs.is_infernal(str(id)))
+	_check(late.size() == 1, "Fragua Infernal: one infernal piece arrives at once")
+	gs.refresh_taller()
+	late = gs.taller_stock.filter(func(id): return gs.is_infernal(str(id)))
+	_check(late.size() == 1, "…and one every week")
+	var piece: String = str(late[0])
+	gs.fragmentos = 0
+	_check(gs.buy_item(piece).contains("Fragmento"), "buying it needs its Fragmentos")
+	gs.fragmentos = 5
+	var col0: int = gs.colones
+	gs.buy_item(piece)
+	_check(gs.item_count(piece) == 1 and gs.fragmentos == 5 - gs.item_fragmentos(piece) and gs.colones == col0 - gs.item_price(piece), "…paid with colones and Fragmentos")
+	_check(gs.sell_price(piece) == int(floor(int(gs.get_item(piece)["price"]) * BalanceScript.num("hub.sell_rate"))), "selling pays half its colones")
+	gs.fragmentos = 2
+	gs.buy_upgrade("feria", "puesto_medianoche")
+	_check(gs.feria_stock.filter(func(id): return gs.is_infernal(str(id))).size() == 1, "Puesto de Medianoche: one infernal accessory")
+	# Saves keep the new buildings' levels.
+	var sv: Dictionary = JSON.parse_string(JSON.stringify(gs.to_save_dict()))
+	gs.building_levels = {}
+	gs.apply_save_data(sv)
+	_check(gs.upgrade_level("terminal", "dormitorios_cuadrilla") == 1 and gs.upgrade_level("clinica", "sala_pacientes") == 1, "the new tracks survive a save")
+
+
+func _clinic_price(gs, h: Dictionary, qid: String) -> int:
+	for o in gs.clinic_options(h):
+		if str(o["id"]) == qid:
+			return int(o["actions"][0]["cost"])
+	return -1

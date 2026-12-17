@@ -124,6 +124,21 @@ static func effect_text(effect: String, v: float) -> String:
 			return "+%d arma%s y +%d armadura%s en el taller" % [int(v), "" if int(v) == 1 else "s", int(v), "" if int(v) == 1 else "s"]
 		"camp_extra_class_skills":
 			return "+%d habilidad%s de oficio por fogata" % [int(v), "" if int(v) == 1 else "es"]
+		# P6-50
+		"extra_recruits":
+			return "+%d candidato%s por semana" % [int(v), "" if int(v) == 1 else "s"]
+		"roster_cap":
+			return "%d camas en la hacienda" % int(v)
+		"recruit_level":
+			return "candidatos hasta Resolución %d" % int(v)
+		"heal_discount":
+			return "-%d%% en el EBAIS" % int(round(v * 100.0))
+		"extra_treatments":
+			return "+%d tratamiento%s por héroe a la semana" % [int(v), "" if int(v) == 1 else "s"]
+		"extra_inventory":
+			return "+%d espacio%s en la alforja" % [int(v), "" if int(v) == 1 else "s"]
+		"late_gear":
+			return "%d pieza%s infernal%s por semana" % [int(v), "" if int(v) == 1 else "s", "" if int(v) == 1 else "es"]
 	return str(v)
 
 

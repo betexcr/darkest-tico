@@ -76,16 +76,19 @@ var colones: int = BalanceScript.int_of("hub.start_colones"):
 
 # --- Balance limits and prices (data/balance.json, P1-06) ---------------------------
 
+## Alforja slots: the base plus the Pulpería's Despensa Central (P6-50).
 func inventory_slots() -> int:
-	return BalanceScript.int_of("limits.inventory_slots")
+	return BalanceScript.int_of("limits.inventory_slots") + int(upgrade_effect("pulperia", "extra_inventory"))
 
 
+## The hacienda's beds: the Terminal's Dormitorios de Cuadrilla (P6-50, data/upgrades.json).
 func roster_cap() -> int:
-	return BalanceScript.int_of("limits.roster_cap")
+	return int(upgrade_effect("terminal", "roster_cap"))
 
 
+## Weekly candidates at the Terminal: the base plus Rutas Regionales (P6-50).
 func recruit_pool_size() -> int:
-	return BalanceScript.int_of("limits.recruit_pool")
+	return BalanceScript.int_of("limits.recruit_pool") + int(upgrade_effect("terminal", "extra_recruits"))
 
 
 func graveyard_cap() -> int:
@@ -648,7 +651,10 @@ func item_price(item_id: String) -> int:
 	var fb: int = TownEventsScript.first_buy_pct(ev, item)
 	if fb != 0 and not bool(event_flags.get("first_buy_used", false)):
 		pct += fb
-	var up: float = 1.0 - upgrade_effect("feria", "cost_discount") if shop_of(item_id) == "feria" else 1.0
+	# Cadena de Comerciantes (Feria) / Cuenta en la Pulpería (P6-50); the Taller's
+	# cost_discount is for ranks, not its shelf.
+	var shop: String = shop_of(item_id)
+	var up: float = 1.0 - upgrade_effect(shop, "cost_discount") if shop in ["feria", "pulperia"] else 1.0
 	return maxi(int(round(int(item.get("price", 0)) * (1.0 + pct / 100.0) * up)), 0)
 
 
@@ -701,9 +707,13 @@ func buy_item(item_id: String) -> String:
 	var price: int = item_price(item_id)
 	if colones < price:
 		return "No alcanza: %s cuesta %d ₡." % [item.get("name", item_id), price]
+	var frag: int = item_fragmentos(item_id)
+	if fragmentos < frag:
+		return "Faltan Fragmentos Infernales: %s cuesta %d (hay %d)." % [item.get("name", item_id), frag, fragmentos]
 	if add_item(item_id, 1) == 0:
 		return "No cabe más en la alforja."
 	colones -= price
+	fragmentos -= frag
 	if shop_of(item_id) == "feria":
 		feria_stock.erase(item_id)
 	elif shop_of(item_id) == "taller":
@@ -711,6 +721,34 @@ func buy_item(item_id: String) -> String:
 	if TownEventsScript.first_buy_pct(active_event(), item) != 0:
 		event_flags["first_buy_used"] = true
 	return "Compraste %s (-%d ₡)." % [item.get("name", item_id), price]
+
+
+## Fragmentos Infernales an infernal piece costs on top of its colones (P6-50; 0 for the rest).
+func item_fragmentos(item_id: String) -> int:
+	return int(get_item(item_id)["fragmentos"]) if get_item(item_id).has("fragmentos") else 0  # structural: none unless listed
+
+
+func is_infernal(item_id: String) -> bool:
+	return item_fragmentos(item_id) > 0
+
+
+## P6-50 late gear: `n` infernal pieces from `pool` not already in `stock` (no repeats).
+func _late_gear(pool: Array, stock: Array, n: int, rng: RandomNumberGenerator) -> Array:
+	var rest: Array = pool.filter(func(it): return not stock.has(str(it["id"])))
+	var out: Array = []
+	for _k in mini(n, rest.size()):
+		var it: Dictionary = rest.pop_at(rng.randi() % rest.size())
+		out.append(str(it["id"]))
+	return out
+
+
+## Infernal equipment of a shop (`slot` "" = any of its slots).
+func _infernal_pool(shop: String) -> Array:
+	var out: Array = []
+	for id in all_item_ids():
+		if is_equipment(str(id)) and is_infernal(str(id)) and shop_of(str(id)) == shop:
+			out.append(get_item(str(id)))
+	return out
 
 
 ## A new stall for the week (P3-05a): accessories drawn by data/balance.json `feria.*`, plus
@@ -722,6 +760,7 @@ func refresh_feria() -> void:
 	var cursed: Array = _feria_pool(true)
 	if not cursed.is_empty() and rng.randf() < BalanceScript.num("feria.cursed_chance"):
 		feria_stock.append(str(cursed[rng.randi() % cursed.size()]["id"]))
+	feria_stock.append_array(_late_gear(_infernal_pool("feria"), feria_stock, int(upgrade_effect("feria", "late_gear")), rng))
 
 
 ## The Taller's weapons and armor for the week (P3-05e, owner 2026-11-22): data/balance.json
@@ -732,6 +771,7 @@ func refresh_taller() -> void:
 	taller_stock = []
 	for slot in ["weapon", "armor"]:
 		taller_stock.append_array(FeriaScript.roll_stock(_taller_pool(slot), week, rng, taller_stock_size(slot), "taller"))
+	taller_stock.append_array(_late_gear(_infernal_pool("taller"), taller_stock, int(upgrade_effect("taller", "late_gear")), rng))
 
 
 ## How many weapons (or armors) the Taller brings each week: the base plus *Bodega de Hierros*.
@@ -744,7 +784,7 @@ func taller_stock_size(slot: String) -> int:
 func _taller_pool(slot: String) -> Array:
 	var pool: Array = []
 	for id in all_item_ids():
-		if is_equipment(str(id)) and str(get_item(str(id)).get("slot", "")) == slot:
+		if is_equipment(str(id)) and str(get_item(str(id)).get("slot", "")) == slot and not is_infernal(str(id)):
 			pool.append(get_item(str(id)))
 	return pool
 
@@ -767,7 +807,7 @@ func feria_stock_size() -> int:
 func _feria_pool(cursed: bool) -> Array:
 	var out: Array = []
 	for id in all_item_ids():
-		if is_equipment(str(id)) and is_accessory(str(id)) and is_cursed(str(id)) == cursed:
+		if is_equipment(str(id)) and is_accessory(str(id)) and is_cursed(str(id)) == cursed and not is_infernal(str(id)):
 			out.append(get_item(str(id)))
 	return out
 
@@ -1303,6 +1343,8 @@ func item_tooltip_parts(item_id: String) -> Dictionary:
 	var parts: PackedStringArray = PackedStringArray()
 	if bool(it.get("cursed", false)):
 		parts.append("Maldito: mucho poder, con su precio")
+	if is_infernal(item_id):
+		parts.append("Infernal: cuesta también %d Fragmento%s Infernal%s" % [item_fragmentos(item_id), "" if item_fragmentos(item_id) == 1 else "s", "" if item_fragmentos(item_id) == 1 else "es"])
 	var slot_names := {"weapon": "Arma", "armor": "Armadura", "accessory": "Accesorio"}
 	for k in it.get("bonus", {}):
 		parts.append("%s %+d" % [labels.get(k, k), int(it["bonus"][k])])
@@ -1588,7 +1630,23 @@ func refresh_recruits() -> void:
 			break
 		var r: Dictionary = _instantiate_hero(_heroes_by_id[ids[randi() % ids.size()]])
 		QuirksScript.roll_recruit(r)
+		# P6-50 Veteranos Recomendados: some candidates come with Resolución and ranks.
+		var top: int = int(upgrade_effect("terminal", "recruit_level"))
+		if top > 0 and randf() < BalanceScript.num("upgrades.veteran_recruit_chance"):
+			_season_recruit(r, 1 + randi() % top)
 		recruit_pool.append(r)
+
+
+## A recruit who arrives at Resolución `level`, skills already trained as far as that allows
+## (as Darkest Dungeon's experienced recruits; the town event's veteran and the Terminal's
+## Veteranos Recomendados).
+func _season_recruit(h: Dictionary, level: int) -> void:
+	h["resolve_level"] = clampi(level, 0, ResolveSystemScript.MAX_LEVEL)
+	h["resolve_xp"] = ResolveSystemScript.xp_for_level(int(h["resolve_level"]))
+	var vr: int = SkillRanksScript.default_rank_for_level(int(h["resolve_level"]))
+	for sid in h.get("skill_ids", []):
+		h["skill_ranks"][str(sid)] = vr
+	recompute_stats(h)
 
 
 ## Terminal de Buses de Sarchí. Returns a message for the hub.
@@ -1686,7 +1744,8 @@ func heal_cost(hero: Dictionary) -> int:
 	if missing <= 0 or bool(hero.get("dead", false)):
 		return 0
 	var base: int = maxi(missing * BalanceScript.int_of("hub.heal_cost_per_hp"), BalanceScript.int_of("hub.heal_min_cost"))
-	return int(round(base * tier_price_mult(hero) * TownEventsScript.service_mult(active_event(), "ebais")))
+	return int(round(base * tier_price_mult(hero) * TownEventsScript.service_mult(active_event(), "ebais")
+		* (1.0 - upgrade_effect("clinica", "heal_discount"))))
 
 
 func heal_hero(hero: Dictionary) -> String:
@@ -1856,7 +1915,8 @@ func clinic_options(hero: Dictionary) -> Array:
 		var id: String = str(e["id"])
 		var q: Dictionary = QuirksScript.get_quirk(id)
 		var op: String = QuirksScript.op_for(id)
-		var price: int = int(round(QuirksScript.cost(op, hero) * TownEventsScript.service_mult(active_event(), "clinica")))
+		var price: int = int(round(QuirksScript.cost(op, hero) * TownEventsScript.service_mult(active_event(), "clinica")
+			* (1.0 - upgrade_effect("clinica", "cost_discount"))))
 		var acts: Array = []
 		var wanted: Array = [["remove", "Quitar" if op != "disease" else "Curar"]]
 		if op == "positive" and not bool(e.get("locked", false)):
@@ -1871,7 +1931,7 @@ func clinic_options(hero: Dictionary) -> Array:
 				why = "Alguien tiene que salir de expedición: %s es el único libre." % hero.get("name", "?")
 			elif bool(e.get("locked", false)) and w[0] == "remove":
 				why = "Está fijado: ya no se quita."
-			elif QuirksScript.used_this_week(hero, op, week):
+			elif QuirksScript.used_this_week(hero, op, week, 1 + int(upgrade_effect("clinica", "extra_treatments"))):
 				why = "%s ya tuvo su tratamiento %s esta semana." % [hero.get("name", "?"), "de rasgos buenos" if op == "positive" else "de rasgos malos"]
 			elif colones < price:
 				why = "No alcanza: cuesta %d ₡." % price
@@ -1954,12 +2014,27 @@ func buy_upgrade(building_id: String, track_id: String) -> String:
 	var lv: int = upgrade_level(building_id, track_id) + 1
 	var extra_before: int = int(upgrade_effect(building_id, "extra_stock"))
 	var gear_before: int = int(upgrade_effect(building_id, "extra_gear_stock"))
+	var late_before: int = int(upgrade_effect(building_id, "late_gear"))
 	var classes_before: Array = unlocked_class_ids()
 	building_levels[building_id][track_id] = lv
 	if building_id == "feria":
 		_top_up_feria(int(upgrade_effect("feria", "extra_stock")) - extra_before)
 	elif building_id == "taller":
 		_top_up_taller(int(upgrade_effect("taller", "extra_gear_stock")) - gear_before)
+	# P6-50: a new late-gear level brings its infernal pieces at once.
+	var late_new: int = int(upgrade_effect(building_id, "late_gear")) - late_before
+	if late_new > 0:
+		var rng := RandomNumberGenerator.new()
+		rng.seed = randi()
+		var stock: Array = feria_stock if building_id == "feria" else taller_stock
+		stock.append_array(_late_gear(_infernal_pool(building_id), stock, late_new, rng))
+	# Rutas Regionales: the new candidates step off the bus right away.
+	if building_id == "terminal" and str(t.get("effect", "")) == "extra_recruits":
+		var ids: Array = unlocked_class_ids()
+		while recruit_pool.size() < recruit_pool_size() and not ids.is_empty():
+			var r: Dictionary = _instantiate_hero(_heroes_by_id[ids[randi() % ids.size()]])
+			QuirksScript.roll_recruit(r)
+			recruit_pool.append(r)
 	var arrivals: PackedStringArray = _classes_opened_since(classes_before)
 	var arrive_txt: String = (" Llega a la Terminal de Buses: %s." % ", ".join(arrivals)) if not arrivals.is_empty() else ""
 	return "%s sube a nivel %d: %s (-%d Reliquias%s, -%d ₡).%s" % [t.get("name", track_id), lv,
@@ -3512,14 +3587,9 @@ func _apply_event_now(ev: Dictionary) -> PackedStringArray:
 	if fx.get("hire_veteran", null) is Dictionary:
 		var hv: Dictionary = fx["hire_veteran"]
 		var vet: Dictionary = _instantiate_hero(_random_template())
-		vet["resolve_level"] = clampi(int(hv.get("level", 6)), 0, ResolveSystemScript.MAX_LEVEL)
-		vet["resolve_xp"] = ResolveSystemScript.xp_for_level(int(vet["resolve_level"]))
 		# Like DD's experienced recruits: skills already trained as far as their level allows.
-		var vr: int = SkillRanksScript.default_rank_for_level(int(vet["resolve_level"]))
-		for sid in vet.get("skill_ids", []):
-			vet["skill_ranks"][str(sid)] = vr
+		_season_recruit(vet, int(hv.get("level", 6)))
 		vet["hire_price"] = int(hv.get("price", 6000))
-		recompute_stats(vet)
 		recruit_pool.append(vet)
 		out.append("%s (%s, Resolución %d) espera en la terminal." % [vet.get("name", "?"), vet.get("class_name", ""), int(vet["resolve_level"])])
 	for _k in int(fx.get("add_roster_free", 0)):

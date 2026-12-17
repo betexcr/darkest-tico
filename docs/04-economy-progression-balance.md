@@ -65,7 +65,7 @@ Primary sources:
 - Regional apex bosses
 - Portal event chains
 
-Built (P6-05, 2026-11-29): a hacienda counter beside the colones and Reliquias (save v21). Sources: the region boss (the objective) gives 0 / 1 / 2 on Aprendiz / Veterano / Campeón (`progression.json difficulties[].fragmentos`), the roaming mini-boss 1 (`balance.json fragmentos.roaming_kill`), curios may give them (outcome `fragmentos`). Sinks: the Taller's rank 5 (2, `taller.top_rank_fragmentos`, instead of the Reliquia that stood in) and Maestría de Oficio's last level (rank cap 5, 1 on top of its Reliquias and colones; an upgrade level may list `fragmentos`). The Ruinas Volcánicas (P6-13) and portal events add more.
+Built (P6-05, 2026-11-29): a hacienda counter beside the colones and Reliquias (save v21). Sources: the region boss (the objective) gives 0 / 1 / 2 on Aprendiz / Veterano / Campeón (`progression.json difficulties[].fragmentos`), the roaming mini-boss 1 (`balance.json fragmentos.roaming_kill`), curios may give them (outcome `fragmentos`). Sinks: the Taller's rank 5 (2, `taller.top_rank_fragmentos`, instead of the Reliquia that stood in) and Maestría de Oficio's last level (rank cap 5, 1 on top of its Reliquias and colones; an upgrade level may list `fragmentos`). P6-50 adds two more sinks. The last level of seven tracks costs Fragmentos too (doc 02 §11). Late gear is 11 infernal pieces sold at the Taller and the Feria once *Fragua Infernal* / *Puesto de Medianoche* are bought (2 F a level). Each piece costs 1–2 F plus 1400–3000 ₡. The Ruinas Volcánicas (P6-13) and portal events add more.
 
 ## 2) Expedition Reward Bands
 

@@ -34,7 +34,8 @@ const StatusEffectsScript := preload("res://scripts/domain/status_effects.gd")
 const CampingSystemScript := preload("res://scripts/domain/camping_system.gd")
 const UpgradesScript := preload("res://scripts/domain/building_upgrades.gd")
 ## Pages with a "Mejoras" section (P3-16/P3-18/P3-21) and the container it goes in.
-const UPGRADE_PAGES := {"casa_comunal": "", "iglesia": "Box", "cantina": "Box", "guardabosques": "Box", "feria": "", "taller": ""}
+const UPGRADE_PAGES := {"casa_comunal": "", "iglesia": "Box", "cantina": "Box", "guardabosques": "Box", "feria": "", "taller": "",
+	"terminal": "Col", "clinica": "Box", "pulperia": ""}
 const GearRanksScript := preload("res://scripts/domain/gear_ranks.gd")
 const TOWN_PATH := "res://data/town.json"
 ## Pages that are about one hero show who at the top (click another hero on the right).
@@ -299,7 +300,7 @@ func _say(msg: String) -> void:
 
 func _refresh() -> void:
 	_gold.text = "%d ₡ · %d Reliq. · %d Frag." % [GameState.colones, GameState.reliquias, GameState.fragmentos]
-	_gold.tooltip_text = "Colones, Reliquias del Abuelo y Fragmentos Infernales\nLas Reliquias salen de los objetivos cumplidos, de las peleas de élite y de algunas curiosidades. Con colones, pagan las mejoras de los edificios.\nLos Fragmentos Infernales salen de los jefes vencidos en Veterano (1) y Campeón (2) y del mini-jefe errante cazado. Pagan el último rango del Taller y el último nivel de la Maestría de Oficio."
+	_gold.tooltip_text = "Colones, Reliquias del Abuelo y Fragmentos Infernales\nLas Reliquias salen de los objetivos cumplidos, de las peleas de élite y de algunas curiosidades. Con colones, pagan las mejoras de los edificios.\nLos Fragmentos Infernales salen de los jefes vencidos en Veterano (1) y Campeón (2) y del mini-jefe errante cazado. Pagan el último rango del Taller, el último nivel de varias mejoras y el equipo infernal de la Fragua Infernal y el Puesto de Medianoche."
 	_week.text = "Semana %d" % GameState.week
 	_refresh_equipment()
 	_refresh_skills()
@@ -665,7 +666,9 @@ func _refresh_clinic_page() -> void:
 		c.queue_free()
 	var closed: bool = TownEventsScript.is_closed(GameState.active_event(), "clinica")
 	_clinic_box.add_child(CardScript.label("Cerrada esta semana." if closed else
-		"Un rasgo malo y uno bueno por semana; las enfermedades, cuando sea. Cada tratamiento deja al héroe aquí el resto de la semana.",
+		("Un rasgo malo y uno bueno por semana" if int(GameState.upgrade_effect("clinica", "extra_treatments")) == 0 else
+			"Hasta %d rasgos malos y %d buenos por semana (Sala de Pacientes)" % [1 + int(GameState.upgrade_effect("clinica", "extra_treatments")), 1 + int(GameState.upgrade_effect("clinica", "extra_treatments"))])
+			+ "; las enfermedades, cuando sea. Cada tratamiento deja al héroe aquí el resto de la semana.",
 		13, CardScript.BAD if closed else CardScript.MUTED, true, 0.0))
 	for h in GameState.roster:
 		_add_clinic_button(h, closed)

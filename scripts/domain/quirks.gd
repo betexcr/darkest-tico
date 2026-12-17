@@ -176,19 +176,27 @@ static func op_for(id: String) -> String:
 	return "disease"
 
 
-## Whether the hero already used this week's negative / positive treatment (diseases: never).
-static func used_this_week(hero: Dictionary, op: String, week: int) -> bool:
+## Whether the hero already had this week's `allowed` negative / positive treatments
+## (diseases: never; the Clínica's Sala de Pacientes allows more, P6-50). The count is saved as
+## a number; older saves have true (one).
+static func used_this_week(hero: Dictionary, op: String, week: int, allowed: int = 1) -> bool:
 	if op == "disease":
 		return false
+	return times_this_week(hero, op, week) >= allowed
+
+
+static func times_this_week(hero: Dictionary, op: String, week: int) -> int:
 	var c = hero.get("clinic", null)
-	return c is Dictionary and int(c.get("week", -1)) == week and bool(c.get(op, false))
+	if not c is Dictionary or int(c.get("week", -1)) != week:
+		return 0
+	return int(c.get(op, 0))
 
 
 static func mark_used(hero: Dictionary, op: String, week: int) -> void:
 	var c = hero.get("clinic", null)
 	if not c is Dictionary or int(c.get("week", -1)) != week:
 		c = {"week": week}
-	c[op] = true
+	c[op] = int(c.get(op, 0)) + 1
 	hero["clinic"] = c  # GameState adds "stay" (P3-19: the hero spends the week there)
 
 

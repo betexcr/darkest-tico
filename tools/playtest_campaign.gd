@@ -80,7 +80,12 @@ const UPGRADE_ORDER := [["casa_comunal", "maestria_oficio"], ["casa_comunal", "p
 	["iglesia", "iglesia_alivio"], ["taller", "horno_eficiente"],
 	["cantina", "cantina_alivio"], ["guardabosques", "entrenamiento_patrulla"], ["iglesia", "iglesia_capilla"],
 	["cantina", "cantina_corredor"], ["guardabosques", "guia_supervivencia"], ["feria", "feria_cadena"], ["feria", "feria_puestos"],
-	["taller", "bodega_hierros"]]
+	["taller", "bodega_hierros"],
+	# P6-50: the EBAIS and the Pulpería (the bot pays both every week), more candidates and
+	# beds, veterans, a bigger alforja, then the infernal gear (the bot swaps worn pieces).
+	["clinica", "equipo_medico_ritual"], ["pulperia", "cuenta_pulperia"], ["terminal", "rutas_regionales"],
+	["terminal", "veteranos_recomendados"], ["terminal", "dormitorios_cuadrilla"], ["pulperia", "despensa_central"],
+	["taller", "fragua_infernal"], ["feria", "puesto_medianoche"]]
 const SINK_NAMES := {"provisions": "Provisions", "heal_items": "Healing items", "stress_items": "Stress items",
 	"ebais": "EBAIS", "iglesia": "Iglesia", "ranks": "Skill ranks", "gear": "Equipment", "hires": "Hires",
 	"upgrades": "Building upgrades"}
@@ -474,6 +479,36 @@ func _hub(row: Dictionary) -> void:
 				_gs.buy_gear_rank(h, kind)
 				row["gear_n"] += 1
 				row["gear"] += gc
+	# P6-50 late gear: swap a worn piece for an infernal one on this week's stock when the
+	# Fragmentos and colones are there (only for a dearer piece), and sell the old one.
+	row["late_gear_n"] = 0
+	for h in chosen:
+		var eq_h: Dictionary = h.get("equipment", {}) if h.get("equipment") is Dictionary else {}
+		for id in (_gs.taller_stock + _gs.feria_stock):
+			var sid: String = str(id)
+			if not _gs.is_infernal(sid) or _gs.buy_block_reason(sid) != "" or _gs.fragmentos < _gs.item_fragmentos(sid) \
+					or _gs.colones - _gs.item_price(sid) < RESERVE:
+				continue
+			var slot: String = ""
+			for sl in _gs.slots_for(sid):
+				var worn: String = str(eq_h.get(sl, ""))
+				if worn == "" or (not _gs.is_infernal(worn) and int(_gs.get_item(worn).get("price", 0)) < int(_gs.get_item(sid).get("price", 0))):
+					slot = sl
+					break
+			if slot == "":
+				continue
+			mark = _gs.colones
+			if not _gs.buy_item(sid).begins_with("Compraste"):
+				continue
+			var old: String = str(eq_h.get(slot, ""))
+			if _gs.equip(h, sid, slot) != "":
+				_gs.sell_item(sid)
+			elif old != "":
+				_gs.sell_item(old)
+			row["late_gear_n"] += 1
+			row["gear_n"] += 1
+			row["gear"] += mark - _gs.colones
+			break
 	# Building upgrades (P3-16), with what ranks and gear left: with Reliquias in hand, in
 	# UPGRADE_ORDER, keeping RESERVE (power first, as a careful player would).
 	mark = _gs.colones
@@ -535,7 +570,8 @@ func _gear_for(h: Dictionary) -> Array:
 			var sid: String = str(id)
 			if not _gs.is_equipment(sid) or not _gs.slots_for(sid).has(slot) or eq.values().has(sid) or _gs.is_cursed(sid):
 				continue
-			if _gs.item_count(sid) > 0 or _gs.buy_block_reason(sid) != "" or _gs.colones - _gs.item_price(sid) < RESERVE:
+			if _gs.item_count(sid) > 0 or _gs.buy_block_reason(sid) != "" or _gs.colones - _gs.item_price(sid) < RESERVE \
+					or _gs.fragmentos < _gs.item_fragmentos(sid):
 				continue
 			if best == "" or _gs.item_price(sid) > _gs.item_price(best):
 				best = sid
@@ -1176,6 +1212,10 @@ func _print_economy() -> void:
 		up_lines.append("campaign %d — wk %d: %d of %d levels, %d Reliquias and %d Fragmentos left" % [c, int(last[c]["week"]),
 			int(last[c].get("upgrade_levels", 0)), total_lv, int(last[c].get("reliquias_end", 0)), int(last[c].get("fragmentos_end", 0))])
 	print("- Building upgrades: %s." % "; ".join(up_lines))
+	var late_n: Dictionary = {}
+	for r in _all_rows:
+		late_n[r["campaign"]] = int(late_n.get(r["campaign"], 0)) + int(r.get("late_gear_n", 0))
+	print("- Infernal gear bought (P6-50): %s." % "; ".join(late_n.keys().map(func(c): return "campaign %d — %d" % [c, late_n[c]])))
 
 
 ## Fight kind for the report: roaming (the mini-boss, P2-05) | ambush | boss | elite | combat.

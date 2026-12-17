@@ -1,5 +1,5 @@
 {
-  "_doc": "Building upgrades (P3-16/P3-18/P3-21, owner 2026-11-20; doc 02 §4/§7/§9/§11). Each building has tracks; a track starts at level 0 with `base` and each bought level i (1..n) costs levels[i-1].reliquias Reliquias del Abuelo + .colones and sets the track's value to levels[i-1].value. Levels are bought in order. Effects (each building may use an effect once): rank_cap (max Casa Comunal skill rank; heroes already above it keep their ranks), rank_discount (fraction off rank prices), relief_bonus (fraction added to the stress relief rolled), cost_discount (fraction off the activity price), extra_slots (slots added to every activity), camp_extra_class_skills (class camp skills added to each fogata hand), lesson_discount (fraction off Guardabosques learn / fix prices), extra_stock (accessories added to the Feria Nocturna's weekly stall, P3-05b); cost_discount at the Feria is a fraction off its accessory prices, at the Taller off weapon/armor rank prices; weapon_rank_cap / armor_rank_cap (P3-05d) are the highest weapon / armor rank the Taller works (balance.json taller.*). Rules: scripts/domain/building_upgrades.gd. Reliquia sources: progression.json difficulties[].reliquias (objective cleared), balance.json upgrades.elite_reliquia_chance (elite or roaming mini-boss killed), curio outcome `reliquias`.",
+  "_doc": "Building upgrades (P3-16/P3-18/P3-21, owner 2026-11-20; doc 02 §4/§7/§9/§11). Each building has tracks; a track starts at level 0 with `base` and each bought level i (1..n) costs levels[i-1].reliquias Reliquias del Abuelo + .colones and sets the track's value to levels[i-1].value. Levels are bought in order. Effects (each building may use an effect once): rank_cap (max Casa Comunal skill rank; heroes already above it keep their ranks), rank_discount (fraction off rank prices), relief_bonus (fraction added to the stress relief rolled), cost_discount (fraction off the activity price), extra_slots (slots added to every activity), camp_extra_class_skills (class camp skills added to each fogata hand), lesson_discount (fraction off Guardabosques learn / fix prices), extra_stock (accessories added to the Feria Nocturna's weekly stall, P3-05b); cost_discount at the Feria is a fraction off its accessory prices, at the Taller off weapon/armor rank prices; weapon_rank_cap / armor_rank_cap (P3-05d) are the highest weapon / armor rank the Taller works (balance.json taller.*). P6-50: at the Terminal extra_recruits (candidates added to the weekly pool), roster_cap (the beds: how many heroes the hacienda holds; its base replaces the old limits.roster_cap) and recruit_level (the highest Resolución a recruit may arrive with, ranks to match; balance.json upgrades.veteran_recruit_chance per candidate); at the Clínica cost_discount (off every treatment), heal_discount (off the EBAIS) and extra_treatments (more negative and positive treatments per hero a week); at the Pulpería extra_inventory (alforja slots) and cost_discount (off consumables); late_gear at the Taller / Feria (that many infernal pieces, items with `fragmentos`, on top of the week's stock). A level may also cost Fragmentos Infernales (`fragmentos`): the late tiers of the Iglesia, Cantina, Guardabosques, Feria and Taller. Rules: scripts/domain/building_upgrades.gd. Reliquia sources: progression.json difficulties[].reliquias (objective cleared), balance.json upgrades.elite_reliquia_chance (elite or roaming mini-boss killed), curio outcome `reliquias`.",
   "buildings": {
     "casa_comunal": [
       { "id": "maestria_oficio", "name": "Maestría de Oficio", "effect": "rank_cap", "base": 3,
@@ -22,7 +22,8 @@
         "levels": [
           { "reliquias": 1, "colones": 400, "value": 0.1 },
           { "reliquias": 2, "colones": 800, "value": 0.2 },
-          { "reliquias": 3, "colones": 1400, "value": 0.3 }
+          { "reliquias": 3, "colones": 1400, "value": 0.3 },
+          { "reliquias": 4, "colones": 2000, "fragmentos": 1, "value": 0.4 }
         ] },
       { "id": "iglesia_limosna", "name": "Cofradía de la Limosna", "effect": "cost_discount", "base": 0,
         "desc": "La cofradía ayuda a pagar: actividades más baratas.",
@@ -44,7 +45,8 @@
         "levels": [
           { "reliquias": 1, "colones": 400, "value": 0.1 },
           { "reliquias": 2, "colones": 800, "value": 0.2 },
-          { "reliquias": 3, "colones": 1400, "value": 0.3 }
+          { "reliquias": 3, "colones": 1400, "value": 0.3 },
+          { "reliquias": 4, "colones": 2000, "fragmentos": 1, "value": 0.4 }
         ] },
       { "id": "cantina_fiado", "name": "Cuenta al Fiado", "effect": "cost_discount", "base": 0,
         "desc": "El cantinero fía: actividades más baratas.",
@@ -62,9 +64,10 @@
     ],
     "guardabosques": [
       { "id": "guia_supervivencia", "name": "Guía de Supervivencia", "effect": "camp_extra_class_skills", "base": 0,
-        "desc": "Una habilidad de oficio más en cada fogata.",
+        "desc": "Más habilidades de oficio en cada fogata.",
         "levels": [
-          { "reliquias": 3, "colones": 1200, "value": 1 }
+          { "reliquias": 3, "colones": 1200, "value": 1 },
+          { "reliquias": 4, "colones": 2400, "fragmentos": 1, "value": 2 }
         ] },
       { "id": "entrenamiento_patrulla", "name": "Entrenamiento de Patrulla", "effect": "lesson_discount", "base": 0,
         "desc": "Aprender y fijar habilidades sale más barato.",
@@ -79,7 +82,8 @@
         "levels": [
           { "reliquias": 1, "colones": 500, "value": 1 },
           { "reliquias": 2, "colones": 1000, "value": 2 },
-          { "reliquias": 3, "colones": 1600, "value": 3 }
+          { "reliquias": 3, "colones": 1600, "value": 3 },
+          { "reliquias": 4, "colones": 2200, "fragmentos": 1, "value": 4 }
         ] },
       { "id": "feria_cadena", "name": "Cadena de Comerciantes", "effect": "cost_discount", "base": 0,
         "desc": "Los feriantes traen de otros pueblos: accesorios más baratos.",
@@ -87,6 +91,12 @@
           { "reliquias": 1, "colones": 400, "value": 0.1 },
           { "reliquias": 2, "colones": 800, "value": 0.2 },
           { "reliquias": 3, "colones": 1400, "value": 0.3 }
+        ] },
+      { "id": "puesto_medianoche", "name": "Puesto de Medianoche", "effect": "late_gear", "base": 0,
+        "desc": "Un toldo negro al fondo de la carreta: cada semana trae accesorios infernales, que se pagan también con Fragmentos.",
+        "levels": [
+          { "reliquias": 3, "colones": 2000, "fragmentos": 2, "value": 1 },
+          { "reliquias": 4, "colones": 3000, "fragmentos": 2, "value": 2 }
         ] }
     ],
     "taller": [
@@ -109,13 +119,76 @@
         "levels": [
           { "reliquias": 1, "colones": 500, "value": 1 },
           { "reliquias": 2, "colones": 1000, "value": 2 },
-          { "reliquias": 3, "colones": 1600, "value": 3 }
+          { "reliquias": 3, "colones": 1600, "value": 3 },
+          { "reliquias": 4, "colones": 2200, "fragmentos": 1, "value": 4 }
         ] },
       { "id": "horno_eficiente", "name": "Horno Eficiente", "effect": "cost_discount", "base": 0,
         "desc": "Menos leña para el mismo calor: afilar y reforzar sale más barato.",
         "levels": [
           { "reliquias": 1, "colones": 400, "value": 0.15 },
           { "reliquias": 2, "colones": 800, "value": 0.3 }
+        ] },
+      { "id": "fragua_infernal", "name": "Fragua Infernal", "effect": "late_gear", "base": 0,
+        "desc": "Brasas traídas del cráter: cada semana el herrero forja armas y armaduras infernales, que se pagan también con Fragmentos.",
+        "levels": [
+          { "reliquias": 3, "colones": 2500, "fragmentos": 2, "value": 1 },
+          { "reliquias": 4, "colones": 3500, "fragmentos": 2, "value": 2 }
+        ] }
+    ],
+    "terminal": [
+      { "id": "rutas_regionales", "name": "Rutas Regionales", "effect": "extra_recruits", "base": 0,
+        "desc": "Más rutas de bus: más candidatos bajan en la terminal cada semana.",
+        "levels": [
+          { "reliquias": 1, "colones": 400, "value": 1 },
+          { "reliquias": 2, "colones": 900, "value": 2 }
+        ] },
+      { "id": "dormitorios_cuadrilla", "name": "Dormitorios de Cuadrilla", "effect": "roster_cap", "base": 30,
+        "desc": "Más camarotes en la galera: caben más héroes en la hacienda.",
+        "levels": [
+          { "reliquias": 1, "colones": 500, "value": 35 },
+          { "reliquias": 2, "colones": 1000, "value": 40 },
+          { "reliquias": 3, "colones": 1600, "value": 45 }
+        ] },
+      { "id": "veteranos_recomendados", "name": "Veteranos Recomendados", "effect": "recruit_level", "base": 0,
+        "desc": "El chofer recomienda gente con colmillo: algunos candidatos llegan con Resolución y rangos.",
+        "levels": [
+          { "reliquias": 2, "colones": 800, "value": 1 },
+          { "reliquias": 3, "colones": 1500, "value": 2 },
+          { "reliquias": 4, "colones": 2400, "fragmentos": 1, "value": 3 }
+        ] }
+    ],
+    "clinica": [
+      { "id": "archivo_costumbres", "name": "Archivo de Costumbres", "effect": "cost_discount", "base": 0,
+        "desc": "Fichas de cada mal y cada maña: los tratamientos salen más baratos.",
+        "levels": [
+          { "reliquias": 1, "colones": 500, "value": 0.15 },
+          { "reliquias": 2, "colones": 1000, "value": 0.3 },
+          { "reliquias": 3, "colones": 1600, "value": 0.45 }
+        ] },
+      { "id": "equipo_medico_ritual", "name": "Equipo Médico-Ritual", "effect": "heal_discount", "base": 0,
+        "desc": "Camillas y ruda fresca para el EBAIS: curar sale más barato.",
+        "levels": [
+          { "reliquias": 1, "colones": 400, "value": 0.15 },
+          { "reliquias": 2, "colones": 800, "value": 0.3 }
+        ] },
+      { "id": "sala_pacientes", "name": "Sala de Pacientes", "effect": "extra_treatments", "base": 0,
+        "desc": "Una sala más: cada héroe puede tratarse dos veces por semana (malo y bueno).",
+        "levels": [
+          { "reliquias": 3, "colones": 1500, "value": 1 }
+        ] }
+    ],
+    "pulperia": [
+      { "id": "despensa_central", "name": "Despensa Central", "effect": "extra_inventory", "base": 0,
+        "desc": "Una despensa con tramos: la alforja de la hacienda guarda más.",
+        "levels": [
+          { "reliquias": 1, "colones": 500, "value": 4 },
+          { "reliquias": 2, "colones": 1000, "value": 8 }
+        ] },
+      { "id": "cuenta_pulperia", "name": "Cuenta en la Pulpería", "effect": "cost_discount", "base": 0,
+        "desc": "El pulpero apunta en el cuaderno: los consumibles salen más baratos.",
+        "levels": [
+          { "reliquias": 1, "colones": 400, "value": 0.1 },
+          { "reliquias": 2, "colones": 900, "value": 0.2 }
         ] }
     ]
   }

@@ -33,6 +33,10 @@ func refresh() -> void:
 	var now: int = GameState.item_price(item_id)
 	var blocked: bool = GameState.buy_block_reason(item_id) != ""
 	var price: String = "gratis" if now == 0 else "%d ₡" % now
+	# P6-50 infernal gear: Fragmentos too ("2800 ₡ +2F").
+	var frag: int = GameState.item_fragmentos(item_id)
+	if frag > 0:
+		price += " +%dF" % frag
 	if icon == null:
 		price = "%s\n%s" % [str(GameState.get_item(item_id).get("name", item_id)).split(" ")[0].substr(0, 8), price]
 	text = "cerrado" if blocked else price
@@ -43,7 +47,7 @@ func refresh() -> void:
 		color = Color(0.93, 0.47, 0.4)
 	for c in ["font_color", "font_hover_color", "font_pressed_color", "font_focus_color"]:
 		add_theme_color_override(c, color)
-	disabled = blocked or GameState.colones < now
+	disabled = blocked or GameState.colones < now or GameState.fragmentos < frag
 	# Godot only shows a tooltip when tooltip_text is set; the card replaces it.
 	tooltip_text = GameState.item_tooltip(item_id)
 
@@ -52,4 +56,6 @@ func _make_custom_tooltip(_for_text: String) -> Object:
 	var warning: String = GameState.buy_block_reason(item_id)
 	if warning == "" and GameState.colones < GameState.item_price(item_id):
 		warning = "No alcanza la plata."
+	elif warning == "" and GameState.fragmentos < GameState.item_fragmentos(item_id):
+		warning = "Faltan Fragmentos Infernales: cuesta %d (hay %d)." % [GameState.item_fragmentos(item_id), GameState.fragmentos]
 	return ItemTooltipScript.build(item_id, "Clic para comprar." if warning == "" else "", warning)

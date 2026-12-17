@@ -63,6 +63,12 @@ The EBAIS stays a button on each roster row. Mejoras de Hacienda has no picture 
 3. `Veteranos Recomendados` (Experienced Recruits mirror)
    - Chance for higher-level recruits with partial kit upgrades.
 
+### Upgrades built (P6-50, 2026-12-17)
+
+- *Rutas Regionales* +1 / +2 candidates a week (they step off the bus at once; 1 R + 400 ₡, 2 R + 900 ₡).
+- *Dormitorios de Cuadrilla*: the beds. A new campaign keeps the owner's 30 (the old `limits.roster_cap`, which this track replaces), then 35 / 40 / 45 (1 R + 500 ₡, 2 R + 1000 ₡, 3 R + 1600 ₡).
+- *Veteranos Recomendados*: each candidate has `balance.json upgrades.veteran_recruit_chance` (50%) to arrive at Resolución 1 to 1 / 2 / 3, skills ranked to match (the same rule as the town event's veteran). The last level also costs 1 Fragmento.
+
 ### Design Intent
 
 - Ensure steady hero replacement due to death, stress lockout, and diseases.
@@ -157,6 +163,12 @@ The EBAIS stays a button on each roster row. Mejoras de Hacienda has no picture 
 - **Town events:** `closed` / `service_pct` accept `clinica`.
 - **Save:** v12 (`quirks`, `clinic`).
 - **Not yet:** the upgrade tracks above (with the building-upgrade system), treatment slots, "locked negative" quirks, and curio/enemy sources of diseases.
+
+### Upgrades built (P6-50, 2026-12-17)
+
+- *Archivo de Costumbres*: -15 / -30 / -45% on every treatment.
+- *Equipo Médico-Ritual*: -15 / -30% at the EBAIS (it hangs from the Clínica's page; the EBAIS has no building).
+- *Sala de Pacientes*: each hero may have two negative and two positive treatments a week instead of one (diseases were never limited). Treatment slots per week are not limited otherwise, so this is the "more slots" track.
 
 ## 7) Iglesia Vieja + Cantina del Centro (Stress Relief Duality)
 
@@ -253,6 +265,12 @@ Built (P3-13, owner 2026-11-19). The ranger's shed next to the Cantina. Prices i
 2. `Entrenamiento de Patrulla`
    - Cheaper lessons and fixing: -25 / -50% (the shared swap stays at its price).
 
+### Pulpería upgrades (P6-50, 2026-12-17)
+
+The Pulpería had no tracks. Now:
+- *Despensa Central* (doc §10's idea, moved here): +4 / +8 alforja slots.
+- *Cuenta en la Pulpería*: -10 / -20% on consumables.
+
 ## 10) Mejoras de Hacienda (District-Style Meta)
 
 Global structures built from rare relics:
@@ -262,6 +280,8 @@ Global structures built from rare relics:
 - `Bodega de Trofeos`: extra reward roll on boss clear.
 - `Taller Artesanal`: slight global equipment discount.
 - `Archivo Familiar`: narrative unlock rate boost.
+
+**Built (P6-50):** *Despensa Central* is the Pulpería's track. The other ideas here stay unbuilt.
 
 ## 11) Upgrade Material Taxonomy
 
@@ -273,6 +293,18 @@ Global structures built from rare relics:
 Each building consumes a distinct primary material plus gold equivalent to control pacing.
 
 **Built (P3-16, owner 2026-11-20): one material for now, Reliquias del Abuelo.** A hacienda counter like the colones (not an alforja item), shown next to the colones. Sources: clearing the objective (Aprendiz 1, Veterano 2, Campeón 3: `progression.json difficulties[].reliquias`), an elite fight or a killed roaming mini-boss (`balance.json upgrades.elite_reliquia_chance`), and three curios (*Caja del abuelo*, *Nicho de santos*, *Retrato del abuelo*; outcome `reliquias`). Every building upgrade costs Reliquias plus colones (`data/upgrades.json`). The other materials (Madera Tallada, Hierro Viejo) wait for later buildings. **Fragmentos Infernales** (P6-05, 2026-11-29): a second counter next to the Reliquias, from region bosses on Veterano (1) and Campeón (2) and the roaming mini-boss (1); they pay the Taller's rank 5 and Maestría de Oficio's last level (doc 04 §1.3).
+
+### Fragmentos tiers and late gear (P6-50, 2026-12-17)
+
+- **Fragmentos tiers.** A last level that also costs 1 Fragmento Infernal:
+  - *Bancas de Cedro* and *Marimba de Planta*: +40% relief.
+  - *Tamaño de Puestos*: +4 accessories.
+  - *Bodega de Hierros*: +4 weapons and armors.
+  - *Guía de Supervivencia*: +2 class skills per fogata.
+- **Late gear.** 11 infernal pieces (4 weapons, 4 armors, 3 accessories; items with `fragmentos` in `data/items.json`). They cost colones plus 1–2 Fragmentos. They are never in the ordinary weekly stock and never dropped or given.
+  - The Taller's *Fragua Infernal* (3 R + 2500 ₡ + 2 F, then 4 R + 3500 ₡ + 2 F) puts 1 / 2 of the weapons and armors on top of each week's stock.
+  - The Feria's *Puesto de Medianoche* (3 R + 2000 ₡ + 2 F, then 4 R + 3000 ₡ + 2 F) does the same for the accessories.
+  - Selling one back pays half its colones, never Fragmentos.
 
 ## 12) Weekly Event Framework
 
