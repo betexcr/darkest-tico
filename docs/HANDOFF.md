@@ -17,32 +17,32 @@ Newest entry first. Every agent session ends by adding an entry here (rules: [..
 
 ---
 
-## 2026-12-17 (71) — P6-21 / P6-25 / P6-22: four new classes, face pass, portrait redo
+## 2026-12-17 (71) — P6-21 / P6-22 / P6-23 / P6-25: six new classes, face pass, portrait redo
 - **Agent / branch:** Claude Code (cloud) / `betomm/blissful-dijkstra-f06pdx`
 - **Status after session:**
   - P6-21: in-progress (data and portraits done; sprite redo queued).
   - P6-25: in-progress (face pass halfway).
-  - P6-22: in-progress (data done; art not started).
+  - P6-22, P6-23: in-progress (data done; art not started).
   - P6-04 was still in review when P6-21 started; P6-21–22 are its first real users.
 - **Changed:**
-  - `data/heroes.json`, `skills.json`, `camp_skills.json`: Pistero de Motocross, Cazadora de Cerro, Artesano de Sarchí, Cafetalera (7 skills + 6 camp skills each). Until P6-24 they join the random recruit and starter draws like any class.
+  - `data/heroes.json`, `skills.json`, `camp_skills.json`: Pistero de Motocross, Cazadora de Cerro, Artesano de Sarchí, Cafetalera, Pescador del Pacífico, Sabanero de Guanacaste (7 skills + 6 camp skills each). Until P6-24 they join the random recruit and starter draws like any class.
   - `tools/sd_sprites.py`: per-character `ref_crop` (crops the portrait before it becomes the IP-Adapter reference; used to keep the bike out of the Pistero sprites).
   - `tools/sd_faces.py` (new): face pass on sprites (YuNet → head crop → img2img with the portrait face as reference → oval blend) and a portrait face-repair mode (`--asset --face`).
   - `tools/art_manifest.json`: redone portrait prompts and seeds, sprite looks for the new classes.
   - Portraits: `assets/portraits/campesino`, `guachiman`, `cazadora_cerro_m`, `pistero_motocross`, `pistero_motocross_f`; `assets/enemies/murcielagos_campanario`.
   - Sprites: face pass on 8 heroes so far (see plan P6-25).
   - Docs: doc 03 build notes (nos. 11–14); plan P6-21, P6-22, P6-25 (new).
-- **Verified:** `validate_data.py` 0 errors (4 warnings: P6-22 portraits not made yet); `godot --import`; `tests/run_tests.gd` 30 of 30 after the P6-22 data (2026-12-17). Class sims are in the plan (each new class 97–99% at Campeón, where the base party wins 98.6%).
+- **Verified:** `validate_data.py` 0 errors (4 warnings: P6-22 portraits not made yet); `godot --import`; `tests/run_tests.gd` 30 of 30 after the P6-23 data (2026-12-17). Class sims are in the plan (each new class 97–99% at Campeón, where the base party wins 98.6%).
 - **Not verified / risks:**
   - The single-ally chiva buffs (Mano de Taller) aren't measured, because the bot never casts them.
-- **Decisions needed:** redo the older candle portraits? the borderline portraits (exorcista, exorcista_m, curandero_m)? pain expressions in hurt/ailment sprite faces (the face pass keeps them calm)?
+- **Decisions needed:** redo the older candle portraits? the borderline portraits (exorcista, exorcista_m, curandero_m)? pain expressions in hurt/ailment sprite faces (the face pass keeps them calm)? Canto de Arreo is a general damage buff, not beasts-only (statuses have no per-family mod): OK?
 - **Next step:**
-  - Let the art queue in the scratchpad finish (face pass → Herrero face tries → P6-21 sprite redo + face pass → P6-22 portrait grids). If the container is gone, rerun in this order:
+  - Let the art queue in the scratchpad finish (`fix/all.sh`: Herrero face tries → P6-22 and P6-23 portrait grids → rest of the face pass → P6-21 sprite redo + face pass). If the container is gone, rerun in this order:
     1. `tools/sd_faces.py --only <remaining heroes>`
     2. `tools/sd_faces.py --asset enemy_herrero_del_crater --face 213 148 62 64 --strength 0.6 --tries 4 --preview-dir …`
     3. `tools/sd_sprites.py --only pistero_motocross pistero_motocross_f cazadora_cerro cazadora_cerro_m --force`, then the face pass on those 4
-    4. `tools/sd_local.py --only portrait_artesano_sarchi portrait_artesano_sarchi_f portrait_cafetalera portrait_cafetalera_m --try-seeds 4 --preview-dir …`
-  - The owner picks the Herrero repair and the P6-22 portraits; then make the P6-22 sprites and their face pass.
+    4. `tools/sd_local.py --only portrait_artesano_sarchi portrait_artesano_sarchi_f portrait_cafetalera portrait_cafetalera_m --try-seeds 4 --preview-dir …`, and the same for the four `portrait_pescador_pacifico*` / `portrait_sabanero_guanacaste*`
+  - The owner picks the Herrero repair and the P6-22 / P6-23 portraits; then make those sprites and their face pass.
 
 ## 2026-12-02 (70) — P6-04: hero engine for the new classes
 - **Agent / branch:** Claude Code (cloud) / `betomm/blissful-dijkstra-f06pdx`
