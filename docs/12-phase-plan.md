@@ -1071,6 +1071,11 @@ Every region task includes: the generator and pools; 8–10 enemies following do
   - Every hero sprite: `tools/sd_faces.py` face pass (YuNet detect → head crop ×4 → img2img with the portrait face as IP-Adapter reference → feathered oval blend; alpha unchanged).
 - Not on the list (owner to decide): borderline portraits `exorcista`, `exorcista_m`, `curandero_m`; old portraits with candles; small full-body enemy portraits.
 - Done when: [ ] the 8 portraits replaced (owner picks); [ ] face pass on every hero sprite, before/after checked; [ ] sprites of redone portraits regenerated
+- So far (2026-12-17):
+  - Portraits installed (owner picks): Campesino B (1401), Cazador B (1411), Guachimán B (1421), Pistera D (1443), Pistero B (1451), murciélagos A (2540).
+  - Zompopas: no new grid showed ants, so the old portrait stays. Herrero: the owner chose a face-only repair of the old portrait (`sd_faces.py --asset enemy_herrero_del_crater --face 213 148 62 64`), queued.
+  - Face pass done and committed: campesino, montador, abuela, tecnologo, guachiman, medica_josefina, curandero, exorcista. Running on the rest. Before/after sheets were sent to the owner.
+  - Queued after it: Pistero / Pistera / Cazadora / Cazador sprite redo (bike cropped out of the reference with `ref_crop`), then their face pass.
 
 ### P6-30 · M · Events to 120+
 - Status: `todo` · Depends: P6-10–P6-13 · Spec: `07`, `05` §5
