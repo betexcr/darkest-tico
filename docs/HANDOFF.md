@@ -55,8 +55,8 @@ Newest entry first. Every agent session ends by adding an entry here (rules: [..
     | Act III | 80% | 70% |
 
     The Ruinas boss is unchanged after the policy fix (99.7%).
+  - Ending screen screenshotted (choice page with *Cerrar* greyed out and its hint, and the *Romper* page). It uses the fallback background until `porton_bg` / `ending_*` exist.
 - **Not verified / risks:**
-  - The ending screen has not been screenshotted.
   - The sim's `--gear` gives every hero the same oscuridad weapon (the dearest one), so bosses that resist oscuridad read harder than they will for a mixed party.
   - `porton.json` has no `background` / `combat_background` yet. Add them once `bg_porton_*` are picked.
 - **Art chain:** `$S/chain.py`, log `$S/chain.log`. Restart it with `nohup setsid python3 $S/chain.py &`. In order:
@@ -70,7 +70,7 @@ Newest entry first. Every agent session ends by adding an entry here (rules: [..
     - *Romper*: half the colones, the mutations end.
     - *Cerrar*: needs all 5 memories.
   - Is Act III at 70% on Campeón the right weight for the last fight?
-- **Next step:** commit face-passed sprites as they land. When `$S/p642/por` has the grids, pick a seed per entry and install it with its metadata (`assets/enemies/`, `assets/ui_bg/`). Add `"background": "res://assets/ui_bg/porton_bg.png"` and `"combat_background"` to `data/regions/porton.json`, then screenshot the ending screen. Then P6-50 (full meta progression, `data/upgrades.json`).
+- **Next step:** commit face-passed sprites as they land. When `$S/p642/por` has the grids, pick a seed per entry and install it with its metadata (`assets/enemies/`, `assets/ui_bg/`). Add `"background": "res://assets/ui_bg/porton_bg.png"` and `"combat_background"` to `data/regions/porton.json`. Then P6-50 (full meta progression, `data/upgrades.json`).
 
 ## 2026-12-17 (75) — P6-30: events (counts, five boss town events); P6-23 portraits
 - **Agent / branch:** Claude Code (cloud) / `betomm/blissful-dijkstra-f06pdx`
