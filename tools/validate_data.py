@@ -1209,6 +1209,7 @@ def main() -> int:
     check_domain_magic_numbers(errors)
     check_sfx(errors)
     check_region_list(errors)
+    check_story(errors)
     fams = (load(DATA / "enemies.json") or {}).get("families", {})
     if set(fams) != ENEMY_FAMILIES or not all(isinstance(v, str) and v for v in fams.values()):
         errors.append(f"enemies.json: families must name exactly {sorted(ENEMY_FAMILIES)} in Spanish")
@@ -1413,6 +1414,47 @@ def check_region_list(errors: list) -> None:
 
 # Sound effects (P4-04a): data/sfx.json ids -> files; every file exists with its .metadata.json
 # (source and license), buses are known, and every Sfx.play("id") / _sfx("id") in scripts/ is defined.
+# Narrative chapters (P6-40, doc 05 §5): a prologue, chapters from 0 clears up, and exactly one
+# memory and one mutation per region in regions.json (known families, known stat mods).
+STORY_MOD_KEYS = {"hp_pct", "dmg_pct", "speed", "dodge", "prot"}
+
+
+def check_story(errors: list) -> None:
+    st = load(DATA / "story.json")
+    if st is None:
+        errors.append("story.json: missing")
+        return
+    reg_ids = [r.get("id") for r in (load(DATA / "regions.json") or {}).get("regions", [])]
+    pro = st.get("prologue") or {}
+    if not (pro.get("id") and pro.get("title") and pro.get("text")):
+        errors.append("story.json: prologue needs id, title and text")
+    chs = st.get("chapters") or []
+    at = [c.get("at_clears") for c in chs]
+    if not chs or at[0] != 0 or any(not isinstance(a, int) for a in at) or at != sorted(set(at)) or at[-1] > len(reg_ids):
+        errors.append(f"story.json: chapters need at_clears 0, then increasing, at most {len(reg_ids)}")
+    for c in chs:
+        if not (c.get("id") and c.get("title") and c.get("text")):
+            errors.append(f"story.json: chapter '{c.get('id')}' needs id, title and text")
+    for key, need in (("fragments", ("id", "title", "date", "text")), ("mutations", ("id", "name", "text", "family", "mods"))):
+        rows = st.get(key) or []
+        seen = [r.get("region") for r in rows]
+        for rid in reg_ids:
+            if seen.count(rid) != 1:
+                errors.append(f"story.json: region '{rid}' needs exactly one entry in {key} (has {seen.count(rid)})")
+        for r in rows:
+            if r.get("region") not in reg_ids:
+                errors.append(f"story.json: {key} '{r.get('id')}' names unknown region '{r.get('region')}'")
+            for k in need:
+                if not r.get(k):
+                    errors.append(f"story.json: {key} '{r.get('id')}' needs {k}")
+            if key == "mutations":
+                if r.get("family") not in ENEMY_FAMILIES:
+                    errors.append(f"story.json: mutation '{r.get('id')}' family must be one of {sorted(ENEMY_FAMILIES)}")
+                mods = r.get("mods") or {}
+                if not isinstance(mods, dict) or not mods or set(mods) - STORY_MOD_KEYS or any(not isinstance(v, int) or v == 0 for v in mods.values()):
+                    errors.append(f"story.json: mutation '{r.get('id')}' mods must be non-zero whole numbers among {sorted(STORY_MOD_KEYS)}")
+
+
 def check_sfx(errors: list) -> None:
     raw = load(DATA / "sfx.json")
     if raw is None:

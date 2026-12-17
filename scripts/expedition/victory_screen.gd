@@ -60,6 +60,14 @@ func _ready() -> void:
 	# P6-24: and maybe a new class at the Terminal de Buses.
 	for cname in summary.get("classes_opened", []):
 		col.add_child(_label("Llega a la Terminal de Buses: %s." % cname, 16, GOLD, true))
+	# P6-40: the boss's memory for the Diario del abuelo, a new chapter, and its mutation.
+	if str(summary.get("chapter", "")) != "":
+		col.add_child(_label(str(summary["chapter"]), 18, GOLD, true))
+	if str(summary.get("memory", "")) != "":
+		col.add_child(_label("Nuevo recuerdo en el Diario del abuelo: «%s»." % summary["memory"], 16, GOLD, true))
+	var mut = summary.get("mutation", {})
+	if mut is Dictionary and not mut.is_empty():
+		col.add_child(_label("Mutación en las regiones ya limpiadas: %s. %s" % [mut.get("name", ""), mut.get("text", "")], 14, DIM, true))
 	_body = VBoxContainer.new()
 	_body.add_theme_constant_override("separation", 8)
 	col.add_child(_body)

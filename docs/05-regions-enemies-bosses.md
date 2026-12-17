@@ -314,6 +314,20 @@ Rules:
   - One new hacienda event type
   - New enemy mutation set in previously cleared regions
 
+**Built (P6-40, 2026-12-17):** `data/story.json`, rules in `scripts/domain/story.gd`.
+- **Diario del abuelo** (hub banner button, "N nuevos" while unread): the current chapter, the grandfather's letter (*Carta del abuelo*, from the start) and one memory per region boss, found the first time that boss falls (`GameState.story_flags` `frag_<region>`). Memories not found show who keeps them. The victory card names the new memory and chapter.
+- **Chapters** by regions cleared: I *La herencia* (0), II *Lo que guardaba la bodega* (1), III *Las deudas del abuelo* (3), IV *El Portón* (4: the reveal that leads to the Portal key, P6-41). The memories set up the three notarios and the pact for the final arc without telling its ending.
+- **Mutations**: each boss's defeat spreads one, and in every region already cleared it changes that family's enemies:
+  - *Agua estancada* (Mayordomo): penados +10% PV.
+  - *Niebla que se pega* (Segua): espantos +6 esquiva.
+  - *Ceniza en la sangre* (Capataz): bestias +2 velocidad.
+  - *La lista de la campanera* (Campanera): culto +10% daño.
+  - *Hierro del cráter* (Herrero): infernales +10 protección.
+  
+  The enemy panel shows "mutación: …"; the diary lists the ones in force. Regions not cleared yet have none.
+- **"One new hacienda event type" per boss** is P6-30's.
+- **Save:** v22 (`story_flags`, `journal_read`). Older saves find the memories of bosses already beaten, unread.
+
 - Final arc conditions:
   - Minimum 4 regional apex clears
   - Portal key assembled from 3 ritual components

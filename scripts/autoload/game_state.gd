@@ -6,6 +6,7 @@ extends Node
 
 const DataLoaderScript := preload("res://scripts/data/data_loader.gd")
 const ClassUnlocksScript := preload("res://scripts/domain/class_unlocks.gd")
+const StoryScript := preload("res://scripts/domain/story.gd")
 
 const ExpeditionLoaderScript := preload("res://scripts/domain/expedition_loader.gd")
 const StressSystemScript := preload("res://scripts/domain/stress_system.gd")
@@ -50,7 +51,7 @@ const DEFAULT_REGION_PATH := "res://data/regions/sotanos.json"
 ## scripts/domain/region_progress.gd. regions_cleared records each boss beaten.
 
 
-const SAVE_VERSION := 21
+const SAVE_VERSION := 22
 const PARTY_SIZE := 4
 ## EBAIS (hub clinic): colones per missing HP, with a minimum per visit.
 ## Items sell for half their buying price (owner, 2026-11-07).
@@ -172,6 +173,11 @@ var combat_return_node_id: String = ""
 var selected_mission_region_path: String = DEFAULT_REGION_PATH
 ## P6-01: region id -> {difficulty id: times its boss was beaten}. Opens the next regions.
 var regions_cleared: Dictionary = {}
+## P6-40: story flags (flag -> true), e.g. frag_<region> once that boss's memory is found.
+## Later story beats (P6-41 portal key) add their own flags here.
+var story_flags: Dictionary = {}
+## P6-40: Diario del abuelo entries already opened (entry id -> true), for the "new" mark.
+var journal_read: Dictionary = {}
 ## P6-02: what region hazards did on the last room move, for the expedition screen
 ## ([{name, text, lines}]); the screen shows and clears it.
 var pending_hazards: Array = []
@@ -2735,7 +2741,13 @@ func make_enemy(enemy_id: String, squad_size: int, hp_mult: float = 1.0) -> Dict
 	if er != 0 and en.get("status_resist", null) is Dictionary:
 		for rk in en["status_resist"]:
 			en["status_resist"][rk] = int(en["status_resist"][rk]) + er
+	# P6-40: in a region already cleared, the mutations of every boss beaten so far.
+	StoryScript.apply_mutations(en, StoryScript.active_mutations(current_region_id, _region_is_cleared))
 	return en
+
+
+func _region_is_cleared(region_id: String) -> bool:
+	return RegionProgressScript.is_cleared(regions_cleared, region_id)
 
 
 ## Enemies with "pack" N come in groups (Ratas de troje, P2-04): each one in the squad pulls
@@ -2826,6 +2838,8 @@ func complete_mission() -> Dictionary:
 	apply_objective_rewards()
 	# P6-01: the boss is beaten; record it and open the next regions.
 	var classes_before: Array = unlocked_class_ids()
+	var first_clear: bool = not _region_is_cleared(current_region_id)
+	var chapter_before: Dictionary = current_chapter()
 	var opened: PackedStringArray = record_region_clear(current_region_id, str(mission_difficulty.get("id", selected_difficulty_id)))
 	var classes_opened: PackedStringArray = _classes_opened_since(classes_before)
 	# Rumor de botija: the treasure is dug up at the end.
@@ -2872,6 +2886,10 @@ func complete_mission() -> Dictionary:
 		"heroes": heroes,
 		"regions_opened": opened,
 		"classes_opened": classes_opened,
+		# P6-40: the first time a boss falls, its memory and the mutation it spreads.
+		"memory": str(StoryScript.fragment_for_region(current_region_id).get("title", "")) if first_clear else "",
+		"mutation": StoryScript.mutation_for_region(current_region_id).duplicate() if first_clear else {},
+		"chapter": str(current_chapter().get("title", "")) if current_chapter() != chapter_before else "",
 	}
 	return last_expedition_summary
 
@@ -2952,12 +2970,43 @@ func record_region_clear(region_id: String, difficulty_id: String) -> PackedStri
 	var c: Dictionary = regions_cleared.get(region_id, {}) if regions_cleared.get(region_id, null) is Dictionary else {}
 	c[difficulty_id] = int(c.get(difficulty_id, 0)) + 1
 	regions_cleared[region_id] = c
+	story_flags[StoryScript.fragment_flag(region_id)] = true
 	var opened: PackedStringArray = PackedStringArray()
 	for e in RegionProgressScript.entries():
 		if not before.has(e) and RegionProgressScript.is_unlocked(e, regions_cleared) \
 				and RegionProgressScript.visible(e, OS.is_debug_build()):
 			opened.append(region_name(str(e.get("id", ""))))
 	return opened
+
+
+# --- Diario del abuelo (P6-40) ----------------------------------------------------------
+
+## The chapter the campaign is in ({id, title, text}).
+func current_chapter() -> Dictionary:
+	return StoryScript.chapter_for(RegionProgressScript.cleared_count(regions_cleared))
+
+
+## Diary entries: [{id, title, date, text, region, found, read}].
+func journal_entries() -> Array:
+	var out: Array = StoryScript.entries(story_flags)
+	for e in out:
+		e["read"] = bool(journal_read.get(str(e.get("id", "")), false))
+	return out
+
+
+func journal_unread_count() -> int:
+	return journal_entries().filter(func(e): return bool(e["found"]) and not bool(e["read"])).size()
+
+
+func mark_journal_read() -> void:
+	for e in journal_entries():
+		if bool(e["found"]):
+			journal_read[str(e["id"])] = true
+
+
+## Mutations in force in a region (none until it is cleared), for the hub and the map.
+func region_mutations(region_id: String) -> Array:
+	return StoryScript.active_mutations(region_id, _region_is_cleared)
 
 
 func apply_save_data(data: Dictionary) -> void:
@@ -2988,6 +3037,21 @@ func apply_save_data(data: Dictionary) -> void:
 				regions_cleared[str(rid)] = c
 	if not is_region_playable(selected_mission_region_path):
 		selected_mission_region_path = DEFAULT_REGION_PATH
+	# v22 (P6-40): story flags and the diary. Older saves find the memories of the bosses
+	# they already beat (unread).
+	story_flags = {}
+	var sf = data.get("story_flags", {})
+	if sf is Dictionary:
+		for k in sf:
+			story_flags[str(k)] = bool(sf[k])
+	for rid in regions_cleared:
+		if RegionProgressScript.is_cleared(regions_cleared, str(rid)):
+			story_flags[StoryScript.fragment_flag(str(rid))] = true
+	journal_read = {}
+	var jr = data.get("journal_read", {})
+	if jr is Dictionary:
+		for k in jr:
+			journal_read[str(k)] = bool(jr[k])
 	# v4: inventory. Older saves keep the starter pack and convert hub purchases to items.
 	var raw_inv = data.get("inventory", null)
 	if raw_inv is Array:
@@ -3215,6 +3279,8 @@ func to_save_dict() -> Dictionary:
 		"next_uid": _next_uid,
 		"selected_mission_region_path": selected_mission_region_path,
 		"regions_cleared": regions_cleared.duplicate(true),
+		"story_flags": story_flags.duplicate(),
+		"journal_read": journal_read.duplicate(),
 		"selected_difficulty_id": selected_difficulty_id,
 		"radiant_mode": radiant_mode,
 		"active_event_id": active_event_id,

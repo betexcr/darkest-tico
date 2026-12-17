@@ -1090,9 +1090,10 @@ Every region task includes: the generator and pools; 8–10 enemies following do
 - Done when: [ ] ≥ 120 dungeon events; [ ] boss-unlocked town events; [ ] validator counts; [ ] event pictures (CPU)
 
 ### P6-40 · M · Narrative chapters
-- Status: `todo` · Depends: P6-10 · Spec: `05` §5, `08`
+- Status: `review` (Claude Code, `betomm/blissful-dijkstra-f06pdx`, 2026-12-17): owner to read the texts · Depends: P6-10 · Spec: `05` §5, `08`
 - A grandfather memory fragment per boss defeat, kept in a hub journal; story flags; chapter structure through the portal reveal; an enemy mutation set in regions already cleared.
-- Done when: [ ] journal UI; [ ] fragments per boss; [ ] mutations; [ ] save + fixture; [ ] tests
+- Done when: [x] journal UI; [x] fragments per boss; [x] mutations; [x] save + fixture (v22; `save_v21.json`); [x] tests (`tests/test_story.gd`)
+- Result: doc 05 §5 "Built (P6-40)". Story-beat class unlocks (P6-24) can now use `story_flags`; the Pescador still uses "any 3 regions".
 
 ### P6-41 · M · Portal preconditions
 - Status: `todo` · Depends: P6-40, P6-12 · Spec: `05` §5

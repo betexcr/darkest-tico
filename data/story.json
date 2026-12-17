@@ -1,0 +1,114 @@
+{
+  "_doc": "Narrative chapters (P6-40, doc 05 §5). chapters: shown in the Diario del abuelo; the current one is the last whose at_clears (regions whose boss is beaten) is reached; the last chapter is the Portón reveal that leads to the final arc (P6-41). prologue: the letter the heir finds with the will, readable from the start. fragments: one memory per region boss, given the first time that boss falls (GameState.story_flags frag_<region>). mutations: one per region boss; once it falls, every region already cleared has that family's enemies changed (mods: hp_pct, dmg_pct, speed, dodge, prot). Rules: scripts/domain/story.gd.",
+  "chapters": [
+    {
+      "id": "cap_herencia",
+      "title": "Capítulo I: La herencia",
+      "at_clears": 0,
+      "text": "La hacienda del abuelo ahora es suya, con deudas, goteras y una bodega donde nadie quiere bajar. Los peones dicen que de noche se oyen pasos allá abajo."
+    },
+    {
+      "id": "cap_bodega",
+      "title": "Capítulo II: Lo que guardaba la bodega",
+      "at_clears": 1,
+      "text": "El Mayordomo no era solo un mayordomo. El abuelo escondió libretas por toda la región, y cada una cuenta un pedazo de algo que firmó."
+    },
+    {
+      "id": "cap_deudas",
+      "title": "Capítulo III: Las deudas del abuelo",
+      "at_clears": 3,
+      "text": "Los espantos no llegaron solos a la región: vienen a cobrar algo que el abuelo prometió. El Culto del Portón lleva las cuentas, y las cuentas no cierran."
+    },
+    {
+      "id": "cap_porton",
+      "title": "Capítulo IV: El Portón",
+      "at_clears": 4,
+      "text": "Debajo de la hacienda hay una puerta que el abuelo abrió para salvar una cosecha. Del otro lado esperan los tres notarios del pacto. Para llegar hasta ellos hace falta una llave, y la llave no está completa."
+    }
+  ],
+  "prologue": {
+    "id": "carta_del_abuelo",
+    "title": "Carta del abuelo",
+    "date": "Encontrada con el testamento",
+    "text": "Si está leyendo esto, es que ya me fui y la hacienda es suya. Perdone el desorden. En la bodega hay cosas que no se venden y puertas que no se abren. Dejé una libreta para cada una, escondida donde más cueste encontrarla. No le haga caso al Mayordomo: siempre fue muy servicial, y eso era lo malo. Su abuelo, que lo quiere aunque nunca se lo dijo."
+  },
+  "fragments": [
+    {
+      "id": "recuerdo_sotanos",
+      "region": "sotanos",
+      "title": "La bodega seca",
+      "date": "Libreta del abuelo, invierno de 1957",
+      "text": "El Mayordomo se ofreció a cuidar la bodega cuando se inundó, y le dije que sí sin preguntar a quién le servía. Esa noche bajé con el foco y lo encontré hablando con la pared del fondo, como quien paga una cuota. «Todo tiene su precio, patrón», me dijo, «y el agua ya se cobró lo suyo». Al otro día la bodega estaba seca y la cosecha salvada. Debí haber preguntado qué se había cobrado."
+    },
+    {
+      "id": "recuerdo_bosque",
+      "region": "bosque",
+      "title": "La muchacha de la niebla",
+      "date": "Libreta del abuelo, 1959",
+      "text": "Volvía de San Ramón tarde, con la plata de la cosecha en la alforja, y en la niebla se me apareció una muchacha pidiendo que la llevara. Uno sabe lo que es eso y aun así uno se detiene. No me hizo nada. Me dijo que alguien en la hacienda había firmado con una tinta que no era suya, y que la niebla se acuerda de todas las firmas. Llegué con la plata completa. El caballo nunca más quiso pasar por ese camino."
+    },
+    {
+      "id": "recuerdo_canaverales",
+      "region": "canaverales",
+      "title": "La mejor zafra",
+      "date": "Libreta del abuelo, zafra de 1961",
+      "text": "El capataz nuevo vino recomendado por gente del Portón. Trabajaba de noche, no sudaba, y los peones le tenían más miedo que a la quema. Fue la mejor zafra en veinte años. Cuando le pregunté cuánto le debía, se rió y señaló el cañal: «Ya está pagado, patrón. Usted firmó la tierra, no la gente». Esa noche quemé el contrato. La ceniza se volvió a juntar sobre el escritorio."
+    },
+    {
+      "id": "recuerdo_pueblo_fantasma",
+      "region": "pueblo_fantasma",
+      "title": "La lista de la campanera",
+      "date": "Libreta del abuelo, Semana Santa de 1963",
+      "text": "En Cartago Viejo la campanera tocaba a muerto por gente que todavía estaba viva. Fui a pedirle que no tocara por los míos. Me dijo que ella no escoge los nombres: que hay una lista, y que la llevan tres notarios que nunca duermen. Me enseñó mi firma en la primera página. La letra era mía. No me acuerdo de haberla hecho."
+    },
+    {
+      "id": "recuerdo_ruinas_volcanicas",
+      "region": "ruinas_volcanicas",
+      "title": "Una llave sin dientes",
+      "date": "Libreta del abuelo, las últimas páginas",
+      "text": "Le pedí al herrero del cráter una llave para cerrar lo que había abierto. Trabajó tres noches. Me dio una llave sin dientes y me dijo que una puerta así no se cierra con hierro, sino con el mismo trato que la abrió. Guardé la llave y no pienso usarla. Si alguno de los míos llega hasta aquí, perdóneme: yo solo quería que la hacienda no se perdiera."
+    }
+  ],
+  "mutations": [
+    {
+      "id": "agua_estancada",
+      "region": "sotanos",
+      "name": "Agua estancada",
+      "text": "Desde que se hundió el Mayordomo, los penados de la hacienda aguantan más: +10% PV.",
+      "family": "penados",
+      "mods": {"hp_pct": 10}
+    },
+    {
+      "id": "niebla_que_se_pega",
+      "region": "bosque",
+      "name": "Niebla que se pega",
+      "text": "La niebla de la Segua anda suelta: los espantos esquivan mejor, +6 esquiva.",
+      "family": "espantos",
+      "mods": {"dodge": 6}
+    },
+    {
+      "id": "ceniza_en_la_sangre",
+      "region": "canaverales",
+      "name": "Ceniza en la sangre",
+      "text": "La ceniza del Capataz se les metió a los animales: las bestias son más rápidas, +2 velocidad.",
+      "family": "bestias",
+      "mods": {"speed": 2}
+    },
+    {
+      "id": "lista_de_la_campanera",
+      "region": "pueblo_fantasma",
+      "name": "La lista de la campanera",
+      "text": "El Culto del Portón ya sabe sus nombres: pega más fuerte, +10% daño.",
+      "family": "culto",
+      "mods": {"dmg_pct": 10}
+    },
+    {
+      "id": "hierro_del_crater",
+      "region": "ruinas_volcanicas",
+      "name": "Hierro del cráter",
+      "text": "Los entes infernales salen con hierro del cráter encima: +10 protección.",
+      "family": "infernales",
+      "mods": {"prot": 10}
+    }
+  ]
+}

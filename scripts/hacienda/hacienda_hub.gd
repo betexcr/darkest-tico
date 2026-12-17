@@ -23,6 +23,8 @@ const HubActivitiesScript := preload("res://scripts/domain/hub_activities.gd")
 const QuirksScript := preload("res://scripts/domain/quirks.gd")
 # P4-15: menus in the item-card style.
 const CardScript := preload("res://scripts/ui/tooltip_card.gd")
+const RegionProgressScript := preload("res://scripts/domain/region_progress.gd")
+const StoryScript := preload("res://scripts/domain/story.gd")
 const HeroCardScript := preload("res://scripts/ui/hero_card.gd")
 const CardButtonScript := preload("res://scripts/ui/card_button.gd")
 const VolumeButtonScript := preload("res://scripts/ui/volume_button.gd")
@@ -88,6 +90,8 @@ var _difficulty_option: OptionButton
 var _pura_vida: CheckBox
 ## "Evento de la semana" button in the info row; opens the event card.
 var _event_btn: Button
+## P6-40: the Diario del abuelo button in the banner.
+var _journal_btn: Button
 ## Iglesia Vieja + Cantina activities for the selected hero (P3-03): building id -> its page's box.
 var _relief_boxes: Dictionary = {}
 ## The town's buildings (P4-17): id -> TownBuilding, and the data rows from data/town.json.
@@ -144,6 +148,7 @@ func _ready() -> void:
 	if GameState.last_week_report != "":
 		Sfx.play("week")
 	_build_event_button()
+	_build_journal_button()
 	# P4-04a: sound volume (speaker button).
 	$Banner/Row.add_child(VolumeButtonScript.new())
 	if OS.is_debug_build():
@@ -310,6 +315,7 @@ func _refresh() -> void:
 	_refresh_town()
 	_refresh_who()
 	_refresh_event_button()
+	_refresh_journal_button()
 	_refresh_recruits()
 	_refresh_roster()
 	var refusing: Array = GameState.party_refusals()
@@ -2043,6 +2049,82 @@ func _build_event_button() -> void:
 	_event_btn.clip_text = true
 	_event_btn.pressed.connect(_show_event_card)
 	$Banner/Row.add_child(_event_btn)
+
+
+# --- Diario del abuelo (P6-40) ----------------------------------------------------------
+
+func _build_journal_button() -> void:
+	_journal_btn = Button.new()
+	_journal_btn.add_theme_font_size_override("font_size", 14)
+	_journal_btn.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	_journal_btn.pressed.connect(_show_journal)
+	$Banner/Row.add_child(_journal_btn)
+
+
+func _refresh_journal_button() -> void:
+	if _journal_btn == null:
+		return
+	var unread: int = GameState.journal_unread_count()
+	_journal_btn.text = "Diario" + ((" (%d nuevo%s)" % [unread, "" if unread == 1 else "s"]) if unread > 0 else "")
+	_journal_btn.add_theme_color_override("font_color", CardScript.GOLD if unread > 0 else CardScript.TEXT)
+	_journal_btn.tooltip_text = "Diario del abuelo\n%s" % str(GameState.current_chapter().get("title", ""))
+
+
+## The chapter, then the letter and one memory per boss beaten; the rest stay as "???".
+## Opening it marks every found entry as read.
+func _show_journal() -> void:
+	var made: Array = _card_dialog("Diario del abuelo", 620.0)
+	var dlg: AcceptDialog = made[0]
+	var col: VBoxContainer = made[1]
+	var ch: Dictionary = GameState.current_chapter()
+	col.add_child(CardScript.title_label(str(ch.get("title", "")), 20, 600.0))
+	col.add_child(CardScript.label(str(ch.get("text", "")), 14, CardScript.MUTED, true, 600.0))
+	# The entries scroll; the window stays inside the screen.
+	var scroll := ScrollContainer.new()
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	scroll.custom_minimum_size = Vector2(620, mini(460, int(get_viewport().get_visible_rect().size.y) - 240))
+	col.add_child(scroll)
+	var outer: VBoxContainer = col
+	col = VBoxContainer.new()
+	col.add_theme_constant_override("separation", 8)
+	col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	scroll.add_child(col)
+	for e in GameState.journal_entries():
+		col.add_child(CardScript.rule())
+		if not bool(e["found"]):
+			col.add_child(CardScript.label("??? — %s" % _journal_hint(str(e.get("region", ""))), 14, CardScript.MUTED, true, 600.0))
+			continue
+		var head := HBoxContainer.new()
+		head.add_theme_constant_override("separation", 8)
+		head.add_child(CardScript.title_label(str(e.get("title", "")), 16, 0.0))
+		if not bool(e["read"]):
+			head.add_child(CardScript.chip("NUEVO", CardScript.GOOD))
+		col.add_child(head)
+		col.add_child(CardScript.label(str(e.get("date", "")), 12, CardScript.HINT, true, 600.0))
+		col.add_child(CardScript.label(str(e.get("text", "")), 14, CardScript.TEXT, true, 600.0))
+	var muts: Array = []
+	for r in RegionProgressScript.entries():
+		var m: Dictionary = StoryScript.mutation_for_region(str(r.get("id", "")))
+		if not m.is_empty() and GameState.story_flags.get(StoryScript.fragment_flag(str(r.get("id", ""))), false):
+			muts.append("%s: %s" % [m.get("name", ""), m.get("text", "")])
+	if not muts.is_empty():
+		col.add_child(CardScript.rule())
+		col.add_child(CardScript.section("Mutaciones en las regiones ya limpiadas"))
+		col.add_child(CardScript.bullet_list(muts))
+	outer.custom_minimum_size.x = 640.0
+	GameState.mark_journal_read()
+	_refresh_journal_button()
+	add_child(dlg)
+	_close_on_outside_click(dlg)
+	_popup_card(dlg)
+
+
+func _journal_hint(region_id: String) -> String:
+	var boss: String = GameState.region_boss_name(region_id)
+	for art in ["El ", "La "]:
+		if boss.begins_with(art):
+			boss = art.to_lower() + boss.substr(art.length())
+	return "una libreta que guarda %s (%s)" % [boss, GameState.region_name(region_id)]
 
 
 func _refresh_event_button() -> void:

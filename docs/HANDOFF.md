@@ -17,6 +17,33 @@ Newest entry first. Every agent session ends by adding an entry here (rules: [..
 
 ---
 
+## 2026-12-17 (73) — P6-40: narrative chapters (Diario del abuelo, mutations)
+- **Agent / branch:** Claude Code (cloud) / `betomm/blissful-dijkstra-f06pdx`
+- **Status after session:** P6-40 review (owner to read the texts). P6-21 / 22 / 23 / 25 still on art (entry 71); P6-24 review (entry 72).
+- **Changed:**
+  - `data/story.json` (new): 4 chapters, the grandfather's letter, 5 memories (one per region boss), 5 mutations.
+  - `scripts/domain/story.gd` (new): chapters, diary entries, mutations.
+  - `scripts/autoload/game_state.gd`:
+    - `story_flags` / `journal_read` (save v22, migration backfills memories from `regions_cleared`);
+    - mutations in `make_enemy` for regions already cleared;
+    - `complete_mission` summary `memory` / `chapter` / `mutation`;
+    - diary helpers.
+  - `scripts/hacienda/hacienda_hub.gd`: "Diario" banner button and dialog (scrolls).
+  - `scripts/expedition/victory_screen.gd`: memory, chapter and mutation lines.
+  - `scripts/expedition/expedition_screen.gd`: "mutación: …" in the enemy panel.
+  - `tools/validate_data.py`: `check_story`.
+  - Tests: `tests/test_story.gd` (new); `tests/fixtures/save_v21.json` (+ README row).
+  - Docs: doc 05 §5, AGENTS.md §6, plan.
+- **Verified:** `validate_data.py` 0 errors; `godot --import`; `tests/run_tests.gd` 32 of 32. Screenshots of the banner button and the diary dialog (xvfb).
+- **Not verified / risks:**
+  - The mutations make cleared regions harder; no sim was run with them. `sim_combat` starts with no clears, so its numbers are unchanged.
+  - The `playtest_campaign` bot will meet them after its first boss.
+- **Decisions needed:**
+  - The story texts: the grandfather made a pact to save the harvests, and the three notarios hold the list. Do they fit what you want for the final arc?
+  - Mutation sizes.
+  - The "new hacienda event type per boss" is left to P6-30.
+- **Next step:** owner reads the diary; P6-41 (portal key from 3 ritual components) can use `story_flags`.
+
 ## 2026-12-17 (72) — P6-24: class unlocks
 - **Agent / branch:** Claude Code (cloud) / `betomm/blissful-dijkstra-f06pdx`
 - **Status after session:** P6-24 review (owner to check the unlock list). P6-21 / P6-22 / P6-23 / P6-25 still in-progress on art (entry 71).

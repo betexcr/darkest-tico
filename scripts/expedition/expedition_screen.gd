@@ -315,6 +315,9 @@ func _show_enemy_info(e: Dictionary) -> void:
 		kind.append("reflejo: si lo golpean, asusta")
 	if str(e.get("tier_label", "")) != "":
 		kind.append("variante %s" % e["tier_label"])
+	# P6-40: mutations from bosses beaten elsewhere (regions already cleared).
+	for mname in e.get("mutations", []):
+		kind.append("mutación: %s" % mname)
 	if not kind.is_empty():
 		lines.append("[color=#c9b98f]%s[/color]" % " · ".join(kind))
 	if bool(e.get("dead", false)):
