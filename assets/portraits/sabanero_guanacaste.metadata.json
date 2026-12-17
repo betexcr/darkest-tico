@@ -1,0 +1,15 @@
+{
+  "id": "portrait_sabanero_guanacaste",
+  "prompt": "dark fantasy painting, half-length portrait of a Costa Rican cowboy from Guanacaste, mustache, straw sombrero, denim shirt, coiled lasso on his shoulder, long herding pole, cattle pasture, night, dark gothic oil painting, folk horror, dramatic candlelight, deep black shadows, muted earthy colors, painterly brushstrokes, game art",
+  "negative_prompt": "candle, candles, signature, text, letters, logo, watermark, frame, border, close-up, extreme close-up, face only, woman, photograph, portrait photography, white background, sketch, pen drawing, lineart, signature, watermark, text, logo, photo, photorealistic, 3d render, anime, cartoon, blurry, lowres, deformed face, extra limbs, extra fingers, frame, border",
+  "seed": 1523,
+  "steps": 25,
+  "cfg_scale": 7.0,
+  "sampler": "DPM++ 2M Karras",
+  "resolution": "512x512",
+  "output_resolution": "512x512",
+  "post": "owner pick D of 4 (1520-1523), P6-23",
+  "model": "Lykon/dreamshaper-8",
+  "generator": "tools/sd_local.py (diffusers)",
+  "timestamp": "2026-12-17T03:30:58+00:00"
+}

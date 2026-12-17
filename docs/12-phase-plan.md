@@ -1063,7 +1063,7 @@ Every region task includes: the generator and pools; 8–10 enemies following do
     - Pescador in position 1 / 2: 97.1 / 98.1%; in 2 with Aguas Tranquilas / Red Enredada: 98.5 / 98.3%.
     - Sabanero in position 1 / 2: 98.1 / 98.6%; in 2 with Domador: 98.6%; in 1 with Pie en el Estribo: 98.4%.
   - Canto de Arreo is a general +10% daño party buff (statuses can't carry a per-family bonus); the anti-beast part is `vs_family` on Garrochazo and Domador.
-  - Portrait grids queued; sprites not started.
+  - Portraits installed (owner: "use your picks"): Pescador D 1503, Pescadora B 1511, Sabanero D 1523, Sabanera A 1530; sprite looks updated to match. Sprites + face pass queued behind the P6-22 sprites (`$S/p623/spr.sh`, i.e. `tools/sd_sprites.py --only pescador_pacifico pescador_pacifico_f sabanero_guanacaste sabanero_guanacaste_f`, then `tools/sd_faces.py --only` the same four).
 
 ### P6-24 · S · Class unlocks
 - Status: `review` (Claude Code, `betomm/blissful-dijkstra-f06pdx`, 2026-12-17): owner to check the unlock list · Depends: P6-20–P6-23, P6-01 · Spec: `03` "Unlock and Progression Notes"
