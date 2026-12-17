@@ -1,5 +1,5 @@
 {
-  "_doc": "Hero classes. skill_ids: the 4 skills a recruit knows and brings (basic attack first); extra_skill_ids: 3 more learned at the Casa Comunal (P3-17). names: Tico names given to recruits of this class. Recruits at the Terminal de Buses are free (owner 2026-11-15, as in Darkest Dungeon). Every class needs an ally or party skill (AGENTS.md §4). role: warrior (front-liner) | support (back-liner), used to draw the starting party (starter_party). ranks: the class's preferred battlefield positions (1 = front, doc 03); the hub warns when a hero stands elsewhere.",
+  "_doc": "Hero classes. skill_ids: the 4 skills a recruit knows and brings (basic attack first); extra_skill_ids: 3 more learned at the Casa Comunal (P3-17). names: Tico names given to recruits of this class. Recruits at the Terminal de Buses are free (owner 2026-11-15, as in Darkest Dungeon). Every class needs an ally or party skill (AGENTS.md §4). role: warrior (front-liner) | support (back-liner), used to draw the starting party (starter_party). ranks: the class's preferred battlefield positions (1 = front, doc 03); the hub warns when a hero stands elsewhere. unlock (P6-24): {} = at the Terminal from the start (8 classes), else {cleared | cleared_any | cleared_count} as in regions.json and/or {upgrade: {building, track, level}}; rules in scripts/domain/class_unlocks.gd.",
   "starter_party": {"_doc": "A new campaign (no save, or the dev reset) starts with this many random classes of each role (owner 2026-11-20); warriors stand in front. -s scripts (tests, sims) use fixed instead.", "warrior": 2, "support": 2, "fixed": ["campesino", "montador", "abuela", "tecnologo"]},
   "heroes": [
     {
@@ -33,6 +33,7 @@
         "vendaje_de_trapo"
       ],
       "role": "warrior",
+      "unlock": {},
       "base_sex": "m",
       "class_names": {
         "m": "Campesino Machetero",
@@ -126,6 +127,7 @@
         "charla_de_fogon"
       ],
       "role": "support",
+      "unlock": {},
       "base_sex": "f",
       "class_names": {
         "m": "Abuelo Sabio",
@@ -219,6 +221,7 @@
         "charla_de_fogon"
       ],
       "role": "support",
+      "unlock": {},
       "base_sex": "m",
       "class_names": {
         "m": "Tecnólogo Errante",
@@ -311,6 +314,7 @@
         "vendaje_de_trapo"
       ],
       "role": "warrior",
+      "unlock": {},
       "base_sex": "m",
       "class_names": {
         "m": "Montador de Toros",
@@ -404,6 +408,7 @@
         "charla_de_fogon"
       ],
       "role": "warrior",
+      "unlock": {},
       "base_sex": "m",
       "class_names": {
         "m": "Guachimán Jubilado",
@@ -496,6 +501,7 @@
         "charla_de_fogon"
       ],
       "role": "support",
+      "unlock": {},
       "base_sex": "f",
       "class_names": {
         "m": "Médico Josefino",
@@ -589,6 +595,7 @@
         "vendaje_de_trapo"
       ],
       "role": "support",
+      "unlock": {},
       "base_sex": "f",
       "class_names": {
         "m": "Curandero Nicoyano",
@@ -682,6 +689,7 @@
         "vendaje_de_trapo"
       ],
       "role": "warrior",
+      "unlock": {},
       "base_sex": "f",
       "class_names": {
         "m": "Exorcista de Barrio",
@@ -775,6 +783,11 @@
         "vendaje_de_trapo"
       ],
       "role": "support",
+      "unlock": {
+        "cleared": [
+          "bosque"
+        ]
+      },
       "base_sex": "m",
       "class_names": {
         "m": "Chamán Bribri",
@@ -858,6 +871,13 @@
         "vendaje_de_trapo"
       ],
       "role": "support",
+      "unlock": {
+        "upgrade": {
+          "building": "casa_comunal",
+          "track": "plan_formacion",
+          "level": 1
+        }
+      },
       "base_sex": "f",
       "class_names": {
         "m": "Maestro de Escuela Rural",
@@ -941,6 +961,11 @@
         "vendaje_de_trapo"
       ],
       "role": "warrior",
+      "unlock": {
+        "cleared": [
+          "canaverales"
+        ]
+      },
       "base_sex": "m",
       "class_names": {
         "m": "Pistero de Motocross",
@@ -1024,6 +1049,11 @@
         "vendaje_de_trapo"
       ],
       "role": "warrior",
+      "unlock": {
+        "cleared": [
+          "sotanos"
+        ]
+      },
       "base_sex": "f",
       "class_names": {
         "m": "Cazador de Cerro",
@@ -1107,6 +1137,13 @@
         "vendaje_de_trapo"
       ],
       "role": "support",
+      "unlock": {
+        "upgrade": {
+          "building": "feria",
+          "track": "feria_puestos",
+          "level": 1
+        }
+      },
       "base_sex": "m",
       "class_names": {
         "m": "Artesano de Sarchí",
@@ -1190,6 +1227,13 @@
         "vendaje_de_trapo"
       ],
       "role": "support",
+      "unlock": {
+        "upgrade": {
+          "building": "cantina",
+          "track": "cantina_alivio",
+          "level": 1
+        }
+      },
       "base_sex": "f",
       "class_names": {
         "m": "Cafetalero",
@@ -1273,6 +1317,9 @@
         "vendaje_de_trapo"
       ],
       "role": "warrior",
+      "unlock": {
+        "cleared_count": 3
+      },
       "base_sex": "m",
       "class_names": {
         "m": "Pescador del Pacífico",
@@ -1356,6 +1403,11 @@
         "vendaje_de_trapo"
       ],
       "role": "warrior",
+      "unlock": {
+        "cleared": [
+          "pueblo_fantasma"
+        ]
+      },
       "base_sex": "m",
       "class_names": {
         "m": "Sabanero de Guanacaste",

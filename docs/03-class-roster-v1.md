@@ -286,3 +286,10 @@ Skill keys in `data/skills.json` (rules in `scripts/combat/combat_controller.gd`
   - Region quest chains
   - Building upgrade milestones
   - Story beats tied to grandfather's legacy logs
+
+- **Built (P6-24, 2026-12-17)**: `unlock` on every class in `data/heroes.json`, rules in `scripts/domain/class_unlocks.gd` (worked out from the saved boss clears and building upgrades, so nothing new is saved; heroes already hired stay).
+  - Open from the start: Campesino, Montador, Guachimán, Abuela, Médica, Curandero, Exorcista, Tecnólogo (the eight in the game before Phase 6).
+  - Region clears: Cazadora de Cerro (Sótanos), Chamán Bribri (Bosque), Pistero de Motocross (Cañaverales), Sabanero de Guanacaste (Pueblo Fantasma), Pescador del Pacífico (any 3 regions).
+  - Building upgrades (level 1): Maestra Rural (Plan de Formación, Casa Comunal), Artesano de Sarchí (Tamaño de Puestos, Feria), Cafetalera (Marimba de Planta, Cantina).
+  - Story beats (the grandfather's logs) come with P6-40; the Pescador's "any 3 regions" stands in until then.
+  - The Terminal lists the classes still to come and what brings each; the victory card and the upgrade message announce a new arrival.

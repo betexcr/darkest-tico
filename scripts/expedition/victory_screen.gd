@@ -57,6 +57,9 @@ func _ready() -> void:
 	# P6-01: beating this boss opened new regions.
 	for rname in summary.get("regions_opened", []):
 		col.add_child(_label("Se abre una región nueva: %s." % rname, 16, GOLD, true))
+	# P6-24: and maybe a new class at the Terminal de Buses.
+	for cname in summary.get("classes_opened", []):
+		col.add_child(_label("Llega a la Terminal de Buses: %s." % cname, 16, GOLD, true))
 	_body = VBoxContainer.new()
 	_body.add_theme_constant_override("separation", 8)
 	col.add_child(_body)

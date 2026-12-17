@@ -509,6 +509,48 @@ def main() -> int:
     if len(fixed) != 4 or len(set(fixed)) != 4 or any(f not in heroes for f in fixed):
         errors.append("heroes.json: starter_party.fixed must be 4 different class ids")
 
+    # Class unlocks (P6-24, doc 03): 8 classes open from the start, the rest open from region
+    # clears and/or a building upgrade level. The starting party comes from the open ones.
+    reg_rows = (load(DATA / "regions.json") or {}).get("regions", [])
+    reg_ids = {r.get("id") for r in reg_rows}
+    up_tracks = {}
+    for bid, tracks in ((load(DATA / "upgrades.json") or {}).get("buildings") or {}).items():
+        for t in tracks if isinstance(tracks, list) else []:
+            up_tracks[(bid, t.get("id"))] = len(t.get("levels", []))
+    open_ids = []
+    for hid, h in heroes.items():
+        u = h.get("unlock")
+        if not isinstance(u, dict):
+            errors.append(f"heroes.json: '{hid}' needs unlock ({{}} = open from the start)")
+            continue
+        if not u:
+            open_ids.append(hid)
+            continue
+        if set(u) - {"cleared", "cleared_any", "cleared_count", "upgrade"}:
+            errors.append(f"heroes.json: '{hid}' unlock may use cleared / cleared_any / cleared_count / upgrade")
+        for rid in list(u.get("cleared", [])) + list(u.get("cleared_any", [])):
+            if rid not in reg_ids:
+                errors.append(f"heroes.json: '{hid}' unlock names unknown region '{rid}'")
+        cc = u.get("cleared_count", 0)
+        if not isinstance(cc, int) or cc < 0 or cc > len(reg_ids):
+            errors.append(f"heroes.json: '{hid}' unlock cleared_count must be 0..{len(reg_ids)}")
+        if "upgrade" in u:
+            up = u["upgrade"]
+            key = (up.get("building"), up.get("track")) if isinstance(up, dict) else None
+            if key not in up_tracks:
+                errors.append(f"heroes.json: '{hid}' unlock upgrade names an unknown building/track")
+            elif not isinstance(up.get("level"), int) or not 1 <= up["level"] <= up_tracks[key]:
+                errors.append(f"heroes.json: '{hid}' unlock upgrade level must be 1..{up_tracks[key]}")
+    if len(open_ids) != 8:
+        errors.append(f"heroes.json: doc 03 wants 8 classes open from the start (unlock {{}}), found {len(open_ids)}")
+    for f in fixed:
+        if f in heroes and f not in open_ids:
+            errors.append(f"heroes.json: starter_party.fixed class '{f}' is locked at the start")
+    for role in ("warrior", "support"):
+        n_open = sum(1 for hid in open_ids if heroes[hid].get("role") == role)
+        if isinstance(sp.get(role), int) and n_open < sp[role]:
+            errors.append(f"heroes.json: only {n_open} {role} classes are open at the start; starter_party.{role} wants {sp[role]}")
+
     # Owner rule (2026-11-07): one basic attack + 1-3 specials; one special magical or ailment.
     # P6-06: a boss's Veterano / Campeón variant must follow the same rules once merged.
     def merged_skills(en: dict, upto: str) -> list:

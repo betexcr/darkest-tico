@@ -17,6 +17,27 @@ Newest entry first. Every agent session ends by adding an entry here (rules: [..
 
 ---
 
+## 2026-12-17 (72) — P6-24: class unlocks
+- **Agent / branch:** Claude Code (cloud) / `betomm/blissful-dijkstra-f06pdx`
+- **Status after session:** P6-24 review (owner to check the unlock list). P6-21 / P6-22 / P6-23 / P6-25 still in-progress on art (entry 71).
+- **Changed:**
+  - `data/heroes.json`: `unlock` on every class. 8 open: the classes from before Phase 6. Cazadora, Chamán, Pistero and Sabanero open on a region clear; the Pescador on any 3 regions; Maestra, Artesano and Cafetalera on a level-1 upgrade (Plan de Formación, Tamaño de Puestos, Marimba de Planta).
+  - `scripts/domain/class_unlocks.gd` (new): rules and Spanish reasons.
+  - `scripts/autoload/game_state.gd`:
+    - new helpers `unlocked_class_ids`, `is_class_unlocked`, `locked_classes`;
+    - recruits, the random starting party and random event heroes use only open classes;
+    - `complete_mission` summary `classes_opened`; `buy_upgrade` announces arrivals.
+  - `scripts/hacienda/hacienda_hub.gd` + `scenes/hacienda/hacienda_hub.tscn`: the Terminal page is now `Col/RecruitBox` + `Col/LockedBox` (the list of classes still to come).
+  - `scripts/expedition/victory_screen.gd`: "Llega a la Terminal de Buses: …".
+  - `tools/validate_data.py`: unlock shape, references, 8 open, starter classes open.
+  - `tests/test_class_unlocks.gd` (new); docs 03, AGENTS.md §4, plan.
+- **Verified:** `validate_data.py` 0 errors; `godot --import`; `tests/run_tests.gd` 31 of 31. Screenshot of the Terminal list checked (xvfb).
+- **Not verified / risks:**
+  - The save shape is unchanged, so there is no new fixture. A town event naming a class still brings it even if locked (today they only name open classes).
+  - The bot campaigns (`playtest_campaign`) now hire only open classes; their baselines may shift a little.
+- **Decisions needed:** the unlock list itself (which 8 start, and what opens each of the rest). Story-beat unlocks wait for P6-40.
+- **Next step:** owner checks the list; then go on with the art queue in entry 71.
+
 ## 2026-12-17 (71) — P6-21 / P6-22 / P6-23 / P6-25: six new classes, face pass, portrait redo
 - **Agent / branch:** Claude Code (cloud) / `betomm/blissful-dijkstra-f06pdx`
 - **Status after session:**

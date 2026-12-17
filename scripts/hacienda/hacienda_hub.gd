@@ -67,7 +67,8 @@ var _shop_filter: String = "todo"
 @onready var _equip_title: Label = $Building/VBox/Pages/taller/EquipTitle
 @onready var _equip_row: HBoxContainer = $Building/VBox/Pages/taller/EquipRow
 @onready var _pack_grid: GridContainer = $Right/VBox/PackGrid
-@onready var _recruit_box: VBoxContainer = $Building/VBox/Pages/terminal/RecruitBox
+@onready var _recruit_box: VBoxContainer = $Building/VBox/Pages/terminal/Col/RecruitBox
+@onready var _locked_box: VBoxContainer = $Building/VBox/Pages/terminal/Col/LockedBox
 @onready var _hub_status: Label = $HubStatus
 @onready var _roster_title: Label = $Right/VBox/RosterTitle
 @onready var _roster_list: VBoxContainer = $Right/VBox/Scroll/RosterList
@@ -1089,10 +1090,31 @@ func _refresh_recruits() -> void:
 		var l := Label.new()
 		l.text = "No hay más candidatos esta semana."
 		_recruit_box.add_child(l)
-		return
 	var closed: bool = TownEventsScript.is_closed(GameState.active_event(), "terminal")
 	for i in GameState.recruit_pool.size():
 		_recruit_box.add_child(_recruit_row(i, GameState.recruit_pool[i], closed))
+	_refresh_locked_classes()
+
+
+## P6-24: the classes that don't come to the terminal yet, and what brings each one.
+func _refresh_locked_classes() -> void:
+	var v: VBoxContainer = _locked_box
+	for c in v.get_children():
+		c.queue_free()
+	var locked: Array = GameState.locked_classes()
+	if locked.is_empty():
+		return
+	v.add_child(CardScript.rule())
+	v.add_child(CardScript.section("Todavía no llegan en el bus (%d)" % locked.size()))
+	for c in locked:
+		var row := HBoxContainer.new()
+		row.add_theme_constant_override("separation", 8)
+		row.add_child(CardScript.label(str(c["name"]), 14, CardScript.GOLD, false))
+		var why := CardScript.label(str(c["reason"]), 14, CardScript.MUTED, false)
+		why.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		why.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		row.add_child(why)
+		v.add_child(row)
 
 
 func _recruit_row(i: int, h: Dictionary, closed: bool) -> Control:

@@ -299,10 +299,20 @@ theme_override_constants/v_separation = 4
 layout_mode = 2
 horizontal_scroll_mode = 0
 
-[node name="RecruitBox" type="VBoxContainer" parent="Building/VBox/Pages/terminal"]
+[node name="Col" type="VBoxContainer" parent="Building/VBox/Pages/terminal"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 10
+
+[node name="RecruitBox" type="VBoxContainer" parent="Building/VBox/Pages/terminal/Col"]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_constants/separation = 6
+
+[node name="LockedBox" type="VBoxContainer" parent="Building/VBox/Pages/terminal/Col"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 3
 
 [node name="iglesia" type="ScrollContainer" parent="Building/VBox/Pages"]
 layout_mode = 2

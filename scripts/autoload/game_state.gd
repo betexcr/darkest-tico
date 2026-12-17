@@ -5,6 +5,7 @@ extends Node
 
 
 const DataLoaderScript := preload("res://scripts/data/data_loader.gd")
+const ClassUnlocksScript := preload("res://scripts/domain/class_unlocks.gd")
 
 const ExpeditionLoaderScript := preload("res://scripts/domain/expedition_loader.gd")
 const StressSystemScript := preload("res://scripts/domain/stress_system.gd")
@@ -1118,7 +1119,7 @@ func reset_party_from_catalog(random_classes: bool = false) -> void:
 func starter_class_ids_random() -> Array:
 	var out: Array = []
 	for role in ["warrior", "support"]:
-		var pool: Array = _heroes_by_id.keys().filter(func(k): return str(_heroes_by_id[k].get("role", "")) == role)
+		var pool: Array = unlocked_class_ids().filter(func(k): return str(_heroes_by_id[k].get("role", "")) == role)
 		pool.shuffle()
 		var pick: Array = pool.slice(0, int(_starter_party.get(role, 0)))
 		# Front-most preferred position first (e.g. Médica Josefina [3, 4] behind a [2, 3, 4]).
@@ -1542,9 +1543,40 @@ func hire_cost(hero: Dictionary) -> int:
 	return int(hero.get("hire_price", 0))
 
 
+# --- Class unlocks (P6-24) ---------------------------------------------------------------
+
+## Catalog ids of the classes the Terminal de Buses offers now (data/heroes.json `unlock`).
+func unlocked_class_ids() -> Array:
+	return _heroes_by_id.keys().filter(func(k): return is_class_unlocked(str(k)))
+
+
+func is_class_unlocked(hero_id: String) -> bool:
+	return ClassUnlocksScript.is_unlocked(_heroes_by_id.get(hero_id, {}), regions_cleared, building_levels)
+
+
+## The classes still to come, in catalog order: [{id, name, reason}] (Spanish reason).
+func locked_classes() -> Array:
+	var out: Array = []
+	for k in _heroes_by_id:
+		var row: Dictionary = _heroes_by_id[k]
+		var why: String = ClassUnlocksScript.lock_reason(row, regions_cleared, building_levels, region_name, region_boss_name)
+		if why != "":
+			out.append({"id": str(k), "name": str(row.get("name", k)), "reason": why})
+	return out
+
+
+## Names of the classes that opened since `before` (a list of unlocked ids), for the reports.
+func _classes_opened_since(before: Array) -> PackedStringArray:
+	var out: PackedStringArray = PackedStringArray()
+	for k in unlocked_class_ids():
+		if not before.has(k):
+			out.append(str(_heroes_by_id[k].get("name", k)))
+	return out
+
+
 func refresh_recruits() -> void:
 	recruit_pool.clear()
-	var ids: Array = _heroes_by_id.keys()
+	var ids: Array = unlocked_class_ids()
 	for _k in recruit_pool_size():
 		if ids.is_empty():
 			break
@@ -1916,14 +1948,17 @@ func buy_upgrade(building_id: String, track_id: String) -> String:
 	var lv: int = upgrade_level(building_id, track_id) + 1
 	var extra_before: int = int(upgrade_effect(building_id, "extra_stock"))
 	var gear_before: int = int(upgrade_effect(building_id, "extra_gear_stock"))
+	var classes_before: Array = unlocked_class_ids()
 	building_levels[building_id][track_id] = lv
 	if building_id == "feria":
 		_top_up_feria(int(upgrade_effect("feria", "extra_stock")) - extra_before)
 	elif building_id == "taller":
 		_top_up_taller(int(upgrade_effect("taller", "extra_gear_stock")) - gear_before)
-	return "%s sube a nivel %d: %s (-%d Reliquias%s, -%d ₡)." % [t.get("name", track_id), lv,
+	var arrivals: PackedStringArray = _classes_opened_since(classes_before)
+	var arrive_txt: String = (" Llega a la Terminal de Buses: %s." % ", ".join(arrivals)) if not arrivals.is_empty() else ""
+	return "%s sube a nivel %d: %s (-%d Reliquias%s, -%d ₡).%s" % [t.get("name", track_id), lv,
 		BuildingUpgradesScript.effect_text(str(t.get("effect", "")), BuildingUpgradesScript.value_at(t, lv)),
-		int(c["reliquias"]), (", -%d Fragmento%s Infernal%s" % [int(c["fragmentos"]), "" if int(c["fragmentos"]) == 1 else "s", "" if int(c["fragmentos"]) == 1 else "es"]) if int(c["fragmentos"]) > 0 else "", int(c["colones"])]
+		int(c["reliquias"]), (", -%d Fragmento%s Infernal%s" % [int(c["fragmentos"]), "" if int(c["fragmentos"]) == 1 else "s", "" if int(c["fragmentos"]) == 1 else "es"]) if int(c["fragmentos"]) > 0 else "", int(c["colones"]), arrive_txt]
 
 
 ## Adds Reliquias (counted in the expedition ledger when one is running). Returns a log line.
@@ -2790,7 +2825,9 @@ func apply_objective_rewards() -> void:
 func complete_mission() -> Dictionary:
 	apply_objective_rewards()
 	# P6-01: the boss is beaten; record it and open the next regions.
+	var classes_before: Array = unlocked_class_ids()
 	var opened: PackedStringArray = record_region_clear(current_region_id, str(mission_difficulty.get("id", selected_difficulty_id)))
+	var classes_opened: PackedStringArray = _classes_opened_since(classes_before)
 	# Rumor de botija: the treasure is dug up at the end.
 	var tr = mission_event.get("treasure", null)
 	if tr is Array and tr.size() >= 2:
@@ -2834,6 +2871,7 @@ func complete_mission() -> Dictionary:
 		"ledger": mission_ledger.duplicate(true),
 		"heroes": heroes,
 		"regions_opened": opened,
+		"classes_opened": classes_opened,
 	}
 	return last_expedition_summary
 
@@ -3237,8 +3275,10 @@ func _idle_heroes() -> Array:
 	return roster.filter(func(h): return not is_in_party(h) and not h.get("dead", false))
 
 
+## A random catalog row: of `class_id` when given (a town event naming a class), else of an
+## unlocked class (P6-24).
 func _random_template(class_id: String = "") -> Dictionary:
-	var ids: Array = _heroes_by_id.keys().filter(func(k): return class_id == "" or str(_heroes_by_id[k].get("class_id", "")) == class_id)
+	var ids: Array = (_heroes_by_id.keys() if class_id != "" else unlocked_class_ids()).filter(func(k): return class_id == "" or str(_heroes_by_id[k].get("class_id", "")) == class_id)
 	return _heroes_by_id[ids[randi() % ids.size()]] if not ids.is_empty() else {}
 
 

@@ -1066,9 +1066,10 @@ Every region task includes: the generator and pools; 8–10 enemies following do
   - Portrait grids queued; sprites not started.
 
 ### P6-24 · S · Class unlocks
-- Status: `todo` · Depends: P6-20–P6-23, P6-01 · Spec: `03` "Unlock and Progression Notes"
+- Status: `review` (Claude Code, `betomm/blissful-dijkstra-f06pdx`, 2026-12-17): owner to check the unlock list · Depends: P6-20–P6-23, P6-01 · Spec: `03` "Unlock and Progression Notes"
 - 8 classes at the start; the rest unlock from region quests, building milestones and story beats; the Terminal de Buses offers only unlocked classes; the starter party stays as today.
-- Done when: [ ] unlock rules in data; [ ] Terminal respects them and says what unlocks the rest; [ ] save + fixture; [ ] tests
+- Done when: [x] unlock rules in data; [x] Terminal respects them and says what unlocks the rest; [x] save + fixture (not needed: unlocks come from the saved `regions_cleared` and `building_levels`, so the save shape is unchanged); [x] tests (`tests/test_class_unlocks.gd`)
+- Result: the list is in doc 03 "Unlock and Progression Notes". Story-beat unlocks wait for P6-40; the Pescador uses "any 3 regions" until then.
 
 ### P6-25 · M · Face and deformity pass (CPU art)
 - Status: `in-progress (Claude Code, betomm/blissful-dijkstra-f06pdx, 2026-12-05)` · Depends: P6-21 sprites · Spec: owner 2026-12-05 ("improve their faces, revise the face of all characters, portrait AND sprites, check for deformities")
