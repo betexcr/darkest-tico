@@ -1103,9 +1103,17 @@ Every region task includes: the generator and pools; 8–10 enemies following do
 - Result: doc 05 §5 "Built (P6-41)". The components come from region bosses (not random drops), on Veterano or harder, so the final arc needs harder runs.
 
 ### P6-42 · L · Final arc
-- Status: `todo` · Depends: P6-41 · Spec: `05` §3.3
+- Status: `review` (Claude Code, `betomm/blissful-dijkstra-f06pdx`, 2026-12-17; the art is queued in the art chain, handoff 76) · Depends: P6-41 · Spec: `05` §3.3
 - *Los Tres Notarios del Pacto* (multi-phase council fight), *Corazón del Portón* (arena-transforming objective boss), *Pacto del Abuelo* (final confrontation with a branching finale), and an ending screen.
-- Done when: [ ] the three fights with art; [ ] branching finale + ending; [ ] sims; [ ] tests
+- Built:
+  - **The region.** *El Portón del Pacto* (`data/regions/porton.json`, `final: true` in `regions.json`) opens with the Llave (`unlock.story: final_arc_open`) and closes once the campaign is won (`closed_by: campaign_won`). Its boss room holds the next act not yet beaten (`story.json finale.acts`, `StoryScript.region_for_act`); a run that beats an act sets `porton_<act>`, and the last act sets `finale_pending`.
+  - **The fights.** Engine pieces added to `combat_controller.gd`:
+    - `council` (the Notarios heal 20% and gain Chiva when a colleague falls);
+    - the phase arena keys `light` / `stress_party` / `shuffle_party` / `spawn`;
+    - `ends_fight` (the Corazón's death wins the fight).
+  - **The finale.** Three endings (`firmar` +₡10 000; `romper` −50% colones and the mutations end; `cerrar` needs 5 memories and also ends them). They are chosen on `scripts/expedition/ending_screen.gd`, which `main.gd` shows whenever `GameState.finale_pending()`; `GameState.choose_ending`.
+  - **Sims** (`sim_combat.gd --act N`, Lv 4 R3 Veterano / Lv 6 R4 Campeón, 300 fights): Act I 92 / 87%, Act II 84 / 78%, Act III 80 / 70% (the Ruinas boss: 99.7%). `sim_policy.gd` now always takes its best attack (before, a hero whose attacks all scored below −1, e.g. 0 damage against a 196-PV immune boss, stood still).
+- Done when: [ ] the three fights with art (fights done; portraits, backgrounds and ending pictures queued); [x] branching finale + ending; [x] sims; [x] tests (`tests/test_final_arc.gd`)
 
 ### P6-50 · M · Full meta progression
 - Status: `todo` · Depends: P6-05 · Spec: `02`, `04`

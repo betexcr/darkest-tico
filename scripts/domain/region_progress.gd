@@ -60,10 +60,17 @@ static func cleared_count(cleared: Dictionary) -> int:
 	return n
 
 
-static func is_unlocked(e: Dictionary, cleared: Dictionary) -> bool:
+## `flags` = GameState.story_flags: unlock.story needs that flag set, unlock.closed_by closes the
+## region again once its flag is set (P6-42: the Portón opens with the key and closes after the
+## ending).
+static func is_unlocked(e: Dictionary, cleared: Dictionary, flags: Dictionary = {}) -> bool:
 	var u = e.get("unlock", {})
 	if not u is Dictionary or u.is_empty():
 		return true
+	if u.has("story") and not bool(flags.get(str(u["story"]), false)):
+		return false
+	if u.has("closed_by") and bool(flags.get(str(u["closed_by"]), false)):
+		return false
 	for id in u.get("cleared", []):
 		if not is_cleared(cleared, str(id)):
 			return false
@@ -77,10 +84,15 @@ static func is_unlocked(e: Dictionary, cleared: Dictionary) -> bool:
 
 ## Why a region is still closed (Spanish, for the hub); "" when it is open.
 ## `boss_of` maps a region id to its boss's name, `name_of` to the region's name.
-static func lock_reason(e: Dictionary, cleared: Dictionary, name_of: Callable, boss_of: Callable) -> String:
-	if is_unlocked(e, cleared):
+## `story_texts` maps an unlock.story / closed_by flag to its Spanish reason (P6-42).
+static func lock_reason(e: Dictionary, cleared: Dictionary, name_of: Callable, boss_of: Callable, flags: Dictionary = {}, story_texts: Dictionary = {}) -> String:
+	if is_unlocked(e, cleared, flags):
 		return ""
 	var u: Dictionary = e.get("unlock", {})
+	if u.has("closed_by") and bool(flags.get(str(u["closed_by"]), false)):
+		return str(story_texts.get(str(u["closed_by"]), "Esta región está cerrada."))
+	if u.has("story") and not bool(flags.get(str(u["story"]), false)):
+		return str(story_texts.get(str(u["story"]), "Todavía no se puede llegar."))
 	var parts: PackedStringArray = PackedStringArray()
 	for id in u.get("cleared", []):
 		if not is_cleared(cleared, str(id)):

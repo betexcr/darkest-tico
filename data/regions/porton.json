@@ -1,0 +1,190 @@
+{
+  "region_id": "porton",
+  "name": "El Portón del Pacto",
+  "boss_name": "El Pacto del Abuelo",
+  "initial_light": 85,
+  "provisions": {
+    "short": {
+      "gallo_pinto": 12,
+      "candela_sebo": 4,
+      "sabila": 2
+    },
+    "full": {
+      "gallo_pinto": 18,
+      "candela_sebo": 6,
+      "sabila": 3
+    }
+  },
+  "light_decay_per_move": 11,
+  "objective_reward_colones": 2000,
+  "region_level": 4,
+  "hazards": [
+    {
+      "id": "nombres_en_la_pared",
+      "name": "Nombres en la pared",
+      "text": "En las paredes están escritos los nombres de la cuadrilla, con la letra del abuelo.",
+      "trigger": "move",
+      "chance_pct": 8,
+      "outcome": {
+        "stress_party": 4
+      }
+    },
+    {
+      "id": "soplo_del_porton",
+      "name": "Soplo del Portón",
+      "text": "El Portón exhala y las candelas tiemblan.",
+      "trigger": "move",
+      "chance_pct": 6,
+      "outcome": {
+        "light": -10
+      }
+    }
+  ],
+  "generator": {
+    "_doc": "Same generator as the other regions (scripts/domain/map_generator.gd). The boss room's enemies come from story.json finale.acts (the next act not yet beaten; GameState.start_mission), not from boss_enemy_id.",
+    "rooms": [
+      9,
+      12
+    ],
+    "min_boss_distance": 5,
+    "extra_links": 1,
+    "branch_newest_chance": 0.6,
+    "max_exits": 3,
+    "camps": 1,
+    "elites": 1,
+    "min_combat": 3,
+    "weights": {
+      "combat": 45,
+      "trap": 15,
+      "curio": 25,
+      "empty": 15
+    },
+    "enemy_pool": [
+      "custodio_del_porton",
+      "guardian_de_obsidiana",
+      "cofrade_del_porton",
+      "vigia_porton",
+      "monaguillo_porton",
+      "rezadora_del_porton",
+      "sacerdote_de_la_lava",
+      "diablillo_del_crater"
+    ],
+    "elite_pool": [
+      "santo_poseido",
+      "coloso_de_basalto",
+      "boticario_del_azufre"
+    ],
+    "boss_enemy_id": "pacto_del_abuelo",
+    "boss_escort": [],
+    "reward_colones": [
+      650,
+      850
+    ],
+    "elite_reward_colones": [
+      1000,
+      1200
+    ],
+    "boss_reward_colones": 2000,
+    "squad_template_pct": 50,
+    "squads": [
+      [
+        "custodio_del_porton",
+        "vigia_porton",
+        "monaguillo_porton"
+      ],
+      [
+        "custodio_del_porton",
+        "cofrade_del_porton",
+        "rezadora_del_porton"
+      ],
+      [
+        "guardian_de_obsidiana",
+        "cofrade_del_porton",
+        "sacerdote_de_la_lava"
+      ],
+      [
+        "custodio_del_porton",
+        "custodio_del_porton",
+        "monaguillo_porton"
+      ]
+    ],
+    "squad_size": [
+      2,
+      3
+    ],
+    "labels": {
+      "safe": [
+        "Escalera de la bodega"
+      ],
+      "combat": [
+        "Antesala del Portón",
+        "Pasillo de los nombres",
+        "Cripta del cabildo",
+        "Bóveda de las firmas",
+        "Sala de espera",
+        "Galería de retratos"
+      ],
+      "elite": [
+        "Capilla del culto",
+        "Cámara del sello"
+      ],
+      "trap": [
+        "Pasillo que se repite",
+        "Reja vieja",
+        "Piso de lápidas"
+      ],
+      "curio": [
+        "Altar del Portón",
+        "Archivo",
+        "Nicho",
+        "Retrato"
+      ],
+      "camp": [
+        "Fogata bajo la bodega"
+      ],
+      "empty": [
+        "Pasillo de piedra",
+        "Escalinata",
+        "Bóveda vacía"
+      ],
+      "boss": [
+        "El otro lado del Portón"
+      ]
+    },
+    "curios": [
+      "altar_del_porton",
+      "bandera_del_culto",
+      "cruz_de_ceniza",
+      "surco_ritual",
+      "libreta_de_deudas",
+      "retrato_del_abuelo",
+      "vision_del_abuelo",
+      "caja_abuelo",
+      "archivo_del_cabildo",
+      "confesionario",
+      "relicario_poseido",
+      "procesion_de_animas",
+      "grieta_que_susurra",
+      "altar_roto",
+      "piedra_que_late",
+      "altar_de_obsidiana",
+      "nicho_de_ceniza",
+      "huesos_en_la_ceniza",
+      "reloj_de_la_torre",
+      "campana_rajada",
+      "ropero_del_luto",
+      "fotografia_del_pueblo",
+      "caminante_perdido",
+      "tumbas_de_cosecha"
+    ],
+    "traps": [
+      "trampa_del_culto",
+      "reja_que_se_cierra",
+      "susurros_del_atrio",
+      "calle_que_se_repite",
+      "corriente_negra",
+      "piso_de_la_nave",
+      "vigas_inestables"
+    ]
+  }
+}

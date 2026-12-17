@@ -5,6 +5,7 @@ extends Control
 const HaciendaHubScene := preload("res://scenes/hacienda/hacienda_hub.tscn")
 const ExpeditionScreenScene := preload("res://scenes/expedition/expedition_screen.tscn")
 const VictoryScreenScript := preload("res://scripts/expedition/victory_screen.gd")
+const EndingScreenScript := preload("res://scripts/expedition/ending_screen.gd")
 
 
 func _ready() -> void:
@@ -19,6 +20,12 @@ func _clear() -> void:
 
 func _open_hub() -> void:
 	await _clear()
+	# P6-42: after the last act of the Portón the heir chooses an ending before anything else.
+	if GameState.finale_pending():
+		var ending := EndingScreenScript.new()
+		ending.finished.connect(_open_hub, CONNECT_ONE_SHOT)
+		add_child(ending)
+		return
 	var hub := HaciendaHubScene.instantiate() as Control
 	hub.start_mission_requested.connect(_on_start_expedition, CONNECT_ONE_SHOT)
 	add_child(hub)

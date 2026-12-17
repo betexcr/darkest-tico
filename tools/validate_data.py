@@ -376,7 +376,8 @@ def main() -> int:
                 errors.append(f"{where} requires: unknown condition '{k}' (or not a number)")
     # P6-30: one town event per region boss, drawn only after that region is cleared.
     boss_events = {ev.get("requires", {}).get("cleared") for ev in te_raw.get("events", []) if isinstance(ev.get("requires"), dict)}
-    for rid in sorted(region_ids - boss_events):
+    final_regions = {r.get("id") for r in (load(DATA / "regions.json") or {}).get("regions", []) if r.get("final")}
+    for rid in sorted(region_ids - boss_events - final_regions):
         errors.append(f"town_events.json: region '{rid}' has no event with requires.cleared (P6-30: one per region boss)")
     if not 0 <= int(te_raw.get("chance_pct", -1)) <= 100:
         errors.append("town_events.json: chance_pct must be 0-100")
@@ -792,14 +793,35 @@ def main() -> int:
             if not isinstance(ph, dict) or not isinstance(ph.get("at_hp_pct"), int) or not 1 <= ph["at_hp_pct"] <= 99:
                 errors.append(f"{where} phases need at_hp_pct 1-99")
                 continue
-            if set(ph) - {"at_hp_pct", "text", "self_applies", "prot", "clones"}:
-                errors.append(f"{where} phase has unknown keys {sorted(set(ph) - {'at_hp_pct', 'text', 'self_applies', 'prot', 'clones'})}")
+            phase_keys = {"at_hp_pct", "text", "self_applies", "prot", "clones", "light", "shuffle_party", "stress_party", "spawn"}
+            if set(ph) - phase_keys:
+                errors.append(f"{where} phase has unknown keys {sorted(set(ph) - phase_keys)}")
+            # P6-42: phases that change the arena (Luz, the party's order, stress) or call more enemies.
+            if "light" in ph and not (isinstance(ph["light"], int) and ph["light"] != 0):
+                errors.append(f"{where} phase light must be a non-zero whole number (Luz change)")
+            if "shuffle_party" in ph and ph["shuffle_party"] is not True:
+                errors.append(f"{where} phase shuffle_party must be true when present")
+            if "stress_party" in ph and not (isinstance(ph["stress_party"], int) and ph["stress_party"] > 0):
+                errors.append(f"{where} phase stress_party must be a whole number > 0")
+            if "spawn" in ph and not (isinstance(ph["spawn"], list) and 1 <= len(ph["spawn"]) <= 3 and all(x in enemies for x in ph["spawn"])):
+                errors.append(f"{where} phase spawn must list 1-3 known enemy ids")
             check_applies(f"{where} phase", ph.get("self_applies"))
             cl = ph.get("clones")
             if cl is not None and not (isinstance(cl, dict) and isinstance(cl.get("count"), int) and 1 <= cl["count"] <= 3
                                        and isinstance(cl.get("hp_pct"), int) and 1 <= cl["hp_pct"] <= 100
                                        and isinstance(cl.get("stress_on_hit", 0), int) and cl.get("stress_on_hit", 0) >= 0):
                 errors.append(f"{where} phase clones need count 1-3, hp_pct 1-100, stress_on_hit >= 0")
+        # P6-42 final arc: a council (members react when one of them dies) and an objective enemy.
+        co = en.get("council")
+        if co is not None:
+            if not (isinstance(co, dict) and co.get("id") and co.get("text") and isinstance(co.get("heal_pct", 0), int) and 0 <= co.get("heal_pct", 0) <= 100):
+                errors.append(f"{where} council needs id, text and heal_pct 0-100")
+            else:
+                check_applies(f"{where} council", co.get("self_applies"))
+                if sum(1 for o in enemies.values() if (o.get("council") or {}).get("id") == co["id"]) < 2:
+                    errors.append(f"{where} council '{co['id']}' has no other member")
+        if "ends_fight" in en and en["ends_fight"] is not True:
+            errors.append(f"{where} ends_fight must be true when present")
         if "pack" in en and not (isinstance(en["pack"], int) and 2 <= en["pack"] <= 4):
             errors.append(f"{where} pack must be 2-4")
         if "on_hit_light" in en and not (isinstance(en["on_hit_light"], int) and en["on_hit_light"] < 0):
@@ -1400,6 +1422,8 @@ def check_region_list(errors: list) -> None:
     files = {rp.stem for rp in (DATA / "regions").glob("*.json")}
     for rp in sorted(files - set(ids)):
         errors.append(f"regions.json: data/regions/{rp}.json is not listed")
+    if sum(1 for r in rows if r.get("final")) > 1:
+        errors.append("regions.json: only one region can be final (P6-42)")
     if rows and rows[0].get("unlock"):
         errors.append("regions.json: the first region must be open from the start (unlock {})")
     for r in rows:
@@ -1412,14 +1436,18 @@ def check_region_list(errors: list) -> None:
         if reg.get("region_id") != rid:
             errors.append(f"regions.json: '{rid}' file has region_id '{reg.get('region_id')}'")
         u = r.get("unlock", {})
-        if not isinstance(u, dict) or set(u) - {"cleared", "cleared_any", "cleared_count"}:
-            errors.append(f"regions.json: '{rid}' unlock must use cleared / cleared_any / cleared_count")
+        if not isinstance(u, dict) or set(u) - {"cleared", "cleared_any", "cleared_count", "story", "closed_by"}:
+            errors.append(f"regions.json: '{rid}' unlock must use cleared / cleared_any / cleared_count / story / closed_by")
+        elif any(k in u and not (isinstance(u[k], str) and u[k]) for k in ("story", "closed_by")):
+            errors.append(f"regions.json: '{rid}' unlock story / closed_by must name a story flag")
         else:
             for other in list(u.get("cleared", [])) + list(u.get("cleared_any", [])):
                 if other not in ids or other == rid:
                     errors.append(f"regions.json: '{rid}' unlock names unknown region '{other}'")
             if not isinstance(u.get("cleared_count", 0), int) or u.get("cleared_count", 0) < 0:
                 errors.append(f"regions.json: '{rid}' cleared_count must be a whole number >= 0")
+        if "final" in r and r["final"] is not True:
+            errors.append(f"regions.json: '{rid}' final must be true when present")
         if "wip" in r and not isinstance(r["wip"], bool):
             errors.append(f"regions.json: '{rid}' wip must be true/false")
         if not reg.get("name") or not reg.get("boss_name"):
@@ -1448,7 +1476,10 @@ def check_story(errors: list) -> None:
     if st is None:
         errors.append("story.json: missing")
         return
-    reg_ids = [r.get("id") for r in (load(DATA / "regions.json") or {}).get("regions", [])]
+    reg_rows_all = (load(DATA / "regions.json") or {}).get("regions", [])
+    # The final-arc region (P6-42) is not a regular clear: no memory, mutation or component.
+    reg_ids = [r.get("id") for r in reg_rows_all if not r.get("final")]
+    final_ids = [r.get("id") for r in reg_rows_all if r.get("final")]
     pro = st.get("prologue") or {}
     if not (pro.get("id") and pro.get("title") and pro.get("text")):
         errors.append("story.json: prologue needs id, title and text")
@@ -1493,6 +1524,44 @@ def check_story(errors: list) -> None:
                 mods = r.get("mods") or {}
                 if not isinstance(mods, dict) or not mods or set(mods) - STORY_MOD_KEYS or any(not isinstance(v, int) or v == 0 for v in mods.values()):
                     errors.append(f"story.json: mutation '{r.get('id')}' mods must be non-zero whole numbers among {sorted(STORY_MOD_KEYS)}")
+    # P6-42: the final arc: acts with known bosses in the final region, endings with text.
+    fi = st.get("finale")
+    if final_ids or fi:
+        fi = fi or {}
+        if fi.get("region") not in final_ids:
+            errors.append(f"story.json: finale.region must be the region marked final in regions.json ({final_ids})")
+        enemies = (load(DATA / "enemies.json") or {}).get("enemies", {})
+        acts = fi.get("acts") or []
+        if not acts or len({a.get("id") for a in acts}) != len(acts):
+            errors.append("story.json: finale needs acts with different ids")
+        for a in acts:
+            for k in ("id", "title", "boss_name", "boss_label", "intro", "after"):
+                if not a.get(k):
+                    errors.append(f"story.json: act '{a.get('id')}' needs {k}")
+            for eid in [a.get("boss_enemy_id")] + list(a.get("boss_escort", [])):
+                if eid not in enemies:
+                    errors.append(f"story.json: act '{a.get('id')}' names unknown enemy '{eid}'")
+        ends = fi.get("endings") or []
+        if len(ends) < 2 or len({e.get("id") for e in ends}) != len(ends):
+            errors.append("story.json: finale needs at least 2 endings with different ids (a branching finale)")
+        if ends and all(e.get("requires") for e in ends):
+            errors.append("story.json: at least one ending must need nothing")
+        for e in ends:
+            for k in ("id", "choice", "title", "text"):
+                if not e.get(k):
+                    errors.append(f"story.json: ending '{e.get('id')}' needs {k}")
+            if set(e) - {"id", "choice", "title", "text", "requires", "hint", "colones", "colones_pct", "end_mutations"}:
+                errors.append(f"story.json: ending '{e.get('id')}' has unknown keys {sorted(set(e) - {'id', 'choice', 'title', 'text', 'requires', 'hint', 'colones', 'colones_pct', 'end_mutations'})}")
+            rq = e.get("requires")
+            if rq is not None:
+                if not isinstance(rq, dict) or set(rq) != {"memories"} or not isinstance(rq["memories"], int) or not 1 <= rq["memories"] <= len(st.get("fragments") or []):
+                    errors.append(f"story.json: ending '{e.get('id')}' requires must be {{memories: 1..{len(st.get('fragments') or [])}}}")
+                if not e.get("hint"):
+                    errors.append(f"story.json: ending '{e.get('id')}' with requires needs a hint")
+            if not isinstance(e.get("colones", 0), int) or not isinstance(e.get("colones_pct", 0), int) or not -100 <= e.get("colones_pct", 0) <= 100:
+                errors.append(f"story.json: ending '{e.get('id')}' colones must be a whole number, colones_pct -100..100")
+        if not fi.get("epilogue_title") or not fi.get("sealed_text"):
+            errors.append("story.json: finale needs epilogue_title and sealed_text")
 
 
 def check_sfx(errors: list) -> None:

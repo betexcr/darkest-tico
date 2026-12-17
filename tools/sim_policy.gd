@@ -75,7 +75,7 @@ func act(hero: Dictionary) -> void:
 		return
 	var best: Dictionary = {}
 	var best_t: Dictionary = {}
-	var best_score: float = -1.0
+	var best_score: float = -INF  # an attack that does nothing still beats standing around
 	for sk in usable:
 		if str(sk.get("kind", "")) != "attack":
 			continue

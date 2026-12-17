@@ -17,6 +17,61 @@ Newest entry first. Every agent session ends by adding an entry here (rules: [..
 
 ---
 
+## 2026-12-17 (76) — P6-42: final arc (El Portón del Pacto, three acts, branching finale)
+- **Agent / branch:** Claude Code (cloud) / `betomm/blissful-dijkstra-f06pdx`
+- **Status after session:** P6-42 review (art queued). P6-30 done (owner: "Events look good"). P6-21 / 22 / 23 / 25 still on art.
+- **Changed:**
+  - `data/enemies.json`: 6 enemies:
+    - the three Notarios (`council`);
+    - the Custodio del Portón;
+    - El Corazón del Portón (size 2, `ends_fight`, summons, arena phases);
+    - El Pacto del Abuelo (size 2, cycle, clone).
+  - `data/story.json` `finale`: 3 acts, 3 endings, epilogue.
+  - `data/regions.json` + `data/regions/porton.json`: the final region (`final: true`, `unlock.story` / `closed_by`).
+  - `scripts/domain/story.gd`: acts, endings, `region_for_act`; the mutations end with `pact_ended`.
+  - `scripts/domain/region_progress.gd`: `story` / `closed_by` unlocks.
+  - `scripts/autoload/game_state.gd`:
+    - act and finale flags in `record_region_clear`;
+    - `start_mission` applies the act;
+    - `choose_ending`, `available_endings`, `finale_pending`, `campaign_won`.
+  - `scripts/combat/combat_controller.gd`: council reactions, phase `light` / `stress_party` / `shuffle_party` / `spawn`, `ends_fight`.
+  - `scripts/expedition/ending_screen.gd` (new): the finale choice and the ending page. `main.gd` opens it.
+  - `victory_screen.gd` and `hacienda_hub.gd`: act lines.
+  - `tools/validate_data.py`: council, ends_fight, arena phase keys, final region, finale checks.
+  - `tools/sim_combat.gd`: `--act N`.
+  - `tools/sim_policy.gd`: the best attack is always taken (the −1 floor left heroes idle against an immune boss).
+  - `tools/art_manifest.json`: 6 enemy portraits, 2 Portón backgrounds, 3 ending pictures (not generated yet).
+  - Docs: doc 05 §3.3 and AGENTS.md §4 / §6.
+  - `tests/test_final_arc.gd` (new).
+- **Verified:**
+  - `validate_data.py` 0 errors, 11 warnings (the 11 queued pictures).
+  - `tests/run_tests.gd` 34 of 34.
+  - Sims (300 fights per row, `--gear`):
+
+    | Fight | Veterano Lv4 R3 | Campeón Lv6 R4 |
+    |---|---:|---:|
+    | Act I | 92% | 87% |
+    | Act II | 84% | 78% |
+    | Act III | 80% | 70% |
+
+    The Ruinas boss is unchanged after the policy fix (99.7%).
+- **Not verified / risks:**
+  - The ending screen has not been screenshotted.
+  - The sim's `--gear` gives every hero the same oscuridad weapon (the dearest one), so bosses that resist oscuridad read harder than they will for a mixed party.
+  - `porton.json` has no `background` / `combat_background` yet. Add them once `bg_porton_*` are picked.
+- **Art chain:** `$S/chain.py`, log `$S/chain.log`. Restart it with `nohup setsid python3 $S/chain.py &`. In order:
+  1. the face pass for the remaining heroes;
+  2. the P6-21 sprites redone without the bike, then the P6-22 / 23 sprites, each followed by its face pass;
+  3. the P6-30 retry grids (`$S/p630/por`);
+  4. the P6-42 grids (`$S/p642/por`, 4 seeds each).
+- **Decisions needed:**
+  - Are the final-arc texts and the three endings OK?
+    - *Firmar*: +₡10 000, the pact goes on.
+    - *Romper*: half the colones, the mutations end.
+    - *Cerrar*: needs all 5 memories.
+  - Is Act III at 70% on Campeón the right weight for the last fight?
+- **Next step:** commit face-passed sprites as they land. When `$S/p642/por` has the grids, pick a seed per entry and install it with its metadata (`assets/enemies/`, `assets/ui_bg/`). Add `"background": "res://assets/ui_bg/porton_bg.png"` and `"combat_background"` to `data/regions/porton.json`, then screenshot the ending screen. Then P6-50 (full meta progression, `data/upgrades.json`).
+
 ## 2026-12-17 (75) — P6-30: events (counts, five boss town events); P6-23 portraits
 - **Agent / branch:** Claude Code (cloud) / `betomm/blissful-dijkstra-f06pdx`
 - **Status after session:** P6-30 review. P6-23 in progress (portraits are in, the sprites are queued). P6-21 / 22 / 25 are still waiting on art.

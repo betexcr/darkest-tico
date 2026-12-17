@@ -146,5 +146,77 @@
       "family": "infernales",
       "mods": {"prot": 10}
     }
-  ]
+  ],
+  "finale": {
+    "_doc": "P6-42 (doc 05 §3.3): the final arc is the region `region` (data/regions.json, unlock story final_arc_open). Each expedition there ends at the boss of the next act; beating it sets story_flags porton_<act id>. After the last act the heir chooses an ending (GameState.choose_ending; story_flags ending_<id>, campaign_won). An ending may need every memory found (requires.memories) and may end the mutations (end_mutations) or change the hacienda's colones (colones, colones_pct).",
+    "region": "porton",
+    "acts": [
+      {
+        "id": "acto_notarios",
+        "title": "Acto I: Los Tres Notarios del Pacto",
+        "boss_enemy_id": "notario_de_la_tinta",
+        "boss_escort": [
+          "notario_del_sello",
+          "notario_de_la_firma"
+        ],
+        "boss_name": "Los Tres Notarios",
+        "boss_label": "Despacho de los notarios",
+        "intro": "Del otro lado del Portón hay una oficina. Tres escritorios, tres lámparas, un archivo que llega hasta donde no alumbra la candela. Los notarios levantan la vista al mismo tiempo: los estaban esperando.",
+        "after": "Los notarios caen sobre sus escritorios y el archivo se queda sin quién lo cuide. Al fondo, detrás de los papeles, algo late."
+      },
+      {
+        "id": "acto_corazon",
+        "title": "Acto II: El Corazón del Portón",
+        "boss_enemy_id": "corazon_del_porton",
+        "boss_escort": [
+          "custodio_del_porton",
+          "custodio_del_porton"
+        ],
+        "boss_name": "El Corazón del Portón",
+        "boss_label": "Cámara del Corazón",
+        "intro": "El Portón no es una puerta: es un cuerpo. Las paredes laten, el piso respira y en el centro de la cámara un corazón del tamaño de una carreta bombea ceniza. Los custodios no dejan acercarse.",
+        "after": "El Corazón se detiene y el Portón se queda quieto por primera vez en sesenta años. En el silencio se oye una voz conocida que lo llama por su nombre."
+      },
+      {
+        "id": "acto_pacto",
+        "title": "Acto III: El Pacto del Abuelo",
+        "boss_enemy_id": "pacto_del_abuelo",
+        "boss_escort": [],
+        "boss_name": "El Pacto del Abuelo",
+        "boss_label": "El otro lado del Portón",
+        "intro": "Al final del Portón está el trato mismo, con la cara del abuelo y su sombrero de domingo. «Diay, mijo», le dice, «¿vino a pagar o a firmar?».",
+        "after": "El Pacto se deshace en papel quemado. Sobre la mesa queda el contrato, abierto en la última página, con un espacio en blanco donde va una firma."
+      }
+    ],
+    "endings": [
+      {
+        "id": "firmar",
+        "choice": "Firmar en lugar del abuelo",
+        "title": "La firma nueva",
+        "text": "Toma la pluma. La tinta está tibia. Los notarios que quedan sellan, timbran y archivan, y el Portón se cierra con un suspiro de alivio que no es suyo. La hacienda va a prosperar como nunca: buenas cosechas, bodegas secas, peones que no preguntan. Y algún día alguien de su sangre va a encontrar una carta suya en la bodega, pidiéndole perdón.",
+        "colones": 10000
+      },
+      {
+        "id": "romper",
+        "choice": "Romper el contrato",
+        "title": "Lo que cuesta no deber",
+        "text": "Rompe el contrato en cuatro pedazos y los echa al fogón. Esta vez la ceniza no se vuelve a juntar. Con el Portón se va todo lo que el abuelo ganó por él: las bodegas se mojan, la cosecha viene flaca y las deudas de la hacienda son de verdad. Pero en la región ya nadie lleva las cuentas de los espantos, y los espantos, sin cuentas, se van yendo.",
+        "end_mutations": true,
+        "colones_pct": -50
+      },
+      {
+        "id": "cerrar",
+        "choice": "Cerrar el Portón con el mismo trato",
+        "title": "La llave con dientes",
+        "requires": {
+          "memories": 5
+        },
+        "hint": "Hace falta haber encontrado las cinco libretas del abuelo.",
+        "text": "Se acuerda de lo que dijo el herrero: una puerta así se cierra con el mismo trato que la abrió. Pone la llave sin dientes en la cerradura y lee en voz alta, una por una, las cinco libretas del abuelo: lo que pidió, lo que le cobraron, lo que nunca preguntó. Con cada página los notarios tachan una línea de la lista. Cuando termina, la lista está en blanco y la llave tiene dientes. El Portón se cierra solo. Nadie firma nada.",
+        "end_mutations": true
+      }
+    ],
+    "epilogue_title": "Fin de la herencia",
+    "sealed_text": "El Portón quedó cerrado. Lo que había del otro lado ya no espera a nadie."
+  }
 }

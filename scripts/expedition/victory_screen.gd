@@ -72,6 +72,13 @@ func _ready() -> void:
 		col.add_child(_label("Las tres piezas encajan: la Llave del Portón está completa.", 16, GOLD, true))
 	if bool(summary.get("final_arc_opened", false)):
 		col.add_child(_label("El Portón espera debajo de la bodega.", 18, GOLD, true))
+	# P6-42: an act of the final arc.
+	if str(summary.get("act", "")) != "":
+		col.add_child(_label("%s: superado." % summary["act"], 18, GOLD, true))
+		var after := _label(str(summary.get("act_after", "")), 15, DIM, true)
+		after.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		after.custom_minimum_size = Vector2(680, 0)
+		col.add_child(after)
 	var mut = summary.get("mutation", {})
 	if mut is Dictionary and not mut.is_empty():
 		col.add_child(_label("Mutación en las regiones ya limpiadas: %s. %s" % [mut.get("name", ""), mut.get("text", "")], 14, DIM, true))

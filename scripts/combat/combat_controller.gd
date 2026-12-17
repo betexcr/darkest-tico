@@ -7,6 +7,7 @@ extends Node
 const COLOR_MISS := Color(0.85, 0.85, 0.85)
 const COLOR_CRIT := Color(1.0, 0.82, 0.3)
 const COLOR_MOVE := Color(0.55, 0.75, 0.9)
+const COLOR_HEAL := Color(0.45, 1.0, 0.5)
 const CombatResolverScript := preload("res://scripts/domain/combat_resolver.gd")
 const StressSystemScript := preload("res://scripts/domain/stress_system.gd")
 const ItemEffectsScript := preload("res://scripts/domain/item_effects.gd")
@@ -155,16 +156,7 @@ func start(p_party: Array, p_enemies: Array, p_hero_units: Array, p_enemy_units:
 		_log("%s: %s" % [hz.get("name", "?"), hz.get("text", "")], "dd8844")
 		if hz.get("outcome", null) is Dictionary:
 			_log_all(GameState.apply_event_outcome(hz["outcome"]))
-			# A shuffle reorders the party: keep each stage unit next to its hero.
-			var by_hero: Array = []
-			for h in party:
-				for u in hero_units:
-					if u != null and is_same(u.data, h):
-						by_hero.append(u)
-			if by_hero.size() == hero_units.size():
-				for k in by_hero.size():
-					hero_units[k] = by_hero[k]  # in place: the expedition screen shares this array
-			_sync_rows()
+			_resync_hero_units()
 		for e in enemies:
 			for ap in _applies_list(hz.get("enemy_applies", null)):
 				_try_apply(e, ap, false, "  ")
@@ -517,6 +509,7 @@ func _check_end() -> bool:
 	if _ended:
 		return true
 	_dispel_lone_illusions()
+	_objective_fallen()
 	if current_target().is_empty():
 		_finish(true)
 		return true
@@ -831,10 +824,33 @@ func _apply_damage_to_enemy(enemy: Dictionary, dmg: int) -> void:
 			GameState.colones += stolen
 			enemy["stolen"] = 0
 			_log("%s suelta los %d colones que se había robado." % [enemy.get("name", "?"), stolen], "ddbb55")
+		_council_react(enemy)
 	elif int(enemy["hp"]) <= 0:
 		enemy["hp"] = 0
 	if not bool(enemy.get("dead", false)):
 		_check_phases(enemy)
+
+
+## P6-42 (Los Tres Notarios): when a council member dies, every living member of the same
+## council heals heal_pct % of its PV and applies its council self_applies.
+func _council_react(fallen: Dictionary) -> void:
+	var cid: String = str((fallen.get("council", {}) as Dictionary).get("id", "")) if fallen.get("council", null) is Dictionary else ""
+	if cid == "" or bool(fallen.get("illusion", false)):
+		return
+	for e in FormationScript.living(enemies):
+		var co = e.get("council", null)
+		if not co is Dictionary or str(co.get("id", "")) != cid or bool(e.get("illusion", false)):
+			continue
+		_log(str(co.get("text", "")), "dd8844")
+		var heal: int = int(round(int(e.get("hp_max", 1)) * float(co.get("heal_pct", 0)) / 100.0))
+		if heal > 0:
+			e["hp"] = mini(int(e.get("hp_max", 1)), int(e.get("hp", 0)) + heal)
+			var u = _unit_for_enemy(e)
+			if u != null:
+				u.float_text("+%d" % heal, COLOR_HEAL)
+		for ap in _applies_list(co.get("self_applies", null)):
+			_try_apply(e, ap, false, "  ")
+	_refresh_units()
 
 
 # --- Phases and mirror images (P6-03, doc 05 §2-3) ------------------------------------
@@ -867,6 +883,21 @@ func _check_phases(enemy: Dictionary) -> void:
 				_log("  %s pierde %d%% de protección." % [enemy.get("name", "?"), before - int(enemy["prot"])], "dd8844")
 		if ph.get("clones", null) is Dictionary:
 			_spawn_clones(enemy, ph["clones"])
+		# P6-42: phases that change the arena (El Corazón del Portón): Luz, stress, a shuffled
+		# party, and more enemies at once.
+		var arena: Dictionary = {}
+		for key in ["light", "stress_party", "shuffle_party"]:
+			if ph.has(key):
+				arena[key] = ph[key]
+		if not arena.is_empty():
+			_log_all(GameState.apply_event_outcome(arena))
+			if arena.has("shuffle_party"):
+				_resync_hero_units()
+				_refresh_markers()
+		for sid in ph.get("spawn", []):
+			var ne: Dictionary = spawn_enemy(str(sid))
+			if not ne.is_empty():
+				_log("  Llega %s." % ne.get("name", "?"), "dd8866")
 
 
 ## Mirror images of `enemy`: its basic attack only, `hp_pct` % of its PV; no drops, no phases; a hero who
@@ -876,7 +907,7 @@ func _spawn_clones(enemy: Dictionary, spec: Dictionary) -> void:
 		if not enemy_spawner.is_valid() or FormationScript.slots_used(enemies) + FormationScript.size_of(enemy) > 4:
 			break
 		var c: Dictionary = enemy.duplicate(true)
-		for key in ["phases", "_phases_done", "summon", "cycle", "reinforce", "flee_after", "statuses", "grudge_uid", "grudge_stacks"]:
+		for key in ["phases", "_phases_done", "summon", "cycle", "reinforce", "flee_after", "statuses", "grudge_uid", "grudge_stacks", "council", "ends_fight"]:
 			c.erase(key)
 		# An image only copies the basic attack: the real one keeps its special tricks.
 		c["skills"] = (c.get("skills", []) as Array).filter(func(sk): return bool(sk.get("basic", false)))
@@ -888,6 +919,30 @@ func _spawn_clones(enemy: Dictionary, spec: Dictionary) -> void:
 		c["uid"] = -1 - enemies.size()
 		_add_enemy(c)
 		_log("  Aparece %s." % c["name"], "aa88cc")
+
+
+## P6-42: an `ends_fight` enemy (El Corazón del Portón) is the fight's objective: once it dies,
+## the rest of its side gives up and the fight is won.
+func _objective_fallen() -> void:
+	var fallen: Array = enemies.filter(func(e): return bool(e.get("ends_fight", false)) and bool(e.get("dead", false)) and not bool(e.get("fled", false)))
+	if fallen.is_empty():
+		return
+	var rest: Array = FormationScript.living(enemies)
+	if rest.is_empty():
+		return
+	for e in rest:
+		e["dead"] = true
+		e["fled"] = true
+		e["hp"] = maxi(int(e.get("hp", 0)), 1)
+	_log("Sin %s, los demás se deshacen en ceniza." % _lower_article(str(fallen[0].get("name", "?"))), "dd8866")
+	_refresh_units()
+
+
+static func _lower_article(name: String) -> String:
+	for art in ["El ", "La ", "Los ", "Las "]:
+		if name.begins_with(art):
+			return art.to_lower() + name.substr(art.length())
+	return name
 
 
 ## Mirror images with no real enemy left fade away (the fight is won).
@@ -1430,6 +1485,20 @@ func _force_move(unit: Dictionary, skill: Dictionary) -> void:
 	_refresh_units()
 	_refresh_markers()
 	await _pause(0.25)
+
+
+## A shuffle of `party` from outside the formation code (hazards, P6-42 phases): keep each
+## stage unit next to its hero.
+func _resync_hero_units() -> void:
+	var by_hero: Array = []
+	for h in party:
+		for u in hero_units:
+			if u != null and is_same(u.data, h):
+				by_hero.append(u)
+	if by_hero.size() == hero_units.size():
+		for k in by_hero.size():
+			hero_units[k] = by_hero[k]  # in place: the expedition screen shares this array
+	_sync_rows()
 
 
 ## Put `side` (and its index-aligned units) in `new_order`, then sync the stage row.

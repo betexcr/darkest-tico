@@ -20,6 +20,9 @@ extends SceneTree
 ##   --set PATH=VALUE    Balance override, repeatable (e.g. --set combat.hit_base=0.8)
 ##   --chain N           expedition mode: N normal fights, then the elite, then the boss, with
 ##                       nothing healed in between (see _run_chains)
+##   --act N             the final-arc region (P6-42, --region res://data/regions/porton.json):
+##                       its boss room holds act N's boss (1 Los Tres Notarios, 2 El Corazón
+##                       del Portón, 3 El Pacto del Abuelo; default 1)
 ##   --light N           play every fight at this Luz (default: the region's starting Luz)
 ##   --log               print the combat log of the first fight of each room kind / chain
 ##   --log-long N        print the combat log of the first fight that passes N rounds
@@ -59,7 +62,7 @@ var _light0: int = 0
 var _rng := RandomNumberGenerator.new()
 var _opts := {"runs": 10000, "node": "all", "policy": "smart", "seed": 1, "chain": 0,
 	"region": "res://data/regions/sotanos.json", "difficulty": "aprendiz", "light": -1, "set": [], "log": false, "log-long": 0, "party": [],
-	"level": 0, "ranks": 1, "gear": false, "no-retreat": false, "bring": []}
+	"level": 0, "ranks": 1, "gear": false, "no-retreat": false, "bring": [], "act": 1}
 var _log_on: bool = false
 ## --log-long: the current fight's log, printed once if the fight runs long.
 var _buffer: PackedStringArray = PackedStringArray()
@@ -163,6 +166,11 @@ func _run() -> void:
 		_gs.recompute_stats(h)
 		h["hp"] = int(h["hp_max"])
 	_gs.selected_difficulty_id = str(_opts["difficulty"])
+	# P6-42: acts before --act count as beaten, so the Portón's boss room holds that act's boss.
+	_gs.story_flags = {}
+	var acts: Array = _gs.StoryScript.acts()
+	for k in mini(int(_opts["act"]) - 1, acts.size()):
+		_gs.story_flags[_gs.StoryScript.act_flag(str(acts[k].get("id", "")))] = true
 	if not _gs.start_mission(str(_opts["region"])):
 		push_error("sim_combat: could not start a mission in %s" % _opts["region"])
 		quit(1)
@@ -285,7 +293,7 @@ func _parse_args() -> void:
 				_opts["gear"] = true
 			"--no-retreat":
 				_opts["no-retreat"] = true
-			"--runs", "--seed", "--chain", "--light", "--log-long", "--level", "--ranks":
+			"--runs", "--seed", "--chain", "--light", "--log-long", "--level", "--ranks", "--act":
 				_opts[flag.trim_prefix("--")] = int(val)
 				k += 1
 			"--node", "--policy", "--region", "--difficulty":

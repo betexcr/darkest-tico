@@ -179,7 +179,8 @@ func _build_region_picker() -> void:
 		var danger: PackedStringArray = GameState.RegionHazardsScript.describe(GameState.ExpeditionLoaderScript.load_region(str(r["path"])))
 		_region_option.set_item_tooltip(i, str(r["name"]) + "\n" + (str(r["reason"]) if not bool(r["unlocked"]) else
 			"Abierta. Nivel de región +%d sobre la dificultad elegida." % rl)
-			+ ("\nPeligros: " + " ".join(danger) if not danger.is_empty() else ""))
+			+ ("\nPeligros: " + " ".join(danger) if not danger.is_empty() else "")
+			+ ("\n" + str(r.get("act_intro", "")) if bool(r["unlocked"]) and str(r.get("act_intro", "")) != "" else ""))
 
 
 func _sync_region_option_from_state() -> void:

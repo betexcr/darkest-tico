@@ -1,5 +1,5 @@
 {
-  "_doc": "tiers (optional, P6-06, doc 05 §3): {veterano, campeon} blocks a boss adds at that difficulty (Campeón also takes the Veterano block): text, add_skills, replace_skills ({id: skill}), phases, summon / cycle (keys override), status_resist (added), prot (added); rules scripts/domain/boss_tiers.gd. family (P6-03, doc 05 §2): espantos | culto | bestias | penados | infernales; hero skills may do more damage to a family (vs_family). size (optional, P6-03): 2 = a large enemy that takes two positions. phases (optional): [{at_hp_pct, text, self_applies, prot, clones}] that trigger once when its PV falls to at_hp_pct. clones (optional, on a phase or a skill): {count, hp_pct, stress_on_hit} mirror images with few PV that pay nothing and vanish when the real ones are gone. Enemy skills: exactly one basic attack (basic: true) plus 1-3 specials; every enemy has at least one magical or ailment special; Tico names fitting the monster (AGENTS.md content rules). type: physical (Guard halves it) | magical (ignores Guard). target: single | party. applies: {status: sangrado|veneno|aturdido, chance, turns, value}. Extras: light, steal_colones, ignores_guard. weight: AI pick weight. elements: {element: damage multiplier} (>1 weak, <1 resists, 0 immune); element on a skill makes its damage that element (hero armour resists apply). ranks: preferred battlefield positions (1 = front, doc 05 §2.6); squads are sorted by them and an enemy with nothing in reach steps toward them. Skill target_ranks (single-target skills): hero positions it can reach; optional use_ranks limits where it can be used from (default: anywhere). Optional crit (default 5, CombatResolver.ENEMY_BASE_CRIT: x1.5 damage and +10 stress on the hero hit) and prot (protection %, default 0). Single-target skills may move the hero hit: move_target N (negative = toward the front, positive = toward the back) or shuffle_target true (random position); resisted with status_resist.movimiento. P2-04 gimmicks: riposte_when_marked (Respondón while Fichado), grudge {dmg_pct, max} (stacks against the hero who heals; prefers that hero), pack N (comes in groups of N), on_hit_light (Luz change per hit), reinforce {after_round, ids, count} (calls help at the start of the round after `after_round` if alive and there's room; once). Skill target 'allies' + ally_ranks: applies its `applies` to living allies in those positions (no damage). Stolen colones come back if the thief dies. P2-05 bosses: summon {id, every, max_alive, max_total, text} (from round every+1, every `every` rounds, rings for one more while fewer than max_alive are standing; at most max_total per fight, so the fight can end), cycle {skill, every} (that skill on every Nth round), flee_after N (alive when round N+1 starts: escapes; no bounty). Skill vs_guard_pct: extra damage against a guarding hero, who it prefers. P5-10 drops: exactly 3 {item, chance}; when the enemy dies (not when it flees) at most one of them drops (one roll), chances × balance drops.chance_mult[difficulty] × the Luz/event loot multiplier, capped at drops.max_total_chance. Stronger enemies: bigger chances and better items (bosses ~70%, vermin ~15%).",
+  "_doc": "tiers (optional, P6-06, doc 05 §3): {veterano, campeon} blocks a boss adds at that difficulty (Campeón also takes the Veterano block): text, add_skills, replace_skills ({id: skill}), phases, summon / cycle (keys override), status_resist (added), prot (added); rules scripts/domain/boss_tiers.gd. family (P6-03, doc 05 §2): espantos | culto | bestias | penados | infernales; hero skills may do more damage to a family (vs_family). size (optional, P6-03): 2 = a large enemy that takes two positions. phases (optional): [{at_hp_pct, text, self_applies, prot, clones, light, shuffle_party, stress_party, spawn}] (light: Luz change; shuffle_party: the heroes are shuffled; stress_party: stress on every hero; spawn: [enemy ids] that join now, P6-42) that trigger once when its PV falls to at_hp_pct. clones (optional, on a phase or a skill): {count, hp_pct, stress_on_hit} mirror images with few PV that pay nothing and vanish when the real ones are gone. Enemy skills: exactly one basic attack (basic: true) plus 1-3 specials; every enemy has at least one magical or ailment special; Tico names fitting the monster (AGENTS.md content rules). type: physical (Guard halves it) | magical (ignores Guard). target: single | party. applies: {status: sangrado|veneno|aturdido, chance, turns, value}. Extras: light, steal_colones, ignores_guard. weight: AI pick weight. elements: {element: damage multiplier} (>1 weak, <1 resists, 0 immune); element on a skill makes its damage that element (hero armour resists apply). ranks: preferred battlefield positions (1 = front, doc 05 §2.6); squads are sorted by them and an enemy with nothing in reach steps toward them. Skill target_ranks (single-target skills): hero positions it can reach; optional use_ranks limits where it can be used from (default: anywhere). Optional crit (default 5, CombatResolver.ENEMY_BASE_CRIT: x1.5 damage and +10 stress on the hero hit) and prot (protection %, default 0). Single-target skills may move the hero hit: move_target N (negative = toward the front, positive = toward the back) or shuffle_target true (random position); resisted with status_resist.movimiento. P2-04 gimmicks: riposte_when_marked (Respondón while Fichado), grudge {dmg_pct, max} (stacks against the hero who heals; prefers that hero), pack N (comes in groups of N), on_hit_light (Luz change per hit), reinforce {after_round, ids, count} (calls help at the start of the round after `after_round` if alive and there's room; once). Skill target 'allies' + ally_ranks: applies its `applies` to living allies in those positions (no damage). Stolen colones come back if the thief dies. P2-05 bosses: summon {id, every, max_alive, max_total, text} (from round every+1, every `every` rounds, rings for one more while fewer than max_alive are standing; at most max_total per fight, so the fight can end), cycle {skill, every} (that skill on every Nth round), flee_after N (alive when round N+1 starts: escapes; no bounty). Skill vs_guard_pct: extra damage against a guarding hero, who it prefers. P5-10 drops: exactly 3 {item, chance}; when the enemy dies (not when it flees) at most one of them drops (one roll), chances × balance drops.chance_mult[difficulty] × the Luz/event loot multiplier, capped at drops.max_total_chance. Stronger enemies: bigger chances and better items (bosses ~70%, vermin ~15%). P6-42 final arc: council {id, heal_pct, text, self_applies}: when an enemy with the same council id dies, each living member heals heal_pct % of its PV and applies self_applies (Los Tres Notarios). ends_fight true: when it dies the rest of its side gives up and the fight is won (El Corazón del Portón).",
   "families": {
     "espantos": "Espanto folclórico",
     "culto": "Culto del Portón",
@@ -6100,6 +6100,786 @@
         {
           "item": "gabardina_del_oij",
           "chance": 0.1
+        }
+      ]
+    },
+    "notario_de_la_tinta": {
+      "id": "notario_de_la_tinta",
+      "name": "El Notario de la Tinta",
+      "family": "infernales",
+      "ranks": [
+        1,
+        2
+      ],
+      "hp_max": 32,
+      "speed": 5,
+      "dodge": 6,
+      "accuracy": 10,
+      "crit": 8,
+      "prot": 10,
+      "skills": [
+        {
+          "id": "plumazo",
+          "name": "Plumazo",
+          "basic": true,
+          "type": "physical",
+          "damage": [
+            6,
+            10
+          ],
+          "accuracy": 0,
+          "stress": 3,
+          "target": "single",
+          "target_ranks": [
+            1,
+            2
+          ],
+          "weight": 50,
+          "description": "Un plumazo con una pluma de hierro, de las que no se gastan."
+        },
+        {
+          "id": "tinta_que_no_seca",
+          "name": "Tinta que no seca",
+          "type": "physical",
+          "damage": [
+            4,
+            7
+          ],
+          "accuracy": 0,
+          "stress": 2,
+          "target": "single",
+          "target_ranks": [
+            1,
+            2,
+            3
+          ],
+          "weight": 25,
+          "applies": {
+            "status": "sangrado",
+            "chance": 0.6,
+            "turns": 3,
+            "value": 3
+          },
+          "description": "La tinta del contrato se mete en la herida y no deja de correr."
+        },
+        {
+          "id": "letra_menuda",
+          "name": "Cláusula en letra menuda",
+          "type": "magical",
+          "damage": [
+            3,
+            6
+          ],
+          "accuracy": 0,
+          "stress": 6,
+          "target": "single",
+          "target_ranks": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "weight": 25,
+          "element": "oscuridad",
+          "applies": {
+            "status": "salado",
+            "chance": 0.7,
+            "turns": 3,
+            "mods": {
+              "accuracy": -5,
+              "dmg_pct": -15
+            }
+          },
+          "description": "Le lee una cláusula que nadie había visto: ahora todo le sale peor."
+        }
+      ],
+      "phases": [
+        {
+          "at_hp_pct": 50,
+          "text": "El Notario de la Tinta se vuelca el tintero encima: lo que toca queda manchado.",
+          "self_applies": {
+            "status": "chiva",
+            "chance": 1.0,
+            "turns": 99,
+            "mods": {
+              "dmg_pct": 15
+            }
+          }
+        }
+      ],
+      "council": {
+        "id": "notarios",
+        "heal_pct": 20,
+        "text": "El Notario de la Tinta moja la pluma en la sangre del colega y sigue escribiendo.",
+        "self_applies": {
+          "status": "chiva",
+          "chance": 1.0,
+          "turns": 99,
+          "mods": {
+            "dmg_pct": 15
+          }
+        }
+      },
+      "elements": {
+        "sagrado": 1.5,
+        "rayo": 1.25,
+        "oscuridad": 0.5,
+        "fuego": 0.75
+      },
+      "status_resist": {
+        "aturdido": 50,
+        "veneno": 60,
+        "sangrado": 50,
+        "salado": 40,
+        "movimiento": 60
+      },
+      "drops": [
+        {
+          "item": "cuchilla_del_rincon",
+          "chance": 0.2
+        },
+        {
+          "item": "reloj_del_abuelo",
+          "chance": 0.15
+        },
+        {
+          "item": "agua_de_la_negrita",
+          "chance": 0.15
+        }
+      ]
+    },
+    "notario_del_sello": {
+      "id": "notario_del_sello",
+      "name": "El Notario del Sello",
+      "family": "infernales",
+      "ranks": [
+        2,
+        3
+      ],
+      "hp_max": 34,
+      "speed": 3,
+      "dodge": 4,
+      "accuracy": 9,
+      "crit": 6,
+      "prot": 20,
+      "skills": [
+        {
+          "id": "sellazo",
+          "name": "Sellazo",
+          "basic": true,
+          "type": "physical",
+          "damage": [
+            5,
+            9
+          ],
+          "accuracy": 0,
+          "stress": 3,
+          "target": "single",
+          "target_ranks": [
+            1,
+            2
+          ],
+          "weight": 50,
+          "description": "Le estampa el sello en la frente, con fecha y todo."
+        },
+        {
+          "id": "timbre_fiscal",
+          "name": "Timbre fiscal",
+          "type": "physical",
+          "damage": [
+            3,
+            6
+          ],
+          "accuracy": 0,
+          "stress": 3,
+          "target": "single",
+          "target_ranks": [
+            1,
+            2,
+            3
+          ],
+          "weight": 25,
+          "applies": {
+            "status": "aturdido",
+            "chance": 0.5,
+            "turns": 1,
+            "value": 0
+          },
+          "description": "Un timbre fiscal pegado con saliva en plena cara: queda pasmado."
+        },
+        {
+          "id": "fe_publica",
+          "name": "Fe pública",
+          "type": "magical",
+          "target": "allies",
+          "ally_ranks": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "weight": 20,
+          "applies": {
+            "status": "chiva",
+            "chance": 1.0,
+            "turns": 3,
+            "mods": {
+              "prot": 15
+            }
+          },
+          "description": "Da fe de que los otros notarios están sanos y salvos. Y lo están."
+        }
+      ],
+      "phases": [
+        {
+          "at_hp_pct": 50,
+          "text": "El Notario del Sello se sella a sí mismo: «Documento inalterable».",
+          "prot": 15
+        }
+      ],
+      "council": {
+        "id": "notarios",
+        "heal_pct": 20,
+        "text": "El Notario del Sello archiva el acta del colega caído y se pone más duro.",
+        "self_applies": {
+          "status": "chiva",
+          "chance": 1.0,
+          "turns": 99,
+          "mods": {
+            "dmg_pct": 15
+          }
+        }
+      },
+      "elements": {
+        "sagrado": 1.5,
+        "agua": 1.25,
+        "oscuridad": 0.5,
+        "tierra": 0.75
+      },
+      "status_resist": {
+        "aturdido": 70,
+        "veneno": 60,
+        "sangrado": 50,
+        "salado": 40,
+        "movimiento": 80
+      },
+      "drops": [
+        {
+          "item": "cota_de_cadenas",
+          "chance": 0.2
+        },
+        {
+          "item": "anillo_de_la_abuela",
+          "chance": 0.15
+        },
+        {
+          "item": "agua_de_la_negrita",
+          "chance": 0.15
+        }
+      ]
+    },
+    "notario_de_la_firma": {
+      "id": "notario_de_la_firma",
+      "name": "El Notario de la Firma",
+      "family": "infernales",
+      "ranks": [
+        3,
+        4
+      ],
+      "hp_max": 28,
+      "speed": 7,
+      "dodge": 8,
+      "accuracy": 11,
+      "crit": 8,
+      "skills": [
+        {
+          "id": "pluma_de_ganso",
+          "name": "Pluma de ganso",
+          "basic": true,
+          "type": "physical",
+          "damage": [
+            4,
+            8
+          ],
+          "accuracy": 0,
+          "stress": 3,
+          "target": "single",
+          "target_ranks": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "weight": 50,
+          "description": "Le tira la pluma como un dardo. Siempre vuelve a su mano."
+        },
+        {
+          "id": "autenticacion_de_firma",
+          "name": "Autenticación de firma",
+          "type": "magical",
+          "damage": [
+            2,
+            4
+          ],
+          "accuracy": 0,
+          "stress": 6,
+          "target": "party",
+          "weight": 20,
+          "element": "oscuridad",
+          "applies": {
+            "status": "susto",
+            "chance": 0.4,
+            "turns": 3,
+            "value": 3
+          },
+          "description": "Autentica la firma del abuelo en voz alta: cada uno oye su propio nombre."
+        },
+        {
+          "id": "razon_notarial",
+          "name": "Razón notarial",
+          "type": "magical",
+          "damage": [
+            3,
+            6
+          ],
+          "accuracy": 0,
+          "stress": 8,
+          "target": "single",
+          "target_ranks": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "weight": 25,
+          "element": "oscuridad",
+          "applies": {
+            "status": "fichado",
+            "chance": 1.0,
+            "turns": 3
+          },
+          "description": "Deja razón de quién sigue en la lista."
+        }
+      ],
+      "phases": [
+        {
+          "at_hp_pct": 50,
+          "text": "El Notario de la Firma firma con las dos manos a la vez: ahora son dos.",
+          "clones": {
+            "count": 1,
+            "hp_pct": 20,
+            "stress_on_hit": 3
+          }
+        }
+      ],
+      "council": {
+        "id": "notarios",
+        "heal_pct": 20,
+        "text": "El Notario de la Firma tacha el nombre del colega y escribe el suyo más grande.",
+        "self_applies": {
+          "status": "chiva",
+          "chance": 1.0,
+          "turns": 99,
+          "mods": {
+            "dmg_pct": 15
+          }
+        }
+      },
+      "elements": {
+        "sagrado": 1.5,
+        "viento": 1.25,
+        "oscuridad": 0.5,
+        "hielo": 0.75
+      },
+      "status_resist": {
+        "aturdido": 40,
+        "veneno": 60,
+        "sangrado": 50,
+        "salado": 40,
+        "movimiento": 50
+      },
+      "drops": [
+        {
+          "item": "lentes_del_abuelo",
+          "chance": 0.15
+        },
+        {
+          "item": "pararrayos_de_campanario",
+          "chance": 0.2
+        },
+        {
+          "item": "agua_de_la_negrita",
+          "chance": 0.15
+        }
+      ]
+    },
+    "custodio_del_porton": {
+      "id": "custodio_del_porton",
+      "name": "Custodio del Portón",
+      "family": "culto",
+      "ranks": [
+        1,
+        2
+      ],
+      "hp_max": 20,
+      "speed": 4,
+      "dodge": 5,
+      "accuracy": 9,
+      "prot": 10,
+      "skills": [
+        {
+          "id": "lanzazo_de_reja",
+          "name": "Lanzazo de reja",
+          "basic": true,
+          "type": "physical",
+          "damage": [
+            4,
+            7
+          ],
+          "accuracy": 0,
+          "stress": 2,
+          "target": "single",
+          "target_ranks": [
+            1,
+            2
+          ],
+          "weight": 50,
+          "description": "Una lanza hecha con un barrote del Portón."
+        },
+        {
+          "id": "cerrar_el_paso",
+          "name": "Cerrar el paso",
+          "type": "physical",
+          "damage": [
+            3,
+            5
+          ],
+          "accuracy": 0,
+          "stress": 3,
+          "target": "single",
+          "target_ranks": [
+            1,
+            2
+          ],
+          "weight": 25,
+          "applies": {
+            "status": "amarrado",
+            "chance": 0.5,
+            "turns": 2
+          },
+          "description": "Le cruza la lanza por delante: de aquí no pasa nadie."
+        }
+      ],
+      "elements": {
+        "sagrado": 1.5,
+        "agua": 1.25,
+        "fuego": 0.5
+      },
+      "status_resist": {
+        "aturdido": 30,
+        "veneno": 40,
+        "sangrado": 40,
+        "salado": 30,
+        "movimiento": 50
+      },
+      "drops": [
+        {
+          "item": "punal_del_porton",
+          "chance": 0.05
+        },
+        {
+          "item": "vela_de_la_negrita",
+          "chance": 0.05
+        },
+        {
+          "item": "agua_de_la_negrita",
+          "chance": 0.05
+        }
+      ]
+    },
+    "corazon_del_porton": {
+      "id": "corazon_del_porton",
+      "name": "El Corazón del Portón",
+      "family": "infernales",
+      "ranks": [
+        3,
+        4
+      ],
+      "size": 2,
+      "hp_max": 50,
+      "speed": 2,
+      "dodge": 0,
+      "accuracy": 10,
+      "crit": 5,
+      "prot": 15,
+      "ends_fight": true,
+      "skills": [
+        {
+          "id": "latido",
+          "name": "Latido",
+          "basic": true,
+          "type": "magical",
+          "damage": [
+            2,
+            4
+          ],
+          "accuracy": 0,
+          "stress": 1,
+          "target": "party",
+          "weight": 50,
+          "element": "oscuridad",
+          "description": "Late, y el piso late con él. Late, y uno late con él."
+        },
+        {
+          "id": "bombeo_de_ceniza",
+          "name": "Bombeo de ceniza",
+          "type": "magical",
+          "damage": [
+            4,
+            8
+          ],
+          "accuracy": 0,
+          "stress": 3,
+          "target": "single",
+          "target_ranks": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "weight": 30,
+          "element": "fuego",
+          "applies": {
+            "status": "quemado",
+            "chance": 0.5,
+            "turns": 3,
+            "value": 2
+          },
+          "description": "Bombea ceniza caliente por las grietas del piso."
+        },
+        {
+          "id": "llamado_de_la_deuda",
+          "name": "Llamado de la deuda",
+          "type": "magical",
+          "damage": [
+            1,
+            3
+          ],
+          "accuracy": 0,
+          "stress": 4,
+          "target": "party",
+          "weight": 15,
+          "element": "oscuridad",
+          "applies": {
+            "status": "susto",
+            "chance": 0.35,
+            "turns": 3,
+            "value": 3
+          },
+          "description": "Cada latido suena como un cobrador tocando la puerta."
+        }
+      ],
+      "summon": {
+        "id": "custodio_del_porton",
+        "every": 3,
+        "max_alive": 2,
+        "max_total": 2,
+        "text": "late más fuerte y del piso se levanta"
+      },
+      "phases": [
+        {
+          "at_hp_pct": 75,
+          "text": "El Portón se sacude: el piso se abre y la cuadrilla rueda por el suelo.",
+          "shuffle_party": true
+        },
+        {
+          "at_hp_pct": 50,
+          "text": "Las candelas del Portón se apagan de un soplo. Solo se ve el latido.",
+          "light": -15,
+          "stress_party": 5
+        },
+        {
+          "at_hp_pct": 25,
+          "text": "El Corazón late desbocado y la sala entera se estrecha.",
+          "light": -10,
+          "spawn": [
+            "custodio_del_porton"
+          ],
+          "self_applies": {
+            "status": "chiva",
+            "chance": 1.0,
+            "turns": 99,
+            "mods": {
+              "dmg_pct": 25
+            }
+          }
+        }
+      ],
+      "elements": {
+        "sagrado": 1.5,
+        "agua": 1.25,
+        "fuego": 0.0,
+        "oscuridad": 0.75
+      },
+      "status_resist": {
+        "aturdido": 80,
+        "veneno": 50,
+        "sangrado": 50,
+        "salado": 50,
+        "movimiento": 100
+      },
+      "drops": [
+        {
+          "item": "casulla_de_la_basilica",
+          "chance": 0.25
+        },
+        {
+          "item": "medallita_de_la_negrita",
+          "chance": 0.25
+        },
+        {
+          "item": "trabuco_del_abuelo",
+          "chance": 0.2
+        }
+      ]
+    },
+    "pacto_del_abuelo": {
+      "id": "pacto_del_abuelo",
+      "name": "El Pacto del Abuelo",
+      "family": "infernales",
+      "ranks": [
+        1,
+        2
+      ],
+      "size": 2,
+      "hp_max": 70,
+      "speed": 5,
+      "dodge": 6,
+      "accuracy": 11,
+      "crit": 7,
+      "prot": 15,
+      "skills": [
+        {
+          "id": "apreton_de_manos",
+          "name": "Apretón de manos",
+          "basic": true,
+          "type": "physical",
+          "damage": [
+            8,
+            12
+          ],
+          "accuracy": 0,
+          "stress": 4,
+          "target": "single",
+          "target_ranks": [
+            1,
+            2
+          ],
+          "weight": 50,
+          "description": "Un apretón de manos para cerrar el trato. No suelta."
+        },
+        {
+          "id": "letra_del_abuelo",
+          "name": "Letra del abuelo",
+          "type": "magical",
+          "damage": [
+            5,
+            9
+          ],
+          "accuracy": 0,
+          "stress": 6,
+          "target": "single",
+          "target_ranks": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "weight": 30,
+          "element": "oscuridad",
+          "applies": {
+            "status": "susto",
+            "chance": 0.5,
+            "turns": 3,
+            "value": 2
+          },
+          "description": "Le escribe en el aire con la letra del abuelo, y la letra dice su nombre."
+        },
+        {
+          "id": "cobro_de_la_deuda",
+          "name": "Cobro de la deuda",
+          "type": "magical",
+          "damage": [
+            4,
+            7
+          ],
+          "accuracy": 0,
+          "stress": 3,
+          "target": "party",
+          "weight": 10,
+          "element": "oscuridad",
+          "applies": {
+            "status": "embargado",
+            "chance": 0.3,
+            "turns": 2
+          },
+          "description": "Cobra la deuda completa: a todos, con intereses."
+        }
+      ],
+      "cycle": {
+        "skill": "cobro_de_la_deuda",
+        "every": 3
+      },
+      "phases": [
+        {
+          "at_hp_pct": 66,
+          "text": "El Pacto toma la cara del abuelo y sonríe como en las fotos de la sala.",
+          "stress_party": 6,
+          "clones": {
+            "count": 1,
+            "hp_pct": 12,
+            "stress_on_hit": 5
+          }
+        },
+        {
+          "at_hp_pct": 33,
+          "text": "La cara del abuelo se le cae como una máscara de papel: debajo solo hay letra menuda.",
+          "prot": -15,
+          "self_applies": {
+            "status": "chiva",
+            "chance": 1.0,
+            "turns": 99,
+            "mods": {
+              "dmg_pct": 25
+            }
+          }
+        }
+      ],
+      "elements": {
+        "sagrado": 1.5,
+        "rayo": 1.25,
+        "oscuridad": 0.5,
+        "fuego": 0.75
+      },
+      "status_resist": {
+        "aturdido": 70,
+        "veneno": 60,
+        "sangrado": 60,
+        "salado": 50,
+        "movimiento": 90
+      },
+      "drops": [
+        {
+          "item": "cadena_del_cadejo",
+          "chance": 0.25
+        },
+        {
+          "item": "lentes_del_abuelo",
+          "chance": 0.25
+        },
+        {
+          "item": "casulla_de_la_basilica",
+          "chance": 0.2
         }
       ]
     }

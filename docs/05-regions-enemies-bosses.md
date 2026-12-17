@@ -291,6 +291,36 @@ Rules:
 2. `Corazon del Porton` (arena-transforming objective boss)
 3. `Pacto del Abuelo` (final truth confrontation, branching finale)
 
+**Built (P6-42, 2026-12-17):** the region *El Portón del Pacto* (`data/regions/porton.json`, region level 4). In `data/regions.json` it has `final: true` and unlock `{story: final_arc_open, closed_by: campaign_won}`. The acts, endings and texts are in `story.json` `finale`; the rules are in `scripts/domain/story.gd`.
+- **Three expeditions.** Each is a normal generated map whose boss room holds the next act's boss (`StoryScript.region_for_act`, called in `GameState.start_mission`). The hub and the expedition show the act's name.
+- **Not a regular clear.** Beating an act sets `story_flags` `porton_<act>`. It gives no memory, mutation, component or town event, and nothing goes into `regions_cleared`.
+- **The acts:**
+  1. **Los Tres Notarios del Pacto:** Tinta (front: bleed, Salado), Sello (middle: stun, *Fe pública* gives the others +15 protection) and Firma (back: party stress + Susto, marks). All three are `infernales`, a **council** (`council`): when one dies, the others heal 20% of their PV and gain Chiva +15% daño. Each one also has a phase at half PV:
+     - Tinta: Chiva;
+     - Sello: +15 protection;
+     - Firma: a reflection.
+  2. **El Corazón del Portón:** large (positions 3–4) and the fight's objective (`ends_fight`): when it dies, the custodios give up and the fight is won. It summons a *Custodio del Portón* every 2 rounds (at most 4). The arena changes at each phase:
+     - 75%: the party is shuffled;
+     - 50%: Luz −25 and +5 stress;
+     - 25%: Luz −20, one more custodio and Chiva +25%.
+  3. **El Pacto del Abuelo:** large, *Cobro de la deuda* every 3 rounds.
+     - 66%: it takes the abuelo's face, +12 stress and a reflection.
+     - 33%: the mask falls off, −15 protection and Chiva +25%.
+- **The finale.** After the third act, the next return to the hub opens the ending screen (`scripts/expedition/ending_screen.gd`, `GameState.choose_ending`). It shows the last act's text and the choices:
+  - *Firmar en lugar del abuelo:* +10 000 ₡; the mutations stay.
+  - *Romper el contrato:* half the colones; the mutations end (`pact_ended`).
+  - *Cerrar el Portón con el mismo trato:* needs all five memories; the mutations end and nothing is lost.
+
+  The choice sets `ending_<id>` and `campaign_won`. The Diario keeps the ending's text, the Portón closes (`sealed_text`), and the campaign goes on.
+- **Engine:**
+  - new phase keys `light`, `stress_party`, `shuffle_party`, `spawn`;
+  - `council`;
+  - `ends_fight`.
+
+  The validator checks them, the finale and the final region.
+- **Save:** no new shape; everything is in `story_flags`, v22.
+- **Sims** (`tools/sim_combat.gd -- --region res://data/regions/porton.json --act N --node boss`): see the plan's P6-42 entry.
+
 ## 4) Difficulty Ramp Targets
 
 **Built (P6-01, 2026-11-26):** the region order and unlocks are data (`data/regions.json`): the Sótanos are open from the start; the Bosque opens once the Mayordomo is beaten (Cañaverales will too); later regions use `cleared_any` / `cleared_count`. Beating a region's boss at any difficulty counts (`GameState.regions_cleared`). The hub lists locked regions greyed out with the reason; a region still being built (`wip`) shows only in debug builds.

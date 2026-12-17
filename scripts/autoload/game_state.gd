@@ -2170,6 +2170,8 @@ func start_mission(region_path: String = "") -> bool:
 	var r: Dictionary = ExpeditionLoaderScript.load_region(path)
 	if r.is_empty():
 		return false
+	# P6-42: in the Portón the boss room holds the next act's boss.
+	r = StoryScript.region_for_act(r, story_flags)
 	if r.has("generator"):
 		var g: Dictionary = MapGeneratorScript.generate(r, randi())
 		for k in ["nodes", "edges", "start_node", "objective_node", "undirected", "seed"]:
@@ -2742,7 +2744,7 @@ func make_enemy(enemy_id: String, squad_size: int, hp_mult: float = 1.0) -> Dict
 		for rk in en["status_resist"]:
 			en["status_resist"][rk] = int(en["status_resist"][rk]) + er
 	# P6-40: in a region already cleared, the mutations of every boss beaten so far.
-	StoryScript.apply_mutations(en, StoryScript.active_mutations(current_region_id, _region_is_cleared))
+	StoryScript.apply_mutations(en, StoryScript.active_mutations(current_region_id, _region_is_cleared, story_flags))
 	return en
 
 
@@ -2841,6 +2843,7 @@ func complete_mission() -> Dictionary:
 	var first_clear: bool = not _region_is_cleared(current_region_id)
 	var chapter_before: Dictionary = current_chapter()
 	var flags_before: Dictionary = story_flags.duplicate()
+	var act_before: Dictionary = StoryScript.next_act(story_flags) if current_region_id == StoryScript.finale_region() else {}
 	var opened: PackedStringArray = record_region_clear(current_region_id, str(mission_difficulty.get("id", selected_difficulty_id)))
 	var classes_opened: PackedStringArray = _classes_opened_since(classes_before)
 	# Rumor de botija: the treasure is dug up at the end.
@@ -2896,6 +2899,10 @@ func complete_mission() -> Dictionary:
 			and not flags_before.get(StoryScript.component_flag(str(c.get("id", ""))), false)).map(func(c): return str(c.get("name", ""))),
 		"key_done": story_flags.get("porton_key", false) and not flags_before.get("porton_key", false),
 		"final_arc_opened": story_flags.get("final_arc_open", false) and not flags_before.get("final_arc_open", false),
+		# P6-42: an act of the final arc beaten, and whether the finale (the ending choice) comes next.
+		"act": str(act_before.get("title", "")),
+		"act_after": str(act_before.get("after", "")),
+		"finale": finale_pending(),
 	}
 	return last_expedition_summary
 
@@ -2934,7 +2941,11 @@ func region_rows() -> Array:
 		if not RegionProgressScript.visible(e, OS.is_debug_build()):
 			continue
 		var path: String = str(e.get("path", ""))
-		out.append({"id": str(e.get("id", "")), "path": path, "name": region_name(str(e.get("id", ""))),
+		# P6-42: the Portón names the act its next expedition ends at.
+		var rname: String = region_name(str(e.get("id", "")))
+		if str(e.get("id", "")) == StoryScript.finale_region() and not next_act().is_empty():
+			rname += " — " + str(next_act().get("title", ""))
+		out.append({"id": str(e.get("id", "")), "path": path, "name": rname, "act_intro": str(next_act().get("intro", "")) if bool(e.get("final", false)) else "",
 			"level": region_level(path), "unlocked": region_unlocked(path), "reason": region_lock_reason(path),
 			"wip": bool(e.get("wip", false))})
 	return out
@@ -2952,7 +2963,7 @@ func region_boss_name(id: String) -> String:
 
 func region_unlocked(path: String) -> bool:
 	var e: Dictionary = RegionProgressScript.entry_by_path(path)
-	return not e.is_empty() and RegionProgressScript.is_unlocked(e, regions_cleared)
+	return not e.is_empty() and RegionProgressScript.is_unlocked(e, regions_cleared, story_flags)
 
 
 ## Why a region is still closed ("" when open).
@@ -2960,19 +2971,35 @@ func region_lock_reason(path: String) -> String:
 	var e: Dictionary = RegionProgressScript.entry_by_path(path)
 	if e.is_empty():
 		return "Esa región no existe."
-	return RegionProgressScript.lock_reason(e, regions_cleared, region_name, region_boss_name)
+	return RegionProgressScript.lock_reason(e, regions_cleared, region_name, region_boss_name, story_flags, _region_story_texts())
+
+
+## Reasons for story locks (P6-42): the Portón before the key, and after the ending.
+func _region_story_texts() -> Dictionary:
+	return {
+		"final_arc_open": "Se abre con la %s completa y %d jefes vencidos." % [str(StoryScript.portal().get("key_name", "llave")), int(StoryScript.portal().get("clears_needed", 0))],
+		StoryScript.CAMPAIGN_WON_FLAG: str(StoryScript.finale().get("sealed_text", "")),
+	}
 
 
 ## A region the player may start an expedition in: listed, visible here and unlocked.
 func is_region_playable(path: String) -> bool:
 	var e: Dictionary = RegionProgressScript.entry_by_path(path)
 	return not e.is_empty() and RegionProgressScript.visible(e, OS.is_debug_build()) \
-		and RegionProgressScript.is_unlocked(e, regions_cleared)
+		and RegionProgressScript.is_unlocked(e, regions_cleared, story_flags)
 
 
 ## Records a boss beaten in `region_id` at `difficulty_id`; returns the names of regions it opened.
 func record_region_clear(region_id: String, difficulty_id: String) -> PackedStringArray:
-	var before: Array = RegionProgressScript.entries().filter(func(e): return RegionProgressScript.is_unlocked(e, regions_cleared))
+	# P6-42: the final arc is not a regular clear: beating an act's boss moves the story on.
+	if region_id != "" and region_id == StoryScript.finale_region():
+		var act: Dictionary = StoryScript.next_act(story_flags)
+		if not act.is_empty():
+			story_flags[StoryScript.act_flag(str(act.get("id", "")))] = true
+		if StoryScript.next_act(story_flags).is_empty():
+			story_flags[StoryScript.FINALE_PENDING_FLAG] = true
+		return PackedStringArray()
+	var before: Array = RegionProgressScript.entries().filter(func(e): return RegionProgressScript.is_unlocked(e, regions_cleared, story_flags))
 	var c: Dictionary = regions_cleared.get(region_id, {}) if regions_cleared.get(region_id, null) is Dictionary else {}
 	c[difficulty_id] = int(c.get(difficulty_id, 0)) + 1
 	regions_cleared[region_id] = c
@@ -2987,7 +3014,7 @@ func record_region_clear(region_id: String, difficulty_id: String) -> PackedStri
 		story_flags["final_arc_open"] = true
 	var opened: PackedStringArray = PackedStringArray()
 	for e in RegionProgressScript.entries():
-		if not before.has(e) and RegionProgressScript.is_unlocked(e, regions_cleared) \
+		if not before.has(e) and RegionProgressScript.is_unlocked(e, regions_cleared, story_flags) \
 				and RegionProgressScript.visible(e, OS.is_debug_build()):
 			opened.append(region_name(str(e.get("id", ""))))
 	return opened
@@ -3037,9 +3064,51 @@ func final_arc_open() -> bool:
 	return StoryScript.final_arc_open(story_flags, RegionProgressScript.cleared_count(regions_cleared))
 
 
+# --- Final arc (P6-42) -------------------------------------------------------------------
+
+## The next act of the final arc ({} when they are all beaten).
+func next_act() -> Dictionary:
+	return StoryScript.next_act(story_flags)
+
+
+## Every act beaten and no ending chosen yet: main.gd shows the ending screen.
+func finale_pending() -> bool:
+	return bool(story_flags.get(StoryScript.FINALE_PENDING_FLAG, false))
+
+
+func campaign_won() -> bool:
+	return bool(story_flags.get(StoryScript.CAMPAIGN_WON_FLAG, false))
+
+
+## The endings with whether each can be chosen (some need every memory of the abuelo).
+func available_endings() -> Array:
+	return StoryScript.endings(story_flags)
+
+
+## The heir's choice at the end of the final arc. Applies its effects and closes the Portón.
+## Returns the ending ({} if it can't be chosen now).
+func choose_ending(ending_id: String) -> Dictionary:
+	if not finale_pending():
+		return {}
+	var pick: Dictionary = {}
+	for e in available_endings():
+		if str(e.get("id", "")) == ending_id and bool(e.get("available", false)):
+			pick = e
+	if pick.is_empty():
+		return {}
+	colones = maxi(0, colones + int(pick.get("colones", 0)))
+	colones = maxi(0, int(round(colones * (1.0 + float(pick.get("colones_pct", 0)) / 100.0))))
+	if bool(pick.get("end_mutations", false)):
+		story_flags[StoryScript.PACT_ENDED_FLAG] = true
+	story_flags[StoryScript.ending_flag(ending_id)] = true
+	story_flags[StoryScript.CAMPAIGN_WON_FLAG] = true
+	story_flags.erase(StoryScript.FINALE_PENDING_FLAG)
+	return pick
+
+
 ## Mutations in force in a region (none until it is cleared), for the hub and the map.
 func region_mutations(region_id: String) -> Array:
-	return StoryScript.active_mutations(region_id, _region_is_cleared)
+	return StoryScript.active_mutations(region_id, _region_is_cleared, story_flags)
 
 
 func apply_save_data(data: Dictionary) -> void:
