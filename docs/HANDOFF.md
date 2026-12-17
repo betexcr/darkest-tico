@@ -17,6 +17,42 @@ Newest entry first. Every agent session ends by adding an entry here (rules: [..
 
 ---
 
+## 2026-12-17 (75) — P6-30: events (counts, five boss town events); P6-23 portraits
+- **Agent / branch:** Claude Code (cloud) / `betomm/blissful-dijkstra-f06pdx`
+- **Status after session:** P6-30 review. P6-23 in progress (portraits are in, the sprites are queued). P6-21 / 22 / 25 are still waiting on art.
+- **Changed:**
+  - `data/town_events.json`: 5 boss events with `requires.cleared`:
+    - *Las cajas de la bodega*;
+    - *Vuelven los arrieros*;
+    - *Los peones pagan la fiada*;
+    - *Callan las campanas*;
+    - *El yunque frío*.
+  - `scripts/domain/town_events.gd`: `eligible` checks `cleared`.
+  - `scripts/autoload/game_state.gd`: `draw_town_event` passes the cleared regions.
+  - `tools/validate_data.py`:
+    - `requires` keys;
+    - one boss event per region;
+    - at least 120 dungeon events, at least 25 per region pool, none left out of every pool.
+  - `tests/test_town_events.gd`: boss event cases.
+  - Docs: doc 02 §12.2, doc 07 §5.2, plan.
+  - `assets/events/`: 5 new pictures (`tools/art_manifest.json` `event_*`, seeds 7059–7063).
+  - P6-23:
+    - owner-picked portraits: Pescador D 1503, Pescadora B 1511, Sabanero D 1523, Sabanera A 1530;
+    - sprite looks updated to match them.
+- **Verified:** `validate_data.py` 0 errors, 0 warnings; `tests/run_tests.gd` 33 of 33.
+- **Not verified / risks:** two of the new pictures miss the brief. *Callan las campanas* shows a northern-European gothic town, and *El yunque frío* has no anvil. I changed both subjects in the manifest (their current `.metadata.json` still records the old prompts), and a 4-seed retry is queued after the art chain. Curios and traps still have no pictures.
+- **Art chain** (the container restarted again and the old chain died). Each step leaves a `*_DONE` line in its log:
+  1. `$S/fix/all3.sh`: face pass on the 12 remaining heroes. campesino_f was only missing `ailment`; that pose runs first.
+  2. Same script: the P6-21 sprite redo + face pass, then the P6-22 sprites + face pass.
+  3. `$S/p623/spr.sh` (waits for `P622_FACES_DONE`): the P6-23 sprites + face pass.
+  4. `$S/p630/retry.sh` (waits for `P623_FACES_DONE`): the event picture grids in `$S/p630/por`.
+
+  `$S` is the session scratchpad. If the container restarts, check which sprite folders already have `face_pass` in their metadata before rerunning `sd_faces.py`, because it does not skip characters it has already done.
+- **Decisions needed:**
+  - Are the five boss event texts and effects OK (all good news)?
+  - Should curios and traps get pictures? That would be 121 images on CPU, about 5 hours.
+- **Next step:** commit sprites as they land ("P6-25: face pass on hero sprites, in progress"). When `$S/p630/por` has the grids, pick a seed for `event_callan_las_campanas` and `event_el_yunque_frio` and copy it into `assets/events/` with its metadata. Then P6-42 (final arc): start in `data/regions.json` and doc 05 §3.3.
+
 ## 2026-12-17 (74) — P6-41: Portal preconditions (Llave del Portón)
 - **Agent / branch:** Claude Code (cloud) / `betomm/blissful-dijkstra-f06pdx`
 - **Status after session:** P6-41 review. P6-40 / P6-24 review; P6-21 / 22 / 23 / 25 still on art (entry 71).

@@ -42,7 +42,8 @@ static func effects(ev: Dictionary) -> Dictionary:
 
 
 ## ctx: {"week", "done_once": Array, "graveyard": int, "inventory": int,
-##       "quebrantos": int, "quebrantos_in_party": int}
+##       "quebrantos": int, "quebrantos_in_party": int, "cleared": Array of region ids}
+## requires.cleared (P6-30): a region id; the event is drawn only once that region's boss fell.
 static func eligible(ev: Dictionary, ctx: Dictionary) -> bool:
 	var week: int = int(ctx.get("week", 1))
 	if ev.has("min_week") and week < int(ev["min_week"]):
@@ -53,6 +54,10 @@ static func eligible(ev: Dictionary, ctx: Dictionary) -> bool:
 		return false
 	var req: Dictionary = ev.get("requires", {})
 	for k in req:
+		if k == "cleared":
+			if not ctx.get("cleared", []).has(str(req[k])):
+				return false
+			continue
 		if int(ctx.get(k, 0)) < int(req[k]):
 			return false
 	return true

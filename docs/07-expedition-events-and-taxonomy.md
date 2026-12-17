@@ -68,6 +68,10 @@ Built (P2-02, 2026-11-16) as **choice events**: curio rooms with `choices` in `d
 - **Traps (9):** the 4 Sótanos traps in §4 plus `pared_de_bahareque` (10, party damage), `corriente_negra` (10, −20 Luz + stress; doc 05's "darkness bursts"), `cepo_oxidado` (10, Amarrado), `barriles_sueltos` (5), `vapor_de_cava` (15, party damage + *Mareo de cava*).
 - New outcome keys: `light` (Luz ±, clamped) and `stress_random` (one hero).
 
+## 5.2) Event count (P6-30)
+
+There are 121 dungeon events: 87 curios and 34 traps. Every one of them is in at least one region's pool. The validator requires at least 120 in total, a pool of at least 25 per region (Sótanos 36, the other regions 26–27), and no event left out of every pool. Curios and traps show no picture; only town events have one (`assets/events/`).
+
 ## 6) Ambush rules
 
 - Base ambush chance at camp: 12% (`data/camp_skills.json` `ambush`).

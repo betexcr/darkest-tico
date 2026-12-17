@@ -3366,6 +3366,7 @@ func draw_town_event(force_id: String = "") -> PackedStringArray:
 		"inventory": inventory.size(),
 		"quebrantos": roster.filter(func(h): return str(h.get("affliction_id", "")) != "").size(),
 		"quebrantos_in_party": party.filter(func(h): return str(h.get("affliction_id", "")) != "").size(),
+		"cleared": regions_cleared.keys().filter(func(r): return _region_is_cleared(str(r))),
 	}
 	var id: String = force_id if force_id != "" else TownEventsScript.draw(event_deck, ctx, randi() % 100)
 	if id == "" or TownEventsScript.get_event(id).is_empty():

@@ -4762,6 +4762,86 @@
       "negative_extra": "monochrome, sepia, grayscale"
     },
     {
+      "id": "event_cajas_de_la_bodega",
+      "out": "assets/events/cajas_de_la_bodega.png",
+      "size": [
+        768,
+        432
+      ],
+      "out_size": [
+        640,
+        360
+      ],
+      "seed": 7059,
+      "subject": "old wooden crates with handwritten lids in a dry stone cellar, dried mud on the floor, an open crate with rusty armor, lantern light",
+      "style": "dark gothic oil painting, folk horror, moonlight, deep shadows, rich warm colors, painterly, game art",
+      "negative_extra": "monochrome, sepia, grayscale, candle, candles, text, signature"
+    },
+    {
+      "id": "event_vuelven_los_arrieros",
+      "out": "assets/events/vuelven_los_arrieros.png",
+      "size": [
+        768,
+        432
+      ],
+      "out_size": [
+        640,
+        360
+      ],
+      "seed": 7060,
+      "subject": "mule drivers leading pack mules along a misty cloud forest trail marked with white stones, dawn light through fog",
+      "style": "dark gothic oil painting, folk horror, moonlight, deep shadows, rich warm colors, painterly, game art",
+      "negative_extra": "monochrome, sepia, grayscale, candle, candles, text, signature"
+    },
+    {
+      "id": "event_los_peones_pagan",
+      "out": "assets/events/los_peones_pagan.png",
+      "size": [
+        768,
+        432
+      ],
+      "out_size": [
+        640,
+        360
+      ],
+      "seed": 7061,
+      "subject": "sugarcane workers in straw hats handing coins wrapped in cane leaves across a hacienda porch table, cane field behind, dusk",
+      "style": "dark gothic oil painting, folk horror, moonlight, deep shadows, rich warm colors, painterly, game art",
+      "negative_extra": "monochrome, sepia, grayscale, candle, candles, text, signature"
+    },
+    {
+      "id": "event_callan_las_campanas",
+      "out": "assets/events/callan_las_campanas.png",
+      "size": [
+        768,
+        432
+      ],
+      "out_size": [
+        640,
+        360
+      ],
+      "seed": 7062,
+      "subject": "a cracked bronze bell hanging still in the belfry of an old white adobe colonial church, tiled roof, small Costa Rican village plaza below, dawn mist",
+      "style": "dark gothic oil painting, folk horror, moonlight, deep shadows, rich warm colors, painterly, game art",
+      "negative_extra": "monochrome, sepia, grayscale, candle, candles, text, signature"
+    },
+    {
+      "id": "event_el_yunque_frio",
+      "out": "assets/events/el_yunque_frio.png",
+      "size": [
+        768,
+        432
+      ],
+      "out_size": [
+        640,
+        360
+      ],
+      "seed": 7063,
+      "subject": "a heavy black iron anvil standing alone in a muddy village street outside a small blacksmith shop, grey ash falling, red volcano glow far behind, night",
+      "style": "dark gothic oil painting, folk horror, moonlight, deep shadows, rich warm colors, painterly, game art",
+      "negative_extra": "monochrome, sepia, grayscale, candle, candles, text, signature"
+    },
+    {
       "id": "enemy_tigrillo_bruma",
       "out": "assets/enemies/tigrillo_bruma.png",
       "size": [

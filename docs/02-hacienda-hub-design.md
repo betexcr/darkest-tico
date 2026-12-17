@@ -310,3 +310,17 @@ Events should create short-term adaptation pressure without hard-locking progres
   - Shards and heirlooms are replaced by colones and items found.
   - DD's special missions become modifiers on the next expedition.
 
+### 12.2 Boss events (P6-30)
+
+Each region boss opens one more town event, with `requires: {"cleared": "<region>"}`. It joins the deck only after that region has been cleared once, at any difficulty. They are all good news, and they follow the boss's memory in the Diario (P6-40):
+
+| Region | Event | Effect |
+|---|---|---|
+| Sótanos | *Las cajas de la bodega* | a piece of armor + 500 ₡ |
+| Bosque | *Vuelven los arrieros* | next Bosque run: Luz lasts twice as long (−50% decay), +50% items |
+| Cañaverales | *Los peones pagan la fiada* | +1500 ₡, idle heroes −10 stress |
+| Pueblo Fantasma | *Callan las campanas* | idle heroes −30 stress and out of quebranto |
+| Ruinas | *El yunque frío* | weapons and armor −30% at the Taller |
+
+The validator wants one such event for every region.
+

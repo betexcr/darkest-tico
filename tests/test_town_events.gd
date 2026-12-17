@@ -250,6 +250,28 @@ func _run() -> void:
 	_check(not seen.has("dia_de_difuntos") and not seen.has("primera_piedra") and not seen.has(""), "requirements and week limits respected")
 	_check(seen.size() > 30, "the deck cycles through many events (%d)" % seen.size())
 
+	print("Boss events (P6-30)")
+	var boss_ev: Dictionary = {}
+	for e in te.all():
+		var req: Dictionary = e.get("requires", {})
+		if req.has("cleared"):
+			boss_ev[str(req["cleared"])] = str(e["id"])
+	_check(boss_ev.size() == 5, "one town event per region boss (%s)" % str(boss_ev.keys()))
+	_check(not boss_ev.values().any(func(id): return seen.has(id)), "none is drawn before its region is cleared")
+	_check(te.eligible(te.get_event(str(boss_ev.get("sotanos", ""))), {"week": 1, "cleared": ["sotanos"]}), "the Sótanos event opens once the Sótanos are cleared")
+	_check(not te.eligible(te.get_event(str(boss_ev.get("sotanos", ""))), {"week": 1, "cleared": ["bosque"]}), "…not by another region")
+	_fresh(gs)
+	var rc_saved: Dictionary = gs.regions_cleared.duplicate(true)
+	gs.regions_cleared = {"canaverales": {"aprendiz": 1}}
+	var got: Dictionary = {}
+	for _k in 300:
+		gs.draw_town_event()
+		got[gs.active_event_id] = true
+	_check(got.has(str(boss_ev.get("canaverales", ""))) and not got.has(str(boss_ev.get("sotanos", ""))), "GameState draws the cleared region's event and not the others")
+	gs.regions_cleared = rc_saved
+	gs.draw_town_event(str(boss_ev.get("canaverales", "")))
+	_check(gs.event_report.size() > 0, "Los peones pagan: reports its gift (%s)" % " / ".join(gs.event_report))
+
 	print("Save round trip")
 	_fresh(gs)
 	gs.set_radiant_mode(true)

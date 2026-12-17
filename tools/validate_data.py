@@ -367,6 +367,17 @@ def main() -> int:
                 errors.append(f"{where} unknown mission key '{k}'")
         if m.get("region") and m["region"] not in region_ids:
             errors.append(f"{where} unknown region '{m['region']}'")
+        req = ev.get("requires", {})
+        for k, v in (req.items() if isinstance(req, dict) else []):
+            if k == "cleared":
+                if v not in region_ids:
+                    errors.append(f"{where} requires.cleared: unknown region '{v}'")
+            elif k not in ("graveyard", "inventory", "quebrantos", "quebrantos_in_party") or not isinstance(v, int):
+                errors.append(f"{where} requires: unknown condition '{k}' (or not a number)")
+    # P6-30: one town event per region boss, drawn only after that region is cleared.
+    boss_events = {ev.get("requires", {}).get("cleared") for ev in te_raw.get("events", []) if isinstance(ev.get("requires"), dict)}
+    for rid in sorted(region_ids - boss_events):
+        errors.append(f"town_events.json: region '{rid}' has no event with requires.cleared (P6-30: one per region boss)")
     if not 0 <= int(te_raw.get("chance_pct", -1)) <= 100:
         errors.append("town_events.json: chance_pct must be 0-100")
 
@@ -1131,6 +1142,19 @@ def main() -> int:
             errors.append(f"{where}: difficulty must be a whole number 0-100")
         check_outcome(where + " effects", t.get("effects", {}))
     enemy_ids_all = set(enemies)
+    # P6-30: at least 120 dungeon events (curios + traps), every one in some region's pool,
+    # and each region draws from at least 25 of them.
+    pooled = set()
+    for rp in sorted((DATA / "regions").glob("*.json")):
+        gen = (load(rp) or {}).get("generator") or {}
+        pool = set(gen.get("curios", [])) | set(gen.get("traps", []))
+        pooled |= pool
+        if len(pool) < 25:
+            errors.append(f"regions/{rp.name}: P6-30 wants at least 25 room events (curios + traps) in the pools, has {len(pool)}")
+    if len(curio_ids | trap_ids) < 120:
+        errors.append(f"curios.json + traps.json: P6-30 wants at least 120 dungeon events, has {len(curio_ids | trap_ids)}")
+    for eid in sorted((curio_ids | trap_ids) - pooled):
+        errors.append(f"curios/traps: '{eid}' is in no region's generator pool")
     for rp in sorted((DATA / "regions").glob("*.json")):
         reg = load(rp) or {}
         gen = reg.get("generator") or {}
