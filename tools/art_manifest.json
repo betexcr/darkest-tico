@@ -5512,6 +5512,50 @@
       "seed": 1411,
       "subject": "portrait of a weathered Costa Rican mountain hunter man, thick black mustache, wide straw hat, plaid shirt, leather cartridge belt, old hunting shotgun on his shoulder, misty forested hill at night",
       "negative_extra": "white beard, white mustache, double mustache, goatee, signature, text, letters, logo, watermark, frame, border, close-up, extreme close-up, face only, woman"
+    },
+    {
+      "id": "portrait_artesano_sarchi",
+      "out": "assets/portraits/artesano_sarchi.png",
+      "size": [
+        512,
+        512
+      ],
+      "seed": 1460,
+      "subject": "half-length portrait of an old Costa Rican woodcarver man, grey stubble, leather apron, carving mallet in hand, painted oxcart wheel behind him, workshop",
+      "negative_extra": "candle, candles, signature, text, letters, logo, watermark, frame, border, close-up, extreme close-up, face only, woman"
+    },
+    {
+      "id": "portrait_artesano_sarchi_f",
+      "out": "assets/portraits/artesano_sarchi_f.png",
+      "size": [
+        512,
+        512
+      ],
+      "seed": 1470,
+      "subject": "half-length portrait of an old Costa Rican woodcarver woman, grey hair bun, leather apron, carving mallet in hand, painted oxcart wheel behind her, workshop",
+      "negative_extra": "candle, candles, signature, text, letters, logo, watermark, frame, border, close-up, extreme close-up, face only, man, beard"
+    },
+    {
+      "id": "portrait_cafetalera",
+      "out": "assets/portraits/cafetalera.png",
+      "size": [
+        512,
+        512
+      ],
+      "seed": 1480,
+      "subject": "half-length portrait of a Costa Rican coffee picker woman, black braid, wide hat, woven basket at her waist, pruning knife in hand, coffee plants with red berries, night",
+      "negative_extra": "candle, candles, signature, text, letters, logo, watermark, frame, border, close-up, extreme close-up, face only, man, beard"
+    },
+    {
+      "id": "portrait_cafetalera_m",
+      "out": "assets/portraits/cafetalera_m.png",
+      "size": [
+        512,
+        512
+      ],
+      "seed": 1490,
+      "subject": "half-length portrait of a Costa Rican coffee picker man, black mustache, wide hat, woven basket at his waist, pruning knife in hand, coffee plants with red berries, night",
+      "negative_extra": "candle, candles, signature, text, letters, logo, watermark, frame, border, close-up, extreme close-up, face only, woman"
     }
   ],
   "sprites": {
@@ -6869,7 +6913,11 @@
       {"id": "pistero_motocross", "look": "young man, short black hair, black t-shirt, silver chain necklace, muddy brown work trousers, knee guards, tall motocross boots", "seed": 5340, "body": "humanoid", "weapon": "a steel tire wrench", "weapon_shape": {"kind": "line", "angle": 135, "length": 0.25, "width": 0.04, "hand": "right"}, "negative_extra": "wheel, wheels, tire, spokes, woman, helmet, goggles, motorcycle, bicycle, empty hands, dancing", "ref_crop": [150, 0, 420, 300]},
       {"id": "pistero_motocross_f", "look": "young woman, black ponytail with a red hair tie, mud-stained dark blouse with puffed sleeves, brown sash belt, muddy riding trousers, tall motocross boots", "seed": 5350, "body": "humanoid", "weapon": "a steel tire wrench", "weapon_shape": {"kind": "line", "angle": 135, "length": 0.25, "width": 0.04, "hand": "right"}, "negative_extra": "wheel, wheels, tire, spokes, man, beard, helmet, goggles, motorcycle, bicycle, skirt, bare legs, empty hands, dancing"},
       {"id": "cazadora_cerro", "look": "weathered woman hunter, two long black braids, wide straw hat, green plaid shirt, brown leather straps and cartridge belt, dark trousers", "seed": 5361, "body": "humanoid", "weapon": "an old double-barrel hunting shotgun", "weapon_shape": {"kind": "line", "angle": 135, "length": 0.45, "width": 0.05, "hand": "right"}, "negative_extra": "man, beard, skirt, bare legs, long coat, trench coat, bag, purse, bow, sword, stick, empty hands, dancing"},
-      {"id": "cazadora_cerro_m", "look": "weathered man hunter, thick black mustache, wide straw hat, dark green work shirt, brown leather straps and cartridge belt, dark trousers", "seed": 5370, "body": "humanoid", "weapon": "an old double-barrel hunting shotgun", "weapon_shape": {"kind": "line", "angle": 135, "length": 0.45, "width": 0.05, "hand": "right"}, "negative_extra": "woman, bow, sword, empty hands, dancing"}
+      {"id": "cazadora_cerro_m", "look": "weathered man hunter, thick black mustache, wide straw hat, dark green work shirt, brown leather straps and cartridge belt, dark trousers", "seed": 5370, "body": "humanoid", "weapon": "an old double-barrel hunting shotgun", "weapon_shape": {"kind": "line", "angle": 135, "length": 0.45, "width": 0.05, "hand": "right"}, "negative_extra": "woman, bow, sword, empty hands, dancing"},
+      {"id": "artesano_sarchi", "look": "old man woodcarver, grey stubble, leather apron over a white shirt, rolled sleeves, brown trousers, leather boots", "seed": 5380, "body": "humanoid", "weapon": "a wooden carving mallet", "weapon_shape": {"kind": "line", "angle": 135, "length": 0.22, "width": 0.05, "hand": "right"}, "negative_extra": "woman, sword, axe, empty hands, dancing"},
+      {"id": "artesano_sarchi_f", "look": "old woman woodcarver, grey hair in a bun, leather apron over a white blouse, rolled sleeves, long brown skirt, leather boots", "seed": 5390, "body": "humanoid", "weapon": "a wooden carving mallet", "weapon_shape": {"kind": "line", "angle": 135, "length": 0.22, "width": 0.05, "hand": "right"}, "negative_extra": "man, beard, sword, axe, empty hands, dancing"},
+      {"id": "cafetalera", "look": "weathered woman coffee picker, long black braid, wide-brimmed hat, long-sleeve work shirt, woven basket tied at her waist, dark trousers, rubber boots", "seed": 5400, "body": "humanoid", "weapon": "a curved pruning knife", "weapon_shape": {"kind": "line", "angle": 135, "length": 0.2, "width": 0.03, "hand": "right"}, "negative_extra": "man, beard, sword, gun, empty hands, dancing"},
+      {"id": "cafetalera_m", "look": "weathered man coffee picker, black mustache, wide-brimmed hat, long-sleeve work shirt, woven basket tied at his waist, dark trousers, rubber boots", "seed": 5410, "body": "humanoid", "weapon": "a curved pruning knife", "weapon_shape": {"kind": "line", "angle": 135, "length": 0.2, "width": 0.03, "hand": "right"}, "negative_extra": "woman, sword, gun, empty hands, dancing"}
     ]
   }
 }
