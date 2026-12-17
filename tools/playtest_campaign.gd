@@ -76,16 +76,21 @@ const SINKS := ["provisions", "heal_items", "stress_items", "ebais", "iglesia", 
 ## Building upgrades the bot buys (P3-16/P3-18/P3-21), first that it can afford wins; Maestría
 ## only when a hero going out is held back by the rank cap.
 const UPGRADE_ORDER := [["casa_comunal", "maestria_oficio"], ["casa_comunal", "plan_formacion"],
-	["iglesia", "iglesia_limosna"], ["cantina", "cantina_fiado"], ["taller", "forja_machetes"], ["taller", "chaperia_armaduras"],
+	["iglesia", "iglesia_limosna"], ["cantina", "cantina_fiado"],
+	# P6-50: the EBAIS and Pulpería discounts pay for themselves (the bot pays both every week).
+	["clinica", "equipo_medico_ritual"], ["pulperia", "cuenta_pulperia"],
+	["taller", "forja_machetes"], ["taller", "chaperia_armaduras"],
 	["iglesia", "iglesia_alivio"], ["taller", "horno_eficiente"],
 	["cantina", "cantina_alivio"], ["guardabosques", "entrenamiento_patrulla"], ["iglesia", "iglesia_capilla"],
 	["cantina", "cantina_corredor"], ["guardabosques", "guia_supervivencia"], ["feria", "feria_cadena"], ["feria", "feria_puestos"],
 	["taller", "bodega_hierros"],
-	# P6-50: the EBAIS and the Pulpería (the bot pays both every week), more candidates and
-	# beds, veterans, a bigger alforja, then the infernal gear (the bot swaps worn pieces).
-	["clinica", "equipo_medico_ritual"], ["pulperia", "cuenta_pulperia"], ["terminal", "rutas_regionales"],
-	["terminal", "veteranos_recomendados"], ["terminal", "dormitorios_cuadrilla"], ["pulperia", "despensa_central"],
-	["taller", "fragua_infernal"], ["feria", "puesto_medianoche"]]
+	# P6-50: more candidates and beds, veterans, a bigger alforja, the Feria's late gear (the
+	# Taller's comes earlier, with the Fragmentos it waits for: FRAGUA_AT).
+	["terminal", "rutas_regionales"], ["terminal", "veteranos_recomendados"], ["terminal", "dormitorios_cuadrilla"],
+	["pulperia", "despensa_central"], ["feria", "puesto_medianoche"]]
+## P6-50: with this many Fragmentos idle, the Fragua Infernal goes first among the upgrades
+## (a careful player spends them on the late gear rather than let them sit).
+const FRAGUA_AT := 4
 const SINK_NAMES := {"provisions": "Provisions", "heal_items": "Healing items", "stress_items": "Stress items",
 	"ebais": "EBAIS", "iglesia": "Iglesia", "ranks": "Skill ranks", "gear": "Equipment", "hires": "Hires",
 	"upgrades": "Building upgrades"}
@@ -261,6 +266,7 @@ func _play_week() -> Dictionary:
 		for lv in b.values():
 			up_lv += int(lv)
 	row["upgrade_levels"] = up_lv
+	row["building_levels"] = _gs.building_levels.duplicate(true)
 	return row
 
 
@@ -515,7 +521,12 @@ func _hub(row: Dictionary) -> void:
 	var bought_up: bool = true
 	while bought_up:
 		bought_up = false
-		for u in UPGRADE_ORDER:
+		var order: Array = UPGRADE_ORDER.duplicate()
+		if _gs.fragmentos >= FRAGUA_AT:
+			order.push_front(["taller", "fragua_infernal"])
+		else:
+			order.push_back(["taller", "fragua_infernal"])
+		for u in order:
 			if u[1] == "maestria_oficio" and not chosen.any(func(h): return _capped(h)):
 				continue
 			var cost: Dictionary = _gs.BuildingUpgradesScript.next_cost(_gs.building_levels, u[0], u[1])
@@ -1212,6 +1223,14 @@ func _print_economy() -> void:
 		up_lines.append("campaign %d — wk %d: %d of %d levels, %d Reliquias and %d Fragmentos left" % [c, int(last[c]["week"]),
 			int(last[c].get("upgrade_levels", 0)), total_lv, int(last[c].get("reliquias_end", 0)), int(last[c].get("fragmentos_end", 0))])
 	print("- Building upgrades: %s." % "; ".join(up_lines))
+	for c in last:
+		var bought: PackedStringArray = PackedStringArray()
+		var bl: Dictionary = last[c].get("building_levels", {})
+		for bid in bl:
+			for tid in bl[bid]:
+				if int(bl[bid][tid]) > 0:
+					bought.append("%s %d" % [tid, int(bl[bid][tid])])
+		print("  - campaign %d tracks: %s" % [c, ", ".join(bought) if not bought.is_empty() else "none"])
 	var late_n: Dictionary = {}
 	for r in _all_rows:
 		late_n[r["campaign"]] = int(late_n.get(r["campaign"], 0)) + int(r.get("late_gear_n", 0))

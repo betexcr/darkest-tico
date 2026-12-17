@@ -17,6 +17,51 @@ Newest entry first. Every agent session ends by adding an entry here (rules: [..
 
 ---
 
+## 2026-12-17 (77) — P6-50: full meta progression
+- **Agent / branch:** Claude Code (cloud) / `betomm/blissful-dijkstra-f06pdx`
+- **Status after session:** P6-50 review. P6-42 review (owner OK on the endings; art queued). P6-21 / 22 / 23 / 25 still on art.
+- **Changed:**
+  - `data/upgrades.json`:
+    - Terminal: *Rutas Regionales*, *Dormitorios de Cuadrilla* (the beds: the owner's 30, then 35 / 40 / 45; replaces `limits.roster_cap`), *Veteranos Recomendados*.
+    - Clínica: *Archivo de Costumbres*, *Equipo Médico-Ritual* (EBAIS), *Sala de Pacientes*.
+    - Pulpería: *Despensa Central*, *Cuenta en la Pulpería*.
+    - Fragmentos last levels on five older tracks.
+    - *Fragua Infernal* (Taller) and *Puesto de Medianoche* (Feria).
+  - `data/items.json`: 11 infernal pieces (`fragmentos`).
+  - `data/balance.json`: `upgrades.veteran_recruit_chance`; `limits.roster_cap` removed.
+  - `scripts/autoload/game_state.gd`:
+    - `roster_cap` / `recruit_pool_size` / `inventory_slots` read the tracks;
+    - `_season_recruit` is shared with the town event's veteran;
+    - Pulpería discount, EBAIS discount, Clínica discount and extra treatments;
+    - `item_fragmentos` / `is_infernal`; late gear on top of the Taller / Feria stock; buying spends Fragmentos.
+  - `scripts/domain/quirks.gd`: treatments are counted (an old save's `true` counts as one).
+  - `scripts/domain/building_upgrades.gd`: texts for the new effects.
+  - `scripts/hacienda/hacienda_hub.gd`: Mejoras on the Terminal / Clínica / Pulpería pages; the Clínica line follows *Sala de Pacientes*.
+  - `scripts/ui/shop_slot.gd`: shows "+2F" and refuses without Fragmentos.
+  - `tools/validate_data.py`: new effects, whole numbers, the required roster_cap track, item `fragmentos` rules, no infernal drops.
+  - `tools/playtest_campaign.gd`: the bot buys the new tracks and infernal gear; the report lists the tracks bought.
+  - `tests/test_upgrades.gd`: P6-50 block. `tests/test_balance.gd`: the cap.
+  - `tools/art_manifest.json`: 11 item icons, seeds 7600–7700, all under 77 tokens.
+  - Docs: doc 02 §3 / §6 / §8.x / §11, doc 04 §1.3, AGENTS.md §4, `docs/playtests/2026-12-17-p6-50.md`.
+- **Verified:**
+  - `validate_data.py` 0 errors (22 warnings: the pictures still queued).
+  - `tests/run_tests.gd` 34 of 34.
+  - Screenshots of the Terminal, Clínica, Pulpería and Taller pages.
+  - Bot campaigns against the commit before P6-50: 53% vs 46% cleared, inside the noise.
+- **Not verified / risks:**
+  - In ordinary bot campaigns the bot rarely affords any upgrade, so the new tracks were only bought in runs that started rich (see the playtest report).
+  - The infernal pieces have no icons yet: the shop shows the name in their place.
+- **Art chain:** `$S/chain.py` now also has a `p650_icons` step. `$S/chain_after.sh` restarts the chain once the current run ends, so the icons are made after the P6-42 grids.
+- **Decisions needed:**
+  - Should *Dormitorios de Cuadrilla* start lower than 30 so the track matters? I kept the owner's 30 from 2026-11-15.
+  - Are the infernal gear prices OK (1400–3000 ₡ + 1–2 Fragmentos)?
+  - Are *Fragua Infernal* / *Puesto de Medianoche* too dear (3 R + 2000–2500 ₡ + 2 F)?
+- **Next step:**
+  1. Commit face-passed sprites as they land.
+  2. When `$S/p642/por` has the grids, install the P6-42 art and add the `porton.json` backgrounds.
+  3. When `assets/items/` gets the 11 icons, commit them.
+  4. Then P6-51 (campaign bot for the whole campaign): start in `tools/playtest_campaign.gd` `_hub`, and look at why the bot keeps 15–25 Reliquias idle.
+
 ## 2026-12-17 (76) — P6-42: final arc (El Portón del Pacto, three acts, branching finale)
 - **Agent / branch:** Claude Code (cloud) / `betomm/blissful-dijkstra-f06pdx`
 - **Status after session:** P6-42 review (art queued). P6-30 done (owner: "Events look good"). P6-21 / 22 / 23 / 25 still on art.
