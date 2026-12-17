@@ -280,9 +280,9 @@ func _p650(gs) -> void:
 	for bid in ["terminal", "clinica", "pulperia"]:
 		_check(not UpgradesScript.tracks(bid).is_empty(), "%s has upgrade tracks" % bid)
 	# Terminal.
-	_check(gs.roster_cap() == 30, "a new campaign has the owner's 30 beds")
+	_check(gs.roster_cap() == 16, "a new campaign has 16 beds (owner 2026-12-17: start lower)")
 	gs.buy_upgrade("terminal", "dormitorios_cuadrilla")
-	_check(gs.roster_cap() == 35, "Dormitorios de Cuadrilla: 35 beds")
+	_check(gs.roster_cap() == 22, "Dormitorios de Cuadrilla: 22 beds")
 	gs.refresh_recruits()
 	var pool0: int = gs.recruit_pool.size()
 	gs.buy_upgrade("terminal", "rutas_regionales")

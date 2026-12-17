@@ -28,7 +28,7 @@ func _run() -> void:
 	_check(is_equal_approx(cr.hit_chance(0, 0, 0), bal.num("combat.hit_base")), "hit chance at even stats = combat.hit_base (%.2f)" % bal.num("combat.hit_base"))
 	_check(is_equal_approx(cr.hit_chance(100, 0, 0), bal.num("combat.hit_max")) and is_equal_approx(cr.hit_chance(0, 0, 100), bal.num("combat.hit_min")), "hit band clamps to combat.hit_min..hit_max")
 	_check(cr.final_damage(10, 0, 0, 1.0, true) == int(round(10 * bal.num("combat.crit_mult"))), "crit damage uses combat.crit_mult")
-	_check(gs.inventory_slots() == bal.int_of("limits.inventory_slots") and gs.roster_cap() == 30, "limits come from limits.* and the Terminal's beds")
+	_check(gs.inventory_slots() == bal.int_of("limits.inventory_slots") and gs.roster_cap() == 16, "limits come from limits.* and the Terminal's beds")
 	_check(is_equal_approx(gs.leader_hp_mult({"is_boss": true}), bal.num("enemies.boss_hp_mult")) and is_equal_approx(gs.leader_hp_mult({"is_elite": true}), bal.num("enemies.elite_hp_mult")) and gs.leader_hp_mult({}) == 1.0, "boss / elite leader HP multipliers")
 
 	print("Overrides change behaviour")

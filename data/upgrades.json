@@ -142,12 +142,12 @@
           { "reliquias": 1, "colones": 400, "value": 1 },
           { "reliquias": 2, "colones": 900, "value": 2 }
         ] },
-      { "id": "dormitorios_cuadrilla", "name": "Dormitorios de Cuadrilla", "effect": "roster_cap", "base": 30,
+      { "id": "dormitorios_cuadrilla", "name": "Dormitorios de Cuadrilla", "effect": "roster_cap", "base": 16,
         "desc": "Más camarotes en la galera: caben más héroes en la hacienda.",
         "levels": [
-          { "reliquias": 1, "colones": 500, "value": 35 },
-          { "reliquias": 2, "colones": 1000, "value": 40 },
-          { "reliquias": 3, "colones": 1600, "value": 45 }
+          { "reliquias": 1, "colones": 500, "value": 22 },
+          { "reliquias": 2, "colones": 1000, "value": 30 },
+          { "reliquias": 3, "colones": 1600, "value": 40 }
         ] },
       { "id": "veteranos_recomendados", "name": "Veteranos Recomendados", "effect": "recruit_level", "base": 0,
         "desc": "El chofer recomienda gente con colmillo: algunos candidatos llegan con Resolución y rangos.",

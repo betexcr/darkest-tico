@@ -17,6 +17,20 @@ Newest entry first. Every agent session ends by adding an entry here (rules: [..
 
 ---
 
+## 2026-12-17 (78) — P6-50: the beds start at 16
+- **Agent / branch:** Claude Code (cloud) / `betomm/blissful-dijkstra-f06pdx`
+- **Status after session:** P6-50 review. P6-42 review (art queued). P6-21 / 22 / 23 / 25 still on art.
+- **Changed:**
+  - `data/upgrades.json`: *Dormitorios de Cuadrilla* base 30 → 16, levels 22 / 30 / 40 (prices unchanged). Owner 2026-12-17: "start lower" so the upgrade matters.
+  - `tests/test_upgrades.gd`, `tests/test_balance.gd`: expect 16 / 22.
+  - Doc 02 §3, plan P6-50, AGENTS.md §4 (Recruits and building-upgrade lines).
+- **Verified:** `validate_data.py` 0 errors (22 picture warnings). All 34 test files pass.
+- **Not verified / risks:** an old save with more than 16 heroes keeps them all; it just can't hire (or take event recruits) until a bed frees up or the upgrade is bought. No migration needed.
+- **Decisions needed:** infernal gear prices; *Fragua Infernal* / *Puesto de Medianoche* costs (handoff 77).
+- **Next step:** P6-51 — open `tools/playtest_campaign.gd` `_hub` and find why the bot leaves Reliquias unspent (it bought ~5 upgrade levels in 32 weeks, docs/playtests/2026-12-17-p6-50.md).
+
+---
+
 ## 2026-12-17 (77) — P6-50: full meta progression
 - **Agent / branch:** Claude Code (cloud) / `betomm/blissful-dijkstra-f06pdx`
 - **Status after session:** P6-50 review. P6-42 review (owner OK on the endings; art queued). P6-21 / 22 / 23 / 25 still on art.

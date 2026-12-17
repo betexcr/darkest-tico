@@ -1120,7 +1120,7 @@ Every region task includes: the generator and pools; 8–10 enemies following do
 - Status: `review` (Claude Code, `betomm/blissful-dijkstra-f06pdx`, 2026-12-17; handoff 77: icons queued, the bot rarely affords the new tracks) · Depends: P6-05 · Spec: `02`, `04`
 - Upgrade trees for every hub building (the buildings without tracks, and late tiers paid with Fragmentos), late gear tiers.
 - Built (doc 02 §3 / §6 / §9 / §11, doc 04 §1.3):
-  - **Terminal:** *Rutas Regionales* (+1 / +2 candidates), *Dormitorios de Cuadrilla* (the beds: the owner's 30, then 35 / 40 / 45; replaces `limits.roster_cap`), *Veteranos Recomendados* (candidates at Resolución up to 1 / 2 / 3, ranks to match; `upgrades.veteran_recruit_chance`).
+  - **Terminal:** *Rutas Regionales* (+1 / +2 candidates), *Dormitorios de Cuadrilla* (the beds: 16 at the start, owner 2026-12-17, then 22 / 30 / 40; replaces `limits.roster_cap`), *Veteranos Recomendados* (candidates at Resolución up to 1 / 2 / 3, ranks to match; `upgrades.veteran_recruit_chance`).
   - **Clínica:** *Archivo de Costumbres* (-15 / -30 / -45% on treatments), *Equipo Médico-Ritual* (-15 / -30% at the EBAIS), *Sala de Pacientes* (two treatments of each kind a week).
   - **Pulpería:** *Despensa Central* (+4 / +8 alforja slots), *Cuenta en la Pulpería* (-10 / -20% on consumables).
   - **Fragmentos tiers:** a last level costing 1 Fragmento on *Bancas de Cedro*, *Marimba de Planta*, *Tamaño de Puestos*, *Bodega de Hierros* and *Guía de Supervivencia*.

@@ -66,7 +66,7 @@ The EBAIS stays a button on each roster row. Mejoras de Hacienda has no picture 
 ### Upgrades built (P6-50, 2026-12-17)
 
 - *Rutas Regionales* +1 / +2 candidates a week (they step off the bus at once; 1 R + 400 ₡, 2 R + 900 ₡).
-- *Dormitorios de Cuadrilla*: the beds. A new campaign keeps the owner's 30 (the old `limits.roster_cap`, which this track replaces), then 35 / 40 / 45 (1 R + 500 ₡, 2 R + 1000 ₡, 3 R + 1600 ₡).
+- *Dormitorios de Cuadrilla*: the beds. A new campaign starts with 16 (owner 2026-12-17: start lower so the upgrade matters; it replaces the old `limits.roster_cap` of 30), then 22 / 30 / 40 (1 R + 500 ₡, 2 R + 1000 ₡, 3 R + 1600 ₡).
 - *Veteranos Recomendados*: each candidate has `balance.json upgrades.veteran_recruit_chance` (50%) to arrive at Resolución 1 to 1 / 2 / 3, skills ranked to match (the same rule as the town event's veteran). The last level also costs 1 Fragmento.
 
 ### Design Intent
