@@ -212,6 +212,8 @@ Role model follows DD tactical ranks and FF-style clarity.
   - `Mano de Taller`: repair-like armor buff.
   - `Negocio Redondo`: post-fight loot bonus chance.
 
+- **Built (P6-22, 2026-12-17)** as `artesano_sarchi` ("Artesano de Sarchí" / "Artesana de Sarchí", art base sex m). Basic attack *Mazazo de Taller* (the carver's mallet, may stun); *Brochazo de Carreta* (carreta paint: fichado and Salado −8 esquiva, reaches 1–4); *Herramienta Fina* (party +4 precisión, and `expedition_buff` trap_pct 25 for 3 fights); *Pulido de Reliquia* (ally, `trinket_boost_pct` 50 for 3 turns: the class's ally skill). To learn: `Mano de Taller` (ally +15 protección), `Negocio Redondo` (party `expedition_buff` loot_pct 25 for 3 fights), `Formón Certero` (`pierce_pct` 50). Camp skills *Revisar las trampas* (trap_pct 30) and *Regatear en la feria* (loot_pct 20).
+
 ## 14) Cafetalera
 
 - Role: Specialist / Morale
@@ -222,6 +224,8 @@ Role model follows DD tactical ranks and FF-style clarity.
   - `Ronda de Termo`: small party stress heal.
   - `Mano Firme`: ally debuff cleanse.
   - `Cosecha Dura`: self buff, then single-target strike.
+
+- **Built (P6-22, 2026-12-17)** as `cafetalera` ("Cafetalera" / "Cafetalero", art base sex f). Basic attack *Tajo de Podadera* (the curved pruning knife, may bleed); *Café Chorreado* (party +3 velocidad, −15% estrés recibido); *Ronda de Termo* (party stress relief 6); *Mano Firme* (ally: small heal, cures sangrado, veneno, quemado, salado, amarrado, susto). To learn: `Cosecha Dura` (strike, then herself +15% daño), `Cajuelazo` (from 3–4, a full cajuela of coffee, may stun), `Agua Dulce con Limón` (ally heal and stress relief).
 
 ## 15) Pescador del Pacifico
 

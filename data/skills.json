@@ -1867,6 +1867,315 @@
         }
       },
       "description": "Un silbido largo que se oye en todo el cerro: la cuadrilla se calma, pierde el susto y queda chiva, +5 esquiva por 2 turnos."
+    },
+    {
+      "id": "mazazo_de_taller",
+      "name": "Mazazo de Taller",
+      "kind": "attack",
+      "target": "enemy",
+      "use_ranks": [
+        1,
+        2,
+        3
+      ],
+      "target_ranks": [
+        1,
+        2
+      ],
+      "damage_min": 3,
+      "damage_max": 6,
+      "skill_accuracy": 3,
+      "stress_on_hit_target": 2,
+      "applies": {
+        "status": "aturdido",
+        "chance": 0.15,
+        "turns": 1
+      },
+      "description": "El mazo de tallar que usa para las ruedas de carreta, pero en la cabeza: poco daño y lo puede dejar atarantado."
+    },
+    {
+      "id": "brochazo_de_carreta",
+      "name": "Brochazo de Carreta",
+      "kind": "attack",
+      "target": "enemy",
+      "use_ranks": [
+        2,
+        3,
+        4
+      ],
+      "target_ranks": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "damage_min": 1,
+      "damage_max": 3,
+      "skill_accuracy": 6,
+      "applies": [
+        {
+          "status": "fichado",
+          "chance": 1.0,
+          "turns": 3
+        },
+        {
+          "status": "salado",
+          "chance": 0.7,
+          "turns": 2,
+          "mods": {
+            "dodge": -8
+          }
+        }
+      ],
+      "description": "Le tira la pintura de las carretas, roja y amarilla con flores: queda fichado y salado, -8 esquiva. Así no hay quien lo pierda de vista."
+    },
+    {
+      "id": "herramienta_fina",
+      "name": "Herramienta Fina",
+      "kind": "buff",
+      "target": "party",
+      "use_ranks": [
+        2,
+        3,
+        4
+      ],
+      "stress_relief": 2,
+      "applies": {
+        "status": "chiva",
+        "turns": 2,
+        "mods": {
+          "accuracy": 4
+        }
+      },
+      "expedition_buff": {
+        "name": "Herramienta Fina",
+        "mods": {
+          "trap_pct": 25
+        },
+        "fights": 3
+      },
+      "description": "Reparte las gubias finas del taller: la cuadrilla queda chiva, +4 precisión, y por 3 peleas desarma trampas con +25%."
+    },
+    {
+      "id": "pulido_de_reliquia",
+      "name": "Pulido de Reliquia",
+      "kind": "buff",
+      "target": "ally",
+      "use_ranks": [
+        2,
+        3,
+        4
+      ],
+      "trinket_boost_pct": 50,
+      "turns": 3,
+      "description": "Le saca brillo a los chunches del compañero con cera y un trapito: sus accesorios rinden +50% por 3 turnos."
+    },
+    {
+      "id": "mano_de_taller",
+      "name": "Mano de Taller",
+      "kind": "buff",
+      "target": "ally",
+      "use_ranks": [
+        2,
+        3,
+        4
+      ],
+      "stress_relief": 2,
+      "applies": {
+        "status": "chiva",
+        "turns": 3,
+        "mods": {
+          "prot": 15
+        }
+      },
+      "description": "Le remienda la ropa y le pega cuero donde más se ocupa: el aliado elegido queda chiva, +15 protección por 3 turnos."
+    },
+    {
+      "id": "negocio_redondo",
+      "name": "Negocio Redondo",
+      "kind": "buff",
+      "target": "party",
+      "use_ranks": [
+        2,
+        3,
+        4
+      ],
+      "stress_relief": 3,
+      "expedition_buff": {
+        "name": "Negocio Redondo",
+        "mods": {
+          "loot_pct": 25
+        },
+        "fights": 3
+      },
+      "description": "Ya le está sacando precio a todo lo que hay en el piso: por 3 peleas los enemigos sueltan botín +25% más seguido."
+    },
+    {
+      "id": "formon_certero",
+      "name": "Formón Certero",
+      "kind": "attack",
+      "target": "enemy",
+      "use_ranks": [
+        1,
+        2,
+        3
+      ],
+      "target_ranks": [
+        1,
+        2
+      ],
+      "damage_min": 4,
+      "damage_max": 7,
+      "skill_accuracy": 2,
+      "skill_crit": 3,
+      "pierce_pct": 50,
+      "description": "El formón entra por la veta, como en la madera de cedro: ignora la mitad de la protección."
+    },
+    {
+      "id": "tajo_de_podadera",
+      "name": "Tajo de Podadera",
+      "kind": "attack",
+      "target": "enemy",
+      "use_ranks": [
+        1,
+        2,
+        3
+      ],
+      "target_ranks": [
+        1,
+        2
+      ],
+      "damage_min": 3,
+      "damage_max": 6,
+      "skill_accuracy": 3,
+      "stress_on_hit_target": 2,
+      "applies": {
+        "status": "sangrado",
+        "chance": 0.3,
+        "turns": 3,
+        "value": 1
+      },
+      "description": "La podadera de los cafetos, curva y bien afilada: puede dejarlo sangrando."
+    },
+    {
+      "id": "cafecito_chorreado",
+      "name": "Café Chorreado",
+      "kind": "buff",
+      "target": "party",
+      "use_ranks": [
+        2,
+        3,
+        4
+      ],
+      "stress_relief": 2,
+      "applies": {
+        "status": "chiva",
+        "turns": 3,
+        "mods": {
+          "speed": 3,
+          "stress_pct": -15
+        }
+      },
+      "description": "Café de bolsita chorreado ahí mismo: la cuadrilla queda chiva, +3 velocidad y -15% estrés recibido por 3 turnos."
+    },
+    {
+      "id": "ronda_de_termo",
+      "name": "Ronda de Termo",
+      "kind": "buff",
+      "target": "party",
+      "use_ranks": [
+        2,
+        3,
+        4
+      ],
+      "stress_relief": 6,
+      "description": "Saca el termo y las tacitas de lata y le sirve a todos: alivia el estrés de toda la cuadrilla."
+    },
+    {
+      "id": "mano_firme",
+      "name": "Mano Firme",
+      "kind": "heal",
+      "target": "ally",
+      "use_ranks": [
+        2,
+        3,
+        4
+      ],
+      "heal_min": 2,
+      "heal_max": 4,
+      "cure": [
+        "sangrado",
+        "veneno",
+        "quemado",
+        "salado",
+        "amarrado",
+        "susto"
+      ],
+      "description": "Con la misma mano que escoge el grano bueno: cura un poco al aliado elegido y le quita sangrado, veneno, quemaduras, lo salado, el amarre y el susto."
+    },
+    {
+      "id": "cosecha_dura",
+      "name": "Cosecha Dura",
+      "kind": "attack",
+      "target": "enemy",
+      "use_ranks": [
+        1,
+        2,
+        3
+      ],
+      "target_ranks": [
+        1,
+        2
+      ],
+      "damage_min": 4,
+      "damage_max": 8,
+      "skill_accuracy": 2,
+      "self_applies": {
+        "status": "chiva",
+        "turns": 2,
+        "mods": {
+          "dmg_pct": 15
+        }
+      },
+      "description": "Como en la última semana de cogida, sin parar: pega fuerte y queda chiva, +15% de daño por 2 turnos."
+    },
+    {
+      "id": "cajuelazo",
+      "name": "Cajuelazo",
+      "kind": "attack",
+      "target": "enemy",
+      "use_ranks": [
+        3,
+        4
+      ],
+      "target_ranks": [
+        1,
+        2
+      ],
+      "damage_min": 2,
+      "damage_max": 5,
+      "skill_accuracy": 3,
+      "applies": {
+        "status": "aturdido",
+        "chance": 0.5,
+        "turns": 1
+      },
+      "description": "Le tira una cajuela llena de café maduro, que pesa más de lo que parece: lo puede dejar atarantado."
+    },
+    {
+      "id": "agua_dulce_con_limon",
+      "name": "Agua Dulce con Limón",
+      "kind": "heal",
+      "target": "ally",
+      "use_ranks": [
+        2,
+        3,
+        4
+      ],
+      "heal_min": 4,
+      "heal_max": 6,
+      "stress_relief": 4,
+      "description": "Tapa de dulce, limón y un chorrito de jengibre: cura al aliado elegido y le alivia el estrés."
     }
   ]
 }

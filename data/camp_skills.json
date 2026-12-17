@@ -145,6 +145,18 @@
     {"id": "leer_las_huellas", "name": "Leer las huellas", "cost": 3, "target": "party", "classes": ["cazadora_cerro"], "desc": "Cuadrilla: +50% explorar salas por 4 peleas.", "effects": {"buff": {"mods": {"scout_pct": 50}, "fights": 4}}},
     {"id": "afilar_el_cuchillo", "name": "Afilar el cuchillo", "cost": 2, "target": "self", "classes": ["cazadora_cerro"], "desc": "Propio: +6 crítico por 4 peleas.", "effects": {"buff": {"mods": {"crit": 6}, "fights": 4}}},
     {"id": "te_de_juanilama", "name": "Té de juanilama", "cost": 2, "target": "ally", "classes": ["cazadora_cerro"], "desc": "Un compañero: -15 estrés.", "effects": {"stress": -15}},
-    {"id": "trampas_alrededor", "name": "Trampas alrededor", "cost": 3, "target": "party", "classes": ["cazadora_cerro"], "desc": "Cuadrilla: -10% estrés recibido por 4 peleas.", "effects": {"buff": {"mods": {"stress_pct": -10}, "fights": 4}}}
+    {"id": "trampas_alrededor", "name": "Trampas alrededor", "cost": 3, "target": "party", "classes": ["cazadora_cerro"], "desc": "Cuadrilla: -10% estrés recibido por 4 peleas.", "effects": {"buff": {"mods": {"stress_pct": -10}, "fights": 4}}},
+    {"id": "tallar_un_amuleto", "name": "Tallar un amuleto", "cost": 3, "target": "ally", "classes": ["artesano_sarchi"], "desc": "Un compañero: +5 protección por 4 peleas.", "effects": {"buff": {"mods": {"prot": 5}, "fights": 4}}},
+    {"id": "pintar_la_carreta", "name": "Pintar la carreta", "cost": 3, "target": "party", "classes": ["artesano_sarchi"], "desc": "Cuadrilla: -10 estrés.", "effects": {"stress": -10}},
+    {"id": "revisar_las_trampas", "name": "Revisar las trampas", "cost": 3, "target": "party", "classes": ["artesano_sarchi"], "desc": "Cuadrilla: +30% desarmar trampas por 4 peleas.", "effects": {"buff": {"mods": {"trap_pct": 30}, "fights": 4}}},
+    {"id": "regatear_en_la_feria", "name": "Regatear en la feria", "cost": 3, "target": "party", "classes": ["artesano_sarchi"], "desc": "Cuadrilla: +20% botín por 4 peleas.", "effects": {"buff": {"mods": {"loot_pct": 20}, "fights": 4}}},
+    {"id": "cuentos_del_taller", "name": "Cuentos del taller", "cost": 3, "target": "others", "classes": ["artesano_sarchi"], "desc": "Propio: -12 estrés. Compañeros: -5 estrés.", "effects": {"stress": -5}, "self_effects": {"stress": -12}},
+    {"id": "aceitar_las_herramientas", "name": "Aceitar las herramientas", "cost": 2, "target": "self", "classes": ["artesano_sarchi"], "desc": "Propio: +5 precisión por 4 peleas.", "effects": {"buff": {"mods": {"accuracy": 5}, "fights": 4}}},
+    {"id": "cafe_de_medianoche", "name": "Café de medianoche", "cost": 3, "target": "party", "classes": ["cafetalera"], "desc": "Cuadrilla: -8 estrés.", "effects": {"stress": -8}},
+    {"id": "tamal_de_cerdo", "name": "Tamal de cerdo", "cost": 3, "target": "party", "classes": ["cafetalera"], "desc": "Cuadrilla: cura 10% PV.", "effects": {"heal_pct": 10}},
+    {"id": "canto_de_cogida", "name": "Canto de cogida", "cost": 2, "target": "ally", "classes": ["cafetalera"], "desc": "Un compañero: -15 estrés.", "effects": {"stress": -15}},
+    {"id": "agua_dulce_caliente", "name": "Agua dulce caliente", "cost": 2, "target": "ally", "classes": ["cafetalera"], "desc": "Un compañero: cura 20% PV.", "effects": {"heal_pct": 20}},
+    {"id": "cuidar_el_patio", "name": "Cuidar el patio de secado", "cost": 3, "target": "self", "classes": ["cafetalera"], "desc": "Evita la emboscada. Propio: -5 estrés.", "effects": {"stress": -5}, "prevent_ambush": true},
+    {"id": "grano_escogido", "name": "Grano escogido", "cost": 3, "target": "party", "classes": ["cafetalera"], "desc": "Cuadrilla: +3 velocidad por 4 peleas.", "effects": {"buff": {"mods": {"speed": 3}, "fights": 4}}}
   ]
 }

@@ -1045,8 +1045,9 @@ Every region task includes: the generator and pools; 8–10 enemies following do
   - Portraits are in (owner picks). Battle sprites are being generated.
 
 ### P6-22 · M · Classes: Artesano de Sarchí + Cafetalera
-- Status: `todo` · Depends: P6-04 · Spec: `03` nos. 13, 14
+- Status: `in-progress (Claude Code, betomm/blissful-dijkstra-f06pdx, 2026-12-17)` · Depends: P6-04 · Spec: `03` nos. 13, 14
 - Done when: [ ] the class checklist for both
+- So far: `artesano_sarchi` (Artesano / Artesana de Sarchí) and `cafetalera` (Cafetalera / Cafetalero) in `data/heroes.json`, 14 skills (trinket_boost_pct, expedition_buff trap_pct / loot_pct, pierce_pct), 12 camp skills, names (doc 03 notes). Sims running; portraits and sprites not started.
 
 ### P6-23 · M · Classes: Pescador del Pacífico + Sabanero de Guanacaste
 - Status: `todo` · Depends: P6-03, P6-04 · Spec: `03` nos. 15, 16
