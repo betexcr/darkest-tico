@@ -2102,6 +2102,21 @@ func _show_journal() -> void:
 		col.add_child(head)
 		col.add_child(CardScript.label(str(e.get("date", "")), 12, CardScript.HINT, true, 600.0))
 		col.add_child(CardScript.label(str(e.get("text", "")), 14, CardScript.TEXT, true, 600.0))
+	# P6-41: the Llave del Portón and its three ritual components.
+	var portal: Dictionary = StoryScript.portal()
+	if not portal.is_empty():
+		col.add_child(CardScript.rule())
+		col.add_child(CardScript.section(str(portal.get("key_name", "Llave del Portón"))))
+		for c in GameState.portal_components():
+			if bool(c["found"]):
+				col.add_child(CardScript.label("✔ %s — %s" % [c.get("name", ""), c.get("text", "")], 14, CardScript.GOOD, true, 600.0))
+			else:
+				col.add_child(CardScript.label("✗ %s — %s" % [c.get("name", ""), _component_hint(c)], 14, CardScript.MUTED, true, 600.0))
+		if GameState.final_arc_open():
+			col.add_child(CardScript.label(str(portal.get("ready_text", "")), 15, CardScript.GOLD, true, 600.0))
+		elif GameState.portal_key_complete():
+			col.add_child(CardScript.label("La llave está completa. Falta vencer a %d jefes de región (van %d)." % [
+				int(portal.get("clears_needed", 0)), RegionProgressScript.cleared_count(GameState.regions_cleared)], 14, CardScript.HINT, true, 600.0))
 	var muts: Array = []
 	for r in RegionProgressScript.entries():
 		var m: Dictionary = StoryScript.mutation_for_region(str(r.get("id", "")))
@@ -2119,12 +2134,25 @@ func _show_journal() -> void:
 	_popup_card(dlg)
 
 
+## Where a missing ritual component is: "la guarda la Campanera Sin Rostro, en Veterano o más difícil".
+func _component_hint(c: Dictionary) -> String:
+	var who: PackedStringArray = PackedStringArray()
+	for rid in c.get("regions", []):
+		who.append("%s (%s)" % [_lower_article(GameState.region_boss_name(str(rid))), GameState.region_name(str(rid))])
+	var diff: String = str(ResolveSystemScript.difficulty(str(c.get("min_difficulty", ""))).get("name", ""))
+	return "la tiene %s; sale al vencer a ese jefe en %s o más difícil." % [" o ".join(who), diff]
+
+
 func _journal_hint(region_id: String) -> String:
-	var boss: String = GameState.region_boss_name(region_id)
+	return "una libreta que guarda %s (%s)" % [_lower_article(GameState.region_boss_name(region_id)), GameState.region_name(region_id)]
+
+
+## "El Herrero del Cráter" -> "el Herrero del Cráter", for the middle of a sentence.
+func _lower_article(boss_name: String) -> String:
 	for art in ["El ", "La "]:
-		if boss.begins_with(art):
-			boss = art.to_lower() + boss.substr(art.length())
-	return "una libreta que guarda %s (%s)" % [boss, GameState.region_name(region_id)]
+		if boss_name.begins_with(art):
+			return art.to_lower() + boss_name.substr(art.length())
+	return boss_name
 
 
 func _refresh_event_button() -> void:

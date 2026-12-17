@@ -332,3 +332,15 @@ Rules:
   - Minimum 4 regional apex clears
   - Portal key assembled from 3 ritual components
   - Story lock opens final mission chain
+
+**Built (P6-41, 2026-12-17):** `story.json` `portal`, rules in `scripts/domain/story.gd`.
+- **The three ritual components**, each given the first time its boss falls on Veterano or harder (`story_flags` `comp_<id>`):
+  - *Página del contrato*: the Segua or the Capataz.
+  - *Badajo de la campana*: the Campanera.
+  - *Llave sin dientes*: the Herrero.
+- **The key and the unlock:** with all three, the *Llave del Portón* is complete (`porton_key`). The key plus 4 region bosses beaten opens the final arc (`final_arc_open`; `GameState.final_arc_open()`). P6-42 builds the missions behind it.
+- **What the player sees:**
+  - The Diario has a *Llave del Portón* section: what's found, and where and on which difficulty the rest are.
+  - The victory card names the component, the finished key and the opening.
+- **Old saves** get the components of bosses they already beat on Veterano or Campeón (`regions_cleared` keeps the difficulty).
+- Nothing new in the save shape (all in `story_flags`, v22).

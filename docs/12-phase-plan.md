@@ -1096,9 +1096,10 @@ Every region task includes: the generator and pools; 8–10 enemies following do
 - Result: doc 05 §5 "Built (P6-40)". Story-beat class unlocks (P6-24) can now use `story_flags`; the Pescador still uses "any 3 regions".
 
 ### P6-41 · M · Portal preconditions
-- Status: `todo` · Depends: P6-40, P6-12 · Spec: `05` §5
+- Status: `review` (Claude Code, `betomm/blissful-dijkstra-f06pdx`, 2026-12-17): owner to OK "Veterano or harder" for the components · Depends: P6-40, P6-12 · Spec: `05` §5
 - 4 apex clears plus a Portal key assembled from 3 ritual components (region drops) unlock the final mission chain.
-- Done when: [ ] components drop and show in the hub; [ ] the key and the unlock; [ ] save + fixture; [ ] tests
+- Done when: [x] components drop and show in the hub (Diario); [x] the key and the unlock (`GameState.final_arc_open`); [x] save + fixture (in `story_flags`, save v22 from P6-40; old saves backfilled); [x] tests (`tests/test_portal_key.gd`)
+- Result: doc 05 §5 "Built (P6-41)". The components come from region bosses (not random drops), on Veterano or harder, so the final arc needs harder runs.
 
 ### P6-42 · L · Final arc
 - Status: `todo` · Depends: P6-41 · Spec: `05` §3.3

@@ -26,6 +26,42 @@
       "text": "Debajo de la hacienda hay una puerta que el abuelo abrió para salvar una cosecha. Del otro lado esperan los tres notarios del pacto. Para llegar hasta ellos hace falta una llave, y la llave no está completa."
     }
   ],
+  "portal": {
+    "_doc": "P6-41 (doc 05 §5): the final arc opens with clears_needed region bosses beaten and the Llave del Portón, put together by itself once the three ritual components are found. Each component comes the first time one of its regions' bosses falls on min_difficulty or harder (story_flags comp_<id>).",
+    "clears_needed": 4,
+    "key_name": "Llave del Portón",
+    "ready_text": "La llave está completa y ya van cuatro jefes vencidos. Debajo de la bodega, el Portón se oye respirar.",
+    "components": [
+      {
+        "id": "pagina_del_contrato",
+        "name": "Página del contrato",
+        "regions": [
+          "bosque",
+          "canaverales"
+        ],
+        "min_difficulty": "veterano",
+        "text": "Una página del trato del abuelo, firmada con una tinta que todavía está húmeda. La guardaban la Segua o el Capataz."
+      },
+      {
+        "id": "badajo_de_la_campana",
+        "name": "Badajo de la campana",
+        "regions": [
+          "pueblo_fantasma"
+        ],
+        "min_difficulty": "veterano",
+        "text": "El badajo con que la Campanera tocaba a muerto por los vivos. Pesa más de lo que debería."
+      },
+      {
+        "id": "llave_sin_dientes",
+        "name": "Llave sin dientes",
+        "regions": [
+          "ruinas_volcanicas"
+        ],
+        "min_difficulty": "veterano",
+        "text": "La llave que el herrero del cráter forjó para el abuelo. No abre nada, todavía."
+      }
+    ]
+  },
   "prologue": {
     "id": "carta_del_abuelo",
     "title": "Carta del abuelo",

@@ -17,6 +17,26 @@ Newest entry first. Every agent session ends by adding an entry here (rules: [..
 
 ---
 
+## 2026-12-17 (74) — P6-41: Portal preconditions (Llave del Portón)
+- **Agent / branch:** Claude Code (cloud) / `betomm/blissful-dijkstra-f06pdx`
+- **Status after session:** P6-41 review. P6-40 / P6-24 review; P6-21 / 22 / 23 / 25 still on art (entry 71).
+- **Changed:**
+  - `data/story.json` `portal`: 3 components with regions and min difficulty, `clears_needed` 4, key name and text.
+  - `scripts/domain/story.gd`: components, key, final-arc rules.
+  - `scripts/autoload/game_state.gd`:
+    - `record_region_clear` sets `comp_*`, `porton_key`, `final_arc_open`;
+    - load backfills them from `regions_cleared`;
+    - summary `components` / `key_done` / `final_arc_opened`;
+    - `portal_components`, `portal_key_complete`, `final_arc_open`.
+  - `scripts/hacienda/hacienda_hub.gd`: the Diario's *Llave del Portón* section.
+  - `scripts/expedition/victory_screen.gd`: lines for components, the key and the opening.
+  - `tools/validate_data.py`: portal checks.
+  - `tests/test_portal_key.gd` (new); doc 05 §5; plan.
+- **Verified:** `validate_data.py` 0 errors; `tests/run_tests.gd` 33 of 33; screenshot of the diary key section.
+- **Not verified / risks:** nothing uses `final_arc_open()` yet; P6-42 will add the final missions behind it.
+- **Decisions needed:** components only from bosses on Veterano or harder (my default, so the final arc needs harder runs)? Aprendiz would make the key come with the clears.
+- **Next step:** P6-42 (final arc) needs art and three new fights. Start with `data/regions.json` (a Portal region locked on `final_arc_open`) and doc 05 §3.3.
+
 ## 2026-12-17 (73) — P6-40: narrative chapters (Diario del abuelo, mutations)
 - **Agent / branch:** Claude Code (cloud) / `betomm/blissful-dijkstra-f06pdx`
 - **Status after session:** P6-40 review (owner to read the texts). P6-21 / 22 / 23 / 25 still on art (entry 71); P6-24 review (entry 72).

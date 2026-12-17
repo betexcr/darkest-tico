@@ -97,3 +97,40 @@ static func apply_mutations(enemy: Dictionary, mutations: Array) -> PackedString
 	if not names.is_empty():
 		enemy["mutations"] = names
 	return names
+
+
+# --- Portal key (P6-41, doc 05 §5) ------------------------------------------------------
+
+static func portal() -> Dictionary:
+	var p = data().get("portal", {})
+	return p if p is Dictionary else {}
+
+
+static func component_flag(component_id: String) -> String:
+	return "comp_" + component_id
+
+
+static func components() -> Array:
+	return portal().get("components", [])
+
+
+## The components a boss kill in `region_id` on `difficulty_id` earns. `difficulty_ids` is the
+## difficulty order (easiest first); a component needs its min_difficulty or a harder one.
+static func components_for_clear(region_id: String, difficulty_id: String, difficulty_ids: Array) -> Array:
+	var at: int = difficulty_ids.find(difficulty_id)
+	var out: Array = []
+	for c in components():
+		if c is Dictionary and (c.get("regions", []) as Array).has(region_id) \
+				and at >= 0 and at >= difficulty_ids.find(str(c.get("min_difficulty", ""))):
+			out.append(c)
+	return out
+
+
+static func key_complete(flags: Dictionary) -> bool:
+	var comps: Array = components()
+	return not comps.is_empty() and comps.all(func(c): return bool(flags.get(component_flag(str(c.get("id", ""))), false)))
+
+
+## The final arc opens with the key and enough region bosses beaten.
+static func final_arc_open(flags: Dictionary, cleared_count: int) -> bool:
+	return key_complete(flags) and cleared_count >= int(portal().get("clears_needed", 0))

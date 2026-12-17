@@ -1435,6 +1435,22 @@ def check_story(errors: list) -> None:
     for c in chs:
         if not (c.get("id") and c.get("title") and c.get("text")):
             errors.append(f"story.json: chapter '{c.get('id')}' needs id, title and text")
+    # P6-41: the Portal key: three components from known regions and difficulties.
+    po = st.get("portal") or {}
+    diff_ids = [d.get("id") for d in (load(DATA / "progression.json") or {}).get("difficulties", [])]
+    cn = po.get("clears_needed")
+    if not isinstance(cn, int) or not 1 <= cn <= len(reg_ids):
+        errors.append(f"story.json: portal.clears_needed must be 1..{len(reg_ids)}")
+    comps = po.get("components") or []
+    if len(comps) != 3 or len({c.get("id") for c in comps}) != 3:
+        errors.append("story.json: portal needs 3 components with different ids (doc 05 §5)")
+    for c in comps:
+        if not (c.get("name") and c.get("text")):
+            errors.append(f"story.json: component '{c.get('id')}' needs name and text")
+        if not c.get("regions") or any(r not in reg_ids for r in c.get("regions", [])):
+            errors.append(f"story.json: component '{c.get('id')}' regions must be known region ids")
+        if c.get("min_difficulty") not in diff_ids:
+            errors.append(f"story.json: component '{c.get('id')}' min_difficulty must be one of {diff_ids}")
     for key, need in (("fragments", ("id", "title", "date", "text")), ("mutations", ("id", "name", "text", "family", "mods"))):
         rows = st.get(key) or []
         seen = [r.get("region") for r in rows]

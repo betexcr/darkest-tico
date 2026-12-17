@@ -65,6 +65,13 @@ func _ready() -> void:
 		col.add_child(_label(str(summary["chapter"]), 18, GOLD, true))
 	if str(summary.get("memory", "")) != "":
 		col.add_child(_label("Nuevo recuerdo en el Diario del abuelo: «%s»." % summary["memory"], 16, GOLD, true))
+	# P6-41: ritual components and the Llave del Portón.
+	for cname in summary.get("components", []):
+		col.add_child(_label("Componente ritual: %s." % cname, 16, GOLD, true))
+	if bool(summary.get("key_done", false)):
+		col.add_child(_label("Las tres piezas encajan: la Llave del Portón está completa.", 16, GOLD, true))
+	if bool(summary.get("final_arc_opened", false)):
+		col.add_child(_label("El Portón espera debajo de la bodega.", 18, GOLD, true))
 	var mut = summary.get("mutation", {})
 	if mut is Dictionary and not mut.is_empty():
 		col.add_child(_label("Mutación en las regiones ya limpiadas: %s. %s" % [mut.get("name", ""), mut.get("text", "")], 14, DIM, true))

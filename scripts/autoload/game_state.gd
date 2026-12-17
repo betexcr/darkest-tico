@@ -2840,6 +2840,7 @@ func complete_mission() -> Dictionary:
 	var classes_before: Array = unlocked_class_ids()
 	var first_clear: bool = not _region_is_cleared(current_region_id)
 	var chapter_before: Dictionary = current_chapter()
+	var flags_before: Dictionary = story_flags.duplicate()
 	var opened: PackedStringArray = record_region_clear(current_region_id, str(mission_difficulty.get("id", selected_difficulty_id)))
 	var classes_opened: PackedStringArray = _classes_opened_since(classes_before)
 	# Rumor de botija: the treasure is dug up at the end.
@@ -2890,6 +2891,11 @@ func complete_mission() -> Dictionary:
 		"memory": str(StoryScript.fragment_for_region(current_region_id).get("title", "")) if first_clear else "",
 		"mutation": StoryScript.mutation_for_region(current_region_id).duplicate() if first_clear else {},
 		"chapter": str(current_chapter().get("title", "")) if current_chapter() != chapter_before else "",
+		# P6-41: ritual components found on this run, the key put together, the final arc opened.
+		"components": StoryScript.components().filter(func(c): return story_flags.get(StoryScript.component_flag(str(c.get("id", ""))), false) \
+			and not flags_before.get(StoryScript.component_flag(str(c.get("id", ""))), false)).map(func(c): return str(c.get("name", ""))),
+		"key_done": story_flags.get("porton_key", false) and not flags_before.get("porton_key", false),
+		"final_arc_opened": story_flags.get("final_arc_open", false) and not flags_before.get("final_arc_open", false),
 	}
 	return last_expedition_summary
 
@@ -2971,6 +2977,14 @@ func record_region_clear(region_id: String, difficulty_id: String) -> PackedStri
 	c[difficulty_id] = int(c.get(difficulty_id, 0)) + 1
 	regions_cleared[region_id] = c
 	story_flags[StoryScript.fragment_flag(region_id)] = true
+	# P6-41: ritual components for the Llave del Portón (Veterano or harder bosses).
+	var diff_ids: Array = ResolveSystemScript.difficulties().map(func(d): return str(d.get("id", "")))
+	for comp in StoryScript.components_for_clear(region_id, difficulty_id, diff_ids):
+		story_flags[StoryScript.component_flag(str(comp.get("id", "")))] = true
+	if StoryScript.key_complete(story_flags):
+		story_flags["porton_key"] = true
+	if StoryScript.final_arc_open(story_flags, RegionProgressScript.cleared_count(regions_cleared)):
+		story_flags["final_arc_open"] = true
 	var opened: PackedStringArray = PackedStringArray()
 	for e in RegionProgressScript.entries():
 		if not before.has(e) and RegionProgressScript.is_unlocked(e, regions_cleared) \
@@ -3002,6 +3016,25 @@ func mark_journal_read() -> void:
 	for e in journal_entries():
 		if bool(e["found"]):
 			journal_read[str(e["id"])] = true
+
+
+## P6-41: the three ritual components, each {id, name, text, regions, min_difficulty, found}.
+func portal_components() -> Array:
+	var out: Array = []
+	for c in StoryScript.components():
+		var e: Dictionary = (c as Dictionary).duplicate()
+		e["found"] = bool(story_flags.get(StoryScript.component_flag(str(c.get("id", ""))), false))
+		out.append(e)
+	return out
+
+
+func portal_key_complete() -> bool:
+	return StoryScript.key_complete(story_flags)
+
+
+## The final arc can start (P6-42 builds it): the key plus enough region bosses beaten.
+func final_arc_open() -> bool:
+	return StoryScript.final_arc_open(story_flags, RegionProgressScript.cleared_count(regions_cleared))
 
 
 ## Mutations in force in a region (none until it is cleared), for the hub and the map.
@@ -3044,9 +3077,19 @@ func apply_save_data(data: Dictionary) -> void:
 	if sf is Dictionary:
 		for k in sf:
 			story_flags[str(k)] = bool(sf[k])
+	var diff_ids: Array = ResolveSystemScript.difficulties().map(func(d): return str(d.get("id", "")))
 	for rid in regions_cleared:
 		if RegionProgressScript.is_cleared(regions_cleared, str(rid)):
 			story_flags[StoryScript.fragment_flag(str(rid))] = true
+		# P6-41: components of bosses already beaten on a hard enough difficulty.
+		for did in regions_cleared[rid]:
+			if int(regions_cleared[rid][did]) > 0:
+				for comp in StoryScript.components_for_clear(str(rid), str(did), diff_ids):
+					story_flags[StoryScript.component_flag(str(comp.get("id", "")))] = true
+	if StoryScript.key_complete(story_flags):
+		story_flags["porton_key"] = true
+	if StoryScript.final_arc_open(story_flags, RegionProgressScript.cleared_count(regions_cleared)):
+		story_flags["final_arc_open"] = true
 	journal_read = {}
 	var jr = data.get("journal_read", {})
 	if jr is Dictionary:
