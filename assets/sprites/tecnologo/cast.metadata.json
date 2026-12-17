@@ -17,5 +17,24 @@
   "cutout": "isnet-general-use",
   "model": "Lykon/dreamshaper-8",
   "generator": "tools/sd_sprites.py (diffusers)",
-  "timestamp": "2026-11-07T16:51:11+00:00"
+  "timestamp": "2026-11-07T16:51:11+00:00",
+  "face_pass": {
+    "tool": "tools/sd_faces.py",
+    "detector": "opencv/face_detection_yunet/face_detection_yunet_2023mar.onnx",
+    "face_box": [
+      149,
+      42,
+      33,
+      44
+    ],
+    "prompt": "close-up of the face of young man, curly dark hair, brass goggles, dark leather jacket with straps and buckles, detailed face, clear eyes, dark gothic oil painting, folk horror, rim lighting, muted earthy colors, painterly",
+    "negative_prompt": "deformed face, asymmetric eyes, extra eyes, melted face, blurry, lowres, bad anatomy, text, watermark, signature, photo, 3d render, anime, mask",
+    "seed": 7102,
+    "strength": 0.5,
+    "steps": 30,
+    "cfg_scale": 6.0,
+    "reference": "assets/portraits/tecnologo.png (face crop)",
+    "ref_scale": 0.5,
+    "model": "Lykon/dreamshaper-8"
+  }
 }
