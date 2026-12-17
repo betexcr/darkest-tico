@@ -23,5 +23,24 @@
     "seed": 5560,
     "mode": "txt2img + openpose + portrait",
     "strength": 0.9
+  },
+  "face_pass": {
+    "tool": "tools/sd_faces.py",
+    "detector": "opencv/face_detection_yunet/face_detection_yunet_2023mar.onnx",
+    "face_box": [
+      94,
+      79,
+      41,
+      47
+    ],
+    "prompt": "close-up of the face of elderly man folk healer, white hair, white mustache, wide black hat, dark brown robes over a vest, beaded necklace, detailed face, clear eyes, dark gothic oil painting, folk horror, rim lighting, muted earthy colors, painterly",
+    "negative_prompt": "deformed face, asymmetric eyes, extra eyes, melted face, blurry, lowres, bad anatomy, text, watermark, signature, photo, 3d render, anime, mask",
+    "seed": 7101,
+    "strength": 0.5,
+    "steps": 30,
+    "cfg_scale": 6.0,
+    "reference": "assets/portraits/curandero_m.png (face crop)",
+    "ref_scale": 0.5,
+    "model": "Lykon/dreamshaper-8"
   }
 }

@@ -23,5 +23,24 @@
     "seed": 5402,
     "mode": "txt2img + openpose + portrait",
     "strength": 0.75
+  },
+  "face_pass": {
+    "tool": "tools/sd_faces.py",
+    "detector": "opencv/face_detection_yunet/face_detection_yunet_2023mar.onnx",
+    "face_box": [
+      154,
+      99,
+      28,
+      39
+    ],
+    "prompt": "close-up of the face of dignified elderly Indigenous man healer, grey hair pulled back, plain dark cotton shirt and trousers, woven bag across the chest, detailed face, clear eyes, dark gothic oil painting, folk horror, rim lighting, muted earthy colors, painterly",
+    "negative_prompt": "deformed face, asymmetric eyes, extra eyes, melted face, blurry, lowres, bad anatomy, text, watermark, signature, photo, 3d render, anime, mask",
+    "seed": 7104,
+    "strength": 0.5,
+    "steps": 30,
+    "cfg_scale": 6.0,
+    "reference": "assets/portraits/chaman_bribri.png (face crop)",
+    "ref_scale": 0.5,
+    "model": "Lykon/dreamshaper-8"
   }
 }
