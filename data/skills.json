@@ -2176,6 +2176,329 @@
       "heal_max": 6,
       "stress_relief": 4,
       "description": "Tapa de dulce, limón y un chorrito de jengibre: cura al aliado elegido y le alivia el estrés."
+    },
+    {
+      "id": "garfiazo",
+      "name": "Garfiazo",
+      "kind": "attack",
+      "target": "enemy",
+      "use_ranks": [
+        1,
+        2,
+        3
+      ],
+      "target_ranks": [
+        1,
+        2
+      ],
+      "damage_min": 4,
+      "damage_max": 7,
+      "skill_accuracy": 3,
+      "stress_on_hit_target": 2,
+      "description": "El garfio con que sube los pargos a la lancha, directo al cuerpo."
+    },
+    {
+      "id": "anzuelo_profundo",
+      "name": "Anzuelo Profundo",
+      "kind": "attack",
+      "target": "enemy",
+      "use_ranks": [
+        1,
+        2
+      ],
+      "target_ranks": [
+        2,
+        3,
+        4
+      ],
+      "damage_min": 2,
+      "damage_max": 4,
+      "skill_accuracy": 4,
+      "move_target": -1,
+      "applies": {
+        "status": "fichado",
+        "chance": 1.0,
+        "turns": 3
+      },
+      "description": "Tira la cuerda con el anzuelo grande, el de los marlines: lo jala una posición hacia adelante y queda fichado."
+    },
+    {
+      "id": "corte_de_escama",
+      "name": "Corte de Escama",
+      "kind": "attack",
+      "target": "enemy",
+      "use_ranks": [
+        1,
+        2,
+        3
+      ],
+      "target_ranks": [
+        1,
+        2
+      ],
+      "damage_min": 3,
+      "damage_max": 5,
+      "skill_accuracy": 3,
+      "applies": {
+        "status": "sangrado",
+        "chance": 0.8,
+        "turns": 3,
+        "value": 2
+      },
+      "description": "El mismo corte rápido con que limpia el pescado en el muelle: poco daño, pero casi siempre lo deja sangrando."
+    },
+    {
+      "id": "churchill_del_paseo",
+      "name": "Churchill del Paseo",
+      "kind": "buff",
+      "target": "party",
+      "use_ranks": [
+        1,
+        2,
+        3
+      ],
+      "stress_relief": 4,
+      "applies": {
+        "status": "chiva",
+        "turns": 2,
+        "mods": {
+          "speed": 2
+        }
+      },
+      "description": "Saca churchills del Paseo de los Turistas, con leche en polvo y sirope: alivia el estrés de la cuadrilla y la deja chiva, +2 velocidad por 2 turnos."
+    },
+    {
+      "id": "red_enredada",
+      "name": "Red Enredada",
+      "kind": "attack",
+      "target": "enemies",
+      "use_ranks": [
+        1,
+        2
+      ],
+      "target_ranks": [
+        1,
+        2,
+        3
+      ],
+      "damage_min": 1,
+      "damage_max": 3,
+      "skill_accuracy": 4,
+      "applies": {
+        "status": "salado",
+        "chance": 0.8,
+        "turns": 2,
+        "mods": {
+          "speed": -4,
+          "dodge": -5
+        }
+      },
+      "description": "Tira la red de arrastre sobre las posiciones 1 a 3: los enreda a todos y quedan salados, -4 velocidad y -5 esquiva."
+    },
+    {
+      "id": "aguas_tranquilas",
+      "name": "Aguas Tranquilas",
+      "kind": "attack",
+      "target": "enemy",
+      "use_ranks": [
+        1,
+        2,
+        3
+      ],
+      "target_ranks": [
+        1,
+        2
+      ],
+      "damage_min": 4,
+      "damage_max": 8,
+      "skill_accuracy": 2,
+      "vs_marked_pct": 30,
+      "on_kill": {
+        "heal_min": 4,
+        "heal_max": 7,
+        "stress_relief": 6,
+        "marked_only": true
+      },
+      "description": "Espera con calma, como quien espera la marea: +30% de daño a fichados, y si mata a un fichado se cura y se le baja el estrés."
+    },
+    {
+      "id": "golpe_de_remo",
+      "name": "Golpe de Remo",
+      "kind": "attack",
+      "target": "enemy",
+      "use_ranks": [
+        1,
+        2
+      ],
+      "target_ranks": [
+        1,
+        2
+      ],
+      "damage_min": 3,
+      "damage_max": 5,
+      "skill_accuracy": 2,
+      "applies": {
+        "status": "aturdido",
+        "chance": 0.5,
+        "turns": 1
+      },
+      "description": "Un remazo de los de panga, con las dos manos: lo puede dejar atarantado."
+    },
+    {
+      "id": "garrochazo",
+      "name": "Garrochazo",
+      "kind": "attack",
+      "target": "enemy",
+      "use_ranks": [
+        1,
+        2,
+        3
+      ],
+      "target_ranks": [
+        1,
+        2
+      ],
+      "damage_min": 4,
+      "damage_max": 7,
+      "skill_accuracy": 3,
+      "stress_on_hit_target": 2,
+      "vs_family": {
+        "bestias": 25
+      },
+      "description": "La garrocha de arrear ganado, punta de hierro por delante: +25% de daño a las bestias."
+    },
+    {
+      "id": "lazo_de_sabana",
+      "name": "Lazo de Sabana",
+      "kind": "attack",
+      "target": "enemy",
+      "use_ranks": [
+        1,
+        2
+      ],
+      "target_ranks": [
+        2,
+        3,
+        4
+      ],
+      "damage_min": 1,
+      "damage_max": 3,
+      "skill_accuracy": 4,
+      "move_target": -1,
+      "applies": {
+        "status": "amarrado",
+        "chance": 0.7,
+        "turns": 2
+      },
+      "description": "Lo enlaza como a novillo en la bajura: lo jala una posición hacia adelante y lo puede dejar amarrado."
+    },
+    {
+      "id": "espuela_corta",
+      "name": "Espuela Corta",
+      "kind": "attack",
+      "target": "enemy",
+      "use_ranks": [
+        1,
+        2
+      ],
+      "target_ranks": [
+        1,
+        2
+      ],
+      "damage_min": 4,
+      "damage_max": 7,
+      "skill_accuracy": 2,
+      "skill_crit": 4,
+      "pierce_pct": 60,
+      "description": "Una patada con la espuela por donde no hay cuero: ignora el 60% de la protección."
+    },
+    {
+      "id": "canto_de_arreo",
+      "name": "Canto de Arreo",
+      "kind": "buff",
+      "target": "party",
+      "use_ranks": [
+        1,
+        2,
+        3
+      ],
+      "stress_relief": 2,
+      "applies": {
+        "status": "chiva",
+        "turns": 3,
+        "mods": {
+          "dmg_pct": 10
+        }
+      },
+      "description": "El canto largo con que se arrea el ganado al corral: la cuadrilla queda chiva, +10% de daño por 3 turnos."
+    },
+    {
+      "id": "domador",
+      "name": "Domador",
+      "kind": "attack",
+      "target": "enemy",
+      "use_ranks": [
+        1,
+        2
+      ],
+      "target_ranks": [
+        1,
+        2
+      ],
+      "damage_min": 5,
+      "damage_max": 8,
+      "skill_accuracy": 2,
+      "vs_large_pct": 50,
+      "vs_family": {
+        "bestias": 25
+      },
+      "description": "Ha amansado toros más grandes que eso: +50% de daño a enemigos grandes y +25% a las bestias."
+    },
+    {
+      "id": "grito_sabanero",
+      "name": "Grito Sabanero",
+      "kind": "buff",
+      "target": "party",
+      "use_ranks": [
+        1,
+        2,
+        3
+      ],
+      "stress_relief": 4,
+      "applies": {
+        "status": "chiva",
+        "turns": 2,
+        "mods": {
+          "accuracy": 5
+        }
+      },
+      "description": "¡Uepa! El grito de sabanero que se oye de un potrero a otro: alivia el estrés de la cuadrilla y la deja chiva, +5 precisión por 2 turnos."
+    },
+    {
+      "id": "pie_en_el_estribo",
+      "name": "Pie en el Estribo",
+      "kind": "buff",
+      "target": "self",
+      "use_ranks": [
+        1,
+        2,
+        3
+      ],
+      "stress_relief": 2,
+      "self_applies": [
+        {
+          "status": "respondon",
+          "turns": 3
+        },
+        {
+          "status": "chiva",
+          "turns": 3,
+          "mods": {
+            "prot": 10
+          }
+        }
+      ],
+      "description": "Se afirma como si fuera a montar un toro de Santa Cruz: queda respondón y chiva, +10 protección por 3 turnos."
     }
   ]
 }

@@ -1056,8 +1056,14 @@ Every region task includes: the generator and pools; 8–10 enemies following do
   - Portraits queued (after the P6-25 art jobs); sprites not started.
 
 ### P6-23 · M · Classes: Pescador del Pacífico + Sabanero de Guanacaste
-- Status: `todo` · Depends: P6-03, P6-04 · Spec: `03` nos. 15, 16
+- Status: `in-progress (Claude Code, betomm/blissful-dijkstra-f06pdx, 2026-12-17)` · Depends: P6-03, P6-04 · Spec: `03` nos. 15, 16
 - Done when: [ ] the class checklist for both
+- So far: `pescador_pacifico` (Pescador / Pescadora del Pacífico) and `sabanero_guanacaste` (Sabanero / Sabanera de Guanacaste) in `data/heroes.json`, 14 skills (move_target pulls, target enemies, on_kill, pierce_pct, vs_large_pct, vs_family bestias), 12 camp skills, names (doc 03 notes). Portrait and sprite entries in `tools/art_manifest.json`.
+  - Sims, boss fights at Campeón, level 5, ranks 4, with gear, 2000 runs each. The base party wins 98.6%:
+    - Pescador in position 1 / 2: 97.1 / 98.1%; in 2 with Aguas Tranquilas / Red Enredada: 98.5 / 98.3%.
+    - Sabanero in position 1 / 2: 98.1 / 98.6%; in 2 with Domador: 98.6%; in 1 with Pie en el Estribo: 98.4%.
+  - Canto de Arreo is a general +10% daño party buff (statuses can't carry a per-family bonus); the anti-beast part is `vs_family` on Garrochazo and Domador.
+  - Portrait grids queued; sprites not started.
 
 ### P6-24 · S · Class unlocks
 - Status: `todo` · Depends: P6-20–P6-23, P6-01 · Spec: `03` "Unlock and Progression Notes"

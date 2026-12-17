@@ -238,6 +238,8 @@ Role model follows DD tactical ranks and FF-style clarity.
   - `Corte de Escama`: bleed strike.
   - `Aguas Tranquilas`: self-heal on marked enemy kill.
 
+- **Built (P6-23, 2026-12-17)** as `pescador_pacifico` ("Pescador del Pacífico" / "Pescadora del Pacífico", art base sex m). Basic attack *Garfiazo* (the gaff hook from the Puntarenas boats); *Anzuelo Profundo* (from 1–2 to 2–4: pulls 1 forward, fichado); *Corte de Escama* (80% bleed, 2 a turn); *Churchill del Paseo* (party stress relief 4, +2 velocidad: the class's party skill). To learn: `Red Enredada` (`target: "enemies"` on positions 1–3, Salado −4 velocidad −5 esquiva), `Aguas Tranquilas` (+30% vs fichados; `on_kill` heals 4–7 and relieves 6 stress when the kill was fichado), `Golpe de Remo` (50% stun).
+
 ## 16) Sabanero de Guanacaste
 
 - Role: Specialist / Anti-Beast
@@ -248,6 +250,8 @@ Role model follows DD tactical ranks and FF-style clarity.
   - `Espuela Corta`: armor pierce strike.
   - `Canto de Arreo`: party damage buff vs beasts.
   - `Domador`: strong bonus against size-2 enemies.
+
+- **Built (P6-23, 2026-12-17)** as `sabanero_guanacaste` ("Sabanero de Guanacaste" / "Sabanera de Guanacaste", art base sex m). Basic attack *Garrochazo* (the herding pole, `vs_family` bestias +25%); *Lazo de Sabana* (from 1–2 to 2–4: pulls 1 forward, 70% Amarrado); *Espuela Corta* (`pierce_pct` 60); *Canto de Arreo* (party +10% daño for 3 turns: a general damage buff, since statuses can't carry a per-family bonus; the anti-beast part lives in his attacks). To learn: `Domador` (`vs_large_pct` 50 and bestias +25%), `Grito Sabanero` (party stress relief 4, +5 precisión), `Pie en el Estribo` (self respondón and +10 protección).
 
 ---
 

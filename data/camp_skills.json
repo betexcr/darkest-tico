@@ -157,6 +157,18 @@
     {"id": "canto_de_cogida", "name": "Canto de cogida", "cost": 2, "target": "ally", "classes": ["cafetalera"], "desc": "Un compañero: -15 estrés.", "effects": {"stress": -15}},
     {"id": "agua_dulce_caliente", "name": "Agua dulce caliente", "cost": 2, "target": "ally", "classes": ["cafetalera"], "desc": "Un compañero: cura 20% PV.", "effects": {"heal_pct": 20}},
     {"id": "cuidar_el_patio", "name": "Cuidar el patio de secado", "cost": 3, "target": "self", "classes": ["cafetalera"], "desc": "Evita la emboscada. Propio: -5 estrés.", "effects": {"stress": -5}, "prevent_ambush": true},
-    {"id": "grano_escogido", "name": "Grano escogido", "cost": 3, "target": "party", "classes": ["cafetalera"], "desc": "Cuadrilla: +3 velocidad por 4 peleas.", "effects": {"buff": {"mods": {"speed": 3}, "fights": 4}}}
+    {"id": "grano_escogido", "name": "Grano escogido", "cost": 3, "target": "party", "classes": ["cafetalera"], "desc": "Cuadrilla: +3 velocidad por 4 peleas.", "effects": {"buff": {"mods": {"speed": 3}, "fights": 4}}},
+    {"id": "ceviche_de_lancha", "name": "Ceviche de lancha", "cost": 3, "target": "party", "classes": ["pescador_pacifico"], "desc": "Cuadrilla: cura 10% PV.", "effects": {"heal_pct": 10}},
+    {"id": "historias_de_altamar", "name": "Historias de altamar", "cost": 3, "target": "others", "classes": ["pescador_pacifico"], "desc": "Propio: -12 estrés. Compañeros: -5 estrés.", "effects": {"stress": -5}, "self_effects": {"stress": -12}},
+    {"id": "remendar_la_red", "name": "Remendar la red", "cost": 2, "target": "self", "classes": ["pescador_pacifico"], "desc": "Propio: +5 precisión por 4 peleas.", "effects": {"buff": {"mods": {"accuracy": 5}, "fights": 4}}},
+    {"id": "leer_la_marea", "name": "Leer la marea", "cost": 3, "target": "self", "classes": ["pescador_pacifico"], "desc": "Evita la emboscada. Propio: -5 estrés.", "effects": {"stress": -5}, "prevent_ambush": true},
+    {"id": "cuentos_de_contrabandistas", "name": "Cuentos de contrabandistas", "cost": 3, "target": "party", "classes": ["pescador_pacifico"], "desc": "Cuadrilla: -8 estrés.", "effects": {"stress": -8}},
+    {"id": "anzuelos_afilados", "name": "Anzuelos afilados", "cost": 3, "target": "party", "classes": ["pescador_pacifico"], "desc": "Cuadrilla: +3 crítico por 4 peleas.", "effects": {"buff": {"mods": {"crit": 3}, "fights": 4}}},
+    {"id": "gallos_de_bajura", "name": "Gallos de bajura", "cost": 3, "target": "party", "classes": ["sabanero_guanacaste"], "desc": "Cuadrilla: cura 10% PV.", "effects": {"heal_pct": 10}},
+    {"id": "cuentos_de_monta", "name": "Cuentos de la bajura", "cost": 3, "target": "others", "classes": ["sabanero_guanacaste"], "desc": "Propio: -12 estrés. Compañeros: -5 estrés.", "effects": {"stress": -5}, "self_effects": {"stress": -12}},
+    {"id": "amansar_el_miedo", "name": "Amansar el miedo", "cost": 2, "target": "ally", "classes": ["sabanero_guanacaste"], "desc": "Un compañero: -15 estrés.", "effects": {"stress": -15}},
+    {"id": "velar_el_ganado", "name": "Velar el ganado", "cost": 3, "target": "self", "classes": ["sabanero_guanacaste"], "desc": "Evita la emboscada. Propio: -5 estrés.", "effects": {"stress": -5}, "prevent_ambush": true},
+    {"id": "afilar_la_espuela", "name": "Afilar la espuela", "cost": 2, "target": "self", "classes": ["sabanero_guanacaste"], "desc": "Propio: +5 crítico por 4 peleas.", "effects": {"buff": {"mods": {"crit": 5}, "fights": 4}}},
+    {"id": "ensillar_al_alba", "name": "Ensillar al alba", "cost": 3, "target": "party", "classes": ["sabanero_guanacaste"], "desc": "Cuadrilla: +5% daño por 4 peleas.", "effects": {"buff": {"mods": {"dmg_pct": 5}, "fights": 4}}}
   ]
 }
