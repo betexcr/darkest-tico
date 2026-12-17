@@ -19,5 +19,24 @@
   "model": "Lykon/dreamshaper-8",
   "generator": "tools/sd_sprites.py (diffusers)",
   "timestamp": "2026-11-08T19:48:53+00:00",
-  "post": "by hand after generation: a smoke wisp (from the earlier curandero attack render) added at the tip of the herb bundle"
+  "post": "by hand after generation: a smoke wisp (from the earlier curandero attack render) added at the tip of the herb bundle",
+  "face_pass": {
+    "tool": "tools/sd_faces.py",
+    "detector": "opencv/face_detection_yunet/face_detection_yunet_2023mar.onnx",
+    "face_box": [
+      103,
+      84,
+      29,
+      38
+    ],
+    "prompt": "close-up of the face of elderly folk healer, long grey braids, wide dark hat with leaves, dark brown robes, beaded necklace, detailed face, clear eyes, dark gothic oil painting, folk horror, rim lighting, muted earthy colors, painterly",
+    "negative_prompt": "deformed face, asymmetric eyes, extra eyes, melted face, blurry, lowres, bad anatomy, text, watermark, signature, photo, 3d render, anime, mask",
+    "seed": 7101,
+    "strength": 0.5,
+    "steps": 30,
+    "cfg_scale": 6.0,
+    "reference": "assets/portraits/curandero.png (face crop)",
+    "ref_scale": 0.5,
+    "model": "Lykon/dreamshaper-8"
+  }
 }
