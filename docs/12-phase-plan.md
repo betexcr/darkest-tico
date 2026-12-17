@@ -1053,7 +1053,7 @@ Every region task includes: the generator and pools; 8–10 enemies following do
     - Cafetalera in position 4 / 3: 97.6 / 97.0%; with Ronda de Termo: 97.3%. (With only Tajo known at hire she couldn't attack from 4: 39.4%, so Cajuelazo is now known at hire.)
     - As the only healer: Cafetalera 62.0%, 76.7% with Agua Dulce con Limón; Chamán 71.0%.
     - The bot never casts single-ally chiva buffs (Mano de Taller, like the Abuela's Bendición), so those aren't measured.
-  - Portraits queued (after the P6-25 art jobs); sprites not started.
+  - Portraits in (owner picks 2026-12-17: Artesano B 1461, Artesana D 1473, Cafetalera D 1483, Cafetalero A 1490); sprite looks match them. Sprites queued after the P6-21 redo.
 
 ### P6-23 · M · Classes: Pescador del Pacífico + Sabanero de Guanacaste
 - Status: `in-progress (Claude Code, betomm/blissful-dijkstra-f06pdx, 2026-12-17)` · Depends: P6-03, P6-04 · Spec: `03` nos. 15, 16

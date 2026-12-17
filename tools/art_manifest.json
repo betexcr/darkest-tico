@@ -5520,7 +5520,7 @@
         512,
         512
       ],
-      "seed": 1460,
+      "seed": 1461,
       "subject": "half-length portrait of an old Costa Rican woodcarver man, grey stubble, leather apron, carving mallet in hand, painted oxcart wheel behind him, workshop",
       "negative_extra": "candle, candles, signature, text, letters, logo, watermark, frame, border, close-up, extreme close-up, face only, woman"
     },
@@ -5531,7 +5531,7 @@
         512,
         512
       ],
-      "seed": 1470,
+      "seed": 1473,
       "subject": "half-length portrait of an old Costa Rican woodcarver woman, grey hair bun, leather apron, carving mallet in hand, painted oxcart wheel behind her, workshop",
       "negative_extra": "candle, candles, signature, text, letters, logo, watermark, frame, border, close-up, extreme close-up, face only, man, beard"
     },
@@ -5542,7 +5542,7 @@
         512,
         512
       ],
-      "seed": 1480,
+      "seed": 1483,
       "subject": "half-length portrait of a Costa Rican coffee picker woman, black braid, wide hat, woven basket at her waist, pruning knife in hand, coffee plants with red berries, night",
       "negative_extra": "candle, candles, signature, text, letters, logo, watermark, frame, border, close-up, extreme close-up, face only, man, beard"
     },
@@ -6958,10 +6958,10 @@
       {"id": "pistero_motocross_f", "look": "young woman, black ponytail with a red hair tie, mud-stained dark blouse with puffed sleeves, brown sash belt, muddy riding trousers, tall motocross boots", "seed": 5350, "body": "humanoid", "weapon": "a steel tire wrench", "weapon_shape": {"kind": "line", "angle": 135, "length": 0.25, "width": 0.04, "hand": "right"}, "negative_extra": "wheel, wheels, tire, spokes, man, beard, helmet, goggles, motorcycle, bicycle, skirt, bare legs, empty hands, dancing"},
       {"id": "cazadora_cerro", "look": "weathered woman hunter, two long black braids, wide straw hat, green plaid shirt, brown leather straps and cartridge belt, dark trousers", "seed": 5361, "body": "humanoid", "weapon": "an old double-barrel hunting shotgun", "weapon_shape": {"kind": "line", "angle": 135, "length": 0.45, "width": 0.05, "hand": "right"}, "negative_extra": "man, beard, skirt, bare legs, long coat, trench coat, bag, purse, bow, sword, stick, empty hands, dancing"},
       {"id": "cazadora_cerro_m", "look": "weathered man hunter, thick black mustache, wide straw hat, dark green work shirt, brown leather straps and cartridge belt, dark trousers", "seed": 5370, "body": "humanoid", "weapon": "an old double-barrel hunting shotgun", "weapon_shape": {"kind": "line", "angle": 135, "length": 0.45, "width": 0.05, "hand": "right"}, "negative_extra": "woman, bow, sword, empty hands, dancing"},
-      {"id": "artesano_sarchi", "look": "old man woodcarver, grey stubble, leather apron over a white shirt, rolled sleeves, brown trousers, leather boots", "seed": 5380, "body": "humanoid", "weapon": "a wooden carving mallet", "weapon_shape": {"kind": "line", "angle": 135, "length": 0.22, "width": 0.05, "hand": "right"}, "negative_extra": "woman, sword, axe, empty hands, dancing"},
-      {"id": "artesano_sarchi_f", "look": "old woman woodcarver, grey hair in a bun, leather apron over a white blouse, rolled sleeves, long brown skirt, leather boots", "seed": 5390, "body": "humanoid", "weapon": "a wooden carving mallet", "weapon_shape": {"kind": "line", "angle": 135, "length": 0.22, "width": 0.05, "hand": "right"}, "negative_extra": "man, beard, sword, axe, empty hands, dancing"},
-      {"id": "cafetalera", "look": "weathered woman coffee picker, long black braid, wide-brimmed hat, long-sleeve work shirt, woven basket tied at her waist, dark trousers, rubber boots", "seed": 5400, "body": "humanoid", "weapon": "a curved pruning knife", "weapon_shape": {"kind": "line", "angle": 135, "length": 0.2, "width": 0.03, "hand": "right"}, "negative_extra": "man, beard, sword, gun, empty hands, dancing"},
-      {"id": "cafetalera_m", "look": "weathered man coffee picker, black mustache, wide-brimmed hat, long-sleeve work shirt, woven basket tied at his waist, dark trousers, rubber boots", "seed": 5410, "body": "humanoid", "weapon": "a curved pruning knife", "weapon_shape": {"kind": "line", "angle": 135, "length": 0.2, "width": 0.03, "hand": "right"}, "negative_extra": "woman, sword, gun, empty hands, dancing"},
+      {"id": "artesano_sarchi", "look": "old man woodcarver, short white hair, white beard, brown leather apron over a black shirt, rolled sleeves, dark trousers, leather boots", "seed": 5380, "body": "humanoid", "weapon": "a wooden carving mallet", "weapon_shape": {"kind": "line", "angle": 135, "length": 0.22, "width": 0.05, "hand": "right"}, "negative_extra": "woman, sword, axe, empty hands, dancing"},
+      {"id": "artesano_sarchi_f", "look": "old woman woodcarver, grey hair in a bun, small earrings, dark leather apron over a black long-sleeve blouse, long dark skirt, leather boots", "seed": 5390, "body": "humanoid", "weapon": "a wooden carving mallet", "weapon_shape": {"kind": "line", "angle": 135, "length": 0.22, "width": 0.05, "hand": "right"}, "negative_extra": "man, beard, sword, axe, empty hands, dancing"},
+      {"id": "cafetalera", "look": "woman coffee picker, wide straw hat, long black braid, brown blouse with puffed sleeves, dark laced bodice, woven basket at her waist, long dark skirt, rubber boots", "seed": 5400, "body": "humanoid", "weapon": "a curved pruning knife", "weapon_shape": {"kind": "line", "angle": 135, "length": 0.2, "width": 0.03, "hand": "right"}, "negative_extra": "man, beard, sword, gun, empty hands, dancing"},
+      {"id": "cafetalera_m", "look": "man coffee picker, black wide-brimmed hat, thick black mustache, black long-sleeve shirt, brown suspenders, brown sash, woven basket at his waist, dark trousers, rubber boots", "seed": 5410, "body": "humanoid", "weapon": "a curved pruning knife", "weapon_shape": {"kind": "line", "angle": 135, "length": 0.2, "width": 0.03, "hand": "right"}, "negative_extra": "woman, sword, gun, empty hands, dancing"},
       {"id": "pescador_pacifico", "look": "weathered fisherman, grey stubble, faded blue cap, open light shirt, rolled trousers, rubber boots", "seed": 5420, "body": "humanoid", "weapon": "a long fishing gaff hook", "weapon_shape": {"kind": "line", "angle": 135, "length": 0.3, "width": 0.03, "hand": "right"}, "negative_extra": "woman, sword, gun, empty hands, dancing"},
       {"id": "pescador_pacifico_f", "look": "weathered fisherwoman, black hair tied back, faded shirt, rubber apron, rolled trousers, rubber boots", "seed": 5430, "body": "humanoid", "weapon": "a long fishing gaff hook", "weapon_shape": {"kind": "line", "angle": 135, "length": 0.3, "width": 0.03, "hand": "right"}, "negative_extra": "man, beard, sword, gun, empty hands, dancing"},
       {"id": "sabanero_guanacaste", "look": "cowboy, black mustache, straw sombrero, denim shirt, coiled lasso at his belt, jeans, leather boots with spurs", "seed": 5440, "body": "humanoid", "weapon": "a long wooden herding pole", "weapon_shape": {"kind": "line", "angle": 135, "length": 0.4, "width": 0.03, "hand": "right"}, "negative_extra": "woman, horse, sword, gun, empty hands, dancing"},
