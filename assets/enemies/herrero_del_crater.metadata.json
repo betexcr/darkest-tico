@@ -11,5 +11,22 @@
   "post": "owner pick A of 4 (2830-2833; redone as a blacksmith, the first set 2810-2813 drew knights)",
   "model": "Lykon/dreamshaper-8",
   "generator": "tools/sd_local.py (diffusers)",
-  "timestamp": "2026-12-01T07:07:29+00:00"
+  "timestamp": "2026-12-01T07:07:29+00:00",
+  "face_pass": {
+    "tool": "tools/sd_faces.py --asset",
+    "face_box": [
+      213,
+      148,
+      62,
+      64
+    ],
+    "prompt": "close-up of the face of an infernal blacksmith with ash-grey skin cracked by glowing embers, short black beard, glowing orange eyes, iron helmet, detailed face, clear eyes, dark gothic oil painting, folk horror, ember glow, volcanic ash, deep black shadows, muted colors, painterly brushstrokes, game art",
+    "negative_prompt": "deformed face, asymmetric eyes, extra eyes, melted face, blurry, lowres, bad anatomy, text, watermark, signature, photo, 3d render, anime, mask",
+    "seed": 7301,
+    "strength": 0.6,
+    "steps": 30,
+    "cfg_scale": 6.0,
+    "model": "Lykon/dreamshaper-8",
+    "post": "owner pick B of 4 (7300-7303), P6-25 face-only repair"
+  }
 }
