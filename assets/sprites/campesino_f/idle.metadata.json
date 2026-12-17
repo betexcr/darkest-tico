@@ -28,10 +28,10 @@
     "tool": "tools/sd_faces.py",
     "detector": "opencv/face_detection_yunet/face_detection_yunet_2023mar.onnx",
     "face_box": [
-      150,
-      51,
-      32,
-      37
+      151,
+      52,
+      31,
+      39
     ],
     "prompt": "close-up of the face of farm woman, long black braids, small round straw hat, dark short-sleeved blouse, dark cropped trousers to mid-calf, leather sandals, detailed face, clear eyes, dark gothic oil painting, folk horror, rim lighting, muted earthy colors, painterly",
     "negative_prompt": "deformed face, asymmetric eyes, extra eyes, melted face, blurry, lowres, bad anatomy, text, watermark, signature, photo, 3d render, anime, mask",
