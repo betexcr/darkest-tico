@@ -225,7 +225,7 @@ Role model follows DD tactical ranks and FF-style clarity.
   - `Mano Firme`: ally debuff cleanse.
   - `Cosecha Dura`: self buff, then single-target strike.
 
-- **Built (P6-22, 2026-12-17)** as `cafetalera` ("Cafetalera" / "Cafetalero", art base sex f). Basic attack *Tajo de Podadera* (the curved pruning knife, may bleed); *Café Chorreado* (party +3 velocidad, −15% estrés recibido); *Ronda de Termo* (party stress relief 6); *Mano Firme* (ally: small heal, cures sangrado, veneno, quemado, salado, amarrado, susto). To learn: `Cosecha Dura` (strike, then herself +15% daño), `Cajuelazo` (from 3–4, a full cajuela of coffee, may stun), `Agua Dulce con Limón` (ally heal and stress relief).
+- **Built (P6-22, 2026-12-17)** as `cafetalera` ("Cafetalera" / "Cafetalero", art base sex f). Basic attack *Tajo de Podadera* (the curved pruning knife, may bleed); *Cajuelazo* (from 3–4, a full cajuela of coffee, may stun: known at hire so she can attack from position 4); *Café Chorreado* (party +3 velocidad, −15% estrés recibido); *Mano Firme* (ally: small heal, cures sangrado, veneno, quemado, salado, amarrado, susto). To learn: `Ronda de Termo` (party stress relief 6), `Cosecha Dura` (strike, then herself +15% daño), `Agua Dulce con Limón` (ally heal and stress relief).
 
 ## 15) Pescador del Pacifico
 

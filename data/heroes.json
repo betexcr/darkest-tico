@@ -1176,13 +1176,13 @@
       "resolve_level": 0,
       "skill_ids": [
         "tajo_de_podadera",
+        "cajuelazo",
         "cafecito_chorreado",
-        "ronda_de_termo",
         "mano_firme"
       ],
       "extra_skill_ids": [
+        "ronda_de_termo",
         "cosecha_dura",
-        "cajuelazo",
         "agua_dulce_con_limon"
       ],
       "camp_skill_ids": [
