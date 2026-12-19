@@ -29,6 +29,19 @@ extends SceneTree
 ##   --party a,b,c,d   force the class mix (hero ids from data/heroes.json): every campaign
 ##                     starts with exactly these four, nobody else is hired, and a hero who
 ##                     dies is replaced by one of the same class for its hire cost
+##   --telemetry PATH  write the game's telemetry (mission_end, week, stress_spike) and one
+##                     campaign_end line per campaign (P6-51) to PATH; tools/telemetry_report.py
+##   --quiet           print only one progress line per campaign (tools/soak_campaigns.gd)
+##
+## The whole campaign (P6-51): every week the bot picks the region and the difficulty
+## together (_plan_party over every unlocked region × difficulty): the fullest party, the
+## fewest missing levels, then the campaign goal (_goal: the Portón's next act, a portal
+## component still missing — a Veterano or harder boss in its region —, a region not cleared
+## yet), then the easier expedition. Heroes move up a difficulty when they refuse the lower
+## one. Once every act of the Portón is beaten it chooses an ending (rotated by seed and
+## campaign among those open) and the campaign stops. The summary adds clear rates per
+## region and difficulty and one progress line per campaign (regions per tier, components,
+## acts, ending, Reliquias spent / left).
 ##
 ## The player bot (P5-02a: it spends like a player):
 ##   Hub: hires up to SPARE_ROSTER living heroes (recruits are free), preferring
@@ -45,7 +58,12 @@ extends SceneTree
 ##        tops up agua de pipa and vendas, carries one café chorreado per hero at ≥ STRESS_ITEM_AT
 ##        stress, then buys upgrades cheapest first until the colones run out: Casa Comunal
 ##        ranks, and one piece of equipment per hero a week for an empty slot (the dearest it
-##        can afford). It always keeps RESERVE colones.
+##        can afford), or a class skill to learn at the Casa Comunal when it would go into the
+##        4 brought (P6-51; one per hero a week). Every hero brings the 3 best skills it knows
+##        besides the basic attack (sim_policy loadout_value; a healer class keeps its best
+##        ally heal). Building upgrades: with RELIQUIAS_IDLE Reliquias in hand they get up to
+##        UPGRADE_SHARE of the colones above RESERVE before ranks and gear (P6-51), the rest
+##        after them. It always keeps RESERVE colones.
 ##   Expedition: between rooms uses healing items under half PV, stress items at ≥ 50 stress
 ##        and a candle below Tenue; goes home once a hero is dead or after a Retirada; eats when hungry; disarms
 ##        traps at ≥ 50% (else passes with care); uses a curio's key item, else examines it;
@@ -59,6 +77,10 @@ const CampingSystemScript := preload("res://scripts/domain/camping_system.gd")
 const LightSystemScript := preload("res://scripts/domain/light_system.gd")
 const SkillRanksScript := preload("res://scripts/domain/skill_ranks.gd")
 const TrapRulesScript := preload("res://scripts/domain/trap_rules.gd")
+const RegionProgressScript := preload("res://scripts/domain/region_progress.gd")
+const StoryScript := preload("res://scripts/domain/story.gd")
+const ResolveSystemScript := preload("res://scripts/domain/resolve_system.gd")
+const SkillLoadoutScript := preload("res://scripts/domain/skill_loadout.gd")
 
 const MAX_STEPS := 60000
 const RESERVE := 1000
@@ -91,19 +113,30 @@ const UPGRADE_ORDER := [["casa_comunal", "maestria_oficio"], ["casa_comunal", "p
 ## P6-50: with this many Fragmentos idle, the Fragua Infernal goes first among the upgrades
 ## (a careful player spends them on the late gear rather than let them sit).
 const FRAGUA_AT := 4
+## P6-51: with this many Reliquias in hand, upgrades are bought before ranks and gear, with
+## up to UPGRADE_SHARE of the colones above RESERVE (the rest after ranks and gear, as before).
+const RELIQUIAS_IDLE := 2
+## Weeks whose bank the economy summary prints.
+const BANK_WEEKS := [4, 8, 16, 24, 32, 48, 64, 80, 100]
+const UPGRADE_SHARE := 0.5
 const SINK_NAMES := {"provisions": "Provisions", "heal_items": "Healing items", "stress_items": "Stress items",
-	"ebais": "EBAIS", "iglesia": "Iglesia", "ranks": "Skill ranks", "gear": "Equipment", "hires": "Hires",
+	"ebais": "EBAIS", "iglesia": "Iglesia", "ranks": "Casa Comunal (ranks, skills learned)", "gear": "Equipment", "hires": "Hires",
 	"upgrades": "Building upgrades"}
 
 var _gs
 var _loader
 var _scene: PackedScene
 var _opts := {"missions": 0, "campaigns": 3, "weeks": 8, "seed": 1, "route": "full", "difficulty": "aprendiz", "set": [], "party": [], "region": "",
-	"start-level": 0, "start-ranks": 1, "start-gear": 0, "start-colones": -1}
+	"start-level": 0, "start-ranks": 1, "start-gear": 0, "start-colones": -1, "quiet": false}
 var _finished: String = ""
 var _uses: Dictionary = {}
 var _all_rows: Array = []
 var _all_fights: Array = []
+## P6-51: loadout swaps and skills learned, all campaigns.
+var _swaps: int = 0
+## P6-51: how far each campaign got (_progress), and whether --telemetry is on.
+var _campaigns: Array = []
+var _telemetry_on: bool = false
 
 
 func _initialize() -> void:
@@ -144,9 +177,28 @@ func _run() -> void:
 			row["campaign"] = c + 1
 			rows.append(row)
 			_all_rows.append(row)
-		if int(_opts["missions"]) <= 0:
+			# P6-51: every act of the Portón beaten: the heir chooses an ending (rotated by seed
+			# and campaign among those open) and the campaign is won.
+			if _gs.finale_pending():
+				var open: Array = _gs.available_endings().filter(func(e): return bool(e.get("available", false)))
+				if not open.is_empty():
+					var pick: Dictionary = open[(int(_opts["seed"]) + c) % open.size()]
+					_gs.choose_ending(str(pick.get("id", "")))
+					row["ending"] = str(pick.get("id", ""))
+			if _gs.campaign_won():
+				print("Campaign %d is won in week %d (ending: %s).\n" % [c + 1, int(row["week"]), row.get("ending", "?")])
+				break
+		var prog: Dictionary = _progress(c + 1, rows)
+		_campaigns.append(prog)
+		if _telemetry_on:
+			root.get_node("Telemetry").log_event("campaign_end", prog)
+		print("Campaign %d progress: week %d, %d region(s) cleared, %d/%d components, Portón acts %d/%d, ending %s." % [c + 1,
+			int(prog["last_week"]), int(prog["cleared_count"]), (prog["components"] as Array).size(), StoryScript.components().size(),
+			int(prog["acts_done"]), int(prog["acts"]), prog["ending"] if str(prog["ending"]) != "" else "none"])
+		if int(_opts["missions"]) <= 0 and not bool(_opts["quiet"]):
 			_print_campaign(c + 1, rows)
-	_print_summary()
+	if not bool(_opts["quiet"]):
+		_print_summary()
 	print("Done in %.1f s." % ((Time.get_ticks_msec() - t0) / 1000.0))
 	quit(0)
 
@@ -174,7 +226,13 @@ func _parse_args() -> void:
 				var tel = root.get_node("Telemetry")
 				tel.path = val
 				tel.enabled = true
+				# P6-51: a tool's log is never rotated (soak runs write for hours).
+				tel.max_bytes = 1 << 40
+				_telemetry_on = true
 				k += 1
+			"--quiet":
+				# P6-51: only the one-line progress per campaign (tools/soak_campaigns.gd).
+				_opts["quiet"] = true
 			"--set":
 				_opts["set"].append(val)
 				k += 1
@@ -187,6 +245,9 @@ func _parse_args() -> void:
 
 
 func _new_campaign() -> void:
+	# P6-51: every campaign starts from a fresh GameState (region clears, story flags, the
+	# diary, quirks and flags of the campaign before would otherwise carry over).
+	_gs.dev_reset_campaign()
 	_gs.reset_party_from_catalog()
 	_gs.reset_inventory_to_starter()
 	_gs.colones = BalanceScript.int_of("hub.start_colones")
@@ -251,7 +312,7 @@ func _play_week() -> Dictionary:
 	_hub(row)
 	var lvl: Array = _gs.party.map(func(h): return int(h.get("resolve_level", 0)))
 	row["party"] = "/".join(PackedStringArray(_gs.party.map(func(h): return _short(str(h.get("class_name", "?"))))))
-	row["levels"] = "/".join(PackedStringArray(lvl.map(func(x): return str(x)))) + ", " + str(_gs.selected_difficulty_id)
+	row["levels"] = "/".join(PackedStringArray(lvl.map(func(x): return str(x)))) + ", " + str(row.get("region", "?")) + " " + str(_gs.selected_difficulty_id)
 	row["difficulty"] = str(_gs.selected_difficulty_id)
 	await _expedition(row)
 	# What main.gd does when the party is back.
@@ -352,12 +413,24 @@ func _hub(row: Dictionary) -> void:
 			return int(a.get("resolve_level", 0)) > int(b.get("resolve_level", 0))
 		return int(a.get("stress", 0)) < int(b.get("stress", 0)))
 	var chosen: Array = []
+	# P6-51: region and difficulty together (campaign order, the unlocked regions): the
+	# fullest party, then the fewest missing levels, then what the expedition does for the
+	# campaign (_goal: the Portón's next act, a missing portal component, a region not cleared
+	# yet), then the easier expedition. Heroes move up because they refuse what is below them.
+	var options: Array = []
+	for path in _region_paths():
+		for d in diffs:
+			options.append([path, str(d["id"])])
 	if _opts["party"].is_empty():
 		var best: Dictionary = {}
-		for d in diffs:
-			var plan: Dictionary = _plan_party(pool, _gs.selected_expedition(str(d["id"])))
-			if best.is_empty() or int(plan["size"]) > int(best["size"]) or (int(plan["size"]) == int(best["size"]) and int(plan["cost"]) < int(best["cost"])):
+		for o in options:
+			var plan: Dictionary = _plan_party(pool, _gs.selected_expedition(o[1], o[0]))
+			plan["path"] = o[0]
+			plan["goal"] = _goal(o[0], o[1])
+			plan["danger"] = _danger(plan["expedition"])
+			if best.is_empty() or _plan_key(plan) < _plan_key(best):
 				best = plan
+		_gs.selected_mission_region_path = str(best["path"])
 		_gs.selected_difficulty_id = str(best["expedition"].get("id", _opts["difficulty"]))
 		chosen = best["party"]
 		for _k in int(best["hires"]):
@@ -374,11 +447,26 @@ func _hub(row: Dictionary) -> void:
 		chosen = pool.slice(0, 4)
 		chosen.sort_custom(func(a, b): return _pref_rank(a) < _pref_rank(b))
 		_gs.party = chosen
-		# Forced class mix: the easiest expedition nobody refuses (doc 01 §6).
-		for d in diffs:
-			if _gs.party_refusals(str(d["id"])).is_empty():
-				_gs.selected_difficulty_id = str(d["id"])
-				break
+		# Forced class mix: the expedition nobody refuses with the fewest missing levels, then
+		# the campaign goal and the easier one (doc 01 §6).
+		var best_key: Array = []
+		for o in options:
+			if not _gs.party_refusals(o[1], o[0]).is_empty():
+				continue
+			var ex: Dictionary = _gs.selected_expedition(o[1], o[0])
+			var short: int = 0
+			for h in chosen:
+				short += maxi(int(ex.get("min_level", 0)) - int(h.get("resolve_level", 0)), 0)
+			var key: Array = [short, _goal(o[0], o[1]), _danger(ex)]
+			if best_key.is_empty() or key < best_key:
+				best_key = key
+				_gs.selected_mission_region_path = o[0]
+				_gs.selected_difficulty_id = o[1]
+	row["region"] = RegionProgressScript.entry_by_path(_gs.selected_mission_region_path).get("id", "?")
+	row["goal"] = _goal(_gs.selected_mission_region_path, _gs.selected_difficulty_id)
+	# P6-51: the 4 skills each hero brings (free in town); learning comes with the ranks below.
+	for h in _living_roster():
+		_set_loadout(h)
 	var mark: int = _gs.colones
 	for h in chosen:
 		var cost: int = _gs.heal_cost(h)
@@ -425,6 +513,14 @@ func _hub(row: Dictionary) -> void:
 			_gs.buy_upgrade(u[0], u[1])
 			row["upgrades_n"] += 1
 	var power_up: int = up_mark - _gs.colones
+	# P6-51: Reliquias have no other use, and ranks and gear would otherwise take every colón
+	# first (P6-50 report: 16–27 Reliquias idle in week 32). With RELIQUIAS_IDLE or more in
+	# hand, upgrades get up to UPGRADE_SHARE of what is above RESERVE before ranks and gear.
+	var early_up: int = 0
+	if _gs.reliquias >= RELIQUIAS_IDLE:
+		up_mark = _gs.colones
+		_buy_upgrades(chosen, row, int((_gs.colones - RESERVE) * UPGRADE_SHARE))
+		early_up = up_mark - _gs.colones
 	# Upgrades, cheapest first: the next Casa Comunal rank of any skill, or one piece of
 	# equipment per hero a week (the dearest the bot can afford for the first empty slot).
 	row["gear"] = 0
@@ -432,6 +528,8 @@ func _hub(row: Dictionary) -> void:
 	row["ranks"] = 0
 	row["ranks_n"] = 0
 	var geared: Array = []
+	var learned: Array = []
+	row["learned_n"] = 0
 	while true:
 		var rank_h: Dictionary = {}
 		var rank_s: String = ""
@@ -455,10 +553,30 @@ func _hub(row: Dictionary) -> void:
 				gear_h = h
 				gear_id = pick[0]
 				gear_slot = pick[1]
-		if rank_s == "" and gear_id == "":
+		# P6-51: a class skill to learn at the Casa Comunal (one per hero a week), when it
+		# would go into the 4 the hero brings.
+		var learn_h: Dictionary = {}
+		var learn_s: String = ""
+		var learn_c: int = 0
+		for h in chosen:
+			if learned.has(h):
+				continue
+			var lp: Array = _skill_to_learn(h)
+			if not lp.is_empty() and _gs.colones - int(lp[1]) >= RESERVE and (learn_s == "" or int(lp[1]) < learn_c):
+				learn_h = h
+				learn_s = str(lp[0])
+				learn_c = int(lp[1])
+		if rank_s == "" and gear_id == "" and learn_s == "":
 			break
 		mark = _gs.colones
-		if gear_id == "" or (rank_s != "" and rank_c <= _gs.item_price(gear_id)):
+		if learn_s != "" and (rank_s == "" or learn_c < rank_c) and (gear_id == "" or learn_c < _gs.item_price(gear_id)):
+			learned.append(learn_h)
+			if not _gs.learn_skill(learn_h, learn_s).begins_with("En la Casa Comunal"):
+				continue
+			row["learned_n"] += 1
+			row["ranks"] += mark - _gs.colones
+			_set_loadout(learn_h)
+		elif gear_id == "" or (rank_s != "" and rank_c <= _gs.item_price(gear_id)):
 			_gs.buy_skill_rank(rank_h, rank_s)
 			if _gs.colones == mark:
 				break
@@ -518,6 +636,130 @@ func _hub(row: Dictionary) -> void:
 	# Building upgrades (P3-16), with what ranks and gear left: with Reliquias in hand, in
 	# UPGRADE_ORDER, keeping RESERVE (power first, as a careful player would).
 	mark = _gs.colones
+	_buy_upgrades(chosen, row, 1 << 30)
+	row["upgrades"] = mark - _gs.colones + power_up + early_up
+	# Guardabosques (P3-13): one new class camp skill per hero a week while it keeps RESERVE,
+	# a watch skill (prevent_ambush) first.
+	row["camp_learned"] = 0
+	for h in chosen:
+		var unknown: Array = CampingSystemScript.class_pool(h).filter(func(sk): return not CampingSystemScript.knows(h, str(sk["id"])))
+		unknown.sort_custom(func(x, y): return bool(x.get("prevent_ambush", false)) and not bool(y.get("prevent_ambush", false)))
+		if not unknown.is_empty() and _gs.colones - _gs.camp_price("learn") >= RESERVE:
+			if _gs.camp_learn_block_reason(h, str(unknown[0]["id"])) == "":
+				_gs.learn_camp_skill(h, str(unknown[0]["id"]))
+				row["camp_learned"] += 1
+	row["hub_spent"] = c0 - _gs.colones
+
+
+## P6-51: the regions the bot may go to this week, in campaign order (--region forces one).
+func _region_paths() -> Array:
+	if str(_opts["region"]) != "":
+		return [str(_opts["region"])]
+	var out: Array = []
+	for r in _gs.region_rows():
+		if bool(r["unlocked"]):
+			out.append(str(r["path"]))
+	return out
+
+
+## P6-51: what an expedition does for the campaign, lower first: 0 the Portón's next act,
+## 1 a portal component still missing (P6-41: a Veterano or harder boss), 2 a region not
+## cleared yet, 3 nothing new (farming pay and XP).
+func _goal(path: String, diff_id: String) -> int:
+	var e: Dictionary = RegionProgressScript.entry_by_path(path)
+	var id: String = str(e.get("id", ""))
+	if bool(e.get("final", false)):
+		return 0
+	var diff_ids: Array = ResolveSystemScript.difficulties().map(func(d): return str(d.get("id", "")))
+	for c in StoryScript.components_for_clear(id, diff_id, diff_ids):
+		if not bool(_gs.story_flags.get(StoryScript.component_flag(str(c.get("id", ""))), false)):
+			return 1
+	return 3 if RegionProgressScript.is_cleared(_gs.regions_cleared, id) else 2
+
+
+## How hard an expedition's enemies are (PV × damage multipliers): the careful tie-break.
+func _danger(expedition: Dictionary) -> float:
+	return float(expedition.get("enemy_hp", 1.0)) * float(expedition.get("enemy_dmg", 1.0))
+
+
+## Sort key of a _plan_party result (lower is better).
+func _plan_key(plan: Dictionary) -> Array:
+	return [-int(plan["size"]), int(plan["cost"]), int(plan["goal"]), float(plan["danger"])]
+
+
+# --- Skills: learning and the 4 brought (P6-51, P3-17) -------------------------------------
+
+## A skill's worth to this hero, at rank 1 plus a little per rank bought (so ranks already
+## paid for keep a skill in, but a better skill learned later still wins).
+func _skill_value(h: Dictionary, sid: String) -> float:
+	var v: float = SimPolicyScript.loadout_value(_gs.get_skill(sid), _gs.hero_template(h))
+	return v + 0.3 * float(SkillRanksScript.rank(h, sid) - 1)
+
+
+## The 3 skills (besides the basic attack) the hero should bring: the best by _skill_value,
+## a healer class always bringing its best ally heal.
+func _best_loadout(h: Dictionary) -> Array:
+	var ids: Array = h.get("skill_ids", [])
+	if ids.is_empty():
+		return []
+	var basic: String = str(ids[0])
+	var cands: Array = SkillLoadoutScript.known(h).filter(func(sid): return str(sid) != basic)
+	cands.sort_custom(func(a, b): return _skill_value(h, str(a)) > _skill_value(h, str(b)))
+	var want: Array = cands.slice(0, SkillLoadoutScript.LOADOUT_SIZE - 1)
+	var heals: Array = cands.filter(func(sid): return _is_ally_heal(str(sid)))
+	if not heals.is_empty() and not want.any(func(sid): return _is_ally_heal(str(sid))) and want.size() >= 3:
+		want[-1] = heals[0]
+	return want
+
+
+func _is_ally_heal(sid: String) -> bool:
+	var sk: Dictionary = _gs.get_skill(sid)
+	return int(sk.get("heal_min", 0)) > 0 and str(sk.get("target", "")) in ["ally", "party"]
+
+
+## Swaps the hero's benched skills in for the ones _best_loadout leaves out (free, in town).
+## Returns how many swaps were made.
+func _set_loadout(h: Dictionary) -> int:
+	var want: Array = _best_loadout(h)
+	var n: int = 0
+	for sid in want:
+		var ids: Array = h["skill_ids"]
+		if ids.has(sid):
+			continue
+		for slot in range(1, ids.size()):
+			if not want.has(str(ids[slot])) and _gs.set_skill_slot(h, slot, str(sid)).contains(" lleva "):
+				n += 1
+				_swaps += 1
+				break
+	return n
+
+
+## [skill id, price] of the class skill worth learning for this hero this week: the best one
+## not known yet, if it beats the weakest of the 3 brought. [] if none.
+func _skill_to_learn(h: Dictionary) -> Array:
+	var tmpl: Dictionary = _gs.hero_template(h)
+	var ids: Array = h.get("skill_ids", [])
+	var worst: float = INF
+	for k in range(1, ids.size()):
+		worst = minf(worst, SimPolicyScript.loadout_value(_gs.get_skill(str(ids[k])), tmpl))
+	var best: String = ""
+	var best_v: float = worst
+	for sid in SkillLoadoutScript.learnable(h, tmpl):
+		var v: float = SimPolicyScript.loadout_value(_gs.get_skill(str(sid)), tmpl)
+		if v > best_v:
+			best_v = v
+			best = str(sid)
+	if best == "" or _gs.skill_learn_block_reason(h, best) != "":
+		return []
+	return [best, _gs.skill_learn_cost(h)]
+
+
+## Buys building upgrades in UPGRADE_ORDER (the Fragua Infernal first with FRAGUA_AT
+## Fragmentos idle), the first it can afford each time, keeping RESERVE and spending at most
+## `budget` colones in all. Returns the levels bought.
+func _buy_upgrades(chosen: Array, row: Dictionary, budget: int) -> int:
+	var spent: int = 0
+	var n: int = 0
 	var bought_up: bool = true
 	while bought_up:
 		bought_up = false
@@ -530,24 +772,19 @@ func _hub(row: Dictionary) -> void:
 			if u[1] == "maestria_oficio" and not chosen.any(func(h): return _capped(h)):
 				continue
 			var cost: Dictionary = _gs.BuildingUpgradesScript.next_cost(_gs.building_levels, u[0], u[1])
-			if cost.is_empty() or _gs.upgrade_block_reason(u[0], u[1]) != "" or _gs.colones - int(cost["colones"]) < RESERVE:
+			if cost.is_empty() or _gs.upgrade_block_reason(u[0], u[1]) != "" or _gs.colones - int(cost["colones"]) < RESERVE \
+					or spent + int(cost["colones"]) > budget:
 				continue
+			var before: int = _gs.colones
 			_gs.buy_upgrade(u[0], u[1])
+			if _gs.colones == before:
+				continue
+			spent += before - _gs.colones
 			row["upgrades_n"] += 1
+			n += 1
 			bought_up = true
 			break
-	row["upgrades"] = mark - _gs.colones + power_up
-	# Guardabosques (P3-13): one new class camp skill per hero a week while it keeps RESERVE,
-	# a watch skill (prevent_ambush) first.
-	row["camp_learned"] = 0
-	for h in chosen:
-		var unknown: Array = CampingSystemScript.class_pool(h).filter(func(sk): return not CampingSystemScript.knows(h, str(sk["id"])))
-		unknown.sort_custom(func(x, y): return bool(x.get("prevent_ambush", false)) and not bool(y.get("prevent_ambush", false)))
-		if not unknown.is_empty() and _gs.colones - _gs.camp_price("learn") >= RESERVE:
-			if _gs.camp_learn_block_reason(h, str(unknown[0]["id"])) == "":
-				_gs.learn_camp_skill(h, str(unknown[0]["id"]))
-				row["camp_learned"] += 1
-	row["hub_spent"] = c0 - _gs.colones
+	return n
 
 
 ## True when one of the hero's skills is at the Casa Comunal cap and their resolve allows the next rank.
@@ -715,8 +952,6 @@ func _expedition(row: Dictionary) -> void:
 	var snap: Dictionary = {}
 	for h in _gs.party:
 		snap[int(h["uid"])] = str(h.get("affliction_id", "")) + "|" + str(h.get("virtud_id", ""))
-	if str(_opts["region"]) != "":
-		_gs.selected_mission_region_path = str(_opts["region"])
 	if not _gs.start_mission():
 		row["result"] = "no start"
 		return
@@ -1030,6 +1265,10 @@ func _print_campaign(c: int, rows: Array) -> void:
 			bought.append("%d rank(s)" % int(r["ranks_n"]))
 		if int(r.get("gear_n", 0)) > 0:
 			bought.append("%d gear" % int(r["gear_n"]))
+		if int(r.get("learned_n", 0)) > 0:
+			bought.append("learned %d" % int(r["learned_n"]))
+		if int(r.get("upgrades_n", 0)) > 0:
+			bought.append("%d upgrade(s)" % int(r["upgrades_n"]))
 		print("| %d | %s (%s) | %s | %d (%d / %d / %d / %d / %d / %d / %d)%s | %s%s | %d/%d | %d | %s | %d | %.0f / %d | %s | %d (%d) | %d/%d | %d | %d |" % [
 			int(r["week"]), r.get("party", ""), r.get("levels", ""), r.get("event", ""), int(r.get("hub_spent", 0)),
 			int(r.get("provisions", 0)), int(r.get("heal_items", 0)) + int(r.get("stress_items", 0)), int(r.get("ebais", 0)),
@@ -1069,6 +1308,8 @@ func _print_summary() -> void:
 	print("- Retreats: %d expedition(s) abandoned, %d of them after a Retirada from a fight; they kept %.0f ₡ of loot on average." % [
 		went_home.size(), went_home.filter(func(r): return bool(r.get("fled_fight", false))).size(), float(kept) / maxf(went_home.size(), 1.0)])
 	_print_difficulty_table()
+	_print_region_table()
+	_print_progress()
 	_print_stress_and_food()
 	_print_economy()
 	_print_roaming()
@@ -1102,6 +1343,93 @@ func _print_summary() -> void:
 			total += int(e[1])
 		print("- %s (%d actions): %s" % [cls, total, ", ".join(PackedStringArray(arr.slice(0, 3).map(func(e): return "%s %d%%" % [e[0], roundi(100.0 * e[1] / maxi(total, 1))])))])
 	print("")
+
+
+## P6-51: how far a campaign got: regions cleared per difficulty (and the week of each first
+## clear), portal components, the Portón's acts, the ending, and the hacienda at the end.
+func _progress(c: int, rows: Array) -> Dictionary:
+	var first: Dictionary = {}
+	var objectives: int = 0
+	var deaths: int = 0
+	for r in rows:
+		deaths += int(r.get("deaths", 0))
+		if str(r.get("result", "")) == "objective":
+			objectives += 1
+			var key: String = "%s/%s" % [r.get("region", "?"), r.get("difficulty", "?")]
+			if not first.has(key):
+				first[key] = int(r["week"])
+	var comps: Array = StoryScript.components().filter(func(x): return bool(_gs.story_flags.get(StoryScript.component_flag(str(x.get("id", ""))), false))) \
+		.map(func(x): return str(x.get("id", "")))
+	var spent: int = 0
+	var levels: int = 0
+	for bid in _gs.building_levels:
+		for tid in _gs.building_levels[bid]:
+			var lv: int = int(_gs.building_levels[bid][tid])
+			levels += lv
+			var t: Dictionary = _gs.BuildingUpgradesScript.track(str(bid), str(tid))
+			for k in mini(lv, (t.get("levels", []) as Array).size()):
+				spent += int(t["levels"][k].get("reliquias", 0))
+	var ending: Dictionary = StoryScript.chosen_ending(_gs.story_flags)
+	return {"campaign": c, "seed": int(_opts["seed"]), "weeks": rows.size(), "last_week": int(rows[-1]["week"]) if not rows.is_empty() else 0,
+		"expeditions": rows.size(), "objectives": objectives, "deaths": deaths,
+		"regions": _gs.regions_cleared.duplicate(true), "cleared_count": RegionProgressScript.cleared_count(_gs.regions_cleared),
+		"first_clears": first, "components": comps, "key": bool(_gs.story_flags.get("porton_key", false)),
+		"final_arc_open": bool(_gs.story_flags.get("final_arc_open", false)),
+		"acts_done": StoryScript.next_act_index(_gs.story_flags), "acts": StoryScript.acts().size(),
+		"ending": str(ending.get("id", "")), "won": _gs.campaign_won(),
+		"colones": _gs.colones, "reliquias": _gs.reliquias, "reliquias_spent": spent, "fragmentos": _gs.fragmentos,
+		"upgrade_levels": levels, "roster": _living_roster().size(),
+		"top_level": _living_roster().reduce(func(m, h): return maxi(m, int(h.get("resolve_level", 0))), 0)}
+
+
+## P6-51: one line per campaign: how far it got.
+func _print_progress() -> void:
+	if _campaigns.is_empty():
+		return
+	print("\n| Campaign | Weeks | Regions cleared (Aprendiz / Veterano / Campeón clears) | Components | Portón acts | Ending | Deaths | ₡ | Reliquias spent / left | Upgrade levels |")
+	print("|---:|---:|---|---:|---|---|---:|---:|---|---:|")
+	for p in _campaigns:
+		var regs: PackedStringArray = PackedStringArray()
+		for e in RegionProgressScript.entries():
+			var id: String = str(e.get("id", ""))
+			var cl: Dictionary = p["regions"].get(id, {}) if p["regions"].get(id, null) is Dictionary else {}
+			if cl.is_empty():
+				continue
+			regs.append("%s %d/%d/%d" % [id, int(cl.get("aprendiz", 0)), int(cl.get("veterano", 0)), int(cl.get("campeon", 0))])
+		print("| %d | %d | %s | %d/%d | %d/%d%s | %s | %d | %d | %d / %d | %d |" % [int(p["campaign"]), int(p["last_week"]),
+			", ".join(regs) if not regs.is_empty() else "none", (p["components"] as Array).size(), StoryScript.components().size(),
+			int(p["acts_done"]), int(p["acts"]), " (open)" if bool(p["final_arc_open"]) and int(p["acts_done"]) == 0 else "",
+			("**%s**, week %d" % [p["ending"], int(p["last_week"])]) if bool(p["won"]) else "—", int(p["deaths"]), int(p["colones"]),
+			int(p["reliquias_spent"]), int(p["reliquias"]), int(p["upgrade_levels"])])
+	print("")
+	for p in _campaigns:
+		var fc: Array = (p["first_clears"] as Dictionary).keys()
+		fc.sort_custom(func(a, b): return int(p["first_clears"][a]) < int(p["first_clears"][b]))
+		print("- campaign %d first clears: %s" % [int(p["campaign"]), ", ".join(PackedStringArray(fc.map(func(k): return "%s wk %d" % [k, int(p["first_clears"][k])])))])
+
+
+## P6-51: expeditions and clear rate per region and difficulty.
+func _print_region_table() -> void:
+	var by: Dictionary = {}
+	for r in _all_rows:
+		var k: String = "%s|%s" % [r.get("region", "?"), r.get("difficulty", "?")]
+		if not by.has(k):
+			by[k] = {"n": 0, "won": 0, "deaths": 0}
+		by[k]["n"] += 1
+		by[k]["won"] += 1 if str(r.get("result", "")) == "objective" else 0
+		by[k]["deaths"] += int(r.get("deaths", 0))
+	print("\n| Region | Difficulty | Expeditions | Cleared | Deaths / exp. |")
+	print("|---|---|---:|---:|---:|")
+	for e in RegionProgressScript.entries():
+		for d in ResolveSystemScript.difficulties():
+			var k: String = "%s|%s" % [e.get("id", ""), d.get("id", "")]
+			if by.has(k):
+				var st: Dictionary = by[k]
+				print("| %s | %s | %d | %.0f%% | %.2f |" % [e.get("id", ""), d.get("id", ""), st["n"], 100.0 * st["won"] / st["n"], float(st["deaths"]) / st["n"]])
+	var learned: int = 0
+	for r in _all_rows:
+		learned += int(r.get("learned_n", 0))
+	print("\n- Skills (P6-51): %d class skills learned at the Casa Comunal, %d loadout swaps." % [learned, _swaps])
 
 
 ## P1-15: the share of expeditions that reach and clear the objective, with a 95% Wilson
@@ -1203,10 +1531,10 @@ func _print_economy() -> void:
 		var weeks: Array = bank[c].keys()
 		weeks.sort()
 		var marks: PackedStringArray = PackedStringArray()
-		for w in [4, 8, 12, 16, 24, 32]:
+		for w in BANK_WEEKS:
 			if bank[c].has(w):
 				marks.append("wk %d: %d" % [w, bank[c][w]])
-		if not weeks.is_empty() and not [4, 8, 12, 16, 24, 32].has(weeks[-1]):
+		if not weeks.is_empty() and not BANK_WEEKS.has(weeks[-1]):
 			marks.append("wk %d: %d" % [weeks[-1], bank[c][weeks[-1]]])
 		lines.append("campaign %d — %s" % [c, ", ".join(marks)])
 	print("\n- Colones in the bank: %s." % "; ".join(lines))

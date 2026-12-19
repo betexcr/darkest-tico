@@ -321,3 +321,59 @@ func attack_score(hero: Dictionary, sk: Dictionary, t: Dictionary) -> float:
 	if kill > 0.0 and sk.get("on_kill", null) is Dictionary and (not bool(sk["on_kill"].get("marked_only", false)) or StatusEffectsScript.has(t, "fichado")):
 		kill += 10.0
 	return exp_dmg + kill - float(t.get("hp", 0)) * 0.01
+
+
+## P6-51: a rough worth of a skill to a hero of this class, for the campaign bot's loadout
+## (which 4 of the 7 class skills to bring) and what to learn. It follows what the smart
+## policy does with each kind: attacks by expected damage and the statuses they leave,
+## heals and calming by how much (more for one that reaches allies), round-1 buffs a little.
+## A skill the class can't use from any of its positions is worth nothing.
+static func loadout_value(sk: Dictionary, template: Dictionary) -> float:
+	if sk.is_empty():
+		return 0.0
+	var ranks: Array = template.get("ranks", [1, 2, 3, 4])
+	var uses: Array = FormationScript.use_ranks(sk)
+	if not ranks.any(func(r): return uses.has(int(r))):
+		return 0.0
+	var v: float = 0.0
+	var kind: String = str(sk.get("kind", ""))
+	var target: String = str(sk.get("target", "self"))
+	if kind == "attack":
+		var avg: float = (int(sk.get("damage_min", 0)) + int(sk.get("damage_max", sk.get("damage_min", 0)))) / 2.0
+		avg *= 1.0 + int(sk.get("skill_accuracy", 0)) * 0.03
+		if target == "enemies":
+			avg *= 1.8
+		v += avg
+		# Reach: each enemy position it hits beyond the first is worth a little.
+		v += 0.5 * maxf(FormationScript.target_ranks(sk).size() - 1, 0)
+		v += int(sk.get("vs_marked_pct", 0)) * 0.03
+		v += absf(float(sk.get("move_target", 0))) + (1.0 if bool(sk.get("shuffle_target", false)) else 0.0)
+		if bool(sk.get("ignores_guard", false)) or str(sk.get("type", "")) == "magical":
+			v += 0.5
+	if int(sk.get("heal_min", 0)) > 0:
+		var heal: float = (int(sk.get("heal_min", 0)) + int(sk.get("heal_max", sk.get("heal_min", 0)))) / 2.0
+		v += heal * (2.0 if target == "party" else (1.4 if target == "ally" else 0.8))
+	if int(sk.get("stress_relief", 0)) > 0:
+		v += int(sk["stress_relief"]) * (0.9 if target in ["ally", "party"] else 0.5)
+	if sk.get("cure", null) != null:
+		v += 1.0
+	if sk.get("guard_ally", null) != null and bool(sk.get("guard_ally")):
+		v += 3.0
+	for key in ["applies", "self_applies"]:
+		var ap = sk.get(key, null)
+		if not ap is Dictionary:
+			continue
+		var chance: float = float(ap.get("chance", 1.0))
+		var turns: float = float(ap.get("turns", 1))
+		var st: String = str(ap.get("status", ""))
+		if st in ["sangrado", "envenenado", "quemado"]:
+			v += chance * float(ap.get("value", 1)) * turns * 0.6
+		elif st == "atarantado":
+			v += chance * 6.0
+		elif key == "applies" and kind == "attack":
+			v += chance * 3.0  # salado, fichado, susto…: a debuff on the target
+		else:
+			v += 3.0 * (1.5 if target == "party" else 1.0)  # a buff (chiva, respondón, santiguado…)
+	if sk.get("expedition_buff", null) is Dictionary or int(sk.get("trinket_boost_pct", 0)) > 0:
+		v += 2.0
+	return v
