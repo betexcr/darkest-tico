@@ -1208,9 +1208,10 @@ Order: P7-01 → P7-02 / P7-03 / P7-04 → P7-05 → P7-06 → P7-07 → P7-08 /
 - Done when: [x] smoke tests per screen; [x] screenshot set; [x] doc 10 "QA" section
 
 ### P7-09 · S · Telemetry targets
-- Status: `in-progress (Claude Code, betomm/blissful-dijkstra-f06pdx, 2026-12-19)` · Depends: P6-51 · Spec: `06` §4
+- Status: `review` (Claude Code, `betomm/blissful-dijkstra-f06pdx`, 2026-12-19: the owner reads the seven bands in doc 06 §4, picked by the agent from doc 04 and doc 06 §7; three fail on the bot and go to P7-07) · Depends: P6-51 · Spec: `06` §4
 - Define and compute the Beta exit metrics from telemetry: share of sessions that reach week 2 (churn proxy), bank slope per week, class mix in winning parties, deaths per expedition, crash-free rate. `tools/telemetry_report.py --targets` prints pass/fail against bands in `docs/06` §4.
-- Done when: [ ] targets in doc 06; [ ] report mode; [ ] bot telemetry run in `docs/playtests/`
+- Done when: [x] targets in doc 06; [x] report mode; [x] bot telemetry run in `docs/playtests/`
+- Built (2026-12-19): seven bands in doc 06 §4 (`week2` ≥ 75%, `bank_slope` -250 to +1 500 ₡/week, `broke` ≤ 15%, `class_top` ≤ 65%, `class_count` ≥ 8, `deaths` 0.05–0.25, `crash_free` ≥ 98%). `tools/telemetry_report.py --targets [--no-fail]` prints PASS / FAIL / NO DATA and exits 1 on a FAIL. A new `campaign_start` event (`GameState.dev_reset_campaign`) splits the log into campaigns. `tools/test_telemetry_report.py` (Python unittest) checks the numbers and that doc 06 and `TARGETS` agree. `tests/test_telemetry.gd` checks `campaign_start`. Bot run (4 soak sessions × 16 weeks): week2, bank slope, class count and crash-free pass; `broke` 25%, `class_top` 87% (the starting four) and `deaths` 0.03 fail. See [playtests/2026-12-19-p7-09.md](playtests/2026-12-19-p7-09.md).
 
 ### P7-10 · S · Accessibility pass
 - Status: `review` (look at the screenshots and play a fight with the keyboard) · Depends: P7-01, P7-04 · Spec: `06` §4
@@ -1247,7 +1248,7 @@ Broken down 2026-12-19 (same mandate). Doc 06 §5: a stable day-1 patch, a hotfi
 - Built (2026-12-19): `docs/14-release-process.md` (semver + separate save version, what bumps what, release-candidate checklist, `CHANGELOG.md` conventions, the 72-hour hotfix checklist, save compatibility and rollback, the content-patch checklist for P8-06, balance micro-patches, agent vs owner), `CHANGELOG.md` (0.7.0-beta), links in `docs/README.md` and AGENTS §6. Known gap noted in doc 14 §5.1: an older build loads a newer save without warning (left for P8-02).
 
 ### P8-04 · M · Store and press material
-- Status: `todo` · Depends: P7-01, P8-01 · Spec: `08`
+- Status: `in-progress (Claude Code, betomm/blissful-dijkstra-f06pdx, 2026-12-19)` · Depends: P7-01, P8-01 · Spec: `08`
 - Screenshot tool for store shots (1920×1080, clean UI), capsule / key art generated on CPU (every PNG with metadata), store description in Spanish and English within doc 08's tone rules, a press-kit page (`docs/press/`), trailer shot list.
 - Done when: [ ] 8 store screenshots; [ ] capsule art; [ ] texts; [ ] press kit
 
