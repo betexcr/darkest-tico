@@ -1,0 +1,30 @@
+{
+  "kind": "derived",
+  "note": "Cropped from an existing SD portrait by tools/press_capsules.py --icon; not a new SD render.",
+  "source": "assets/enemies/cadejo_negro.png",
+  "source_sha256_16": "46b4118c261713b2",
+  "crop": [
+    136,
+    28,
+    376,
+    268
+  ],
+  "tool": "tools/press_capsules.py --icon",
+  "commit": "ba5a26e",
+  "use": "icon.png: Godot application/config/icon (window, taskbar); icon.ico: Windows exe icon (export_presets.cfg application/icon)",
+  "files": {
+    "icon.png": [
+      256,
+      256
+    ],
+    "icon.ico": [
+      16,
+      24,
+      32,
+      48,
+      64,
+      128,
+      256
+    ]
+  }
+}

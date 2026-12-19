@@ -13,6 +13,7 @@ Checks that JSON parses and that cross-references resolve:
     (regions with a "generator" block: enemy pools and boss -> data/enemies.json)
   - every non-start region node is reachable from start_node
   - assets/**/*.png have a sibling .metadata.json (warning only; see .cursor/rules/stable-diffusion-assets.mdc)
+  - docs/press/**/*.png have one too, with kind game_screenshot | derived (error; P8-04)
   - data/items.json: valid usable/target values, starter inventory refs
   - data/modifiers.json (P8-06 live-ops seasons) and data/item_sets.json (trinket sets)
   - UI text in scripts/ goes through tr()/I18n.t() and locale/messages.pot is current (P7-05a)
@@ -982,6 +983,19 @@ def main() -> int:
         meta = png.with_suffix(".metadata.json")
         if not meta.exists():
             warnings.append(f"{png.relative_to(ROOT)}: no .metadata.json (placeholder?)")
+    # P8-04: press material (store screenshots, capsules) is committed too; every picture says
+    # where it came from (a game screenshot and its tool, or the key art it was cut from).
+    for png in sorted((ROOT / "docs" / "press").rglob("*.png")):
+        meta = png.with_suffix(".metadata.json")
+        if not meta.exists():
+            errors.append(f"{png.relative_to(ROOT)}: no .metadata.json (press pictures need one)")
+        else:
+            try:
+                kind = json.loads(meta.read_text(encoding="utf-8")).get("kind", "")
+            except (ValueError, OSError):
+                kind = ""
+            if kind not in ("game_screenshot", "derived"):
+                errors.append(f"{meta.relative_to(ROOT)}: 'kind' must be game_screenshot or derived")
 
     items_path = DATA / "items.json"
     items_raw = load(items_path)
