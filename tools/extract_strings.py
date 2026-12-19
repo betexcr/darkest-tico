@@ -5,7 +5,8 @@ Spanish (es_CR) is the source language and the key, gettext style: code shows te
 `tr("Texto %d") % [n]` (nodes and other instance code) or `I18n.t("Texto")` (static functions
 and scripts/domain/, see scripts/domain/i18n.gd). This tool collects those strings.
 
-    python3 tools/extract_strings.py            # writes locale/messages.pot and locale/es_CR.po
+    python3 tools/extract_strings.py            # writes locale/messages.pot and locale/es_CR.po,
+                                                # and merges the other locale/*.po with them
     python3 tools/extract_strings.py --check    # lint only: untranslated UI literals, stale .pot
     python3 tools/extract_strings.py --audit    # every text-like literal outside tr()/I18n.t()
 
@@ -15,6 +16,16 @@ Sources:
     call tr(); the code translates them where it shows them).
   - .tscn files under scenes/: text, tooltip_text, title, placeholder_text, ok_button_text,
     cancel_button_text and dialog_text (Godot translates those by itself at runtime).
+  - plurals (P7-05b): tr_n("%d pelea", "%d peleas", n) / I18n.tn(...) -> msgid + msgid_plural;
+    a context: I18n.tc("text", "ctx") -> msgctxt "ctx".
+  - data texts (P7-05b): names, descriptions and flavor in data/*.json and data/regions/*.json,
+    msgid = the Spanish text, msgctxt = "data:<file>:<path>:<field>" (the same walk as
+    scripts/domain/i18n.gd: DATA_FIELDS, DATA_MAPS).
+
+Other catalogs (locale/<lang>.po, not es_CR) are merged on every run: their translations stay
+for the entries still in the template, new entries come in untranslated, and the ones gone
+from the game are dropped (a translation with the same msgid in another context is offered
+as a fuzzy guess).
 
 The lint (also run by tools/validate_data.py) fails on a text-like string literal handed
 straight to a UI sink (`.text =`, `tooltip_text =`, `add_item(`, `title_label(`, `chip(`, ...)
@@ -38,7 +49,17 @@ POT = LOCALE / "messages.pot"
 PO_SOURCE = LOCALE / "es_CR.po"
 ALLOWLIST = ROOT / "tools" / "i18n_allowlist.txt"
 
-TR_CALLS = {"tr", "atr", "t"}  # `t` only as I18n.t (checked below)
+TR_CALLS = {"tr", "atr", "t", "tr_n", "tn", "tc"}  # `t`, `tn`, `tc` only as I18n.x (below)
+PLURAL_CALLS = {"tr_n", "tn"}
+CONTEXT_CALLS = {"tc"}
+## Data files with no player text.
+DATA_SKIP = {"sfx.json", "perf_budget.json", "regions.json"}
+## The same lists as scripts/domain/i18n.gd (DATA_FIELDS, DATA_MAPS).
+DATA_FIELDS = ["name", "description", "desc", "text", "title", "label", "fail_text",
+               "key_text", "missing_text", "boss_name", "boss_label", "intro", "after", "choice", "hint",
+               "ready_text", "key_name", "encounter_text", "date", "epilogue_title", "sealed_text"]
+DATA_MAPS = ["class_names", "note_by", "families", "element_text", "family_text", "labels",
+             "bullets"]
 TSCN_PROPS = ("text", "tooltip_text", "title", "placeholder_text", "ok_button_text",
               "cancel_button_text", "dialog_text")
 # Property assignments and calls whose string argument is shown to the player.
@@ -58,6 +79,8 @@ NOTR_FILE = "# notr-file"
 _LETTERS = re.compile(r"[A-Za-zÁÉÍÓÚÜáéíóúüñÑ]{2,}")
 _MARKUP = re.compile(r"\[/?[a-z_]+(=[^\]]*)?\]|#[0-9a-fA-F]{3,8}\b|%[-+0-9.]*[sdfx%]")
 _ID = re.compile(r"[a-z0-9_./:\-]+")
+## A printf placeholder (GDScript's % operator): "%d", "%+d", "%s", "%.1f", "%%".
+_FORMAT = re.compile(r"%[-+0-9.]*[sdfx%]")
 _CAMEL = re.compile(r"[A-Z][A-Za-z0-9]*[a-z][A-Z][A-Za-z0-9]*")
 
 
@@ -104,7 +127,7 @@ def _call_name(toks, open_idx: int) -> str:
     if open_idx <= 0 or toks[open_idx].text != "(" or toks[open_idx - 1].kind != "id":
         return ""
     name = toks[open_idx - 1].text
-    if name == "t" and not (open_idx >= 3 and toks[open_idx - 2].text == "." and toks[open_idx - 3].text == "I18n"):
+    if name in ("t", "tn", "tc") and not (open_idx >= 3 and toks[open_idx - 2].text == "." and toks[open_idx - 3].text == "I18n"):
         return ""
     return name
 
@@ -169,13 +192,19 @@ def scan_gd(path: Path):
         names = [_call_name(toks, j) for j in enclosing]
         direct = enclosing and names[-1] in TR_CALLS and toks[enclosing[-1] + 1] is t
         if direct:
-            entries.append((t.value, t.line))
+            second = toks[i + 2] if i + 2 < len(toks) and toks[i + 1].text == "," and toks[i + 2].kind == "str" else None
+            if names[-1] in PLURAL_CALLS and second is not None:
+                entries.append((t.value, t.line, "", second.value))
+            elif names[-1] in CONTEXT_CALLS and second is not None:
+                entries.append((t.value, t.line, second.value, None))
+            else:
+                entries.append((t.value, t.line, "", None))
             continue
         if t.line in marked:
             # a const of labels: every value (not the dict keys, which are ids)
             nxt = toks[i + 1].text if i + 1 < len(toks) else ""
             if nxt != ":" and _LETTERS.search(t.value) and not t.value.startswith(("res://", "user://")):
-                entries.append((t.value, t.line))
+                entries.append((t.value, t.line, "", None))
             continue
         if not textlike(t.value):
             continue
@@ -218,17 +247,72 @@ def scan_tscn(path: Path):
     return out
 
 
+def _data_entries(path: Path):
+    """(ctx, msgid) of every player text in one data file, in file order (i18n.gd's walk)."""
+    import json
+    file = path.relative_to(ROOT / "data").as_posix()[:-len(".json")]
+    tree = json.loads(path.read_text(encoding="utf-8"))
+    out = []
+
+    def ctx(segs, field):
+        return f"data:{file}:{'.'.join(segs)}:{field}"
+
+    def walk_map(v, segs, key):
+        if isinstance(v, list):
+            for j, x in enumerate(v):
+                if isinstance(x, str) and x:
+                    out.append((ctx(segs, f"{key}.{j}"), x))
+        elif isinstance(v, dict):
+            for sk, sv in v.items():
+                if isinstance(sv, str) and sv:
+                    out.append((ctx(segs, f"{key}.{sk}"), sv))
+                elif isinstance(sv, list):
+                    for j, x in enumerate(sv):
+                        if isinstance(x, str) and x:
+                            out.append((ctx(segs, f"{key}.{sk}.{j}"), x))
+
+    def walk(node, segs):
+        if isinstance(node, dict):
+            for k, v in node.items():
+                if k.startswith("_"):
+                    continue
+                if isinstance(v, str):
+                    if k in DATA_FIELDS and v:
+                        out.append((ctx(segs, k), v))
+                    continue
+                if k in DATA_MAPS:
+                    walk_map(v, segs, k)
+                if isinstance(v, (dict, list)):
+                    walk(v, segs + [k])
+        elif isinstance(node, list):
+            for i, v in enumerate(node):
+                if not isinstance(v, (dict, list)):
+                    continue
+                seg = v["id"] if isinstance(v, dict) and isinstance(v.get("id"), str) else str(i)
+                walk(v, segs + [seg])
+
+    walk(tree, [])
+    return out
+
+
+def data_files():
+    files = sorted((ROOT / "data").glob("*.json")) + sorted((ROOT / "data" / "regions").glob("*.json"))
+    return [f for f in files if f.name not in DATA_SKIP or f.parent.name == "regions"]
+
+
 def collect():
-    """{msgid: [refs]}, lint problems [(path, line, literal)], audit list."""
-    catalog: dict[str, list[str]] = {}
+    """{(ctx, msgid, plural): [refs]}, lint problems [(path, line, literal)], audit list.
+
+    Code strings first (ctx "" unless I18n.tc), then the data texts, file by file."""
+    catalog: dict[tuple, list[str]] = {}
     problems, audit = [], []
     allow = load_allowlist()
     for gd in sorted((ROOT / "scripts").rglob("*.gd")):
         rel = _rel(gd)
         entries, probs, aud = scan_gd(gd)
-        for msgid, line in entries:
+        for msgid, line, ctx, plural in entries:
             if msgid:
-                catalog.setdefault(msgid, []).append(f"{rel}:{line}")
+                catalog.setdefault((ctx, msgid, plural), []).append(f"{rel}:{line}")
         for line, lit in probs:
             if (rel, lit) not in allow:
                 problems.append((rel, line, lit))
@@ -236,7 +320,11 @@ def collect():
     for sc in sorted((ROOT / "scenes").rglob("*.tscn")):
         rel = _rel(sc)
         for msgid, line in scan_tscn(sc):
-            catalog.setdefault(msgid, []).append(f"{rel}:{line}")
+            catalog.setdefault(("", msgid, None), []).append(f"{rel}:{line}")
+    for df in data_files():
+        rel = _rel(df)
+        for ctx, msgid in _data_entries(df):
+            catalog.setdefault((ctx, msgid, None), []).append(rel)
     return catalog, problems, audit
 
 
@@ -274,44 +362,136 @@ def _header(lang: str) -> str:
         '"Content-Type: text/plain; charset=UTF-8\\n"',
         '"Content-Transfer-Encoding: 8-bit\\n"',
         f'"Language: {lang}\\n"' if lang else '"Language: \\n"',
+        '"Plural-Forms: nplurals=2; plural=(n != 1);\\n"',
         '"X-Generator: tools/extract_strings.py\\n"',
         "",
     ])
 
 
-def render(catalog: dict, lang: str) -> str:
-    """The .pot (lang "") or the identity source catalog (msgstr empty = the msgid)."""
+def _sort_key(key):
+    ctx, msgid, _plural = key
+    # code strings alphabetically, then the data texts in file order (stable sort)
+    return (0, msgid.lower(), msgid) if not ctx.startswith("data:") else (1, "", "")
+
+
+def render(catalog: dict, lang: str, translations: dict | None = None) -> str:
+    """The .pot (lang ""), the identity source catalog (msgstr empty = the msgid) or, with
+    `translations` {(ctx, msgid): [msgstr...] or (fuzzy, [msgstr...])}, a merged catalog."""
     out = ["# Darkest Tico — in-game text. Source language: Spanish (Costa Rica).",
-           "# Generated by tools/extract_strings.py; do not edit by hand.", _header(lang)]
-    for msgid in sorted(catalog, key=lambda s: (s.lower(), s)):
-        refs = catalog[msgid]
+           "# Generated by tools/extract_strings.py; do not edit by hand." if translations is None
+           else "# Translations: fill in msgstr. tools/extract_strings.py merges this file with the template.",
+           _header(lang)]
+    for key in sorted(catalog, key=_sort_key):
+        ctx, msgid, plural = key
+        refs = catalog[key]
+        found = (translations or {}).get((ctx, msgid))
+        fuzzy = False
+        if isinstance(found, tuple):
+            fuzzy, found = found
         for k in range(0, len(refs), 4):
             out.append("#: " + " ".join(refs[k:k + 4]))
-        if "%" in msgid.replace("%%", "") or "%%" in msgid:
-            out.append("#, c-format")
+        flags = []
+        if fuzzy:
+            flags.append("fuzzy")
+        if _FORMAT.search(msgid):
+            flags.append("c-format")
+        if flags:
+            out.append("#, " + ", ".join(flags))
+        if ctx:
+            out.append("msgctxt " + po_quote(ctx))
         out.append("msgid " + po_quote(msgid))
-        out.append('msgstr ""')
+        if plural is not None:
+            out.append("msgid_plural " + po_quote(plural))
+            strs = list(found or []) + [""] * 2
+            out.append("msgstr[0] " + po_quote(strs[0]))
+            out.append("msgstr[1] " + po_quote(strs[1]))
+        else:
+            out.append("msgstr " + po_quote((found or [""])[0]))
         out.append("")
     return "\n".join(out)
 
 
-def msgids_in(path: Path) -> set:
-    """msgids of an existing .pot/.po (for the stale check)."""
+def _unquote(parts: list[str]) -> str:
+    raw = "".join(c.strip()[1:-1] for c in parts)
+    out, i = [], 0
+    esc = {"n": "\n", "t": "\t", '"': '"', "\\": "\\"}
+    while i < len(raw):
+        if raw[i] == "\\" and i + 1 < len(raw):
+            out.append(esc.get(raw[i + 1], raw[i + 1]))
+            i += 2
+        else:
+            out.append(raw[i])
+            i += 1
+    return "".join(out)
+
+
+def read_po(path: Path) -> list[dict]:
+    """Entries of a .po/.pot: {ctx, msgid, plural, msgstr: [..], fuzzy} (the header left out)."""
     if not path.exists():
-        return set()
-    ids = set()
-    cur = None
-    for line in path.read_text(encoding="utf-8").splitlines():
-        if line.startswith("msgid "):
-            cur = [line[6:]]
-        elif cur is not None and line.startswith('"'):
-            cur.append(line)
-        elif cur is not None:
-            raw = "".join(c.strip()[1:-1] for c in cur)
-            ids.add(raw.replace('\\"', '"').replace("\\n", "\n").replace("\\t", "\t").replace("\\\\", "\\"))
-            cur = None
-    ids.discard("")
-    return ids
+        return []
+    entries, cur, field = [], None, None
+
+    def flush():
+        if cur is not None and cur.get("msgid"):
+            entries.append(cur)
+
+    for line in path.read_text(encoding="utf-8").splitlines() + [""]:
+        s = line.strip()
+        if not s:
+            flush()
+            cur, field = None, None
+            continue
+        if s.startswith("#,"):
+            cur = cur or {"ctx": "", "msgid": "", "plural": None, "msgstr": [], "fuzzy": False, "_p": {}}
+            cur["fuzzy"] = "fuzzy" in s
+            continue
+        if s.startswith("#"):
+            continue
+        cur = cur or {"ctx": "", "msgid": "", "plural": None, "msgstr": [], "fuzzy": False, "_p": {}}
+        m = re.match(r'(msgctxt|msgid_plural|msgid|msgstr(?:\[(\d+)\])?)\s+(".*")$', s)
+        if m:
+            field = m.group(1)
+            cur["_p"][field] = [m.group(3)]
+        elif s.startswith('"') and field:
+            cur["_p"][field].append(s)
+        if field:
+            p = cur["_p"]
+            cur["ctx"] = _unquote(p["msgctxt"]) if "msgctxt" in p else ""
+            cur["msgid"] = _unquote(p.get("msgid", ['""']))
+            cur["plural"] = _unquote(p["msgid_plural"]) if "msgid_plural" in p else None
+            if "msgstr" in p:
+                cur["msgstr"] = [_unquote(p["msgstr"])]
+            else:
+                ks = sorted(k for k in p if k.startswith("msgstr["))
+                cur["msgstr"] = [_unquote(p[k]) for k in ks]
+    return entries
+
+
+def msgids_in(path: Path) -> set:
+    """(ctx, msgid) of an existing .pot/.po (for the stale check)."""
+    return {(e["ctx"], e["msgid"]) for e in read_po(path)}
+
+
+def merge(catalog: dict, path: Path) -> tuple[int, int]:
+    """Rewrites a translation catalog against the template; (translated, total)."""
+    old = read_po(path)
+    lang = path.stem
+    have = {(e["ctx"], e["msgid"]): e for e in old if any(e["msgstr"])}
+    by_msgid = {}
+    for e in old:
+        if any(e["msgstr"]) and not e["fuzzy"]:
+            by_msgid.setdefault(e["msgid"], e)
+    trans = {}
+    done = 0
+    for ctx, msgid, _plural in catalog:
+        e = have.get((ctx, msgid))
+        if e is not None:
+            trans[(ctx, msgid)] = (e["fuzzy"], e["msgstr"]) if e["fuzzy"] else e["msgstr"]
+            done += 0 if e["fuzzy"] else 1
+        elif msgid in by_msgid:
+            trans[(ctx, msgid)] = (True, by_msgid[msgid]["msgstr"])
+    path.write_text(render(catalog, lang, trans) + "\n", encoding="utf-8")
+    return done, len(catalog)
 
 
 def check(errors: list, warnings: list) -> None:
@@ -321,10 +501,14 @@ def check(errors: list, warnings: list) -> None:
         errors.append(f"{path}:{line}: UI text not translated, wrap it in tr()/I18n.t() "
                       f"(or '# notr' for debug text): {lit[:60]!r}")
     have = msgids_in(POT)
-    missing = [m for m in catalog if m not in have]
+    missing = [k[1] for k in catalog if (k[0], k[1]) not in have]
     if missing:
         warnings.append(f"locale/messages.pot is stale ({len(missing)} new strings, e.g. {missing[0][:40]!r}): "
                         "run python3 tools/extract_strings.py")
+    keys = [(k[0], k[1]) for k in catalog]
+    if len(set(keys)) != len(keys):
+        dup = next(k for k in keys if keys.count(k) > 1)
+        errors.append(f"i18n: the same text twice with different plurals: {dup[1][:60]!r}")
 
 
 def main(argv: list[str]) -> int:
@@ -346,7 +530,12 @@ def main(argv: list[str]) -> int:
     LOCALE.mkdir(exist_ok=True)
     POT.write_text(render(catalog, "") + "\n", encoding="utf-8")
     PO_SOURCE.write_text(render(catalog, "es_CR") + "\n", encoding="utf-8")
-    print(f"{len(catalog)} strings -> {_rel(POT)}, {_rel(PO_SOURCE)}")
+    n_data = sum(1 for k in catalog if k[0].startswith("data:"))
+    print(f"{len(catalog)} strings ({n_data} from data/) -> {_rel(POT)}, {_rel(PO_SOURCE)}")
+    for po in sorted(LOCALE.glob("*.po")):
+        if po != PO_SOURCE:
+            done, total = merge(catalog, po)
+            print(f"  {_rel(po)}: {done} of {total} translated")
     for path, line, lit in problems:
         print(f"lint: {path}:{line}: {lit[:80]!r}")
     return 1 if problems else 0
