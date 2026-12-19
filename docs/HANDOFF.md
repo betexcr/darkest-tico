@@ -17,6 +17,17 @@ Newest entry first. Every agent session ends by adding an entry here (rules: [..
 
 ---
 
+## 2026-12-19 (90) — P7-05b: data texts in the catalog, English stub
+- **Agent / branch:** Claude Code (cloud; task agent under the orchestrating session) / `betomm/blissful-dijkstra-f06pdx`
+- **Status after session:** P7-05b review, P7-05 review.
+- **Changed:** data texts (names, descriptions, flavor in `data/*.json`) are in the catalog with msgid = Spanish and msgctxt `data:<file>:<path>:<field>`, translated where the data loads (`I18n.keep` / `I18n.localize`; `I18n.relocalize()` on a language change; `I18n.data` for one-off lookups); `tools/extract_strings.py` adds data texts and plurals and merges every `locale/*.po`; `locale/en.po` stub (38 strings: title, Ajustes, combat bar, Sótanos, Agua bendita); plural/gender suffix hacks → `I18n.tn` / `tr_n`; articles as translatable rules; `scripts/domain/result_tone.gd` tags result lines instead of keyword-matching Spanish; ClassUnlocks builds from `RegionProgress.lock_parts()`; tests extended; doc 10 "Localization" (adding a language), CHANGELOG, AGENTS.
+- **Verified:** validator 0 errors; full suite 42/42; English screenshots of title, Ajustes and a fight.
+- **Not verified / risks:** a human playtest in either language. **Code must never compare data text** (it is already in the shown language); copies made before a switch keep their old language until rebuilt.
+- **Decided for the owner:** translation applied at load (≈20 loader changes instead of ≈300 display edits); English is a stub only, so a real translation is future work.
+- **Next step:** see the newest entry above this one.
+
+---
+
 ## 2026-12-19 (89) — P7-06: performance and memory budget
 - **Agent / branch:** Claude Code (cloud; task agent under the orchestrating session) / `betomm/blissful-dijkstra-f06pdx`
 - **Status after session:** P7-06 review (look at the lossy-compressed art in a real window).
