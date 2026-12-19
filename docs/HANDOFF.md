@@ -17,6 +17,16 @@ Newest entry first. Every agent session ends by adding an entry here (rules: [..
 
 ---
 
+## 2026-12-19 (86) — P8-06: live-ops framework (seasons, trinket sets); Luz bar colour
+- **Agent / branch:** Claude Code (cloud; task agent + orchestrator) / `betomm/blissful-dijkstra-f06pdx`
+- **Status after session:** P8-06 review.
+- **Changed:** seasons in `data/modifiers.json` (rules `scripts/domain/modifiers.gd`, `GameState.active_modifier()`; `selection` first_enabled or rotation, from `GameState.week`, no save change); 3 examples, all off (Temporada de lluvias, Feria de la calle, Mes de los difuntos); hooks on Luz drain, drops, colones found, stress, shop prices, town-event gold, Reliquias, enemy PV by family; chip + tooltip on the town banner and expedition top bar. Trinket sets in `data/item_sets.json` + `set` on accessories (`scripts/domain/item_sets.gd`), example *Atuendo de sabanero* (Faja + Pañuelo rojo de sabanero, live), shown on the item and hero cards. Validator `check_modifiers` / `check_item_sets`; `tests/test_modifiers.gd`; Glosario `temporadas` / `juegos`; doc 14 §6.1–6.2, doc 04 §9, AGENTS §4, CHANGELOG. Orchestrator: the Luz bar in the expedition top bar is styled (warm gold at 100, dull ember at 0; it was Godot's flat grey and read as empty).
+- **Verified:** validator 0 errors; full suite 40/40; smoke + test_ui after the Luz bar change; screenshots.
+- **Decided for the owner:** the example set ships live (a small bonus for wearing both sabanero pieces); the seasons ship off (a patch turns one on with `enabled: true`).
+- **Next step:** see the newest entry above this one.
+
+---
+
 ## 2026-12-19 (85) — P7-04: tooltip and readability audit
 - **Agent / branch:** Claude Code (cloud; task agent under the orchestrating session) / `betomm/blissful-dijkstra-f06pdx`
 - **Status after session:** P7-04 review (look at the hub, a fight and the victory screen at "Muy grande").

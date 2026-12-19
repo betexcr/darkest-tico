@@ -272,6 +272,23 @@ func _set_background(path: String) -> void:
 		_bg.texture = load(path) as Texture2D
 
 
+## The Luz bar burns warm gold when bright and dims to a dull ember as the light fails
+## (Godot's default bar is a flat grey that reads as empty).
+func _style_light_bar(lux: int) -> void:
+	var fill := _light_bar.get_theme_stylebox("fill") as StyleBoxFlat
+	if fill == null or not _light_bar.has_theme_stylebox_override("fill"):
+		fill = StyleBoxFlat.new()
+		fill.set_corner_radius_all(3)
+		var bg := StyleBoxFlat.new()
+		bg.bg_color = Color(0.08, 0.06, 0.05, 0.85)
+		bg.border_color = Color(0.45, 0.36, 0.22)
+		bg.set_border_width_all(1)
+		bg.set_corner_radius_all(3)
+		_light_bar.add_theme_stylebox_override("background", bg)
+		_light_bar.add_theme_stylebox_override("fill", fill)
+	fill.bg_color = Color(0.45, 0.12, 0.06).lerp(Color(0.98, 0.78, 0.35), clampf(lux / 100.0, 0.0, 1.0))
+
+
 func _refresh_all() -> void:
 	for u in _hero_units:
 		u.refresh()
@@ -279,6 +296,7 @@ func _refresh_all() -> void:
 		u.refresh()
 	_light_bar.value = GameState.mission_light
 	var lux: int = GameState.mission_light
+	_style_light_bar(lux)
 	_light_label.text = "Luz %d · %s" % [lux, LightSystemScript.tier_name(lux)]
 	var light_tip: String = "Luz %d · %s
 %s" % [lux, LightSystemScript.tier_name(lux), LightSystemScript.effects_text(lux)]
