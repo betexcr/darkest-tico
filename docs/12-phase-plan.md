@@ -1212,7 +1212,7 @@ Order: P7-01 → P7-02 / P7-03 / P7-04 → P7-05 → P7-06 → P7-07 → P7-08 /
 
 ### P7-10 · S · Accessibility pass
 - Status: `todo` · Depends: P7-01, P7-04 · Spec: `06` §4
-- Colour-blind-safe status and element chips (shape or letter, not colour alone), contrast check on cards, all actions reachable by keyboard (Tab/Enter/Esc; number keys for skills in combat), reduced motion setting (no screen shake, shorter flashes).
+- Colour-blind-safe status and element chips (shape or letter, not colour alone), contrast check on cards, all actions reachable by keyboard (Tab/Enter/Esc; number keys for skills in combat), reduced motion setting (no screen shake, shorter flashes). Also (found by P7-06 / P7-04): portraits drawn far below their size (512 px at 56–69 px) shimmer with the linear filter; use mipmaps + a mipmap filter there. The expedition stat line wraps "Resolución" onto its own line.
 - Done when: [ ] keyboard-only run through a fight and the hub; [ ] settings; [ ] screenshots
 
 ### P7-11 · S · Beta sign-off (owner)
