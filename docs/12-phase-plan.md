@@ -1177,9 +1177,10 @@ Order: P7-01 → P7-02 / P7-03 / P7-04 → P7-05 → P7-06 → P7-07 → P7-08 /
 - Built (2026-12-19): `scripts/ui/glossary_card.gd` (search field, category list, entry list, detail with "Ver también" links), `scripts/ui/glossary_button.gd` ("?" + F1; in a fight it opens on Estados), `data/glossary.json` (8 categories, 33 hand entries plus one that adds to Al Borde; generated: 21 statuses, 8 elements, 5 families, 3 difficulties, 5 Luz tiers, 9 buildings), `check_glossary` in the validator, `tests/test_glossary.gd`.
 
 ### P7-04 · M · Tooltip and readability audit
-- Status: `todo` · Depends: P7-01 · Spec: `06` §4, AGENTS §6 UI style
+- Status: `review` (owner: look at the hub, a fight and the victory screen at "Muy grande") · Depends: P7-01 · Spec: `06` §4, AGENTS §6 UI style
 - A tool that opens every screen headless (hub pages, map, combat, cards) and lists visible Controls that show an icon or number without a tooltip, and Labels whose text overflows; fix what it finds; text size setting (P7-01) applied everywhere through `ui_theme.gd`.
-- Done when: [ ] `tools/ui_audit.gd` report clean (or each exception justified); [ ] screenshots at small and large text size
+- Built: `tools/ui_audit.gd` + `tools/ui_audit_lib.gd` (30 screens × text size 1.0 / 1.3: missing tooltips, clipped / off-screen / covered text, font sizes outside the setting), report `docs/playtests/2026-12-19-ui-audit.md` (406 findings → 0), `TooltipCard.set_font_size` / `fit_font_size` / `rescale_fonts` (every font size follows "Tamaño del texto", open cards included), `tests/test_ui_audit.gd`.
+- Done when: [x] `tools/ui_audit.gd` report clean (or each exception justified); [x] screenshots at small and large text size
 
 ### P7-05 · L→ split · Localization-ready text pipeline
 - Status: `todo` · Depends: P7-01–P7-04 (so the new UI text goes through it) · Spec: `06` §4

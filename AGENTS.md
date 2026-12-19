@@ -89,6 +89,7 @@ Do this before you stop for **any** reason: task finished, context running out, 
 - UI style (P4-15, owner 2026-11-17: every menu in the item-card style):
   - `scripts/ui/ui_theme.gd` is the game-wide theme (buttons, dialogs, dropdowns, check boxes, scroll bars); `TooltipStyler` sets it on the root window. Don't restyle those per screen.
   - Build menus and cards from `tooltip_card.gd` parts: `new_card`, `title_label`, `chip`, `picture`, `section`, `rule`, `bullet_list` (bad lines turn red via `is_bad_line`).
+  - Font sizes (P7-04): never call `add_theme_font_size_override` directly; use `TooltipCard.set_font_size(control, base)` (or `fit_font_size` for a caption in a fixed box) so "Tamaño del texto" reaches it. Icons, picture buttons and bare numbers need a tooltip. `tests/test_ui_audit.gd` checks key screens; `tools/ui_audit.gd` (xvfb) audits every screen at text size 1.0 and 1.3 and writes a report.
   - Hero cards: `scripts/ui/hero_card.gd`.
   - A button with a card on hover: `scripts/ui/card_button.gd` (set `card` to a Callable).
   - Hub dialogs: `_card_dialog` + `_popup_card` in `hacienda_hub.gd`.
