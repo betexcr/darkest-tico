@@ -412,7 +412,7 @@ func _init() -> void:
 		b.toggle_mode = true
 		b.button_group = group
 		b.alignment = HORIZONTAL_ALIGNMENT_LEFT
-		b.add_theme_font_size_override("font_size", 13)
+		C.set_font_size(b, 13)
 		b.pressed.connect(func(): _pick_category(cid))
 		_cat_box.add_child(b)
 		_cat_buttons[cid] = b
@@ -513,7 +513,7 @@ func _refresh_list(select: String = "") -> void:
 		b.alignment = HORIZONTAL_ALIGNMENT_LEFT
 		b.clip_text = true
 		b.custom_minimum_size = Vector2(LIST_W - 14.0, 0)
-		b.add_theme_font_size_override("font_size", 13)
+		C.set_font_size(b, 13)
 		if q != "":
 			b.tooltip_text = category_name(str(e["category"]))
 		b.pressed.connect(func(): show_entry(eid))
@@ -567,7 +567,7 @@ func _show_detail(e: Dictionary) -> void:
 			var sid: String = str(s)
 			var b := Button.new()
 			b.text = str(entry(sid)["title"])
-			b.add_theme_font_size_override("font_size", 12)
+			C.set_font_size(b, 12)
 			b.pressed.connect(func(): go_to(sid))
 			flow.add_child(b)
 		_detail.add_child(flow)

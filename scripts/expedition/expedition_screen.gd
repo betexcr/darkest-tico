@@ -106,6 +106,8 @@ var _turn_equipment: Dictionary = {}
 
 
 func _ready() -> void:
+	# P7-04: the font sizes set in the .tscn follow "Tamaño del texto".
+	CardScript.rescale_fonts(self)
 	_set_background(_region_bg("background", BG_EXPLORE))
 	# P4-04a: sound volume (speaker button) at the end of the top bar.
 	# P7-03: the Glosario ("?" button, F1); in a fight it opens on the statuses.
@@ -588,7 +590,7 @@ func _build_formation_row() -> void:
 		var b := Button.new()
 		b.text = spec[1]
 		b.tooltip_text = spec[2]
-		b.add_theme_font_size_override("font_size", 12)
+		CardScript.set_font_size(b, 12)
 		b.focus_mode = Control.FOCUS_NONE
 		var delta: int = spec[0]
 		b.pressed.connect(func(): _reorder_party(_viewed_hero, delta))
@@ -1284,13 +1286,13 @@ func _camp_respite_menu() -> void:
 		var who := Label.new()
 		who.text = str(h.get("name", "?"))
 		who.custom_minimum_size = Vector2(96, 0)
-		who.add_theme_font_size_override("font_size", 13)
+		CardScript.set_font_size(who, 13)
 		who.add_theme_color_override("font_color", Color(0.95, 0.82, 0.55))
 		row.add_child(who)
 		for sk in camp_hand(h):
 			var b := Button.new()
 			b.text = "%s (%d)" % [sk.get("name", "?"), int(sk.get("cost", 0))]
-			b.add_theme_font_size_override("font_size", 13)
+			CardScript.set_font_size(b, 13)
 			b.tooltip_text = "%s — %s" % [h.get("name", "?"), sk.get("desc", "")]
 			b.disabled = not CampingSystemScript.can_use(h, sk, GameState.party, _camp_respite, _camp_used)
 			b.pressed.connect(_camp_pick.bind(h, sk))

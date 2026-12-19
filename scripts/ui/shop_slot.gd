@@ -4,6 +4,7 @@ extends Button
 ## cell. Click = buy (the hub connects `pressed`). Name, effects and description are in
 ## the hover card (`item_tooltip.gd`).
 
+const CardScript := preload("res://scripts/ui/tooltip_card.gd")
 const ItemTooltipScript := preload("res://scripts/ui/item_tooltip.gd")
 const SIZE := Vector2(84, 100)
 
@@ -16,7 +17,7 @@ func setup(id: String) -> void:
 	custom_minimum_size = SIZE
 	clip_text = true
 	focus_mode = Control.FOCUS_NONE
-	add_theme_font_size_override("font_size", 13)
+	CardScript.set_font_size(self, 13)
 	var icon_path: String = "res://assets/items/%s.png" % id
 	if ResourceLoader.exists(icon_path):
 		icon = load(icon_path) as Texture2D

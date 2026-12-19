@@ -19,7 +19,7 @@ func setup(slot_id: String) -> void:
 	slot = slot_id
 	custom_minimum_size = Vector2(44, 48)
 	clip_text = true
-	add_theme_font_size_override("font_size", 10)
+	TooltipCardScript.set_font_size(self, 10)
 	ItemTooltipScript.clear_frame(self)
 	pressed.connect(_on_pressed)
 

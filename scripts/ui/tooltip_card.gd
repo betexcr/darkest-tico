@@ -149,10 +149,42 @@ static func scaled(size: int) -> int:
 	return maxi(1, roundi(size * text_scale))
 
 
+## Theme keys a control may override a font size under (Label/Button, RichTextLabel, Window).
+const FONT_SIZE_KEYS := ["font_size", "normal_font_size", "bold_font_size", "italics_font_size",
+	"bold_italics_font_size", "mono_font_size", "title_font_size"]
+
+
+## P7-04: the one way to give a control its own font size. `base` is the size at text size
+## "Normal"; the control keeps it (meta "font_base"), so `rescale_fonts` can redo the size
+## when "Tamaño del texto" changes, and tools/ui_audit.gd can tell it follows the setting.
+static func set_font_size(c: Control, base: int, key: String = "font_size") -> void:
+	var bases: Dictionary = c.get_meta("font_base", {})
+	bases[key] = base
+	c.set_meta("font_base", bases)
+	c.add_theme_font_size_override(key, scaled(base))
+
+
+## Re-applies every font size override under `node` at the current text size. Overrides set
+## in a scene file (`theme_override_font_sizes/…` in a .tscn) are taken as their base the
+## first time, so a screen calls this once in `_ready`; the Settings autoload calls it on the
+## whole tree when the text size changes, which resizes cards that are already open.
+static func rescale_fonts(node: Node) -> void:
+	var c := node as Control
+	if c != null:
+		var bases: Dictionary = c.get_meta("font_base", {})
+		for k in FONT_SIZE_KEYS:
+			if bases.has(k):
+				c.add_theme_font_size_override(k, scaled(int(bases[k])))
+			elif c.has_theme_font_size_override(k):
+				set_font_size(c, c.get_theme_font_size(k), k)
+	for ch in node.get_children(true):
+		rescale_fonts(ch)
+
+
 static func label(text: String, size: int, color: Color, wrap: bool = true, width: float = INNER) -> Label:
 	var l := Label.new()
 	l.text = text
-	l.add_theme_font_size_override("font_size", scaled(size))
+	set_font_size(l, size)
 	l.add_theme_color_override("font_color", color)
 	if wrap:
 		l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART

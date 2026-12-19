@@ -6,6 +6,7 @@ extends TextureRect
 
 signal chosen(id: String)
 
+const CardScript := preload("res://scripts/ui/tooltip_card.gd")
 const PLATE_GAP := 6.0  # structural: pixels between the roof and the name plate
 const HIT_ALPHA := 0.35  # structural: a pixel at least this opaque counts as the building
 
@@ -119,7 +120,7 @@ func _build_plate() -> void:
 	_plate.add_theme_stylebox_override("panel", box)
 	_plate_label = Label.new()
 	_plate_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	_plate_label.add_theme_font_size_override("font_size", 15)
+	CardScript.set_font_size(_plate_label, 15)
 	_plate_label.add_theme_color_override("font_color", Color(0.98, 0.86, 0.58))
 	_plate.add_child(_plate_label)
 	_plate.visible = false

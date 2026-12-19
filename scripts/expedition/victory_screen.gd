@@ -7,6 +7,7 @@ extends Control
 
 signal continue_pressed
 
+const CardScript := preload("res://scripts/ui/tooltip_card.gd")
 const ItemHoverScript := preload("res://scripts/ui/item_hover.gd")
 const ResolveSystemScript := preload("res://scripts/domain/resolve_system.gd")
 const StressSystemScript := preload("res://scripts/domain/stress_system.gd")
@@ -88,7 +89,7 @@ func _ready() -> void:
 	_next = Button.new()
 	_next.custom_minimum_size = Vector2(220, 40)
 	_next.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
-	_next.add_theme_font_size_override("font_size", 18)
+	CardScript.set_font_size(_next, 18)
 	_next.pressed.connect(_on_next)
 	col.add_child(_next)
 	_show_page(0)
@@ -280,7 +281,7 @@ func _hero_card(e: Dictionary) -> Control:
 func _label(text: String, size: int, color: Color, centered: bool) -> Label:
 	var l := Label.new()
 	l.text = text
-	l.add_theme_font_size_override("font_size", size)
+	CardScript.set_font_size(l, size)
 	l.add_theme_color_override("font_color", color)
 	if centered:
 		l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER

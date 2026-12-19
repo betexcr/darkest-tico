@@ -123,6 +123,8 @@ var _painted_rects: Dictionary = {}
 
 
 func _ready() -> void:
+	# P7-04: the font sizes set in the .tscn follow "Tamaño del texto".
+	CardScript.rescale_fonts(self)
 	_try_optional_hub_ambient()
 	_build_region_picker()
 	_region_option.item_selected.connect(_on_region_selected)
@@ -356,7 +358,7 @@ func _build_shop_filters() -> void:
 		b.toggle_mode = true
 		b.button_group = group
 		b.button_pressed = f[0] == _shop_filter
-		b.add_theme_font_size_override("font_size", 13)
+		CardScript.set_font_size(b, 13)
 		b.pressed.connect(func():
 			_shop_filter = f[0]
 			_build_shop()
@@ -1014,7 +1016,7 @@ func _skill_column(h: Dictionary, sid: String, known: bool) -> VBoxContainer:
 	var nm := Label.new()
 	var slot: int = (h.get("skill_ids", []) as Array).find(sid)
 	nm.text = str(sk.get("name", sid)) + ("\n(básico, siempre va)" if slot == 0 else "")
-	nm.add_theme_font_size_override("font_size", 12)
+	CardScript.set_font_size(nm, 12)
 	nm.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	nm.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	nm.custom_minimum_size = Vector2(60, 0)
@@ -1029,7 +1031,7 @@ func _skill_rank_button(h: Dictionary, sid: String) -> Button:
 	var sk: Dictionary = GameState.hero_skill(h, sid)
 	var rank: int = int(sk.get("rank", 1))
 	var buy := Button.new()
-	buy.add_theme_font_size_override("font_size", 12)
+	CardScript.set_font_size(buy, 12)
 	buy.clip_text = true
 	var why: String = GameState.skill_rank_block_reason(h, sid)
 	if rank >= SkillRanksScript.max_rank():
@@ -1062,7 +1064,7 @@ func _skill_rank_button(h: Dictionary, sid: String) -> Button:
 func _skill_learn_button(h: Dictionary, sid: String) -> Button:
 	var sk: Dictionary = GameState.get_skill(sid)
 	var b := Button.new()
-	b.add_theme_font_size_override("font_size", 12)
+	CardScript.set_font_size(b, 12)
 	b.clip_text = true
 	b.set_meta("learn", sid)
 	var cost: int = GameState.skill_learn_cost(h)
@@ -1079,7 +1081,7 @@ func _skill_learn_button(h: Dictionary, sid: String) -> Button:
 func _skill_bring_button(h: Dictionary, sid: String) -> Button:
 	var b := MenuButton.new()
 	b.flat = false
-	b.add_theme_font_size_override("font_size", 12)
+	CardScript.set_font_size(b, 12)
 	b.text = "Llevar…"
 	b.set_meta("bring", sid)
 	b.tooltip_text = "Llevar %s en vez de otra habilidad (gratis, solo en el pueblo)." % GameState.get_skill(sid).get("name", sid)
@@ -1457,7 +1459,7 @@ func _roster_row(h: Dictionary) -> Control:
 	info.flat = true
 	info.alignment = HORIZONTAL_ALIGNMENT_LEFT
 	info.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	info.add_theme_font_size_override("font_size", 13)
+	CardScript.set_font_size(info, 13)
 	if is_same(h, _selected):
 		info.add_theme_color_override("font_color", Color(1, 0.9, 0.55))
 	info.pressed.connect(func():
@@ -1565,7 +1567,7 @@ func _roster_row(h: Dictionary) -> Control:
 	btns.add_child(cb)
 	for c in btns.get_children() + arrows.get_children():
 		if c is Button:
-			c.add_theme_font_size_override("font_size", 12)
+			CardScript.set_font_size(c, 12)
 			c.custom_minimum_size.y = 24
 	for c in arrows.get_children():
 		c.custom_minimum_size = Vector2(28, 26)
@@ -2116,7 +2118,7 @@ func dev_reset_game() -> void:
 
 func _build_event_button() -> void:
 	_event_btn = Button.new()
-	_event_btn.add_theme_font_size_override("font_size", 14)
+	CardScript.set_font_size(_event_btn, 14)
 	_event_btn.custom_minimum_size = Vector2(250, 0)
 	_event_btn.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	_event_btn.clip_text = true
@@ -2128,7 +2130,7 @@ func _build_event_button() -> void:
 
 func _build_journal_button() -> void:
 	_journal_btn = Button.new()
-	_journal_btn.add_theme_font_size_override("font_size", 14)
+	CardScript.set_font_size(_journal_btn, 14)
 	_journal_btn.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	_journal_btn.pressed.connect(_show_journal)
 	$Banner/Row.add_child(_journal_btn)

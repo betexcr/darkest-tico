@@ -12,6 +12,7 @@ signal clicked(unit)
 ## Equipment dropped on this hero from the inventory (message "" = ok).
 signal equipment_dropped(message: String)
 
+const CardScript := preload("res://scripts/ui/tooltip_card.gd")
 ## Draw order of a fallen fighter; living ones stay at 0.
 const DEAD_Z := -1
 const STATES := ["idle", "attack", "cast", "hurt", "ailment", "dead"]
@@ -120,7 +121,7 @@ func setup(unit_data: Dictionary, hero: bool, fallback_path: String) -> void:
 
 	_status_label = Label.new()
 	_status_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	_status_label.add_theme_font_size_override("font_size", 13)
+	CardScript.set_font_size(_status_label, 13)
 	_status_label.add_theme_color_override("font_color", Color(0.95, 0.75, 0.45))
 	_status_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(_status_label)
@@ -175,7 +176,7 @@ func setup(unit_data: Dictionary, hero: bool, fallback_path: String) -> void:
 
 	_name_label = Label.new()
 	_name_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	_name_label.add_theme_font_size_override("font_size", 13)
+	CardScript.set_font_size(_name_label, 13)
 	_name_label.clip_text = true
 	_name_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_name_label.resized.connect(_fit_name)
@@ -259,9 +260,9 @@ func _fit_name() -> void:
 		return
 	var font: Font = _name_label.get_theme_font("font")
 	var fs: int = 13
-	while fs > 10 and font.get_string_size(_name_label.text, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x > _name_label.size.x:
+	while fs > 10 and font.get_string_size(_name_label.text, HORIZONTAL_ALIGNMENT_LEFT, -1, CardScript.scaled(fs)).x > _name_label.size.x:
 		fs -= 1
-	_name_label.add_theme_font_size_override("font_size", fs)
+	CardScript.set_font_size(_name_label, fs)
 
 
 func refresh() -> void:
@@ -307,7 +308,7 @@ func _make_buff_icon(b: Dictionary) -> Control:
 		var l := Label.new()
 		l.text = str(n)
 		l.position = Vector2(ICON_SIZE.x - 10, ICON_SIZE.y - 14)
-		l.add_theme_font_size_override("font_size", 11)
+		CardScript.set_font_size(l, 11)
 		l.add_theme_color_override("font_outline_color", Color.BLACK)
 		l.add_theme_constant_override("outline_size", 4)
 		l.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -363,7 +364,7 @@ func _make_status_icon(id: String, turns: int, value: int, stacks: int = 1) -> C
 		l.size = ICON_SIZE
 		l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-		l.add_theme_font_size_override("font_size", 14)
+		CardScript.set_font_size(l, 14)
 		l.add_theme_color_override("font_outline_color", Color.BLACK)
 		l.add_theme_constant_override("outline_size", 4)
 		l.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -379,7 +380,7 @@ func _make_status_icon(id: String, turns: int, value: int, stacks: int = 1) -> C
 		var n := Label.new()
 		n.text = corner
 		n.position = Vector2(ICON_SIZE.x - 10, ICON_SIZE.y - 14)
-		n.add_theme_font_size_override("font_size", 11)
+		CardScript.set_font_size(n, 11)
 		n.add_theme_color_override("font_outline_color", Color.BLACK)
 		n.add_theme_constant_override("outline_size", 4)
 		n.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -394,7 +395,7 @@ func float_text(text: String, color: Color, big: bool = false) -> void:
 	var l := Label.new()
 	l.text = text
 	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	l.add_theme_font_size_override("font_size", 30 if big else 22)
+	CardScript.set_font_size(l, 30 if big else 22)
 	l.add_theme_color_override("font_color", color)
 	l.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.9))
 	l.add_theme_constant_override("outline_size", 6)

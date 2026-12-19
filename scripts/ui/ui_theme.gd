@@ -32,7 +32,7 @@ static func build(text_scale: float = 1.0) -> Theme:
 	_buttons(t, "MenuButton")
 	_check(t, "CheckBox")
 	_check(t, "CheckButton")
-	_dialogs(t)
+	_dialogs(t, text_scale)
 	_popup_menu(t)
 	_scroll(t, "VScrollBar")
 	_scroll(t, "HScrollBar")
@@ -94,7 +94,7 @@ static func _box_icon(edge: Color) -> ImageTexture:
 
 
 ## Dialogs: the card itself (opaque, warm border) with a gold title bar.
-static func _dialogs(t: Theme) -> void:
+static func _dialogs(t: Theme, text_scale: float = 1.0) -> void:
 	var frame := C.flat(C.BG, C.BORDER, 2, 6, 0)
 	frame.expand_margin_left = 10
 	frame.expand_margin_right = 10
@@ -106,7 +106,7 @@ static func _dialogs(t: Theme) -> void:
 	t.set_stylebox("embedded_unfocused_border", "Window", frame)
 	t.set_color("title_color", "Window", C.GOLD)
 	t.set_constant("title_height", "Window", 32)
-	t.set_font_size("title_font_size", "Window", 16)
+	t.set_font_size("title_font_size", "Window", maxi(8, roundi(16 * text_scale)))
 	t.set_color("title_outline_modulate", "Window", Color(0, 0, 0, 0.6))
 	var panel := C.flat(C.BG, Color(0, 0, 0, 0), 0, 0, 0)
 	panel.content_margin_left = 12

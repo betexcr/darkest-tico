@@ -8,6 +8,7 @@ extends Control
 
 signal finished
 
+const CardScript := preload("res://scripts/ui/tooltip_card.gd")
 const StoryScript := preload("res://scripts/domain/story.gd")
 const RegionProgressScript := preload("res://scripts/domain/region_progress.gd")
 
@@ -69,7 +70,7 @@ func _show_choice() -> void:
 		b.text = str(e.get("choice", ""))
 		b.custom_minimum_size = Vector2(420, 42)
 		b.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
-		b.add_theme_font_size_override("font_size", 18)
+		CardScript.set_font_size(b, 18)
 		if bool(e.get("available", false)):
 			b.tooltip_text = "%s\n%s" % [str(e.get("choice", "")), _effect_line(e)]
 			b.pressed.connect(_choose.bind(str(e.get("id", ""))))
@@ -125,7 +126,7 @@ func _show_ending(e: Dictionary) -> void:
 	b.text = "Volver a la hacienda"
 	b.custom_minimum_size = Vector2(260, 42)
 	b.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
-	b.add_theme_font_size_override("font_size", 18)
+	CardScript.set_font_size(b, 18)
 	b.pressed.connect(func(): finished.emit())
 	_body.add_child(b)
 
@@ -150,7 +151,7 @@ func _clear() -> void:
 func _label(text: String, size: int, color: Color) -> Label:
 	var l := Label.new()
 	l.text = text
-	l.add_theme_font_size_override("font_size", size)
+	CardScript.set_font_size(l, size)
 	l.add_theme_color_override("font_color", color)
 	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART

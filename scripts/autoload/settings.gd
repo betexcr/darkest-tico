@@ -154,6 +154,9 @@ func _apply(key: String) -> void:
 			TooltipCardScript.text_scale = text_scale()
 			if is_inside_tree():
 				get_tree().root.theme = UiThemeScript.build(text_scale())
+				# P7-04: every font size override on screen (cards already open included)
+				# follows at once; see TooltipCard.set_font_size.
+				TooltipCardScript.rescale_fonts(get_tree().root)
 
 
 func _apply_window_mode() -> void:

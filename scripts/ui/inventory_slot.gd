@@ -5,6 +5,7 @@ extends Button
 
 signal used(item_id: String)
 
+const CardScript := preload("res://scripts/ui/tooltip_card.gd")
 const ItemTooltipScript := preload("res://scripts/ui/item_tooltip.gd")
 
 ## Extra hint at the bottom of the tooltip card ("Usarlo gasta el turno.").
@@ -19,7 +20,7 @@ func setup(id: String, amount: int) -> void:
 	qty = amount
 	custom_minimum_size = Vector2(44, 48)
 	clip_text = true
-	add_theme_font_size_override("font_size", 11)
+	CardScript.set_font_size(self, 11)
 	if id == "":
 		disabled = true
 		# Godot builds the custom tooltip even with no tooltip_text: an empty cell would show
@@ -36,7 +37,7 @@ func setup(id: String, amount: int) -> void:
 		var count := Label.new()
 		count.name = "Count"
 		count.text = str(amount)
-		count.add_theme_font_size_override("font_size", 13)
+		CardScript.set_font_size(count, 13)
 		count.add_theme_color_override("font_color", Color(1.0, 0.92, 0.7))
 		count.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.95))
 		count.add_theme_constant_override("outline_size", 5)

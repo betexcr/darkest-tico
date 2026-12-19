@@ -131,7 +131,7 @@ func _menu_button(id: String, saved: bool) -> Button:
 	var b := Button.new()
 	b.name = id.capitalize()
 	b.custom_minimum_size = Vector2(300, 44)
-	b.add_theme_font_size_override("font_size", CardScript.scaled(18))
+	CardScript.set_font_size(b, 18)
 	match id:
 		"continue":
 			b.text = "Continuar"

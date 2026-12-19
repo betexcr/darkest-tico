@@ -5,6 +5,7 @@ extends Button
 ## banner and the expedition top bar (map and combat) each add one.
 ## `context` (optional) returns the category or entry to open on, e.g. "estados" in a fight.
 
+const CardScript := preload("res://scripts/ui/tooltip_card.gd")
 const GlossaryCardScript := preload("res://scripts/ui/glossary_card.gd")
 
 var context: Callable = Callable()
@@ -15,7 +16,7 @@ var host: Node = null
 func _init() -> void:
 	name = "GlossaryButton"
 	text = "?"
-	add_theme_font_size_override("font_size", 17)
+	CardScript.set_font_size(self, 17)
 	custom_minimum_size = Vector2(34, 34)
 	size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	tooltip_text = "Glosario (F1)\nLas reglas, los estados, los elementos, la Luz y los edificios, explicados."
