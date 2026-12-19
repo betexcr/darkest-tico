@@ -17,6 +17,17 @@ Newest entry first. Every agent session ends by adding an entry here (rules: [..
 
 ---
 
+## 2026-12-19 (80) — P7-01: title screen, settings and credits
+- **Agent / branch:** Claude Code (cloud; task agent under the orchestrating session) / `betomm/blissful-dijkstra-f06pdx`
+- **Status after session:** P7-01 review (real fullscreen switch and combat-speed feel need a real window).
+- **Changed:** title screen before the town (`scenes/bootstrap/title_screen.tscn`, `scripts/bootstrap/title_screen.gd`: Continuar / Nueva campaña with confirm / Ajustes / Créditos / Salir; `v0.7.0-beta` from `application/config/version`); `Settings` autoload (`scripts/autoload/settings.gd`, `[settings]` in `user://settings.cfg`: fullscreen, combat speed ×1–×3, text size 0.9–1.3, screen shake, show_hints; off in `-s` runs); `scripts/ui/settings_card.gd` (Ajustes / Créditos; volume slider shared with `volume_button.gd`); `SaveService.new_campaign()` (also the DEV reset); hub Esc / "Menú" pause card; visible empty check boxes in `ui_theme.gd`; `tests/test_title_settings.gd`; `tools/screens/title_screenshot.gd`; AGENTS §6, doc 10.
+- **Verified:** validator 0 errors; test_title_settings 52/52; full suite passed except test_glossary while P7-03 was mid-edit (it passes now).
+- **Not verified / risks:** labels that set their own font sizes outside `CardScript.label` ignore "Tamaño del texto" (P7-04); open cards don't rebuild on a size change; `assets/audio/CREDITS.md` must be in the export (P8-01).
+- **Decided for the owner:** hub "Salir" became "Menú"; title subtitle "La hacienda del abuelo, los espantos de los cuentos y una deuda que no se paga sola."; a Créditos line "Programado con ayuda de Claude Code (Anthropic)".
+- **Next step:** see the newest entry above this one.
+
+---
+
 ## 2026-12-19 (79) — P7-03: in-game Glosario
 - **Agent / branch:** Claude Code (cloud; task agent under the orchestrating session) / `betomm/blissful-dijkstra-f06pdx`
 - **Status after session:** P7-03 review (a person should read the Spanish entries). Owner mandate 2026-12-19: everything pending without asking, except music and voices; P7/P8 broken down in the plan.
