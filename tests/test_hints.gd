@@ -115,7 +115,7 @@ func _run() -> void:
 	_check(old is Dictionary and int(old["version"]) == 22 and not old.has("hints_seen"), "the v22 fixture has no hints_seen")
 	gs.take_hint("map")
 	gs.apply_save_data(old)
-	_check(gs.hints_seen.is_empty() and int(gs.to_save_dict()["version"]) == gs.SAVE_VERSION, "a v22 save loads with no hints seen and saves as today's version")
+	_check(gs.hints_seen.size() == HintsScript.hints().size() and int(gs.to_save_dict()["version"]) == gs.SAVE_VERSION, "a v22 save (a player who knows the game) loads with every hint seen and saves as today's version")
 
 	print("Corner card")
 	gs.reset_hints()

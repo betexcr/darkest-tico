@@ -17,6 +17,17 @@ Newest entry first. Every agent session ends by adding an entry here (rules: [..
 
 ---
 
+## 2026-12-19 (82) — P7-02: guided first week (tutorial hints)
+- **Agent / branch:** Claude Code (cloud; task agent + orchestrator) / `betomm/blissful-dijkstra-f06pdx`
+- **Status after session:** P7-02 review (a person should read the 22 texts and play a fresh campaign with hints on).
+- **Changed:** `data/hints.json` (22 hints, each with a Glosario link), `scripts/domain/hints.gd`, `scripts/ui/hint_card.gd` (top-left, never blocks; "Entendido", "Ver en el Glosario"); `GameState.hints_seen` (save v23; `tests/fixtures/save_v22.json` added first); `Settings.hints_active()` (off in `-s` runs unless a test sets `hints_in_script_runs`); "Reiniciar consejos" in Ajustes; one-line `HintCard.fire(self, trigger)` hooks in the hub, expedition screen and combat controller; validator `check_hints`; `tests/test_hints.gd`; test_story accepts v22+; AGENTS §6, doc 10.
+- **Verified:** validator 0 errors; full suite passed (after the test_story fix); screenshots of town, map, fight, turn and trap hints.
+- **Not verified / risks:** a real windowed session. In a fight the card covers the top edge of the back-row enemy frames.
+- **Decided for the owner:** top-left corner; combat never pauses for a hint; the provisions hint shows inside its dialog; the first fight is split into three hints; **a save from before v23 starts with every hint seen** (orchestrator's call: that player knows the game; Reiniciar consejos brings them back).
+- **Next step:** see the newest entry above this one.
+
+---
+
 ## 2026-12-19 (81) — P8-03, P8-05: release process, CHANGELOG, issue forms, triage
 - **Agent / branch:** Claude Code (cloud; task agent under the orchestrating session) / `betomm/blissful-dijkstra-f06pdx`
 - **Status after session:** P8-03 review, P8-05 review.

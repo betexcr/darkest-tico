@@ -3270,9 +3270,13 @@ func apply_save_data(data: Dictionary) -> void:
 	if jr is Dictionary:
 		for k in jr:
 			journal_read[str(k)] = bool(jr[k])
-	# v23 (P7-02): tutorial hints already seen. Older saves have seen none (the guide shows
-	# from the next thing they meet; "Mostrar consejos" in Ajustes turns it off).
-	hints_seen = HintsScript.known_ids(data.get("hints_seen", []) if data.get("hints_seen", null) is Array else [])
+	# v23 (P7-02): tutorial hints already seen. A save from before the hints belongs to someone
+	# who already knows the game, so it starts with every hint seen ("Reiniciar consejos" in
+	# Ajustes brings them back).
+	if data.get("hints_seen", null) is Array:
+		hints_seen = HintsScript.known_ids(data["hints_seen"])
+	else:
+		hints_seen = HintsScript.hints().map(func(h): return str(h.get("id", "")))
 	# v4: inventory. Older saves keep the starter pack and convert hub purchases to items.
 	var raw_inv = data.get("inventory", null)
 	if raw_inv is Array:
