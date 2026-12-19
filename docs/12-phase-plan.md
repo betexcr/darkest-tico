@@ -1149,3 +1149,107 @@ Every region task includes: the generator and pools; 8–10 enemies following do
 - Status: `todo` · Depends: all P6
 - Done when: [ ] the owner plays from the start to the final arc and checks doc 06 §3's exit criteria → current phase = Beta (break roadmap Phase 4 into P7 tasks then)
 
+
+---
+
+## P7 — Beta and polish (roadmap Phase 4)
+
+Broken down 2026-12-19 under the owner's "do everything pending" mandate (see P6). Scope from doc 06 §4: onboarding (tooltips, glossary, guided first week), performance and memory budget, a localization-ready text pipeline, final balancing (class parity, boss ramps, economy sink/faucet), QA regression and save migration. Music (P4-04b) and voices (P4-04c) stay with the owner. Exit (doc 06 §4): telemetry targets (week-1 churn, economy slope, class diversity in winning parties); the bot stands in for players until real playtests.
+
+Order: P7-01 → P7-02 / P7-03 / P7-04 → P7-05 → P7-06 → P7-07 → P7-08 / P7-09 → P7-10 → P7-11.
+
+### P7-01 · M · Title screen, settings and credits
+- Status: `todo` · Depends: — · Spec: `06` §4, `08`
+- A title screen before the hub: Continuar / Nueva campaña (confirm card when a save exists) / Ajustes / Créditos / Salir; the game version (`application/config/version`) in a corner. Ajustes: volume per bus (reuses `volume_button.gd`'s settings), fullscreen/windowed, combat speed, text size, screen shake on/off, "Mostrar consejos" (P7-02); kept in `user://settings.cfg`. Créditos from `assets/audio/CREDITS.md` + tools/art notes.
+- Files: `scenes/bootstrap/title_screen.tscn` (new), `scripts/bootstrap/title_screen.gd`, `scripts/bootstrap/settings.gd` (new autoload or static), `scripts/bootstrap/main.gd`, `project.godot`
+- Done when: [ ] title → hub → expedition → hub works; [ ] settings persist and apply; [ ] tests (`tests/test_title_settings.gd`); [ ] screenshots in the handoff
+
+### P7-02 · M · Guided first week (tutorial hints)
+- Status: `todo` · Depends: P7-01 · Spec: `06` §4, `01`, `02`
+- One-time contextual hint cards (item-card style) the first time the player meets each thing: the town, the Terminal, the Pulpería kit prompt, the map, a trap, a curio, the first fight (positions, Guard, stress), Luz, hunger, camp, Al Borde, the first Quebranto, the week change, building upgrades. Data in `data/hints.json` (id, trigger, title, text in Tico Spanish); seen ids saved in `GameState` (save bump + fixture); "Mostrar consejos" off skips them; a "Reiniciar consejos" button in Ajustes.
+- Done when: [ ] ≥ 15 hints firing at the right moment; [ ] never twice; [ ] save migration fixture; [ ] validator checks `hints.json`; [ ] tests
+
+### P7-03 · M · In-game glossary (Glosario)
+- Status: `todo` · Depends: — · Spec: `01`, `08`
+- A Glosario card reachable from the hub banner, the map and combat (a "?" button, F1): statuses (from `data/statuses.json`), elements, Luz tiers, hunger, stress / Quebranto / Virtud, Al Borde, positions, Guard, retreat, Reliquias / Fragmentos, buildings; searchable list + detail card. Entries generated from data where possible, the rest in `data/glossary.json`.
+- Done when: [ ] glossary opens from hub, map and combat; [ ] every status and element has an entry (validator); [ ] tests
+
+### P7-04 · M · Tooltip and readability audit
+- Status: `todo` · Depends: P7-01 · Spec: `06` §4, AGENTS §6 UI style
+- A tool that opens every screen headless (hub pages, map, combat, cards) and lists visible Controls that show an icon or number without a tooltip, and Labels whose text overflows; fix what it finds; text size setting (P7-01) applied everywhere through `ui_theme.gd`.
+- Done when: [ ] `tools/ui_audit.gd` report clean (or each exception justified); [ ] screenshots at small and large text size
+
+### P7-05 · L→ split · Localization-ready text pipeline
+- Status: `todo` · Depends: P7-01–P7-04 (so the new UI text goes through it) · Spec: `06` §4
+- **P7-05a · M · UI strings through `tr()`**: every hard-coded in-game string in `scripts/` goes through `tr()` with the Spanish text as the key (Godot's gettext-style), `tools/extract_strings.py` writes `locale/messages.pot`; `es_CR` is the source; a test fails on new untranslated literals in UI scripts. Status: `todo`
+- **P7-05b · M · Data texts**: names, descriptions and flavor in `data/*.json` extracted to the same catalog (stable ids `data:<file>:<id>:<field>`), loaded through one helper; an `en` stub catalog proves the switch works (machine-free: only a handful of strings translated, the rest fall back to Spanish). Status: `todo`
+- Done when: [ ] extraction tool; [ ] language setting in Ajustes; [ ] tests; [ ] doc 10 note
+
+### P7-06 · M · Performance and memory budget
+- Status: `todo` · Depends: — · Spec: `06` §4, `13`
+- Measure: load time of hub / map / combat, frame time in a 4-vs-4 fight, memory after 10 expeditions (leaks: nodes and textures freed), texture import settings (portraits and backgrounds sized and compressed for the screen they appear on), save size. Budget written into doc 13; fix the worst offenders; a headless perf script (`tools/perf_probe.gd`) that fails over budget.
+- Done when: [ ] budget in doc 13; [ ] probe passes; [ ] no leak over 10 expeditions; [ ] before/after numbers in the handoff
+
+### P7-07 · L · Balance pass #2 (final balancing)
+- Status: `todo` · Depends: P6-52 · Spec: `04`, `06` §4
+- Class parity across 16 classes (sim, every class within a band of the median), boss difficulty ramps across regions and tiers, economy faucet/sink equilibrium over a whole campaign (bank slope, Reliquias and Fragmentos spent), class diversity in the bot's winning parties. Reports in `docs/playtests/`.
+- Done when: [ ] class band; [ ] boss ramp table; [ ] economy slope chart; [ ] report
+
+### P7-08 · M · QA regression suite
+- Status: `todo` · Depends: P7-01–P7-04 · Spec: `06` §4
+- UI smoke tests for every screen and dialog (open, click main buttons, close; no SCRIPT ERROR), a screenshot regression set (`tools/screens.gd` writes `docs/screens/*.png`; a report of changed screens), the soak runner (P6-51/53) as part of a `--long` test mode.
+- Done when: [ ] smoke tests per screen; [ ] screenshot set; [ ] doc 10 "QA" section
+
+### P7-09 · S · Telemetry targets
+- Status: `todo` · Depends: P6-51 · Spec: `06` §4
+- Define and compute the Beta exit metrics from telemetry: share of sessions that reach week 2 (churn proxy), bank slope per week, class mix in winning parties, deaths per expedition, crash-free rate. `tools/telemetry_report.py --targets` prints pass/fail against bands in `docs/06` §4.
+- Done when: [ ] targets in doc 06; [ ] report mode; [ ] bot telemetry run in `docs/playtests/`
+
+### P7-10 · S · Accessibility pass
+- Status: `todo` · Depends: P7-01, P7-04 · Spec: `06` §4
+- Colour-blind-safe status and element chips (shape or letter, not colour alone), contrast check on cards, all actions reachable by keyboard (Tab/Enter/Esc; number keys for skills in combat), reduced motion setting (no screen shake, shorter flashes).
+- Done when: [ ] keyboard-only run through a fight and the hub; [ ] settings; [ ] screenshots
+
+### P7-11 · S · Beta sign-off (owner)
+- Status: `todo` · Depends: all P7
+- Done when: [ ] the owner plays a fresh campaign with the tutorial on and checks doc 06 §4's exit criteria → current phase = Launch
+
+---
+
+## P8 — Launch and live ops (roadmap Phase 5)
+
+Broken down 2026-12-19 (same mandate). Doc 06 §5: a stable day-1 patch, a hotfix process under 72 hours, community and feedback channels; then a content cadence. What an agent can prepare in the repo is the build pipeline, crash and bug reports, the patch process, store material and the live-ops content framework; publishing itself is the owner's.
+
+### P8-01 · M · Export builds
+- Status: `todo` · Depends: P7-01 · Spec: `06` §5
+- `export_presets.cfg` for Windows and Linux (and macOS if templates allow), version from `project.godot`, `tools/build.sh` that downloads the matching export templates into a cache and exports both; a headless run of the Linux build plays the smoke test; build size noted. Data/asset include filters (no `docs/`, `tools/`, `tests/`).
+- Done when: [ ] both builds export in the cloud; [ ] the Linux build starts and passes the smoke run; [ ] doc 10 "Builds"
+
+### P8-02 · M · Crash and bug reports
+- Status: `todo` · Depends: P8-01 · Spec: `06` §5
+- Godot log to `user://logs/`; on start after an unclean exit, a card offers "Reportar problema", which writes a zip to the desktop or `user://reports/` (save, `.bak`, telemetry, last log, version, OS); a "Reportar problema" button in Ajustes; nothing is sent anywhere automatically.
+- Done when: [ ] unclean-exit detection; [ ] report zip; [ ] tests
+
+### P8-03 · S · Patch and hotfix process
+- Status: `todo` · Depends: P8-01 · Spec: `06` §5
+- `docs/14-release-process.md`: versioning (semver; save version separate), changelog (`CHANGELOG.md`, Spanish player notes + English dev notes), the 72-hour hotfix checklist (reproduce from a report zip, fix, test, build, publish), save-compatibility rules (every bump has a fixture), rollback.
+- Done when: [ ] doc; [ ] CHANGELOG started at the Beta version; [ ] version shown on the title screen matches
+
+### P8-04 · M · Store and press material
+- Status: `todo` · Depends: P7-01, P8-01 · Spec: `08`
+- Screenshot tool for store shots (1920×1080, clean UI), capsule / key art generated on CPU (every PNG with metadata), store description in Spanish and English within doc 08's tone rules, a press-kit page (`docs/press/`), trailer shot list.
+- Done when: [ ] 8 store screenshots; [ ] capsule art; [ ] texts; [ ] press kit
+
+### P8-05 · S · Community and feedback triage
+- Status: `todo` · Depends: P8-02 · Spec: `06` §5
+- GitHub issue templates (bug with report zip, feedback, balance), labels, a triage doc (severity levels, the 72-hour rule for critical), an in-game link from "Reportar problema".
+- Done when: [ ] templates; [ ] triage doc
+
+### P8-06 · M · Live-ops content framework
+- Status: `todo` · Depends: P7-07 · Spec: `06` §5
+- The cadence content as data, so a patch can add it without code: **event modifiers** (a week-long campaign modifier in `data/modifiers.json`, rules in `scripts/domain/modifiers.gd`, shown on the town banner) with three examples; **trinket sets** (accessories with a `set` id and a 2-piece bonus) with one example set; a content-patch checklist in doc 14.
+- Done when: [ ] modifiers + 3 examples; [ ] one trinket set; [ ] validator; [ ] tests
+
+### P8-07 · S · Day-1 readiness (owner)
+- Status: `todo` · Depends: all P8
+- Done when: [ ] the owner runs the release checklist in doc 14 on a release candidate build
