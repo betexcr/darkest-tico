@@ -1183,10 +1183,11 @@ Order: P7-01 → P7-02 / P7-03 / P7-04 → P7-05 → P7-06 → P7-07 → P7-08 /
 - Done when: [x] `tools/ui_audit.gd` report clean (or each exception justified); [x] screenshots at small and large text size
 
 ### P7-05 · L→ split · Localization-ready text pipeline
-- Status: `todo` · Depends: P7-01–P7-04 (so the new UI text goes through it) · Spec: `06` §4
-- **P7-05a · M · UI strings through `tr()`**: every hard-coded in-game string in `scripts/` goes through `tr()` with the Spanish text as the key (Godot's gettext-style), `tools/extract_strings.py` writes `locale/messages.pot`; `es_CR` is the source; a test fails on new untranslated literals in UI scripts. Status: `todo`
+- Status: `in-progress` (P7-05a `review`, P7-05b `todo`) · Depends: P7-01–P7-04 (so the new UI text goes through it) · Spec: `06` §4
+- **P7-05a · M · UI strings through `tr()`**: every hard-coded in-game string in `scripts/` goes through `tr()` with the Spanish text as the key (Godot's gettext-style), `tools/extract_strings.py` writes `locale/messages.pot`; `es_CR` is the source; a test fails on new untranslated literals in UI scripts. Status: `review` (Claude Code, `betomm/blissful-dijkstra-f06pdx`, 2026-12-19: the owner opens Ajustes and a few screens to confirm nothing changed in Spanish)
+  - Built (2026-12-19): ~1,300 strings in `scripts/` through `tr()` / `I18n.t()` (`scripts/domain/i18n.gd`), label consts marked `# i18n` and translated where shown; `tools/extract_strings.py` (+ `tools/gd_lex.py`) writes `locale/messages.pot` and the identity `locale/es_CR.po` from `.gd` and `.tscn` with `file:line` refs; `project.godot` registers it (fallback `es_CR`), export includes `locale/*.po`; the lint (`--check`, run by `validate_data.py`) fails on raw literals in UI sinks (`# notr`, `# notr-file`, `tools/i18n_allowlist.txt`); `Settings.language` + *Idioma* in Ajustes; `tests/test_i18n.gd`; doc 10 "Localization" (incl. the Spanish-only spots left for P7-05b); AGENTS §6.
 - **P7-05b · M · Data texts**: names, descriptions and flavor in `data/*.json` extracted to the same catalog (stable ids `data:<file>:<id>:<field>`), loaded through one helper; an `en` stub catalog proves the switch works (machine-free: only a handful of strings translated, the rest fall back to Spanish). Status: `todo`
-- Done when: [ ] extraction tool; [ ] language setting in Ajustes; [ ] tests; [ ] doc 10 note
+- Done when: [x] extraction tool; [x] language setting in Ajustes; [x] tests; [x] doc 10 note (P7-05b still to do)
 
 ### P7-06 · M · Performance and memory budget
 - Status: `todo` · Depends: — · Spec: `06` §4, `13`
