@@ -17,6 +17,17 @@ Newest entry first. Every agent session ends by adding an entry here (rules: [..
 
 ---
 
+## 2026-12-19 (83) — P8-01: export builds
+- **Agent / branch:** Claude Code (cloud; task agent under the orchestrating session) / `betomm/blissful-dijkstra-f06pdx`
+- **Status after session:** P8-01 review (the Windows build is exported but was not run).
+- **Changed:** `export_presets.cfg` (Windows Desktop + Linux, x86_64; includes `data/*.json`, `data/regions/*.json`, `assets/town/painted/layout.json`, `assets/audio/CREDITS.md`; excludes docs/tools/tests/build/.github/metadata/root `.md`); `tools/build.sh` (template cache, `build/<platform>/`, Windows version fields from project.godot, Linux smoke, sizes); `scripts/bootstrap/smoke_check.gd` (`-- --smoke`: data in the pack, title → town → one Sótanos expedition, `SMOKE ok|FAIL`, ~10 s; also works in the editor); `main.gd` hook; `SaveService.is_script_run()` covers `--smoke`; `.gitignore` `build/`; doc 10 "Builds", doc 14 links, CHANGELOG.
+- **Verified:** validator 0 errors; 37/37 tests; `tools/build.sh` exit 0 with SMOKE PASS; pack contents checked (1,667 files). Windows 217 MB, Linux 183 MB.
+- **Not verified / risks:** the Windows build on Windows. Any new non-resource file read at runtime must match `include_filter`.
+- **Decided for the owner:** no macOS for now (the universal template needs "Import ETC2 ASTC", a full reimport; steps in doc 10); no data-only `.pck`; no exe icon yet (P8-04 makes one).
+- **Next step:** see the newest entry above this one.
+
+---
+
 ## 2026-12-19 (82) — P7-02: guided first week (tutorial hints)
 - **Agent / branch:** Claude Code (cloud; task agent + orchestrator) / `betomm/blissful-dijkstra-f06pdx`
 - **Status after session:** P7-02 review (a person should read the 22 texts and play a fresh campaign with hints on).
