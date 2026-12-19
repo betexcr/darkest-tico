@@ -3,6 +3,9 @@ extends SceneTree
 ## Localization pipeline (P7-05a): the es_CR source catalog is registered and loads, Spanish
 ## stays as it is (msgid = text), tr() and I18n.t() both go through the TranslationServer, the
 ## "Idioma" setting snaps to a language with a catalog and sets the locale, and Ajustes shows it.
+## P7-05b: the en stub catalog switches the title menu, the Ajustes labels and a data name
+## (item, region) live; what it lacks falls back to Spanish; plurals, the article rules and the
+## result tones keep the Spanish exactly as before.
 ## The lint for untranslated UI literals is tools/extract_strings.py (run by validate_data.py).
 ##   godot --headless --path . -s tests/test_i18n.gd
 
@@ -74,5 +77,69 @@ func _run() -> void:
 	col.queue_free()
 	await process_frame
 
+	await _english(st)
+
 	print("FAILED: %d" % _fail if _fail else "All i18n checks passed.")
 	quit(1 if _fail else 0)
+
+
+## P7-05b: the en stub catalog, data texts, plurals, articles and tones.
+func _english(st) -> void:
+	var gs = root.get_node("GameState")
+	var files: PackedStringArray = ProjectSettings.get_setting("internationalization/locale/translations", PackedStringArray())
+	_check(files.has("res://locale/en.po") and TranslationServer.get_loaded_locales().has("en"), "locale/en.po is registered and loaded")
+	_check(str(ProjectSettings.get_setting("internationalization/locale/fallback", "")) == "es_CR" and str(st.get_value("language")) == "es_CR",
+		"es_CR is still the default and the fallback")
+	_check(st.available_languages().any(func(l): return str(l[0]) == "en" and str(l[1]) == "English"), "Idioma offers English")
+
+	# Spanish first: the data texts as they are in data/.
+	_check(str(gs.get_item("agua_bendita").get("name")) == "Agua bendita", "an item name is the Spanish of items.json")
+	_check(gs.region_name("sotanos") == "Sótanos de la Hacienda", "a region name too")
+	var gallo_es: String = str(gs.get_item("gallo_pinto").get("name"))
+	# Plurals: one whole sentence per form, Spanish as before.
+	_check(I18n.tn("%d pelea", "%d peleas", 1) % 1 == "1 pelea" and I18n.tn("%d pelea", "%d peleas", 3) % 3 == "3 peleas", "plural forms (I18n.tn)")
+	_check(root.tr_n("+%d Reliquia del Abuelo.", "+%d Reliquias del Abuelo.", 2) % 2 == "+2 Reliquias del Abuelo.", "…and tr_n")
+	# The articles (a translatable rule now): the Spanish output is the same.
+	_check(I18n.mid_sentence("El Herrero del Cráter") == "el Herrero del Cráter" and I18n.mid_sentence("Los Notarios") == "los Notarios"
+		and I18n.mid_sentence("Segua") == "Segua", "mid_sentence lower-cases a leading article")
+	_check(I18n.to_name("El Mayordomo Hundido") == "al Mayordomo Hundido" and I18n.to_name("La Segua de Niebla") == "a La Segua de Niebla",
+		"to_name contracts 'a El' to 'al' and leaves the rest")
+	# Tones come from the code that made the line, not from its words.
+	gs.reset_party_from_catalog()
+	gs.start_mission()
+	var lines: PackedStringArray = gs.apply_event_outcome({"stress_party": -5, "damage_party": 1})
+	_check(ResultTone.of(lines[lines.size() - 1]) == -1 or lines[lines.size() - 1].contains("Al Borde"), "a PV loss is tagged bad")
+	_check(lines.size() > 0 and Array(lines).any(func(l): return l.begins_with("Estrés") and ResultTone.of(l) == 1), "less stress is tagged good")
+	gs.end_mission_abandon()
+
+	# English: the title menu, Ajustes, a data name.
+	st.set_value("language", "en")
+	_check(TranslationServer.get_locale() == "en", "Idioma = English sets the locale")
+	var title = load("res://scenes/bootstrap/title_screen.tscn").instantiate()
+	title.save_override = false
+	root.add_child(title)
+	await process_frame
+	await process_frame
+	_check(title.button("new") != null and title.button("new").text == "New campaign" and title.button("settings").text == "Settings"
+		and title.button("quit").text == "Quit", "the title menu is in English")
+	title.queue_free()
+	await process_frame
+	var col := VBoxContainer.new()
+	root.add_child(col)
+	load("res://scripts/ui/settings_card.gd").build_settings(col)
+	var labels: Array = col.find_children("*", "Label", true, false).map(func(l): return str(l.text))
+	_check(labels.has("Language") and labels.has("Text size"), "Ajustes labels are in English")
+	var opt := col.find_child("Language", true, false) as OptionButton
+	_check(opt != null and not opt.disabled and opt.get_item_text(opt.selected) == "English", "…with English picked in Idioma")
+	col.queue_free()
+	await process_frame
+	_check(str(gs.get_item("agua_bendita").get("name")) == "Holy water", "a data name with an English entry shows in English (cached data, live)")
+	_check(gs.region_name("sotanos") == "Hacienda Cellars", "…a region name too (read from its file)")
+	_check(I18n.data("items", "items.agua_bendita", "name", "Agua bendita") == "Holy water", "I18n.data finds it by its id (msgctxt)")
+	_check(str(gs.get_item("gallo_pinto").get("name")) == gallo_es, "an item with no English entry stays in Spanish")
+	_check(root.tr("Diario") == "Diario", "a UI string with no English entry stays in Spanish")
+	_check(I18n.mid_sentence("The Butler") == "the Butler", "the article rule is the catalog's")
+
+	# Back to Spanish: everything as it was.
+	st.set_value("language", "es_CR")
+	_check(str(gs.get_item("agua_bendita").get("name")) == "Agua bendita" and root.tr("Continuar") == "Continuar", "back in Spanish")
