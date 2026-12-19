@@ -17,6 +17,33 @@ Newest entry first. Every agent session ends by adding an entry here (rules: [..
 
 ---
 
+## 2026-12-19 (91) — P7-10: accessibility pass
+- **Agent / branch:** Claude Code (orchestrated subagent) / `betomm/blissful-dijkstra-f06pdx`
+- **Status after session:** P7-10 review (the owner plays a fight and the town with the keyboard only and looks at the a11y screenshots).
+- **Changed:**
+  - Colour-blind marks: ▲/▼ on statuses, buffs, quirks and bad bullets; room letters P/T/C/F/J on the map; skill kind marks (× + ^); ×/+/▼ over fighters you can pick; ↓/↑ price arrows; badge letters chosen by contrast.
+  - `scripts/ui/contrast.gd` + `tests/test_contrast.gd`: WCAG ratios; two log reds fixed to #e06050.
+  - Focus ring (3 px, `UiTheme.FOCUS`).
+  - Keyboard play:
+    - Town: Tab moves between buildings; Enter or Space opens one; Esc closes it.
+    - Map: arrow keys move; 1–4 open the hero cards.
+    - Fight: 1–9 hotkeys, shown on the buttons; ←/→ change the target; arrows or Tab move the target cursor, Enter confirms, Esc cancels or goes back.
+    - Events: the first choice takes focus.
+    - `tests/test_keyboard.gd` plays a whole fight with keys only.
+  - Settings `reduced_motion` ("Reducir movimiento").
+  - Portraits get mipmaps and are drawn small with `TooltipCard.small_picture`.
+  - Expedition stat lines: PV on its own line, then Estrés · Resolución.
+  - Also: the Glosario entry `teclado`, `tools/screens/a11y_screenshot.gd`, doc 10 "Accessibility", AGENTS §6, CHANGELOG.
+- **Verified:** validator 0 errors; full `run_tests` 47/47; `perf_probe` PASS (`texture_import --check` 0 files differ); screenshots checked under xvfb. Not tried on real hardware.
+- **Decided for the owner:**
+  - Fight hotkeys are 1–9, not letters (M and I are already taken).
+  - Arrow keys are read before the GUI on the map and in fights; Tab moves focus.
+  - ▼ means bad, ▲ means good.
+  - Reduced motion makes motions ×2 faster rather than removing them.
+  - Only hero portraits get mipmaps.
+- **Decisions needed:** none blocking (the enemy-portrait mipmaps can be added if they shimmer).
+- **Next step:** the owner plays one fight and the town with the keyboard only and turns on Ajustes → Reducir movimiento; then P7-10 → done.
+
 ## 2026-12-19 (90) — P7-05b: data texts in the catalog, English stub
 - **Agent / branch:** Claude Code (cloud; task agent under the orchestrating session) / `betomm/blissful-dijkstra-f06pdx`
 - **Status after session:** P7-05b review, P7-05 review.
