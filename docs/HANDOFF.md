@@ -17,6 +17,16 @@ Newest entry first. Every agent session ends by adding an entry here (rules: [..
 
 ---
 
+## 2026-12-19 (87) — P6-51: the campaign bot plays the whole campaign
+- **Agent / branch:** Claude Code (cloud; task agent under the orchestrating session) / `betomm/blissful-dijkstra-f06pdx`
+- **Status after session:** P6-51 review.
+- **Changed:** `tools/playtest_campaign.gd` (region × difficulty choice by campaign goal: next Portón act, missing portal component, uncleared region; plays the acts and chooses an ending; learns class skills and sets loadouts each week; spends idle Reliquias before ranks and gear; sells unused loot so the kit fits; progress table and `campaign_end` telemetry; `--quiet`); `tools/sim_policy.gd` `loadout_value`; new `tools/soak_campaigns.gd` (one campaign per process, `soak_session` lines: ok / crash / timeout / script_error; `--sessions`, `--hours`); `tools/telemetry_report.py` (crash-free rate, progress, missions by region · difficulty); doc 09 §9, doc 10 "Campaign bot and crash soak"; `docs/playtests/2026-12-19-p6-51.md`.
+- **Verified:** validator 0 errors; tests 40/40; 3 soak campaigns (seeds 1–3) all won, in weeks 42 / 48 / 60; crash-free 3/3.
+- **Findings for P6-52:** outside the Sótanos Aprendiz clears 100% and Veterano 92% (bands 85–90 / 70–80); the Sótanos are the hardest place for fresh recruits (73%; Sótanos-only 36%); Ruinas Veterano (level-6 minimum) is a 15–36-week grind wall for the last component; colones pile up late (20–122k ₡), no infernal gear bought; Campeón is never needed; the alforja fills with loot by week ~13 (earlier long-run baselines carry this bot bug).
+- **Next step:** see the newest entry above this one.
+
+---
+
 ## 2026-12-19 (86) — P8-06: live-ops framework (seasons, trinket sets); Luz bar colour
 - **Agent / branch:** Claude Code (cloud; task agent + orchestrator) / `betomm/blissful-dijkstra-f06pdx`
 - **Status after session:** P8-06 review.
