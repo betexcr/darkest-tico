@@ -28,6 +28,7 @@ var newer_save_version: int = 0
 func _ready() -> void:
 	enabled = not is_script_run()
 	if not enabled:
+		seed_from_args()
 		# Scripts start from a fresh catalog party, not the owner's campaign.
 		GameState.reset_party_from_catalog()
 		return
@@ -35,6 +36,16 @@ func _ready() -> void:
 	if not campaign_started:
 		GameState.reset_party_from_catalog(true)  # new campaign: random 2 warriors + 2 supports
 	save_game()
+
+
+## P7-08: a `-s` script started with `-- --seed N` rolls the global RNG (randi, randf,
+## shuffle) from seed N from here on, so a test that rolls dice does the same every run.
+## tests/run_tests.gd passes one to every test; without it a script stays random.
+static func seed_from_args() -> void:
+	var a: PackedStringArray = OS.get_cmdline_user_args()
+	var i: int = a.find("--seed")
+	if i >= 0 and i + 1 < a.size() and a[i + 1].is_valid_int():
+		seed(int(a[i + 1]))
 
 
 ## True when Godot was started with `-s`/`--script` (the main loop is the script's SceneTree),

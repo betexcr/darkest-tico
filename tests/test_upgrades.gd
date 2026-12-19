@@ -193,11 +193,16 @@ func _run() -> void:
 	gs.unequip(h, "accessory1")
 	_check(int(h["hp_max"]) == hp0, "…back when taken off")
 	var gifts: int = 0
+	var infernal_gifts: int = 0
 	for k in 60:
 		gs.inventory.clear()
 		gs.apply_event_outcome({"random_equipment": true})
 		gifts += gs.inventory.filter(func(e): return gs.is_cursed(str(e["id"]))).size()
+		infernal_gifts += gs.inventory.filter(func(e): return gs.is_infernal(str(e["id"]))).size()
 	_check(gifts == 0, "curios never hand out a cursed trinket")
+	# P7-08: a gift of infernal gear made "…paid with colones and Fragmentos" flaky (the piece
+	# was already in the alforja when the Taller's one was bought).
+	_check(infernal_gifts == 0, "…nor infernal gear (P6-50: only for Fragmentos)")
 
 	# P3-05d: Taller weapon / armor ranks, capped by Forja de Machetes / Chapería de Armaduras.
 	gs.active_event_id = ""
@@ -350,8 +355,9 @@ func _p650(gs) -> void:
 	_check(gs.buy_item(piece).contains("Fragmento"), "buying it needs its Fragmentos")
 	gs.fragmentos = 5
 	var col0: int = gs.colones
+	var n0: int = gs.item_count(piece)
 	gs.buy_item(piece)
-	_check(gs.item_count(piece) == 1 and gs.fragmentos == 5 - gs.item_fragmentos(piece) and gs.colones == col0 - gs.item_price(piece), "…paid with colones and Fragmentos")
+	_check(gs.item_count(piece) == n0 + 1 and gs.fragmentos == 5 - gs.item_fragmentos(piece) and gs.colones == col0 - gs.item_price(piece), "…paid with colones and Fragmentos")
 	_check(gs.sell_price(piece) == int(floor(int(gs.get_item(piece)["price"]) * BalanceScript.num("hub.sell_rate"))), "selling pays half its colones")
 	gs.fragmentos = 2
 	gs.buy_upgrade("feria", "puesto_medianoche")

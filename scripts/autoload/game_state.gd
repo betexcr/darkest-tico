@@ -497,7 +497,8 @@ func apply_event_outcome(outcome: Dictionary) -> PackedStringArray:
 	if outcome.has("fragmentos"):
 		logs.append(grant_fragmentos(int(outcome["fragmentos"])))
 	if bool(outcome.get("random_equipment", false)):
-		var gear: Array = _item_order.filter(func(id): return is_equipment(str(id)) and not is_cursed(str(id)))
+		# Cursed trinkets only at the Feria (P3-05b), infernal gear only for Fragmentos (P6-50).
+		var gear: Array = _item_order.filter(func(id): return is_equipment(str(id)) and not is_cursed(str(id)) and not is_infernal(str(id)))
 		if not gear.is_empty():
 			var pick: String = str(gear[randi() % gear.size()])
 			var got_eq: int = add_item(pick, items_mult())
