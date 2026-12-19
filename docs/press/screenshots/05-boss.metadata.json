@@ -1,0 +1,13 @@
+{
+  "command": "xvfb-run -a -s \"-screen 0 1920x1080x24\" godot --path . --rendering-driver opengl3 -s tools/screens/store_shots.gd",
+  "commit": "2e5499b",
+  "game_version": "0.7.0-beta",
+  "kind": "game_screenshot",
+  "note": "In-game screenshot, not Stable Diffusion art. Retake it with the tool below.",
+  "shows": "A region boss fight (Pueblo Fantasma)",
+  "size": [
+    1920,
+    1080
+  ],
+  "tool": "tools/screens/store_shots.gd"
+}
