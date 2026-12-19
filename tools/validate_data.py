@@ -1281,6 +1281,7 @@ def main() -> int:
     check_sfx(errors)
     check_region_list(errors)
     check_story(errors)
+    check_glossary(errors)
     fams = (load(DATA / "enemies.json") or {}).get("families", {})
     if set(fams) != ENEMY_FAMILIES or not all(isinstance(v, str) and v for v in fams.values()):
         errors.append(f"enemies.json: families must name exactly {sorted(ENEMY_FAMILIES)} in Spanish")
@@ -1487,6 +1488,142 @@ def check_region_list(errors: list) -> None:
         for key in ("background", "combat_background"):
             if key in reg and not (ROOT / str(reg[key]).replace("res://", "")).exists():
                 errors.append(f"regions/{path.name}: {key} {reg[key]} does not exist")
+
+
+# In-game glossary (P7-03): data/glossary.json. Mirrors scripts/ui/glossary_card.gd's generated
+# ids (status_<id>, element_<id>, family_<id>, dificultad_<id>, luz_<tier>, building_<id>) so
+# every `see` link resolves and every status and element has an entry; {balance.path}
+# placeholders must name a BALANCE_KEYS path.
+GLOSSARY_GENERATORS = {"statuses", "elements", "families", "difficulties", "light", "buildings"}
+GLOSSARY_ELEMENTS = {"fuego", "hielo", "rayo", "agua", "tierra", "viento", "sagrado", "oscuridad"}
+GLOSSARY_PLACEHOLDER = re.compile(r"\{([a-z_]+(?:\.[a-z_]+)+)(%?)\}")
+
+
+def check_glossary(errors: list) -> None:
+    g = load(DATA / "glossary.json")
+    if not isinstance(g, dict):
+        errors.append("glossary.json: missing or invalid")
+        return
+    cats = g.get("categories")
+    if not isinstance(cats, list) or not cats:
+        errors.append("glossary.json: categories must be a non-empty list of {id, name}")
+        return
+    cat_ids = []
+    for c in cats:
+        if not isinstance(c, dict) or not c.get("id") or not isinstance(c.get("name"), str) or not c["name"]:
+            errors.append(f"glossary.json: bad category {c!r} (needs id and a Spanish name)")
+            continue
+        cat_ids.append(c["id"])
+    if len(set(cat_ids)) != len(cat_ids):
+        errors.append("glossary.json: duplicate category id")
+    gen = g.get("generated", {})
+    if not isinstance(gen, dict) or set(gen) != GLOSSARY_GENERATORS:
+        errors.append(f"glossary.json: generated must map exactly {sorted(GLOSSARY_GENERATORS)} to categories")
+        gen = gen if isinstance(gen, dict) else {}
+    for k, v in gen.items():
+        if v not in cat_ids:
+            errors.append(f"glossary.json: generated.{k} names unknown category '{v}'")
+
+    # Generated ids, as glossary_card.gd builds them.
+    generated = {}
+    statuses = (load(DATA / "statuses.json") or {}).get("statuses", {})
+    for sid, st in statuses.items():
+        generated[f"status_{sid}"] = gen.get("statuses")
+        if not (isinstance(st, dict) and st.get("name") and st.get("description")):
+            errors.append(f"glossary: status '{sid}' needs a name and a description for its Glosario entry")
+    gs_src = (ROOT / "scripts/autoload/game_state.gd").read_text(encoding="utf-8")
+    m = re.search(r"const ELEMENT_NAMES := \{(.*?)\}", gs_src, re.S)
+    if not m or set(re.findall(r'"([a-z]+)":', m.group(1))) != GLOSSARY_ELEMENTS:
+        errors.append("glossary: GameState.ELEMENT_NAMES must name exactly the 8 elements the Glosario covers")
+    el_text = g.get("element_text", {})
+    if not isinstance(el_text, dict) or set(el_text) != GLOSSARY_ELEMENTS or not all(isinstance(v, str) and v for v in el_text.values()):
+        errors.append(f"glossary.json: element_text needs a Spanish text for exactly {sorted(GLOSSARY_ELEMENTS)}")
+    for el in GLOSSARY_ELEMENTS:
+        generated[f"element_{el}"] = gen.get("elements")
+    fam_text = g.get("family_text", {})
+    if not isinstance(fam_text, dict) or set(fam_text) != ENEMY_FAMILIES or not all(isinstance(v, str) and v for v in fam_text.values()):
+        errors.append(f"glossary.json: family_text needs a Spanish text for exactly {sorted(ENEMY_FAMILIES)}")
+    for fam in ENEMY_FAMILIES:
+        generated[f"family_{fam}"] = gen.get("families")
+    for d in (load(DATA / "progression.json") or {}).get("difficulties", []):
+        generated[f"dificultad_{d.get('id')}"] = gen.get("difficulties")
+    for t in ((load(DATA / "balance.json") or {}).get("light", {}) or {}).get("tiers", []):
+        generated[f"luz_{t.get('id')}"] = gen.get("light")
+    for b in (load(DATA / "town.json") or {}).get("buildings", []):
+        generated[f"building_{b.get('id')}"] = gen.get("buildings")
+
+    def check_text(where: str, text) -> None:
+        if not isinstance(text, str):
+            errors.append(f"glossary.json: {where} must be text")
+            return
+        for m in GLOSSARY_PLACEHOLDER.finditer(text):
+            path, pct = m.group(1), m.group(2)
+            if path not in BALANCE_KEYS:
+                errors.append(f"glossary.json: {where} names unknown balance key {{{path}}}")
+            elif pct and BALANCE_KEYS[path] != "chance":
+                errors.append(f"glossary.json: {where} {{{path}%}} is only for 0-1 chances")
+        if re.search(r"\{[^}]*\}", GLOSSARY_PLACEHOLDER.sub("", text)):
+            errors.append(f"glossary.json: {where} has a malformed {{placeholder}}")
+
+    entries = g.get("entries")
+    if not isinstance(entries, list):
+        errors.append("glossary.json: entries must be a list")
+        return
+    hand = {}
+    for e in entries:
+        if not isinstance(e, dict) or not e.get("id"):
+            errors.append(f"glossary.json: entry without id: {e!r}"[:160])
+            continue
+        eid = e["id"]
+        if eid in hand:
+            errors.append(f"glossary.json: duplicate entry id '{eid}'")
+        hand[eid] = e
+        extra = set(e) - {"id", "category", "title", "text", "bullets", "see"}
+        if extra:
+            errors.append(f"glossary.json: '{eid}' has unknown keys {sorted(extra)}")
+        if eid in generated:
+            # Adds to a generated entry: no category or title of its own.
+            if "category" in e or "title" in e:
+                errors.append(f"glossary.json: '{eid}' extends a generated entry; drop category / title")
+        else:
+            if e.get("category") not in cat_ids:
+                errors.append(f"glossary.json: '{eid}' category must be one of {cat_ids}")
+            if not isinstance(e.get("title"), str) or not e["title"]:
+                errors.append(f"glossary.json: '{eid}' needs a title")
+            if not isinstance(e.get("text"), str) or not e["text"].strip():
+                errors.append(f"glossary.json: '{eid}' needs a text")
+        check_text(f"'{eid}' text", e.get("text", ""))
+        bullets = e.get("bullets", [])
+        if not isinstance(bullets, list):
+            errors.append(f"glossary.json: '{eid}' bullets must be a list")
+            bullets = []
+        for b in bullets:
+            if isinstance(b, dict):
+                if set(b) - {"text", "tone"} or b.get("tone", "") not in ("", "good", "bad"):
+                    errors.append(f"glossary.json: '{eid}' bullet {b!r} must be text or {{text, tone: good|bad}}")
+                check_text(f"'{eid}' bullet", b.get("text"))
+            else:
+                check_text(f"'{eid}' bullet", b)
+    every = set(generated) | set(hand)
+    for eid, e in hand.items():
+        see = e.get("see", [])
+        if not isinstance(see, list):
+            errors.append(f"glossary.json: '{eid}' see must be a list of entry ids")
+            continue
+        for s in see:
+            if s not in every:
+                errors.append(f"glossary.json: '{eid}' see '{s}' is not an entry")
+            elif s == eid:
+                errors.append(f"glossary.json: '{eid}' sees itself")
+    # Generated entries link to these hand entries (glossary_card.gd).
+    for need in ("elementos", "lentes", "enemigos_grandes", "dificultad", "resolucion", "luz", "reliquias", "empujones"):
+        if need not in hand:
+            errors.append(f"glossary.json: generated entries link to '{need}'; keep that hand entry")
+    # Every category has something to show.
+    filled = {e.get("category") for eid, e in hand.items() if eid not in generated} | {v for v in generated.values()}
+    for cid in cat_ids:
+        if cid not in filled:
+            errors.append(f"glossary.json: category '{cid}' has no entries")
 
 
 # Sound effects (P4-04a): data/sfx.json ids -> files; every file exists with its .metadata.json

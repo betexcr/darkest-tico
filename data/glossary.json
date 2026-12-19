@@ -1,0 +1,319 @@
+{
+  "_doc": "In-game glossary (P7-03). The Glosario card (scripts/ui/glossary_card.gd) opens from the hub banner, the map and combat ('?' button or F1). `categories` are the list on the left, in order. `generated` names the category each data generator fills: statuses (data/statuses.json, ids status_<id>), elements (GameState.ELEMENT_NAMES + element_text, ids element_<id>), light (balance.json light.tiers, ids luz_<tier>), difficulties (progression.json difficulties, ids dificultad_<id>), families (enemies.json families + family_text, ids family_<id>), buildings (town.json buildings + upgrades.json tracks, ids building_<id>). `entries` are written by hand: {id, category, title, text, bullets?, see?}. An entry whose id is a generated one adds its text, bullets and see links to it (no category needed). Text may name a balance.json number as {path} (or {path%} for a 0-1 chance shown as a percent); it is read at runtime, so the glossary never repeats a number by hand. `see` lists other entry ids (hand or generated); tools/validate_data.py checks the shape, the links, the placeholders and that every status and element has an entry.",
+  "categories": [
+    {"id": "mente", "name": "Estrés y mente"},
+    {"id": "combate", "name": "Combate"},
+    {"id": "estados", "name": "Estados"},
+    {"id": "elementos", "name": "Elementos"},
+    {"id": "enemigos", "name": "Enemigos"},
+    {"id": "expedicion", "name": "Expedición"},
+    {"id": "luz", "name": "Luz"},
+    {"id": "hacienda", "name": "La hacienda"}
+  ],
+  "generated": {
+    "statuses": "estados",
+    "elements": "elementos",
+    "families": "enemigos",
+    "difficulties": "expedicion",
+    "light": "luz",
+    "buildings": "hacienda"
+  },
+  "element_text": {
+    "fuego": "Candela, brasas y pólvora. Algunos ataques de fuego dejan Quemado.",
+    "hielo": "El frío del páramo que se mete en los huesos y entume.",
+    "rayo": "El rayo de los aguaceros de octubre: pega de un solo y casi nadie lo aguanta bien.",
+    "agua": "Agua de río, de aguacero o de pila. Lo que sale del cráter le tiene miedo.",
+    "tierra": "Barro, piedra y raíz: lo que pesa y aplasta.",
+    "viento": "Ventarrones de diciembre que tumban y desordenan.",
+    "sagrado": "Agua bendita, rezos y santos. A casi todo lo que anda de noche le arde.",
+    "oscuridad": "La sombra misma. Pocos monstruos le temen: muchos viven de ella."
+  },
+  "family_text": {
+    "espantos": "Las apariciones de las historias de la abuela: la Segua, la Llorona, el Duende. Tienen sus reglas y sus mañas; los rezos y el agua bendita les arden.",
+    "culto": "Monaguillos, rezadoras y cofrades del Culto del Portón, que llevan las cuentas del trato del abuelo. Gente de carne y hueso, con mañas de brujo.",
+    "bestias": "Animales del monte que agarró la maldición: cadejos, dantas, congos, ratas. Pegan rápido y andan en manada.",
+    "penados": "Peones, mandadores y sirvientes de la hacienda que siguen penando: trabajan después de muertos y no perdonan las deudas.",
+    "infernales": "Lo que sale del Portón: diablillos, colosos de piedra volcánica y notarios del infierno. El fuego les hace cosquillas."
+  },
+  "entries": [
+    {
+      "id": "estres",
+      "category": "mente",
+      "title": "Estrés",
+      "text": "Cada héroe carga estrés de 0 a {stress.colapso}. Sube con los críticos del enemigo, los sustos, las trampas, la oscuridad, el hambre y las peleas que se alargan. Al llegar a {stress.resolve_threshold} se pone a prueba su resolución: sale un Quebranto o una Virtud.",
+      "bullets": [
+        "Se baja en la Iglesia Vieja y en la Cantina del Centro.",
+        "La fogata, algunos objetos y habilidades también lo bajan.",
+        "Cuando un héroe mete un crítico, a toda la cuadrilla le baja {crits.party_relief}.",
+        "Los que se quedan la semana en la hacienda descansan {hub.idle_stress_relief}."
+      ],
+      "see": ["quebranto", "virtud", "colapso", "building_iglesia", "building_cantina"]
+    },
+    {
+      "id": "quebranto",
+      "category": "mente",
+      "title": "Quebranto",
+      "text": "Cuando el estrés llega a {stress.resolve_threshold}, hay un {stress.quebranto_chance%} de que el héroe se quiebre. El estrés no baja y el héroe se porta mal en las peleas y en la fogata hasta que se le quite en la Iglesia o la Cantina.",
+      "bullets": [
+        "Paranoia: a veces no acepta curas ni ayudas ({afflictions.paranoia_refuse%}).",
+        "Cobardía: a veces pierde el turno del miedo ({afflictions.cobardia_skip%}).",
+        "Ira ciega: a veces le pega a un compañero ({afflictions.ira_ciega_chance%}).",
+        "Bravata: a veces gasta {afflictions.bravata_light} de Luz por lucirse ({afflictions.bravata_chance%}).",
+        "Desesperanza: si lo golpean, a veces les pega estrés a los demás ({afflictions.desesperanza_chance%}).",
+        "Nervios: menos precisión y menos críticos.",
+        "Fatalismo: le cuesta más sobrevivir Al Borde."
+      ],
+      "see": ["estres", "virtud", "golpe_de_gracia"]
+    },
+    {
+      "id": "virtud",
+      "category": "mente",
+      "title": "Virtud",
+      "text": "La otra cara de la prueba de resolución: el héroe se crece, el estrés le baja a {stress.virtud_reset} y gana una virtud que le dura.",
+      "bullets": [
+        "Serenidad: recibe menos estrés.",
+        "Firmeza: aguanta mejor Al Borde.",
+        "Valentía: pega más duro.",
+        "Puntería: más precisión y más críticos.",
+        "Esperanza: desde la segunda ronda, a los demás les baja {afflictions.esperanza_relief} de estrés cada ronda.",
+        "Vigor: desde la segunda ronda recupera {afflictions.vigor_regen} PV cada ronda.",
+        "Abnegación: a veces se lleva el golpe dirigido a un compañero ({afflictions.abnegacion_chance%})."
+      ],
+      "see": ["estres", "quebranto"]
+    },
+    {
+      "id": "colapso",
+      "category": "mente",
+      "title": "Colapso",
+      "text": "Si el estrés llega a {stress.colapso}, el héroe colapsa. Si estaba de pie, cae Al Borde. Si ya estaba Al Borde, tira el Golpe de gracia con un castigo fuerte. Un segundo colapso en la misma pelea siempre es tirada de muerte, aunque lo hayan curado.",
+      "see": ["estres", "status_al_borde", "golpe_de_gracia", "peleas_largas"]
+    },
+    {
+      "id": "resolucion",
+      "category": "mente",
+      "title": "Resolución",
+      "text": "La experiencia del héroe, de Novato a Leyenda. Solo sube al completar una expedición, es decir, al vencer al jefe; si la cuadrilla huye o cae, no gana nada. Cada nivel le da más resistencia a estados y trampas y abre rangos más altos en la Casa Comunal y en el Taller.",
+      "see": ["dificultad", "rango"]
+    },
+    {
+      "id": "status_al_borde",
+      "text": "Le entra a un héroe al quedar en 0 PV, por un golpe, una trampa o un colapso. Cualquier golpe más pide una tirada de Golpe de gracia. Solo una cura lo saca, y queda Convaleciente el resto de la expedición.",
+      "see": ["golpe_de_gracia", "colapso", "status_convaleciente"]
+    },
+    {
+      "id": "golpe_de_gracia",
+      "category": "combate",
+      "title": "Golpe de gracia",
+      "text": "Cuando un héroe Al Borde recibe otro golpe, tira para ver si sobrevive. La base es {death.base}%. Baja {death.check_penalty} por cada tirada anterior en la expedición, baja más con el estrés alto y {death.collapse_penalty} más si es por un colapso. Si sobrevive, sigue Al Borde en 0 PV. Su tarjeta enseña la probabilidad del momento.",
+      "see": ["status_al_borde", "colapso", "quebranto", "virtud"]
+    },
+    {
+      "id": "posicion",
+      "category": "combate",
+      "title": "Posición",
+      "text": "Cada bando se forma en las posiciones 1 a 4; la 1 es la del frente, la más cerca del centro. Solo cuentan los vivos: los caídos se van para atrás. Cada habilidad dice desde qué posiciones se usa y a cuáles alcanza.",
+      "bullets": [
+        "«Moverse» cambia al héroe con un vecino y gasta el turno.",
+        "El orden de la cuadrilla en la hacienda es la formación de salida, y se mantiene de pelea en pelea.",
+        "Fuera de pelea, la tarjeta del héroe tiene «Adelante» y «Atrás».",
+        "El último que queda de pie en un bando puede usar todas sus habilidades desde donde esté."
+      ],
+      "see": ["rango", "empujones", "enemigos_grandes"]
+    },
+    {
+      "id": "rango",
+      "category": "combate",
+      "title": "Rango",
+      "text": "No es lo mismo que la posición: el rango es el nivel de una habilidad, de 1 a 5, y se entrena en la Casa Comunal de Oficios. Cada rango sube los números de la habilidad. El Taller también les da rango al arma y a la armadura de cada héroe.",
+      "see": ["posicion", "resolucion", "building_casa_comunal", "building_taller"]
+    },
+    {
+      "id": "empujones",
+      "category": "combate",
+      "title": "Empujones",
+      "text": "Algunos golpes empujan para atrás, jalan para adelante o revuelven al que reciben. La resistencia a eso se llama Empujones. Al que está Amarrado nadie lo mueve, pero tampoco se puede mover él.",
+      "see": ["posicion", "status_amarrado"]
+    },
+    {
+      "id": "guardia",
+      "category": "combate",
+      "title": "Guardia",
+      "text": "Defenderse gasta el turno: hasta el próximo turno del héroe, recibe solo el {combat.guard_mult%} del daño físico. La magia y los golpes que atraviesan la guardia no se frenan.",
+      "see": ["status_guardia", "status_cuidando"]
+    },
+    {
+      "id": "retirada",
+      "category": "combate",
+      "title": "Retirada",
+      "text": "En el turno de un héroe se puede ordenar la retirada. Sale bien un {combat.retreat_chance%} de las veces; si falla, se pierde ese turno. Si sale, cada héroe vivo gana {combat.retreat_stress} de estrés y la cuadrilla vuelve al cuarto de donde venía. Los enemigos se quedan ahí, enteros, esperando. De una emboscada de noche no hay retirada.",
+      "see": ["abandonar", "fogata"]
+    },
+    {
+      "id": "criticos",
+      "category": "combate",
+      "title": "Golpes críticos",
+      "text": "Un crítico pega ×{combat.crit_mult}. Si lo mete un héroe, a toda la cuadrilla le baja {crits.party_relief} de estrés y el héroe queda Encarrerado. Si lo mete un enemigo, el héroe golpeado gana {crits.enemy_crit_stress} de estrés además del daño.",
+      "see": ["estres", "status_encarrerado"]
+    },
+    {
+      "id": "peleas_largas",
+      "category": "combate",
+      "title": "Peleas que se alargan",
+      "text": "Desde la ronda {combat.drag_round} (la {combat.drag_round_boss} contra un jefe), cada héroe vivo gana {combat.drag_stress} de estrés al empezar la ronda, y {combat.drag_stress_step} más por cada ronda que siga. Así nadie se queda curándose para siempre. La bitácora avisa una ronda antes.",
+      "see": ["estres", "colapso"]
+    },
+    {
+      "id": "sorpresa",
+      "category": "combate",
+      "title": "Sorpresa",
+      "text": "Al empezar una pelea normal, un bando puede agarrar al otro desprevenido. Si sorprenden a la cuadrilla, todos los enemigos actúan primero en la primera ronda; si la cuadrilla sorprende, actúa ella primero. Entre menos Luz, más fácil sorprenden a la cuadrilla. Los jefes y las emboscadas no tiran sorpresa.",
+      "see": ["luz", "fogata"]
+    },
+    {
+      "id": "enemigos_grandes",
+      "category": "enemigos",
+      "title": "Enemigos grandes",
+      "text": "Algunos bichos ocupan dos posiciones. Cuentan como uno solo, pero cualquier golpe que alcance una de sus dos posiciones le llega, y empujan a los de atrás un campo más allá. Hay habilidades que les pegan más duro a los grandes.",
+      "see": ["posicion", "jefes"]
+    },
+    {
+      "id": "jefes",
+      "category": "enemigos",
+      "title": "Jefes",
+      "text": "Cada región termina con su jefe; vencerlo completa la expedición. Muchos cambian a media pelea: se protegen, llaman refuerzos, apagan la Luz o revuelven la cuadrilla. En Veterano y Campeón el jefe viene más fuerte y suelta Fragmentos Infernales.",
+      "see": ["dificultad", "fragmentos", "botin", "peleas_largas"]
+    },
+    {
+      "id": "lentes",
+      "category": "enemigos",
+      "title": "Conocer al enemigo",
+      "text": "De un enemigo siempre se ve su familia, si es grande y cuánta vida le queda más o menos. Con los Lentes del abuelo en la cuadrilla se ven su vida exacta, sus ataques y sus debilidades a cada elemento.",
+      "see": ["elementos", "enemigos_grandes"]
+    },
+    {
+      "id": "elementos",
+      "category": "elementos",
+      "title": "Elementos",
+      "text": "Fuego, hielo, rayo, agua, tierra, viento, sagrado y oscuridad. Cada enemigo tiene su relación con cada uno: le hace más daño (débil), menos (resiste) o nada (inmune). Las armas y algunas habilidades tienen elemento; las armaduras y los accesorios pueden resistirlo.",
+      "see": ["lentes"]
+    },
+    {
+      "id": "luz",
+      "category": "luz",
+      "title": "Luz",
+      "text": "La candela de la cuadrilla, de 0 a {light.max}. Baja con cada paso; las candelas y los fósforos la suben y algunos enemigos la chupan. Entre más oscuro, más peligro y más botín. «Apagar la candela» la baja {light.snuff} a propósito. Después de dormir en la fogata vuelve al máximo.",
+      "see": ["sorpresa", "trampas", "botin", "fogata"]
+    },
+    {
+      "id": "hambre",
+      "category": "expedicion",
+      "title": "Hambre",
+      "text": "Cada {hunger.every_moves} pasos la cuadrilla para a comer: un gallo pinto por cada héroe vivo. El que no come pierde {hunger.hp_pct}% de su PV máximo (nunca baja de 1) y gana {hunger.stress} de estrés. Si no alcanza, comen primero los más golpeados. Una comida en la fogata vuelve a empezar la cuenta.",
+      "see": ["gallo_pinto", "fogata"]
+    },
+    {
+      "id": "gallo_pinto",
+      "category": "expedicion",
+      "title": "Gallo pinto",
+      "text": "La comida de la expedición. Se compra en la Pulpería y sirve para el hambre del camino y para la comida de la fogata. Antes de salir, la hacienda enseña dos alforjas recomendadas para la región: «Vuelta corta», para ir derecho al jefe, y «Explorar todo», para entrar a cada cuarto.",
+      "see": ["hambre", "fogata", "building_pulperia"]
+    },
+    {
+      "id": "fogata",
+      "category": "expedicion",
+      "title": "Fogata",
+      "text": "En un cuarto con fogata se puede acampar gastando la leña. Se puede seguir y volver después.",
+      "bullets": [
+        "La comida: entre más gallo pinto, más PV y menos estrés; el ayuno castiga.",
+        "El respiro: cada héroe usa sus habilidades de fogata en él o en los compañeros.",
+        "La noche: la Luz vuelve al máximo, pero puede caer una emboscada, más probable con poca Luz y la cuadrilla estresada.",
+        "Las habilidades de vigilancia evitan la emboscada."
+      ],
+      "see": ["hambre", "gallo_pinto", "luz", "building_guardabosques"]
+    },
+    {
+      "id": "trampas",
+      "category": "expedicion",
+      "title": "Trampas",
+      "text": "Al encontrar una trampa hay dos caminos. Desarmarla: la probabilidad es la mejor habilidad de trampas de la cuadrilla, más lo que dé la Luz, menos lo difícil de la trampa; si falla, salta. Pasar con cuidado: cuesta Luz y todavía puede saltar. El daño de una trampa sigue la regla del combate: un héroe en 0 PV queda Al Borde, y otro golpe puede matarlo.",
+      "see": ["luz", "status_al_borde", "resolucion"]
+    },
+    {
+      "id": "curiosidades",
+      "category": "expedicion",
+      "title": "Curiosidades",
+      "text": "Altares, cofres, nichos y otros chunches raros en los cuartos. Se pueden examinar a ciegas o, si la cuadrilla lleva el objeto que calza (una llave, agua bendita…), usarlo para que salga mejor. Pueden dar plata, objetos, Reliquias o bendiciones; también sustos, maldiciones, heridas y emboscadas.",
+      "see": ["reliquias", "trampas"]
+    },
+    {
+      "id": "botin",
+      "category": "expedicion",
+      "title": "Botín de los enemigos",
+      "text": "Cada enemigo tiene tres cosas que puede soltar. Cuando muere (no cuando huye) se tira una sola vez para ver si suelta una de ellas; la mayoría de las veces no suelta nada. Los más fuertes sueltan más seguido y mejores cosas, y los jefes casi siempre. Las dificultades altas y la oscuridad suben las probabilidades. Después de cada pelea ganada, una tarjeta enseña lo que salió.",
+      "see": ["luz", "dificultad", "jefes"]
+    },
+    {
+      "id": "abandonar",
+      "category": "expedicion",
+      "title": "Abandonar la expedición",
+      "text": "Desde el mapa, la cuadrilla puede volverse a la hacienda cuando quiera. Se lleva la plata y los objetos que encontró, pero no la paga del encargo ni la experiencia de resolución.",
+      "see": ["retirada", "resolucion"]
+    },
+    {
+      "id": "dificultad",
+      "category": "expedicion",
+      "title": "Dificultad",
+      "text": "Se escoge en la hacienda antes de salir, y cada región suma su propio nivel. Un héroe con demasiada resolución para la expedición no quiere ir; uno con poca va, pero entra estresado y se estresa más. El Modo Pura Vida afloja esa regla y hace que la resolución suba más rápido.",
+      "see": ["resolucion", "botin", "reliquias", "fragmentos"]
+    },
+    {
+      "id": "reliquias",
+      "category": "hacienda",
+      "title": "Reliquias del Abuelo",
+      "text": "Junto con los colones, pagan las mejoras de los edificios. Se ganan al cumplir el encargo (más en las dificultades altas), a veces al vencer élites o al jefe errante ({upgrades.elite_reliquia_chance%}), y en algunas curiosidades.",
+      "see": ["fragmentos", "curiosidades", "dificultad"]
+    },
+    {
+      "id": "fragmentos",
+      "category": "hacienda",
+      "title": "Fragmentos Infernales",
+      "text": "Pedazos de algo que no debería existir. Los sueltan los jefes de región en Veterano y Campeón, y el jefe errante. Pagan los rangos más altos del Taller y de la Casa Comunal, las últimas mejoras de algunos edificios y el equipo infernal de la Fragua y el Puesto de Medianoche.",
+      "see": ["reliquias", "jefes", "dificultad"]
+    },
+    {
+      "id": "tiendas",
+      "category": "hacienda",
+      "title": "Tiendas de la semana",
+      "text": "Cada tienda vende lo suyo y se vuelve a surtir cuando pasa la semana.",
+      "bullets": [
+        "Pulpería: solo consumibles (comida, candelas, vendas, remedios, llaves).",
+        "Taller: las armas y armaduras de la semana, una de cada una.",
+        "Feria Nocturna: unos pocos accesorios en el puesto, y a veces un amuleto maldito.",
+        "Lo que se compra se acaba hasta la otra semana.",
+        "Cada tienda compra de vuelta solo lo que vende, al {hub.sell_rate%} del precio. Lo que está puesto hay que quitárselo antes."
+      ],
+      "see": ["malditos", "building_pulperia", "building_taller", "building_feria"]
+    },
+    {
+      "id": "malditos",
+      "category": "hacienda",
+      "title": "Amuletos malditos",
+      "text": "Accesorios con un bono fuerte y un defecto de verdad. Solo los trae la Feria Nocturna, encima del puesto de la semana ({feria.cursed_chance%} de las semanas); nunca los suelta un enemigo ni salen de una curiosidad.",
+      "see": ["tiendas", "building_feria"]
+    },
+    {
+      "id": "eventos",
+      "category": "hacienda",
+      "title": "Eventos del pueblo",
+      "text": "Al volver de una expedición puede pasar algo en el pueblo, y dura hasta el próximo regreso: precios que suben o bajan, edificios cerrados, ofertas, gente nueva o algo para la próxima expedición. El botón del evento, arriba, lo explica todo.",
+      "see": ["tiendas", "reclutas"]
+    },
+    {
+      "id": "reclutas",
+      "category": "hacienda",
+      "title": "Reclutas y camas",
+      "text": "Cada semana llega gente a la Terminal de Buses buscando brete. Contratar es gratis; lo que limita son las camas de los Dormitorios de Cuadrilla, que se agrandan con mejoras. El único que cobra es el veterano que a veces ofrece un evento.",
+      "see": ["building_terminal", "eventos"]
+    }
+  ]
+}

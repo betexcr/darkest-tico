@@ -28,6 +28,7 @@ const StoryScript := preload("res://scripts/domain/story.gd")
 const HeroCardScript := preload("res://scripts/ui/hero_card.gd")
 const CardButtonScript := preload("res://scripts/ui/card_button.gd")
 const VolumeButtonScript := preload("res://scripts/ui/volume_button.gd")
+const GlossaryButtonScript := preload("res://scripts/ui/glossary_button.gd")
 const TownBuildingScript := preload("res://scripts/hacienda/town_building.gd")
 const ItemHoverScript := preload("res://scripts/ui/item_hover.gd")
 const StatusEffectsScript := preload("res://scripts/domain/status_effects.gd")
@@ -150,6 +151,10 @@ func _ready() -> void:
 		Sfx.play("week")
 	_build_event_button()
 	_build_journal_button()
+	# P7-03: the Glosario ("?" button, F1).
+	var glossary := GlossaryButtonScript.new()
+	glossary.host = self
+	$Banner/Row.add_child(glossary)
 	# P4-04a: sound volume (speaker button).
 	$Banner/Row.add_child(VolumeButtonScript.new())
 	if OS.is_debug_build():

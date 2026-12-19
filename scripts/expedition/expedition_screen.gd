@@ -13,6 +13,7 @@ const ACTION_ICON_SMALL := Vector2(44, 44)
 const StatusEffectsScript := preload("res://scripts/domain/status_effects.gd")
 const BattleUnitScript := preload("res://scripts/combat/battle_unit.gd")
 const VolumeButtonScript := preload("res://scripts/ui/volume_button.gd")
+const GlossaryButtonScript := preload("res://scripts/ui/glossary_button.gd")
 const StressSystemScript := preload("res://scripts/domain/stress_system.gd")
 const ItemEffectsScript := preload("res://scripts/domain/item_effects.gd")
 const ResolveSystemScript := preload("res://scripts/domain/resolve_system.gd")
@@ -104,6 +105,11 @@ var _turn_equipment: Dictionary = {}
 func _ready() -> void:
 	_set_background(_region_bg("background", BG_EXPLORE))
 	# P4-04a: sound volume (speaker button) at the end of the top bar.
+	# P7-03: the Glosario ("?" button, F1); in a fight it opens on the statuses.
+	var glossary := GlossaryButtonScript.new()
+	glossary.host = self
+	glossary.context = func(): return "estados" if _mode == Mode.COMBAT else ""
+	$Stage/TopBar.add_child(glossary)
 	$Stage/TopBar.add_child(VolumeButtonScript.new())
 	_build_party()
 	_map_view.room_clicked.connect(_on_room_clicked)

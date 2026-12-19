@@ -1170,9 +1170,10 @@ Order: P7-01 → P7-02 / P7-03 / P7-04 → P7-05 → P7-06 → P7-07 → P7-08 /
 - Done when: [ ] ≥ 15 hints firing at the right moment; [ ] never twice; [ ] save migration fixture; [ ] validator checks `hints.json`; [ ] tests
 
 ### P7-03 · M · In-game glossary (Glosario)
-- Status: `todo` · Depends: — · Spec: `01`, `08`
+- Status: `review` (needs a human read of the Spanish entries) · Depends: — · Spec: `01`, `08`
 - A Glosario card reachable from the hub banner, the map and combat (a "?" button, F1): statuses (from `data/statuses.json`), elements, Luz tiers, hunger, stress / Quebranto / Virtud, Al Borde, positions, Guard, retreat, Reliquias / Fragmentos, buildings; searchable list + detail card. Entries generated from data where possible, the rest in `data/glossary.json`.
-- Done when: [ ] glossary opens from hub, map and combat; [ ] every status and element has an entry (validator); [ ] tests
+- Done when: [x] glossary opens from hub, map and combat; [x] every status and element has an entry (validator); [x] tests
+- Built (2026-12-19): `scripts/ui/glossary_card.gd` (search field, category list, entry list, detail with "Ver también" links), `scripts/ui/glossary_button.gd` ("?" + F1; in a fight it opens on Estados), `data/glossary.json` (8 categories, 33 hand entries plus one that adds to Al Borde; generated: 21 statuses, 8 elements, 5 families, 3 difficulties, 5 Luz tiers, 9 buildings), `check_glossary` in the validator, `tests/test_glossary.gd`.
 
 ### P7-04 · M · Tooltip and readability audit
 - Status: `todo` · Depends: P7-01 · Spec: `06` §4, AGENTS §6 UI style
