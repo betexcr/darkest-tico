@@ -1202,9 +1202,10 @@ Order: P7-01 → P7-02 / P7-03 / P7-04 → P7-05 → P7-06 → P7-07 → P7-08 /
 - Done when: [ ] class band; [ ] boss ramp table; [ ] economy slope chart; [ ] report
 
 ### P7-08 · M · QA regression suite
-- Status: `todo` · Depends: P7-01–P7-04 · Spec: `06` §4
+- Status: `review` (Claude Code, `betomm/blissful-dijkstra-f06pdx`, 2026-12-19: the owner runs the screenshot diff once against a real release baseline, doc 14 §2 step 4) · Depends: P7-01–P7-04 · Spec: `06` §4
 - UI smoke tests for every screen and dialog (open, click main buttons, close; no SCRIPT ERROR), a screenshot regression set (`tools/screens.gd` writes `docs/screens/*.png`; a report of changed screens), the soak runner (P6-51/53) as part of a `--long` test mode.
-- Done when: [ ] smoke tests per screen; [ ] screenshot set; [ ] doc 10 "QA" section
+- Built (2026-12-19): `tests/test_screens_title.gd` / `_hub.gd` / `_expedition.gd` + `tests/screens_lib.gd` (press every button a player could press, close, no orphan nodes; ~55 s together); tests run seeded (`run_tests.gd -- --seed N|random`, `SaveService.seed_from_args`; a failure prints its replay line); `run_tests.gd -- --long` adds a 2-session soak and `tools/perf_probe.gd`; `tools/screens.gd` (28 screens, deterministic, into `build/screens/`, not committed: no PNG metadata, no repo bloat) + `tools/screens_diff.py` (threshold, loose threshold for animated screens, diff pictures, report, exit 1 on change); `tools/ui_audit.gd` covers the town-event card and the ending screen. Flaky `test_upgrades` fixed at the source: curio gifts and the roaming bounty could hand out infernal gear. The audit's new ending pass found "Volver a la hacienda" off screen at text 1.3 (fixed). Doc 10 "QA", doc 14 §2 step 4.
+- Done when: [x] smoke tests per screen; [x] screenshot set; [x] doc 10 "QA" section
 
 ### P7-09 · S · Telemetry targets
 - Status: `in-progress (Claude Code, betomm/blissful-dijkstra-f06pdx, 2026-12-19)` · Depends: P6-51 · Spec: `06` §4
