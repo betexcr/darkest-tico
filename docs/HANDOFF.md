@@ -17,6 +17,17 @@ Newest entry first. Every agent session ends by adding an entry here (rules: [..
 
 ---
 
+## 2026-12-19 (84) — P8-02: crash and bug reports
+- **Agent / branch:** Claude Code (cloud; task agent under the orchestrating session) / `betomm/blissful-dijkstra-f06pdx`
+- **Status after session:** P8-02 review.
+- **Changed:** `BugReport` autoload (`scripts/autoload/bug_report.gd`: `user://session.lock` unclean-exit check, `crash_detected` telemetry, the title crash card, `make_report()` zip via ZIPPacker to `user://reports/` + desktop: saves, telemetry, newest 2 logs, settings, `info.txt`); `scripts/ui/report_card.gd` (path, "Abrir carpeta", "Abrir página de reportes"); "Reportar problema" in Ajustes; file logging on in project.godot; SaveService newer-save guard (never loads or overwrites a save above SAVE_VERSION; card Salir / Empezar otra campaña → `save.newer-v<N>.json`); `tests/test_reports.gd`; docs 14 (§4, §5.1 resolved), 15 §0, CHANGELOG, AGENTS §6.
+- **Verified:** validator 0 errors (11 picture warnings); full suite 39/39; screenshots of the crash, saved, newer-save and Ajustes cards.
+- **Not verified / risks:** an exported Windows build (real logs, `shell_open`, a killed process → crash card). Editor runs skip the crash check (`-- --crash-card` forces it).
+- **Decided for the owner:** the crash card uses usted like the rest of the game; the issues URL is `BugReport.ISSUES_URL` (doc 15's placeholder); on Linux a lock whose process is alive counts as a second copy, not a crash.
+- **Next step:** see the newest entry above this one.
+
+---
+
 ## 2026-12-19 (83) — P8-01: export builds
 - **Agent / branch:** Claude Code (cloud; task agent under the orchestrating session) / `betomm/blissful-dijkstra-f06pdx`
 - **Status after session:** P8-01 review (the Windows build is exported but was not run).
