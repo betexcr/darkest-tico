@@ -15,6 +15,7 @@ Checks that JSON parses and that cross-references resolve:
   - assets/**/*.png have a sibling .metadata.json (warning only; see .cursor/rules/stable-diffusion-assets.mdc)
   - data/items.json: valid usable/target values, starter inventory refs
   - data/modifiers.json (P8-06 live-ops seasons) and data/item_sets.json (trinket sets)
+  - UI text in scripts/ goes through tr()/I18n.t() and locale/messages.pot is current (P7-05a)
   - tools/art_manifest.json ids are unique, write under assets/, and have been generated (warning)
 
 Usage (from repo root):
@@ -1286,6 +1287,7 @@ def main() -> int:
     check_hints(errors, glossary_ids)
     check_modifiers(errors)
     check_item_sets(errors, items_raw, statuses_raw)
+    check_i18n(errors, warnings)
     fams = (load(DATA / "enemies.json") or {}).get("families", {})
     if set(fams) != ENEMY_FAMILIES or not all(isinstance(v, str) and v for v in fams.values()):
         errors.append(f"enemies.json: families must name exactly {sorted(ENEMY_FAMILIES)} in Spanish")
@@ -1968,6 +1970,16 @@ def check_item_sets(errors: list, items_raw, statuses_raw) -> None:
             errors.append(f"items.json: '{iid}' has a set but is not an accessory (sets are trinkets)")
         if it.get("cursed") or "fragmentos" in it:
             errors.append(f"items.json: '{iid}' set pieces are ordinary Feria accessories (not cursed, not infernal)")
+
+
+def check_i18n(errors: list, warnings: list) -> None:
+    """P7-05a: UI text goes through tr()/I18n.t(); locale/messages.pot follows the code."""
+    sys.path.insert(0, str(ROOT / "tools"))
+    import extract_strings  # noqa: E402
+
+    extract_strings.check(errors, warnings)
+    if not (ROOT / "locale" / "es_CR.po").exists():
+        errors.append("locale/es_CR.po missing: run python3 tools/extract_strings.py")
 
 
 def check_domain_magic_numbers(errors: list) -> None:

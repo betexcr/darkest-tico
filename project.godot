@@ -45,6 +45,11 @@ window/size/viewport_height=720
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
 
+[internationalization]
+
+locale/translations=PackedStringArray("res://locale/es_CR.po")
+locale/fallback="es_CR"
+
 [importer_defaults]
 
 texture={
