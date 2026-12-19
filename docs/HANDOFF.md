@@ -17,6 +17,17 @@ Newest entry first. Every agent session ends by adding an entry here (rules: [..
 
 ---
 
+## 2026-12-19 (81) — P8-03, P8-05: release process, CHANGELOG, issue forms, triage
+- **Agent / branch:** Claude Code (cloud; task agent under the orchestrating session) / `betomm/blissful-dijkstra-f06pdx`
+- **Status after session:** P8-03 review, P8-05 review.
+- **Changed:** `docs/14-release-process.md` (semver vs SAVE_VERSION, RC checklist, CHANGELOG conventions, 72-hour hotfix checklist, save compatibility and rollback, content-patch checklist, agent vs owner); `CHANGELOG.md` (0.7.0-beta); `.github/ISSUE_TEMPLATE/` (bug_report, balance, feedback, config); `docs/15-feedback-triage.md` (S1–S4, labels, weekly routine, issue → plan task); `docs/README.md`; AGENTS §6.
+- **Verified:** validator 0 errors; docs only.
+- **Not verified / risks:** issue forms render only once on `main`; doc 14 refers to `tools/build.sh` (P8-01), the report zip (P8-02) and the soak runner (P6-53), still being built. `apply_save_data` has no guard against a save from a newer version (doc 14 §5.1; for P8-02).
+- **Decided for the owner:** semver rules (hotfix = patch, content/feature = minor, launch 1.0.0, `-rc.N`); tags `vX.Y.Z` pushed by the owner; issue forms in Spanish; issues URL `github.com/betexcr/darkest-tico/issues/new/choose` as a placeholder (a private repo needs a public tracker); labels to be created by the owner (`gh api` command in doc 15).
+- **Next step:** see the newest entry above this one.
+
+---
+
 ## 2026-12-19 (80) — P7-01: title screen, settings and credits
 - **Agent / branch:** Claude Code (cloud; task agent under the orchestrating session) / `betomm/blissful-dijkstra-f06pdx`
 - **Status after session:** P7-01 review (real fullscreen switch and combat-speed feel need a real window).
