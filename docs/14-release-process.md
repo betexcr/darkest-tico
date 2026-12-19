@@ -1,0 +1,206 @@
+# 14 — Release, patch and hotfix process
+
+How a version of Darkest Tico goes from the repo to players, and how a broken release gets fixed within 72 hours (doc 06 §5). Task P8-03; the content-patch checklist is for P8-06. Triage of player reports (severity levels, labels, the weekly routine) is in [15-feedback-triage.md](15-feedback-triage.md).
+
+Some of the tools named here are still being built. They are marked with their task:
+- export builds: P8-01, `tools/build.sh`;
+- the report zip: P8-02, "Reportar problema";
+- the bot campaign soak runner: P6-51 / P6-53, under `tools/`.
+
+Until they land, do that step by hand or note it as skipped in the release notes.
+
+---
+
+## 1. Versions
+
+There are two version numbers. They are independent.
+
+| | Game version | Save version |
+|---|---|---|
+| Where | `application/config/version` in `project.godot` | `const SAVE_VERSION` in `scripts/autoload/game_state.gd` |
+| Format | Semver `MAJOR.MINOR.PATCH[-pre]`, e.g. `0.7.0-beta`, `1.0.0-rc.1`, `1.0.0` | A plain integer, e.g. `22` |
+| Who sees it | Players: the title screen corner (P7-01), the changelog, the store page, bug reports | Nobody in the UI; it is written into `save.json` |
+| Changes when | A build is released | The save's shape changes |
+
+Rules:
+- The game version is read through `ProjectSettings` (`SettingsCard.version()`), never typed twice. The title screen, the report zip and the build script all read it from `project.godot`.
+- A released game version is never reused. If `0.7.1-beta` turned out broken, the fix is `0.7.2-beta`, even if it only reverts.
+- A save version is never reused either. `v14` was never released and stays skipped. Bump by one.
+- Pre-release suffixes: `-beta` during Beta (P7), `-rc.N` for launch candidates, none from launch (`1.0.0`, P8-07) on.
+
+### 1.1 What bumps what
+
+| Change | Game version | Save version | Changelog |
+|---|---|---|---|
+| Hotfix (crash, softlock, save bug, wrong text) | PATCH (`1.0.0` → `1.0.1`) | Only if the fix changes the save shape (avoid it in a hotfix) | Yes |
+| Balance micro-patch (`data/balance.json`, enemy or skill numbers) | PATCH | No | Yes, with before/after numbers in the dev notes |
+| Content patch (event modifier, trinket set, new events; data only, §6) | MINOR (`1.0.x` → `1.1.0`) | No (if it needs a save change, it is a feature release) | Yes |
+| Feature release (new system, class or region pack, challenge mode) | MINOR | Often | Yes |
+| Leaving Beta (launch) | `1.0.0` | — | Yes |
+| A deliberate break of old saves | Never planned. If it ever happens: MAJOR, and the owner decides | — | — |
+| Docs, tools, tests only | None | No | No (not player-facing) |
+
+Work that lands between releases goes under `## [Sin publicar]` in `CHANGELOG.md` (§3). The version is set when the release candidate is cut.
+
+---
+
+## 2. Release candidate checklist
+
+An agent prepares the candidate; the owner tests and publishes it (§8). Do the steps in order and write the result of each in the release's dev notes.
+
+1. **Pick the version.** Use §1.1. Set `application/config/version` in `project.godot`. Commit: `<task or REL>: version X.Y.Z`.
+2. **Changelog.** Rename `## [Sin publicar]` to `## [X.Y.Z] — YYYY-MM-DD` and add an empty `## [Sin publicar]` above it. Check that every player-facing change since the last release has a Spanish line (§3).
+3. **Validator.** `python3 tools/validate_data.py` exits 0. Known picture warnings are fine; new ones need a line in the dev notes.
+4. **Import and tests.** `godot --headless --path . --import`, then `godot --headless --path . -s tests/run_tests.gd`. Every file passes and nothing prints `SCRIPT ERROR`. This includes `tests/test_save_migration.gd`, which loads every fixture in `tests/fixtures/`.
+5. **Save fixtures.** If `SAVE_VERSION` changed since the last release, the outgoing version's fixture is in `tests/fixtures/` (§5). Also load one real save from the last public build (the owner keeps one per release).
+6. **Soak.** Run the bot campaign soak runner (P6-53) over every region and difficulty. Target: crash-free ≥ 98% (doc 12, P6-53), no `SCRIPT ERROR`. Summarise with `python3 tools/telemetry_report.py <log>`. A balance release also runs `tools/sim_combat.gd` and `tools/playtest_campaign.gd` and compares with the newest baseline in `docs/playtests/`.
+7. **Builds.** `tools/build.sh` (P8-01) exports Windows and Linux (macOS if the templates allow). The Linux build starts headless and passes the smoke run. Note the build sizes.
+8. **Owner smoke.** The owner opens the Windows build: the title shows the new version; *Continuar* loads their save; one expedition and one week change work.
+9. **Tag and publish.** The owner tags the commit `vX.Y.Z` (`git tag vX.Y.Z && git push origin vX.Y.Z`), uploads the builds and posts the Spanish notes.
+
+A candidate that fails a step is fixed and the steps run again from step 3. The version number does not change until something is published.
+
+---
+
+## 3. `CHANGELOG.md`
+
+One file at the repo root, newest version first.
+
+```markdown
+## [Sin publicar]
+
+## [1.0.1] — 2027-01-12
+
+### Para jugadores
+- **Arreglado:** el juego ya no se cae al huir de una emboscada nocturna.
+- **Balance:** el Cadejo pega un poco menos en Aprendiz.
+
+### Dev notes
+- P8-H01 (#42): null check in `combat_controller.gd` retreat path; regression test `tests/test_retreat.gd`.
+- `data/balance.json` `drops.*` unchanged. Save version 22 (unchanged).
+- Verified: validator 0 errors, 41/41 tests, soak 50 sessions 100% crash-free.
+```
+
+Conventions:
+- **Para jugadores** is Costa Rican Spanish, short and plain, within doc 08's tone ("UI copy: clear first, joke second"). Start each line with **Nuevo**, **Cambio**, **Balance** or **Arreglado**. Say what the player notices, not the file. No task IDs here.
+- **Dev notes** are English: task IDs, issue numbers, files or data that changed, the save version (and "unchanged" when it is), what was verified and what was not.
+- Each agent adds its lines under `## [Sin publicar]` in the same commit as the change. The release step (§2.2) only renames the heading.
+- Don't overclaim. Something still in `review` in the plan may be listed, but say it is Beta or unfinished.
+- Dates are `YYYY-MM-DD`.
+
+---
+
+## 4. The 72-hour hotfix checklist
+
+For S1 issues (doc 15 §1: save loss, crash, a fight that can't end). The clock starts when the owner or an agent first sees the report. S2 issues use the same steps but go into the next planned patch unless they block many players.
+
+| By | Step |
+|---|---|
+| T + 4 h | 1. Triage |
+| T + 24 h | 2. Reproduce, 3. Fix |
+| T + 48 h | 4. Regression test, 5. Build the candidate |
+| T + 72 h | 6. Publish, 7. Announce |
+
+**1. Triage.**
+- Read the issue and download the report zip (P8-02). It holds `save.json`, `save.json.bak`, `telemetry.jsonl`, the last Godot log, the game version and the OS.
+- Confirm severity with doc 15 §1. Label it `S1` and `confirmed` or `needs-repro`.
+- Reply to the player the same day, in Spanish: "Lo estamos revisando".
+- Add a plan task: the next free ID in the current phase (or `P8-H<n>` after launch), `Spec:` the issue link, status `in-progress`.
+
+**2. Reproduce with the player's save.**
+- Use a build of the **same game version** as the report (check out the tag `vX.Y.Z`).
+- Never overwrite your own save. Copy the player's `save.json` (and `.bak`) into the dev user folder of a scratch profile:
+  - Windows `%APPDATA%\Godot\app_userdata\Darkest Tico\`
+  - Linux `~/.local/share/godot/app_userdata/Darkest Tico/`
+  - macOS `~/Library/Application Support/Godot/app_userdata/Darkest Tico/`
+- Read the log's last lines and the telemetry's last `mission_end` / `session` lines. They say where the player was.
+- If it only happens in a fight or on the map, try to cut it down to a headless script: `GameState.apply_save_data(JSON)` and then the step that breaks. Tests run with `SaveService` off, so they never touch the real save.
+
+**3. Fix.**
+- The smallest change that removes the cause. A hotfix is not the place for refactors or balance changes.
+- Avoid save-shape changes in a hotfix. If one is unavoidable, follow §5 in full (fixture first).
+- If the player's save is already damaged, the fix also repairs it on load (a migration-style cleanup in `apply_save_data`). The player should not have to start over.
+
+**4. Regression test.**
+- Add a test that fails before the fix and passes after: a new block in the closest `tests/test_*.gd`, or a new file.
+- If the player agreed (the bug form asks), keep their save as `tests/fixtures/reports/issue_<n>.json` and load it in the test. Strip nothing; saves hold hero names, not personal data. Without consent, rebuild the case by hand.
+
+**5. Build the candidate.** Run the release checklist (§2) with a PATCH bump. A shorter soak is fine for a hotfix (a few sessions), but the full test suite is not optional.
+
+**6. Publish.** The owner uploads the builds and tags `vX.Y.Z`.
+
+**7. Announce.**
+- The Spanish note goes wherever the game is published, and in the issue.
+- Close the issue with "Arreglado en X.Y.Z".
+- Mark the plan task `done` and write the handoff.
+
+If the deadline slips, the owner posts a short Spanish update in the issue before T + 72 h saying what is known and when to expect the fix.
+
+---
+
+## 5. Save compatibility
+
+Saves are a campaign of many hours (doc 06 risk register: "Save corruption in long campaigns"). The rules:
+
+1. **Never break an old save.** Every save version from v3 on must still load with today's code (`tests/test_save_migration.gd` checks it).
+2. **Every bump has a fixture and a migration.** Before changing the save shape:
+   1. Make the outgoing version's fixture, `tests/fixtures/save_v<N>.json`, with `tools/dump_save.gd` from that version's commit. Add its row to `tests/fixtures/README.md` (the steps are there).
+   2. Bump `SAVE_VERSION` by one.
+   3. In `apply_save_data`, read the new keys with a safe default for older saves, with a `# v<N+1>` comment that says what older saves get.
+3. **Add, don't rename.** Never rename or remove a save key or a content id (item, skill, class, enemy, region) without a migration that maps old to new. A removed item in an old save must turn into something harmless, never a crash.
+4. **The save is written safely.** `SaveService` writes a temp file, keeps the previous good save as `save.json.bak` and copies an unreadable save aside (`save.broken-<time>.json`) before falling back to the `.bak`. Don't bypass it.
+5. **Write the save version in the changelog's dev notes** on every release, even when it is unchanged.
+
+### 5.1 Rolling back a bad release
+
+- **Preferred: fix forward.** Ship a new PATCH version that reverts or fixes the bad change (`git revert`, never a force-push or a moved tag).
+- **Re-publishing an older build** is safe only if the bad release did **not** bump `SAVE_VERSION`. Today an older build does not refuse a newer save; it silently drops the keys it doesn't know. So if the bad release bumped the save version:
+  - don't roll back the build;
+  - fix forward;
+  - if a rollback is unavoidable, the announcement tells players to copy `save.json` somewhere safe first. When the fixed version is out, they put it back.
+- A release tag stays where it is. The rolled-back version gets a changelog line: "Retirada: usá la X.Y.Z".
+
+Known gap: the game should warn instead of silently loading a save from a newer version. That guard belongs with P8-02 (it already touches start-up and the save files).
+
+---
+
+## 6. Content-patch checklist (P8-06)
+
+A content patch adds cadence content (doc 06 §5: an event modifier, a trinket set, events, a balance micro-patch) **as data only**. P8-06 builds the framework: modifiers in `data/modifiers.json` (rules in `scripts/domain/modifiers.gd`), trinket sets as accessories with a shared `set` id and a 2-piece bonus.
+
+1. **Data only.** The diff touches `data/*.json`, new art with its `.metadata.json`, `CHANGELOG.md` and docs. A change under `scripts/` makes it a feature release instead.
+2. **No save change.** The new ids must load in an old save and an old save must load with them. If the content needs new saved state, it is a feature release (§1.1).
+3. **Validator passes:** `python3 tools/validate_data.py` exits 0. Content rules from AGENTS §4 apply:
+   - new accessories have Tico names and are sold only where their shop says;
+   - cursed trinkets come only from the Feria;
+   - no infernal gear in drops;
+   - enemies keep their 3 drops, elements and family.
+4. **Texts:** Costa Rican Spanish, checked against doc 08 §5. New terms get a Glosario entry (`data/glossary.json`, P7-03).
+5. **Tests:** the full suite passes. Add a test block if the content uses a rule in a new way, e.g. a modifier that touches drops.
+6. **Balance:** a modifier or set that changes combat numbers gets a `tools/sim_combat.gd` before/after. A short soak shows no crash.
+7. **Version and notes:** MINOR bump. A Spanish **Nuevo** line per piece of content. Dev notes list the data ids added.
+8. **Release:** §2 from step 3.
+
+---
+
+## 7. Balance micro-patches
+
+- Numbers live in `data/balance.json` and the data files, never in scripts (AGENTS §2).
+- Each change has a before/after from `tools/sim_combat.gd` and, for economy, `tools/playtest_campaign.gd`. Write the report in `docs/playtests/` and link it from the dev notes.
+- Player balance feedback reaches this step through doc 15 §4. One report is a signal, not a reason to change a number.
+- PATCH bump. No save change.
+
+---
+
+## 8. Who does what
+
+| Step | Agent | Owner |
+|---|---|---|
+| Triage, labels, first reply on an issue | Drafts the labels and the reply | Posts or approves (agents only post if the owner set that up) |
+| Reproduce, fix, regression test | Yes | Reviews `review` tasks |
+| Changelog lines | Yes, with every change | Reads the Spanish |
+| Version bump, release candidate, builds | Yes (§2 steps 1–7) | — |
+| Smoke test on a real window | — | Yes (§2.8) |
+| Tag, upload, store page, announcement | Prepares the text | **Publishes** (only the owner) |
+| Rollback decision | Recommends | Decides |
+| Deliberate save break | Never | Decides, if ever |

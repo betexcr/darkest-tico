@@ -1232,9 +1232,10 @@ Broken down 2026-12-19 (same mandate). Doc 06 §5: a stable day-1 patch, a hotfi
 - Done when: [ ] unclean-exit detection; [ ] report zip; [ ] tests
 
 ### P8-03 · S · Patch and hotfix process
-- Status: `todo` · Depends: P8-01 · Spec: `06` §5
+- Status: `review` (Claude Code, `betomm/blissful-dijkstra-f06pdx`, 2026-12-19: the owner reads doc 14 and the Spanish notes; written before P8-01/P8-02, so `tools/build.sh` and the report zip are referenced as coming) · Depends: P8-01 · Spec: `06` §5
 - `docs/14-release-process.md`: versioning (semver; save version separate), changelog (`CHANGELOG.md`, Spanish player notes + English dev notes), the 72-hour hotfix checklist (reproduce from a report zip, fix, test, build, publish), save-compatibility rules (every bump has a fixture), rollback.
-- Done when: [ ] doc; [ ] CHANGELOG started at the Beta version; [ ] version shown on the title screen matches
+- Done when: [x] doc; [x] CHANGELOG started at the Beta version; [x] version shown on the title screen matches (`title_screen.gd` shows `SettingsCard.version()`, which reads `application/config/version` = `0.7.0-beta`, the CHANGELOG's top version)
+- Built (2026-12-19): `docs/14-release-process.md` (semver + separate save version, what bumps what, release-candidate checklist, `CHANGELOG.md` conventions, the 72-hour hotfix checklist, save compatibility and rollback, the content-patch checklist for P8-06, balance micro-patches, agent vs owner), `CHANGELOG.md` (0.7.0-beta), links in `docs/README.md` and AGENTS §6. Known gap noted in doc 14 §5.1: an older build loads a newer save without warning (left for P8-02).
 
 ### P8-04 · M · Store and press material
 - Status: `todo` · Depends: P7-01, P8-01 · Spec: `08`
@@ -1242,9 +1243,10 @@ Broken down 2026-12-19 (same mandate). Doc 06 §5: a stable day-1 patch, a hotfi
 - Done when: [ ] 8 store screenshots; [ ] capsule art; [ ] texts; [ ] press kit
 
 ### P8-05 · S · Community and feedback triage
-- Status: `todo` · Depends: P8-02 · Spec: `06` §5
+- Status: `review` (Claude Code, `betomm/blissful-dijkstra-f06pdx`, 2026-12-19: the owner creates the labels on GitHub and confirms the public issues URL; the in-game link is P8-02's button) · Depends: P8-02 · Spec: `06` §5
 - GitHub issue templates (bug with report zip, feedback, balance), labels, a triage doc (severity levels, the 72-hour rule for critical), an in-game link from "Reportar problema".
-- Done when: [ ] templates; [ ] triage doc
+- Done when: [x] templates; [x] triage doc
+- Built (2026-12-19): `.github/ISSUE_TEMPLATE/` (`bug_report.yml` with the report zip, version, OS, steps and consent to use the save as a fixture; `balance.yml`; `feedback.yml`; `config.yml` with blank issues off), `docs/15-feedback-triage.md` (S1–S4 with this game's examples, labels, weekly routine, balance feedback → `docs/playtests/YYYY-MM-DD-community.md`, issue → plan task). The in-game link's URL placeholder (`https://github.com/betexcr/darkest-tico/issues/new/choose`) is documented in doc 15 §0 for P8-02.
 
 ### P8-06 · M · Live-ops content framework
 - Status: `todo` · Depends: P7-07 · Spec: `06` §5

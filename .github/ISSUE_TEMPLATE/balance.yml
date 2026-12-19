@@ -1,0 +1,67 @@
+name: Balance
+description: Algo está muy difícil, muy fácil, muy caro o muy barato.
+title: "[Balance] "
+labels: ["balance", "needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Cada comentario de balance se junta con los de otros jugadores y con las pruebas del juego antes de cambiar números. Entre más detalle, mejor.
+  - type: input
+    id: version
+    attributes:
+      label: Versión del juego
+      placeholder: 0.7.0-beta
+    validations:
+      required: true
+  - type: dropdown
+    id: topic
+    attributes:
+      label: ¿Sobre qué?
+      options:
+        - Una clase o habilidad
+        - Un enemigo o jefe
+        - Una región
+        - Plata, precios o mejoras de la hacienda
+        - Estrés, Quebrantos o Al Borde
+        - Luz, hambre o campamento
+        - Objetos o botín
+        - Otro
+    validations:
+      required: true
+  - type: dropdown
+    id: difficulty
+    attributes:
+      label: Dificultad
+      options:
+        - Aprendiz
+        - Veterano
+        - Campeón
+        - No aplica
+    validations:
+      required: true
+  - type: dropdown
+    id: direction
+    attributes:
+      label: Se siente…
+      options:
+        - Muy difícil o muy caro
+        - Muy fácil o muy barato
+        - Injusto o al azar
+        - Aburrido o muy largo
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Contanos
+      description: Qué pasó, cuántas veces, con qué grupo (clases y posiciones) y qué semana de la campaña.
+    validations:
+      required: true
+  - type: textarea
+    id: zip
+    attributes:
+      label: Zip del reporte (opcional)
+      description: El `.zip` de *Ajustes → Reportar problema* trae la telemetría local, que nos ayuda a ver los números.
+    validations:
+      required: false

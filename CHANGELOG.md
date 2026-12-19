@@ -1,0 +1,69 @@
+# Changelog
+
+Every released version of Darkest Tico, newest first. **Para jugadores** is for players, in Costa Rican Spanish. **Dev notes** are for the team, in English. Versions follow semver; the save version is separate. Rules: [docs/14-release-process.md](docs/14-release-process.md) §1 and §3.
+
+Add your lines under `## [Sin publicar]` in the same commit as the change.
+
+## [Sin publicar]
+
+## [0.7.0-beta] — 2026-12-19
+
+Primera Beta. La campaña se puede jugar de principio a fin, pero todavía hay contenido en revisión, dibujos pendientes y números por ajustar.
+
+### Para jugadores
+- **Nuevo: pantalla de título.** Trae *Continuar*, *Nueva campaña*, *Ajustes* y *Créditos*, con la versión en una esquina. En *Ajustes* están el volumen, la pantalla completa, la velocidad de las peleas, el tamaño del texto y la sacudida de pantalla.
+- **Nuevo: Glosario.** Con el botón "?" o la tecla F1, en la hacienda, el mapa y las peleas. Explica estados, elementos, Luz, hambre, estrés y edificios.
+- **La hacienda:**
+  - En la Terminal de Buses contratás gratis; el límite son las camas: 16 al inicio, hasta 40.
+  - La Pulpería vende provisiones.
+  - El Taller de Herrería y Carretas vende las armas y armaduras de la semana, y afila y refuerza tu equipo.
+  - La Feria Nocturna vende accesorios. A veces trae una baratija maldita.
+  - En la Casa Comunal se suben rangos y se aprenden habilidades: 7 por clase, y cada héroe lleva 4.
+  - La Iglesia, la Cantina y el EBAIS curan el estrés y las heridas.
+  - Los edificios se mejoran con Reliquias del Abuelo, Fragmentos Infernales y plata.
+  - Hay eventos del pueblo y el Modo Pura Vida.
+- **16 clases ticas**, cada una en versión de hombre y de mujer. 8 están abiertas desde el inicio y las otras se ganan avanzando. A las nuevas todavía les faltan algunos dibujos.
+- **6 regiones:** los Sótanos de la Hacienda, el Bosque Nuboso Maldito, los Cañaverales Profanados, el Pueblo Fantasma de Cartago Viejo, las Ruinas Volcánicas y el Portón del Pacto, con el arco final y sus finales.
+  - Tres dificultades: Aprendiz, Veterano y Campeón. Los jefes tienen versiones más duras en Veterano y Campeón.
+  - Tres jefes errantes: el Cadejo, el Monje del Filo y el Recolector de Diezmos.
+- **Expediciones:**
+  - La Luz tiene 5 niveles: entre más oscuro, más peligro y más botín.
+  - El grupo come gallo pinto cada pocos pasos.
+  - Hay campamento, más de 120 trampas y curiosidades, y botín propio de cada enemigo.
+- **Peleas:**
+  - Posiciones del 1 al 4, Guardia y retirada.
+  - 21 estados con nombre tico y 8 elementos.
+  - Estrés, Quebrantos y Virtudes. Al Borde y el Golpe de gracia.
+  - Si la pelea se alarga, el estrés sube.
+- **Historia:** la carta del abuelo, un recuerdo por cada jefe y la llave del Portón.
+- **Sonido:** hay efectos. **Todavía no hay música ni voces.**
+- **Partidas:** el juego guarda con una copia de respaldo. Si la partida se daña, carga la copia.
+
+### Dev notes
+- Engine Godot 4.7, GDScript. **Save version 22.** Fixtures v3–v21 (v14 never released) load in `tests/test_save_migration.gd`. The next bump (P7-02 hints) must add `tests/fixtures/save_v22.json` first.
+- Content in data:
+  - 16 classes (8 open, unlocks P6-24);
+  - 64 enemies across 5 families;
+  - 153 items;
+  - 37 quirks;
+  - 121 dungeon events (87 curios, 34 traps) and 63 town events;
+  - 21 statuses and 8 elements.
+- New in this version:
+  - P7-01: title screen, the `Settings` autoload (`user://settings.cfg`) and `application/config/version`.
+  - P7-03: Glosario (`data/glossary.json`, `scripts/ui/glossary_card.gd`).
+  - P8-03 / P8-05: `docs/14-release-process.md`, `docs/15-feedback-triage.md`, this file and the GitHub issue forms.
+- Still `review` (needs an owner look or playtest):
+  - P6-01, P6-04, P6-05;
+  - the region art and balance tasks P6-10b/c to P6-13b/c;
+  - P6-14, P6-20, P6-24;
+  - P6-40, P6-41, P6-42 (story and endings);
+  - P6-50 (meta progression);
+  - P7-01, P7-03.
+- Still in progress: the sprites of the newer classes (P6-21, P6-22, P6-23) and the face pass (P6-25).
+- Not started:
+  - the whole-campaign bot, balance pass #1 and the soak (P6-51–53);
+  - the tutorial hints (P7-02) and the rest of P7;
+  - export builds (P8-01) and report zips (P8-02).
+- Music (P4-04b) and voices (P4-04c) are the owner's.
+- Telemetry stays local (`user://telemetry.jsonl`). Nothing is sent anywhere.
+- No exported build exists yet (P8-01). This version is the repo state at the tag, run from the Godot editor.

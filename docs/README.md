@@ -16,7 +16,9 @@ Index of design documents implementing the Tico Gothic Roguelike plan. Do not ed
 | [10-implementation-notes.md](10-implementation-notes.md) | Runtime tuning (luz / low-light stress) |
 | [11-stable-diffusion-pipeline.md](11-stable-diffusion-pipeline.md) | Local SD workflow, folders, prompts, `tools/sd_export.py` |
 | [13-architecture.md](13-architecture.md) | Code layers, save system, encounter flow, status engine, data file schemas |
+| [14-release-process.md](14-release-process.md) | Versions, changelog, release candidate, 72-hour hotfix, save compatibility, rollback, content patches |
+| [15-feedback-triage.md](15-feedback-triage.md) | Player reports, issue forms, severity S1–S4, labels, weekly triage, reports → plan tasks |
 | [12-phase-plan.md](12-phase-plan.md) | **Working backlog**: agent-sized tasks per phase, status, acceptance |
 | [HANDOFF.md](HANDOFF.md) | **Handoff log**: newest entry = current state + next step |
 
-Read order: `01` → `02` → `03` → `04` → `05` → `06`; use `07`–`09` for content and playtesting; `10`–`11` and `13` for implementation and art. Agents: start with [../AGENTS.md](../AGENTS.md) → [HANDOFF.md](HANDOFF.md) → [12-phase-plan.md](12-phase-plan.md).
+Read order: `01` → `02` → `03` → `04` → `05` → `06`; use `07`–`09` for content and playtesting; `10`–`11` and `13` for implementation and art; `14`–`15` for releases and player feedback. Agents: start with [../AGENTS.md](../AGENTS.md) → [HANDOFF.md](HANDOFF.md) → [12-phase-plan.md](12-phase-plan.md).

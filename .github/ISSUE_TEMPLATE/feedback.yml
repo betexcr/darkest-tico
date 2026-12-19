@@ -1,0 +1,34 @@
+name: Comentarios e ideas
+description: Lo que le gusta, lo que no, e ideas para el juego.
+title: "[Comentario] "
+labels: ["feedback", "needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ¡Pura vida por escribir! Leemos todo, aunque no todo llegue al juego.
+  - type: input
+    id: version
+    attributes:
+      label: Versión del juego
+      placeholder: 0.7.0-beta
+    validations:
+      required: false
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Tipo
+      options:
+        - Me gustó
+        - No me gustó
+        - Idea nueva
+        - Algo se entiende mal (textos, tutoriales, menús)
+        - Un texto me pareció ofensivo o fuera de tono
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Contanos
+    validations:
+      required: true

@@ -1,0 +1,74 @@
+name: Reportar un problema
+description: El juego se cayó, se perdió la partida, una pelea no termina o algo no funciona.
+title: "[Bug] "
+labels: ["bug", "needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ¡Gracias por avisar! Con estos datos lo podemos reproducir más rápido.
+
+        **El zip del reporte:** en el juego, *Ajustes → Reportar problema* (o la tarjeta que sale después de un cierre inesperado) guarda un `.zip` con tu partida, la copia de respaldo, la telemetría local, el último log, la versión y el sistema. No se manda nada solo: vos lo adjuntás aquí.
+  - type: input
+    id: version
+    attributes:
+      label: Versión del juego
+      description: Sale en la esquina de la pantalla de título (por ejemplo 0.7.0-beta).
+      placeholder: 0.7.0-beta
+    validations:
+      required: true
+  - type: dropdown
+    id: os
+    attributes:
+      label: Sistema operativo
+      options:
+        - Windows
+        - Linux
+        - macOS
+        - Otro
+    validations:
+      required: true
+  - type: dropdown
+    id: severity
+    attributes:
+      label: ¿Qué tan grave es?
+      description: Lo revisamos nosotros también; es solo para ordenar.
+      options:
+        - Perdí la partida o el juego se cae
+        - Una pelea o pantalla se queda pegada
+        - Algo funciona mal pero puedo seguir jugando
+        - Un detalle (texto, dibujo, sonido)
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: ¿Qué pasó?
+      description: Lo que viste y lo que esperabas que pasara.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Pasos para que pase de nuevo
+      description: Dónde estabas (hacienda, mapa, pelea), con qué héroes, en qué región y dificultad, y qué hiciste justo antes.
+      placeholder: |
+        1. Entré a los Cañaverales en Veterano...
+        2. En la segunda pelea usé...
+        3. El juego...
+    validations:
+      required: true
+  - type: textarea
+    id: zip
+    attributes:
+      label: Zip del reporte
+      description: Arrastrá aquí el `.zip` de *Reportar problema*. Si no lo tenés, una captura de pantalla también sirve.
+    validations:
+      required: false
+  - type: checkboxes
+    id: consent
+    attributes:
+      label: Permiso
+      options:
+        - label: Pueden usar mi partida guardada como prueba dentro del proyecto (solo trae nombres de héroes y datos del juego).
+          required: false

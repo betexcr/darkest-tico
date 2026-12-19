@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Notas de versión
+    url: https://github.com/betexcr/darkest-tico/blob/main/CHANGELOG.md
+    about: Qué cambió en cada versión del juego.
