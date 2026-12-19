@@ -2,6 +2,8 @@
   "region_id": "porton",
   "name": "El Portón del Pacto",
   "boss_name": "El Pacto del Abuelo",
+  "background": "res://assets/ui_bg/porton_bg.png",
+  "combat_background": "res://assets/ui_bg/porton_combat_bg.png",
   "initial_light": 85,
   "provisions": {
     "short": {

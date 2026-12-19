@@ -1,0 +1,15 @@
+{
+  "id": "bg_porton_combat",
+  "prompt": "dark fantasy painting, vast underground chamber before a colossal iron gate, cracked stone floor, old desks and archive shelves, ember glow, environment, no people, dark gothic oil painting, folk horror, ember glow, deep black shadows, muted colors, painterly brushstrokes, game art",
+  "negative_prompt": "candle, candles, signature, text, watermark, frame, border, person, photograph, portrait photography, white background, sketch, pen drawing, lineart, signature, watermark, text, logo, photo, photorealistic, 3d render, anime, cartoon, blurry, lowres, deformed face, extra limbs, extra fingers, frame, border",
+  "seed": 4211,
+  "steps": 25,
+  "cfg_scale": 7.0,
+  "sampler": "DPM++ 2M Karras",
+  "resolution": "904x512",
+  "output_resolution": "1280x720",
+  "post": null,
+  "model": "Lykon/dreamshaper-8",
+  "generator": "tools/sd_local.py (diffusers)",
+  "timestamp": "2026-12-19T15:26:59+00:00"
+}
