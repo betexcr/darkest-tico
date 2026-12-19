@@ -17,6 +17,18 @@ Newest entry first. Every agent session ends by adding an entry here (rules: [..
 
 ---
 
+## 2026-12-19 (89) — P7-06: performance and memory budget
+- **Agent / branch:** Claude Code (cloud; task agent under the orchestrating session) / `betomm/blissful-dijkstra-f06pdx`
+- **Status after session:** P7-06 review (look at the lossy-compressed art in a real window).
+- **Changed:** `tools/perf_probe.gd` (real title → town → map → 4-vs-4 fight flow, N expeditions in a row, leak growth, late-campaign save, import-setting check; exits 1 over budget); `data/perf_budget.json` (budgets + per-folder texture import rules); `tests/test_perf_budget.gd` (~25 s); `tools/texture_import.py` (`.import` files are git-ignored, so it writes the rules into them; `tools/build.sh` runs it); leak fixes: `GameState._tex_cache` no longer pins imported textures, the hub's unused `Ground` node is freed; doc 13 §7, doc 10 Builds, `docs/playtests/2026-12-19-perf.md`, `docs/playtests/2026-12-19-texture-audit.md`, CHANGELOG.
+- **Results:** town texture memory flat at 33 MB over 10 expeditions (was 66 → 145 MB); orphan nodes 21 → 0; `.pck` 115 → 35 MB; late-campaign save 113 KB, ~10 ms save / ~25 ms load.
+- **Verified:** validator 0 errors; full suite 41/42 (the failure was the new test's own label containing "SCRIPT ERROR", renamed and rerun alone); probe headless and under xvfb; Linux build + smoke.
+- **Not verified / risks:** a real GPU; the Windows build. **After a pull, run `python3 tools/texture_import.py` then `godot --import`**, or the editor keeps the old import settings.
+- **Decided for the owner:** lossy WebP 0.85 for opaque art (enemies, portraits, events, backgrounds); sprites capped at 512 px; budgets in data.
+- **Next step:** see the newest entry above this one.
+
+---
+
 ## 2026-12-19 (88) — P7-05a: UI strings through tr()
 - **Agent / branch:** Claude Code (cloud; task agent under the orchestrating session) / `betomm/blissful-dijkstra-f06pdx`
 - **Status after session:** P7-05a review; P7-05 in-progress (P7-05b todo).
