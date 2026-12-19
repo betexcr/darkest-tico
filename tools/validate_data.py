@@ -157,6 +157,9 @@ def main() -> int:
     for k in prog.get("resolve", {}).get("resist_per_level", {}):
         if k not in {c["id"] for c in statuses_raw.get("resist_categories", [])}:
             errors.append(f"progression.json: resist_per_level unknown category '{k}'")
+    for k, v in prog.get("region_scaling", {}).items():
+        if k not in ("enemy_hp", "enemy_dmg", "enemy_stress", "enemy_accuracy", "enemy_resist", "reward", "xp") or not isinstance(v, (int, float)) or isinstance(v, bool) or v < 0:
+            errors.append(f"progression.json: region_scaling '{k}' must be a known key with a number >= 0 (P6-52)")
     for d in prog.get("difficulties", []):
         if not (0 <= d.get("min_level", -1) <= d.get("level", -1) <= d.get("max_level", -1) <= 6):
             errors.append(f"progression.json: difficulty '{d.get('id')}' needs 0 <= min_level <= level <= max_level <= 6")

@@ -201,6 +201,8 @@ func _run() -> void:
 	var bosque: Dictionary = rs.expedition("aprendiz", 1)
 	_check(int(bosque["level"]) == 2 and int(bosque["min_level"]) == 1 and int(bosque["max_level"]) == 3, "Aprendiz in a level-1 region: level 2, heroes 1-3")
 	_check(float(bosque["enemy_hp"]) > float(rs.expedition("aprendiz", 0)["enemy_hp"]) and int(bosque["xp"]) == 5, "level-1 region: tougher enemies, +1 XP")
+	_check(float(rs.expedition("aprendiz", 3)["enemy_stress"]) > float(bosque["enemy_stress"]) and float(bosque["enemy_stress"]) > float(rs.expedition("aprendiz", 0)["enemy_stress"]),
+		"P6-52: enemy stress grows with the region level too")
 	_check(int(rs.expedition("campeon", 1)["max_level"]) == 6, "levels cap at 6")
 	var ruinas_v: Dictionary = rs.expedition("veterano", 3)
 	_check(int(ruinas_v["min_level"]) == 5 and int(ruinas_v["level"]) == 6, "P6-52: Veterano in a level-3 region asks for level 5 (min_level_cap), shown as level 6")

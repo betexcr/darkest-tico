@@ -98,7 +98,7 @@ static func difficulty(id: String) -> Dictionary:
 ## The picked difficulty applied to a region (region_level from the region JSON, doc 05 §4).
 ## Same keys as a difficulty, plus "region_level"; level, min_level and max_level move up by
 ## the region level (capped at MAX_LEVEL; min_level also at the difficulty's min_level_cap) and
-## enemies, pay and XP grow per region level.
+## enemies (PV, damage, stress), pay and XP grow per region level.
 static func expedition(diff_id: String, region_level: int) -> Dictionary:
 	var d: Dictionary = difficulty(diff_id).duplicate()
 	var rl: int = maxi(region_level, 0)
@@ -114,6 +114,7 @@ static func expedition(diff_id: String, region_level: int) -> Dictionary:
 		d["max_level"] = mini(int(d["max_level"]) + int(BalanceScript.req(cfg(), "radiant_extra_levels", "progression.json")), MAX_LEVEL)
 	d["enemy_hp"] = float(d.get("enemy_hp", 1.0)) * (1.0 + float(rs.get("enemy_hp", 0.0)) * rl)
 	d["enemy_dmg"] = float(d.get("enemy_dmg", 1.0)) * (1.0 + float(rs.get("enemy_dmg", 0.0)) * rl)
+	d["enemy_stress"] = float(d.get("enemy_stress", 1.0)) * (1.0 + float(rs.get("enemy_stress", 0.0)) * rl)
 	d["enemy_accuracy"] = int(d.get("enemy_accuracy", 0)) + int(rs.get("enemy_accuracy", 0)) * rl
 	d["enemy_resist"] = int(d.get("enemy_resist", 0)) + int(rs.get("enemy_resist", 0)) * rl
 	d["reward"] = float(d.get("reward", 1.0)) * (1.0 + float(rs.get("reward", 0.0)) * rl)

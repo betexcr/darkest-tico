@@ -38,7 +38,7 @@ func _run() -> void:
 		gs.complete_mission()
 		got.append(gs.fragmentos)
 		gs.end_mission_abandon()
-	_check(got == [0, 1, 2], "beating the boss gives 0 / 1 / 2 Fragmentos on Aprendiz / Veterano / Campeón (%s)" % str(got))
+	_check(got == [0, 2, 3], "beating the boss gives 0 / 2 / 3 Fragmentos on Aprendiz / Veterano / Campeón (P6-52; %s)" % str(got))
 	gs.fragmentos = 0
 	gs.selected_difficulty_id = "veterano"
 	gs.start_mission("res://data/regions/sotanos.json")

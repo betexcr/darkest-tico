@@ -481,8 +481,8 @@
         3,
         4
       ],
-      "heal_min": 6,
-      "heal_max": 9,
+      "heal_min": 8,
+      "heal_max": 12,
       "description": "Atención de emergencia: cura mucho al aliado elegido."
     },
     {
@@ -515,7 +515,7 @@
       ],
       "heal_min": 4,
       "heal_max": 6,
-      "stress_relief": 4,
+      "stress_relief": 8,
       "description": "Devuelve a la vida al que está Al Borde: cura y le quita el susto. Le quita lo atarantado y el susto.",
       "cure": [
         "aturdido",
@@ -928,7 +928,7 @@
       ],
       "heal_min": 1,
       "heal_max": 3,
-      "stress_relief": 1,
+      "stress_relief": 3,
       "description": "Sobrecitos de suero para todos: cura un poco a toda la cuadrilla."
     },
     {

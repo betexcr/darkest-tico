@@ -519,7 +519,7 @@ msgstr ""
 msgid "%+d para desarmar trampas"
 msgstr ""
 
-#: scripts/expedition/ending_screen.gd:89
+#: scripts/expedition/ending_screen.gd:96
 #, c-format
 msgid "%+d ₡ para la hacienda"
 msgstr ""
@@ -1277,7 +1277,7 @@ msgstr ""
 msgid "%s · rango %d/%d"
 msgstr ""
 
-#: scripts/ui/settings_card.gd:194
+#: scripts/ui/settings_card.gd:197
 #, c-format
 msgid "%s — %s (%s, OpenGameArt)"
 msgstr ""
@@ -2020,7 +2020,7 @@ msgstr ""
 msgid "Arrástralo a un héroe para equiparlo"
 msgstr ""
 
-#: scripts/ui/settings_card.gd:168
+#: scripts/ui/settings_card.gd:171
 msgid "Arte"
 msgstr ""
 
@@ -2081,7 +2081,7 @@ msgstr ""
 msgid "Avanzar arriba"
 msgstr ""
 
-#: scripts/ui/settings_card.gd:76
+#: scripts/ui/settings_card.gd:79
 msgid "Ayuda"
 msgstr "Help"
 
@@ -2243,7 +2243,7 @@ msgstr ""
 msgid "Caído."
 msgstr ""
 
-#: scripts/expedition/ending_screen.gd:140
+#: scripts/expedition/ending_screen.gd:159
 #, c-format
 msgid "Caídos: %d"
 msgstr ""
@@ -2363,7 +2363,7 @@ msgid ""
 "Los Fragmentos Infernales salen de los jefes vencidos en Veterano (1) y Campeón (2) y del mini-jefe errante cazado. Pagan el último rango del Taller, el último nivel de varias mejoras y el equipo infernal de la Fragua Infernal y el Puesto de Medianoche."
 msgstr ""
 
-#: scripts/ui/settings_card.gd:62
+#: scripts/ui/settings_card.gd:65
 msgid "Combate"
 msgstr "Combat"
 
@@ -2435,13 +2435,13 @@ msgstr ""
 msgid "Consejo"
 msgstr ""
 
-#: scripts/ui/settings_card.gd:78
+#: scripts/ui/settings_card.gd:81
 msgid ""
 "Consejos\n"
 "Tarjetas de ayuda la primera vez que aparece algo nuevo (el pueblo, el mapa, la primera pelea…)."
 msgstr ""
 
-#: scripts/ui/settings_card.gd:89
+#: scripts/ui/settings_card.gd:92
 msgid "Consejos reiniciados"
 msgstr ""
 
@@ -2582,7 +2582,7 @@ msgstr ""
 msgid "DARKEST TICO"
 msgstr ""
 
-#: scripts/ui/settings_card.gd:164
+#: scripts/ui/settings_card.gd:167
 msgid "Darkest Tico"
 msgstr ""
 
@@ -2825,7 +2825,7 @@ msgstr ""
 msgid "Efecto: %s"
 msgstr ""
 
-#: scripts/expedition/ending_screen.gd:95
+#: scripts/expedition/ending_screen.gd:102
 #, c-format
 msgid "Efecto: %s."
 msgstr ""
@@ -2840,7 +2840,7 @@ msgid ""
 "Volumen de los golpes, los pasos y los sonidos de los menús."
 msgstr ""
 
-#: scripts/ui/settings_card.gd:173
+#: scripts/ui/settings_card.gd:176
 msgid "Efectos de sonido de paquetes CC0 (dominio público) de OpenGameArt."
 msgstr ""
 
@@ -2852,7 +2852,7 @@ msgstr ""
 msgid "El ataque básico del oficio siempre va primero."
 msgstr ""
 
-#: scripts/expedition/ending_screen.gd:64
+#: scripts/expedition/ending_screen.gd:71
 msgid "El contrato"
 msgstr ""
 
@@ -3466,7 +3466,7 @@ msgid ""
 "Las reglas, los estados, los elementos, la Luz y los edificios, explicados."
 msgstr ""
 
-#: scripts/ui/settings_card.gd:175
+#: scripts/ui/settings_card.gd:178
 msgid "Godot Engine 4.7 (licencia MIT), godotengine.org."
 msgstr ""
 
@@ -3529,7 +3529,7 @@ msgstr ""
 msgid "Hecho"
 msgstr ""
 
-#: scripts/ui/settings_card.gd:176
+#: scripts/ui/settings_card.gd:179
 msgid "Herramientas"
 msgstr ""
 
@@ -3563,7 +3563,7 @@ msgstr ""
 msgid "Héroes de resolución %d–%d. Sobrevivientes ganan %d XP de resolución. Enemigos x%.2f PV, x%.2f daño, x%.2f estrés; paga x%.2f."
 msgstr ""
 
-#: scripts/expedition/ending_screen.gd:139
+#: scripts/expedition/ending_screen.gd:158
 #, c-format
 msgid "Héroes en la hacienda: %d"
 msgstr ""
@@ -3587,11 +3587,11 @@ msgstr ""
 msgid "Héroes que se quedaron: salen del quebranto"
 msgstr ""
 
-#: scripts/ui/settings_card.gd:139
+#: scripts/ui/settings_card.gd:142
 msgid "Idioma"
 msgstr "Language"
 
-#: scripts/ui/settings_card.gd:151
+#: scripts/ui/settings_card.gd:154
 msgid ""
 "Idioma\n"
 "El idioma de los textos del juego. Lo que ya está abierto cambia al volver a abrirlo."
@@ -3599,7 +3599,7 @@ msgstr ""
 "Language\n"
 "The language of the game's text. What is already open changes when it is opened again."
 
-#: scripts/ui/settings_card.gd:152
+#: scripts/ui/settings_card.gd:155
 msgid ""
 "Idioma\n"
 "Por ahora el juego está solo en español."
@@ -3623,7 +3623,7 @@ msgstr ""
 msgid "ignora la guardia"
 msgstr ""
 
-#: scripts/ui/settings_card.gd:169
+#: scripts/ui/settings_card.gd:172
 msgid "Ilustraciones, retratos, poses y el pueblo generados en una computadora local con Stable Diffusion 1.5 (modelo DreamShaper 8, de Lykon), ControlNet e IP-Adapter, con las herramientas del proyecto (tools/)."
 msgstr ""
 
@@ -3794,7 +3794,7 @@ msgstr ""
 msgid "La hacienda del abuelo, los espantos de los cuentos y una deuda que no se paga sola."
 msgstr "Grandfather's hacienda, the ghosts of the old stories and a debt that won't pay itself."
 
-#: scripts/expedition/ending_screen.gd:92
+#: scripts/expedition/ending_screen.gd:99
 #, c-format
 msgid "la hacienda gana un %d%% de colones"
 msgstr ""
@@ -3808,16 +3808,16 @@ msgstr ""
 msgid "La hacienda no tiene más camas (máximo %d héroes)."
 msgstr ""
 
-#: scripts/expedition/ending_screen.gd:91
+#: scripts/expedition/ending_screen.gd:98
 #, c-format
 msgid "la hacienda pierde el %d%% de sus colones"
 msgstr ""
 
-#: scripts/expedition/ending_screen.gd:124
+#: scripts/expedition/ending_screen.gd:131
 msgid "La hacienda sigue: puede seguir jugando con su cuadrilla."
 msgstr ""
 
-#: scripts/expedition/ending_screen.gd:95
+#: scripts/expedition/ending_screen.gd:102
 msgid "La historia termina aquí."
 msgstr ""
 
@@ -4166,11 +4166,11 @@ msgstr ""
 msgid "Modo vender: clic en una pieza de equipo de la alforja para venderla a la mitad del precio."
 msgstr ""
 
-#: scripts/ui/settings_card.gd:77
+#: scripts/ui/settings_card.gd:80
 msgid "Mostrar consejos"
 msgstr "Show hints"
 
-#: scripts/ui/settings_card.gd:175
+#: scripts/ui/settings_card.gd:178
 msgid "Motor"
 msgstr ""
 
@@ -4500,15 +4500,15 @@ msgstr ""
 msgid "Paga: ×%s"
 msgstr ""
 
-#: scripts/ui/settings_card.gd:51
+#: scripts/ui/settings_card.gd:54
 msgid "Pantalla"
 msgstr "Display"
 
-#: scripts/ui/settings_card.gd:53
+#: scripts/ui/settings_card.gd:56
 msgid "Pantalla completa"
 msgstr "Fullscreen"
 
-#: scripts/ui/settings_card.gd:54
+#: scripts/ui/settings_card.gd:57
 msgid ""
 "Pantalla completa\n"
 "El juego ocupa toda la pantalla; si no, va en una ventana."
@@ -4691,11 +4691,11 @@ msgstr ""
 msgid "Probabilidad de golpe crítico; cada crítico le quita estrés a la cuadrilla."
 msgstr ""
 
-#: scripts/ui/settings_card.gd:95
+#: scripts/ui/settings_card.gd:98
 msgid "Problemas"
 msgstr "Problems"
 
-#: scripts/ui/settings_card.gd:176
+#: scripts/ui/settings_card.gd:179
 msgid "Programado con ayuda de Claude Code (Anthropic)."
 msgstr ""
 
@@ -4967,11 +4967,11 @@ msgstr ""
 msgid "Recompensa del encargo"
 msgstr ""
 
-#: scripts/ui/settings_card.gd:68
+#: scripts/ui/settings_card.gd:71
 msgid "Reducir movimiento"
 msgstr ""
 
-#: scripts/ui/settings_card.gd:69
+#: scripts/ui/settings_card.gd:72
 msgid ""
 "Reducir movimiento\n"
 "Sin sacudidas ni respiración de los personajes; los destellos y los movimientos de la pelea son más cortos."
@@ -5004,7 +5004,7 @@ msgstr ""
 msgid "Regalo: una pieza de %s"
 msgstr ""
 
-#: scripts/expedition/ending_screen.gd:138
+#: scripts/expedition/ending_screen.gd:157
 #, c-format
 msgid "Regiones limpiadas: %d"
 msgstr ""
@@ -5023,11 +5023,11 @@ msgstr ""
 msgid "Reiniciar"
 msgstr ""
 
-#: scripts/ui/settings_card.gd:82
+#: scripts/ui/settings_card.gd:85
 msgid "Reiniciar consejos"
 msgstr "Reset hints"
 
-#: scripts/ui/settings_card.gd:83
+#: scripts/ui/settings_card.gd:86
 msgid ""
 "Reiniciar consejos\n"
 "Las tarjetas de ayuda vuelven a salir, una vez cada una, como en la primera semana."
@@ -5065,11 +5065,11 @@ msgstr ""
 msgid "Repelieron la emboscada.%s"
 msgstr ""
 
-#: scripts/ui/report_card.gd:52 scripts/ui/settings_card.gd:98
+#: scripts/ui/report_card.gd:52 scripts/ui/settings_card.gd:101
 msgid "Reportar problema"
 msgstr "Report a problem"
 
-#: scripts/ui/settings_card.gd:99
+#: scripts/ui/settings_card.gd:102
 msgid ""
 "Reportar problema\n"
 "Guarda un .zip con la partida, el registro del juego y la versión, para adjuntarlo en la página de reportes. No se envía nada solo."
@@ -5175,13 +5175,13 @@ msgstr ""
 msgid "Sacar a la cuadrilla de la pelea: %d%% de salir (si falla, se pierde el turno). Todos ganan %d de estrés y vuelven a la sala anterior; los enemigos se quedan esperando.%s"
 msgstr ""
 
-#: scripts/ui/settings_card.gd:66
+#: scripts/ui/settings_card.gd:69
 msgid ""
 "Sacudida\n"
 "El personaje golpeado tiembla. Apáguelo si le marea."
 msgstr ""
 
-#: scripts/ui/settings_card.gd:65
+#: scripts/ui/settings_card.gd:68
 msgid "Sacudir al recibir golpes"
 msgstr "Shake on hits"
 
@@ -5248,7 +5248,7 @@ msgstr ""
 msgid "Se abre una región nueva: %s."
 msgstr ""
 
-#: scripts/expedition/ending_screen.gd:94
+#: scripts/expedition/ending_screen.gd:101
 msgid "se acaban las mutaciones en todas las regiones"
 msgstr ""
 
@@ -5382,7 +5382,7 @@ msgstr ""
 msgid "Semana: 1"
 msgstr ""
 
-#: scripts/expedition/ending_screen.gd:137
+#: scripts/expedition/ending_screen.gd:156
 #, c-format
 msgid "Semanas: %d"
 msgstr ""
@@ -5478,7 +5478,7 @@ msgstr ""
 msgid "Soltar (gratis)"
 msgstr ""
 
-#: scripts/ui/settings_card.gd:44 scripts/ui/settings_card.gd:174 scripts/ui/volume_button.gd:44
+#: scripts/ui/settings_card.gd:47 scripts/ui/settings_card.gd:177 scripts/ui/volume_button.gd:44
 msgid "Sonido"
 msgstr "Sound"
 
@@ -5543,11 +5543,11 @@ msgstr ""
 msgid "Taller (vender)"
 msgstr ""
 
-#: scripts/ui/settings_card.gd:55
+#: scripts/ui/settings_card.gd:58
 msgid "Tamaño del texto"
 msgstr "Text size"
 
-#: scripts/ui/settings_card.gd:56
+#: scripts/ui/settings_card.gd:59
 msgid ""
 "Tamaño del texto\n"
 "Letra más grande o más pequeña en los menús y las tarjetas. Lo que ya está abierto cambia al volver a abrirlo."
@@ -5693,7 +5693,7 @@ msgstr ""
 msgid "Un respiro corto. -%d estrés."
 msgstr ""
 
-#: scripts/ui/settings_card.gd:165
+#: scripts/ui/settings_card.gd:168
 msgid "Un roguelike de horror gótico tico: la hacienda del abuelo, los espantos de los cuentos y una deuda que no se paga sola."
 msgstr ""
 
@@ -5754,7 +5754,7 @@ msgstr ""
 msgid "Vel %d"
 msgstr ""
 
-#: scripts/autoload/game_state.gd:1363 scripts/hacienda/hacienda_hub.gd:1373 scripts/ui/settings_card.gd:63
+#: scripts/autoload/game_state.gd:1363 scripts/hacienda/hacienda_hub.gd:1373 scripts/ui/settings_card.gd:66
 msgid "Velocidad"
 msgstr "Speed"
 
@@ -5762,7 +5762,7 @@ msgstr "Speed"
 msgid "velocidad"
 msgstr ""
 
-#: scripts/ui/settings_card.gd:64
+#: scripts/ui/settings_card.gd:67
 msgid ""
 "Velocidad de combate\n"
 "Qué tan rápido van los golpes, las pausas y las animaciones de las peleas."
@@ -5814,7 +5814,7 @@ msgstr ""
 msgid "Ver también"
 msgstr ""
 
-#: scripts/ui/settings_card.gd:166
+#: scripts/ui/settings_card.gd:169
 #, c-format
 msgid "Versión %s"
 msgstr ""
@@ -5875,7 +5875,7 @@ msgid ""
 "A las habilidades. Tecla: Esc"
 msgstr ""
 
-#: scripts/expedition/ending_screen.gd:126 scripts/expedition/expedition_screen.gd:1996 scripts/expedition/victory_screen.gd:139
+#: scripts/expedition/ending_screen.gd:133 scripts/expedition/expedition_screen.gd:1996 scripts/expedition/victory_screen.gd:139
 msgid "Volver a la hacienda"
 msgstr ""
 
@@ -6076,7 +6076,7 @@ msgstr ""
 msgid "¿Nueva campaña?"
 msgstr ""
 
-#: scripts/expedition/ending_screen.gd:67
+#: scripts/expedition/ending_screen.gd:74
 msgid "¿Qué hace con el contrato del abuelo?"
 msgstr ""
 
@@ -10607,6 +10607,11 @@ msgid "La Segua ya no anda sola: su relincho llama a toda la montaña."
 msgstr ""
 
 #: data/enemies.json
+msgctxt "data:enemies:enemies.segua_boss.tiers.campeon.summon:text"
+msgid "relincha y la niebla escupe otro espectro"
+msgstr ""
+
+#: data/enemies.json
 msgctxt "data:enemies:enemies.segua_boss.tiers.campeon.replace_skills.relincho:name"
 msgid "Galope de niebla"
 msgstr ""
@@ -11849,6 +11854,16 @@ msgstr ""
 #: data/enemies.json
 msgctxt "data:enemies:enemies.campanera_sin_rostro.tiers.campeon:text"
 msgid "Ya no toca a misa: toca a muerto, y cada campanada pesa más que la anterior."
+msgstr ""
+
+#: data/enemies.json
+msgctxt "data:enemies:enemies.campanera_sin_rostro.tiers.campeon.summon:text"
+msgid "toca a difuntos y la procesión de ánimas le contesta"
+msgstr ""
+
+#: data/enemies.json
+msgctxt "data:enemies:enemies.campanera_sin_rostro.tiers.campeon.phases.0:text"
+msgid "La campana se raja y suena más fea que nunca: la Campanera toca con rabia."
 msgstr ""
 
 #: data/enemies.json
