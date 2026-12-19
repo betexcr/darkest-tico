@@ -19,10 +19,12 @@ const GlossaryCardScript := preload("res://scripts/ui/glossary_card.gd")
 const LAYER_NAME := "HintLayer"
 ## Over every screen (their own layers stay below 10); dialogs are windows and stay on top.
 const LAYER_INDEX := 20
-const WIDTH := 340.0
+const WIDTH := 360.0
+## (14 + 360 ends left of the expedition's centred event card, 520 wide on a 1280 screen.)
 const MARGIN := 14
-## Distance from the bottom edge: above the hub's bottom bar and the expedition's log panel.
-const BOTTOM_GAP := 196
+## Distance from the top edge: under the hub's banner and the expedition's top bar, over the
+## sky of the town and the empty wall above the fight (the stage's units stand lower).
+const TOP_GAP := 72
 const HOST_META := "hint_host_bound"
 
 static var _layer: CanvasLayer = null
@@ -205,17 +207,12 @@ func _build(h: Dictionary, host: Node) -> Control:
 	ok.pressed.connect(dismiss)
 	row.add_child(ok)
 	col.add_child(row)
-	# Bottom-left corner, growing upward.
-	card.grow_horizontal = Control.GROW_DIRECTION_END
-	card.grow_vertical = Control.GROW_DIRECTION_BEGIN
+	# Top-left corner, growing downward.
 	card.anchor_left = 0.0
 	card.anchor_right = 0.0
-	card.anchor_top = 1.0
-	card.anchor_bottom = 1.0
-	card.offset_left = MARGIN
-	card.offset_right = MARGIN
-	card.offset_top = -BOTTOM_GAP
-	card.offset_bottom = -BOTTOM_GAP
+	card.anchor_top = 0.0
+	card.anchor_bottom = 0.0
+	card.position = Vector2(MARGIN, TOP_GAP)
 	card.modulate.a = 0.0
 	var tw := card.create_tween()
 	tw.tween_property(card, "modulate:a", 1.0, 0.25)
@@ -226,8 +223,7 @@ func _build(h: Dictionary, host: Node) -> Control:
 func _fit(card: Control) -> void:
 	if is_instance_valid(card):
 		card.reset_size()
-		card.offset_bottom = -BOTTOM_GAP
-		card.offset_top = -BOTTOM_GAP - card.get_combined_minimum_size().y
+		card.position = Vector2(MARGIN, TOP_GAP)
 
 
 ## The Glosario dialog needs a node in the screen: the host, or its nearest Control parent.

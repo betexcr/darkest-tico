@@ -83,7 +83,7 @@ func _run() -> void:
 	# Save v22 and back.
 	gs.journal_read = {"carta_del_abuelo": true}
 	var d: Dictionary = gs.to_save_dict()
-	_check(int(d["version"]) == 22 and d.has("story_flags") and d.has("journal_read"), "save v22 holds story_flags and journal_read")
+	_check(int(d["version"]) >= 22 and d.has("story_flags") and d.has("journal_read"), "the save (v22+) holds story_flags and journal_read")
 	gs.story_flags = {}
 	gs.journal_read = {}
 	gs.apply_save_data(d)

@@ -1556,7 +1556,7 @@ def check_glossary(errors: list) -> set:
     def check_text(where: str, text) -> None:
         if not isinstance(text, str):
             errors.append(f"glossary.json: {where} must be text")
-            return set()
+            return
         for m in GLOSSARY_PLACEHOLDER.finditer(text):
             path, pct = m.group(1), m.group(2)
             if path not in BALANCE_KEYS:
