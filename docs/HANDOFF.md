@@ -17,6 +17,30 @@ Newest entry first. Every agent session ends by adding an entry here (rules: [..
 
 ---
 
+## 2026-12-19 (92) — P7-08: QA regression suite
+- **Agent / branch:** Claude Code (orchestrated subagent) / `betomm/blissful-dijkstra-f06pdx`
+- **Status after session:** P7-08 review (the screenshot diff runs against a real release baseline at the next release candidate).
+- **Changed:**
+  - UI smoke tests per screen, which press every button, close the screen and check for orphan nodes: `tests/test_screens_title.gd`, `_hub.gd`, `_expedition.gd`, with the helpers in `tests/screens_lib.gd`.
+  - Seeded tests: `run_tests.gd -- --seed N|random` (`SaveService.seed_from_args`). A failure prints the line that replays it.
+  - `run_tests.gd -- --long` adds a 2-session soak and `perf_probe`.
+  - `tools/screens.gd` writes 28 deterministic screens to `build/screens` (not committed); `tools/screens_diff.py` compares two sets.
+  - `ui_audit` now covers the town-event card and the ending screen.
+  - The flaky `test_upgrades` was a real bug: curio gifts and the roaming bounty could hand out infernal gear. Fixed in `apply_event_outcome`.
+  - The ending screen fits at text size 1.3.
+  - Docs: doc 10 "QA", doc 14 §2 step 4, CHANGELOG.
+- **Verified:**
+  - Validator 0 errors; full suite 47/47 (213 s, seed 1).
+  - The screen tests also pass on seeds 7, 99 and a random seed.
+  - `--long` passes.
+  - `ui_audit`: 68 screens, 2 findings. The Ajustes card is 11 px too tall at text size 1.3; that went back to the P7-10 agent to fix.
+- **Decided for the owner:**
+  - Screenshots stay out of git, in `build/screens`.
+  - `--long` runs `perf_probe --skip-imports`.
+  - The default test seed is 1.
+  - The infernal-gift bug was fixed at its source.
+- **Next step:** at the next release candidate, run doc 14 §2 step 4 (`screens.gd` on the last tag and on the candidate, then `screens_diff.py`), then P7-08 → done.
+
 ## 2026-12-19 (91) — P7-10: accessibility pass
 - **Agent / branch:** Claude Code (orchestrated subagent) / `betomm/blissful-dijkstra-f06pdx`
 - **Status after session:** P7-10 review (the owner plays a fight and the town with the keyboard only and looks at the a11y screenshots).
