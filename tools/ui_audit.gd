@@ -2,8 +2,8 @@ extends SceneTree
 
 ## Tooltip and readability audit (P7-04). Opens every screen and main dialog in turn (title,
 ## Ajustes, Créditos, the town and every building page, the hero sheet, the pause card, the
-## Glosario, the Diario, hover cards, the map, the alforja, a fight with its info panels and
-## items, the victory screen), at text size 1.0 and 1.3, and lists what tools/ui_audit_lib.gd
+## Glosario, the Diario, the town-event card, hover cards, the map, the alforja, a fight with
+## its info panels and items, the victory screen, the ending screen; P7-08), at text size 1.0 and 1.3, and lists what tools/ui_audit_lib.gd
 ## finds: icons / numbers without a tooltip, clipped text, font sizes that ignore "Tamaño del
 ## texto". Writes a Markdown report.
 ##   xvfb-run -a -s "-screen 0 1280x720x24" godot --path . --rendering-driver opengl3 \
@@ -83,6 +83,7 @@ func _run() -> void:
 		await _hub(gs)
 		await _expedition(gs)
 		await _victory(gs)
+		await _ending(gs)
 	st.reset_to_defaults()
 	var report: String = _arg("--report")
 	var bad: int = _found.filter(func(f): return f["kind"] != "ok").size()
@@ -140,6 +141,14 @@ func _hub(gs) -> void:
 	hub._show_journal()
 	await _audit("Diario del abuelo")
 	await _close_windows(hub)
+	# P7-08: the town-event card (one with a lasting effect and one that offers a deal).
+	for ev in gs.TownEventsScript.all().slice(0, 2):
+		gs.active_event_id = str(ev["id"])
+		gs.event_report = PackedStringArray()
+		hub._show_event_card()
+		await _audit("Evento del pueblo · %s" % ev["id"])
+		await _close_windows(hub)
+	gs.active_event_id = ""
 	if hub.has_method("_confirm_provisions"):
 		hub._confirm_provisions()
 		await _audit("Provisiones")
@@ -215,6 +224,31 @@ func _victory(gs) -> void:
 	await _shot("victory_heroes")
 	v.queue_free()
 	await _settle(2)
+
+
+## P7-08: the ending screen (the contract, then the chosen ending), after the Portón's acts.
+func _ending(gs) -> void:
+	var flags: Dictionary = gs.story_flags.duplicate(true)
+	var cleared: Dictionary = gs.regions_cleared.duplicate(true)
+	for r in ["sotanos", "bosque", "pueblo_fantasma", "ruinas_volcanicas"]:
+		gs.record_region_clear(r, "veterano")
+	for k in load("res://scripts/domain/story.gd").acts().size():
+		gs.start_mission("res://data/regions/porton.json")
+		gs.complete_mission()
+		gs.end_mission_abandon()
+	var e = load("res://scripts/expedition/ending_screen.gd").new()
+	root.add_child(e)
+	await _audit("Final · el contrato")
+	await _shot("ending_choice")
+	var open: Array = gs.available_endings().filter(func(x): return bool(x.get("available", false)))
+	if not open.is_empty():
+		e._choose(str(open[0]["id"]))
+		await _audit("Final · el desenlace")
+		await _shot("ending")
+	e.queue_free()
+	await _settle(2)
+	gs.story_flags = flags
+	gs.regions_cleared = cleared
 
 
 # --- Report -----------------------------------------------------------------------------

@@ -20,8 +20,14 @@ const FALLBACK_BG := "res://assets/ui_bg/expedition_bg.png"
 ## Picture of each ending: assets/ui_bg/ending_<id>.png (tools/art_manifest.json `ending_<id>`).
 const ENDING_ART := "res://assets/ui_bg/ending_%s.png"
 
+## The ending's picture never gets shorter than this when the page has to fit (P7-08).
+const PICTURE_MIN_H := 140.0
+## Room kept free above and below the panel.
+const SCREEN_MARGIN := 24.0
+
 var _body: VBoxContainer
 var _picture: TextureRect
+var _panel: PanelContainer
 
 
 func _ready() -> void:
@@ -43,6 +49,7 @@ func _ready() -> void:
 	center.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	add_child(center)
 	var panel := PanelContainer.new()
+	_panel = panel
 	panel.custom_minimum_size = Vector2(760, 0)
 	panel.add_theme_stylebox_override("panel", _box(Color(0.07, 0.05, 0.06, 0.96), Color(0.62, 0.48, 0.25), 2))
 	center.add_child(panel)
@@ -129,6 +136,18 @@ func _show_ending(e: Dictionary) -> void:
 	CardScript.set_font_size(b, 18)
 	b.pressed.connect(func(): finished.emit())
 	_body.add_child(b)
+	_fit_picture.call_deferred()
+
+
+## P7-08 (found by tools/ui_audit.gd): at a big "Tamaño del texto" the page outgrew the screen
+## and "Volver a la hacienda" fell off the bottom. The picture gives way first.
+func _fit_picture() -> void:
+	if _picture == null or not is_instance_valid(_picture) or _panel == null:
+		return
+	var spare: float = get_viewport_rect().size.y - 2.0 * SCREEN_MARGIN - _panel.get_combined_minimum_size().y
+	if spare < 0.0:
+		var h: float = maxf(_picture.custom_minimum_size.y + spare, PICTURE_MIN_H)
+		_picture.custom_minimum_size = Vector2(h * 16.0 / 9.0, h)
 
 
 ## How the campaign went, for the last page.
