@@ -56,6 +56,7 @@ void fragment() {
 """
 static var _outline: Shader = null
 const StressSystemScript := preload("res://scripts/domain/stress_system.gd")
+const ContrastScript := preload("res://scripts/ui/contrast.gd")
 
 const StatusEffectsScript := preload("res://scripts/domain/status_effects.gd")
 const CampingSystemScript := preload("res://scripts/domain/camping_system.gd")
@@ -97,6 +98,14 @@ var _status_row: HBoxContainer
 var _status_tex: Dictionary = {}
 var _idle_tween: Tween
 var _dir: float = 1.0
+## P7-10: the keyboard's target cursor is on this fighter (arrows / Tab pick, Enter confirms).
+var _key_cursor: bool = false
+## P7-10 (colour-blind safe): a shape over a fighter that can be picked: × an enemy to hit,
+## + an ally to help, ▼ the keyboard cursor; the glow's colour is no longer the only sign.
+var _marker: Label
+const MARK_ENEMY := "×"
+const MARK_ALLY := "+"
+const MARK_CURSOR := "▼"
 
 
 ## Call before adding the unit to the tree.
@@ -166,6 +175,19 @@ func setup(unit_data: Dictionary, hero: bool, fallback_path: String) -> void:
 		_frame.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		_frame.show_behind_parent = true  # the glow surrounds the picture, never tints it
 		_sprite.add_child(_frame)
+	_marker = Label.new()
+	_marker.name = "TargetMark"
+	_marker.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_marker.vertical_alignment = VERTICAL_ALIGNMENT_TOP
+	CardScript.set_font_size(_marker, 26)
+	_marker.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.95))
+	_marker.add_theme_constant_override("outline_size", 8)
+	_marker.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_marker.size = Vector2(_size.x, 40)
+	_marker.position = Vector2(0, 2)
+	_marker.z_index = 5
+	_marker.visible = false
+	_holder.add_child(_marker)
 	_update_glow()
 
 	_hp_bar = _make_bar(Color(0.72, 0.13, 0.13))
@@ -362,10 +384,22 @@ func _make_status_icon(id: String, turns: int, value: int, stacks: int = 1) -> C
 		l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 		CardScript.set_font_size(l, 14)
-		l.add_theme_color_override("font_outline_color", Color.BLACK)
+		l.add_theme_color_override("font_color", ContrastScript.ink(badge.color))
+		l.add_theme_color_override("font_outline_color", Color(1, 1, 1, 0.6) if ContrastScript.ink(badge.color) == Color.BLACK else Color.BLACK)
 		l.add_theme_constant_override("outline_size", 4)
 		l.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		box.add_child(l)
+	# P7-10 (colour-blind safe): good or bad by shape too, ▲ / ▼ in the top-left corner.
+	var tone := Label.new()
+	tone.name = "Tone"
+	tone.text = CardScript.tone_mark(not StatusEffectsScript.is_negative(id))
+	tone.position = Vector2(-3, -6)
+	CardScript.set_font_size(tone, 10)
+	tone.add_theme_color_override("font_color", CardScript.BAD if StatusEffectsScript.is_negative(id) else CardScript.GOOD)
+	tone.add_theme_color_override("font_outline_color", Color.BLACK)
+	tone.add_theme_constant_override("outline_size", 4)
+	tone.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	box.add_child(tone)
 	var corner: String = ""
 	if id == "santiguado":
 		corner = str(value)
@@ -407,7 +441,7 @@ func float_text(text: String, color: Color, big: bool = false) -> void:
 	l.set_meta("popup", true)
 	l.position = Vector2(0, _size.y * 0.25 - stacked * 26)
 	l.pivot_offset = l.size / 2.0
-	l.scale = Vector2(1.4, 1.4) if big else Vector2.ONE
+	l.scale = Vector2(1.4, 1.4) if big and not Settings.reduced_motion() else Vector2.ONE
 	_holder.add_child(l)
 	var t := l.create_tween().set_parallel(true)
 	t.tween_property(l, "position:y", l.position.y - 46.0, 1.1).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
@@ -457,6 +491,9 @@ func rest() -> void:
 func _start_idle() -> void:
 	_stop_idle()
 	_sprite.scale = Vector2.ONE
+	# P7-10 "Reducir movimiento": the fighters stand still.
+	if not Settings.idle_motion():
+		return
 	var dur: float = randf_range(1.1, 1.5)
 	_idle_tween = create_tween().set_loops()
 	_idle_tween.tween_property(_sprite, "scale", Vector2(1.0, 1.025), dur).set_trans(Tween.TRANS_SINE)
@@ -540,11 +577,43 @@ func set_targeted(on: bool) -> void:
 	_update_glow()
 
 
+## P7-10: the keyboard's target cursor (expedition_screen moves it with the arrows / Tab).
+func set_key_cursor(on: bool) -> void:
+	_key_cursor = on
+	_update_glow()
+
+
+func has_key_cursor() -> bool:
+	return _key_cursor
+
+
+## The shape over the fighter (P7-10): ▼ under the keyboard cursor, × for an enemy that can be
+## hit (or the current target), + for an ally that can be helped; nothing otherwise.
+func marker_text() -> String:
+	if _key_cursor:
+		return MARK_CURSOR
+	if _selectable or _drop_hint:
+		return MARK_ALLY if is_hero else MARK_ENEMY
+	if _targeted:
+		return MARK_ENEMY
+	return ""
+
+
+func _update_marker(col: Color) -> void:
+	if _marker == null:
+		return
+	var t: String = marker_text()
+	_marker.text = t
+	_marker.visible = t != ""
+	_marker.size = Vector2(_size.x, 40)
+	_marker.add_theme_color_override("font_color", GLOW_ACTIVE if _key_cursor else col.lightened(0.25))
+
+
 ## One glow at a time: a valid pick (green ally / red enemy) over the current target (red)
 ## over the fighter whose turn it is (gold). Heroes glow along their silhouette, enemy
 ## portraits in their frame.
 func _update_glow() -> void:
-	var on: bool = _selectable or _targeted or _active or _drop_hint
+	var on: bool = _selectable or _targeted or _active or _drop_hint or _key_cursor
 	var col: Color = GLOW_ACTIVE
 	if _drop_hint:
 		col = GLOW_ALLY
@@ -552,11 +621,12 @@ func _update_glow() -> void:
 		col = GLOW_ALLY if is_hero else GLOW_ENEMY
 	elif _targeted:
 		col = GLOW_ENEMY
+	_update_marker(col)
 	if _cutout:
 		if _sprite != null and _glow_mat != null:
 			_glow_mat.set_shader_parameter("glow", col)
 			_glow_mat.set_shader_parameter("on", 1.0)
-			_glow_mat.set_shader_parameter("width", 7.0 if (_selectable or _drop_hint) else 5.0)
+			_glow_mat.set_shader_parameter("width", 9.0 if _key_cursor else (7.0 if (_selectable or _drop_hint) else 5.0))
 			_sprite.material = _glow_mat if on else null
 		return
 	if _frame == null:
@@ -564,7 +634,7 @@ func _update_glow() -> void:
 	var box := StyleBoxFlat.new()
 	box.bg_color = Color(0, 0, 0, 0)
 	box.set_corner_radius_all(3)
-	box.set_border_width_all(3 if on else 2)
+	box.set_border_width_all((5 if _key_cursor else 3) if on else 2)
 	box.border_color = col if on else Color(0.32, 0.24, 0.15, 0.95)
 	if on:
 		box.shadow_color = Color(col, 0.55)
@@ -575,7 +645,8 @@ func _update_glow() -> void:
 ## A tween for an action / hurt / heal / death motion, sped up by "Velocidad de combate"
 ## (P7-01, Settings).
 func _fx_tween() -> Tween:
-	return create_tween().set_speed_scale(Settings.combat_speed())
+	# P7-10 "Reducir movimiento": the motions and flashes run faster (shorter) too.
+	return create_tween().set_speed_scale(Settings.combat_speed() * Settings.motion_speed())
 
 
 ## Attack (lunge toward the other side) or cast (glow). Returns after the motion.
@@ -604,8 +675,8 @@ func play_hurt(amount: int = 0, crit: bool = false) -> void:
 		Sfx.play("enemy_hurt")
 	if amount > 0:
 		float_text(("¡-%d!" if crit else "-%d") % amount, COLOR_CRIT if crit else COLOR_DAMAGE, crit)
-	# Impact: a white flash, then red, with a shake.
-	_sprite.modulate = Color(2.2, 2.2, 2.2)
+	# Impact: a white flash, then red, with a shake ("Reducir movimiento": a softer flash).
+	_sprite.modulate = Color(1.4, 1.4, 1.4) if Settings.reduced_motion() else Color(2.2, 2.2, 2.2)
 	var t := _fx_tween()
 	t.tween_property(_sprite, "modulate", Color(1.7, 0.45, 0.45), 0.06)
 	# "Sacudir al recibir golpes" off (P7-01): the flash only, no shake.

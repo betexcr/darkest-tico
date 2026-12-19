@@ -18,8 +18,12 @@ var body: String = ""
 ## What a click does (the combat bar reuses its buttons from turn to turn, so it sets this
 ## instead of connecting `pressed` each time). Empty = only `pressed` listeners.
 var action: Callable = Callable()
+## P7-10: the key that presses it in a fight ("1"–"9", "" none), drawn in the top-right corner
+## and named in the tooltip. The expedition screen sets it and handles the key.
+var hotkey: String = ""
 var _icon: Control = null
 var _pips: Control = null
+var _key_label: Label = null
 
 
 func _init() -> void:
@@ -42,7 +46,8 @@ func setup(icon_id: String, kind: String, p_title: String, p_body: String, rank:
 	title = p_title
 	body = p_body
 	custom_minimum_size = SIZE
-	focus_mode = Control.FOCUS_NONE
+	# P7-10: Tab reaches the combat bar (it was mouse-only); Enter / Space press it.
+	focus_mode = Control.FOCUS_ALL
 	# Godot only shows a tooltip when tooltip_text is set; the custom one replaces it.
 	tooltip_text = "%s\n%s" % [p_title, p_body]
 	for old in [_icon, _pips]:
@@ -62,6 +67,31 @@ func setup(icon_id: String, kind: String, p_title: String, p_body: String, rank:
 	if rank > 0:
 		_add_pips(rank, max_rank)
 	TooltipCardScript.clear_frame(self)
+	set_hotkey(hotkey)
+
+
+## The key shown in the corner and the tooltip ("" hides it).
+func set_hotkey(key: String) -> void:
+	hotkey = key
+	if _key_label == null or not is_instance_valid(_key_label):
+		_key_label = Label.new()
+		_key_label.name = "Hotkey"
+		_key_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		TooltipCardScript.set_font_size(_key_label, 11)
+		_key_label.add_theme_color_override("font_color", Color(1.0, 0.95, 0.8))
+		_key_label.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.95))
+		_key_label.add_theme_constant_override("outline_size", 4)
+		_key_label.set_anchors_and_offsets_preset(Control.PRESET_TOP_RIGHT)
+		_key_label.offset_left = -12
+		_key_label.offset_top = 0
+		_key_label.offset_right = -3
+		_key_label.set_meta("audit_ok", "key hint; the button's tooltip names the key")
+		add_child(_key_label)
+	else:
+		move_child(_key_label, -1)
+	_key_label.text = key
+	_key_label.visible = key != ""
+	tooltip_text = "%s\n%s" % [title, body] + (("\n" + key_hint()) if key != "" else "")
 
 
 func _add_pips(rank: int, max_rank: int) -> void:
@@ -172,4 +202,9 @@ func _make_custom_tooltip(_for_text: String) -> Object:
 	var last: String = str(lines[-1]) if not lines.is_empty() else ""
 	if lines.size() > 1 or last.contains(" · ") or EFFECT_PREFIXES.any(func(p): return last.begins_with(I18n.t(p))):
 		bullets = Array(str(lines.pop_back()).split(" · ", false))
-	return TooltipCardScript.text_card(title, lines, bullets)
+	return TooltipCardScript.text_card(title, lines, bullets, key_hint())
+
+
+## "Tecla: 1 (o Tab y Enter)" for the tooltip's last line; "" with no hotkey.
+func key_hint() -> String:
+	return I18n.t("Tecla: %s (o Tab y Enter)") % hotkey if hotkey != "" else ""

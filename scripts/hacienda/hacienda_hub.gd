@@ -843,7 +843,7 @@ func _clinic_row(dlg: AcceptDialog, h: Dictionary, o: Dictionary) -> Control:
 	var nm := CardScript.title_label(str(o["name"]), 15, 0.0)
 	nm.add_theme_color_override("font_color", hue.lightened(0.35))
 	name_row.add_child(nm)
-	name_row.add_child(CardScript.chip(I18n.t(str(HeroCardScript.QUIRK_TAGS.get(str(o["kind"]), ""))), hue))
+	name_row.add_child(CardScript.chip(I18n.t(str(HeroCardScript.QUIRK_TAGS.get(str(o["kind"]), ""))), hue, 10, HeroCardScript.quirk_mark(str(o["kind"]))))
 	if bool(o["locked"]):
 		name_row.add_child(CardScript.chip(tr("Fijado"), CardScript.GOLD.darkened(0.2)))
 	info.add_child(name_row)
@@ -1465,7 +1465,7 @@ func _show_hero_sheet(h: Dictionary) -> void:
 		var qrow := HBoxContainer.new()
 		qrow.add_theme_constant_override("separation", 8)
 		var chip: Control = CardScript.chip(str(q.get("name", "")) + (tr(" · fijado") if bool(e.get("locked", false)) else ""),
-			HeroCardScript.QUIRK_COLORS.get(str(q.get("kind", "")), CardScript.MUTED), 11)
+			HeroCardScript.QUIRK_COLORS.get(str(q.get("kind", "")), CardScript.MUTED), 11, HeroCardScript.quirk_mark(str(q.get("kind", ""))))
 		chip.tooltip_text = HeroCardScript.quirk_tooltip(str(e["id"]), bool(e.get("locked", false)))
 		chip.mouse_filter = Control.MOUSE_FILTER_STOP
 		chip.size_flags_vertical = Control.SIZE_SHRINK_CENTER
@@ -1512,6 +1512,7 @@ func _roster_row(h: Dictionary) -> Control:
 	pic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
 	var p: String = GameState.portrait_path(h)
 	pic.texture = GameState.load_texture(p)
+	CardScript.small_picture(pic)  # P7-10: no shimmer at 44 px
 	pic.tooltip_text = "%s — %s" % [h.get("name", "?"), h.get("class_name", "")]
 	row.add_child(pic)
 	var info = CardButtonScript.new()

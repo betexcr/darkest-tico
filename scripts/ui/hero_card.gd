@@ -19,6 +19,11 @@ const QUIRK_COLORS := {
 const QUIRK_TAGS := {"positive": "Bueno", "negative": "Malo", "disease": "Enfermedad"}  # i18n
 
 
+## P7-10: ▲ for a good quirk, ▼ for a bad one or a disease (the chip's hue alone isn't enough).
+static func quirk_mark(kind: String) -> String:
+	return C.tone_mark(kind == "positive")
+
+
 static func portrait_path(h: Dictionary) -> String:
 	return GameState.portrait_path(h)
 
@@ -66,7 +71,7 @@ static func quirk_chips(h: Dictionary) -> Control:
 	for e in QuirksScript.of(h):
 		var q: Dictionary = QuirksScript.get_quirk(str(e["id"]))
 		var name: String = str(q.get("name", "")) + (I18n.t(" · fijado") if bool(e.get("locked", false)) else "")
-		var chip: Control = C.chip(name, QUIRK_COLORS.get(str(q.get("kind", "")), C.MUTED), 10)
+		var chip: Control = C.chip(name, QUIRK_COLORS.get(str(q.get("kind", "")), C.MUTED), 10, quirk_mark(str(q.get("kind", ""))))
 		chip.tooltip_text = quirk_tooltip(str(e["id"]), bool(e.get("locked", false)))
 		chip.mouse_filter = Control.MOUSE_FILTER_STOP
 		flow.add_child(chip)

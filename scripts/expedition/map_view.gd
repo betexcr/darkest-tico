@@ -12,7 +12,7 @@ const CELL := 72.0
 const ROOM := 56.0
 const TYPE_FRAME := 4.0
 const LEGEND_FONT := 12
-const LEGEND_ROW := 16.0
+const LEGEND_ROW := 18.0
 
 const COLOR_BG := Color(0.03, 0.025, 0.02)
 const COLOR_GRID := Color(0.09, 0.075, 0.06)
@@ -32,6 +32,14 @@ const TYPE_COLORS := {
 	"boss": Color(0.9, 0.12, 0.1),
 }
 const TYPE_NAMES := {"combat": "Pelea", "trap": "Trampa", "curio": "Curiosidad", "camp": "Fogata", "boss": "Jefe"}  # i18n
+## P7-10 (colour-blind safe): each room type also has a letter, drawn in its legend chip and in
+## the corner of its rooms (translated where drawn, like TYPE_NAMES).
+const TYPE_LETTERS := {"combat": "P", "trap": "T", "curio": "C", "camp": "F", "boss": "J"}  # i18n
+const LEGEND_TEXT := Color(0.85, 0.8, 0.7)
+const LETTER_FONT := 12
+const LETTER_BOX := 15.0
+const LEGEND_CHIP := 14.0
+const ContrastScript := preload("res://scripts/ui/contrast.gd")
 
 var _icons: Dictionary = {}
 
@@ -108,6 +116,7 @@ func _draw() -> void:
 		if cleared:
 			tc = tc.darkened(0.45)
 		draw_rect(r.grow(-TYPE_FRAME / 2.0), tc, false, TYPE_FRAME)
+		_draw_letter(str(nd.get("type", "")), r.position, cleared)
 		if id == GameState.current_node_id:
 			draw_rect(r.grow(4.0), COLOR_CURRENT, false, 4.0)
 		elif neighbors.has(id):
@@ -123,6 +132,36 @@ func _type_color(nd: Dictionary) -> Color:
 	return TYPE_COLORS.get(str(nd.get("type", "")), Color(0.45, 0.4, 0.33))
 
 
+## The room type's letter (P7-10) on a chip of its colour, in the room's top-left corner.
+func _draw_letter(type: String, at: Vector2, cleared: bool) -> void:
+	if not TYPE_LETTERS.has(type):
+		return
+	var col: Color = TYPE_COLORS.get(type, Color.GRAY)
+	if cleared:
+		col = col.darkened(0.45)
+	var box := Rect2(at, Vector2(LETTER_BOX, LETTER_BOX))
+	draw_rect(box, col)
+	_letter_in(type, box, letter_ink(col))
+
+
+func _letter_in(type: String, box: Rect2, ink: Color) -> void:
+	var font: Font = get_theme_default_font()
+	var txt: String = type_letter(type)
+	var ts: Vector2 = font.get_string_size(txt, HORIZONTAL_ALIGNMENT_LEFT, -1, LETTER_FONT)
+	var base: float = box.position.y + (box.size.y + font.get_ascent(LETTER_FONT) - font.get_descent(LETTER_FONT)) / 2.0
+	draw_string(font, Vector2(box.position.x + (box.size.x - ts.x) / 2.0, base), txt, HORIZONTAL_ALIGNMENT_LEFT, -1, LETTER_FONT, ink)
+
+
+## The letter of a room type ("P" for Pelea), in the shown language.
+static func type_letter(type: String) -> String:
+	return I18n.t(str(TYPE_LETTERS.get(type, "")))
+
+
+## Black or white, whichever reads on that room colour.
+static func letter_ink(col: Color) -> Color:
+	return ContrastScript.ink(col)
+
+
 ## Legend chips: [type, position] in rows that wrap to the map's width, bottom-left.
 func _legend_layout() -> Array:
 	var font: Font = get_theme_default_font()
@@ -130,7 +169,7 @@ func _legend_layout() -> Array:
 	var x: float = 8.0
 	var row: int = 0
 	for t in TYPE_NAMES:
-		var w: float = 14.0 + font.get_string_size(tr(TYPE_NAMES[t]), HORIZONTAL_ALIGNMENT_LEFT, -1, LEGEND_FONT).x
+		var w: float = LEGEND_CHIP + 5.0 + font.get_string_size(tr(TYPE_NAMES[t]), HORIZONTAL_ALIGNMENT_LEFT, -1, LEGEND_FONT).x
 		if x + w > size.x - 4.0 and x > 8.0:
 			x = 8.0
 			row += 1
@@ -146,15 +185,18 @@ func _legend_height() -> float:
 	return rows * LEGEND_ROW + 6.0
 
 
-## The legend strip at the bottom of the map: a color chip and the name of each room type.
+## The legend strip at the bottom of the map: a color chip with the type's letter (P7-10) and
+## the name of each room type.
 func _draw_legend() -> void:
 	var font: Font = get_theme_default_font()
 	var top: float = size.y - _legend_height()
 	draw_rect(Rect2(0, top, size.x, size.y - top), Color(COLOR_BG, 0.9))
 	for it in _legend_layout():
 		var at: Vector2 = Vector2(it[1].x, top + 3.0 + it[1].y)
-		draw_rect(Rect2(at + Vector2(0, 4), Vector2(9, 9)), TYPE_COLORS[it[0]])
-		draw_string(font, at + Vector2(13, 13), tr(TYPE_NAMES[it[0]]), HORIZONTAL_ALIGNMENT_LEFT, -1, LEGEND_FONT, Color(0.85, 0.8, 0.7))
+		var chip := Rect2(at + Vector2(0, 1), Vector2(LEGEND_CHIP, LEGEND_CHIP))
+		draw_rect(chip, TYPE_COLORS[it[0]])
+		_letter_in(str(it[0]), chip, letter_ink(TYPE_COLORS[it[0]]))
+		draw_string(font, at + Vector2(LEGEND_CHIP + 4.0, 13), tr(TYPE_NAMES[it[0]]), HORIZONTAL_ALIGNMENT_LEFT, -1, LEGEND_FONT, LEGEND_TEXT)
 
 
 func _gui_input(event: InputEvent) -> void:

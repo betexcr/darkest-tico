@@ -589,7 +589,8 @@ static func _bullets(items: Array) -> Control:
 		var hue: Color = C.GOOD if tone == "good" else (C.BAD if tone == "bad" else C.GOLD)
 		var row := HBoxContainer.new()
 		row.add_theme_constant_override("separation", 6)
-		var dot := C.label("◆", 9, hue, false)
+		# P7-10: good / bad news by shape too (▲ / ▼), not only by colour.
+		var dot := C.label(C.MARK_GOOD if tone == "good" else (C.MARK_BAD if tone == "bad" else "◆"), 9, hue, false)
 		dot.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
 		row.add_child(dot)
 		row.add_child(C.label(text, 13, C.BAD.lightened(0.2) if tone == "bad" else C.TEXT, true, DETAIL_W - 20.0))

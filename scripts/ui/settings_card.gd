@@ -64,6 +64,13 @@ static func build_settings(col: VBoxContainer) -> void:
 		I18n.t("Velocidad de combate\nQué tan rápido van los golpes, las pausas y las animaciones de las peleas.")))
 	col.add_child(_check("ScreenShake", I18n.t("Sacudir al recibir golpes"), "screen_shake",
 		I18n.t("Sacudida\nEl personaje golpeado tiembla. Apáguelo si le marea.")))
+	# P7-10: also turns the shake off, the breathing of the fighters and the long flashes.
+	var reduced: CheckBox = _check("ReducedMotion", I18n.t("Reducir movimiento"), "reduced_motion",
+		I18n.t("Reducir movimiento\nSin sacudidas ni respiración de los personajes; los destellos y los movimientos de la pelea son más cortos."))
+	col.add_child(reduced)
+	var shake: CheckBox = col.get_node("ScreenShake")
+	shake.disabled = reduced.button_pressed
+	reduced.toggled.connect(func(on: bool): shake.disabled = on)
 	col.add_child(CardScript.rule())
 
 	col.add_child(CardScript.section(I18n.t("Ayuda")))

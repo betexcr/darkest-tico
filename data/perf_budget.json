@@ -12,13 +12,13 @@
   "save": {"max_kb": 256, "save_ms": 250, "load_ms": 400},
   "pck_mb": 60,
   "textures": {
-    "_doc": "Import settings per folder, written into the .import files by tools/texture_import.py (the .import files are not in git; tools/build.sh applies these before every export). Chosen from the texture audit (docs/playtests/2026-12-19-texture-audit.md): mipmaps only where a mipmap filter draws them (item icons in the item card); lossy WebP for the opaque paintings (no alpha), lossless for cut-outs with alpha and small icons; sprites limited to 512 px (drawn at most 262 px tall). imported_mb: the most all imported pictures may weigh (.godot/imported, what the .pck carries).",
+    "_doc": "Import settings per folder, written into the .import files by tools/texture_import.py (the .import files are not in git; tools/build.sh applies these before every export). Chosen from the texture audit (docs/playtests/2026-12-19-texture-audit.md): mipmaps only where a mipmap filter draws them (item icons in the item card; P7-10: hero portraits, drawn at 44-69 px from 512 px, which shimmered with the plain linear filter); lossy WebP for the opaque paintings (no alpha), lossless for cut-outs with alpha and small icons; sprites limited to 512 px (drawn at most 262 px tall). imported_mb: the most all imported pictures may weigh (.godot/imported, what the .pck carries).",
     "imported_mb": 60,
     "rules": [
       {"glob": "assets/items/*", "compress": "lossless", "mipmaps": true},
       {"glob": "assets/sprites/*", "compress": "lossless", "mipmaps": false, "size_limit": 512},
       {"glob": "assets/enemies/*", "compress": "lossy", "quality": 0.85, "mipmaps": false},
-      {"glob": "assets/portraits/*", "compress": "lossy", "quality": 0.85, "mipmaps": false},
+      {"glob": "assets/portraits/*", "compress": "lossy", "quality": 0.85, "mipmaps": true},
       {"glob": "assets/events/*", "compress": "lossy", "quality": 0.85, "mipmaps": false},
       {"glob": "assets/ui_bg/*", "compress": "lossy", "quality": 0.85, "mipmaps": false}
     ],

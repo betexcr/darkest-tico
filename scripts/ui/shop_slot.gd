@@ -16,7 +16,6 @@ func setup(id: String) -> void:
 	set_meta("item_id", id)
 	custom_minimum_size = SIZE
 	clip_text = true
-	focus_mode = Control.FOCUS_NONE
 	CardScript.set_font_size(self, 13)
 	var icon_path: String = "res://assets/items/%s.png" % id
 	if ResourceLoader.exists(icon_path):
@@ -42,10 +41,15 @@ func refresh() -> void:
 		price = "%s\n%s" % [str(GameState.get_item(item_id).get("name", item_id)).split(" ")[0].substr(0, 8), price]
 	text = tr("cerrado") if blocked else price
 	var color: Color = Color(0.96, 0.84, 0.56)
+	# P7-10 (colour-blind safe): an arrow says cheaper or dearer than usual, not only the colour.
 	if now < base:
 		color = Color(0.62, 0.86, 0.52)
+		if not blocked:
+			text += " ↓"
 	elif now > base:
 		color = Color(0.93, 0.47, 0.4)
+		if not blocked:
+			text += " ↑"
 	for c in ["font_color", "font_hover_color", "font_pressed_color", "font_focus_color"]:
 		add_theme_color_override(c, color)
 	disabled = blocked or GameState.colones < now or GameState.fragmentos < frag

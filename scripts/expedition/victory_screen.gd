@@ -243,6 +243,7 @@ func _hero_card(e: Dictionary) -> Control:
 	pic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
 	var p: String = GameState.portrait_path(e)
 	pic.texture = GameState.load_texture(p)
+	CardScript.small_picture(pic)  # P7-10: no shimmer at 64 px
 	pic.tooltip_text = "%s — %s" % [e.get("name", "?"), e.get("class_name", "")]
 	if dead:
 		pic.modulate = Color(0.4, 0.4, 0.4)

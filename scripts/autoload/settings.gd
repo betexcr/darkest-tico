@@ -1,7 +1,7 @@
 extends Node
 
-## Player settings (P7-01): screen, combat speed, text size, screen shake, hints and language
-## (P7-05a), kept in
+## Player settings (P7-01): screen, combat speed, text size, screen shake, reduced motion
+## (P7-10), hints and language (P7-05a), kept in
 ## user://settings.cfg (section "settings"). The same file holds the "Efectos" volume, which
 ## the Sfx autoload owns (section "audio"); each side loads the file before writing, so
 ## neither wipes the other. Not in the save: settings belong to the machine, not the campaign.
@@ -26,6 +26,7 @@ const DEFAULTS := {
 	"combat_speed": 1.0,
 	"text_scale": 1.0,
 	"screen_shake": true,
+	"reduced_motion": false,
 	"show_hints": true,
 	"language": SOURCE_LOCALE,
 }
@@ -35,6 +36,8 @@ const DEFAULTS := {
 const COMBAT_SPEEDS := [[1.0, "Normal"], [1.5, "Rápida (×1.5)"], [2.0, "Muy rápida (×2)"], [3.0, "Relámpago (×3)"]]  # i18n
 const TEXT_SCALES := [[0.9, "Pequeño"], [1.0, "Normal"], [1.15, "Grande"], [1.3, "Muy grande"]]  # i18n
 
+## "Reducir movimiento" (P7-10) runs the combat motions and flashes this many times faster.
+const REDUCED_MOTION_SPEED := 2.0
 ## Emitted after a value changes (key, new value).
 signal changed(key: String, value: Variant)
 
@@ -77,8 +80,24 @@ func text_scale() -> float:
 	return float(get_value("text_scale"))
 
 
+## The hurt shake: "Sacudir al recibir golpes" and not "Reducir movimiento" (P7-10).
 func shake_on() -> bool:
-	return bool(get_value("screen_shake"))
+	return bool(get_value("screen_shake")) and not reduced_motion()
+
+
+## P7-10 "Reducir movimiento": no shake, no idle breathing, shorter flashes and motions.
+func reduced_motion() -> bool:
+	return bool(get_value("reduced_motion"))
+
+
+## How much faster motions and flashes run: 1, or REDUCED_MOTION_SPEED with reduced motion.
+func motion_speed() -> float:
+	return REDUCED_MOTION_SPEED if reduced_motion() else 1.0
+
+
+## Idle motion (the fighters' breathing) is on.
+func idle_motion() -> bool:
+	return not reduced_motion()
 
 
 func show_hints() -> bool:

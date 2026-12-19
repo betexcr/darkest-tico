@@ -31,6 +31,7 @@ const CardScript := preload("res://scripts/ui/tooltip_card.gd")
 const CombatControllerScript := preload("res://scripts/combat/combat_controller.gd")
 const ItemHoverScript := preload("res://scripts/ui/item_hover.gd")
 const ModifiersScript := preload("res://scripts/domain/modifiers.gd")
+const ContrastScript := preload("res://scripts/ui/contrast.gd")
 
 const BG_EXPLORE := "res://assets/ui_bg/expedition_bg.png"
 const BG_COMBAT := "res://assets/ui_bg/combat_bg.png"
@@ -435,6 +436,7 @@ func _show_hero_info(h: Dictionary) -> void:
 
 func _set_info_portrait(path: String) -> void:
 	_enemy_info_portrait.texture = GameState.load_texture(path)
+	CardScript.small_picture(_enemy_info_portrait)
 	_enemy_info_portrait.visible = _enemy_info_portrait.texture != null
 	_enemy_info_portrait.tooltip_text = _enemy_info_name.text
 
@@ -475,7 +477,9 @@ func _status_icon_bb(id: String) -> String:
 	if ResourceLoader.exists(path):
 		return "[img=18x18]%s[/img]" % path
 	var d: Dictionary = StatusEffectsScript.def(id)
-	return "[bgcolor=%s][color=#ffffff] %s [/color][/bgcolor]" % [str(d.get("color", "#777777")), str(d.get("letter", "?"))]
+	var bg: Color = Color.html(str(d.get("color", "#777777")))
+	# P7-10: black or white letter, whichever reads on the badge.
+	return "[bgcolor=%s][color=#%s] %s [/color][/bgcolor]" % [str(d.get("color", "#777777")), ContrastScript.ink(bg).to_html(false), str(d.get("letter", "?"))]
 
 
 ## "Resolución 2 · Baquiano (9/14 XP)".
@@ -497,8 +501,9 @@ func _effects_bbcode(u: Dictionary) -> String:
 		var n: int = int(b.get("fights", 0))
 		var when: String = tr("toda la expedición") if n >= 99 else tr_n("%d pelea", "%d peleas", n) % n
 		var bad: bool = CampingSystemScript.is_debuff(b.get("mods", {}))
-		out.append("[color=#%s][b]%s[/b][/color] [color=#bbbbbb](%s, %s)[/color] [%s]" % [
-			"e07a6a" if bad else "ffd27a", str(b.get("name", "?")), str(b.get("from", "fogata")), when,
+		# P7-10: ▲ / ▼ say blessing or curse without the colour.
+		out.append("[color=#%s][b]%s %s[/b][/color] [color=#bbbbbb](%s, %s)[/color] [%s]" % [
+			"e07a6a" if bad else "ffd27a", CardScript.tone_mark(not bad), str(b.get("name", "?")), str(b.get("from", "fogata")), when,
 			CampingSystemScript.mods_text(b.get("mods", {}))])
 	for e in list:
 		var id: String = str(e["id"])
@@ -520,8 +525,9 @@ func _effects_bbcode(u: Dictionary) -> String:
 		var mods: String = _mods_text(u, id)
 		var col: String = "#ff8a7a" if StatusEffectsScript.is_negative(id) else "#9fd4ff"
 		# Hover the name for the full description.
-		out.append("%s [hint=%s][color=%s][b]%s[/b][/color][/hint]%s %s" % [
-			_status_icon_bb(id), str(d.get("description", "")).replace("]", ")"), col, str(d.get("name", id)),
+		out.append("%s [hint=%s][color=%s][b]%s %s[/b][/color][/hint]%s %s" % [
+			_status_icon_bb(id), str(d.get("description", "")).replace("]", ")"), col,
+			CardScript.tone_mark(not StatusEffectsScript.is_negative(id)), str(d.get("name", id)),
 			(" [color=#bbbbbb](" + ", ".join(extra) + ")[/color]") if not extra.is_empty() else "", mods])
 	return "\n".join(out)
 
@@ -724,12 +730,17 @@ func _view_hero(hero: Dictionary) -> void:
 		return
 	var p: String = GameState.portrait_path(hero)
 	_hero_portrait.texture = GameState.load_texture(p)
+	CardScript.small_picture(_hero_portrait)  # P7-10: a 512 px portrait at 69 px, no shimmer
 	_hero_name.text = "%s\n%s" % [hero.get("name", "?"), hero.get("class_name", "")]
 	var lines: PackedStringArray = PackedStringArray()
-	lines.append(tr("PV %d/%d · Estrés %d · Resolución %d") % [int(hero.get("hp", 0)), int(hero.get("hp_max", 0)),
-		int(hero.get("stress", 0)), int(hero.get("resolve_level", 0))])
-	lines.append(tr("Prec %d · Crít %d%% · Esq %d") % [int(hero.get("accuracy", 0)), int(hero.get("crit", 0)), int(hero.get("dodge", 0))])
-	lines.append(tr("Vel %d · Prot %d%% · Daño %+d") % [int(hero.get("speed", 0)), int(hero.get("prot", 0)), int(hero.get("dmg_bonus", 0))])
+	# P7-10: a stat and its number never split across lines ("Resolución" used to land on a line
+	# of its own and its number on the next); a line that is too long wraps between stats.
+	lines.append(stat_line([tr("PV %d/%d") % [int(hero.get("hp", 0)), int(hero.get("hp_max", 0))],
+		tr("Estrés %d") % int(hero.get("stress", 0)), tr("Resolución %d") % int(hero.get("resolve_level", 0))]))
+	lines.append(stat_line([tr("Prec %d") % int(hero.get("accuracy", 0)), tr("Crít %d%%") % int(hero.get("crit", 0)),
+		tr("Esq %d") % int(hero.get("dodge", 0))]))
+	lines.append(stat_line([tr("Vel %d") % int(hero.get("speed", 0)), tr("Prot %d%%") % int(hero.get("prot", 0)),
+		tr("Daño %+d") % int(hero.get("dmg_bonus", 0))]))
 	# Battlefield position (P1-03a) and the class's preferred ones.
 	var pos: int = FormationScript.position_of(hero, GameState.party)
 	if pos > 0:
@@ -750,6 +761,12 @@ func _view_hero(hero: Dictionary) -> void:
 	_hero_stats.text = "\n".join(lines)
 	for es in _equip_slots:
 		es.show_hero(hero)
+
+
+## Stats joined by " · ", each glued to its number with no-break spaces (P7-10), so a narrow
+## panel wraps between two stats, never inside one.
+static func stat_line(stats: Array) -> String:
+	return " · ".join(PackedStringArray(stats.map(func(t): return str(t).replace(" ", "\u00a0"))))
 
 
 # --- Side panel: map / inventory ----------------------------------------------------
@@ -1387,7 +1404,7 @@ func _camp_sleep() -> void:
 	GameState.mark_node_cleared(GameState.current_node_id)
 	if randi() % 100 < chance:
 		_close_event()
-		_log_line(tr("¡Emboscada nocturna! Algo sale de la oscuridad."), "cc4444")
+		_log_line(tr("¡Emboscada nocturna! Algo sale de la oscuridad."), "e06050")
 		GameState.ledger_add("ambushes")
 		GameState.build_ambush_context(GameState.current_node_id)
 		_start_combat_from_context(GameState.current_node_id)

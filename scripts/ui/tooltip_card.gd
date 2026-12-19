@@ -128,7 +128,8 @@ static func bullet_list(entries: Array, wrap: bool = true) -> Control:
 		var row := HBoxContainer.new()
 		row.add_theme_constant_override("separation", 6)
 		var negative: bool = is_bad_line(str(s))
-		row.add_child(label("◆", 9, BAD if negative else GOOD, false))
+		# P7-10: a bad line has a down triangle, not only a red diamond (colour-blind safe).
+		row.add_child(label(MARK_BAD if negative else "◆", 9, BAD if negative else GOOD, false))
 		var l := label(str(s), 14, BAD if negative else TEXT, wrap, INNER - 20.0)
 		l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		row.add_child(l)
@@ -222,19 +223,39 @@ static func label(text: String, size: int, color: Color, wrap: bool = true, widt
 	return l
 
 
-## Small rounded tag ("BUENO", "Resolución 2"): `color` is the tag's hue.
-static func chip(text: String, color: Color, size: int = 10) -> Control:
+## Small rounded tag ("BUENO", "Resolución 2"): `color` is the tag's hue. `mark` (P7-10,
+## colour-blind safe) goes in front of the text: MARK_GOOD / MARK_BAD where only the hue
+## would tell good news from bad (quirks, buffs and curses).
+static func chip(text: String, color: Color, size: int = 10, mark: String = "") -> Control:
 	var c := PanelContainer.new()
 	c.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
 	c.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	var box := flat(color.darkened(0.55), color, 1, 8, 0)
+	var box := flat(chip_fill(color), color, 1, 8, 0)
 	box.content_margin_left = 8
 	box.content_margin_right = 8
 	box.content_margin_top = 1
 	box.content_margin_bottom = 1
 	c.add_theme_stylebox_override("panel", box)
-	c.add_child(label(text.to_upper(), size, color.lightened(0.55), false))
+	c.add_child(label((mark + " " if mark != "" else "") + text.to_upper(), size, chip_text_color(color), false))
 	return c
+
+
+## A chip's fill and text for its hue (tests/test_contrast.gd checks every hue in use).
+static func chip_fill(color: Color) -> Color:
+	return color.darkened(0.55)
+
+
+static func chip_text_color(color: Color) -> Color:
+	return color.lightened(0.55)
+
+
+## P7-10: shapes that say good or bad news without the colour (a triangle up or down).
+const MARK_GOOD := "▲"
+const MARK_BAD := "▼"
+
+
+static func tone_mark(good: bool) -> String:
+	return MARK_GOOD if good else MARK_BAD
 
 
 ## Framed square picture (portrait, item icon); empty frame if the file doesn't exist.
@@ -247,8 +268,16 @@ static func picture(path: String, side: float = 52.0) -> Control:
 	tex.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	tex.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
 	tex.custom_minimum_size = Vector2(side, side)
+	small_picture(tex)
 	frame.add_child(tex)
 	return frame
+
+
+## P7-10: a picture drawn far below its size (a 512 px portrait at 44-69 px) is sampled from its
+## mipmaps, so it doesn't shimmer; the portraits and item icons are imported with mipmaps
+## (data/perf_budget.json textures). Harmless on a picture without them (plain linear).
+static func small_picture(c: CanvasItem) -> void:
+	c.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 
 
 ## Wide framed picture (town-event art): `size` is the picture area; `hue` tints the frame.

@@ -143,12 +143,34 @@ func _draw() -> void:
 	draw_style_box(sb, r)
 	if _art != null:
 		draw_texture_rect(_art, r.grow(-2), false)
+	else:
+		var g: String = str(GLYPHS.get(skill_id, ""))
+		if g == "" or not has_method("_g_" + g):
+			_letter()
+		else:
+			call("_g_" + g)
+	_kind_mark()
+
+
+## P7-10 (colour-blind safe): the kind is in the background colour and also in a small shape in
+## the top-left corner: × attack, + heal, ^ buff (guard, pass and items have their own glyphs).
+func _kind_mark() -> void:
+	if not kind in ["attack", "heal", "buff"]:
 		return
-	var g: String = str(GLYPHS.get(skill_id, ""))
-	if g == "" or not has_method("_g_" + g):
-		_letter()
-		return
-	call("_g_" + g)
+	var c := Vector2(_w(0.15), _w(0.15)) + _p(0, 0)
+	var rad: float = _w(0.12)
+	draw_circle(c, rad, DARK)
+	var w: float = maxf(1.5, _w(0.04))
+	var d: float = rad * 0.55
+	match kind:
+		"attack":
+			draw_line(c + Vector2(-d, -d), c + Vector2(d, d), INK, w, true)
+			draw_line(c + Vector2(-d, d), c + Vector2(d, -d), INK, w, true)
+		"heal":
+			draw_line(c + Vector2(-d, 0), c + Vector2(d, 0), INK, w, true)
+			draw_line(c + Vector2(0, -d), c + Vector2(0, d), INK, w, true)
+		"buff":
+			draw_polyline(PackedVector2Array([c + Vector2(-d, d * 0.5), c + Vector2(0, -d * 0.6), c + Vector2(d, d * 0.5)]), INK, w, true)
 
 
 func _letter() -> void:
