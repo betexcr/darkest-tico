@@ -17,6 +17,17 @@ Newest entry first. Every agent session ends by adding an entry here (rules: [..
 
 ---
 
+## 2026-12-19 (85) — P7-04: tooltip and readability audit
+- **Agent / branch:** Claude Code (cloud; task agent under the orchestrating session) / `betomm/blissful-dijkstra-f06pdx`
+- **Status after session:** P7-04 review (look at the hub, a fight and the victory screen at "Muy grande").
+- **Changed:** one font-size path in `scripts/ui/tooltip_card.gd` (`set_font_size`, `fit_font_size`, `rescale_fonts`; 13 scripts moved onto it; Settings rescales open screens at once); `tools/ui_audit.gd` + `tools/ui_audit_lib.gd` (30 screens at text 1.0 and 1.3: icons without tooltips, clipped/off-screen text, unscaled fonts); report `docs/playtests/2026-12-19-ui-audit.md` (406 → 0); tooltips on portraits, building pictures, stats, dropdowns, victory badges; large-text layout fixes in the hub bar and banner, the expedition bottom panel (skills row is an HFlowContainer), the alforja (6 columns), stage height; the victory page scrolls (its button was off screen after a first boss); `tests/test_ui_audit.gd`; AGENTS §6, CHANGELOG.
+- **Verified:** validator 0 errors; full suite 39/39; audit clean at 1.0 and 1.3; screenshots checked.
+- **Not verified / risks:** the ending screen and the town-event card aren't in the audit; label-on-label overlap isn't detected.
+- **Decided for the owner:** at large text the hub hides the banner title and the Región/Dificultad labels and shortens the counters ("6 R · 0 F"); floating combat numbers are an accepted exception.
+- **Next step:** see the newest entry above this one.
+
+---
+
 ## 2026-12-19 (84) — P8-02: crash and bug reports
 - **Agent / branch:** Claude Code (cloud; task agent under the orchestrating session) / `betomm/blissful-dijkstra-f06pdx`
 - **Status after session:** P8-02 review.
