@@ -170,6 +170,23 @@ With hero accuracy in the dark (owner 2026-11-12: Penumbra −3, Oscuro −6, Ne
 
 
 
+## Campaign bot and crash soak (P6-51, 2026-12-19)
+
+`tools/playtest_campaign.gd` plays the whole campaign, from the Sótanos to the Portón's ending:
+
+```
+godot --headless --path . -s tools/playtest_campaign.gd -- --campaigns 3 --weeks 120 --seed 1 --telemetry <log>
+godot --headless --path . -s tools/soak_campaigns.gd -- --sessions 20 --weeks 120 --out <log> [--hours 6] [--timeout-min 60] [--logs <dir>] [--bot "--route direct"]
+python3 tools/telemetry_report.py <log>
+```
+
+- **Region and difficulty**: every unlocked region × difficulty gets a `_plan_party`; the bot takes the fullest party, then the fewest missing levels, then `_goal` (0 the Portón's next act, 1 a portal component still missing, 2 a region not cleared, 3 farming), then the easier expedition (enemy PV × damage). `--region` still forces one region. After the last act it calls `choose_ending` (the open endings, rotated by seed + campaign) and the campaign stops.
+- **Skills**: `sim_policy.gd` `loadout_value(skill, class)` scores a skill the way the smart policy uses it (expected damage, statuses, heals, calming, buffs; 0 if the class can't use it from its positions). Every hero brings the 3 best it knows besides the basic attack (a healer class keeps its best ally heal); a learnable skill that beats the weakest of the 3 joins the cheapest-first ranks/gear loop at `skill_learn_cost`, one per hero a week. Spending is reported as "Casa Comunal (ranks, skills learned)".
+- **Spending**: with `RELIQUIAS_IDLE` (2) Reliquias in hand, upgrades get up to `UPGRADE_SHARE` (half) of the colones above `RESERVE` before ranks and gear. `_clear_alforja` sells unworn equipment, then consumables outside the kit, until `ALFORJA_FREE` (6) slots are free; without it the 24-slot alforja was full by week ~13 and no provisions were bought.
+- **Report**: clear rate per region × difficulty, loadout swaps and skills learned, and one progress row per campaign (regions per tier, components, acts, ending, deaths, ₡, Reliquias spent / left, upgrade levels, first clear of each region/tier). With `--telemetry` it also writes a `campaign_end` line per campaign; tool logs are never rotated. `--quiet` prints only one progress line per campaign.
+- **Crash soak** (`tools/soak_campaigns.gd`): one bot campaign per Godot process (`OS.create_process`, the child's output in `--log-file`), seed S + k for session k. Each session appends a `soak_session` line (Telemetry format: kind, t, week) with `result` ok | crash (non-zero exit, a signal, or no "Done in") | timeout (killed after `--timeout-min`) | script_error (finished but printed SCRIPT ERROR), the exit code, the error count and the first error with its `at:` line. Failed sessions keep their log. `--hours H` keeps starting sessions until the clock runs out (no session limit unless `--sessions` is given too), so it can run for hours (P6-53). `telemetry_report.py` prints the crash-free rate, the failed sessions and the campaign progress table; `--weeks` adds the week-by-week money table.
+- First results (3 campaigns, seeds 1–3): all reached the finale in weeks 42, 48 and 60, crash-free 3 of 3, 93% of 150 expeditions cleared. Details and the balance notes for P6-52: [playtests/2026-12-19-p6-51.md](playtests/2026-12-19-p6-51.md).
+
 ## Sound effects (P4-04a, 2026-11-24)
 
 - `Sfx` autoload (`scripts/autoload/sfx.gd`): `Sfx.play(id)` picks one of the id's files at random, pitch 1 ± `pitch_jitter`, on a pool of 10 players. The same id within 45 ms is skipped, so six enemies hit at once sound like one hit. Unknown ids and missing files are silent.
@@ -192,6 +209,18 @@ With hero accuracy in the dark (owner 2026-11-12: Penumbra −3, Oscuro −6, Ne
 - Card: `scripts/ui/hint_card.gd` — `HintCard.fire(host, trigger)` queues a non-blocking card (top-left corner, 360 px, "Entendido" + "Ver en el Glosario") on one `HintLayer` CanvasLayer under the root; a card goes away with the node that fired it, and a queued hint whose screen closed first is unseen again. `HintCard.inline(col, trigger, width)` puts the hint inside a card being built (the provisions dialog, where a corner card would sit under the modal window). Turning "Mostrar consejos" off clears the card.
 - Hooks (one line each): hub `_ready` (town, week, reliquias), `open_building` (`building_<id>`), `_confirm_provisions` (inline); expedition `_ready` (map), `_open_trap` / `_open_curio` / `_open_hunger` / `_open_camp`, `_state_hints` from `_refresh_all` (light_drop below the starting tier, al_borde / quebranto from a trap or curio); combat controller `_hint()` (silent when `instant`): fight_start, boss, hero_turn, stress, al_borde, quebranto, virtud.
 - "Reiniciar consejos" (Ajustes, `settings_card.gd`): clears the list and saves. Validator `check_hints`: shape, unique ids, ≥ 15 hints, known triggers each fired in `scripts/` (or `building_<town id>` through `open_building`), placeholders, glossary links. Tests: `tests/test_hints.gd`.
+
+## Localization (P7-05a, 2026-12-19)
+
+- **Model:** gettext style. The Spanish (es_CR) text in the code is the source and the key; a string with no translation shows as it is. Nothing is translated yet: `locale/es_CR.po` is the identity catalog (every `msgstr` empty), registered in `project.godot` (`internationalization/locale/translations`, fallback `es_CR`) and exported with `locale/*.po` in the include filter.
+- **Adding a string:** in node code and other instance methods, `tr("Texto %d") % [n]`; in static functions and anything under `scripts/domain/`, `I18n.t("Texto %d") % [n]` (`scripts/domain/i18n.gd`, `class_name I18n`, wraps `TranslationServer.translate`). Always one whole sentence with placeholders: never `tr("Texto " + str(n))` or `tr("A") + x + tr("B")` (a translator can't reorder fragments). Literal `%` in a format string is `%%`. Ids, dictionary keys, node names, paths, data keys and `push_warning` / `print` text stay plain.
+- **Consts:** a `const` can't call `tr()`. Put `# i18n` in a comment on its first line (the extractor then takes every value of that statement, not the dict keys) and translate where it is shown, e.g. `I18n.t(str(GameState.ELEMENT_NAMES.get(el, el)))`. Code that looks inside shown text (`TooltipCard.is_bad_line`, `HINT_PREFIXES`, `skill_button.EFFECT_PREFIXES`) compares with the translated prefix (`begins_with(I18n.t("Maldito"))`).
+- **Scenes:** `text`, `tooltip_text`, `title`, `placeholder_text` and the dialog button texts in `.tscn` files are translated by Godot itself (auto-translate is on by default); the extractor reads them too.
+- **Extract:** `python3 tools/extract_strings.py` rewrites `locale/messages.pot` (template, `file:line` references, `#, c-format` on strings with `%`) and `locale/es_CR.po`. Run it after changing text; `validate_data.py` warns when the `.pot` is stale. `--audit` lists every text-like literal still outside `tr()` (ids and debug text included, so it is noisy by design). The lexer is `tools/gd_lex.py`.
+- **Lint:** `tools/extract_strings.py --check`, run by `validate_data.py` (an error): a text-like literal handed straight to a UI sink (`.text =`, `tooltip_text =`, `title =`, `add_item(`, `add_button(`, `title_label(`, `label(`, `chip(`, `section(`, `bullet_list(`, `_log(`, `_narrate(`, `float_text(`… see `SINK_CALLS`) outside `tr()`/`I18n.t()`. Debug or DEV text: `# notr (why)` on the line; a console-only script: `# notr-file`; anything else: a `path: literal` line in `tools/i18n_allowlist.txt`.
+- **Language setting:** `Settings` key `language` (default `es_CR`, `Settings.LANGUAGES` = each language in its own name; `available_languages()` keeps those with a loaded catalog), applied with `TranslationServer.set_locale()`. Ajustes → Pantalla → *Idioma* (disabled while Spanish is the only one). Text built by code changes when its screen or card is rebuilt; `.tscn` text changes at once.
+- **Known Spanish-only spots** (for P7-05b): plural and gender suffix hacks (`"pelea%s" % ["" if n == 1 else "s"]`, `cerrad%s`), the article helpers (`_lower_article`, `region_progress._a`), the log tone keywords in `expedition_screen._tone_of` and `ClassUnlocks` trimming "Se abre al " off a sentence. Data texts (`data/*.json` names and descriptions) are P7-05b.
+- Tests: `tests/test_i18n.gd` (catalog loads, `tr()` / `I18n.t()` go through the server, the setting snaps and sets the locale, the Idioma row).
 
 ## Builds (P8-01, 2026-12-19)
 

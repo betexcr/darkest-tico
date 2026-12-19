@@ -1131,9 +1131,9 @@ Every region task includes: the generator and pools; 8–10 enemies following do
 - Done when: [x] tracks in `data/upgrades.json`; [x] late gear (icons queued in the art chain); [x] bot buys them; [x] tests (`tests/test_upgrades.gd` P6-50 block)
 
 ### P6-51 · M · Campaign bot for the whole campaign
-- Status: `todo` · Depends: P6-11, P6-41 · Spec: `09`
+- Status: `review` (Claude, betomm/blissful-dijkstra-f06pdx, 2026-12-19: 3 of 3 bot campaigns won in weeks 42 / 48 / 60, crash-free 3/3; `tools/soak_campaigns.gd`; [playtests/2026-12-19-p6-51.md](playtests/2026-12-19-p6-51.md)) · Depends: P6-11, P6-41 · Spec: `09`
 - The bot picks regions, learns class skills and swaps loadouts, chases portal components and plays to the final arc; telemetry records crashes and SCRIPT ERRORs per session.
-- Done when: [ ] bot plays a full campaign to the finale; [ ] crash telemetry; [ ] doc 09/10 updated
+- Done when: [x] bot plays a full campaign to the finale; [x] crash telemetry; [x] doc 09/10 updated
 
 ### P6-52 · L · Balance pass #1
 - Status: `todo` · Depends: P6-51 · Spec: `04`, `06` §3
