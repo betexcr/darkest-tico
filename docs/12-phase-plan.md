@@ -664,8 +664,8 @@ Goal: roadmap Phase 2 scope. 1 region, 8 classes, 1 apex boss + 1 mini-boss, 30�
 - **P4-03a · S · Local generator that runs anywhere** — Status: `done`. `tools/sd_local.py` + `tools/art_manifest.json` (diffusers, DreamShaper 8, CPU ok). Style unified across the manifest, `sd_export.py`, the SD rule, and doc 11.
 - **P4-03b · M · Generate slice art** — Status: `review` (owner to look at the images). 32 images: 8 portraits, 15 enemies (approved roster + Bosque), 6 map icons, 3 backgrounds, each with `.metadata.json`.
 - **P4-03c · S · Art fixes after owner review** — Status: `review` (owner to check in-game). Redone 2026-11-07: Segua (horse-skull head), rats (feral, fill frame), Bosque spectre, duende (less cartoonish), campesino (machete), médica (white coat); map icons brightened (`post` in manifest). Further fixes: change subject/seed in the manifest; use `--try-seeds 3 --preview-dir <scratch>` to compare candidates.
-- **P4-03d · M · Transparent enemy/hero cutouts** — Status: `todo` · Depends: P1-02. Needed once several enemies share the combat screen (rule: transparent background when applicable).
-- **P4-03e · S · Hub building art** — Status: `todo` · Depends: P3-01. Only if the hub becomes visual.
+- **P4-03d · M · Transparent enemy/hero cutouts** — Status: `cut — enemies show framed portraits on the stage (owner 2026-11-28) and hero sprites already have transparent backgrounds (P4-08)` · Depends: P1-02. Needed once several enemies share the combat screen (rule: transparent background when applicable).
+- **P4-03e · S · Hub building art** — Status: `cut — done by P4-17 / P4-19 (the painted town view)` · Depends: P3-01. Only if the hub becomes visual.
 
 ### P4-05 · S · Export-safe texture loading
 - Status: `review` (owner: confirm Debugger shows no warnings)
@@ -883,6 +883,8 @@ Roadmap Phase 3 (Alpha) is broken down below as P6 (owner 2026-11-26). Phase 4 (
 ---
 
 ## P6 — Alpha (roadmap Phase 3)
+
+**Owner 2026-12-19: "do EVERYTHING that is pending without asking for my opinion … except music and voices; don't stop until all are done."** Agents take the smallest reasonable default on every open question, pick art seeds themselves, and list each such call in the handoff under *Decided for the owner* so the owner can overturn it at the end; `review` tasks stay `review` (a human still has to play them), and the final handoff carries one checklist for them.
 
 Owner 2026-11-26: plan Alpha now; P5-03 (the owner's slice playtest) and the `review` tasks stay open, and P6 can start alongside. Scope (doc 06 §3): 4–5 regions, 16 classes, the complete enemy family matrix, a regional boss ladder and portal preconditions, 120+ curios/events, full meta progression, difficulty tiers, narrative chapters through the portal reveal, balance pass #1. Exit: all core systems feature-complete; the campaign playable from start to the final arc (placeholder polish is fine); crash-free > 98% in internal sessions.
 
