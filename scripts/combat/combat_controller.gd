@@ -532,7 +532,7 @@ func _finish(victory: bool) -> void:
 	if victory:
 		_log(tr("Victoria. Cae el último enemigo."), "66aa66")
 	else:
-		_log(tr("Derrota. La hacienda guarda silencio."), "aa4444")
+		_log(tr("Derrota. La hacienda guarda silencio."), "e06050")
 	await _pause(1.0)
 	combat_over.emit(victory)
 
@@ -1173,7 +1173,7 @@ func _apply_damage_to_hero(hero: Dictionary, dmg: int, physical: bool = true, di
 		_log(tr("%s bloquea con su guardia: daño reducido a %d.") % [hero.get("name", "?"), dmg], "88aacc")
 	# PV, Al Borde and the Golpe de gracia roll: the rule shared with traps and curios.
 	for line in HeroDamageScript.take(hero, dmg):
-		_log(line, "cc4444" if hero.get("dead", false) else "dd8844")
+		_log(line, "e06050" if hero.get("dead", false) else "dd8844")
 
 
 ## Heal a hero; coming back from Al Borde leaves them Convaleciente for the expedition.

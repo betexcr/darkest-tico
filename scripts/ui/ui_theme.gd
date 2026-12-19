@@ -17,6 +17,10 @@ const FILL_HOVER := Color(0.2, 0.15, 0.11, 0.98)
 const FILL_PRESSED := Color(0.27, 0.19, 0.11, 1.0)
 const FILL_DISABLED := Color(0.09, 0.075, 0.065, 0.85)
 const EDGE := Color(0.45, 0.35, 0.2, 1.0)
+## P7-10: the keyboard focus ring, a bright 2 px border just outside the control (WCAG 3:1
+## on the card and the buttons, tests/test_contrast.gd). Godot shows it only for keyboard focus.
+const FOCUS := Color(1.0, 0.9, 0.55, 1.0)
+const FOCUS_WIDTH := 2
 ## Godot's own default font size; "Tamaño del texto" scales it.
 const DEFAULT_FONT_SIZE := 16
 const EDGE_DISABLED := Color(0.28, 0.23, 0.17, 0.8)
@@ -36,7 +40,17 @@ static func build(text_scale: float = 1.0) -> Theme:
 	_popup_menu(t)
 	_scroll(t, "VScrollBar")
 	_scroll(t, "HScrollBar")
+	for type in ["HSlider", "LineEdit", "SpinBox", "ItemList", "TabBar", "TabContainer", "PanelContainer"]:
+		t.set_stylebox("focus", type, focus_box())
 	return t
+
+
+## The focus ring (P7-10): no fill, a FOCUS border drawn a little outside the control.
+static func focus_box(radius: int = 4) -> StyleBoxFlat:
+	var sb := C.flat(Color(0, 0, 0, 0), FOCUS, FOCUS_WIDTH, radius, 0)
+	sb.draw_center = false
+	sb.set_expand_margin_all(3)
+	return sb
 
 
 static func button_box(fill: Color, edge: Color, width: int = 1) -> StyleBoxFlat:
@@ -54,9 +68,7 @@ static func _buttons(t: Theme, type: String) -> void:
 	t.set_stylebox("pressed", type, button_box(FILL_PRESSED, C.GOLD, 2))
 	t.set_stylebox("hover_pressed", type, button_box(FILL_PRESSED, C.GOLD, 2))
 	t.set_stylebox("disabled", type, button_box(FILL_DISABLED, EDGE_DISABLED))
-	var focus := button_box(Color(0, 0, 0, 0), Color(C.GOLD, 0.7))
-	focus.draw_center = false
-	t.set_stylebox("focus", type, focus)
+	t.set_stylebox("focus", type, focus_box())
 	t.set_color("font_color", type, C.TEXT)
 	t.set_color("font_hover_color", type, C.GOLD)
 	t.set_color("font_pressed_color", type, C.GOLD)
@@ -68,8 +80,10 @@ static func _buttons(t: Theme, type: String) -> void:
 
 
 static func _check(t: Theme, type: String) -> void:
-	for s in ["normal", "pressed", "hover", "hover_pressed", "disabled", "focus"]:
+	for s in ["normal", "pressed", "hover", "hover_pressed", "disabled"]:
 		t.set_stylebox(s, type, StyleBoxEmpty.new())
+	# P7-10: a check box had no focus look at all.
+	t.set_stylebox("focus", type, focus_box())
 	t.set_color("font_color", type, C.TEXT)
 	t.set_color("font_hover_color", type, C.GOLD)
 	t.set_color("font_pressed_color", type, C.GOLD)
