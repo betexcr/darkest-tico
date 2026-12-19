@@ -192,3 +192,36 @@ With hero accuracy in the dark (owner 2026-11-12: Penumbra −3, Oscuro −6, Ne
 - Card: `scripts/ui/hint_card.gd` — `HintCard.fire(host, trigger)` queues a non-blocking card (top-left corner, 360 px, "Entendido" + "Ver en el Glosario") on one `HintLayer` CanvasLayer under the root; a card goes away with the node that fired it, and a queued hint whose screen closed first is unseen again. `HintCard.inline(col, trigger, width)` puts the hint inside a card being built (the provisions dialog, where a corner card would sit under the modal window). Turning "Mostrar consejos" off clears the card.
 - Hooks (one line each): hub `_ready` (town, week, reliquias), `open_building` (`building_<id>`), `_confirm_provisions` (inline); expedition `_ready` (map), `_open_trap` / `_open_curio` / `_open_hunger` / `_open_camp`, `_state_hints` from `_refresh_all` (light_drop below the starting tier, al_borde / quebranto from a trap or curio); combat controller `_hint()` (silent when `instant`): fight_start, boss, hero_turn, stress, al_borde, quebranto, virtud.
 - "Reiniciar consejos" (Ajustes, `settings_card.gd`): clears the list and saves. Validator `check_hints`: shape, unique ids, ≥ 15 hints, known triggers each fired in `scripts/` (or `building_<town id>` through `open_building`), placeholders, glossary links. Tests: `tests/test_hints.gd`.
+
+## Builds (P8-01, 2026-12-19)
+
+- **Build:** `tools/build.sh [--templates-dir DIR] [--only linux|windows] [--godot PATH] [--no-smoke]` (Godot from `--godot`, `$GODOT` or `godot` on the PATH). It:
+  - fetches the official export templates for the running Godot version (`Godot_v4.7.2-stable_export_templates.tpz`, 1.3 GB) unless they are already in DIR. Only the Linux and Windows x86_64 files are kept (~470 MB) and the `.tpz` is deleted. DIR defaults to `~/.local/share/godot/export_templates/4.7.2.stable`, where Godot looks; any other DIR gets a symlink from there. Cloud agents use `<scratchpad>/godot_templates`. Never commit templates or builds;
+  - imports the project (`*.import` files are not in git);
+  - syncs the Windows `file_version` / `product_version` / `file_description` in `export_presets.cfg` from `application/config/version` (Windows wants four numbers: `0.7.0-beta` → `0.7.0.0`, and the full version goes in the description);
+  - runs `--headless --export-release` for each preset into `build/<platform>/` (in `.gitignore`, with a `.gdignore` so the editor skips it). Logs go to `build/export_<platform>.log`;
+  - after the Linux export, runs the smoke check (below) and prints the sizes.
+- **Outputs** (0.7.0-beta, 2026-12-19). The `.pck` sits next to the binary (not embedded), so a hotfix that only changes data or scripts could ship just the `.pck`.
+
+  | Preset | Files | Size |
+  |---|---|---|
+  | Windows Desktop (x86_64) | `build/windows/DarkestTico.exe` (104 MB) + `DarkestTico.pck` (112 MB) | 217 MB |
+  | Linux (x86_64) | `build/linux/DarkestTico.x86_64` (70 MB) + `DarkestTico.pck` (112 MB) | 183 MB |
+
+  The pack is 1,667 files: mostly the imported textures (752 `.ctex`/`.oggvorbisstr` under `.godot/imported`), then the scripts as binary tokens (`script_export_mode=2`) and the JSON data.
+- **Filters** (`export_presets.cfg`, the same for each preset):
+  - export: all resources;
+  - `include_filter`: the non-resource files the game reads with `FileAccess`. These are `data/*.json`, `data/regions/*.json`, `assets/town/painted/layout.json` (the hub's painted-town rects) and `assets/audio/CREDITS.md` (the Créditos card). A new non-resource file read at runtime needs a line here. `smoke_check.gd`'s `FILE_CONSTS` lists the code constants that name these files, so a missing one fails the smoke run;
+  - `exclude_filter`: `docs/*, tools/*, tests/*, build/*, .github/*, *.metadata.json, README.md, AGENTS.md, CLAUDE.md, CHANGELOG.md, *.bat`. Godot applies the exclude filter after the include filter, so a bare `*.md` would also drop `CREDITS.md`. The root `.md` files are listed by name instead. Non-resource `.md` and `.metadata.json` files never go in unless an include filter names them;
+  - checked on the 0.7.0-beta pack: no `tools/`, `tests/` or `docs/` files, no `.metadata.json`, and `.md` only for `CREDITS.md`.
+- **Smoke check:** `DarkestTico.x86_64 --headless -- --smoke`. `main.gd` adds `scripts/bootstrap/smoke_check.gd` to the root when it sees the flag. With `--smoke`, `SaveService.is_script_run()` is true, so the save and telemetry are off, and the check also sets `Settings.persist = false`. The player's files are never touched. It checks:
+  - every data file named by the code constants and every region in `data/regions.json` is in the pack and parses;
+  - the catalog party and the sound ids loaded;
+  - the title screen comes up, then the town;
+  - one Sótanos expedition plays to its end with a plain bot (shortest path to the boss, first usable event option, first usable skill, at time scale 20).
+
+  It prints `SMOKE ok|FAIL …` lines and exits 0 or 1. It takes about 10 s. `tools/build.sh` also fails if the output has `SCRIPT ERROR`, `ERROR:` (except Godot's leak report at quit), "not found" or a failed load. It works in the editor too: `godot --headless --path . -- --smoke`.
+- **Why `tests/smoke_expedition.gd` doesn't run on the build:** release export templates ignore `-s`. The exported game just opens the title screen. The `--smoke` bot is a short form of that test.
+- **Windows:** exported in the cloud but not run there. The version resources are written natively, without rcedit. There is no icon yet (`application/icon` is empty), and no code signing (SmartScreen will warn). The owner's smoke test on a real window is doc 14 §2.8.
+- **macOS: left out.** The official templates only have a universal binary (`godot_macos_release.universal`), and universal or arm64 exports need **Import ETC2 ASTC** on in the project settings (`rendering/textures/vram_compression/import_etc2_astc`). Turning that on reimports all 646 textures on every machine. Our textures are lossless, so the pack would not grow, but other agents run Godot in the same checkout. Signing is not the blocker: the built-in rcodesign can ad-hoc sign on Linux. To add macOS, turn the setting on, add a "macOS" preset (universal, `codesign/codesign=1` ad-hoc, notarization off, a bundle id) and its row in `tools/build.sh`. Players then right-click → Abrir the first time.
+- **A data-only `.pck`:** not built. Godot can export a pack alone (`--export-pack "Linux" build/patch.pck`) or a patch pack against a base pack (preset `patches`, `--export-patch`). That could ship a P8-06 content patch (`data/*.json` only) without the 100 MB binaries. It would need the game to call `ProjectSettings.load_resource_pack()` at start, so it's worth doing only if patches through a store's delta updates turn out too big.

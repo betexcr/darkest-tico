@@ -32,10 +32,11 @@ func _ready() -> void:
 	save_game()
 
 
-## True when Godot was started with `-s`/`--script` (the main loop is the script's SceneTree).
+## True when Godot was started with `-s`/`--script` (the main loop is the script's SceneTree),
+## or with `-- --smoke` (P8-01: the exported build's boot check, scripts/bootstrap/smoke_check.gd).
 static func is_script_run() -> bool:
 	var args: PackedStringArray = OS.get_cmdline_args()
-	if args.has("-s") or args.has("--script"):
+	if args.has("-s") or args.has("--script") or OS.get_cmdline_user_args().has("--smoke"):
 		return true
 	var loop: MainLoop = Engine.get_main_loop()
 	return loop != null and loop.get_script() != null

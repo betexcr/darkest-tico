@@ -1223,9 +1223,10 @@ Order: P7-01 → P7-02 / P7-03 / P7-04 → P7-05 → P7-06 → P7-07 → P7-08 /
 Broken down 2026-12-19 (same mandate). Doc 06 §5: a stable day-1 patch, a hotfix process under 72 hours, community and feedback channels; then a content cadence. What an agent can prepare in the repo is the build pipeline, crash and bug reports, the patch process, store material and the live-ops content framework; publishing itself is the owner's.
 
 ### P8-01 · M · Export builds
-- Status: `todo` · Depends: P7-01 · Spec: `06` §5
+- Status: `review` (Claude Code, `betomm/blissful-dijkstra-f06pdx`, 2026-12-19: the owner opens the Windows build on a real window, doc 14 §2.8; it was exported in the cloud but not run) · Depends: P7-01 · Spec: `06` §5
 - `export_presets.cfg` for Windows and Linux (and macOS if templates allow), version from `project.godot`, `tools/build.sh` that downloads the matching export templates into a cache and exports both; a headless run of the Linux build plays the smoke test; build size noted. Data/asset include filters (no `docs/`, `tools/`, `tests/`).
-- Done when: [ ] both builds export in the cloud; [ ] the Linux build starts and passes the smoke run; [ ] doc 10 "Builds"
+- Done when: [x] both builds export in the cloud; [x] the Linux build starts and passes the smoke run; [x] doc 10 "Builds"
+- Built (2026-12-19): `export_presets.cfg` (Windows Desktop and Linux, x86_64, no signing; include filter for the runtime JSON, the painted-town layout and `assets/audio/CREDITS.md`; exclude filter for `docs/`, `tools/`, `tests/`, the root `.md` files and `*.metadata.json`; Windows file/product version synced from `project.godot` by the script), `tools/build.sh` (templates cached, default `~/.local/share/godot/export_templates/4.7.2.stable`, or `--templates-dir` plus a symlink; outputs in `build/<platform>/`, ignored by git), the `-- --smoke` flag (`scripts/bootstrap/smoke_check.gd`: every runtime data file in the pack, title, town, one expedition played to its end; save, telemetry and settings off). Release templates ignore `-s`, so `tests/smoke_expedition.gd` can't run on a build. Sizes for 0.7.0-beta: Windows 217 MB, Linux 183 MB (112 MB of that is the shared `.pck`). macOS is left out: the official template is universal-only, and universal needs Import ETC2 ASTC on, which reimports every texture (doc 10 "Builds").
 
 ### P8-02 · M · Crash and bug reports
 - Status: `todo` · Depends: P8-01 · Spec: `06` §5

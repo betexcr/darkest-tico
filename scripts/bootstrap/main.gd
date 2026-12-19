@@ -12,6 +12,9 @@ const EndingScreenScript := preload("res://scripts/expedition/ending_screen.gd")
 
 func _ready() -> void:
 	await open_title()
+	# P8-01: `-- --smoke` (tools/build.sh, exported builds): boot check, then quit.
+	if OS.get_cmdline_user_args().has("--smoke"):
+		get_tree().root.add_child(load("res://scripts/bootstrap/smoke_check.gd").new())
 
 
 ## The title screen: Continuar / Nueva campaña / Ajustes / Créditos / Salir.

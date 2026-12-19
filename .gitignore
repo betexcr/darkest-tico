@@ -1,9 +1,9 @@
 # Godot 4
 .godot/
 *.import
-export_presets.cfg
 
-# Exports
+# Exports (tools/build.sh, P8-01)
+build/
 export/
 builds/
 *.exe

@@ -6,6 +6,12 @@ Add your lines under `## [Sin publicar]` in the same commit as the change.
 
 ## [Sin publicar]
 
+### Para jugadores
+- **Nuevo:** versiones para Windows y Linux, listas para descargar y jugar sin instalar Godot.
+
+### Dev notes
+- P8-01: `export_presets.cfg` (Windows Desktop, Linux; x86_64, no signing), `tools/build.sh` (templates cached, outputs in `build/`, git-ignored), and the `-- --smoke` check (`scripts/bootstrap/smoke_check.gd`). 0.7.0-beta sizes: Windows 217 MB, Linux 183 MB. macOS is left out (doc 10 "Builds"). Save version 23 (unchanged).
+
 ## [0.7.0-beta] — 2026-12-19
 
 Primera Beta. La campaña se puede jugar de principio a fin, pero todavía hay contenido en revisión, dibujos pendientes y números por ajustar.

@@ -3,7 +3,7 @@
 How a version of Darkest Tico goes from the repo to players, and how a broken release gets fixed within 72 hours (doc 06 §5). Task P8-03; the content-patch checklist is for P8-06. Triage of player reports (severity levels, labels, the weekly routine) is in [15-feedback-triage.md](15-feedback-triage.md).
 
 Some of the tools named here are still being built. They are marked with their task:
-- export builds: P8-01, `tools/build.sh`;
+- export builds: P8-01, `tools/build.sh` (built; see [doc 10 "Builds"](10-implementation-notes.md#builds-p8-01-2026-12-19));
 - the report zip: P8-02, "Reportar problema";
 - the bot campaign soak runner: P6-51 / P6-53, under `tools/`.
 
@@ -54,7 +54,7 @@ An agent prepares the candidate; the owner tests and publishes it (§8). Do the 
 4. **Import and tests.** `godot --headless --path . --import`, then `godot --headless --path . -s tests/run_tests.gd`. Every file passes and nothing prints `SCRIPT ERROR`. This includes `tests/test_save_migration.gd`, which loads every fixture in `tests/fixtures/`.
 5. **Save fixtures.** If `SAVE_VERSION` changed since the last release, the outgoing version's fixture is in `tests/fixtures/` (§5). Also load one real save from the last public build (the owner keeps one per release).
 6. **Soak.** Run the bot campaign soak runner (P6-53) over every region and difficulty. Target: crash-free ≥ 98% (doc 12, P6-53), no `SCRIPT ERROR`. Summarise with `python3 tools/telemetry_report.py <log>`. A balance release also runs `tools/sim_combat.gd` and `tools/playtest_campaign.gd` and compares with the newest baseline in `docs/playtests/`.
-7. **Builds.** `tools/build.sh` (P8-01) exports Windows and Linux (macOS if the templates allow). The Linux build starts headless and passes the smoke run. Note the build sizes.
+7. **Builds.** `tools/build.sh` (P8-01; how it works, the filters and the sizes are in [doc 10 "Builds"](10-implementation-notes.md#builds-p8-01-2026-12-19)) exports Windows and Linux into `build/` and runs the Linux build headless with `-- --smoke`, which must end in `SMOKE PASS`. macOS is left out for now (doc 10 says why). Note the build sizes in the dev notes.
 8. **Owner smoke.** The owner opens the Windows build: the title shows the new version; *Continuar* loads their save; one expedition and one week change work.
 9. **Tag and publish.** The owner tags the commit `vX.Y.Z` (`git tag vX.Y.Z && git push origin vX.Y.Z`), uploads the builds and posts the Spanish notes.
 
