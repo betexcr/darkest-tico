@@ -41,6 +41,9 @@ static func popup(dlg: AcceptDialog) -> void:
 
 ## Fills `col` with every setting. Each control is named (tests find them by name).
 static func build_settings(col: VBoxContainer) -> void:
+	# P7-10: tighter rows than other cards, so the whole card (with "Reducir movimiento") fits a
+	# 720 px screen at text size "Muy grande" (tools/ui_audit.gd).
+	col.add_theme_constant_override("separation", 4)
 	col.add_child(CardScript.section(I18n.t("Sonido")))
 	var vol := VBoxContainer.new()
 	vol.name = "Sound"
