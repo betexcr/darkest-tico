@@ -15,6 +15,9 @@ const SAVE_PATH := "user://save.json"
 var save_path: String = SAVE_PATH
 ## False while a `-s` script runs: save_game() and load_game() do nothing.
 var enabled: bool = true
+## True once there is a campaign worth continuing (P7-01 title screen "Continuar"): a save was
+## loaded at start, or the player has entered the town this session. A first run starts false.
+var campaign_started: bool = false
 
 
 func _ready() -> void:
@@ -23,7 +26,8 @@ func _ready() -> void:
 		# Scripts start from a fresh catalog party, not the owner's campaign.
 		GameState.reset_party_from_catalog()
 		return
-	if not load_game():
+	campaign_started = load_game()
+	if not campaign_started:
 		GameState.reset_party_from_catalog(true)  # new campaign: random 2 warriors + 2 supports
 	save_game()
 
@@ -49,6 +53,16 @@ func wipe_save() -> void:
 	for p in [save_path, backup_path(save_path), save_path + ".tmp"]:
 		if FileAccess.file_exists(p):
 			DirAccess.remove_absolute(_abs(p))
+
+
+## A brand-new campaign (title screen "Nueva campaña", the hub's DEV reset): the save and its
+## backup are deleted (only when saving is on: a `-s` script never touches the owner's save),
+## GameState starts over as on a first run, and the fresh campaign is saved.
+func new_campaign() -> void:
+	if enabled:
+		wipe_save()
+	GameState.dev_reset_campaign()
+	save_game()
 
 
 func load_game() -> bool:

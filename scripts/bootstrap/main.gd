@@ -1,7 +1,9 @@
 extends Control
 
-## Swaps between the hacienda hub and the expedition screen (exploration + combat).
+## Swaps between the title screen (P7-01), the hacienda hub and the expedition screen
+## (exploration + combat).
 
+const TitleScreenScene := preload("res://scenes/bootstrap/title_screen.tscn")
 const HaciendaHubScene := preload("res://scenes/hacienda/hacienda_hub.tscn")
 const ExpeditionScreenScene := preload("res://scenes/expedition/expedition_screen.tscn")
 const VictoryScreenScript := preload("res://scripts/expedition/victory_screen.gd")
@@ -9,6 +11,22 @@ const EndingScreenScript := preload("res://scripts/expedition/ending_screen.gd")
 
 
 func _ready() -> void:
+	await open_title()
+
+
+## The title screen: Continuar / Nueva campaña / Ajustes / Créditos / Salir.
+func open_title() -> void:
+	await _clear()
+	var title := TitleScreenScene.instantiate() as Control
+	title.continue_requested.connect(_open_hub, CONNECT_ONE_SHOT)
+	title.new_campaign_requested.connect(_on_new_campaign, CONNECT_ONE_SHOT)
+	add_child(title)
+
+
+func _on_new_campaign(wipe: bool) -> void:
+	# Without a campaign to continue, the one SaveService made at start is already fresh.
+	if wipe:
+		SaveService.new_campaign()
 	await _open_hub()
 
 
@@ -26,8 +44,11 @@ func _open_hub() -> void:
 		ending.finished.connect(_open_hub, CONNECT_ONE_SHOT)
 		add_child(ending)
 		return
+	SaveService.campaign_started = true
 	var hub := HaciendaHubScene.instantiate() as Control
 	hub.start_mission_requested.connect(_on_start_expedition, CONNECT_ONE_SHOT)
+	hub.title_requested.connect(open_title, CONNECT_ONE_SHOT)
+	hub.reload_requested.connect(_open_hub, CONNECT_ONE_SHOT)
 	add_child(hub)
 
 

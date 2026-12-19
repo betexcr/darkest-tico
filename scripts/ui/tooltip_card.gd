@@ -27,6 +27,9 @@ const BAD := Color(0.93, 0.47, 0.4)
 const HINT := Color(0.75, 0.8, 0.9)
 ## Body lines that start like this are instructions and get the hint colour.
 const HINT_PREFIXES := ["Clic ", "Arrastra", "Arrástra", "Esc "]
+## "Tamaño del texto" (P7-01): every card label's font size is multiplied by this. The
+## Settings autoload sets it; cards built before a change keep their old size until rebuilt.
+static var text_scale: float = 1.0
 
 
 ## Godot draws its own see-through frame (TooltipPanel) around a custom tooltip; blank it
@@ -141,10 +144,15 @@ static func title_label(text: String, size: int, width: float = INNER) -> Label:
 	return l
 
 
+## A font size after the "Tamaño del texto" setting.
+static func scaled(size: int) -> int:
+	return maxi(1, roundi(size * text_scale))
+
+
 static func label(text: String, size: int, color: Color, wrap: bool = true, width: float = INNER) -> Label:
 	var l := Label.new()
 	l.text = text
-	l.add_theme_font_size_override("font_size", size)
+	l.add_theme_font_size_override("font_size", scaled(size))
 	l.add_theme_color_override("font_color", color)
 	if wrap:
 		l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART

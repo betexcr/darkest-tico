@@ -17,11 +17,16 @@ const FILL_HOVER := Color(0.2, 0.15, 0.11, 0.98)
 const FILL_PRESSED := Color(0.27, 0.19, 0.11, 1.0)
 const FILL_DISABLED := Color(0.09, 0.075, 0.065, 0.85)
 const EDGE := Color(0.45, 0.35, 0.2, 1.0)
+## Godot's own default font size; "Tamaño del texto" scales it.
+const DEFAULT_FONT_SIZE := 16
 const EDGE_DISABLED := Color(0.28, 0.23, 0.17, 0.8)
 
 
-static func build() -> Theme:
+## `text_scale`: the "Tamaño del texto" setting (P7-01); it scales the default font size,
+## which every control without its own size override uses.
+static func build(text_scale: float = 1.0) -> Theme:
 	var t := Theme.new()
+	t.default_font_size = maxi(8, roundi(DEFAULT_FONT_SIZE * text_scale))
 	_buttons(t, "Button")
 	_buttons(t, "OptionButton")
 	_buttons(t, "MenuButton")
@@ -70,6 +75,22 @@ static func _check(t: Theme, type: String) -> void:
 	t.set_color("font_pressed_color", type, C.GOLD)
 	t.set_color("font_hover_pressed_color", type, C.GOLD)
 	t.set_color("font_disabled_color", type, Color(C.MUTED, 0.6))
+	# Godot's empty box is near-black and vanished on the dark cards (P7-01 screenshots).
+	if type == "CheckBox":
+		t.set_icon("unchecked", type, _box_icon(EDGE.lightened(0.25)))
+		t.set_icon("unchecked_disabled", type, _box_icon(EDGE_DISABLED))
+
+
+## An empty check box: a 16 px square with a warm border on the button fill.
+static func _box_icon(edge: Color) -> ImageTexture:
+	var n: int = 16
+	var img := Image.create(n, n, false, Image.FORMAT_RGBA8)
+	img.fill(Color(0, 0, 0, 0))
+	for y in range(1, n - 1):
+		for x in range(1, n - 1):
+			var rim: bool = x <= 2 or y <= 2 or x >= n - 3 or y >= n - 3
+			img.set_pixel(x, y, edge if rim else FILL)
+	return ImageTexture.create_from_image(img)
 
 
 ## Dialogs: the card itself (opaque, warm border) with a gold title bar.

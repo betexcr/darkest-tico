@@ -561,12 +561,18 @@ func _update_glow() -> void:
 	_frame.add_theme_stylebox_override("panel", box)
 
 
+## A tween for an action / hurt / heal / death motion, sped up by "Velocidad de combate"
+## (P7-01, Settings).
+func _fx_tween() -> Tween:
+	return create_tween().set_speed_scale(Settings.combat_speed())
+
+
 ## Attack (lunge toward the other side) or cast (glow). Returns after the motion.
 func play_action(state: String) -> void:
 	_stop_idle()
 	_show_state(state)
 	Sfx.play("attack" if state == "attack" else "cast")
-	var t := create_tween()
+	var t := _fx_tween()
 	if state == "attack":
 		t.tween_property(_sprite, "position:x", 45.0 * _dir, 0.12).set_trans(Tween.TRANS_QUAD)
 		t.tween_interval(0.35)
@@ -589,12 +595,14 @@ func play_hurt(amount: int = 0, crit: bool = false) -> void:
 		float_text(("¡-%d!" if crit else "-%d") % amount, COLOR_CRIT if crit else COLOR_DAMAGE, crit)
 	# Impact: a white flash, then red, with a shake.
 	_sprite.modulate = Color(2.2, 2.2, 2.2)
-	var t := create_tween()
+	var t := _fx_tween()
 	t.tween_property(_sprite, "modulate", Color(1.7, 0.45, 0.45), 0.06)
-	for i in 3:
-		t.tween_property(_sprite, "position:x", 7.0, 0.04)
-		t.tween_property(_sprite, "position:x", -7.0, 0.04)
-	t.tween_property(_sprite, "position:x", 0.0, 0.04)
+	# "Sacudir al recibir golpes" off (P7-01): the flash only, no shake.
+	if Settings.shake_on():
+		for i in 3:
+			t.tween_property(_sprite, "position:x", 7.0, 0.04)
+			t.tween_property(_sprite, "position:x", -7.0, 0.04)
+		t.tween_property(_sprite, "position:x", 0.0, 0.04)
 	t.tween_property(_sprite, "modulate", Color.WHITE, 0.25)
 	await t.finished
 	rest()
@@ -606,7 +614,7 @@ func play_heal(hp_gain: int = 0, stress_relief: int = 0) -> void:
 		float_text("+%d" % hp_gain, COLOR_HEAL)
 	if stress_relief > 0:
 		float_text("-%d estrés" % stress_relief, COLOR_STRESS)
-	var t := create_tween()
+	var t := _fx_tween()
 	t.tween_property(_sprite, "modulate", Color(0.7, 1.5, 0.8), 0.15)
 	t.tween_property(_sprite, "modulate", Color.WHITE, 0.35)
 	await t.finished
@@ -621,11 +629,11 @@ func play_death(amount: int = 0, crit: bool = false) -> void:
 	if amount > 0:
 		float_text(("¡-%d!" if crit else "-%d") % amount, COLOR_CRIT if crit else COLOR_DAMAGE, crit)
 	_sprite.modulate = Color(1.7, 0.45, 0.45)
-	var t := create_tween()
+	var t := _fx_tween()
 	t.tween_property(_sprite, "modulate", Color.WHITE, 0.2)
 	await t.finished
 	_apply_dead_look()
-	var t2 := create_tween()
+	var t2 := _fx_tween()
 	_sprite.modulate = Color(1, 1, 1, 0.0)
 	t2.tween_property(_sprite, "modulate", Color(0.6, 0.55, 0.55, 0.9), 0.5)
 	await t2.finished

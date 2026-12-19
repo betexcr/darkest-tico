@@ -498,11 +498,12 @@ func _process_turn() -> void:
 	_start_round()
 
 
-## Beat between steps so the player can follow the fight; skipped when `instant`.
+## Beat between steps so the player can follow the fight; skipped when `instant`. Shorter
+## with a faster "Velocidad de combate" (P7-01, Settings).
 func _pause(seconds: float) -> void:
 	if instant:
 		return
-	await get_tree().create_timer(seconds).timeout
+	await get_tree().create_timer(seconds / Settings.combat_speed()).timeout
 
 
 func _check_end() -> bool:

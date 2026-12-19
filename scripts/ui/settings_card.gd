@@ -1,0 +1,159 @@
+extends RefCounted
+
+## Ajustes and Créditos cards (P7-01), shared by the title screen and the hub's pause card.
+##   var made: Array = SettingsCard.card_dialog(self, "Ajustes", 420.0)
+##   SettingsCard.build_settings(made[1]); add_child(made[0]); SettingsCard.popup(made[0])
+## Settings live in the Settings autoload (user://settings.cfg); the sound slider is
+## volume_button.gd's own, so both places drive the same Sfx volume.
+
+const CardScript := preload("res://scripts/ui/tooltip_card.gd")
+const VolumeButtonScript := preload("res://scripts/ui/volume_button.gd")
+
+const CREDITS_PATH := "res://assets/audio/CREDITS.md"
+
+
+## A dialog in the item-card style (as the hub's `_card_dialog`): [dialog, column]. It frees
+## itself when closed.
+static func card_dialog(title: String, width: float = 420.0) -> Array:
+	var dlg := AcceptDialog.new()
+	dlg.title = title
+	dlg.ok_button_text = "Listo"
+	var col := VBoxContainer.new()
+	col.custom_minimum_size = Vector2(width, 0)
+	col.add_theme_constant_override("separation", 8)
+	dlg.add_child(col)
+	dlg.visibility_changed.connect(func():
+		if not dlg.visible:
+			dlg.queue_free())
+	return [dlg, col]
+
+
+## Autowrapped labels report a huge height on the first pass: size to content after layout.
+static func popup(dlg: AcceptDialog) -> void:
+	dlg.popup_centered()
+	await dlg.get_tree().process_frame
+	if is_instance_valid(dlg):
+		dlg.reset_size()
+		dlg.popup_centered()
+
+
+# --- Ajustes ------------------------------------------------------------------------------
+
+## Fills `col` with every setting. Each control is named (tests find them by name).
+static func build_settings(col: VBoxContainer) -> void:
+	col.add_child(CardScript.section("Sonido"))
+	var vol := VBoxContainer.new()
+	vol.name = "Sound"
+	VolumeButtonScript.add_volume_controls(vol)
+	col.add_child(vol)
+	col.add_child(CardScript.rule())
+
+	col.add_child(CardScript.section("Pantalla"))
+	col.add_child(_check("Fullscreen", "Pantalla completa", "fullscreen",
+		"Pantalla completa\nEl juego ocupa toda la pantalla; si no, va en una ventana."))
+	col.add_child(_choice("TextScale", "Tamaño del texto", "text_scale", Settings.TEXT_SCALES,
+		"Tamaño del texto\nLetra más grande o más pequeña en los menús y las tarjetas. Lo que ya está abierto cambia al volver a abrirlo."))
+	col.add_child(CardScript.rule())
+
+	col.add_child(CardScript.section("Combate"))
+	col.add_child(_choice("CombatSpeed", "Velocidad", "combat_speed", Settings.COMBAT_SPEEDS,
+		"Velocidad de combate\nQué tan rápido van los golpes, las pausas y las animaciones de las peleas."))
+	col.add_child(_check("ScreenShake", "Sacudir al recibir golpes", "screen_shake",
+		"Sacudida\nEl personaje golpeado tiembla. Apáguelo si le marea."))
+	col.add_child(CardScript.rule())
+
+	col.add_child(CardScript.section("Ayuda"))
+	col.add_child(_check("ShowHints", "Mostrar consejos", "show_hints",
+		"Consejos\nTarjetas de ayuda la primera vez que aparece algo nuevo (el pueblo, el mapa, la primera pelea…)."))
+
+
+static func _check(node_name: String, text: String, key: String, tip: String) -> CheckBox:
+	var b := CheckBox.new()
+	b.name = node_name
+	b.text = text
+	b.tooltip_text = tip
+	b.set_pressed_no_signal(bool(Settings.get_value(key)))
+	b.toggled.connect(func(on: bool): Settings.set_value(key, on))
+	return b
+
+
+static func _choice(node_name: String, text: String, key: String, choices: Array, tip: String) -> Control:
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", 10)
+	var l := CardScript.label(text, 14, CardScript.TEXT, false)
+	l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	l.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	row.add_child(l)
+	var o := OptionButton.new()
+	o.name = node_name
+	o.tooltip_text = tip
+	o.custom_minimum_size = Vector2(190, 0)
+	for c in choices:
+		o.add_item(str(c[1]))
+	o.select(Settings.choice_index(key))
+	o.item_selected.connect(func(i: int): Settings.set_value(key, float(choices[i][0])))
+	row.add_child(o)
+	return row
+
+
+# --- Créditos -----------------------------------------------------------------------------
+
+## The credits as [heading, [lines]] pairs. Sound packs come from assets/audio/CREDITS.md
+## (its table); the rest is written here.
+static func credits_sections() -> Array:
+	var out: Array = []
+	out.append(["Darkest Tico", [
+		"Un roguelike de horror gótico tico: la hacienda del abuelo, los espantos de los cuentos y una deuda que no se paga sola.",
+		"Versión %s" % version(),
+	]])
+	out.append(["Arte", [
+		"Ilustraciones, retratos, poses y el pueblo generados en una computadora local con Stable Diffusion 1.5 (modelo DreamShaper 8, de Lykon), ControlNet e IP-Adapter, con las herramientas del proyecto (tools/).",
+	]])
+	var sounds: Array = sound_credit_lines()
+	if sounds.is_empty():
+		sounds = ["Efectos de sonido de paquetes CC0 (dominio público) de OpenGameArt."]
+	out.append(["Sonido", sounds])
+	out.append(["Motor", ["Godot Engine 4.7 (licencia MIT), godotengine.org."]])
+	out.append(["Herramientas", ["Programado con ayuda de Claude Code (Anthropic)."]])
+	return out
+
+
+## One line per sound pack in CREDITS.md: "Pack — Author (License)". Empty if the file is
+## missing (an export that left the .md out).
+static func sound_credit_lines() -> Array:
+	var out: Array = []
+	var f := FileAccess.open(CREDITS_PATH, FileAccess.READ)
+	if f == null:
+		return out
+	for line in f.get_as_text().split("\n"):
+		var t: String = line.strip_edges()
+		if not t.begins_with("| `"):
+			continue
+		var cells: PackedStringArray = t.trim_prefix("|").trim_suffix("|").split("|")
+		if cells.size() < 5:
+			continue
+		out.append("%s — %s (%s, OpenGameArt)" % [cells[1].strip_edges(), cells[2].strip_edges(), cells[4].strip_edges()])
+	return out
+
+
+static func version() -> String:
+	return str(ProjectSettings.get_setting("application/config/version", "0.0.0"))
+
+
+## Fills `col` with the credits in a scroll box.
+static func build_credits(col: VBoxContainer) -> void:
+	var scroll := ScrollContainer.new()
+	scroll.name = "CreditsScroll"
+	scroll.custom_minimum_size = Vector2(0, 380)
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	var body := VBoxContainer.new()
+	body.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	body.add_theme_constant_override("separation", 6)
+	scroll.add_child(body)
+	var w: float = col.custom_minimum_size.x - 24.0
+	for sec in credits_sections():
+		body.add_child(CardScript.section(str(sec[0])))
+		for line in sec[1]:
+			body.add_child(CardScript.label(str(line), 14, CardScript.TEXT, true, w))
+		body.add_child(CardScript.rule())
+	col.add_child(scroll)

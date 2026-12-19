@@ -1159,10 +1159,10 @@ Broken down 2026-12-19 under the owner's "do everything pending" mandate (see P6
 Order: P7-01 → P7-02 / P7-03 / P7-04 → P7-05 → P7-06 → P7-07 → P7-08 / P7-09 → P7-10 → P7-11.
 
 ### P7-01 · M · Title screen, settings and credits
-- Status: `todo` · Depends: — · Spec: `06` §4, `08`
+- Status: `review` (2026-12-19: fullscreen and the feel of the combat speeds need a look on a real window) · Depends: — · Spec: `06` §4, `08`
 - A title screen before the hub: Continuar / Nueva campaña (confirm card when a save exists) / Ajustes / Créditos / Salir; the game version (`application/config/version`) in a corner. Ajustes: volume per bus (reuses `volume_button.gd`'s settings), fullscreen/windowed, combat speed, text size, screen shake on/off, "Mostrar consejos" (P7-02); kept in `user://settings.cfg`. Créditos from `assets/audio/CREDITS.md` + tools/art notes.
-- Files: `scenes/bootstrap/title_screen.tscn` (new), `scripts/bootstrap/title_screen.gd`, `scripts/bootstrap/settings.gd` (new autoload or static), `scripts/bootstrap/main.gd`, `project.godot`
-- Done when: [ ] title → hub → expedition → hub works; [ ] settings persist and apply; [ ] tests (`tests/test_title_settings.gd`); [ ] screenshots in the handoff
+- Files: `scenes/bootstrap/title_screen.tscn` (new), `scripts/bootstrap/title_screen.gd`, `scripts/autoload/settings.gd` (new `Settings` autoload), `scripts/ui/settings_card.gd` (Ajustes + Créditos cards), `scripts/bootstrap/main.gd`, `project.godot` (version 0.7.0-beta); hub pause card (Esc / "Menú") in `hacienda_hub.gd`
+- Done when: [x] title → hub → expedition → hub works; [x] settings persist and apply; [x] tests (`tests/test_title_settings.gd`); [x] screenshots in the handoff (`tools/screens/title_screenshot.gd`)
 
 ### P7-02 · M · Guided first week (tutorial hints)
 - Status: `todo` · Depends: P7-01 · Spec: `06` §4, `01`, `02`

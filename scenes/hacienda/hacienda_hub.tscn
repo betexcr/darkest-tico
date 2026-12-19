@@ -200,8 +200,9 @@ text = "Salir de expedición"
 [node name="BtnQuit" type="Button" parent="BottomBar/Row"]
 layout_mode = 2
 size_flags_vertical = 4
-tooltip_text = "Salir del juego"
-text = "Salir"
+tooltip_text = "Menú (Esc)
+Ajustes, volver al título o salir del juego."
+text = "Menú"
 
 [node name="Building" type="PanelContainer" parent="."]
 visible = false

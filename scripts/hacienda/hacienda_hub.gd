@@ -8,6 +8,10 @@ extends Control
 ## region, difficulty and the start button on the bottom bar.
 
 signal start_mission_requested
+## P7-01: the pause card's "Volver al título".
+signal title_requested
+## P7-01: the town must be rebuilt (after the DEV reset); main.gd reopens it.
+signal reload_requested
 
 const InventorySlotScript := preload("res://scripts/ui/inventory_slot.gd")
 const ShopSlotScript := preload("res://scripts/ui/shop_slot.gd")
@@ -29,6 +33,7 @@ const HeroCardScript := preload("res://scripts/ui/hero_card.gd")
 const CardButtonScript := preload("res://scripts/ui/card_button.gd")
 const VolumeButtonScript := preload("res://scripts/ui/volume_button.gd")
 const GlossaryButtonScript := preload("res://scripts/ui/glossary_button.gd")
+const SettingsCardScript := preload("res://scripts/ui/settings_card.gd")
 const TownBuildingScript := preload("res://scripts/hacienda/town_building.gd")
 const ItemHoverScript := preload("res://scripts/ui/item_hover.gd")
 const StatusEffectsScript := preload("res://scripts/domain/status_effects.gd")
@@ -1643,7 +1648,51 @@ func _confirm_provisions() -> void:
 
 
 func _on_quit_pressed() -> void:
-	get_tree().quit()
+	show_pause_card()
+
+
+# --- Pause card (P7-01) -------------------------------------------------------------------
+
+## Esc in the town (or the "Menú" button): Ajustes / Volver al título / Salir del juego.
+func show_pause_card() -> AcceptDialog:
+	var made: Array = _card_dialog("Menú", 300.0)
+	var dlg: AcceptDialog = made[0]
+	var col: VBoxContainer = made[1]
+	dlg.name = "PauseCard"
+	dlg.ok_button_text = "Seguir jugando"
+	col.add_child(CardScript.label("La partida se guarda sola.", 13, CardScript.MUTED, true, 300.0))
+	var entries: Array = [
+		["Settings", "Ajustes", "Ajustes\nSonido, pantalla, tamaño del texto, velocidad de combate y consejos.", func():
+			dlg.hide()
+			_show_settings_card.call_deferred()],
+		["Title", "Volver al título", "Volver al título\nGuarda la partida y vuelve a la pantalla de inicio.", func():
+			dlg.hide()
+			SaveService.save_game()
+			title_requested.emit.call_deferred()],
+	]
+	if not OS.has_feature("web"):
+		entries.append(["Quit", "Salir del juego", "Salir del juego\nGuarda la partida y cierra el juego.", func():
+			SaveService.save_game()
+			get_tree().quit()])
+	for e in entries:
+		var b := Button.new()
+		b.name = str(e[0])
+		b.text = str(e[1])
+		b.tooltip_text = str(e[2])
+		b.custom_minimum_size = Vector2(300, 38)
+		b.pressed.connect(e[3])
+		col.add_child(b)
+	add_child(dlg)
+	_popup_card(dlg)
+	return dlg
+
+
+func _show_settings_card() -> void:
+	var made: Array = _card_dialog("Ajustes", 420.0)
+	made[0].ok_button_text = "Listo"
+	SettingsCardScript.build_settings(made[1])
+	add_child(made[0])
+	_popup_card(made[0])
 
 
 # --- Town view (P4-17) ------------------------------------------------------------------
@@ -1810,8 +1859,11 @@ func _unhandled_input(event: InputEvent) -> void:
 		_show_dev_menu()
 		get_viewport().set_input_as_handled()
 		return
-	if event.is_action_pressed("ui_cancel") and _window.visible:
-		close_building()
+	if event.is_action_pressed("ui_cancel"):
+		if _window.visible:
+			close_building()
+		else:
+			show_pause_card()
 		get_viewport().set_input_as_handled()
 
 
@@ -2041,11 +2093,14 @@ func _confirm_dev_reset() -> void:
 
 ## The dev reset itself (tests call it directly).
 func dev_reset_game() -> void:
-	SaveService.wipe_save()
-	GameState.dev_reset_campaign()
-	SaveService.save_game()
-	if is_inside_tree() and get_tree().current_scene == self:
+	SaveService.new_campaign()
+	if not is_inside_tree():
+		return
+	# Run on its own the hub reloads; inside main.tscn main reopens a fresh town (P7-01).
+	if get_tree().current_scene == self:
 		get_tree().reload_current_scene.call_deferred()
+	else:
+		reload_requested.emit()
 
 
 # --- Town event of the week (docs/02 §12) -----------------------------------------------

@@ -42,28 +42,43 @@ func _open() -> void:
 		var parts: Array = CardScript.new_card(false)
 		var col: VBoxContainer = parts[1]
 		col.add_child(CardScript.title_label("Sonido", 18, 240.0))
-		col.add_child(CardScript.section("Efectos"))
-		slider = HSlider.new()
-		slider.min_value = 0
-		slider.max_value = 100
-		slider.step = 1
-		slider.custom_minimum_size = Vector2(220, 24)
-		col.add_child(slider)
-		mute_box = CheckBox.new()
-		mute_box.text = "Silenciar"
-		col.add_child(mute_box)
-		col.add_child(CardScript.label("La música y las voces vienen después.", 12, CardScript.MUTED, true, 230.0))
+		var made: Array = add_volume_controls(col, queue_redraw)
+		slider = made[0]
+		mute_box = made[1]
 		_popup.add_child(parts[0])
 		add_child(_popup)
-		slider.value_changed.connect(func(v: float):
-			Sfx.set_volume(v / 100.0, mute_box.button_pressed)
-			Sfx.play("ui_click")
-			queue_redraw())
-		mute_box.toggled.connect(func(on: bool):
-			Sfx.set_volume(slider.value / 100.0, on)
-			queue_redraw())
 	slider.set_value_no_signal(roundf(Sfx.volume * 100.0))
 	mute_box.set_pressed_no_signal(Sfx.muted)
 	_popup.reset_size()
 	var at: Vector2 = get_screen_position() + Vector2(size.x - _popup.size.x, size.y + 4)
 	_popup.popup(Rect2i(Vector2i(at.round()), _popup.size))
+
+
+## The "Efectos" slider and mute box, wired to the Sfx autoload (which keeps them in
+## user://settings.cfg). Shared by this button's card and the Ajustes card (P7-01), so the
+## two never drift apart. `on_change` runs after every change. Returns [slider, mute_box].
+static func add_volume_controls(col: VBoxContainer, on_change: Callable = Callable()) -> Array:
+	col.add_child(CardScript.section("Efectos"))
+	var s := HSlider.new()
+	s.min_value = 0
+	s.max_value = 100
+	s.step = 1
+	s.custom_minimum_size = Vector2(220, 24)
+	s.tooltip_text = "Efectos\nVolumen de los golpes, los pasos y los sonidos de los menús."
+	col.add_child(s)
+	var m := CheckBox.new()
+	m.text = "Silenciar"
+	col.add_child(m)
+	col.add_child(CardScript.label("La música y las voces vienen después.", 12, CardScript.MUTED, true, 230.0))
+	s.set_value_no_signal(roundf(Sfx.volume * 100.0))
+	m.set_pressed_no_signal(Sfx.muted)
+	s.value_changed.connect(func(v: float):
+		Sfx.set_volume(v / 100.0, m.button_pressed)
+		Sfx.play("ui_click")
+		if on_change.is_valid():
+			on_change.call())
+	m.toggled.connect(func(on: bool):
+		Sfx.set_volume(s.value / 100.0, on)
+		if on_change.is_valid():
+			on_change.call())
+	return [s, m]
