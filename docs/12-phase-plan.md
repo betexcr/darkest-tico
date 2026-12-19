@@ -1212,9 +1212,10 @@ Order: P7-01 → P7-02 / P7-03 / P7-04 → P7-05 → P7-06 → P7-07 → P7-08 /
 - Done when: [ ] targets in doc 06; [ ] report mode; [ ] bot telemetry run in `docs/playtests/`
 
 ### P7-10 · S · Accessibility pass
-- Status: `todo` · Depends: P7-01, P7-04 · Spec: `06` §4
+- Status: `review` (look at the screenshots and play a fight with the keyboard) · Depends: P7-01, P7-04 · Spec: `06` §4
 - Colour-blind-safe status and element chips (shape or letter, not colour alone), contrast check on cards, all actions reachable by keyboard (Tab/Enter/Esc; number keys for skills in combat), reduced motion setting (no screen shake, shorter flashes). Also (found by P7-06 / P7-04): portraits drawn far below their size (512 px at 56–69 px) shimmer with the linear filter; use mipmaps + a mipmap filter there. The expedition stat line wraps "Resolución" onto its own line.
-- Done when: [ ] keyboard-only run through a fight and the hub; [ ] settings; [ ] screenshots
+- Built: ▲/▼ marks on statuses, buffs, quirks and bad bullets; room letters on the map and legend; skill kind marks; ×/+/▼ over pickable fighters; price arrows; `scripts/ui/contrast.gd` + `tests/test_contrast.gd` (two log reds fixed); 3 px focus ring; keyboard play in the hub (buildings in the Tab order) and the expedition (hotkeys 1–9, target cursor, arrows on the map) + `tests/test_keyboard.gd`; "Reducir movimiento"; portrait mipmaps; stat lines; Glosario `teclado`; `tools/screens/a11y_screenshot.gd`; doc 10 "Accessibility".
+- Done when: [x] keyboard-only run through a fight and the hub; [x] settings; [x] screenshots
 
 ### P7-11 · S · Beta sign-off (owner)
 - Status: `todo` · Depends: all P7
