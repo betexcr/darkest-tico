@@ -1165,7 +1165,7 @@ Order: P7-01 → P7-02 / P7-03 / P7-04 → P7-05 → P7-06 → P7-07 → P7-08 /
 - Done when: [x] title → hub → expedition → hub works; [x] settings persist and apply; [x] tests (`tests/test_title_settings.gd`); [x] screenshots in the handoff (`tools/screens/title_screenshot.gd`)
 
 ### P7-02 · M · Guided first week (tutorial hints)
-- Status: `todo` · Depends: P7-01 · Spec: `06` §4, `01`, `02`
+- Status: `in-progress (claude, betomm/blissful-dijkstra-f06pdx, 2026-12-19)` · Depends: P7-01 · Spec: `06` §4, `01`, `02`
 - One-time contextual hint cards (item-card style) the first time the player meets each thing: the town, the Terminal, the Pulpería kit prompt, the map, a trap, a curio, the first fight (positions, Guard, stress), Luz, hunger, camp, Al Borde, the first Quebranto, the week change, building upgrades. Data in `data/hints.json` (id, trigger, title, text in Tico Spanish); seen ids saved in `GameState` (save bump + fixture); "Mostrar consejos" off skips them; a "Reiniciar consejos" button in Ajustes.
 - Done when: [ ] ≥ 15 hints firing at the right moment; [ ] never twice; [ ] save migration fixture; [ ] validator checks `hints.json`; [ ] tests
 
