@@ -1190,9 +1190,10 @@ Order: P7-01 → P7-02 / P7-03 / P7-04 → P7-05 → P7-06 → P7-07 → P7-08 /
 - Done when: [x] extraction tool; [x] language setting in Ajustes; [x] tests; [x] doc 10 note (P7-05b still to do)
 
 ### P7-06 · M · Performance and memory budget
-- Status: `todo` · Depends: — · Spec: `06` §4, `13`
+- Status: `review` (owner: look at enemies, portraits, event pictures and backgrounds in a real window, now imported as lossy WebP at quality 0.85; raise `quality` in `data/perf_budget.json` `textures.rules` if anything looks soft) · Depends: — · Spec: `06` §4, `13`
 - Measure: load time of hub / map / combat, frame time in a 4-vs-4 fight, memory after 10 expeditions (leaks: nodes and textures freed), texture import settings (portraits and backgrounds sized and compressed for the screen they appear on), save size. Budget written into doc 13; fix the worst offenders; a headless perf script (`tools/perf_probe.gd`) that fails over budget.
-- Done when: [ ] budget in doc 13; [ ] probe passes; [ ] no leak over 10 expeditions; [ ] before/after numbers in the handoff
+- Built (2026-12-19): `tools/perf_probe.gd` (title / town / map / 4-vs-4 fight load and frame time, counts per screen, the town after N expeditions in a row, a late-campaign save, imported pictures and `.pck`; `--textures` writes the texture audit), budget `data/perf_budget.json`, `tests/test_perf_budget.gd` (2 expeditions, ~25 s), `tools/texture_import.py` (import settings per folder from the budget file, run by `tools/build.sh`; `*.import` is not in git). Leaks fixed: `GameState._tex_cache` kept every texture (town texture memory 66 → 145 MB over 10 expeditions, now flat at 33 MB) and the hub's unused `Ground` node (1 orphan per town). `.pck` 115 → 35 MB. Reports `docs/playtests/2026-12-19-perf.md`, `docs/playtests/2026-12-19-texture-audit.md`; doc 13 §7.
+- Done when: [x] budget in doc 13; [x] probe passes; [x] no leak over 10 expeditions; [x] before/after numbers in the handoff
 
 ### P7-07 · L · Balance pass #2 (final balancing)
 - Status: `todo` · Depends: P6-52 · Spec: `04`, `06` §4

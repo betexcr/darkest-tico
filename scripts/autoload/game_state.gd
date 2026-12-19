@@ -123,6 +123,10 @@ var feria_stock: Array = []
 ## The Taller's weapons and armor this week (P3-05e, owner 2026-11-22): ids, one of each.
 var taller_stock: Array = []
 var _next_uid: int = 1
+## load_texture's cache of pictures read straight from a PNG (not imported yet): path ->
+## WeakRef, so one stays only while a node still shows it (P7-06: a strong cache of every
+## texture kept each portrait, sprite and enemy ever drawn in memory for the whole session).
+## Imported textures need none: ResourceLoader shares a loaded resource while it is in use.
 var _tex_cache: Dictionary = {}
 ## True while a fight is on: only `equip_turn_hero` may change equipment, and it costs
 ## their turn (owner 2026-11-08; before that gear was fully locked in combat).
@@ -1231,17 +1235,20 @@ func art_id(h: Dictionary) -> String:
 func load_texture(path: String) -> Texture2D:
 	if path == "":
 		return null
-	if _tex_cache.has(path):
-		return _tex_cache[path]
-	var tex: Texture2D = null
 	if ResourceLoader.exists(path):
-		tex = load(path) as Texture2D
-	elif FileAccess.file_exists(path):
+		return load(path) as Texture2D
+	if _tex_cache.has(path):
+		var cached = (_tex_cache[path] as WeakRef).get_ref()
+		if cached != null:
+			return cached
+		_tex_cache.erase(path)
+	var tex: Texture2D = null
+	if FileAccess.file_exists(path):
 		var img := Image.load_from_file(ProjectSettings.globalize_path(path))
 		if img != null and not img.is_empty():
 			tex = ImageTexture.create_from_image(img)
 	if tex != null:
-		_tex_cache[path] = tex
+		_tex_cache[path] = weakref(tex)
 	return tex
 
 

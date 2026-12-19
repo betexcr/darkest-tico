@@ -1836,6 +1836,8 @@ func _build_town() -> void:
 	ground.stretch_mode = TextureRect.STRETCH_SCALE
 	if _painted == null:
 		_town.add_child(ground)
+	else:
+		ground.free()  # P7-06: never parented, so nothing else would free it (one leaked per town)
 	var rows: Array = _town_data.get("buildings", []).duplicate()
 	rows.sort_custom(func(a, b): return float(a.get("bottom", 0)) < float(b.get("bottom", 0)))
 	for row in rows:

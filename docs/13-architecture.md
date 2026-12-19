@@ -239,3 +239,71 @@ Every file has a `_doc` string that explains its fields; the validator is the st
 | `godot --path . -s tools/screens/<name>.gd -- <out_dir>` | Screenshots for owner reviews (needs a window or `xvfb-run`; see each script's header). |
 
 None of these touch the owner's save (§2).
+
+## 7. Performance and memory budget (P7-06)
+
+**Where:** the numbers are in `data/perf_budget.json`. `tools/perf_probe.gd` measures them and exits 1 when one is over. `tests/test_perf_budget.gd` runs a 2-expedition form of the probe in about 25 s.
+
+```
+godot --headless --path . -s tools/perf_probe.gd -- [--expeditions 10] [--report docs/playtests/<date>-perf.md]
+xvfb-run -a -s "-screen 0 1280x720x24" godot --path . --rendering-driver opengl3 -s tools/perf_probe.gd -- \
+  --pck build/linux/DarkestTico.pck --textures docs/playtests/<date>-texture-audit.md
+```
+
+The second form adds texture and video memory, real draws and the `.pck` check.
+
+**What the probe does:** it drives the game the way `main.gd` does:
+1. It opens the title screen, the town and the map.
+2. It turns the first fight on the way to the boss into 4 one-position enemies of the region. It times that fight's start and 240 of its frames at normal speed.
+3. It plays N expeditions in a row with the smoke bot, at ×20 speed. Each expedition has a new random party and goes to the next region, so new art keeps coming in. Each one goes through the victory screen and the end of the week.
+4. After each expedition it opens the town again in one fixed state (the catalog party and no town event) and counts nodes, objects, resources, orphan nodes and memory there.
+5. It writes and reads back a late-campaign save. That save has every upgrade, 40 seasoned heroes, a full graveyard and a full alforja.
+6. It weighs the imported pictures, and with `--pck` the export.
+
+`--textures` also samples every picture drawn on each screen (every building page, the hero sheet, the info panels, the fight). It writes the texture audit: source pixels, file size, imported size and the largest size drawn. `--orphans` and `--state-sizes` are for hunting leaks.
+
+**Timings vary from machine to machine.** The cloud machine that set these numbers has 4 shared cores, and with xvfb it renders frames in software. So the `ms` budgets have about 3× headroom and are only a guard against big regressions. The machine-independent budgets are counts, bytes and growth.
+
+| Budget | Value | Measured 2026-12-19 |
+|---|---|---|
+| Load to the first frame: title (with `main.tscn`, which preloads the town and expedition scenes) / town / map / 4-vs-4 fight | ≤ 3000 / 2500 / 2000 / 1500 ms | 600–970 / 410–600 / 110–340 / 100–320 ms |
+| 4-vs-4 fight frame, p95 | ≤ 33 ms headless (scripts and layout only), ≤ 250 ms rendered | 7–9 ms headless; 76–98 ms rendered in software (llvmpipe) |
+| Nodes at title / town / map / fight | ≤ 100 / 1000 / 400 / 500 | 34 / 656 / 150 / 205 |
+| Objects at title / town / map / fight | ≤ 3000 / 6000 / 4000 / 4500 | 1690 / 3480–3580 / 2140–2240 / 2350–2500 |
+| Static memory at the town / in a fight | ≤ 150 / 160 MB | 68–77 / 60–85 MB |
+| Texture memory at the town / map / fight | ≤ 60 / 80 / 80 MB | 27 / 40 / 44 MB |
+| Orphan nodes, any screen | ≤ 2 | 0 |
+| Growth over expeditions 2 → 10: nodes / objects / resources / orphans / static / textures | ≤ 40 / 150 / 60 / 0 / 12 MB / 8 MB | −5 / −1 / +8 / 0 / +0.4 MB / 0 MB |
+| Late-campaign save: size / save / load | ≤ 256 KB / 250 ms / 400 ms | 113 KB (82 KB compact) / 5–13 ms / 14–30 ms |
+| Imported pictures (`.godot/imported`) | ≤ 60 MB | 32.6 MB |
+| Linux `.pck` | ≤ 60 MB | 35.2 MB |
+
+Resources rise for the first few expeditions and then stay flat: `Sfx` keeps every sound it has played (at most `data/sfx.json`'s list). The graveyard fills up to `limits.graveyard_cap`.
+
+**Leaks fixed by P7-06:**
+
+| Leak | Before | After |
+|---|---|---|
+| `GameState._tex_cache` held every texture ever loaded, for the whole session. That is every portrait, pose sprite and enemy seen. | Texture memory at the town went 66 → 145 MB over 10 expeditions, and static memory grew about 23 MB per expedition headless. | Imported textures are no longer cached there: `ResourceLoader` shares a loaded resource while it is in use. Only PNGs read straight from disk (art not imported yet) are cached, through a `WeakRef`. Texture memory stays at 32–34 MB. |
+| The hub built a `Ground` TextureRect even when the painted town replaced it, and never freed it. | +1 orphan node per town opened (more with each visit). | It is freed at once. 0 orphans. |
+
+**Texture import settings:** the `*.import` files are not in git, so the settings for each folder are in `data/perf_budget.json` `textures.rules`. `python3 tools/texture_import.py` writes them into the `.import` files; `--check` lists the files that differ, and `--list` shows every picture with its rule. `tools/build.sh` runs it after its first import and imports again, so every build carries these settings. After pulling, run the tool once and then `godot --import`, or the probe reports the drift. A new art folder gets the `default` rule unless you add one. The rules come from the texture audit (`docs/playtests/2026-12-19-texture-audit.md`):
+
+- Mipmaps are on only for item icons. The item card draws those with a mipmap filter; nothing else in the game uses one, so elsewhere mipmaps were 25% of memory spent for nothing.
+- The opaque paintings use lossy WebP at quality 0.85: enemies, portraits, events and backgrounds. None of them has alpha.
+- Cut-outs with alpha stay lossless: sprites and town buildings. So do the small icons.
+- Sprites are limited to 512 px. The largest are 768 px, and they are drawn at most 262 px tall.
+- No other limit is needed. Portraits (512 px) are drawn up to 243 px and enemies up to 380 px. Backgrounds fill the screen. That is about ×2 at most, which is what a 1440p window needs.
+
+The source PNGs and their `.metadata.json` are unchanged.
+
+| Pictures | Imported before | Imported after |
+|---|---:|---:|
+| sprites (288) | 34.0 MB | 19.4 MB |
+| enemies (64) | 22.1 MB | 1.5 MB |
+| events (63) | 23.6 MB | 2.1 MB |
+| portraits (32) | 11.6 MB | 0.8 MB |
+| ui_bg (11) | 11.4 MB | 0.6 MB |
+| town, items, status, map nodes | 9.8 MB | 8.1 MB |
+| **All (663)** | **112.4 MB** | **32.6 MB** |
+| Linux `.pck` (`tools/build.sh --only linux`) | **115.0 MB** (120,556,644 bytes) | **35.2 MB** (36,865,684 bytes) |

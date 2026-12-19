@@ -6,8 +6,9 @@
 # - Fetches the official export templates for the Godot version in use into DIR (default:
 #   ~/.local/share/godot/export_templates/<ver>, where Godot looks), unless they are there.
 #   With another DIR, the default place becomes a symlink to it.
-# - Imports the project (the *.import files are not in git), then runs --export-release for
-#   each preset in export_presets.cfg into build/<platform>/.
+# - Imports the project (the *.import files are not in git), writes the texture import settings
+#   from data/perf_budget.json (tools/texture_import.py, P7-06) and imports again what changed,
+#   then runs --export-release for each preset in export_presets.cfg into build/<platform>/.
 # - The Windows file/product version fields are synced from application/config/version in
 #   project.godot first (Windows wants four numbers: 0.7.0-beta -> 0.7.0.0).
 # - After the Linux export, the build is started headless with `-- --smoke`
@@ -105,6 +106,13 @@ mkdir -p "$ROOT/build"
 touch "$ROOT/build/.gdignore"  # the editor must not scan or import the builds
 echo "== Importing"
 "$GODOT" --headless --path "$ROOT" --import >/dev/null 2>&1 || true
+# P7-06: the texture import settings (data/perf_budget.json `textures`; *.import is not in
+# git), then a second import for the pictures whose settings changed.
+TEX_OUT="$(python3 "$ROOT/tools/texture_import.py")"
+echo "$TEX_OUT"
+if [[ "$TEX_OUT" != *" 0 .import files rewritten"* ]]; then
+	"$GODOT" --headless --path "$ROOT" --import >/dev/null 2>&1 || true
+fi
 
 declare -A PRESET=( [windows]="Windows Desktop" [linux]="Linux" )
 declare -A OUT=( [windows]="windows/DarkestTico.exe" [linux]="linux/DarkestTico.x86_64" )

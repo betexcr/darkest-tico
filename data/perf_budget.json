@@ -1,0 +1,27 @@
+{
+  "_doc": "P7-06 performance and memory budget, checked by tools/perf_probe.gd (a short form by tests/test_perf_budget.gd); doc 13 §7 explains each number and how they were measured. load_ms: wall time from opening a screen to its first frame drawn (title includes loading main.tscn, which preloads the town and expedition scenes; fight is from the click on the room to the first hero turn of a 4-vs-4 fight). frame_ms.<headless|rendered>.fight_p95: the 95th-percentile frame in that fight at normal speed (headless = scripts and layout only; rendered = with a renderer; the cloud's xvfb renders in software, so that number is far above a real GPU's). The ms numbers carry about 3x headroom over a busy shared cloud CPU; counts, bytes and growth do not depend on the machine and are the real budget. counts: per screen, the most nodes / objects / resources / orphan nodes, static MB and texture MB (texture_mb is 0 in headless runs). leak: the town (opened again in one fixed state: catalog party, no event) after `warmup` expeditions vs after `expeditions`; max_<count>_growth is the most each may grow, max_orphans the most orphan nodes at any town. save: a late-campaign save (every upgrade, the roster at its 40 beds, graveyard and alforja full). pck_mb: the Linux .pck of tools/build.sh (perf_probe --pck build/linux/DarkestTico.pck). textures: see its own _doc.",
+  "load_ms": {"title": 3000, "hub": 2500, "map": 2000, "fight": 1500},
+  "frame_ms": {"headless": {"fight_p95": 33}, "rendered": {"fight_p95": 250}},
+  "counts": {
+    "title": {"nodes": 100, "objects": 3000, "resources": 200, "orphans": 2, "static_mb": 100, "texture_mb": 40},
+    "hub": {"nodes": 1000, "objects": 6000, "resources": 300, "orphans": 2, "static_mb": 150, "texture_mb": 60},
+    "map": {"nodes": 400, "objects": 4000, "resources": 300, "orphans": 2, "static_mb": 150, "texture_mb": 80},
+    "fight": {"nodes": 500, "objects": 4500, "resources": 300, "orphans": 2, "static_mb": 160, "texture_mb": 80}
+  },
+  "leak": {"expeditions": 10, "warmup": 2, "max_nodes_growth": 40, "max_objects_growth": 150, "max_resources_growth": 60, "max_orphans_growth": 0, "max_static_mb_growth": 12, "max_texture_mb_growth": 8, "max_orphans": 2},
+  "save": {"max_kb": 256, "save_ms": 250, "load_ms": 400},
+  "pck_mb": 60,
+  "textures": {
+    "_doc": "Import settings per folder, written into the .import files by tools/texture_import.py (the .import files are not in git; tools/build.sh applies these before every export). Chosen from the texture audit (docs/playtests/2026-12-19-texture-audit.md): mipmaps only where a mipmap filter draws them (item icons in the item card); lossy WebP for the opaque paintings (no alpha), lossless for cut-outs with alpha and small icons; sprites limited to 512 px (drawn at most 262 px tall). imported_mb: the most all imported pictures may weigh (.godot/imported, what the .pck carries).",
+    "imported_mb": 60,
+    "rules": [
+      {"glob": "assets/items/*", "compress": "lossless", "mipmaps": true},
+      {"glob": "assets/sprites/*", "compress": "lossless", "mipmaps": false, "size_limit": 512},
+      {"glob": "assets/enemies/*", "compress": "lossy", "quality": 0.85, "mipmaps": false},
+      {"glob": "assets/portraits/*", "compress": "lossy", "quality": 0.85, "mipmaps": false},
+      {"glob": "assets/events/*", "compress": "lossy", "quality": 0.85, "mipmaps": false},
+      {"glob": "assets/ui_bg/*", "compress": "lossy", "quality": 0.85, "mipmaps": false}
+    ],
+    "default": {"compress": "lossless", "mipmaps": false}
+  }
+}

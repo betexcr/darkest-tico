@@ -226,7 +226,7 @@ python3 tools/telemetry_report.py <log>
 
 - **Build:** `tools/build.sh [--templates-dir DIR] [--only linux|windows] [--godot PATH] [--no-smoke]` (Godot from `--godot`, `$GODOT` or `godot` on the PATH). It:
   - fetches the official export templates for the running Godot version (`Godot_v4.7.2-stable_export_templates.tpz`, 1.3 GB) unless they are already in DIR. Only the Linux and Windows x86_64 files are kept (~470 MB) and the `.tpz` is deleted. DIR defaults to `~/.local/share/godot/export_templates/4.7.2.stable`, where Godot looks; any other DIR gets a symlink from there. Cloud agents use `<scratchpad>/godot_templates`. Never commit templates or builds;
-  - imports the project (`*.import` files are not in git);
+  - imports the project (`*.import` files are not in git), writes the texture import settings from `data/perf_budget.json` `textures` into them (`tools/texture_import.py`, P7-06, doc 13 §7) and imports again what changed;
   - syncs the Windows `file_version` / `product_version` / `file_description` in `export_presets.cfg` from `application/config/version` (Windows wants four numbers: `0.7.0-beta` → `0.7.0.0`, and the full version goes in the description);
   - runs `--headless --export-release` for each preset into `build/<platform>/` (in `.gitignore`, with a `.gdignore` so the editor skips it). Logs go to `build/export_<platform>.log`;
   - after the Linux export, runs the smoke check (below) and prints the sizes.
@@ -234,8 +234,10 @@ python3 tools/telemetry_report.py <log>
 
   | Preset | Files | Size |
   |---|---|---|
-  | Windows Desktop (x86_64) | `build/windows/DarkestTico.exe` (104 MB) + `DarkestTico.pck` (112 MB) | 217 MB |
-  | Linux (x86_64) | `build/linux/DarkestTico.x86_64` (70 MB) + `DarkestTico.pck` (112 MB) | 183 MB |
+  | Windows Desktop (x86_64) | `build/windows/DarkestTico.exe` (104 MB) + `DarkestTico.pck` (35 MB) | 139 MB |
+  | Linux (x86_64) | `build/linux/DarkestTico.x86_64` (70 MB) + `DarkestTico.pck` (35 MB) | 105 MB |
+
+  P7-06 (2026-12-19) cut the `.pck` from 115 MB to 35 MB with texture import settings (lossy WebP for the opaque paintings, no unused mipmaps); the budget is `pck_mb` in `data/perf_budget.json`, checked with `tools/perf_probe.gd -- --pck build/linux/DarkestTico.pck`.
 
   The pack is 1,667 files: mostly the imported textures (752 `.ctex`/`.oggvorbisstr` under `.godot/imported`), then the scripts as binary tokens (`script_export_mode=2`) and the JSON data.
 - **Filters** (`export_presets.cfg`, the same for each preset):
