@@ -17,6 +17,46 @@ Newest entry first. Every agent session ends by adding an entry here (rules: [..
 
 ---
 
+## 2026-12-19 (93) — P7-09: telemetry targets
+- **Agent / branch:** Claude Code (orchestrated subagent) / `betomm/blissful-dijkstra-f06pdx`
+- **Status after session:** P7-09 review (the owner reads the seven bands in doc 06 §4).
+- **Changed:**
+  - Seven Beta exit targets with bands in doc 06 §4:
+
+    | Target | Band |
+    |---|---|
+    | `week2` | ≥ 75% |
+    | `bank_slope` | −250 to +1 500 ₡/week |
+    | `broke` | ≤ 15% |
+    | `class_top` | ≤ 65% |
+    | `class_count` | ≥ 8 |
+    | `deaths` | 0.05–0.25 per expedition |
+    | `crash_free` | ≥ 98% |
+
+  - `tools/telemetry_report.py --targets [path] [--no-fail]` prints each target against its band.
+  - New telemetry event `campaign_start`.
+  - `tools/test_telemetry_report.py` is a Python unittest that keeps doc 06 and `TARGETS` in step.
+  - Bot run written up in `docs/playtests/2026-12-19-p7-09.md`.
+- **Verified:** validator 0 errors; Python unittest OK; full suite 47/47.
+- **Bot results** (4 × 16 weeks):
+
+  | Target | Result | Verdict |
+  |---|---|---|
+  | `week2` | 100% | PASS |
+  | `bank_slope` | +27 ₡/week | PASS |
+  | `class_count` | 10 | PASS |
+  | `crash_free` | 100% | PASS |
+  | `broke` | 25% (1 of 4, one-week dip) | FAIL |
+  | `class_top` | 87% (montador, from the starting four) | FAIL |
+  | `deaths` | 0.03 per expedition (the bot is very careful) | FAIL |
+
+  These are inputs for P7-07.
+- **Decided for the owner:**
+  - Every band (sources: doc 04 §4–5, doc 06 §7).
+  - "Broke" means any week ends under 500 ₡.
+  - Deaths count as a failure at both ends of the band.
+- **Next step:** P7-07 decides whether the three failures are bot habits or real balance problems: run more sessions, `--party` per class and a less careful bot, then tune.
+
 ## 2026-12-19 (92) — P7-08: QA regression suite
 - **Agent / branch:** Claude Code (orchestrated subagent) / `betomm/blissful-dijkstra-f06pdx`
 - **Status after session:** P7-08 review (the screenshot diff runs against a real release baseline at the next release candidate).
