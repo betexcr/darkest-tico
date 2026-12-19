@@ -6,7 +6,7 @@ const DataLoaderScript := preload("res://scripts/data/data_loader.gd")
 ## Loads region JSON from res://data/regions/
 
 static func load_region(path: String) -> Dictionary:
-	var parsed: Variant = DataLoaderScript.load_json(path)
+	var parsed: Variant = DataLoaderScript.load_json(path, false)
 	if parsed is Dictionary:
 		return parsed
 	return {}

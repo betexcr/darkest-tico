@@ -299,7 +299,7 @@ func _make_buff_icon(b: Dictionary) -> Control:
 	var forever: bool = n >= 99  # structural: the camp's "whole expedition" marker
 	box.tooltip_text = "%s — %s\n%s · %s\n%s" % [str(b.get("name", "?")), tr("maldición") if bad else tr("bendición"),
 		str(b.get("from", "fogata")).capitalize(),
-		tr("toda la expedición") if forever else tr("%d pelea%s más") % [n, "" if n == 1 else "s"],
+		tr("toda la expedición") if forever else tr_n("%d pelea más", "%d peleas más", n) % n,
 		CampingSystemScript.mods_text(mods)]
 	if not forever:
 		var l := Label.new()
@@ -335,11 +335,11 @@ func _make_status_icon(id: String, turns: int, value: int, stacks: int = 1) -> C
 		"susto":
 			tip += tr(" (+%d estrés por turno)") % value
 		"santiguado":
-			tip += tr(" (%d golpe%s)") % [value, "" if value == 1 else "s"]
+			tip += tr_n(" (%d golpe)", " (%d golpes)", value) % value
 	if stacks > 1:
 		tip += " ×%d" % stacks
 	if turns > 0 and turns < 90:
-		tip += tr(" — %d turno%s") % [turns, "" if turns == 1 else "s"]
+		tip += tr_n(" — %d turno", " — %d turnos", turns) % turns
 	tip += "\n" + str(d.get("description", ""))
 	box.tooltip_text = tip
 	if _status_tex.has(id):

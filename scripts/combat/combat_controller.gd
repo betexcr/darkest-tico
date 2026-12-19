@@ -944,11 +944,10 @@ func _objective_fallen() -> void:
 	_refresh_units()
 
 
+## "El Herrero" -> "el Herrero" in the middle of a sentence (P7-05b: the article list is in the
+## catalog, I18n.mid_sentence).
 static func _lower_article(name: String) -> String:
-	for art in ["El ", "La ", "Los ", "Las "]:
-		if name.begins_with(art):
-			return art.to_lower() + name.substr(art.length())
-	return name
+	return I18n.mid_sentence(name)
 
 
 ## Mirror images with no real enemy left fade away (the fight is won).

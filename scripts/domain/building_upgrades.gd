@@ -16,7 +16,7 @@ static func data() -> Dictionary:
 		if f != null:
 			var j := JSON.new()
 			if j.parse(f.get_as_text()) == OK and j.data is Dictionary:
-				_data = j.data
+				_data = I18n.keep(j.data, PATH, "building_upgrades")  # P7-05b: texts in the current language
 		if _data.is_empty():
 			push_error("upgrades.json: missing or invalid")
 	return _data
@@ -113,20 +113,20 @@ static func effect_text(effect: String, v: float) -> String:
 		"relief_bonus":
 			return I18n.t("+%d%% de alivio") % int(round(v * 100.0))
 		"extra_slots":
-			return I18n.t("+%d cupo%s por actividad") % [int(v), "" if int(v) == 1 else "s"]
+			return I18n.tn("+%d cupo por actividad", "+%d cupos por actividad", int(v)) % int(v)
 		"weapon_rank_cap":
 			return I18n.t("armas hasta rango %d") % int(v)
 		"armor_rank_cap":
 			return I18n.t("armaduras hasta rango %d") % int(v)
 		"extra_stock":
-			return I18n.t("+%d accesorio%s en el puesto") % [int(v), "" if int(v) == 1 else "s"]
+			return I18n.tn("+%d accesorio en el puesto", "+%d accesorios en el puesto", int(v)) % int(v)
 		"extra_gear_stock":
-			return I18n.t("+%d arma%s y +%d armadura%s en el taller") % [int(v), "" if int(v) == 1 else "s", int(v), "" if int(v) == 1 else "s"]
+			return I18n.tn("+%d arma y +%d armadura en el taller", "+%d armas y +%d armaduras en el taller", int(v)) % [int(v), int(v)]
 		"camp_extra_class_skills":
-			return I18n.t("+%d habilidad%s de oficio por fogata") % [int(v), "" if int(v) == 1 else "es"]
+			return I18n.tn("+%d habilidad de oficio por fogata", "+%d habilidades de oficio por fogata", int(v)) % int(v)
 		# P6-50
 		"extra_recruits":
-			return I18n.t("+%d candidato%s por semana") % [int(v), "" if int(v) == 1 else "s"]
+			return I18n.tn("+%d candidato por semana", "+%d candidatos por semana", int(v)) % int(v)
 		"roster_cap":
 			return I18n.t("%d camas en la hacienda") % int(v)
 		"recruit_level":
@@ -134,11 +134,11 @@ static func effect_text(effect: String, v: float) -> String:
 		"heal_discount":
 			return I18n.t("-%d%% en el EBAIS") % int(round(v * 100.0))
 		"extra_treatments":
-			return I18n.t("+%d tratamiento%s por héroe a la semana") % [int(v), "" if int(v) == 1 else "s"]
+			return I18n.tn("+%d tratamiento por héroe a la semana", "+%d tratamientos por héroe a la semana", int(v)) % int(v)
 		"extra_inventory":
-			return I18n.t("+%d espacio%s en la alforja") % [int(v), "" if int(v) == 1 else "s"]
+			return I18n.tn("+%d espacio en la alforja", "+%d espacios en la alforja", int(v)) % int(v)
 		"late_gear":
-			return I18n.t("%d pieza%s infernal%s por semana") % [int(v), "" if int(v) == 1 else "s", "" if int(v) == 1 else "es"]
+			return I18n.tn("%d pieza infernal por semana", "%d piezas infernales por semana", int(v)) % int(v)
 	return str(v)
 
 

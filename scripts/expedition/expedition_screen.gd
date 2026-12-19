@@ -495,7 +495,7 @@ func _effects_bbcode(u: Dictionary) -> String:
 		out.append(tr("[color=#999999]Ninguno.[/color]"))
 	for b in camp:
 		var n: int = int(b.get("fights", 0))
-		var when: String = tr("toda la expedición") if n >= 99 else tr("%d pelea%s") % [n, "" if n == 1 else "s"]
+		var when: String = tr("toda la expedición") if n >= 99 else tr_n("%d pelea", "%d peleas", n) % n
 		var bad: bool = CampingSystemScript.is_debuff(b.get("mods", {}))
 		out.append("[color=#%s][b]%s[/b][/color] [color=#bbbbbb](%s, %s)[/color] [%s]" % [
 			"e07a6a" if bad else "ffd27a", str(b.get("name", "?")), str(b.get("from", "fogata")), when,
@@ -512,11 +512,11 @@ func _effects_bbcode(u: Dictionary) -> String:
 			"susto":
 				extra.append(tr("+%d estrés/turno") % int(e["value"]))
 			"santiguado":
-				extra.append(tr("%d golpe%s") % [int(e["value"]), "" if int(e["value"]) == 1 else "s"])
+				extra.append(tr_n("%d golpe", "%d golpes", int(e["value"])) % int(e["value"]))
 		if int(e["stacks"]) > 1:
 			extra.append("×%d" % int(e["stacks"]))
 		if int(e["turns"]) > 0 and int(e["turns"]) < 90:
-			extra.append(tr("%d turno%s") % [int(e["turns"]), "" if int(e["turns"]) == 1 else "s"])
+			extra.append(tr_n("%d turno", "%d turnos", int(e["turns"])) % int(e["turns"]))
 		var mods: String = _mods_text(u, id)
 		var col: String = "#ff8a7a" if StatusEffectsScript.is_negative(id) else "#9fd4ff"
 		# Hover the name for the full description.
@@ -1010,13 +1010,13 @@ func _resolve_event(text: String, lines: PackedStringArray = PackedStringArray()
 		_show_result(title, text, lines)
 
 
-## Good (1), bad (-1) or neutral (0) for one result line. Stress and light read the other way
-## round from PV: "estrés -6" is good news, "Luz -25" bad.
+## Good (1), bad (-1) or neutral (0) for one result line: what the code that wrote it said
+## (ResultTone, P7-05b). A buff or curse for N fights lists its mods in parentheses ("Maldición
+## del altar (-5 precisión, +10 % estrés recibido) por 3 peleas."): judged by those mods, each
+## read like a card bullet (is_bad_line), not by the "+" signs in it.
 static func _result_tone(line: String) -> int:
-	var t: String = line.to_lower()
-	# A buff or curse for N fights lists its mods in parentheses ("Maldición del altar
-	# (-5 precisión, +10 % estrés recibido) por 3 peleas."): judge it by those mods, each
-	# read like a card bullet (is_bad_line), not by the "+" signs in it.
+	if ResultTone.has(line):
+		return ResultTone.of(line)
 	var mods_re := RegEx.create_from_string("\\(([^()]*[+-]\\d[^()]*)\\)")
 	var mm := mods_re.search(line)
 	if mm != null:
@@ -1028,20 +1028,6 @@ static func _result_tone(line: String) -> int:
 		if bad == parts.size():
 			return -1
 		return 1 if bad == 0 else 0
-	var re := RegEx.create_from_string("estrés\\s*([+-]\\d+)")
-	var m := re.search(t)
-	if m != null:
-		return -1 if m.get_string(1).begins_with("+") else 1
-	re = RegEx.create_from_string("luz\\s*([+-]\\d+)")
-	m = re.search(t)
-	if m != null:
-		return 1 if m.get_string(1).begins_with("+") else -1
-	for bad in ["pierde", "no cabe", "emboscada", "quebranto", "muere", "cae", "al borde", "sangr", "envenen", "atarant", "susto", "salado", "fichado"]:
-		if t.contains(bad):
-			return -1
-	for good in ["+", "encuentran", "recupera", "desarma", "virtud", "ya no está", "limpio"]:
-		if t.contains(good):
-			return 1
 	return 0
 
 
@@ -1190,7 +1176,7 @@ func _open_trap() -> void:
 	_event_button(tr("Desarmar"), func():
 		if randi() % 100 < chance:
 			var relief: int = TrapRulesScript.num("disarm_relief")
-			var got: PackedStringArray = PackedStringArray([tr("%s: -%d estrés") % [spotter.get("name", tr("Alguien")), relief]])
+			var got: PackedStringArray = PackedStringArray([ResultTone.good(tr("%s: -%d estrés") % [spotter.get("name", tr("Alguien")), relief])])
 			for l in StressSystemScript.add_stress(spotter, -relief):
 				_log_line(l, "88bb88")
 				got.append(l)
@@ -1204,7 +1190,7 @@ func _open_trap() -> void:
 		if randi() % 100 < careful_pct:
 			_spring_trap(trap)
 		else:
-			_resolve_event(tr("Pasan despacio, tanteando cada paso. La trampa no salta."), PackedStringArray([tr("Luz -%d") % careful_light]))
+			_resolve_event(tr("Pasan despacio, tanteando cada paso. La trampa no salta."), PackedStringArray([ResultTone.bad(tr("Luz -%d") % careful_light)]))
 	)
 
 
@@ -1261,7 +1247,7 @@ func _apply_outcome(text: String, outcome: Dictionary) -> void:
 		_narrate(text)
 		GameState.ledger_add("ambushes")
 		GameState.build_ambush_context(GameState.current_node_id, amb if amb is Array else [])
-		lines.append(tr("¡Emboscada!"))
+		lines.append(ResultTone.bad(tr("¡Emboscada!")))
 		_show_result(title, text, lines, func(): _start_combat_from_context(GameState.current_node_id))
 		return
 	_resolve_event(text, lines)

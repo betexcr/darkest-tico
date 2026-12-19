@@ -32,7 +32,7 @@ static func data() -> Dictionary:
 		if f != null:
 			var parsed = JSON.parse_string(f.get_as_text())
 			if parsed is Dictionary:
-				_data = parsed
+				_data = I18n.keep(parsed, DATA_PATH, "modifiers")  # P7-05b: texts in the current language
 	return _data
 
 
@@ -151,7 +151,7 @@ static func effect_lines(m: Dictionary) -> PackedStringArray:
 		out.append(I18n.t("Plata de los sucesos del pueblo: %s") % TownEventsScript._pct_text(int(fx["event_gold_pct"])))
 	if fx.has("reliquias_bonus"):
 		var r: int = int(fx["reliquias_bonus"])
-		out.append(I18n.t("+%d Reliquia%s del Abuelo cada vez que se gana alguna") % [r, "" if r == 1 else "s"])
+		out.append(I18n.tn("+%d Reliquia del Abuelo cada vez que se gana alguna", "+%d Reliquias del Abuelo cada vez que se gana alguna", r) % r)
 	for fam in fx.get("enemy_hp_pct", {}):
 		out.append(I18n.t("PV de %s: %s") % [I18n.t(str(FAMILY_NAMES.get(fam, fam))), TownEventsScript._pct_text(int(fx["enemy_hp_pct"][fam]))])
 	return out

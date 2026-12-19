@@ -38,10 +38,9 @@ static func lock_reason(row: Dictionary, cleared: Dictionary, levels: Dictionary
 		return ""
 	var u: Dictionary = row.get("unlock", {})
 	var parts: PackedStringArray = PackedStringArray()
-	var region_reason: String = RegionProgressScript.lock_reason({"unlock": _region_part(u)}, cleared, name_of, boss_of)
-	if region_reason != "":
-		# "Se abre al vencer X." -> "vencer X"
-		parts.append(region_reason.trim_prefix(I18n.t("Se abre al ")).trim_suffix("."))
+	var region: Dictionary = {"unlock": _region_part(u)}
+	if not RegionProgressScript.is_unlocked(region, cleared):
+		parts.append_array(RegionProgressScript.lock_parts(region, cleared, name_of, boss_of))
 	var up = u.get("upgrade", null)
 	if up is Dictionary:
 		var b: String = str(up.get("building", ""))
@@ -58,11 +57,11 @@ static func lock_reason(row: Dictionary, cleared: Dictionary, levels: Dictionary
 static func building_name(building_id: String) -> String:
 	if _town_names.is_empty():
 		var f := FileAccess.open(TOWN_PATH, FileAccess.READ)
-		var d = JSON.parse_string(f.get_as_text()) if f != null else null
+		var d = I18n.keep(JSON.parse_string(f.get_as_text()) if f != null else null, TOWN_PATH, "class_unlocks")
 		for b in (d.get("buildings", []) if d is Dictionary else []):
 			if b is Dictionary:
-				_town_names[str(b.get("id", ""))] = str(b.get("name", ""))
-	return str(_town_names.get(building_id, building_id))
+				_town_names[str(b.get("id", ""))] = b  # the row: its name follows the language (P7-05b)
+	return str(_town_names[building_id].get("name", building_id)) if _town_names.has(building_id) else building_id
 
 
 static func _region_part(u: Dictionary) -> Dictionary:

@@ -25,17 +25,17 @@ static func take(hero: Dictionary, dmg: int, can_kill: bool = true) -> PackedStr
 	if not hero.get("al_borde", false):
 		hero["al_borde"] = true
 		hero["hp"] = 0
-		logs.append(I18n.t("%s está Al Borde!") % hero.get("name", "?"))
+		logs.append(ResultTone.bad(I18n.t("%s está Al Borde!") % hero.get("name", "?")))
 		return logs
 	# Doc 01 §2.4: odds drop with each earlier roll this expedition and with high stress.
 	var chance: float = CombatResolverScript.death_save_chance(hero)
 	hero["borde_checks"] = int(hero.get("borde_checks", 0)) + 1
 	if CombatResolverScript.roll_death_save(chance):
 		# Owner 2026-11-11: surviving keeps them Al Borde at 0 PV; only healing gets them out.
-		logs.append(I18n.t("%s resiste Al Borde (%d%%).") % [hero.get("name", "?"), int(round(chance * 100))])
+		logs.append(ResultTone.bad(I18n.t("%s resiste Al Borde (%d%%).") % [hero.get("name", "?"), int(round(chance * 100))]))
 		hero["hp"] = 0
 	else:
 		hero["dead"] = true
 		hero["hp"] = 0
-		logs.append(I18n.t("%s ha caído.") % hero.get("name", "?"))
+		logs.append(ResultTone.bad(I18n.t("%s ha caído.") % hero.get("name", "?")))
 	return logs

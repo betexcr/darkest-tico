@@ -50,7 +50,7 @@ static func header(h: Dictionary, side: float = 56.0) -> Control:
 	for st in GameState.hero_sets(h):
 		var sc: Control = C.chip(I18n.t("Juego: %s (%d/%d)") % [st["name"], int(st["worn"]), int(st["pieces"])], C.GOOD if bool(st["on"]) else C.MUTED)
 		sc.tooltip_text = "%s\n%s\n%s" % [st["name"], (I18n.t("Con %d piezas: ") % int(st["pieces"])) + ", ".join(GameState.set_bonus_lines(ItemSetsScript.get_set(str(st["id"])))),
-			I18n.t("Activo.") if bool(st["on"]) else I18n.t("Falta %d pieza%s.") % [int(st["pieces"]) - int(st["worn"]), "" if int(st["pieces"]) - int(st["worn"]) == 1 else "s"]]
+			I18n.t("Activo.") if bool(st["on"]) else I18n.tn("Falta %d pieza.", "Falta %d piezas.", int(st["pieces"]) - int(st["worn"])) % (int(st["pieces"]) - int(st["worn"]))]
 		sc.mouse_filter = Control.MOUSE_FILTER_STOP
 		chips.add_child(sc)
 	titles.add_child(chips)

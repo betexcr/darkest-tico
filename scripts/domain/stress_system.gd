@@ -59,14 +59,14 @@ static func _resolve_at_100(hero: Dictionary) -> PackedStringArray:
 		var aff: String = AFFLICTIONS[randi() % AFFLICTIONS.size()]
 		hero["affliction_id"] = aff
 		hero["virtud_id"] = ""
-		logs.append(I18n.t("%s: ¡Quebranto! (%s)") % [hero.get("name", "?"), affliction_name(aff)])
+		logs.append(ResultTone.bad(I18n.t("%s: ¡Quebranto! (%s)") % [hero.get("name", "?"), affliction_name(aff)]))
 		_spike(hero, "quebranto:" + aff)
 	else:
 		var v: String = VIRTUDES[randi() % VIRTUDES.size()]
 		hero["virtud_id"] = v
 		hero["affliction_id"] = ""
 		hero["stress"] = BalanceScript.int_of("stress.virtud_reset")
-		logs.append(I18n.t("%s: ¡Virtud! (%s)") % [hero.get("name", "?"), virtud_name(v)])
+		logs.append(ResultTone.good(I18n.t("%s: ¡Virtud! (%s)") % [hero.get("name", "?"), virtud_name(v)]))
 		_spike(hero, "virtud:" + v)
 	return logs
 
@@ -114,7 +114,7 @@ static func virtud_name(id: String) -> String:
 static func _apply_colapso(hero: Dictionary) -> PackedStringArray:
 	var logs: PackedStringArray = PackedStringArray()
 	hero["stress"] = BalanceScript.int_of("stress.colapso")
-	logs.append(I18n.t("%s: ¡Colapso mental!") % hero.get("name", "?"))
+	logs.append(ResultTone.bad(I18n.t("%s: ¡Colapso mental!") % hero.get("name", "?")))
 	if hero.get("dead", false):
 		return logs
 	# The first Colapso of a fight drops the hero to Al Borde. A second one in the same fight
@@ -124,7 +124,7 @@ static func _apply_colapso(hero: Dictionary) -> PackedStringArray:
 		hero["al_borde"] = true
 		hero["hp"] = 0
 		hero["collapsed_this_fight"] = true
-		logs.append(I18n.t("%s cae a Al Borde por el colapso.") % hero.get("name", "?"))
+		logs.append(ResultTone.bad(I18n.t("%s cae a Al Borde por el colapso.") % hero.get("name", "?")))
 		_spike(hero, "colapso")
 		return logs
 	hero["al_borde"] = true
@@ -141,7 +141,7 @@ static func _apply_colapso(hero: Dictionary) -> PackedStringArray:
 	else:
 		hero["dead"] = true
 		hero["hp"] = 0
-		logs.append(I18n.t("%s no sobrevive el colapso.") % hero.get("name", "?"))
+		logs.append(ResultTone.bad(I18n.t("%s no sobrevive el colapso.") % hero.get("name", "?")))
 		_spike(hero, "colapso_muere")
 	return logs
 

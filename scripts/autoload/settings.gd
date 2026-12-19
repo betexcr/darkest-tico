@@ -181,6 +181,11 @@ func _apply(key: String) -> void:
 		"language":
 			# Text built by code follows on the next screen or card; Godot redraws its own.
 			TranslationServer.set_locale(language())
+			# P7-05b: the cached data texts (item, skill, enemy names...) follow at once.
+			I18n.relocalize()
+			var gs: Node = get_node_or_null("/root/GameState") if is_inside_tree() else null
+			if gs != null and gs.has_method("refresh_class_names"):
+				gs.refresh_class_names()
 		"text_scale":
 			TooltipCardScript.text_scale = text_scale()
 			if is_inside_tree():

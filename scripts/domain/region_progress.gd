@@ -93,6 +93,13 @@ static func lock_reason(e: Dictionary, cleared: Dictionary, name_of: Callable, b
 		return str(story_texts.get(str(u["closed_by"]), I18n.t("Esta región está cerrada.")))
 	if u.has("story") and not bool(flags.get(str(u["story"]), false)):
 		return str(story_texts.get(str(u["story"]), I18n.t("Todavía no se puede llegar.")))
+	return I18n.t("Se abre al %s.") % [I18n.t(" y ").join(lock_parts(e, cleared, name_of, boss_of))]
+
+
+## The region clears still missing, one phrase each ("vencer al Mayordomo Hundido (Sótanos de
+## la Hacienda)"), for a sentence ("Se abre al …", ClassUnlocks' "Llega al …"; P7-05b).
+static func lock_parts(e: Dictionary, cleared: Dictionary, name_of: Callable, boss_of: Callable) -> PackedStringArray:
+	var u: Dictionary = e.get("unlock", {})
 	var parts: PackedStringArray = PackedStringArray()
 	for id in u.get("cleared", []):
 		if not is_cleared(cleared, str(id)):
@@ -103,9 +110,10 @@ static func lock_reason(e: Dictionary, cleared: Dictionary, name_of: Callable, b
 	var need: int = int(u.get("cleared_count", 0))
 	if cleared_count(cleared) < need:
 		parts.append(I18n.t("vencer a los jefes de %d regiones (van %d)") % [need, cleared_count(cleared)])
-	return I18n.t("Se abre al %s.") % [I18n.t(" y ").join(parts)]
+	return parts
 
 
-## "a" + a name, with Spanish contraction: "El Mayordomo" -> "al Mayordomo".
+## "a" + a name, with the language's contractions: "El Mayordomo" -> "al Mayordomo" (P7-05b:
+## the rule is in the catalog, I18n.to_name).
 static func _a(name: String) -> String:
-	return I18n.t("al %s") % [name.substr(3)] if name.begins_with("El ") else I18n.t("a %s") % [name]
+	return I18n.to_name(name)

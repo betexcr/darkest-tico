@@ -675,8 +675,8 @@ func _refresh_upgrades() -> void:
 		var bar := Button.new()
 		bar.alignment = HORIZONTAL_ALIGNMENT_LEFT
 		bar.set_meta("mejoras_bar", true)
-		bar.text = tr("%s Mejoras del edificio (%d/%d) — %d Reliquia%s del Abuelo") % ["▾" if open else "▸", lv_sum, lv_top,
-			GameState.reliquias, "" if GameState.reliquias == 1 else "s"]
+		bar.text = tr_n("%s Mejoras del edificio (%d/%d) — %d Reliquia del Abuelo", "%s Mejoras del edificio (%d/%d) — %d Reliquias del Abuelo",
+			GameState.reliquias) % ["▾" if open else "▸", lv_sum, lv_top, GameState.reliquias]
 		bar.tooltip_text = tr("Mejoras del edificio\nClic para %s la lista.") % (tr("cerrar") if open else tr("abrir"))
 		bar.pressed.connect(func():
 			_mejoras_open[bid] = not bool(_mejoras_open.get(bid, false))
@@ -1795,7 +1795,7 @@ static func _load_town() -> Dictionary:
 	var f := FileAccess.open(TOWN_PATH, FileAccess.READ)
 	if f == null:
 		return {}
-	var parsed = JSON.parse_string(f.get_as_text())
+	var parsed = I18n.localize(JSON.parse_string(f.get_as_text()), TOWN_PATH)  # P7-05b
 	return parsed if parsed is Dictionary else {}
 
 
@@ -2226,7 +2226,7 @@ func _refresh_journal_button() -> void:
 	if _journal_btn == null:
 		return
 	var unread: int = GameState.journal_unread_count()
-	_journal_btn.text = tr("Diario") + ((tr(" (%d nuevo%s)") % [unread, "" if unread == 1 else "s"]) if unread > 0 else "")
+	_journal_btn.text = tr("Diario") + ((tr_n(" (%d nuevo)", " (%d nuevos)", unread) % unread) if unread > 0 else "")
 	_journal_btn.add_theme_color_override("font_color", CardScript.GOLD if unread > 0 else CardScript.TEXT)
 	_journal_btn.tooltip_text = tr("Diario del abuelo\n%s") % str(GameState.current_chapter().get("title", ""))
 
@@ -2308,12 +2308,10 @@ func _journal_hint(region_id: String) -> String:
 	return tr("una libreta que guarda %s (%s)") % [_lower_article(GameState.region_boss_name(region_id)), GameState.region_name(region_id)]
 
 
-## "El Herrero del Cráter" -> "el Herrero del Cráter", for the middle of a sentence.
+## "El Herrero del Cráter" -> "el Herrero del Cráter", for the middle of a sentence (P7-05b:
+## the article list is in the catalog, I18n.mid_sentence).
 func _lower_article(boss_name: String) -> String:
-	for art in ["El ", "La "]:
-		if boss_name.begins_with(art):
-			return art.to_lower() + boss_name.substr(art.length())
-	return boss_name
+	return I18n.mid_sentence(boss_name)
 
 
 func _refresh_event_button() -> void:

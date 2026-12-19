@@ -80,5 +80,5 @@ static func block_reason(hero: Dictionary, kind: String, cap: int, colones: int,
 		return I18n.t("No alcanza: cuesta %d ₡.") % price
 	var frag: int = fragmentos_for(r + 1)
 	if fragmentos_have < frag:
-		return I18n.t("Necesita %d Fragmento%s Infernal%s (hay %d).") % [frag, "" if frag == 1 else "s", "" if frag == 1 else "es", fragmentos_have]
+		return I18n.tn("Necesita %d Fragmento Infernal (hay %d).", "Necesita %d Fragmentos Infernales (hay %d).", frag) % [frag, fragmentos_have]
 	return ""

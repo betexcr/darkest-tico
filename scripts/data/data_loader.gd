@@ -3,7 +3,9 @@ class_name DataLoader
 
 ## Loads JSON registries from res://data/
 
-static func load_json(path: String) -> Variant:
+## P7-05b: the player text in it comes back in the current language (I18n). `cache`: the
+## caller keeps the tree (re-translated when the language changes); false for a one-off read.
+static func load_json(path: String, cache: bool = true) -> Variant:
 	var abs_path: String = path
 	if not abs_path.begins_with("res://"):
 		abs_path = "res://" + abs_path.trim_prefix("/")
@@ -15,7 +17,8 @@ static func load_json(path: String) -> Variant:
 	var parsed: Variant = JSON.parse_string(txt)
 	if parsed == null:
 		push_error("DataLoader: invalid JSON %s" % abs_path)
-	return parsed
+		return parsed
+	return I18n.keep(parsed, abs_path, "DataLoader") if cache else I18n.localize(parsed, abs_path)
 
 static func heroes_catalog(parsed: Dictionary) -> Dictionary:
 	var out: Dictionary = {}

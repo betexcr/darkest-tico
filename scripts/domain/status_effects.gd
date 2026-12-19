@@ -34,7 +34,7 @@ static func data() -> Dictionary:
 		if f != null:
 			var parsed = JSON.parse_string(f.get_as_text())
 			if parsed is Dictionary:
-				_data = parsed
+				_data = I18n.keep(parsed, DATA_PATH, "status_effects")  # P7-05b: texts in the current language
 	return _data
 
 
@@ -174,12 +174,12 @@ static func apply(unit: Dictionary, status: String, turns: int, value: int, opts
 		return ""
 	var who: String = str(unit.get("name", "?"))
 	if unit.get("immune", []).has(status):
-		return I18n.t("%s es inmune a %s.") % [who, display_name(status).to_lower()]
+		return ResultTone.good(I18n.t("%s es inmune a %s.") % [who, display_name(status).to_lower()])
 	var d: Dictionary = def(status)
 	if is_negative(status) and not bool(d.get("irresistible", false)) and not bool(opts.get("ignore_resist", false)):
 		var r: int = resist_chance(unit, status)
 		if r > 0 and randi() % 100 < r:
-			return I18n.t("%s resiste: no queda %s.") % [who, display_name(status).to_lower()]
+			return ResultTone.good(I18n.t("%s resiste: no queda %s.") % [who, display_name(status).to_lower()])
 	if turns <= 0:
 		turns = int(BalanceScript.req(data(), "default_turns", "statuses.json"))
 	if bool(opts.get("crit", false)) and status in ["sangrado", "veneno", "quemado"]:
@@ -194,13 +194,13 @@ static func apply(unit: Dictionary, status: String, turns: int, value: int, opts
 		"santiguado":
 			var blocks: int = mini(total_value(unit, status) + maxi(value, 1), int(BalanceScript.req(data(), "santiguado_max", "statuses.json")))
 			st[status] = {"stacks": [{"turns": 99, "value": blocks}]}
-			return I18n.t("%s se santigua: bloquea %d golpe%s.") % [who, blocks, "" if blocks == 1 else "s"]
+			return ResultTone.good(I18n.tn("%s se santigua: bloquea %d golpe.", "%s se santigua: bloquea %d golpes.", blocks) % [who, blocks])
 		"aturdido":
 			st[status] = {"stacks": [{"turns": 1, "value": 0}]}
 			# A stunned guardian stops guarding.
 			if has(unit, "cuidando"):
 				st.erase("cuidando")
-				return I18n.t("%s queda %s y deja de cuidar.") % [who, display_name(status).to_lower()]
+				return ResultTone.bad(I18n.t("%s queda %s y deja de cuidar.") % [who, display_name(status).to_lower()])
 		_:
 			if bool(d.get("stacks", false)):
 				var cur: Array = _stacks(unit, status)
@@ -214,7 +214,7 @@ static func apply(unit: Dictionary, status: String, turns: int, value: int, opts
 				st[status] = {"stacks": [stack]}
 	if opts.has("by_uid"):
 		st[status]["by_uid"] = int(opts["by_uid"])
-	return "%s: %s." % [who, display_name(status)]
+	return ResultTone.tag("%s: %s." % [who, display_name(status)], -1 if is_negative(status) else 1)
 
 
 ## Removes every negative effect (Sangrado, Envenenado, Atarantado, Salado, Fichado, Susto).

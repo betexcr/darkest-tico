@@ -430,8 +430,12 @@ func _event_result(gs) -> void:
 	await process_frame
 	_check(screen._result_dialog == null and int(screen._mode) == 0, "Continuar closes it and exploring goes on")
 	var tone = screen.get_script()
-	_check(tone._result_tone("Lalo: estrés -6.") == 1 and tone._result_tone("Estrés +5 a la cuadrilla.") == -1 and tone._result_tone("Luz -25.") == -1
-		and tone._result_tone("+40 colones.") == 1 and tone._result_tone("Lalo pierde 4 PV.") == -1, "good and bad results are told apart (stress and Luz read the right way)")
+	# P7-05b: the code that writes a line tags its tone (ResultTone); the card never reads the words.
+	var gs_tone: PackedStringArray = gs.apply_event_outcome({"stress_party": 5, "light": -25, "colones": 40})
+	_check(tone._result_tone(ResultTone.by_sign("Lalo: estrés -6.", -6, false)) == 1 and tone._result_tone(gs_tone[gs_tone.size() - 3]) == -1
+		and tone._result_tone(gs_tone[gs_tone.size() - 2]) == -1 and tone._result_tone(gs_tone[gs_tone.size() - 1]) == 1
+		and tone._result_tone(ResultTone.bad("Lalo pierde 4 PV.")) == -1 and tone._result_tone("Una línea sin marcar.") == 0,
+		"good and bad results are told apart (stress and Luz read the right way)")
 	_check(tone._result_tone("Kattia: Maldición del altar (-5 precisión, +10 % estrés recibido) por 3 peleas.") == -1
 		and tone._result_tone("Lalo: Bendición (+5 precisión, -10 % estrés recibido) por 3 peleas.") == 1,
 		"an event curse for N fights reads as bad by its mods, a blessing as good")

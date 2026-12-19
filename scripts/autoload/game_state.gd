@@ -448,25 +448,25 @@ func apply_event_outcome(outcome: Dictionary) -> PackedStringArray:
 			if bool(h.get("al_borde", false)):
 				h["al_borde"] = false
 				h["convaleciente"] = true
-		logs.append(tr("+%d PV a la cuadrilla.") % int(outcome["heal_party"]))
+		logs.append(ResultTone.good(tr("+%d PV a la cuadrilla.") % int(outcome["heal_party"])))
 	if outcome.has("stress_party"):
 		for h in living:
 			logs.append_array(StressSystemScript.add_stress(h, int(outcome["stress_party"])))
-		logs.append(tr("Estrés %+d a la cuadrilla.") % int(outcome["stress_party"]))
+		logs.append(ResultTone.by_sign(tr("Estrés %+d a la cuadrilla.") % int(outcome["stress_party"]), int(outcome["stress_party"]), false))
 	if outcome.has("stress_random") and not victim.is_empty():
-		logs.append(tr("%s: estrés %+d.") % [victim.get("name", "?"), int(outcome["stress_random"])])
+		logs.append(ResultTone.by_sign(tr("%s: estrés %+d.") % [victim.get("name", "?"), int(outcome["stress_random"])], int(outcome["stress_random"]), false))
 		logs.append_array(StressSystemScript.add_stress(victim, int(outcome["stress_random"])))
 	if outcome.has("light"):
 		var before: int = mission_light
 		mission_light = clampi(mission_light + int(outcome["light"]), 0, light_max())
-		logs.append(tr("Luz %+d.") % (mission_light - before))
+		logs.append(ResultTone.by_sign(tr("Luz %+d.") % (mission_light - before), mission_light - before))
 	if outcome.has("damage_random") and not victim.is_empty():
 		var amt: int = int(outcome["damage_random"])
-		logs.append(tr("%s pierde %d PV.") % [victim.get("name", "?"), amt])
+		logs.append(ResultTone.bad(tr("%s pierde %d PV.") % [victim.get("name", "?"), amt]))
 		logs.append_array(HeroDamageScript.take(victim, amt))
 	if outcome.has("damage_party"):
 		for h in living:
-			logs.append(tr("%s pierde %d PV.") % [h.get("name", "?"), int(outcome["damage_party"])])
+			logs.append(ResultTone.bad(tr("%s pierde %d PV.") % [h.get("name", "?"), int(outcome["damage_party"])]))
 			logs.append_array(HeroDamageScript.take(h, int(outcome["damage_party"])))
 	var ap = outcome.get("applies", null)
 	if ap is Dictionary and not victim.is_empty():
@@ -491,7 +491,7 @@ func apply_event_outcome(outcome: Dictionary) -> PackedStringArray:
 		amt_c = int(round(amt_c * loot_mult()))
 		colones += amt_c
 		ledger_add("loot_colones", amt_c)
-		logs.append(tr("+%d colones.") % amt_c)
+		logs.append(ResultTone.good(tr("+%d colones.") % amt_c))
 	if outcome.has("reliquias"):
 		logs.append(grant_reliquias(int(outcome["reliquias"])))
 	if outcome.has("fragmentos"):
@@ -503,15 +503,15 @@ func apply_event_outcome(outcome: Dictionary) -> PackedStringArray:
 			var got_eq: int = add_item(pick, items_mult())
 			if got_eq > 0:
 				ledger_item(pick, got_eq)
-				logs.append(tr("Encuentran: %s.") % get_item(pick).get("name", pick))
+				logs.append(ResultTone.good(tr("Encuentran: %s.") % get_item(pick).get("name", pick)))
 			else:
-				logs.append(tr("Había %s, pero no cabe en la alforja.") % get_item(pick).get("name", pick))
+				logs.append(ResultTone.bad(tr("Había %s, pero no cabe en la alforja.") % get_item(pick).get("name", pick)))
 	var add = outcome.get("add_item", null)
 	if add is Dictionary:
 		var got: int = add_item(str(add.get("id", "")), int(add.get("qty", 1)) * items_mult())
 		ledger_item(str(add.get("id", "")), got)
 		if got > 0:
-			logs.append(tr("Encuentran: %s.") % get_item(str(add.get("id", ""))).get("name", ""))
+			logs.append(ResultTone.good(tr("Encuentran: %s.") % get_item(str(add.get("id", ""))).get("name", "")))
 	if bool(outcome.get("reveal_neighbors", false)):
 		scout_from(current_node_id)
 		logs.append(tr("Se revelan las salas cercanas."))
@@ -547,7 +547,7 @@ func _lose_a_hero(spec) -> PackedStringArray:
 	var h: Dictionary = living[randi() % living.size()]
 	h["lost_fights"] = 1
 	h["lost_stress"] = int(spec.get("stress", 0)) if spec is Dictionary else 0
-	logs.append(tr("La niebla se lleva a %s: se pierde de la cuadrilla y no estará en la próxima pelea.") % h.get("name", "?"))
+	logs.append(ResultTone.bad(tr("La niebla se lleva a %s: se pierde de la cuadrilla y no estará en la próxima pelea.") % h.get("name", "?")))
 	return logs
 
 
@@ -696,7 +696,7 @@ func buy_block_reason(item_id: String) -> String:
 	var ev: Dictionary = active_event()
 	var shop: String = shop_of(item_id)
 	if TownEventsScript.is_closed(ev, shop + "_compra"):
-		return tr("%s está cerrad%s esta semana (%s).") % [I18n.t(str(SHOP_NAMES[shop])), "o" if shop == "taller" else "a", ev.get("name", "")]
+		return (tr("%s está cerrado esta semana (%s).") if shop == "taller" else tr("%s está cerrada esta semana (%s).")) % [I18n.t(str(SHOP_NAMES[shop])), ev.get("name", "")]
 	if shop == "feria" and not feria_stock.has(item_id):
 		return tr("La Feria Nocturna no trae %s esta semana.") % get_item(item_id).get("name", item_id)
 	if shop == "taller" and not taller_stock.has(item_id):
@@ -852,7 +852,7 @@ func sell_item(item_id: String, shop: String = "") -> String:
 	var own: String = shop_of(item_id)
 	if shop != own:
 		if shop == "pulperia":
-			return tr("La pulpería no compra equipo; %s se vende%s en %s.") % [tr("los accesorios") if own == "feria" else tr("las armas y armaduras"), "n", tr("la Feria Nocturna") if own == "feria" else tr("el taller")]
+			return tr("La pulpería no compra equipo; %s se venden en %s.") % [tr("los accesorios") if own == "feria" else tr("las armas y armaduras"), tr("la Feria Nocturna") if own == "feria" else tr("el taller")]
 		return tr("%s solo compra %s; esto se vende en %s.") % [I18n.t(str(SHOP_NAMES.get(shop, shop))), I18n.t(str(SHOP_BUYS.get(shop, ""))), str(I18n.t(str(SHOP_NAMES.get(own, own)))).to_lower()]
 	if TownEventsScript.is_closed(active_event(), shop + "_venta"):
 		return tr("%s no compra nada esta semana (%s).") % [I18n.t(str(SHOP_NAMES.get(shop, shop))), active_event().get("name", "")]
@@ -1033,7 +1033,7 @@ func buy_gear_rank(hero: Dictionary, kind: String) -> String:
 	hero["gear_ranks"][kind] = r
 	recompute_stats(hero)
 	return tr("En el taller %s %s de %s: rango %d, %s (-%d ₡%s).") % [tr("afilan") if kind == "weapon" else tr("refuerzan"), what,
-		hero.get("name", "?"), r, GearRanksScript.bonus_text(kind, r), cost, (tr(", -%d Fragmento%s Infernal%s") % [frag, "" if frag == 1 else "s", "" if frag == 1 else "es"]) if frag > 0 else ""]
+		hero.get("name", "?"), r, GearRanksScript.bonus_text(kind, r), cost, (tr_n(", -%d Fragmento Infernal", ", -%d Fragmentos Infernales", frag) % frag) if frag > 0 else ""]
 
 
 # --- Guardabosques del Arenal (camp skills, P3-13, doc 02 §9) ------------------------------
@@ -1195,6 +1195,17 @@ static func class_name_for(template: Dictionary, sex: String) -> String:
 	if cn is Dictionary and cn.has(sex):
 		return str(cn[sex])
 	return str(template.get("name", ""))
+
+
+## P7-05b: after a language change (Settings) the data texts are already re-translated in
+## place; a hero's class name is a copy, so it follows here.
+func refresh_class_names() -> void:
+	for list in [roster, party, recruit_pool, graveyard]:
+		for h in list:
+			if h is Dictionary and h.has("hero_id") and h.has("sex"):
+				var t: Dictionary = get_hero_template(str(h["hero_id"]))
+				if not t.is_empty():
+					h["class_name"] = class_name_for(t, str(h["sex"]))
 
 
 ## Names of every hero the player has, has had (graveyard) or is offered right now.
@@ -1360,7 +1371,7 @@ func item_tooltip_parts(item_id: String) -> Dictionary:
 	if bool(it.get("cursed", false)):
 		parts.append(tr("Maldito: mucho poder, con su precio"))
 	if is_infernal(item_id):
-		parts.append(tr("Infernal: cuesta también %d Fragmento%s Infernal%s") % [item_fragmentos(item_id), "" if item_fragmentos(item_id) == 1 else "s", "" if item_fragmentos(item_id) == 1 else "es"])
+		parts.append(tr_n("Infernal: cuesta también %d Fragmento Infernal", "Infernal: cuesta también %d Fragmentos Infernales", item_fragmentos(item_id)) % item_fragmentos(item_id))
 	var slot_names := {"weapon": tr("Arma"), "armor": tr("Armadura"), "accessory": tr("Accesorio")}
 	for k in it.get("bonus", {}):
 		parts.append("%s %+d" % [tr(str(labels.get(k, k))), int(it["bonus"][k])])
@@ -1420,7 +1431,7 @@ func item_tooltip_parts(item_id: String) -> Dictionary:
 		if float(ap.get("chance", 1.0)) < 1.0:
 			line = tr("%d%% de %s") % [int(round(float(ap["chance"]) * 100)), line.to_lower()]
 		if int(ap.get("turns", 0)) > 0:
-			line += tr(" (%d turno%s)") % [int(ap["turns"]), "" if int(ap["turns"]) == 1 else "s"]
+			line += tr_n(" (%d turno)", " (%d turnos)", int(ap["turns"])) % int(ap["turns"])
 		var mods: PackedStringArray = PackedStringArray()
 		if ap.get("mods") is Dictionary:
 			for m in ap["mods"]:
@@ -2108,7 +2119,7 @@ func buy_upgrade(building_id: String, track_id: String) -> String:
 	var arrive_txt: String = (tr(" Llega a la Terminal de Buses: %s.") % ", ".join(arrivals)) if not arrivals.is_empty() else ""
 	return tr("%s sube a nivel %d: %s (-%d Reliquias%s, -%d ₡).%s") % [t.get("name", track_id), lv,
 		BuildingUpgradesScript.effect_text(str(t.get("effect", "")), BuildingUpgradesScript.value_at(t, lv)),
-		int(c["reliquias"]), (tr(", -%d Fragmento%s Infernal%s") % [int(c["fragmentos"]), "" if int(c["fragmentos"]) == 1 else "s", "" if int(c["fragmentos"]) == 1 else "es"]) if int(c["fragmentos"]) > 0 else "", int(c["colones"]), arrive_txt]
+		int(c["reliquias"]), (tr_n(", -%d Fragmento Infernal", ", -%d Fragmentos Infernales", int(c["fragmentos"])) % int(c["fragmentos"])) if int(c["fragmentos"]) > 0 else "", int(c["colones"]), arrive_txt]
 
 
 ## Adds Reliquias (counted in the expedition ledger when one is running). Returns a log line.
@@ -2119,7 +2130,7 @@ func grant_reliquias(n: int) -> String:
 	n += ModifiersScript.reliquias_bonus(active_modifier())
 	reliquias += n
 	ledger_add("reliquias", n)
-	return tr("+%d Reliquia%s del Abuelo.") % [n, "" if n == 1 else "s"]
+	return ResultTone.good(tr_n("+%d Reliquia del Abuelo.", "+%d Reliquias del Abuelo.", n) % n)
 
 
 ## Adds Fragmentos Infernales (P6-05; counted in the expedition ledger). Returns a log line.
@@ -2128,7 +2139,7 @@ func grant_fragmentos(n: int) -> String:
 		return ""
 	fragmentos += n
 	ledger_add("fragmentos", n)
-	return tr("+%d Fragmento%s Infernal%s.") % [n, "" if n == 1 else "s", "" if n == 1 else "es"]
+	return ResultTone.good(tr_n("+%d Fragmento Infernal.", "+%d Fragmentos Infernales.", n) % n)
 
 
 ## An elite fight won or a roaming mini-boss killed: maybe one Reliquia. "" if none.

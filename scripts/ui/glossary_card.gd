@@ -56,7 +56,7 @@ var shown_ids: Array = []
 static func data() -> Dictionary:
 	if _data.is_empty():
 		var d = _load(DATA_PATH)
-		_data = d if d is Dictionary else {}
+		_data = I18n.keep(d, DATA_PATH, "glossary") if d is Dictionary else {}  # P7-05b
 	return _data
 
 
@@ -66,6 +66,11 @@ static func _load(path: String):
 		push_error("glossary: cannot open %s" % path)
 		return null
 	return JSON.parse_string(f.get_as_text())
+
+
+## A data file read for one build of the card, its texts in the current language (P7-05b).
+static func _load_shown(path: String):
+	return I18n.localize(_load(path), path)
 
 
 ## [{id, name}] in display order.
@@ -203,7 +208,7 @@ static func _fill_bullet(b):
 
 static func _status_entries(category: String) -> Array:
 	var out: Array = []
-	var raw = _load(STATUSES_PATH)
+	var raw = _load_shown(STATUSES_PATH)
 	if category == "" or not raw is Dictionary:
 		return out
 	var sts: Dictionary = raw.get("statuses", {})
@@ -239,7 +244,7 @@ static func _element_entries(category: String) -> Array:
 
 static func _family_entries(category: String) -> Array:
 	var out: Array = []
-	var raw = _load(ENEMIES_PATH)
+	var raw = _load_shown(ENEMIES_PATH)
 	if category == "" or not raw is Dictionary:
 		return out
 	var texts: Dictionary = data().get("family_text", {})
@@ -263,7 +268,7 @@ static func _family_entries(category: String) -> Array:
 
 static func _difficulty_entries(category: String) -> Array:
 	var out: Array = []
-	var raw = _load(PROGRESSION_PATH)
+	var raw = _load_shown(PROGRESSION_PATH)
 	if category == "" or not raw is Dictionary:
 		return out
 	for d in raw.get("difficulties", []):
@@ -322,8 +327,8 @@ static func _light_entries(category: String) -> Array:
 
 static func _building_entries(category: String) -> Array:
 	var out: Array = []
-	var town = _load(TOWN_PATH)
-	var ups = _load(UPGRADES_PATH)
+	var town = _load_shown(TOWN_PATH)
+	var ups = _load_shown(UPGRADES_PATH)
 	if category == "" or not town is Dictionary:
 		return out
 	var tracks: Dictionary = ups.get("buildings", {}) if ups is Dictionary else {}
@@ -501,7 +506,7 @@ func _refresh_list(select: String = "") -> void:
 	if q != "":
 		for k in _cat_buttons:
 			_cat_buttons[k].set_pressed_no_signal(false)
-		_list_box.add_child(C.section(tr("%d resultado%s") % [list.size(), "" if list.size() == 1 else "s"]))
+		_list_box.add_child(C.section(tr_n("%d resultado", "%d resultados", list.size()) % list.size()))
 	shown_ids = list.map(func(e): return str(e["id"]))
 	var group := ButtonGroup.new()
 	for e in list:

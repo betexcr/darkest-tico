@@ -18,7 +18,7 @@ static func data() -> Dictionary:
 		if f != null:
 			var parsed = JSON.parse_string(f.get_as_text())
 			if parsed is Dictionary:
-				_data = parsed
+				_data = I18n.keep(parsed, DATA_PATH, "item_sets")  # P7-05b: texts in the current language
 				for s in _data.get("sets", []):
 					if s is Dictionary:
 						_by_id[str(s.get("id", ""))] = s

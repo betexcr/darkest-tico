@@ -116,15 +116,15 @@ static func body_for(sk: Dictionary) -> String:
 	# Forced moves (P1-03b).
 	var mt: int = int(sk.get("move_target", 0))
 	if mt < 0:
-		parts.append(I18n.t("Lo jala %d posición%s hacia adelante") % [-mt, "" if mt == -1 else "es"])
+		parts.append(I18n.tn("Lo jala %d posición hacia adelante", "Lo jala %d posiciones hacia adelante", -mt) % -mt)
 	elif mt > 0:
-		parts.append(I18n.t("Lo empuja %d posición%s hacia atrás") % [mt, "" if mt == 1 else "es"])
+		parts.append(I18n.tn("Lo empuja %d posición hacia atrás", "Lo empuja %d posiciones hacia atrás", mt) % mt)
 	if bool(sk.get("shuffle_target", false)):
 		parts.append(I18n.t("Lo revuelve a otra posición"))
 	# P6-04 hero engine (doc 03 nos. 11-16).
 	var sm: int = int(sk.get("self_move", 0))
 	if sm != 0:
-		parts.append(I18n.t("%s %d posición%s") % [I18n.t("Avanza") if sm < 0 else I18n.t("Retrocede"), absi(sm), "" if absi(sm) == 1 else "es"])
+		parts.append((I18n.tn("Avanza %d posición", "Avanza %d posiciones", absi(sm)) if sm < 0 else I18n.tn("Retrocede %d posición", "Retrocede %d posiciones", absi(sm))) % absi(sm))
 	var am = sk.get("after_move", null)
 	if am is Dictionary:
 		var bits: PackedStringArray = PackedStringArray()
@@ -147,7 +147,7 @@ static func body_for(sk: Dictionary) -> String:
 		parts.append(I18n.t("Potencia los accesorios un %d%% (%d turnos)") % [int(sk["trinket_boost_pct"]), int(sk.get("turns", 2))])
 	var eb = sk.get("expedition_buff", null)
 	if eb is Dictionary:
-		parts.append(I18n.t("Por %d pelea%s: %s") % [int(eb.get("fights", 1)), "" if int(eb.get("fights", 1)) == 1 else "s",
+		parts.append(I18n.tn("Por %d pelea: %s", "Por %d peleas: %s", int(eb.get("fights", 1))) % [int(eb.get("fights", 1)),
 			CampingSystemScript.mods_text(eb.get("mods", {}))])
 	# P6-03: more damage against one enemy family.
 	var vf = sk.get("vs_family", null)

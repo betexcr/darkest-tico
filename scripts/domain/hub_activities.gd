@@ -16,7 +16,7 @@ static func data() -> Dictionary:
 		if f != null:
 			var j := JSON.new()
 			if j.parse(f.get_as_text()) == OK and j.data is Dictionary:
-				_data = j.data
+				_data = I18n.keep(j.data, PATH, "hub_activities")  # P7-05b: texts in the current language
 		if _data.is_empty():
 			push_error("hub_activities.json: missing or invalid")
 	return _data

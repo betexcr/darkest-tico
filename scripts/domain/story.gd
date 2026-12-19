@@ -20,7 +20,7 @@ static func data() -> Dictionary:
 	if _cache.is_empty():
 		var f := FileAccess.open(DATA_PATH, FileAccess.READ)
 		var d = JSON.parse_string(f.get_as_text()) if f != null else null
-		_cache = d if d is Dictionary else {}
+		_cache = I18n.keep(d, DATA_PATH, "story") if d is Dictionary else {}  # P7-05b
 	return _cache
 
 

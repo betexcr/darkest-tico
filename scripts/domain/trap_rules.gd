@@ -20,7 +20,7 @@ static func data() -> Dictionary:
 		if f != null:
 			var parsed = JSON.parse_string(f.get_as_text())
 			if parsed is Dictionary:
-				_data = parsed
+				_data = I18n.keep(parsed, DATA_PATH, "trap_rules")  # P7-05b: texts in the current language
 				for t in _data.get("traps", []):
 					if t is Dictionary:
 						_by_id[str(t.get("id", ""))] = t

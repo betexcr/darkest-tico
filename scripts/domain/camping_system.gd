@@ -22,7 +22,7 @@ static func data() -> Dictionary:
 		if f != null:
 			var parsed = JSON.parse_string(f.get_as_text())
 			if parsed is Dictionary:
-				_data = parsed
+				_data = I18n.keep(parsed, DATA_PATH, "camping_system")  # P7-05b: texts in the current language
 				for sk in _data.get("skills", []):
 					if sk is Dictionary:
 						_by_id[str(sk.get("id", ""))] = sk
