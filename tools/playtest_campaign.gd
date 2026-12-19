@@ -81,6 +81,7 @@ const RegionProgressScript := preload("res://scripts/domain/region_progress.gd")
 const StoryScript := preload("res://scripts/domain/story.gd")
 const ResolveSystemScript := preload("res://scripts/domain/resolve_system.gd")
 const SkillLoadoutScript := preload("res://scripts/domain/skill_loadout.gd")
+const ExpeditionLoaderScript := preload("res://scripts/domain/expedition_loader.gd")
 
 const MAX_STEPS := 60000
 const RESERVE := 1000
@@ -116,6 +117,8 @@ const FRAGUA_AT := 4
 ## P6-51: with this many Reliquias in hand, upgrades are bought before ranks and gear, with
 ## up to UPGRADE_SHARE of the colones above RESERVE (the rest after ranks and gear, as before).
 const RELIQUIAS_IDLE := 2
+## P6-51: free alforja slots the bot makes before shopping (_clear_alforja).
+const ALFORJA_FREE := 6
 ## Weeks whose bank the economy summary prints.
 const BANK_WEEKS := [4, 8, 16, 24, 32, 48, 64, 80, 100]
 const UPGRADE_SHARE := 0.5
@@ -490,6 +493,9 @@ func _hub(row: Dictionary) -> void:
 	mark = _gs.colones
 	# The kit that fits the plan (P5-02e): every room, or straight to the boss.
 	var kit: String = "full" if str(_opts["route"]) == "full" else "short"
+	# P6-51: room in the alforja for it (loot piles up over a long campaign; a full alforja
+	# meant no provisions from week ~13 on).
+	row["sold"] = _clear_alforja(kit)
 	if not _gs.missing_provisions("", kit).is_empty():
 		_gs.buy_missing_provisions("", kit)
 	row["provisions"] = mark - _gs.colones
@@ -785,6 +791,36 @@ func _buy_upgrades(chosen: Array, row: Dictionary, budget: int) -> int:
 			bought_up = true
 			break
 	return n
+
+
+## P6-51: sells the loot the bot never uses so the week's shopping fits: every piece of
+## equipment in the alforja (the bot buys what it wears), then, while fewer than
+## ALFORJA_FREE slots are free, the consumables outside the kit, the healing / stress items
+## and the candles (most stacks first). Returns the colones it brought.
+func _clear_alforja(kit: String) -> int:
+	var c0: int = _gs.colones
+	var keep: Array = HEAL_ITEMS.keys() + [STRESS_ITEM, "gallo_pinto", "candela_sebo", "caja_de_fosforos"]
+	for m in _gs.missing_provisions("", kit):
+		keep.append(str(m["id"]))
+	var kits = ExpeditionLoaderScript.load_region(_gs.selected_mission_region_path).get("provisions", {})
+	if kits is Dictionary and kits.get(kit, null) is Dictionary:
+		keep.append_array(kits[kit].keys())
+	for slot in _gs.inventory.duplicate():
+		var id: String = str(slot["id"])
+		if _gs.is_equipment(id):
+			while _gs.item_count(id) > 0 and _gs.sell_item(id).begins_with("Vendiste"):
+				pass
+	var sellable: Array = []
+	for slot in _gs.inventory:
+		if not keep.has(str(slot["id"])) and not sellable.has(str(slot["id"])):
+			sellable.append(str(slot["id"]))
+	sellable.sort_custom(func(a, b): return _gs.item_count(a) > _gs.item_count(b))
+	for id in sellable:
+		if _gs.inventory_slots() - _gs.inventory.size() >= ALFORJA_FREE:
+			break
+		while _gs.item_count(id) > 0 and _gs.sell_item(id).begins_with("Vendiste"):
+			pass
+	return _gs.colones - c0
 
 
 ## True when one of the hero's skills is at the Casa Comunal cap and their resolve allows the next rank.
@@ -1518,6 +1554,10 @@ func _print_economy() -> void:
 	print("\n| Colones per week | Avg ₡ | Share of spending |")
 	print("|---|---:|---:|")
 	print("| Loot (fights, curios, objective) | %.0f | |" % (loot / n))
+	var sold: int = 0
+	for r in _all_rows:
+		sold += int(r.get("sold", 0))
+	print("| Loot sold from the alforja (P6-51) | %.0f | |" % (sold / n))
 	for k in SINKS:
 		print("| %s | %.0f | %.0f%% |" % [SINK_NAMES[k], sink[k] / n, 100.0 * sink[k] / maxf(spent, 1.0)])
 	print("| **All hub spending** | %.0f | %.0f%% of loot |" % [spent / n, 100.0 * spent / maxf(loot, 1.0)])
