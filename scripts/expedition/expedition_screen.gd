@@ -874,8 +874,9 @@ func _view_hero(hero: Dictionary) -> void:
 	var lines: PackedStringArray = PackedStringArray()
 	# P7-10: a stat and its number never split across lines ("Resolución" used to land on a line
 	# of its own and its number on the next); a line that is too long wraps between stats.
-	lines.append(stat_line([tr("PV %d/%d") % [int(hero.get("hp", 0)), int(hero.get("hp_max", 0))],
-		tr("Estrés %d") % int(hero.get("stress", 0)), tr("Resolución %d") % int(hero.get("resolve_level", 0))]))
+	# PV on its own line: with stress and resolve it never fit the 200 px column.
+	lines.append(stat_line([tr("PV %d/%d") % [int(hero.get("hp", 0)), int(hero.get("hp_max", 0))]]))
+	lines.append(stat_line([tr("Estrés %d") % int(hero.get("stress", 0)), tr("Resolución %d") % int(hero.get("resolve_level", 0))]))
 	lines.append(stat_line([tr("Prec %d") % int(hero.get("accuracy", 0)), tr("Crít %d%%") % int(hero.get("crit", 0)),
 		tr("Esq %d") % int(hero.get("dodge", 0))]))
 	lines.append(stat_line([tr("Vel %d") % int(hero.get("speed", 0)), tr("Prot %d%%") % int(hero.get("prot", 0)),
@@ -903,9 +904,9 @@ func _view_hero(hero: Dictionary) -> void:
 
 
 ## Stats joined by " · ", each glued to its number with no-break spaces (P7-10), so a narrow
-## panel wraps between two stats, never inside one.
+## panel wraps between two stats, never inside one (the dot goes down with the next stat).
 static func stat_line(stats: Array) -> String:
-	return " · ".join(PackedStringArray(stats.map(func(t): return str(t).replace(" ", "\u00a0"))))
+	return " ·\u00a0".join(PackedStringArray(stats.map(func(t): return str(t).replace(" ", "\u00a0"))))
 
 
 # --- Side panel: map / inventory ----------------------------------------------------

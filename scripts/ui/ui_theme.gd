@@ -17,10 +17,10 @@ const FILL_HOVER := Color(0.2, 0.15, 0.11, 0.98)
 const FILL_PRESSED := Color(0.27, 0.19, 0.11, 1.0)
 const FILL_DISABLED := Color(0.09, 0.075, 0.065, 0.85)
 const EDGE := Color(0.45, 0.35, 0.2, 1.0)
-## P7-10: the keyboard focus ring, a bright 2 px border just outside the control (WCAG 3:1
+## P7-10: the keyboard focus ring, a bright 3 px border just outside the control (WCAG 3:1
 ## on the card and the buttons, tests/test_contrast.gd). Godot shows it only for keyboard focus.
 const FOCUS := Color(1.0, 0.9, 0.55, 1.0)
-const FOCUS_WIDTH := 2
+const FOCUS_WIDTH := 3
 ## Godot's own default font size; "Tamaño del texto" scales it.
 const DEFAULT_FONT_SIZE := 16
 const EDGE_DISABLED := Color(0.28, 0.23, 0.17, 0.8)
