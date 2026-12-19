@@ -302,6 +302,20 @@
       "see": ["tiendas", "building_feria"]
     },
     {
+      "id": "juegos",
+      "category": "hacienda",
+      "title": "Juegos de accesorios",
+      "text": "Algunos accesorios hacen juego: si un héroe lleva puestas todas las piezas del mismo juego, gana un bono extra además del de cada pieza. La tarjeta del accesorio dice de qué juego es y qué da completo; la del héroe muestra «Juego: … (1/2)» y se pone verde cuando está completo. Se venden en la Feria Nocturna, como cualquier accesorio.",
+      "see": ["tiendas", "building_feria", "malditos"]
+    },
+    {
+      "id": "temporadas",
+      "category": "hacienda",
+      "title": "Temporadas",
+      "text": "A veces el pueblo vive una temporada que dura semanas enteras de la campaña: lluvias, ferias, el mes de los difuntos. Mientras dura cambia algo del juego (la Luz, el botín, los precios, las Reliquias o la vida de algunos enemigos). Arriba, junto al evento de la semana, aparece su nombre; pase el mouse por encima para ver qué cambia y cuánto falta. No es lo mismo que un evento del pueblo, que se sortea en cada regreso.",
+      "see": ["eventos", "luz", "botin", "reliquias"]
+    },
+    {
       "id": "eventos",
       "category": "hacienda",
       "title": "Eventos del pueblo",

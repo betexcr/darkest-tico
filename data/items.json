@@ -1,5 +1,5 @@
 {
-  "_doc": "Items. usable: explore | combat | both | curio (key only) | equip. Consumables: target ally | party | enemy | none; effects heal, stress, light, damage [min,max] (+element), hp_risk, cure. Equipment (usable equip, max_stack 1): slot weapon | armor | accessory; bonus {damage, accuracy, crit, dodge, speed, hp_max, prot (% less physical damage), stress_resist (% less stress)}; weapon element (its attacks deal that element); resist {element: multiplier, <1 resists, 0 immune}; immune [ailments]; scout true (accessory): the party sees full enemy data; cursed true (accessory, P3-05b): a strong bonus with a real drawback, only sold at the Feria Nocturna (balance.json feria.cursed_chance), never dropped or given. fragmentos N (P6-50, late gear): an infernal piece that also costs N Fragmentos Infernales; it is never in the ordinary stock, only on top of it once the Taller's Fragua Infernal / the Feria's Puesto de Medianoche is bought (data/upgrades.json late_gear: that many a week), and never dropped or given; selling it back pays half its colones. Consumable effects may include applies {status, chance, turns, value} for enemy-target items. Heroes: 1 weapon, 1 armor, 2 accessories. uses_per_node: per hero per room outside combat.",
+  "_doc": "Items. usable: explore | combat | both | curio (key only) | equip. Consumables: target ally | party | enemy | none; effects heal, stress, light, damage [min,max] (+element), hp_risk, cure. Equipment (usable equip, max_stack 1): slot weapon | armor | accessory; bonus {damage, accuracy, crit, dodge, speed, hp_max, prot (% less physical damage), stress_resist (% less stress)}; weapon element (its attacks deal that element); resist {element: multiplier, <1 resists, 0 immune}; immune [ailments]; scout true (accessory): the party sees full enemy data; cursed true (accessory, P3-05b): a strong bonus with a real drawback, only sold at the Feria Nocturna (balance.json feria.cursed_chance), never dropped or given. fragmentos N (P6-50, late gear): an infernal piece that also costs N Fragmentos Infernales; it is never in the ordinary stock, only on top of it once the Taller's Fragua Infernal / the Feria's Puesto de Medianoche is bought (data/upgrades.json late_gear: that many a week), and never dropped or given; selling it back pays half its colones. set '<id>' (accessory, P8-06): a piece of a trinket set in data/item_sets.json; wearing that set's `pieces` adds its bonus. Consumable effects may include applies {status, chance, turns, value} for enemy-target items. Heroes: 1 weapon, 1 armor, 2 accessories. uses_per_node: per hero per room outside combat.",
   "starter_inventory": [
     {
       "id": "gallo_pinto",
@@ -2046,6 +2046,7 @@
       "usable": "equip",
       "target": "none",
       "slot": "accessory",
+      "set": "sabanero",
       "effects": {},
       "bonus": {
         "hp_max": 4
@@ -2222,6 +2223,7 @@
       "usable": "equip",
       "target": "none",
       "slot": "accessory",
+      "set": "sabanero",
       "effects": {},
       "bonus": {
         "dodge": 1

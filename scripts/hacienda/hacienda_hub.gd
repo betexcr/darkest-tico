@@ -57,6 +57,7 @@ const UpgradesScript := preload("res://scripts/domain/building_upgrades.gd")
 const UPGRADE_PAGES := {"casa_comunal": "", "iglesia": "Box", "cantina": "Box", "guardabosques": "Box", "feria": "", "taller": "",
 	"terminal": "Col", "clinica": "Box", "pulperia": ""}
 const GearRanksScript := preload("res://scripts/domain/gear_ranks.gd")
+const ModifiersScript := preload("res://scripts/domain/modifiers.gd")
 const TOWN_PATH := "res://data/town.json"
 ## Pages that are about one hero show who at the top (click another hero on the right).
 const HERO_PAGES := ["iglesia", "cantina", "casa_comunal", "taller", "feria", "guardabosques"]
@@ -178,6 +179,7 @@ func _ready() -> void:
 		Sfx.play("week")
 	_build_event_button()
 	_build_journal_button()
+	_build_season_chip()
 	# P7-03: the Glosario ("?" button, F1).
 	var glossary := GlossaryButtonScript.new()
 	glossary.host = self
@@ -2185,6 +2187,20 @@ func _build_event_button() -> void:
 	_event_btn.clip_text = true
 	_event_btn.pressed.connect(_show_event_card)
 	$Banner/Row.add_child(_event_btn)
+
+
+# --- Live-ops season (P8-06, data/modifiers.json) -------------------------------------
+
+## A chip in the banner while a season is on; the tooltip says what it changes.
+func _build_season_chip() -> void:
+	var tip: String = ModifiersScript.tooltip(GameState.week)
+	if tip == "":
+		return
+	var chip: Control = CardScript.chip(str(GameState.active_modifier().get("name", "")), CardScript.HINT, 12)
+	chip.name = "SeasonChip"
+	chip.tooltip_text = tip
+	chip.mouse_filter = Control.MOUSE_FILTER_STOP
+	$Banner/Row.add_child(chip)
 
 
 # --- Diario del abuelo (P6-40) ----------------------------------------------------------

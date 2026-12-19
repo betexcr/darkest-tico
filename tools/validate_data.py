@@ -14,6 +14,7 @@ Checks that JSON parses and that cross-references resolve:
   - every non-start region node is reachable from start_node
   - assets/**/*.png have a sibling .metadata.json (warning only; see .cursor/rules/stable-diffusion-assets.mdc)
   - data/items.json: valid usable/target values, starter inventory refs
+  - data/modifiers.json (P8-06 live-ops seasons) and data/item_sets.json (trinket sets)
   - tools/art_manifest.json ids are unique, write under assets/, and have been generated (warning)
 
 Usage (from repo root):
@@ -1283,6 +1284,8 @@ def main() -> int:
     check_story(errors)
     glossary_ids = check_glossary(errors)
     check_hints(errors, glossary_ids)
+    check_modifiers(errors)
+    check_item_sets(errors, items_raw, statuses_raw)
     fams = (load(DATA / "enemies.json") or {}).get("families", {})
     if set(fams) != ENEMY_FAMILIES or not all(isinstance(v, str) and v for v in fams.values()):
         errors.append(f"enemies.json: families must name exactly {sorted(ENEMY_FAMILIES)} in Spanish")
@@ -1832,6 +1835,139 @@ def check_sfx(errors: list) -> None:
 # "No magic balance numbers left in scripts/domain/" (P1-06). Flags numeric consts and
 # numeric .get(..., N) fallbacks other than 0/1; a line may opt out with "# structural".
 MAGIC_ALLOW = {"MAX_LEVEL"}
+
+
+# P8-06 live-ops seasons: data/modifiers.json. Keys match scripts/domain/modifiers.gd EFFECT_KEYS.
+MODIFIER_EFFECT_KEYS = {"light_decay_pct", "drop_pct", "loot_pct", "stress_pct", "price_pct",
+                        "event_gold_pct", "reliquias_bonus", "enemy_hp_pct"}
+MODIFIER_PRICE_CATS = {"consumable", "healing", "weapon", "armor", "accessory"}
+MODIFIER_KEYS = {"id", "name", "desc", "enabled", "weeks", "start_week", "effects"}
+# P8-06 trinket sets: data/item_sets.json; bonus keys are the gear bonus keys.
+SET_BONUS_KEYS = {"damage", "accuracy", "crit", "dodge", "speed", "hp_max", "prot", "stress_resist"}
+SET_KEYS = {"id", "name", "desc", "pieces", "bonus", "status_resist", "resist"}
+
+
+def _is_int(v) -> bool:
+    return isinstance(v, int) and not isinstance(v, bool)
+
+
+def check_modifiers(errors: list) -> None:
+    d = load(DATA / "modifiers.json")
+    if not isinstance(d, dict) or not isinstance(d.get("modifiers"), list):
+        errors.append("modifiers.json: missing or invalid (needs a modifiers list)")
+        return
+    if d.get("selection") not in ("first_enabled", "rotation"):
+        errors.append("modifiers.json: selection must be 'first_enabled' or 'rotation'")
+    if not _is_int(d.get("rotation_start_week", 1)) or d.get("rotation_start_week", 1) < 1:
+        errors.append("modifiers.json: rotation_start_week must be a whole number >= 1")
+    src = (ROOT / "scripts/domain/modifiers.gd").read_text(encoding="utf-8")
+    m = re.search(r"const EFFECT_KEYS := \[(.*?)\]", src, re.S)
+    if not m or set(re.findall(r'"([a-z_]+)"', m.group(1))) != MODIFIER_EFFECT_KEYS:
+        errors.append("modifiers.gd: EFFECT_KEYS must match MODIFIER_EFFECT_KEYS in tools/validate_data.py")
+    seen = set()
+    for mod in d["modifiers"]:
+        if not isinstance(mod, dict) or not mod.get("id"):
+            errors.append(f"modifiers.json: modifier without id: {mod!r}"[:160])
+            continue
+        mid = mod["id"]
+        if mid in seen:
+            errors.append(f"modifiers.json: duplicate id '{mid}'")
+        seen.add(mid)
+        extra = set(mod) - MODIFIER_KEYS
+        if extra:
+            errors.append(f"modifiers.json: '{mid}' has unknown keys {sorted(extra)}")
+        for k in ("name", "desc"):
+            if not isinstance(mod.get(k), str) or not mod[k].strip():
+                errors.append(f"modifiers.json: '{mid}' needs a Spanish {k}")
+        if not isinstance(mod.get("enabled"), bool):
+            errors.append(f"modifiers.json: '{mid}' enabled must be true or false")
+        w = mod.get("weeks")
+        if not _is_int(w) or w < 0 or (d.get("selection") == "rotation" and w < 1):
+            errors.append(f"modifiers.json: '{mid}' weeks must be a whole number >= 0 (>= 1 in rotation)")
+        if "start_week" in mod and (not _is_int(mod["start_week"]) or mod["start_week"] < 1):
+            errors.append(f"modifiers.json: '{mid}' start_week must be a whole number >= 1")
+        fx = mod.get("effects")
+        if not isinstance(fx, dict) or not fx:
+            errors.append(f"modifiers.json: '{mid}' needs effects")
+            continue
+        for k, v in fx.items():
+            if k not in MODIFIER_EFFECT_KEYS:
+                errors.append(f"modifiers.json: '{mid}' unknown effect '{k}' (known: {sorted(MODIFIER_EFFECT_KEYS)})")
+            elif k in ("price_pct", "enemy_hp_pct"):
+                allowed = MODIFIER_PRICE_CATS if k == "price_pct" else ENEMY_FAMILIES
+                if not isinstance(v, dict) or not v:
+                    errors.append(f"modifiers.json: '{mid}' {k} must be {{key: %}}")
+                    continue
+                for kk, vv in v.items():
+                    if kk not in allowed:
+                        errors.append(f"modifiers.json: '{mid}' {k} key '{kk}' must be one of {sorted(allowed)}")
+                    if not _is_int(vv) or vv < -100:
+                        errors.append(f"modifiers.json: '{mid}' {k}.{kk} must be a whole % >= -100")
+            elif k == "reliquias_bonus":
+                if not _is_int(v) or v < 1:
+                    errors.append(f"modifiers.json: '{mid}' reliquias_bonus must be a whole number >= 1")
+            elif not _is_int(v) or v < -100:
+                errors.append(f"modifiers.json: '{mid}' {k} must be a whole % >= -100")
+
+
+def check_item_sets(errors: list, items_raw, statuses_raw) -> None:
+    d = load(DATA / "item_sets.json")
+    if not isinstance(d, dict) or not isinstance(d.get("sets"), list):
+        errors.append("item_sets.json: missing or invalid (needs a sets list)")
+        return
+    items = {it.get("id"): it for it in (items_raw or {}).get("items", []) if isinstance(it, dict)}
+    elements = set((items_raw or {}).get("elements", []))
+    res_cats = {c["id"] for c in (statuses_raw or {}).get("resist_categories", [])}
+    set_ids = set()
+    for st in d["sets"]:
+        if not isinstance(st, dict) or not st.get("id"):
+            errors.append(f"item_sets.json: set without id: {st!r}"[:160])
+            continue
+        sid = st["id"]
+        if sid in set_ids:
+            errors.append(f"item_sets.json: duplicate id '{sid}'")
+        set_ids.add(sid)
+        extra = set(st) - SET_KEYS
+        if extra:
+            errors.append(f"item_sets.json: '{sid}' has unknown keys {sorted(extra)}")
+        for k in ("name", "desc"):
+            if not isinstance(st.get(k), str) or not st[k].strip():
+                errors.append(f"item_sets.json: '{sid}' needs a Spanish {k}")
+        pieces = st.get("pieces")
+        if not _is_int(pieces) or pieces < 2:
+            errors.append(f"item_sets.json: '{sid}' pieces must be a whole number >= 2")
+            pieces = 2
+        if pieces > 2:
+            errors.append(f"item_sets.json: '{sid}' needs {pieces} pieces, but a hero wears only 2 accessories")
+        members = [iid for iid, it in items.items() if it.get("set") == sid]
+        if len(members) < pieces:
+            errors.append(f"item_sets.json: '{sid}' needs {pieces} pieces; items.json has {len(members)} with set '{sid}'")
+        if not (st.get("bonus") or st.get("status_resist") or st.get("resist")):
+            errors.append(f"item_sets.json: '{sid}' needs a bonus, status_resist or resist")
+        for k, v in (st.get("bonus") or {}).items():
+            if k not in SET_BONUS_KEYS:
+                errors.append(f"item_sets.json: '{sid}' unknown bonus key '{k}' (known: {sorted(SET_BONUS_KEYS)})")
+            if not _is_int(v):
+                errors.append(f"item_sets.json: '{sid}' bonus.{k} must be a whole number")
+        for k, v in (st.get("status_resist") or {}).items():
+            if k not in res_cats:
+                errors.append(f"item_sets.json: '{sid}' resists unknown category '{k}'")
+            if not _is_int(v):
+                errors.append(f"item_sets.json: '{sid}' status_resist.{k} must be a whole number")
+        for e, v in (st.get("resist") or {}).items():
+            if e not in elements:
+                errors.append(f"item_sets.json: '{sid}' resists unknown element '{e}'")
+            if not isinstance(v, (int, float)) or isinstance(v, bool) or v < 0:
+                errors.append(f"item_sets.json: '{sid}' resist.{e} must be a multiplier >= 0")
+    for iid, it in items.items():
+        if "set" not in it:
+            continue
+        if it["set"] not in set_ids:
+            errors.append(f"items.json: '{iid}' names unknown set '{it['set']}' (data/item_sets.json)")
+        if it.get("slot") != "accessory":
+            errors.append(f"items.json: '{iid}' has a set but is not an accessory (sets are trinkets)")
+        if it.get("cursed") or "fragmentos" in it:
+            errors.append(f"items.json: '{iid}' set pieces are ordinary Feria accessories (not cursed, not infernal)")
 
 
 def check_domain_magic_numbers(errors: list) -> None:

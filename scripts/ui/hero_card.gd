@@ -9,6 +9,7 @@ const QuirksScript := preload("res://scripts/domain/quirks.gd")
 const StressSystemScript := preload("res://scripts/domain/stress_system.gd")
 const ResolveSystemScript := preload("res://scripts/domain/resolve_system.gd")
 const SkillRanksScript := preload("res://scripts/domain/skill_ranks.gd")
+const ItemSetsScript := preload("res://scripts/domain/item_sets.gd")
 
 const QUIRK_COLORS := {
 	"positive": Color(0.45, 0.72, 0.4),
@@ -45,6 +46,13 @@ static func header(h: Dictionary, side: float = 56.0) -> Control:
 		chips.add_child(C.chip("Quebranto: %s" % StressSystemScript.affliction_name(aff), Color(0.82, 0.32, 0.28)))
 	elif str(h.get("virtud_id", "")) != "":
 		chips.add_child(C.chip("Virtud: %s" % StressSystemScript.virtud_name(str(h["virtud_id"])), Color(0.45, 0.72, 0.4)))
+	# P8-06: trinket sets ("Juego: X (2/2)"), green once the bonus is on.
+	for st in GameState.hero_sets(h):
+		var sc: Control = C.chip("Juego: %s (%d/%d)" % [st["name"], int(st["worn"]), int(st["pieces"])], C.GOOD if bool(st["on"]) else C.MUTED)
+		sc.tooltip_text = "%s\n%s\n%s" % [st["name"], ("Con %d piezas: " % int(st["pieces"])) + ", ".join(GameState.set_bonus_lines(ItemSetsScript.get_set(str(st["id"])))),
+			"Activo." if bool(st["on"]) else "Falta %d pieza%s." % [int(st["pieces"]) - int(st["worn"]), "" if int(st["pieces"]) - int(st["worn"]) == 1 else "s"]]
+		sc.mouse_filter = Control.MOUSE_FILTER_STOP
+		chips.add_child(sc)
 	titles.add_child(chips)
 	head.add_child(titles)
 	return head

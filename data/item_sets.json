@@ -1,0 +1,13 @@
+{
+  "_doc": "Trinket sets (P8-06, doc 06 §5: the 'trinket set' of each content patch). An accessory in data/items.json joins a set with `set: \"<id>\"`. A hero who wears `pieces` different accessories of the same set gets its bonus, summed with the gear's in GameState.recompute_stats: `bonus` uses the item bonus keys (damage, accuracy, crit, dodge, speed, hp_max, prot, stress_resist), `status_resist` the resist categories of data/statuses.json, `resist` {element: mult}. Rules: scripts/domain/item_sets.gd. Set pieces are sold where accessories are (the Feria Nocturna) and follow the accessory rules (AGENTS §4). The example numbers are modest; P7-07 (final balance) may retune them.",
+  "sets": [
+    {
+      "id": "sabanero",
+      "name": "Atuendo de sabanero",
+      "desc": "Faja bien amarrada y pañuelo rojo al cuello: así se arriaba ganado en Guanacaste, y así se aguanta lo que venga.",
+      "pieces": 2,
+      "bonus": { "speed": 1, "accuracy": 2 },
+      "status_resist": { "aturdido": 10 }
+    }
+  ]
+}

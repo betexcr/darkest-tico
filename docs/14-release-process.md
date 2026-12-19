@@ -171,7 +171,7 @@ Resolved (P8-02, 2026-12-19): the newer-save guard above, tested in `tests/test_
 
 ## 6. Content-patch checklist (P8-06)
 
-A content patch adds cadence content (doc 06 §5: an event modifier, a trinket set, events, a balance micro-patch) **as data only**. P8-06 builds the framework: modifiers in `data/modifiers.json` (rules in `scripts/domain/modifiers.gd`), trinket sets as accessories with a shared `set` id and a 2-piece bonus.
+A content patch adds cadence content (doc 06 §5: an event modifier, a trinket set, events, a balance micro-patch) **as data only**. P8-06 built the framework: seasons (event modifiers) in `data/modifiers.json` (rules in `scripts/domain/modifiers.gd`), trinket sets in `data/item_sets.json` with accessories that share a `set` id (rules in `scripts/domain/item_sets.gd`). §6.1 and §6.2 say how to add each.
 
 1. **Data only.** The diff touches `data/*.json`, new art with its `.metadata.json`, `CHANGELOG.md` and docs. A change under `scripts/` makes it a feature release instead.
 2. **No save change.** The new ids must load in an old save and an old save must load with them. If the content needs new saved state, it is a feature release (§1.1).
@@ -185,6 +185,31 @@ A content patch adds cadence content (doc 06 §5: an event modifier, a trinket s
 6. **Balance:** a modifier or set that changes combat numbers gets a `tools/sim_combat.gd` before/after. A short soak shows no crash.
 7. **Version and notes:** MINOR bump. A Spanish **Nuevo** line per piece of content. Dev notes list the data ids added.
 8. **Release:** §2 from step 3.
+
+### 6.1 Turning on or adding a season (event modifier)
+
+A season holds for whole campaign weeks. Nothing about it is saved: which one is active follows `GameState.week` only, so turning one on or off never breaks a save.
+
+1. Add an entry to `data/modifiers.json` `modifiers` (or reuse a shipped one): `id`, `name` and `desc` in Costa Rican Spanish (doc 08), `enabled`, `weeks`, optional `start_week`, and `effects` with only these keys (the validator rejects others):
+   - `light_decay_pct`, `drop_pct`, `loot_pct`, `stress_pct`, `event_gold_pct`: whole %, −100 or more;
+   - `price_pct` {`consumable` | `healing` | `weapon` | `armor` | `accessory`: %}, the same categories as town events;
+   - `enemy_hp_pct` {family: %}: `espantos`, `culto`, `bestias`, `penados`, `infernales`;
+   - `reliquias_bonus`: +N Reliquias on every grant.
+2. Pick how it runs with the file's `selection`:
+   - `first_enabled` (the default): the first enabled entry whose weeks hold the current week is active. `start_week` defaults to 1; `weeks` 0 means to the end of the campaign. To run a season for the whole patch, set `enabled: true` and `weeks: 0`.
+   - `rotation`: the enabled entries take turns in file order from `rotation_start_week`, each for its `weeks` (1 or more), and the cycle repeats.
+3. Set `enabled: true` on the one(s) the patch ships. They are all `false` in the repo, so the base game has no season.
+4. Effects stack with the week's town event: price % adds, multipliers multiply.
+5. Check it in the game: the town banner and the expedition top bar show a chip with the season's name; its tooltip lists the effects and the weeks left.
+6. Tests: `tests/test_modifiers.gd` checks every shipped example with `ModifiersScript.set_override([...])`. A new effect key is a code change (a feature release): add it to `EFFECT_KEYS` in `modifiers.gd`, `MODIFIER_EFFECT_KEYS` in the validator, `effect_lines`, the hook in `GameState` and a test.
+
+### 6.2 Adding a trinket set
+
+1. Add the set to `data/item_sets.json` `sets`: `id`, `name` and `desc` in Costa Rican Spanish, `pieces: 2` (a hero wears 2 accessories), and the bonus as `bonus` (gear stat keys: damage, accuracy, crit, dodge, speed, hp_max, prot, stress_resist), `status_resist` (categories in `data/statuses.json`) and/or `resist` {element: multiplier}.
+2. Mark each piece in `data/items.json` with `"set": "<id>"`. Pieces are ordinary accessories: the Feria Nocturna sells them, they are not cursed and not infernal (the validator checks). New pieces follow the accessory rules in AGENTS §4: Tico names, a price, and an icon with its `.metadata.json` (a missing icon is only a validator warning).
+3. Two copies of the same piece do not make a set; the bonus needs different pieces.
+4. Check it in the game: the item card lists "Juego: … (pieces)" and the 2-piece bonus; the hero card shows "Juego: X (1/2)", green at (2/2).
+5. Keep the bonus around one ordinary accessory's worth (doc 04 §9), and run `tools/sim_combat.gd --gear` before/after.
 
 ---
 

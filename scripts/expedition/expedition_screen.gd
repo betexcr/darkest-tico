@@ -30,6 +30,7 @@ const TrapRulesScript := preload("res://scripts/domain/trap_rules.gd")
 const CardScript := preload("res://scripts/ui/tooltip_card.gd")
 const CombatControllerScript := preload("res://scripts/combat/combat_controller.gd")
 const ItemHoverScript := preload("res://scripts/ui/item_hover.gd")
+const ModifiersScript := preload("res://scripts/domain/modifiers.gd")
 
 const BG_EXPLORE := "res://assets/ui_bg/expedition_bg.png"
 const BG_COMBAT := "res://assets/ui_bg/combat_bg.png"
@@ -110,6 +111,14 @@ func _ready() -> void:
 	# P7-04: the font sizes set in the .tscn follow "Tamaño del texto".
 	CardScript.rescale_fonts(self)
 	_set_background(_region_bg("background", BG_EXPLORE))
+	# P8-06: the live-ops season, as on the town banner.
+	var season_tip: String = ModifiersScript.tooltip(GameState.week)
+	if season_tip != "":
+		var sc: Control = CardScript.chip(str(GameState.active_modifier().get("name", "")), CardScript.HINT, 11)
+		sc.name = "SeasonChip"
+		sc.tooltip_text = season_tip
+		sc.mouse_filter = Control.MOUSE_FILTER_STOP
+		$Stage/TopBar.add_child(sc)
 	# P4-04a: sound volume (speaker button) at the end of the top bar.
 	# P7-03: the Glosario ("?" button, F1); in a fight it opens on the statuses.
 	var glossary := GlossaryButtonScript.new()

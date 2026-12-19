@@ -10,6 +10,9 @@ const BalanceScript := preload("res://scripts/domain/balance.gd")
 ## Town events shift the Virtud chance for one expedition (+0.15 Fiesta patronal, -0.15 Se viene
 ## el temporal). GameState sets it at mission start and clears it at mission end.
 static var virtue_bonus: float = 0.0
+## Live-ops modifier (P8-06, data/modifiers.json `stress_pct`): × on stress gained during an
+## expedition. GameState sets it at mission start and puts it back to 1 at mission end.
+static var season_mult: float = 1.0
 ## Telemetry (P5-01): called as spike_hook.call(hero, result) when a hero reaches the resolve
 ## check (result: the Quebranto / Virtud id) or collapses ("colapso", "colapso_muere",
 ## "colapso_sobrevive"). GameState sets it; the rules stay free of logging.
@@ -36,6 +39,7 @@ static func add_stress(hero: Dictionary, amount: int) -> PackedStringArray:
 		mult = BalanceScript.num("afflictions.serenidad_mult")
 	# Under-leveled for this expedition (docs/01 §6): GameState sets the % at mission start.
 	mult *= 1.0 + float(int(hero.get("underlevel_stress_pct", 0))) / 100.0
+	mult *= season_mult
 	var adj: int = int(round(amount * mult))
 	var old_s: int = int(hero.get("stress", 0))
 	var new_s: int = mini(old_s + adj, BalanceScript.int_of("stress.colapso"))

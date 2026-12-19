@@ -33,6 +33,8 @@ const QuirksScript := preload("res://scripts/domain/quirks.gd")
 const BuildingUpgradesScript := preload("res://scripts/domain/building_upgrades.gd")
 const FeriaScript := preload("res://scripts/domain/feria.gd")
 const GearRanksScript := preload("res://scripts/domain/gear_ranks.gd")
+const ModifiersScript := preload("res://scripts/domain/modifiers.gd")
+const ItemSetsScript := preload("res://scripts/domain/item_sets.gd")
 
 
 const HEROES_PATH := "res://data/heroes.json"
@@ -650,7 +652,8 @@ func remove_item(item_id: String, qty: int = 1) -> bool:
 func item_price(item_id: String) -> int:
 	var item: Dictionary = get_item(item_id)
 	var ev: Dictionary = active_event()
-	var pct: int = TownEventsScript.price_pct(ev, item)
+	# P8-06: the season's price_pct adds to the town event's.
+	var pct: int = TownEventsScript.price_pct(ev, item) + ModifiersScript.price_pct(active_modifier(), item)
 	var fb: int = TownEventsScript.first_buy_pct(ev, item)
 	if fb != 0 and not bool(event_flags.get("first_buy_used", false)):
 		pct += fb
@@ -1337,12 +1340,15 @@ func item_tooltip(item_id: String) -> String:
 ## The facts an item tooltip shows, split so the UI can lay them out:
 ## {name, description, kind, slot, stats: Array[String], where, price (list price),
 ## now (this week's price, town events included), sell}.
+const GEAR_STAT_LABELS := {"damage": "Daño", "accuracy": "Precisión", "crit": "Crítico", "dodge": "Esquiva",
+	"speed": "Velocidad", "hp_max": "PV máx.", "prot": "Protección %", "stress_resist": "Resist. estrés %"}
+
+
 func item_tooltip_parts(item_id: String) -> Dictionary:
 	var it: Dictionary = get_item(item_id)
 	if it.is_empty():
 		return {}
-	var labels := {"damage": "Daño", "accuracy": "Precisión", "crit": "Crítico", "dodge": "Esquiva",
-		"speed": "Velocidad", "hp_max": "PV máx.", "prot": "Protección %", "stress_resist": "Resist. estrés %"}
+	var labels: Dictionary = GEAR_STAT_LABELS
 	var parts: PackedStringArray = PackedStringArray()
 	if bool(it.get("cursed", false)):
 		parts.append("Maldito: mucho poder, con su precio")
@@ -1364,6 +1370,11 @@ func item_tooltip_parts(item_id: String) -> Dictionary:
 		cats[str(c["id"])] = str(c["name"])
 	for k in it.get("status_resist", {}):
 		parts.append("Resist. %s %+d%%" % [cats.get(k, k), int(it["status_resist"][k])])
+	# P8-06: a trinket set piece names its set and what the full set adds.
+	var set_def: Dictionary = ItemSetsScript.get_set(str(it.get("set", "")))
+	if not set_def.is_empty():
+		parts.append("Juego: %s (%s)" % [set_def.get("name", ""), " + ".join(ItemSetsScript.piece_names(str(set_def["id"]), _items_by_id))])
+		parts.append("Con %d piezas: %s" % [ItemSetsScript.pieces(set_def), ", ".join(set_bonus_lines(set_def))])
 	var oh = it.get("on_hit", null)
 	if oh is Dictionary:
 		parts.append("Al golpear: %d%% %s" % [int(round(float(oh.get("chance", 1.0)) * 100)), SE.display_name(str(oh.get("status", ""))).to_lower()])
@@ -1505,6 +1516,46 @@ func unequip(hero: Dictionary, slot: String) -> String:
 	return ""
 
 
+## Item dictionaries a hero wears, one per filled slot.
+func worn_items(hero: Dictionary) -> Array:
+	var out: Array = []
+	var eq = hero.get("equipment", {})
+	if eq is Dictionary:
+		for slot in eq:
+			var it: Dictionary = get_item(str(eq[slot]))
+			if not it.is_empty():
+				out.append(it)
+	return out
+
+
+## Trinket sets a hero wears at least one piece of (P8-06), for the hero card:
+## [{id, name, worn, pieces, on}].
+func hero_sets(hero: Dictionary) -> Array:
+	var c: Dictionary = ItemSetsScript.counts(worn_items(hero))
+	var out: Array = []
+	for sid in c:
+		var sd: Dictionary = ItemSetsScript.get_set(str(sid))
+		out.append({"id": str(sid), "name": str(sd.get("name", sid)), "worn": int(c[sid]),
+			"pieces": ItemSetsScript.pieces(sd), "on": int(c[sid]) >= ItemSetsScript.pieces(sd)})
+	return out
+
+
+## What a full set adds, one short phrase per mod (Spanish).
+func set_bonus_lines(set_def: Dictionary) -> PackedStringArray:
+	var out: PackedStringArray = PackedStringArray()
+	for k in set_def.get("bonus", {}):
+		out.append("%s %+d" % [GEAR_STAT_LABELS.get(k, k), int(set_def["bonus"][k])])
+	for e in set_def.get("resist", {}):
+		var m: float = float(set_def["resist"][e])
+		out.append("%s %s" % ["inmune a" if m == 0.0 else ("débil a" if m > 1.0 else "resiste"), ELEMENT_NAMES.get(str(e), e)])
+	var cats: Dictionary = {}
+	for c in StatusEffectsScript.resist_categories():
+		cats[str(c["id"])] = str(c["name"])
+	for k in set_def.get("status_resist", {}):
+		out.append("Resist. %s %+d%%" % [cats.get(k, k), int(set_def["status_resist"][k])])
+	return out
+
+
 ## Rebuilds a hero's combat stats from the class template plus equipment.
 ## Sets accuracy, crit, dodge, speed, hp_max (HP clamped), prot (%), dmg_bonus,
 ## stress_resist (%), element (weapon), resist {element: mult}, immune [ailments].
@@ -1554,6 +1605,14 @@ func recompute_stats(hero: Dictionary) -> void:
 				start_status.append(item["start_status"])
 			if bool(item.get("scout", false)):
 				scout = true
+		# P8-06: trinket sets, when enough pieces are worn (data/item_sets.json).
+		for st_def in ItemSetsScript.active(worn_items(hero)):
+			for k in st_def.get("bonus", {}):
+				stats[k] = int(stats.get(k, 0)) + int(st_def["bonus"][k])
+			for e in st_def.get("resist", {}):
+				resist[e] = float(resist.get(e, 1.0)) * float(st_def["resist"][e])
+			for k in st_def.get("status_resist", {}):
+				sres[k] = int(sres.get(k, 0)) + int(st_def["status_resist"][k])
 		# P3-05d: the Taller's weapon / armor rank, while something is worn in that slot.
 		for kind in GearRanksScript.KINDS:
 			if str(eq.get(kind, "")) != "":
@@ -2049,6 +2108,8 @@ func buy_upgrade(building_id: String, track_id: String) -> String:
 func grant_reliquias(n: int) -> String:
 	if n <= 0:
 		return ""
+	# P8-06: a season may add Reliquias to every grant (reliquias_bonus).
+	n += ModifiersScript.reliquias_bonus(active_modifier())
 	reliquias += n
 	ledger_add("reliquias", n)
 	return "+%d Reliquia%s del Abuelo." % [n, "" if n == 1 else "s"]
@@ -2283,7 +2344,8 @@ func start_mission(region_path: String = "") -> bool:
 		"bosses": 0, "ambushes": 0, "curios": 0, "camps": 0, "rooms": 0, "reliquias": 0, "fragmentos": 0}
 	_prepare_party_for_mission()
 	mission_params = {
-		"light_decay": maxi(int(round(int(r.get("light_decay_per_move", 5)) * (1.0 + int(mission_event.get("light_decay_pct", 0)) / 100.0))), 1),
+		"light_decay": maxi(int(round(int(r.get("light_decay_per_move", 5)) * (1.0 + int(mission_event.get("light_decay_pct", 0)) / 100.0) \
+			* ModifiersScript.mult(active_modifier(), "light_decay_pct"))), 1),
 		"objective_reward": int(r.get("objective_reward_colones", 0)),
 	}
 	combat_context.clear()
@@ -2334,6 +2396,8 @@ func _prepare_party_for_mission() -> void:
 ## Folds the event's XP / tough-mission / virtue modifiers into this mission.
 func _apply_mission_event_to_difficulty() -> void:
 	StressSystemScript.virtue_bonus = float(mission_event.get("virtue_pct", 0)) / 100.0
+	# P8-06: the season's stress_pct holds for the whole expedition.
+	StressSystemScript.season_mult = ModifiersScript.mult(active_modifier(), "stress_pct")
 	var xp: float = float(mission_difficulty.get("xp", 2)) * (1.0 + float(mission_event.get("xp_pct", 0)) / 100.0)
 	var tough = mission_event.get("tough", null)
 	if tough is Dictionary:
@@ -2414,7 +2478,7 @@ func roll_drops(enemies: Array) -> Dictionary:
 ## (P6-04 loot_pct, the party's best).
 func drop_mult() -> float:
 	return LootDropsScript.difficulty_mult(selected_difficulty_id) * loot_mult() \
-		* (1.0 + TrapRulesScript.party_best(party, "loot_pct") / 100.0)
+		* (1.0 + TrapRulesScript.party_best(party, "loot_pct") / 100.0) * ModifiersScript.mult(active_modifier(), "drop_pct")
 
 
 ## Colones a won fight in this room pays (room reward × difficulty).
@@ -2426,7 +2490,9 @@ func combat_reward(node_id: String) -> int:
 ## Town events: colones found (fights, curios) and items found this mission.
 func loot_mult() -> float:
 	# Town event bonus, times the Luz tier's loot bonus (darker pays more, P1-17).
-	return (1.0 + float(mission_event.get("loot_pct", 0)) / 100.0) * LightSystemScript.loot_mult(mission_light)
+	# P8-06: and the season's loot_pct.
+	return (1.0 + float(mission_event.get("loot_pct", 0)) / 100.0) * LightSystemScript.loot_mult(mission_light) \
+		* ModifiersScript.mult(active_modifier(), "loot_pct")
 
 
 func items_mult() -> int:
@@ -2441,6 +2507,7 @@ func end_mission_abandon() -> void:
 	mission_active = false
 	mission_event = {}
 	StressSystemScript.virtue_bonus = 0.0
+	StressSystemScript.season_mult = 1.0
 	for h in party:
 		if h is Dictionary:
 			h["camp_buffs"] = []
@@ -2810,6 +2877,8 @@ func make_enemy(enemy_id: String, squad_size: int, hp_mult: float = 1.0) -> Dict
 		var scales: Array = BalanceScript.arr("enemies.squad_hp_scale")
 		hp *= float(scales[mini(squad_size, scales.size() - 1)])
 	hp *= float(mission_difficulty.get("enemy_hp", 1.0))
+	# P8-06: the season's enemy_hp_pct by family.
+	hp *= ModifiersScript.enemy_hp_mult(active_modifier(), str(en.get("family", "")))
 	en["hp_max"] = maxi(int(ceil(hp)), 1)
 	en["hp"] = en["hp_max"]
 	en["dead"] = false
@@ -3535,6 +3604,12 @@ func active_event() -> Dictionary:
 	return TownEventsScript.get_event(active_event_id)
 
 
+## P8-06: the live-ops season of this campaign week ({} = none; data/modifiers.json). It
+## follows `week` only, so it needs nothing in the save.
+func active_modifier() -> Dictionary:
+	return ModifiersScript.active(week)
+
+
 ## Called when the party is back (main.gd, after end_of_expedition_week). Ends the old
 ## event, maybe draws a new one (or `force_id`) and applies its immediate effects.
 ## `idle` = roster heroes who did not go. Returns the report lines.
@@ -3580,8 +3655,10 @@ func _apply_event_now(ev: Dictionary) -> PackedStringArray:
 	var fx: Dictionary = TownEventsScript.effects(ev)
 	var out: PackedStringArray = PackedStringArray()
 	if fx.has("gift_colones"):
-		colones += int(fx["gift_colones"])
-		out.append("+%d ₡ para la hacienda." % int(fx["gift_colones"]))
+		# P8-06: the season's event_gold_pct.
+		var gift: int = int(round(int(fx["gift_colones"]) * ModifiersScript.mult(active_modifier(), "event_gold_pct")))
+		colones += gift
+		out.append("+%d ₡ para la hacienda." % gift)
 	if fx.has("gift_item"):
 		var slot: String = str(fx["gift_item"])
 		var pool: Array = _item_order.filter(func(i): return str(get_item(str(i)).get("slot", "")) == slot and not is_cursed(str(i)))

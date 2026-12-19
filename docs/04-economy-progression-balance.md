@@ -208,3 +208,13 @@ Balancing policy:
 - Market inflation event can spike trinket/provision costs temporarily.
 - Hero downtime constraints prevent one-core-team steamroll.
 - Death of over-invested heroes should hurt but not delete campaign viability.
+
+## 9) Live-ops levers (P8-06)
+
+Two data-only levers for the post-launch cadence (doc 06 §5). Both are in place as of 2026-12-19; P7-07 (final balance) may retune the example numbers.
+
+- **Seasons (event modifiers)**, `data/modifiers.json`, rules in `scripts/domain/modifiers.gd`. A season holds for whole campaign weeks and can move the economy: shop prices by category (`price_pct`, the town-event categories), colones found (`loot_pct`), enemy drop chance (`drop_pct`), town-event gold (`event_gold_pct`), Reliquias per grant (`reliquias_bonus`), and the risk side: Luz drain (`light_decay_pct`), stress (`stress_pct`), enemy PV by family (`enemy_hp_pct`). It stacks with the week's town event (a price change adds to the event's %; multipliers multiply). All three shipped examples are **off**, so the baseline numbers in this doc and in `docs/playtests/` are unchanged. A season that is turned on in a patch needs a `tools/sim_combat.gd` / `tools/playtest_campaign.gd` before/after (doc 14 §6.6).
+  - *Temporada de lluvias*: Luz drain +20%, drops +15% (more risk, more loot).
+  - *Feria de la calle*: Feria Nocturna −20%, town-event gold +50% (a faucet week).
+  - *Mes de los difuntos*: espantos +15% PV, +1 Reliquia per grant, +10% stress (a Reliquias week with a price).
+- **Trinket sets**, `data/item_sets.json` + `set` on accessories in `data/items.json`, rules in `scripts/domain/item_sets.gd`. Two different pieces worn by one hero add the set bonus on top of each piece's own. A set adds a reason to buy a second accessory at the Feria instead of the strongest single one, so its bonus should stay around one ordinary accessory's worth. The shipped set, *Atuendo de sabanero* (Faja de sabanero + Pañuelo rojo de sabanero, 950 ₡ together), adds +1 Velocidad, +2 Precisión and +10% Resist. Atarantado; it is live in the base game.
