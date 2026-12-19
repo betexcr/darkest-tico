@@ -1703,6 +1703,12 @@ func _confirm_provisions() -> void:
 			row.add_child(pr)
 			col.add_child(row)
 			total += int(m["price"])
+		# P6-52: a full alforja takes no more provisions; say so before the player pays.
+		var short_slots: int = GameState.provisions_slots_short("", kit)
+		if short_slots > 0:
+			var warn := CardScript.label(tr("No cabe en la alforja: faltan %d espacios. Vende botín en las tiendas antes de salir.") % short_slots,
+				12, CardScript.BAD, true, 456.0)
+			col.add_child(warn)
 		totals[kit] = total
 	if HintCardScript.inline(col, "provisions", 456.0) == null:  # P7-02
 		col.add_child(CardScript.label(tr("Sin comida, la cuadrilla pasa hambre; sin candelas, camina a oscuras."), 12, CardScript.HINT, true, 456.0))

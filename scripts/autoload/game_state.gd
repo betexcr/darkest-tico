@@ -2744,6 +2744,22 @@ func missing_provisions(region_path: String = "", kit: String = "short") -> Arra
 	return out
 
 
+## Alforja slots the kit's missing provisions would need beyond the free ones (P6-52; 0 = it
+## fits). Topping up stacks already carried takes no new slot.
+func provisions_slots_short(region_path: String = "", kit: String = "short") -> int:
+	var need: int = 0
+	for m in missing_provisions(region_path, kit):
+		var iid: String = str(m["id"])
+		var stack: int = maxi(int(get_item(iid).get("max_stack", 1)), 1)
+		var room: int = 0
+		for slot in inventory:
+			if str(slot["id"]) == iid:
+				room += maxi(stack - int(slot["qty"]), 0)
+		var extra: int = maxi(int(m["missing"]) - room, 0)
+		need += ceili(float(extra) / float(stack))
+	return maxi(need - maxi(inventory_slots() - inventory.size(), 0), 0)
+
+
 ## Buys every missing provision of that kit it can. Returns a message for the hub.
 func buy_missing_provisions(region_path: String = "", kit: String = "short") -> String:
 	var bought: int = 0

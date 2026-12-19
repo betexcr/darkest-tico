@@ -221,6 +221,13 @@ func _test_hunger(gs) -> void:
 	gs.buy_missing_provisions("", "full")
 	_check(gs.missing_provisions("", "full").is_empty() and gs.missing_provisions("", "short").is_empty() and gs.item_count("gallo_pinto") == 16, "buying the full kit covers both (16 gallo pinto)")
 	_check(gs.missing_provisions("", "nope").is_empty(), "an unknown kit asks for nothing")
+	# P6-52: the provisions card warns when the kit doesn't fit in the alforja.
+	gs.inventory.clear()
+	_check(gs.provisions_slots_short("", "full") == 0, "an empty alforja takes the whole kit")
+	while gs.inventory.size() < gs.inventory_slots() - 1:
+		gs.inventory.append({"id": "venda_manta", "qty": 1})
+	_check(gs.provisions_slots_short("", "full") > 0, "one free slot can't hold the full kit (%d slots short)" % gs.provisions_slots_short("", "full"))
+	gs.inventory.clear()
 	for p in gs.party:
 		p["hp"] = p["hp_max"]
 		p["stress"] = 0
