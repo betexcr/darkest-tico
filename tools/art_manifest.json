@@ -6052,6 +6052,26 @@
       "seed": 1530,
       "subject": "half-length portrait of a Costa Rican cowgirl from Guanacaste, black braid, straw sombrero, denim shirt, coiled lasso on her shoulder, long herding pole, cattle pasture, night",
       "negative_extra": "candle, candles, signature, text, letters, logo, watermark, frame, border, close-up, extreme close-up, face only, man, beard, mustache"
+    },
+    {
+      "id": "press_key_art",
+      "out": "assets/press/key_art.png",
+      "size": [768, 432],
+      "out_size": [768, 432],
+      "seed": 9100,
+      "subject": "four ragged Costa Rican villagers with machete and lantern face a giant black ghost dog with red eyes on a moonlit coffee hacienda road",
+      "style": "dark gothic oil painting, folk horror, moonlight, deep shadows, painterly, game key art",
+      "negative_extra": "text, logo, letters, watermark, signature, candle, close-up"
+    },
+    {
+      "id": "press_capsule_tall",
+      "out": "assets/press/capsule_tall.png",
+      "size": [512, 768],
+      "out_size": [512, 768],
+      "seed": 9110,
+      "subject": "a lone Costa Rican farmer with lantern and machete at an old hacienda gate at night, a giant black ghost dog with red eyes behind the mist",
+      "style": "dark gothic oil painting, folk horror, moonlight, deep shadows, painterly, game key art",
+      "negative_extra": "text, logo, letters, watermark, signature, candle, close-up"
     }
   ],
   "sprites": {
