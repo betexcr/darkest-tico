@@ -1207,7 +1207,7 @@ Order: P7-01 → P7-02 / P7-03 / P7-04 → P7-05 → P7-06 → P7-07 → P7-08 /
 - Done when: [ ] smoke tests per screen; [ ] screenshot set; [ ] doc 10 "QA" section
 
 ### P7-09 · S · Telemetry targets
-- Status: `todo` · Depends: P6-51 · Spec: `06` §4
+- Status: `in-progress (Claude Code, betomm/blissful-dijkstra-f06pdx, 2026-12-19)` · Depends: P6-51 · Spec: `06` §4
 - Define and compute the Beta exit metrics from telemetry: share of sessions that reach week 2 (churn proxy), bank slope per week, class mix in winning parties, deaths per expedition, crash-free rate. `tools/telemetry_report.py --targets` prints pass/fail against bands in `docs/06` §4.
 - Done when: [ ] targets in doc 06; [ ] report mode; [ ] bot telemetry run in `docs/playtests/`
 

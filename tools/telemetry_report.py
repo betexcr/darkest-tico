@@ -3,15 +3,24 @@
 Summarise a telemetry log (P5-01) for balance work (P5-02).
 
     python3 tools/telemetry_report.py [path/to/telemetry.jsonl] [--weeks]
+    python3 tools/telemetry_report.py --targets [path] [--no-fail]
 
 --weeks adds the week-by-week money table when the log holds soak sessions or bot campaigns
 (it is always printed for a player's log).
+
+--targets (P7-09) prints only the Beta exit metrics of doc 06 §4 (TARGETS below: the same
+bands as the table there) with PASS / FAIL / NO DATA each, and exits 1 when any is FAIL
+(--no-fail: always 0). A metric with no data in the log never fails.
 
 The game writes `user://telemetry.jsonl` (one JSON object per line, field "kind"):
   - session      game started (save version, week)
   - mission_end  result (objective | defeat | flee), difficulty, rooms, fights, loot, party
   - stress_spike a hero reached the resolve check (quebranto / virtud) or collapsed
   - week         end of a week: colones now, colones in / out during the week, roster
+                 ("week" is already the next one: the end of week 1 says week 2)
+  - campaign_start (P7-09) a new campaign (Nueva campaña, the hub's DEV reset, each bot
+                 campaign): colones, roster
+  - crash_detected (P8-02) the session before this one did not quit cleanly
   - campaign_end (bot, P6-51) how far a bot campaign got: regions cleared per difficulty,
                  portal components, Portón acts, ending, week, Reliquias spent / left
   - soak_session (tools/soak_campaigns.gd, P6-51) one bot campaign in its own process:
@@ -60,6 +69,167 @@ def pct(a: int, b: int) -> str:
     return f"{100.0 * a / b:.0f}%" if b else "—"
 
 
+# --- Beta exit targets (P7-09, doc 06 §4) ---------------------------------------------------
+# Each target: id, what it measures, the band (lo / hi: None = open), the unit. Doc 06 §4 has
+# the same table (tools/test_telemetry_report.py checks they agree): change both together.
+TARGETS = [
+    {"id": "week2", "name": "Campaigns that reach week 2 (churn proxy)", "lo": 0.75, "hi": None, "unit": "%"},
+    {"id": "bank_slope", "name": "Bank slope, median campaign", "lo": -250, "hi": 1500, "unit": "₡/week"},
+    {"id": "broke", "name": "Campaigns that go broke (a week ends under 10% of the starting colones)", "lo": None, "hi": 0.15, "unit": "%"},
+    {"id": "class_top", "name": "Most-picked class, share of winning parties", "lo": None, "hi": 0.65, "unit": "%"},
+    {"id": "class_count", "name": "Distinct classes in winning parties", "lo": 8, "hi": None, "unit": ""},
+    {"id": "deaths", "name": "Heroes lost per expedition", "lo": 0.05, "hi": 0.25, "unit": ""},
+    {"id": "crash_free", "name": "Crash-free sessions", "lo": 0.98, "hi": None, "unit": "%"},
+]
+BROKE_SHARE = 0.10
+
+
+def fmt_value(v, unit: str) -> str:
+    if unit == "%":
+        return f"{100.0 * v:.0f}%" if abs(100.0 * v - round(100.0 * v)) < 0.05 else f"{100.0 * v:.1f}%"
+    if unit == "₡/week":
+        return f"{v:+,.0f} ₡/week".replace(",", " ")
+    if isinstance(v, float) and not v.is_integer():
+        return f"{v:.2f}"
+    return f"{int(v)}"
+
+
+def band_text(t: dict) -> str:
+    lo, hi, u = t["lo"], t["hi"], t["unit"]
+    if lo is not None and hi is not None:
+        return f"{fmt_value(lo, u)} to {fmt_value(hi, u)}"
+    if lo is not None:
+        return f"≥ {fmt_value(lo, u)}"
+    return f"≤ {fmt_value(hi, u)}"
+
+
+def start_colones() -> int:
+    data = json.loads((Path(__file__).resolve().parent.parent / "data" / "balance.json").read_text(encoding="utf-8"))
+    return int(data.get("hub", {}).get("start_colones", 0))
+
+
+def split_campaigns(rows: list) -> list:
+    """The log cut into campaigns, oldest first. A campaign starts at a campaign_start line and
+    ends at a campaign_end line (bot); in older logs without them, the week going down starts a
+    new one. soak_session lines (written by the soak's parent process) belong to none."""
+    out, cur, last_week = [], [], 0
+    for r in rows:
+        kind = r.get("kind", "?")
+        if kind in ("soak_session", "crash_detected"):
+            continue
+        week = int(r.get("week", 0) or 0)
+        if cur and (kind == "campaign_start" or week < last_week):
+            out.append(cur)
+            cur, last_week = [], 0
+        cur.append(r)
+        last_week = max(last_week, week)
+        if kind == "campaign_end":
+            out.append(cur)
+            cur, last_week = [], 0
+    if cur:
+        out.append(cur)
+    return out
+
+
+def slope(points: list):
+    """Least-squares slope of (week, colones); None with fewer than two weeks."""
+    if len({w for w, _ in points}) < 2:
+        return None
+    n = len(points)
+    mx = sum(w for w, _ in points) / n
+    my = sum(c for _, c in points) / n
+    return sum((w - mx) * (c - my) for w, c in points) / sum((w - mx) ** 2 for w, _ in points)
+
+
+def median(xs: list):
+    xs = sorted(xs)
+    n = len(xs)
+    return None if n == 0 else (xs[n // 2] if n % 2 else (xs[n // 2 - 1] + xs[n // 2]) / 2.0)
+
+
+def compute_targets(rows: list) -> dict:
+    """Each target id → {"value": number or None, "detail": str}."""
+    res = {}
+    camps = split_campaigns(rows)
+    reached = [c for c in camps if max(int(r.get("week", 0) or 0) for r in c) >= 2]
+    res["week2"] = {"value": len(reached) / len(camps) if camps else None,
+                    "detail": f"{len(reached)} of {len(camps)} campaigns"}
+
+    slopes, broke, with_weeks = [], 0, 0
+    floor = BROKE_SHARE * start_colones()
+    for c in camps:
+        # The starting colones are the bank at the end of "week 0".
+        pts = [(0, int(r["colones"])) for r in c if r.get("kind") == "campaign_start" and "colones" in r]
+        weeks = [r for r in c if r.get("kind") == "week"]
+        # A week line is written after the week changes: its colones are the bank at the end of
+        # week ("week" - 1).
+        pts += [(int(r.get("week", 1)) - 1, int(r.get("colones", 0))) for r in weeks]
+        s = slope(pts)
+        if s is not None:
+            slopes.append(s)
+        if weeks:
+            with_weeks += 1
+            if any(int(r.get("colones", 0)) < floor for r in weeks):
+                broke += 1
+    m = median(slopes)
+    res["bank_slope"] = {"value": m, "detail": (f"{len(slopes)} campaigns, from {min(slopes):+.0f} to {max(slopes):+.0f}"
+                                                if slopes else "no campaign with two weeks")}
+    res["broke"] = {"value": broke / with_weeks if with_weeks else None,
+                    "detail": f"{broke} of {with_weeks} campaigns under {floor:.0f} ₡"}
+
+    missions = [r for r in rows if r.get("kind") == "mission_end"]
+    wins = [m for m in missions if m.get("result") == "objective"]
+    picks = Counter()
+    for m in wins:
+        picks.update({str(h.get("hero", "?")) for h in m.get("party", [])})
+    if picks:
+        top, n = picks.most_common(1)[0]
+        res["class_top"] = {"value": n / len(wins), "detail": f"{top} in {n} of {len(wins)} winning parties"}
+    else:
+        res["class_top"] = {"value": None, "detail": "no winning party"}
+    res["class_count"] = {"value": len(picks) if wins else None,
+                          "detail": ", ".join(f"{k} {v}" for k, v in picks.most_common()) or "no winning party"}
+
+    deaths = sum(sum(1 for h in m.get("party", []) if h.get("dead")) for m in missions)
+    res["deaths"] = {"value": deaths / len(missions) if missions else None,
+                     "detail": f"{deaths} in {len(missions)} expeditions"}
+
+    sessions = sum(1 for r in rows if r.get("kind") in ("session", "soak_session"))
+    crashes = sum(1 for r in rows if r.get("kind") == "crash_detected")
+    crashes += sum(1 for r in rows if r.get("kind") == "soak_session" and r.get("result") != "ok")
+    res["crash_free"] = {"value": (sessions - crashes) / sessions if sessions else None,
+                         "detail": f"{max(sessions - crashes, 0)} of {sessions} sessions"
+                                   + ("" if sessions else " (a bot run logs sessions only through tools/soak_campaigns.gd)")}
+    return res
+
+
+def verdict(t: dict, value) -> str:
+    if value is None:
+        return "NO DATA"
+    if t["lo"] is not None and value < t["lo"] - 1e-9:
+        return "FAIL"
+    if t["hi"] is not None and value > t["hi"] + 1e-9:
+        return "FAIL"
+    return "PASS"
+
+
+def print_targets(rows: list) -> int:
+    """Prints the targets table; returns the number of FAILs."""
+    res = compute_targets(rows)
+    print("## Beta exit targets (doc 06 §4)\n")
+    print("| Metric | Value | Band | Result | Detail |")
+    print("|---|---:|---|---|---|")
+    fails = 0
+    for t in TARGETS:
+        r = res[t["id"]]
+        v = verdict(t, r["value"])
+        fails += v == "FAIL"
+        shown = fmt_value(r["value"], t["unit"]) if r["value"] is not None else "—"
+        print(f"| {t['name']} (`{t['id']}`) | {shown} | {band_text(t)} | **{v}** | {r['detail']} |")
+    print(f"\n{fails} target(s) failed." if fails else "\nEvery measured target passed.")
+    return fails
+
+
 def main() -> int:
     args = [a for a in sys.argv[1:] if not a.startswith("--")]
     path = Path(args[0]) if args else default_path()
@@ -72,6 +242,9 @@ def main() -> int:
         by_kind[r.get("kind", "?")].append(r)
     print(f"# Telemetry — {path}\n")
     print(f"{len(rows)} events: " + ", ".join(f"{k} {len(v)}" for k, v in sorted(by_kind.items())) + "\n")
+    if "--targets" in sys.argv:
+        fails = print_targets(rows)
+        return 1 if fails and "--no-fail" not in sys.argv else 0
 
     missions = by_kind["mission_end"]
     if missions:

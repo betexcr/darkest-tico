@@ -120,6 +120,22 @@ Adjust timeline linearly if staffing differs.
   - acceptable churn after week 1
   - stable economy slope
   - class diversity in successful comps
+- Telemetry targets as numbers (P7-09, 2026-12-19). `python3 tools/telemetry_report.py --targets <log>`
+  prints each one with PASS / FAIL / NO DATA and exits 1 on a FAIL (`--no-fail`: always 0). The
+  bands live in `TARGETS` in that script too; `python3 tools/test_telemetry_report.py` fails when
+  this table and the script disagree, so change both. Until real playtests, the bot campaigns
+  (`tools/soak_campaigns.gd`, which runs `tools/playtest_campaign.gd -- --telemetry`) stand in for
+  players.
+
+  | Id | Metric | Band | How it is counted |
+  |---|---|---|---|
+  | `week2` | Campaigns that reach week 2 (churn proxy) | ≥ 75% | Campaigns in the log (split at `campaign_start` / `campaign_end`, or where the week goes down in older logs) with any line at week 2 or later, i.e. week 1 was finished. |
+  | `bank_slope` | Bank slope, median campaign | -250 ₡/week to +1 500 ₡/week | Least-squares slope of the bank at each week's end (the `week` lines, plus the starting colones of `campaign_start` as week 0), per campaign; the median campaign. Doc 04 §5: in ≈ out, net about +500 ₡ a week early and +1 500 midgame. |
+  | `broke` | Campaigns that go broke (a week ends under 10% of the starting colones) | ≤ 15% | Campaigns with a `week` line under 10% of `hub.start_colones` (500 ₡). §7's Beta bankruptcy KPI. |
+  | `class_top` | Most-picked class, share of winning parties | ≤ 65% | `mission_end` with result `objective`: the class picked in the most of them, as a share of all of them. |
+  | `class_count` | Distinct classes in winning parties | ≥ 8 | Classes seen in at least one winning party (8 are open from the start). |
+  | `deaths` | Heroes lost per expedition | 0.05 to 0.25 | Dead heroes in `mission_end` parties over all expeditions (any result). Doc 04 §4 asks for one death every 5–8 risky missions (0.13–0.20); the band is a little wider. Both ends matter: no deaths means no attrition. |
+  | `crash_free` | Crash-free sessions | ≥ 98% | Sessions are `session` lines (player builds) and `soak_session` lines (the soak); crashes are `crash_detected` lines (P8-02) and soak sessions that did not end `ok`. A plain `playtest_campaign.gd` log has no sessions: NO DATA. |
 - Certification checklist complete (if platform release).
 
 ## 5) Phase 5 - Launch and Live Ops (Ongoing)

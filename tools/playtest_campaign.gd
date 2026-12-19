@@ -29,7 +29,7 @@ extends SceneTree
 ##   --party a,b,c,d   force the class mix (hero ids from data/heroes.json): every campaign
 ##                     starts with exactly these four, nobody else is hired, and a hero who
 ##                     dies is replaced by one of the same class for its hire cost
-##   --telemetry PATH  write the game's telemetry (mission_end, week, stress_spike) and one
+##   --telemetry PATH  write the game's telemetry (campaign_start, mission_end, week, stress_spike) and one
 ##                     campaign_end line per campaign (P6-51) to PATH; tools/telemetry_report.py
 ##   --quiet           print only one progress line per campaign (tools/soak_campaigns.gd)
 ##

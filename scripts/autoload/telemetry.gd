@@ -2,9 +2,11 @@ extends Node
 
 ## Local telemetry (P5-01): one JSON object per line in user://telemetry.jsonl, for balance
 ## work (P5-02; summary: tools/telemetry_report.py). Nothing leaves the machine.
-## Kinds: session, mission_end, stress_spike, week (GameState and the expedition screen log
-## them). Like SaveService, it is off while a `-s` script runs unless a test or tool turns it
-## on with its own path (tools/playtest_campaign.gd -- --telemetry <path>).
+## Kinds: session, mission_end, stress_spike, week, campaign_start (P7-09: a new campaign)
+## (GameState and the expedition screen log them), crash_detected (BugReport, P8-02). Like
+## SaveService, it is off while a `-s` script runs unless a test or tool turns it on with its
+## own path (tools/playtest_campaign.gd -- --telemetry <path>). Beta exit targets (doc 06 §4):
+## tools/telemetry_report.py --targets.
 
 const TELEMETRY_PATH := "user://telemetry.jsonl"
 

@@ -1939,6 +1939,8 @@ func dev_reset_campaign() -> void:
 	_load_registries()
 	reset_inventory_to_starter()
 	reset_party_from_catalog(true)
+	# P7-09: where a campaign starts in the log (telemetry_report.py --targets counts campaigns).
+	Telemetry.log_event("campaign_start", {"colones": colones, "roster": roster.size()})
 
 
 ## One more resolve level (its XP, as on the victory screen). Returns a message.

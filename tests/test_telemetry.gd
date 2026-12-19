@@ -80,6 +80,12 @@ func _run() -> void:
 		tel.log_event("filler", {"k": k})
 	_check(FileAccess.file_exists(path + ".1") and tel.read_all().size() < 10, "a log past max_bytes rotates to .1")
 
+	# P7-09: a new campaign marks where it starts (telemetry_report.py --targets splits on it).
+	tel.max_bytes = 2000000
+	gs.dev_reset_campaign()
+	var starts: Array = tel.read_all().filter(func(e): return str(e["kind"]) == "campaign_start")
+	_check(starts.size() == 1 and int(starts[0]["week"]) == 1 and int(starts[0]["colones"]) == gs.colones and int(starts[0]["roster"]) == gs.roster.size(), "campaign_start: week 1, colones and roster")
+
 	tel.enabled = false
 	for p in [path, path + ".1"]:
 		if FileAccess.file_exists(p):
