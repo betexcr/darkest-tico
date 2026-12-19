@@ -8,6 +8,8 @@ extends Node
 ##   then is the temp file renamed into place. A crash mid-write leaves the old save intact.
 ## - A save that fails to load is never overwritten: it is copied aside
 ##   (save.broken-<unix time>.json) and the `.bak` is loaded instead when it is readable.
+## - A save from a newer build (its "version" > SAVE_VERSION, P8-02, doc 14 §5.1) is neither
+##   loaded nor overwritten: `newer_save_version` says so and the title screen asks first.
 
 const SAVE_PATH := "user://save.json"
 
@@ -18,6 +20,9 @@ var enabled: bool = true
 ## True once there is a campaign worth continuing (P7-01 title screen "Continuar"): a save was
 ## loaded at start, or the player has entered the town this session. A first run starts false.
 var campaign_started: bool = false
+## P8-02: the version of a save.json written by a newer build (0 = none). While it is set, the
+## save is left alone; `set_aside_newer()` moves it out of the way for a new campaign.
+var newer_save_version: int = 0
 
 
 func _ready() -> void:
@@ -43,7 +48,7 @@ static func is_script_run() -> bool:
 
 
 func save_game() -> void:
-	if not enabled:
+	if not enabled or newer_save_version > 0:
 		return
 	save_to(save_path, GameState.to_save_dict())
 
@@ -76,9 +81,40 @@ static func backup_path(path: String) -> String:
 	return path + ".bak"
 
 
+## P8-02: the save version of parsed save `data` when it is newer than `current`, else 0.
+static func newer_version_of(data: Variant, current: int = -1) -> int:
+	var cur: int = current if current >= 0 else int(GameState.SAVE_VERSION)
+	if data is Dictionary and int(data.get("version", 0)) > cur:
+		return int(data.get("version", 0))
+	return 0
+
+
+## P8-02: copies the newer save at `path` aside as save.newer-v<N>.json and removes it (and its
+## `.bak`, also kept as save.newer-v<N>.json.bak), so a new campaign can start. Returns the copy.
+func set_aside_newer(path: String = "") -> String:
+	var src: String = path if path != "" else save_path
+	var ver: int = newer_version_of(_read(src))
+	if ver <= 0:
+		ver = newer_save_version
+	var dest: String = src.get_base_dir().path_join("save.newer-v%d.json" % ver)
+	if FileAccess.file_exists(src):
+		if DirAccess.copy_absolute(_abs(src), _abs(dest)) != OK:
+			return ""
+		DirAccess.remove_absolute(_abs(src))
+	var bak: String = backup_path(src)
+	if FileAccess.file_exists(bak):
+		DirAccess.copy_absolute(_abs(bak), _abs(dest + ".bak"))
+		DirAccess.remove_absolute(_abs(bak))
+	newer_save_version = 0
+	return dest
+
+
 ## Writes `data` to `path` safely (temp file, read back, old save → .bak, rename). False on failure.
 func save_to(path: String, data: Dictionary) -> bool:
 	var tmp: String = path + ".tmp"
+	if FileAccess.file_exists(path) and newer_version_of(_read(path)) > 0:
+		push_warning("SaveService: %s is from a newer version of the game; not overwritten" % path)
+		return false
 	var f := FileAccess.open(tmp, FileAccess.WRITE)
 	if f == null:
 		push_warning("SaveService: cannot write %s (%s)" % [tmp, error_string(FileAccess.get_open_error())])
@@ -111,6 +147,11 @@ func load_from(path: String) -> bool:
 	if not FileAccess.file_exists(path):
 		return false
 	var data: Variant = _read(path)
+	var newer: int = newer_version_of(data)
+	if newer > 0:
+		newer_save_version = newer
+		push_warning("SaveService: %s is save version %d (this build: %d); left alone" % [path, newer, GameState.SAVE_VERSION])
+		return false
 	if data != null:
 		GameState.apply_save_data(data)
 		return true
@@ -119,6 +160,9 @@ func load_from(path: String) -> bool:
 	var bak: String = backup_path(path)
 	if FileAccess.file_exists(bak):
 		data = _read(bak)
+		if newer_version_of(data) > 0:
+			newer_save_version = newer_version_of(data)
+			return false
 		if data != null:
 			push_warning("SaveService: loaded the backup %s" % bak)
 			GameState.apply_save_data(data)

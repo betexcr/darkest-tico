@@ -23,7 +23,15 @@ TooltipStyler="*res://scripts/autoload/tooltip_styler.gd"
 GameState="*res://scripts/autoload/game_state.gd"
 SaveService="*res://scripts/autoload/save_service.gd"
 Telemetry="*res://scripts/autoload/telemetry.gd"
+BugReport="*res://scripts/autoload/bug_report.gd"
 Sfx="*res://scripts/autoload/sfx.gd"
+
+[debug]
+
+file_logging/enable_file_logging=true
+file_logging/enable_file_logging.pc=true
+file_logging/log_path="user://logs/godot.log"
+file_logging/max_log_files=5
 
 [gui]
 

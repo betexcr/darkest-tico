@@ -79,6 +79,18 @@ static func build_settings(col: VBoxContainer) -> void:
 		reset.disabled = true)
 	col.add_child(reset)
 
+	# P8-02: the report zip (save, logs, telemetry, version); nothing is sent by itself.
+	col.add_child(CardScript.rule())
+	col.add_child(CardScript.section("Problemas"))
+	var report := Button.new()
+	report.name = "ReportProblem"
+	report.text = "Reportar problema"
+	report.tooltip_text = "Reportar problema\nGuarda un .zip con la partida, el registro del juego y la versión, para adjuntarlo en la página de reportes. No se envía nada solo."
+	report.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+	# load(): report_card.gd preloads this script.
+	report.pressed.connect(func(): load("res://scripts/ui/report_card.gd").save_report(col))
+	col.add_child(report)
+
 
 static func _check(node_name: String, text: String, key: String, tip: String) -> CheckBox:
 	var b := CheckBox.new()

@@ -8,9 +8,12 @@ Add your lines under `## [Sin publicar]` in the same commit as the change.
 
 ### Para jugadores
 - **Nuevo:** versiones para Windows y Linux, listas para descargar y jugar sin instalar Godot.
+- **Nuevo: Reportar problema.** En *Ajustes* (y en la pantalla de título si el juego se cerró de golpe) se guarda un .zip con la partida, el registro del juego y la versión, para adjuntarlo en la página de reportes. No se envía nada solo.
+- **Arreglado:** una partida guardada con una versión más nueva del juego ya no se abre ni se sobreescribe en una versión vieja; el juego avisa y la guarda aparte si empezás otra campaña.
 
 ### Dev notes
 - P8-01: `export_presets.cfg` (Windows Desktop, Linux; x86_64, no signing), `tools/build.sh` (templates cached, outputs in `build/`, git-ignored), and the `-- --smoke` check (`scripts/bootstrap/smoke_check.gd`). 0.7.0-beta sizes: Windows 217 MB, Linux 183 MB. macOS is left out (doc 10 "Builds"). Save version 23 (unchanged).
+- P8-02: `BugReport` autoload (`scripts/autoload/bug_report.gd`: `user://session.lock` unclean-exit check, `crash_detected` telemetry event, the report zip in `user://reports/` + desktop copy), cards in `scripts/ui/report_card.gd`, "Reportar problema" in Ajustes, Godot file logging to `user://logs/` in `project.godot`, and the newer-save guard in `SaveService` (`newer_save_version`, `save.newer-v<N>.json`). Test `tests/test_reports.gd`. Save version 23 (unchanged).
 
 ## [0.7.0-beta] — 2026-12-19
 

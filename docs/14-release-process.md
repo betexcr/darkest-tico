@@ -4,7 +4,7 @@ How a version of Darkest Tico goes from the repo to players, and how a broken re
 
 Some of the tools named here are still being built. They are marked with their task:
 - export builds: P8-01, `tools/build.sh` (built; see [doc 10 "Builds"](10-implementation-notes.md#builds-p8-01-2026-12-19));
-- the report zip: P8-02, "Reportar problema";
+- the report zip: P8-02, "Reportar problema" (built; `scripts/autoload/bug_report.gd`);
 - the bot campaign soak runner: P6-51 / P6-53, under `tools/`.
 
 Until they land, do that step by hand or note it as skipped in the release notes.
@@ -102,7 +102,12 @@ For S1 issues (doc 15 §1: save loss, crash, a fight that can't end). The clock 
 | T + 72 h | 6. Publish, 7. Announce |
 
 **1. Triage.**
-- Read the issue and download the report zip (P8-02). It holds `save.json`, `save.json.bak`, `telemetry.jsonl`, the last Godot log, the game version and the OS.
+- Read the issue and download the report zip (P8-02, *Reportar problema* in Ajustes, or the title screen's card after a crash). `reporte-<date>.zip` holds:
+  - `save.json`, `save.json.bak`, any `save.broken-*.json` and `save.newer-v*.json`;
+  - `telemetry.jsonl` (and `telemetry.jsonl.1` when it rotated), with a `crash_detected` line after every unclean exit;
+  - `logs/`: the newest 2 Godot logs (`user://logs/`; the current session's `godot.log` and the one before, which is the crashed session when the report came from the crash card);
+  - `settings.cfg`;
+  - `info.txt`: game version, `SAVE_VERSION`, OS name and version, locale, screen and window size, video adapter, campaign week, the date, and the crashed session's version and start time when there was one.
 - Confirm severity with doc 15 §1. Label it `S1` and `confirmed` or `needs-repro`.
 - Reply to the player the same day, in Spanish: "Lo estamos revisando".
 - Add a plan task: the next free ID in the current phase (or `P8-H<n>` after launch), `Spec:` the issue link, status `in-progress`.
@@ -113,7 +118,7 @@ For S1 issues (doc 15 §1: save loss, crash, a fight that can't end). The clock 
   - Windows `%APPDATA%\Godot\app_userdata\Darkest Tico\`
   - Linux `~/.local/share/godot/app_userdata/Darkest Tico/`
   - macOS `~/Library/Application Support/Godot/app_userdata/Darkest Tico/`
-- Read the log's last lines and the telemetry's last `mission_end` / `session` lines. They say where the player was.
+- Read the log's last lines and the telemetry's last `mission_end` / `session` / `crash_detected` lines. They say where the player was.
 - If it only happens in a fight or on the map, try to cut it down to a headless script: `GameState.apply_save_data(JSON)` and then the step that breaks. Tests run with `SaveService` off, so they never touch the real save.
 
 **3. Fix.**
@@ -154,13 +159,13 @@ Saves are a campaign of many hours (doc 06 risk register: "Save corruption in lo
 ### 5.1 Rolling back a bad release
 
 - **Preferred: fix forward.** Ship a new PATCH version that reverts or fixes the bad change (`git revert`, never a force-push or a moved tag).
-- **Re-publishing an older build** is safe only if the bad release did **not** bump `SAVE_VERSION`. Today an older build does not refuse a newer save; it silently drops the keys it doesn't know. So if the bad release bumped the save version:
+- **Re-publishing an older build** is safe only if the bad release did **not** bump `SAVE_VERSION`. A build from the first release after 0.7.0-beta on (P8-02) refuses a newer save instead of loading it: `SaveService` leaves it alone (never loads or overwrites it, `newer_save_version`) and the title screen shows *"Esta partida es de una versión más nueva del juego…"* with **Salir** or **Empezar otra campaña**, which first moves it aside as `save.newer-v<N>.json` (and `.bak`). Builds older than that guard silently drop the keys they don't know. So if the bad release bumped the save version:
   - don't roll back the build;
   - fix forward;
-  - if a rollback is unavoidable, the announcement tells players to copy `save.json` somewhere safe first. When the fixed version is out, they put it back.
+  - if a rollback is unavoidable, the announcement tells players that the older build will ask about their save, and to choose **Salir** and wait for the fix (or copy `save.json` somewhere safe first). When the fixed version is out, *Continuar* works again; a player who started another campaign renames `save.newer-v<N>.json` back to `save.json`.
 - A release tag stays where it is. The rolled-back version gets a changelog line: "Retirada: usá la X.Y.Z".
 
-Known gap: the game should warn instead of silently loading a save from a newer version. That guard belongs with P8-02 (it already touches start-up and the save files).
+Resolved (P8-02, 2026-12-19): the newer-save guard above, tested in `tests/test_reports.gd` with a fake v999 save.
 
 ---
 

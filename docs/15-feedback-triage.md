@@ -9,20 +9,21 @@ How player reports reach the repo, how bad each one is, and how they become plan
   - `balance.yml` — *Balance*. Too hard, too easy, a class or item out of line.
   - `feedback.yml` — *Comentarios e ideas*.
   Blank issues are off (`config.yml`), so every report starts from a form. The forms are in Spanish; labels and triage are in English.
-- **In-game link** (P8-02). The *Reportar problema* button writes the report zip and then offers to open the new-issue page:
+- **In-game link** (P8-02, built). *Reportar problema* in Ajustes (title screen and the hub's pause card), and the title screen's card after an unclean exit, write the report zip and show its path with **Abrir carpeta** and **Abrir página de reportes**, which opens:
 
       https://github.com/betexcr/darkest-tico/issues/new/choose
 
-  This is a placeholder. The owner confirms the public URL before launch: if the code repo stays private, players need a public issue tracker, and the link and the forms move there. The button itself, and where it keeps the URL, are P8-02's job.
+  The URL is `BugReport.ISSUES_URL` in `scripts/autoload/bug_report.gd`. It is a placeholder: the owner confirms the public URL before launch. If the code repo stays private, players need a public issue tracker, and the link and the forms move there.
 - **Other channels** the owner opens (a Discord, store reviews, email). The owner or an agent copies anything actionable into an issue, so there is one queue.
 
-The report zip (P8-02) holds:
-- `save.json` and `save.json.bak`;
+The report zip (P8-02, `reporte-<date>.zip` in the game's `reports/` folder and on the desktop) holds:
+- `save.json`, `save.json.bak` and any broken or newer-version save copies;
 - `telemetry.jsonl`;
-- the last Godot log;
-- the game version and the OS.
+- the newest 2 Godot logs;
+- `settings.cfg`;
+- `info.txt`: the game and save version, the OS, locale and screen.
 
-Nothing is sent automatically. The player attaches the zip to the issue.
+Nothing is sent automatically. The player attaches the zip to the issue. Full list: doc 14 §4 step 1.
 
 ---
 

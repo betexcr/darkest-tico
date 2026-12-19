@@ -7,6 +7,7 @@ extends Control
 
 const CardScript := preload("res://scripts/ui/tooltip_card.gd")
 const SettingsCardScript := preload("res://scripts/ui/settings_card.gd")
+const ReportCardScript := preload("res://scripts/ui/report_card.gd")
 
 const BACKGROUND := "res://assets/town/town_painted.png"
 
@@ -45,6 +46,24 @@ func button(id: String) -> Button:
 func _ready() -> void:
 	set_anchors_preset(Control.PRESET_FULL_RECT)
 	_build()
+	show_start_card.call_deferred()
+
+
+## P8-02: a save from a newer build first (doc 14 §5.1), else, once per session, the
+## "se cerró de golpe" question after an unclean exit. Returns the card shown, or null.
+func show_start_card() -> Window:
+	if SaveService.newer_save_version > 0:
+		return show_newer_save(SaveService.newer_save_version)
+	if BugReport.crash_detected:
+		BugReport.crash_detected = false
+		return ReportCardScript.crash_prompt(self)
+	return null
+
+
+func show_newer_save(save_version: int) -> ConfirmationDialog:
+	return ReportCardScript.newer_save_card(self, save_version, func(): get_tree().quit(), func():
+		SaveService.set_aside_newer()
+		new_campaign_requested.emit(true))
 
 
 func _build() -> void:
@@ -165,6 +184,9 @@ func _campaign_summary() -> String:
 
 
 func _on_new() -> void:
+	if SaveService.newer_save_version > 0:
+		show_newer_save(SaveService.newer_save_version)
+		return
 	if not has_save():
 		new_campaign_requested.emit(false)
 		return
