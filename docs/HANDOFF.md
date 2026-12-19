@@ -17,6 +17,17 @@ Newest entry first. Every agent session ends by adding an entry here (rules: [..
 
 ---
 
+## 2026-12-19 (79) — P7-03: in-game Glosario
+- **Agent / branch:** Claude Code (cloud; task agent under the orchestrating session) / `betomm/blissful-dijkstra-f06pdx`
+- **Status after session:** P7-03 review (a person should read the Spanish entries). Owner mandate 2026-12-19: everything pending without asking, except music and voices; P7/P8 broken down in the plan.
+- **Changed:** `scripts/ui/glossary_card.gd` (searchable card: categories, entries, detail, "Ver también"; `GlossaryCard.open(host, start)`), `scripts/ui/glossary_button.gd` ("?" + F1 in the hub banner and the expedition top bar; opens on Estados in a fight), `data/glossary.json` (33 hand entries, `{balance.path}` placeholders read at runtime), generated entries for statuses, elements, families, difficulties, Luz tiers and buildings; validator `check_glossary`; `tests/test_glossary.gd`; AGENTS §6.
+- **Verified:** validator 0 errors; full suite 36/36; screenshots over hub, map and combat.
+- **Not verified / risks:** a test that `preload`s anything reaching `tooltip_card.gd` fails to compile (it uses the `GameState` autoload) and then hangs; load such scripts at runtime in tests.
+- **Decided for the owner:** element entries don't list who is weak (the Lentes reveal that); bosses left out of family examples; numbers outside balance.json left out of hand text.
+- **Next step:** see the newest entry above this one (other P7 tasks are running in parallel).
+
+---
+
 ## 2026-12-17 (78) — P6-50: the beds start at 16
 - **Agent / branch:** Claude Code (cloud) / `betomm/blissful-dijkstra-f06pdx`
 - **Status after session:** P6-50 review. P6-42 review (art queued). P6-21 / 22 / 23 / 25 still on art.
