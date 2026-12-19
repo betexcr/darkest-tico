@@ -26,7 +26,9 @@ static func portrait_path(h: Dictionary) -> String:
 static func header(h: Dictionary, side: float = 56.0) -> Control:
 	var head := HBoxContainer.new()
 	head.add_theme_constant_override("separation", 10)
-	head.add_child(C.picture(portrait_path(h), side))
+	var pic: Control = C.picture(portrait_path(h), side)
+	pic.tooltip_text = "%s — %s" % [h.get("name", "?"), h.get("class_name", "")]
+	head.add_child(pic)
 	var titles := VBoxContainer.new()
 	titles.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	titles.size_flags_vertical = Control.SIZE_SHRINK_CENTER

@@ -6,9 +6,12 @@ extends Button
 signal changed(message: String)
 
 const LABELS := {"weapon": "Arma", "armor": "Armadura", "accessory1": "Accesorio", "accessory2": "Accesorio"}
+## What an empty cell shows (P7-04: short enough to stay readable in a 44 px cell).
+const SHORT := {"weapon": "Arma", "armor": "Armad.", "accessory1": "Acces.", "accessory2": "Acces."}
 
 const ItemTooltipScript := preload("res://scripts/ui/item_tooltip.gd")
 const TooltipCardScript := preload("res://scripts/ui/tooltip_card.gd")
+const UiThemeScript := preload("res://scripts/ui/ui_theme.gd")
 
 var hero: Dictionary = {}
 var slot: String = ""
@@ -19,9 +22,34 @@ func setup(slot_id: String) -> void:
 	slot = slot_id
 	custom_minimum_size = Vector2(44, 48)
 	clip_text = true
-	TooltipCardScript.set_font_size(self, 10)
-	ItemTooltipScript.clear_frame(self)
+	# P7-04: thin side padding (the caption "Accesorio" shrinks to fit the cell); the theme
+	# also blanks Godot's tooltip frame, as ItemTooltip.clear_frame does.
+	theme = _slot_theme()
+	TooltipCardScript.fit_font_size(self, 10, 9)
 	pressed.connect(_on_pressed)
+
+
+static var _theme_cache: Theme = null
+
+
+## The game's button look with 2 px side padding, and no frame around the item card.
+static func _slot_theme() -> Theme:
+	if _theme_cache != null:
+		return _theme_cache
+	var th := Theme.new()
+	var looks := {"normal": [UiThemeScript.FILL, UiThemeScript.EDGE, 1],
+		"hover": [UiThemeScript.FILL_HOVER, TooltipCardScript.GOLD, 1],
+		"pressed": [UiThemeScript.FILL_PRESSED, TooltipCardScript.GOLD, 2],
+		"hover_pressed": [UiThemeScript.FILL_PRESSED, TooltipCardScript.GOLD, 2],
+		"disabled": [UiThemeScript.FILL_DISABLED, UiThemeScript.EDGE_DISABLED, 1]}
+	for st in looks:
+		var sb: StyleBoxFlat = UiThemeScript.button_box(looks[st][0], looks[st][1], looks[st][2])
+		sb.content_margin_left = 2
+		sb.content_margin_right = 2
+		th.set_stylebox(st, "Button", sb)
+	th.set_stylebox("panel", "TooltipPanel", StyleBoxEmpty.new())
+	_theme_cache = th
+	return th
 
 
 func show_hero(h: Dictionary) -> void:
@@ -30,9 +58,10 @@ func show_hero(h: Dictionary) -> void:
 	var id: String = str(h.get("equipment", {}).get(slot, "")) if not h.is_empty() else ""
 	_item_id = id
 	if id == "":
-		text = LABELS.get(slot, slot)
-		tooltip_text = "%s vacío. Arrastra aquí un artículo de la alforja." % LABELS.get(slot, slot)
+		text = SHORT.get(slot, slot)
+		tooltip_text = "%s\nVacío. Arrastra aquí un artículo de la alforja." % LABELS.get(slot, slot)
 		modulate = Color(1, 1, 1, 0.6)
+		TooltipCardScript.fit_font_size(self, 10, 9)
 		return
 	modulate = Color.WHITE
 	var icon_path: String = "res://assets/items/%s.png" % id
@@ -42,6 +71,7 @@ func show_hero(h: Dictionary) -> void:
 		text = ""
 	else:
 		text = str(GameState.get_item(id).get("name", id)).split(" ")[0].substr(0, 8)
+	TooltipCardScript.fit_font_size(self, 10, 9)
 	tooltip_text = GameState.item_tooltip(id) + "\nClic para quitarlo."
 
 

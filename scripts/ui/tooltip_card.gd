@@ -172,13 +172,43 @@ static func rescale_fonts(node: Node) -> void:
 	var c := node as Control
 	if c != null:
 		var bases: Dictionary = c.get_meta("font_base", {})
+		if c.has_meta("font_fit"):
+			var fit: Array = c.get_meta("font_fit")
+			fit_font_size(c, int(fit[0]), int(fit[1]))
 		for k in FONT_SIZE_KEYS:
+			if c.has_meta("font_fit") and k == "font_size":
+				continue
 			if bases.has(k):
 				c.add_theme_font_size_override(k, scaled(int(bases[k])))
 			elif c.has_theme_font_size_override(k):
 				set_font_size(c, c.get_theme_font_size(k), k)
 	for ch in node.get_children(true):
 		rescale_fonts(ch)
+
+
+## A caption that must stay inside a small fixed box (a name under a fighter, an empty
+## equipment slot): `base` at the current text size, shrunk a point at a time down to
+## `smallest` until the text fits. The control remembers both (meta "font_fit"), so a text
+## size change or new text refits it; call it again after changing the text.
+static func fit_font_size(c: Control, base: int, smallest: int) -> void:
+	c.set_meta("font_fit", [base, smallest])
+	var text: String = str(c.get("text")) if c.get("text") != null else ""
+	var room: float = c.size.x if c.size.x > 0.0 else c.custom_minimum_size.x
+	var sb: StyleBox = c.get_theme_stylebox("normal")
+	if sb != null:
+		room -= sb.get_minimum_size().x
+	var font: Font = c.get_theme_font("font")
+	var fs: int = scaled(base)
+	while fs > smallest and font != null and room > 0.0 and _widest_line(font, text, fs) > room:
+		fs -= 1
+	c.add_theme_font_size_override("font_size", fs)
+
+
+static func _widest_line(font: Font, text: String, fs: int) -> float:
+	var w: float = 0.0
+	for line in text.split("\n"):
+		w = maxf(w, font.get_string_size(line, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x)
+	return w
 
 
 static func label(text: String, size: int, color: Color, wrap: bool = true, width: float = INNER) -> Label:

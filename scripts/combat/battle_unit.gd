@@ -254,15 +254,12 @@ func is_dead() -> bool:
 	return bool(data.get("dead", false))
 
 
-## Long names under a narrow portrait shrink (down to 10 pt) instead of being cut off at both ends.
+## Long names under a narrow portrait shrink (down to 10 pt) instead of being cut off at both ends;
+## at a larger "Tamaño del texto" they start bigger (P7-04).
 func _fit_name() -> void:
 	if _name_label == null or _name_label.size.x <= 0.0:
 		return
-	var font: Font = _name_label.get_theme_font("font")
-	var fs: int = 13
-	while fs > 10 and font.get_string_size(_name_label.text, HORIZONTAL_ALIGNMENT_LEFT, -1, CardScript.scaled(fs)).x > _name_label.size.x:
-		fs -= 1
-	CardScript.set_font_size(_name_label, fs)
+	CardScript.fit_font_size(_name_label, 13, 10)
 
 
 func refresh() -> void:
@@ -396,6 +393,7 @@ func float_text(text: String, color: Color, big: bool = false) -> void:
 	l.text = text
 	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	CardScript.set_font_size(l, 30 if big else 22)
+	l.set_meta("audit_ok", "floating combat number: shows for about a second over the fighter it hit")
 	l.add_theme_color_override("font_color", color)
 	l.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.9))
 	l.add_theme_constant_override("outline_size", 6)
@@ -487,6 +485,18 @@ func set_portrait_width(w: float) -> void:
 	if is_hero or _cutout:
 		return
 	_set_box(_large(Vector2(roundf(w), roundf(w * PORTRAIT_ASPECT))))
+
+
+## P7-04: at a large text size the stage is shorter; a hero's sprite box shrinks (never
+## below 200 px, the sprite keeps its aspect) so the name under it stays clear of the
+## narration line. `room` is the height the hero row offers.
+func fit_height(room: float) -> void:
+	if not is_hero:
+		return
+	var others: float = get_combined_minimum_size().y - _holder.custom_minimum_size.y
+	var h: float = clampf(floorf(room - others), 200.0, HERO_SIZE.y)
+	if absf(h - _size.y) > 0.5:
+		_set_box(Vector2(HERO_SIZE.x, h))
 
 
 func _set_box(want: Vector2) -> void:

@@ -23,6 +23,9 @@ var summary: Dictionary = {}
 var page: int = 0
 var _body: VBoxContainer
 var _next: Button
+var _panel: Control
+var _scroll: ScrollContainer
+var _inner: VBoxContainer
 
 
 func _ready() -> void:
@@ -55,6 +58,19 @@ func _ready() -> void:
 	margin.add_child(col)
 	col.add_child(_label("¡Victoria!", 32, GOLD, true))
 	col.add_child(_label("%s — %s" % [summary.get("region_name", ""), summary.get("difficulty_name", "")], 15, DIM, true))
+	# P7-04: the story lines and the page scroll when they don't fit the screen (a first boss
+	# that opens regions, with four level-ups, is taller than 720 px, and large text more so).
+	_panel = panel
+	_scroll = ScrollContainer.new()
+	_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	col.add_child(_scroll)
+	var outer := col
+	col = VBoxContainer.new()
+	col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	col.add_theme_constant_override("separation", 10)
+	_scroll.add_child(col)
+	_inner = col
+	_inner.minimum_size_changed.connect(_fit_scroll, CONNECT_DEFERRED)
 	# P6-01: beating this boss opened new regions.
 	for rname in summary.get("regions_opened", []):
 		col.add_child(_label("Se abre una región nueva: %s." % rname, 16, GOLD, true))
@@ -86,6 +102,7 @@ func _ready() -> void:
 	_body = VBoxContainer.new()
 	_body.add_theme_constant_override("separation", 8)
 	col.add_child(_body)
+	col = outer
 	_next = Button.new()
 	_next.custom_minimum_size = Vector2(220, 40)
 	_next.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
@@ -93,6 +110,14 @@ func _ready() -> void:
 	_next.pressed.connect(_on_next)
 	col.add_child(_next)
 	_show_page(0)
+
+
+func _fit_scroll() -> void:
+	if not is_inside_tree():
+		return
+	var others: float = _panel.get_combined_minimum_size().y - _scroll.get_combined_minimum_size().y
+	_scroll.custom_minimum_size.y = clampf(_inner.get_combined_minimum_size().y, 0.0,
+		maxf(120.0, get_viewport_rect().size.y - 24.0 - others))
 
 
 func _on_next() -> void:
@@ -218,6 +243,7 @@ func _hero_card(e: Dictionary) -> Control:
 	pic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
 	var p: String = GameState.portrait_path(e)
 	pic.texture = GameState.load_texture(p)
+	pic.tooltip_text = "%s — %s" % [e.get("name", "?"), e.get("class_name", "")]
 	if dead:
 		pic.modulate = Color(0.4, 0.4, 0.4)
 	row.add_child(pic)
@@ -259,6 +285,7 @@ func _hero_card(e: Dictionary) -> Control:
 	bs.set_corner_radius_all(20)
 	badge.add_theme_stylebox_override("panel", bs)
 	badge.add_child(_label(str(lvl), 20, Color.WHITE, true))
+	badge.tooltip_text = "Resolución %d — %s\nSube con la XP de resolución de cada expedición cumplida." % [lvl, ResolveSystemScript.level_name(lvl)]
 	right.add_child(badge)
 	right.add_child(_label(ResolveSystemScript.level_name(lvl), 12, DIM, true))
 	var bar := ProgressBar.new()

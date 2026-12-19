@@ -27,6 +27,19 @@ const HubActivitiesScript := preload("res://scripts/domain/hub_activities.gd")
 const QuirksScript := preload("res://scripts/domain/quirks.gd")
 # P4-15: menus in the item-card style.
 const CardScript := preload("res://scripts/ui/tooltip_card.gd")
+## Hero sheet stats, one line each (P7-04).
+const STAT_TIPS := {
+	"PV": "Puntos de vida. Quien llega a 0 queda Al Borde.",
+	"Estrés": "A 100 se pone a prueba (Quebranto o Virtud); a 200, Colapso.",
+	"Velocidad": "Quién actúa primero en cada ronda.",
+	"Precisión": "Se suma a la probabilidad de acertar.",
+	"Esquiva": "Se resta a la probabilidad de que lo acierten.",
+	"Crítico": "Probabilidad de golpe crítico; cada crítico le quita estrés a la cuadrilla.",
+	"Protección": "Parte del daño recibido que se ahorra.",
+	"Daño extra": "Se suma al daño de sus ataques.",
+	"Resist. estrés": "Parte del estrés que se ahorra.",
+	"Arma de": "Elemento de su arma.",
+}
 const RegionProgressScript := preload("res://scripts/domain/region_progress.gd")
 const StoryScript := preload("res://scripts/domain/story.gd")
 const HeroCardScript := preload("res://scripts/ui/hero_card.gd")
@@ -96,6 +109,9 @@ var _selected: Dictionary = {}
 var _equip_slots: Array = []
 var _difficulty_option: OptionButton
 var _pura_vida: CheckBox
+var _difficulty_label: Label
+## P7-04: the short counters in the bottom bar ("6 R · 0 F") when the full line doesn't fit.
+var _gold_compact: bool = false
 ## "Evento de la semana" button in the info row; opens the event card.
 var _event_btn: Button
 ## P6-40: the Diario del abuelo button in the banner.
@@ -125,6 +141,9 @@ var _painted_rects: Dictionary = {}
 func _ready() -> void:
 	# P7-04: the font sizes set in the .tscn follow "Tamaño del texto".
 	CardScript.rescale_fonts(self)
+	Settings.changed.connect(func(k: String, _v): if k == "text_scale": _fit_bars.call_deferred())
+	# The building window covers the town on purpose (tools/ui_audit_lib.gd).
+	$Building.set_meta("audit_overlay", true)
 	_try_optional_hub_ambient()
 	_build_region_picker()
 	_region_option.item_selected.connect(_on_region_selected)
@@ -188,6 +207,7 @@ func _build_region_picker() -> void:
 	_region_rows = GameState.region_rows()
 	# The list may hold long names: the button keeps its width (the popup shows them whole).
 	_region_option.fit_to_longest_item = false
+	_region_option.tooltip_text = "Región\nA dónde va la próxima expedición."
 	_region_option.clear()
 	for i in _region_rows.size():
 		var r: Dictionary = _region_rows[i]
@@ -231,7 +251,9 @@ func _build_difficulty_picker() -> void:
 	var lbl := Label.new()
 	lbl.text = "Dificultad:"
 	row.add_child(lbl)
+	_difficulty_label = lbl
 	_difficulty_option = OptionButton.new()
+	_difficulty_option.tooltip_text = "Dificultad\nLa de la próxima expedición: enemigos más duros, mejor paga."
 	_difficulty_option.custom_minimum_size = Vector2(160, 0)
 	var diffs: Array = ResolveSystemScript.difficulties()
 	for i in diffs.size():
@@ -318,7 +340,7 @@ func _say(msg: String) -> void:
 
 
 func _refresh() -> void:
-	_gold.text = "%d ₡ · %d Reliq. · %d Frag." % [GameState.colones, GameState.reliquias, GameState.fragmentos]
+	_gold.text = ("%d ₡ · %d R · %d F" if _gold_compact else "%d ₡ · %d Reliq. · %d Frag.") % [GameState.colones, GameState.reliquias, GameState.fragmentos]
 	_gold.tooltip_text = "Colones, Reliquias del Abuelo y Fragmentos Infernales\nLas Reliquias salen de los objetivos cumplidos, de las peleas de élite y de algunas curiosidades. Con colones, pagan las mejoras de los edificios.\nLos Fragmentos Infernales salen de los jefes vencidos en Veterano (1) y Campeón (2) y del mini-jefe errante cazado. Pagan el último rango del Taller, el último nivel de varias mejoras y el equipo infernal de la Fragua Infernal y el Puesto de Medianoche."
 	_week.text = "Semana %d" % GameState.week
 	_refresh_equipment()
@@ -346,6 +368,36 @@ func _refresh() -> void:
 	if not refusing.is_empty():
 		_btn_start.text = "No quieren ir"
 		_btn_start.tooltip_text = "%s no quiere ir a una expedición tan fácil: suba la dificultad o cambie la cuadrilla." % ", ".join(refusing.map(func(h): return str(h.get("name", "?"))))
+	_fit_bars()
+
+
+## P7-04: the banner and the bottom bar stay inside the screen at every text size. The
+## bottom bar first drops its "Región:" / "Dificultad:" captions (the dropdowns say what they
+## are on hover), then shortens the counters ("6 R · 0 F"); the banner drops its big title,
+## which the town itself already says.
+func _fit_bars() -> void:
+	if not is_inside_tree() or _difficulty_label == null:
+		return
+	var row: Control = $BottomBar/Row
+	var room: float = get_viewport_rect().size.x - ($BottomBar.get_combined_minimum_size().x - row.get_combined_minimum_size().x)
+	var steps: Array = [[true, false], [false, false], [false, true]]
+	for st in steps:
+		$BottomBar/Row/RegionLabel.visible = st[0]
+		_difficulty_label.visible = st[0]
+		if _gold_compact != st[1]:
+			_gold_compact = st[1]
+			_gold.text = ("%d ₡ · %d R · %d F" if _gold_compact else "%d ₡ · %d Reliq. · %d Frag.") % [GameState.colones, GameState.reliquias, GameState.fragmentos]
+		if row.get_combined_minimum_size().x <= room:
+			break
+	var banner: Control = $Banner
+	var title: Control = $Banner/Row/Title
+	title.visible = true
+	if _event_btn != null:
+		_event_btn.custom_minimum_size.x = CardScript.scaled(250)
+	var banner_room: float = $Right.get_global_rect().position.x - 8.0 - banner.position.x
+	if banner.get_combined_minimum_size().x > banner_room:
+		title.visible = false
+	banner.size = banner.get_combined_minimum_size()
 
 
 # --- Pulpería ----------------------------------------------------------------------
@@ -1326,8 +1378,11 @@ func _show_hero_sheet(h: Dictionary) -> void:
 	if str(h.get("element", "")) != "":
 		stat_rows.append(["Arma de", str(GameState.ELEMENT_NAMES.get(str(h["element"]), h["element"]))])
 	for r in stat_rows:
-		grid.add_child(CardScript.label(str(r[0]), 13, CardScript.MUTED, false))
-		grid.add_child(CardScript.label(str(r[1]), 13, CardScript.TEXT, false))
+		# P7-04: name and number both explain the stat on hover.
+		for cell in [CardScript.label(str(r[0]), 13, CardScript.MUTED, false), CardScript.label(str(r[1]), 13, CardScript.TEXT, false)]:
+			cell.tooltip_text = "%s\n%s" % [r[0], STAT_TIPS.get(str(r[0]), "")]
+			cell.mouse_filter = Control.MOUSE_FILTER_PASS
+			grid.add_child(cell)
 	col.add_child(grid)
 	# Resistances (status) and elements from equipment.
 	col.add_child(CardScript.section("Resistencias"))
@@ -1454,6 +1509,7 @@ func _roster_row(h: Dictionary) -> Control:
 	pic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
 	var p: String = GameState.portrait_path(h)
 	pic.texture = GameState.load_texture(p)
+	pic.tooltip_text = "%s — %s" % [h.get("name", "?"), h.get("class_name", "")]
 	row.add_child(pic)
 	var info = CardButtonScript.new()
 	info.flat = true
@@ -1510,6 +1566,8 @@ func _roster_row(h: Dictionary) -> Control:
 		info.add_theme_color_override("font_color", Color(1, 0.9, 0.55) if is_same(h, _selected) else Color(0.95, 0.7, 0.5))
 	# Long lines clip instead of pushing the buttons off-screen; the tooltip has everything.
 	info.clip_text = true
+	# P7-04: at a large text size the lines shrink a little to fit the column first.
+	info.resized.connect(func(): CardScript.fit_font_size(info, 13, 11))
 	var ranks: PackedStringArray = PackedStringArray()
 	for sid in h.get("skill_ids", []):
 		ranks.append("%s %d" % [GameState.get_skill(str(sid)).get("name", sid), SkillRanksScript.rank(h, str(sid))])
@@ -1630,7 +1688,9 @@ func _confirm_provisions() -> void:
 		for m in missing:
 			var row := HBoxContainer.new()
 			row.add_theme_constant_override("separation", 10)
-			row.add_child(CardScript.picture("res://assets/items/%s.png" % str(m["id"]), 30.0))
+			var pic: Control = CardScript.picture("res://assets/items/%s.png" % str(m["id"]), 30.0)
+			pic.tooltip_text = GameState.item_tooltip(str(m["id"]))
+			row.add_child(pic)
 			var nm := CardScript.label("%d × %s" % [int(m["missing"]), m["name"]], 14, CardScript.TEXT, false)
 			nm.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 			nm.size_flags_vertical = Control.SIZE_SHRINK_CENTER
@@ -1848,6 +1908,7 @@ func open_building(bid: String) -> void:
 	$Building/VBox/Head/Texts/Name.text = str(row.get("name", bid))
 	$Building/VBox/Head/Texts/Blurb.text = str(row.get("text", ""))
 	$Building/VBox/Head/Picture.texture = _buildings[bid].texture if _buildings.has(bid) else null
+	$Building/VBox/Head/Picture.tooltip_text = "%s\n%s" % [row.get("name", bid), row.get("text", "")]
 	for page in _pages.get_children():
 		page.visible = page.name == bid
 	_window.visible = true

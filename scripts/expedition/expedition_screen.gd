@@ -61,7 +61,8 @@ var _battle_start: Dictionary = {}
 @onready var _hero_name: Label = $BottomPanel/Row/HeroInfo/HeroName
 @onready var _hero_stats: Label = $BottomPanel/Row/HeroInfo/HeroStats
 @onready var _turn_label: Label = $BottomPanel/Row/Actions/TurnLabel
-@onready var _skills: HBoxContainer = $BottomPanel/Row/Actions/Skills
+## An HFlowContainer (P7-04): the map actions wrap at large text instead of widening the panel.
+@onready var _skills: HFlowContainer = $BottomPanel/Row/Actions/Skills
 @onready var _log: RichTextLabel = $BottomPanel/Row/Actions/Log
 @onready var _map_view = $BottomPanel/Row/SidePanel/Pages/MapView
 @onready var _inventory: GridContainer = $BottomPanel/Row/SidePanel/Pages/Inventory
@@ -133,6 +134,7 @@ func _ready() -> void:
 	_build_equip_row()
 	_build_formation_row()
 	$Stage/EnemyInfo/VBox/Head/Close.pressed.connect(_hide_enemy_info)
+	_fit_layout()
 	_show_page(false)
 	_view_hero(_first_living_hero())
 	_log_line("La cuadrilla entra a %s (%s)." % [GameState.mission_region_data.get("name", "la oscuridad"),
@@ -193,6 +195,7 @@ func _build_party() -> void:
 		_hero_units.append(u)
 	for u in _hero_units:
 		_hero_row.add_child(u)
+	_fit_stage.call_deferred()
 
 
 ## Squad order = ranks 1..4. Enemies stand on the LEFT half; rank 1 nearest the middle (last child of EnemyRow).
@@ -406,6 +409,36 @@ func _show_hero_info(h: Dictionary) -> void:
 func _set_info_portrait(path: String) -> void:
 	_enemy_info_portrait.texture = GameState.load_texture(path)
 	_enemy_info_portrait.visible = _enemy_info_portrait.texture != null
+	_enemy_info_portrait.tooltip_text = _enemy_info_name.text
+
+
+## P7-04 (readability at every text size): the stats wrap instead of widening the bottom
+## panel past the screen, and the stage ends where the bottom panel starts, so a taller
+## panel (large text) never covers the fighters' names. The info and event cards cover the
+## stage on purpose (tools/ui_audit_lib.gd "audit_overlay").
+func _fit_layout() -> void:
+	_hero_stats.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	$BottomPanel/Row.add_theme_constant_override("separation", 10)
+	_enemy_info.set_meta("audit_overlay", true)
+	_event_panel.set_meta("audit_overlay", true)
+	$Stage/EnemyInfo/VBox/Head/Close.tooltip_text = "Cerrar\nCierra esta ficha."
+	$BottomPanel.resized.connect(_fit_stage)
+	_narration.resized.connect(_fit_stage)
+	_fit_stage()
+
+
+## The stage ends at the bottom panel; the fighters stand above the narration line and the
+## heroes' sprites shrink a little when that leaves them less room (large text).
+func _fit_stage() -> void:
+	var panel_h: float = $BottomPanel.size.y
+	$Stage.offset_bottom = -panel_h
+	var gap: float = maxf(30.0, _narration.get_combined_minimum_size().y + 6.0)
+	_hero_row.offset_bottom = -gap
+	_enemy_row.offset_bottom = -gap
+	var room: float = get_viewport_rect().size.y - panel_h - _hero_row.offset_top - gap
+	for u in _hero_units:
+		if is_instance_valid(u):
+			u.fit_height(room)
 
 
 ## Icon for a status id as bbcode: the art if it exists, else a coloured letter badge.
