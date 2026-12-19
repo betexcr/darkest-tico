@@ -17,6 +17,16 @@ Newest entry first. Every agent session ends by adding an entry here (rules: [..
 
 ---
 
+## 2026-12-19 (88) — P7-05a: UI strings through tr()
+- **Agent / branch:** Claude Code (cloud; task agent under the orchestrating session) / `betomm/blissful-dijkstra-f06pdx`
+- **Status after session:** P7-05a review; P7-05 in-progress (P7-05b todo).
+- **Changed:** ~1,300 player-facing strings in `scripts/` go through `tr()` / `I18n.t()` (`scripts/domain/i18n.gd`) with the Spanish as the key; `# i18n` marks const label lists translated where shown; `tools/extract_strings.py` (+ `tools/gd_lex.py`) writes `locale/messages.pot` and an identity `locale/es_CR.po` (`--check` lint, `--audit`); `check_i18n` in the validator (exceptions: `# notr`, `# notr-file`, `tools/i18n_allowlist.txt`); catalog registered in project.godot (fallback es_CR) and the export; `Settings.language` + Idioma in Ajustes (only languages with a catalog); `tests/test_i18n.gd`; doc 10 "Localization", AGENTS §6, CHANGELOG.
+- **Verified:** validator 0 errors; full suite passed except one flaky `test_upgrades` check ("…paid with colones and Fragmentos": failed once, passed 5/5 alone); ui_audit 0 findings on 60 screens; screenshots unchanged.
+- **Not verified / risks:** a real second language (P7-05b). Spanish-only code paths (plural/gender endings built in code, article helpers, `_result_tone` keyword lists, ClassUnlocks string cutting) are listed in doc 10 for P7-05b. The flaky test_upgrades check goes to P7-08.
+- **Next step:** see the newest entry above this one.
+
+---
+
 ## 2026-12-19 (87) — P6-51: the campaign bot plays the whole campaign
 - **Agent / branch:** Claude Code (cloud; task agent under the orchestrating session) / `betomm/blissful-dijkstra-f06pdx`
 - **Status after session:** P6-51 review.
