@@ -31,7 +31,8 @@ extends SceneTree
 ##   --level N           every hero starts at resolve level N (default 0); pick a --difficulty
 ##                       whose range holds it, or the heroes refuse or go under-leveled
 ##   --ranks R           every skill at Casa Comunal rank R (default 1)
-##   --gear              every hero wears the dearest weapon and armor the Pulpería sells
+##   --gear              every hero wears the dearest weapon and armor the Taller sells (not
+##                       infernal, no element)
 ##   --no-retreat        the smart policy fights to the end (it retreats by default, P5-05)
 ##   --bring a,b,...     skill ids (P3-17): each hero learns and brings the listed skills of its
 ##                       own class, filling its loadout from the last slot (the basic stays)
@@ -159,6 +160,10 @@ func _run() -> void:
 			for slot in ["weapon", "armor"]:
 				var best: String = ""
 				for id in _gs.all_item_ids():
+					# P6-52: never infernal gear (Fragmentos) or a typed weapon: a fire weapon made every
+					# Ruinas fight a stall against the fire-immune Herrero.
+					if _gs.is_infernal(str(id)) or str(_gs.get_item(str(id)).get("element", "")) != "":
+						continue
 					if _gs.is_equipment(str(id)) and _gs.slots_for(str(id)).has(slot) and (best == "" or _gs.item_price(str(id)) > _gs.item_price(best)):
 						best = str(id)
 				if best != "" and _gs.add_item(best, 1) > 0:

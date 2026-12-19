@@ -202,6 +202,9 @@ func _run() -> void:
 	_check(int(bosque["level"]) == 2 and int(bosque["min_level"]) == 1 and int(bosque["max_level"]) == 3, "Aprendiz in a level-1 region: level 2, heroes 1-3")
 	_check(float(bosque["enemy_hp"]) > float(rs.expedition("aprendiz", 0)["enemy_hp"]) and int(bosque["xp"]) == 5, "level-1 region: tougher enemies, +1 XP")
 	_check(int(rs.expedition("campeon", 1)["max_level"]) == 6, "levels cap at 6")
+	var ruinas_v: Dictionary = rs.expedition("veterano", 3)
+	_check(int(ruinas_v["min_level"]) == 5 and int(ruinas_v["level"]) == 6, "P6-52: Veterano in a level-3 region asks for level 5 (min_level_cap), shown as level 6")
+	_check(int(rs.expedition("veterano", 2)["min_level"]) == 5 and int(rs.expedition("veterano", 1)["min_level"]) == 4, "the cap leaves lower regions alone")
 	_check(gs.region_level(gs.DEFAULT_REGION_PATH) == 0 and gs.region_level("res://data/regions/bosque.json") == 1, "Sótanos is region level 0, Bosque 1")
 	gs.selected_difficulty_id = "aprendiz"
 	hero["resolve_level"] = 3

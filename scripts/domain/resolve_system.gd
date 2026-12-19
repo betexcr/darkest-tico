@@ -97,7 +97,8 @@ static func difficulty(id: String) -> Dictionary:
 
 ## The picked difficulty applied to a region (region_level from the region JSON, doc 05 §4).
 ## Same keys as a difficulty, plus "region_level"; level, min_level and max_level move up by
-## the region level (capped at MAX_LEVEL) and enemies, pay and XP grow per region level.
+## the region level (capped at MAX_LEVEL; min_level also at the difficulty's min_level_cap) and
+## enemies, pay and XP grow per region level.
 static func expedition(diff_id: String, region_level: int) -> Dictionary:
 	var d: Dictionary = difficulty(diff_id).duplicate()
 	var rl: int = maxi(region_level, 0)
@@ -105,6 +106,10 @@ static func expedition(diff_id: String, region_level: int) -> Dictionary:
 	d["region_level"] = rl
 	for k in ["level", "min_level", "max_level"]:
 		d[k] = mini(int(d.get(k, 0)) + rl, MAX_LEVEL)
+	# P6-52 (owner 2026-12-19): min_level_cap keeps a late region's minimum reachable (Veterano
+	# in the Ruinas asks for level 5, not the level-6 maximum).
+	if d.has("min_level_cap"):
+		d["min_level"] = mini(int(d["min_level"]), int(d["min_level_cap"]))
 	if radiant:
 		d["max_level"] = mini(int(d["max_level"]) + int(BalanceScript.req(cfg(), "radiant_extra_levels", "progression.json")), MAX_LEVEL)
 	d["enemy_hp"] = float(d.get("enemy_hp", 1.0)) * (1.0 + float(rs.get("enemy_hp", 0.0)) * rl)

@@ -159,6 +159,8 @@ def main() -> int:
     for d in prog.get("difficulties", []):
         if not (0 <= d.get("min_level", -1) <= d.get("level", -1) <= d.get("max_level", -1) <= 6):
             errors.append(f"progression.json: difficulty '{d.get('id')}' needs 0 <= min_level <= level <= max_level <= 6")
+        if "min_level_cap" in d and not (isinstance(d["min_level_cap"], int) and d.get("min_level", 0) <= d["min_level_cap"] <= 6):
+            errors.append(f"progression.json: difficulty '{d.get('id')}' min_level_cap must be a whole number from min_level to 6 (P6-52)")
         if int(d.get("xp", 0)) <= 0:
             errors.append(f"progression.json: difficulty '{d.get('id')}' needs xp > 0")
         for k in ("enemy_hp", "enemy_dmg", "enemy_stress", "reward"):

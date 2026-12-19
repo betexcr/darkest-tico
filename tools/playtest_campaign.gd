@@ -290,7 +290,7 @@ func _new_campaign() -> void:
 			var best: String = ""
 			for id in _gs.all_item_ids():
 				var sid: String = str(id)
-				if _gs.is_equipment(sid) and not _gs.is_cursed(sid) and _gs.slots_for(sid).has(slot) and not worn.has(sid) and (best == "" or _gs.item_price(sid) > _gs.item_price(best)):
+				if _gs.is_equipment(sid) and not _gs.is_cursed(sid) and not _gs.is_infernal(sid) and _gs.slots_for(sid).has(slot) and not worn.has(sid) and (best == "" or _gs.item_price(sid) > _gs.item_price(best)):
 					best = sid
 			if best != "" and _gs.add_item(best, 1) > 0:
 				_gs.equip(h, best, slot)

@@ -1136,7 +1136,7 @@ Every region task includes: the generator and pools; 8–10 enemies following do
 - Done when: [x] bot plays a full campaign to the finale; [x] crash telemetry; [x] doc 09/10 updated
 
 ### P6-52 · L · Balance pass #1
-- Status: `todo` · Depends: P6-51 · Spec: `04`, `06` §3
+- Status: `in-progress (Claude Code, betomm/blissful-dijkstra-f06pdx, 2026-12-19)` · Depends: P6-51 · Spec: `04`, `06` §3
 - Economy, stress, attrition and class viability across 16 classes; every region and tier inside its band; reports in `docs/playtests/`.
 - Done when: [ ] every region/tier in band; [ ] no class far behind (sim); [ ] economy solvent; [ ] reports
 
