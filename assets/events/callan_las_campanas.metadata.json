@@ -1,8 +1,8 @@
 {
   "id": "event_callan_las_campanas",
-  "prompt": "dark fantasy painting, silent ruined colonial church bell tower at dawn, still bronze bell, empty cobbled square, birds resting on the roof, dark gothic oil painting, folk horror, moonlight, deep shadows, rich warm colors, painterly, game art",
+  "prompt": "dark fantasy painting, a cracked bronze bell hanging still in the belfry of an old white adobe colonial church, tiled roof, small Costa Rican village plaza below, dawn mist, dark gothic oil painting, folk horror, moonlight, deep shadows, rich warm colors, painterly, game art",
   "negative_prompt": "monochrome, sepia, grayscale, candle, candles, text, signature, photograph, portrait photography, white background, sketch, pen drawing, lineart, signature, watermark, text, logo, photo, photorealistic, 3d render, anime, cartoon, blurry, lowres, deformed face, extra limbs, extra fingers, frame, border",
-  "seed": 7062,
+  "seed": 7063,
   "steps": 25,
   "cfg_scale": 7.0,
   "sampler": "DPM++ 2M Karras",
@@ -11,5 +11,5 @@
   "post": null,
   "model": "Lykon/dreamshaper-8",
   "generator": "tools/sd_local.py (diffusers)",
-  "timestamp": "2026-12-17T18:34:15+00:00"
+  "timestamp": "2026-12-19T05:04:33+00:00"
 }
