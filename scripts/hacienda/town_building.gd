@@ -64,8 +64,13 @@ func setup(data: Dictionary, tex: Texture2D) -> void:
 	var mat := ShaderMaterial.new()
 	mat.shader = _shader
 	material = mat
-	mouse_entered.connect(func(): _set_hover(true))
-	mouse_exited.connect(func(): _set_hover(false))
+	mouse_entered.connect(func(): _set_mouse(true))
+	mouse_exited.connect(func(): _set_mouse(false))
+	# P7-10: Tab / Shift-Tab walk the town; the focused building lights up as on hover and
+	# Enter or Space opens it.
+	focus_mode = Control.FOCUS_ALL
+	focus_entered.connect(func(): _set_focus(true))
+	focus_exited.connect(func(): _set_focus(false))
 	_build_plate()
 
 
@@ -92,6 +97,23 @@ func _gui_input(event: InputEvent) -> void:
 	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
 		accept_event()
 		chosen.emit(id)
+	elif event.is_action_pressed("ui_accept") and not event.is_echo():
+		accept_event()
+		chosen.emit(id)
+
+
+var _mouse_in: bool = false
+var _focused: bool = false
+
+
+func _set_mouse(on: bool) -> void:
+	_mouse_in = on
+	_set_hover(_mouse_in or _focused)
+
+
+func _set_focus(on: bool) -> void:
+	_focused = on
+	_set_hover(_mouse_in or _focused)
 
 
 func _set_hover(on: bool) -> void:
@@ -134,6 +156,9 @@ func _update_plate() -> void:
 	if _plate == null:
 		return
 	_plate_label.text = title if note == "" else "%s\n%s" % [title, note]
+	# P7-10: reached with Tab, the plate says how to go in.
+	if _focused and not _mouse_in:
+		_plate_label.text += "\n" + tr("Enter para entrar · Tab, el siguiente")
 	_plate.visible = _hover
 	_plate.reset_size()
 	_place_plate()

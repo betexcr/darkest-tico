@@ -40,7 +40,7 @@ static func build(text_scale: float = 1.0) -> Theme:
 	_popup_menu(t)
 	_scroll(t, "VScrollBar")
 	_scroll(t, "HScrollBar")
-	for type in ["HSlider", "LineEdit", "SpinBox", "ItemList", "TabBar", "TabContainer", "PanelContainer"]:
+	for type in ["HSlider", "LineEdit", "SpinBox", "ItemList", "TabBar", "TabContainer"]:
 		t.set_stylebox("focus", type, focus_box())
 	return t
 

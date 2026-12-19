@@ -1857,8 +1857,26 @@ func _build_town() -> void:
 		b.chosen.connect(open_building)
 		_town.add_child(b)
 		_buildings[str(row.get("id", ""))] = b
+	_chain_building_focus()
 	_town.resized.connect(_layout_town)
 	_layout_town()
+
+
+## P7-10: Tab walks the town left to right (the tree is in drawing order, back to front), and
+## Tab from the last building goes on to the rest of the screen.
+func _chain_building_focus() -> void:
+	var order: Array = _buildings.values()
+	order.sort_custom(func(a, b): return float(a.get_meta("row").get("x", 0)) < float(b.get_meta("row").get("x", 0)))
+	for i in order.size():
+		var b: Control = order[i]
+		if i + 1 < order.size():
+			b.focus_next = b.get_path_to(order[i + 1])
+		if i > 0:
+			b.focus_previous = b.get_path_to(order[i - 1])
+
+
+## The building to come back to when its window closes (P7-10: it was opened with the keyboard).
+var _focus_return: Control = null
 
 
 ## Places the buildings: design coordinates scaled to the screen, keeping the art's aspect.
@@ -1929,6 +1947,33 @@ func open_building(bid: String) -> void:
 		_move_equip_to(bid)
 	_refresh_who()
 	HintCardScript.fire(self, "building_" + bid)  # P7-02
+	# P7-10: opened from the keyboard (its building had the focus), the focus moves into the
+	# window so Tab starts on its first button; Esc closes it and gives the focus back.
+	var owner_focus: Control = get_viewport().gui_get_focus_owner()
+	if _buildings.has(bid) and owner_focus == _buildings[bid]:
+		_focus_return = owner_focus
+		var first: Control = first_focusable(_pages.get_node_or_null(bid))
+		if first == null:
+			first = first_focusable(_window)
+		if first != null:
+			first.grab_focus()
+
+
+## The first visible, enabled button, slider or field under `node` that the keyboard can focus.
+static func first_focusable(node: Node) -> Control:
+	if node == null:
+		return null
+	for c in node.get_children():
+		var ctl := c as Control
+		if ctl != null and not ctl.is_visible_in_tree():
+			continue
+		if ctl != null and ctl.focus_mode == Control.FOCUS_ALL and (ctl is BaseButton or ctl is Slider or ctl is LineEdit) \
+				and not (ctl is BaseButton and ctl.disabled):
+			return ctl
+		var deeper: Control = first_focusable(c)
+		if deeper != null:
+			return deeper
+	return null
 
 
 func close_building() -> void:
@@ -1936,6 +1981,9 @@ func close_building() -> void:
 		Sfx.play("ui_close")
 	_open_building = ""
 	_window.visible = false
+	if _focus_return != null and is_instance_valid(_focus_return):
+		_focus_return.grab_focus()
+	_focus_return = null
 
 
 func _unhandled_input(event: InputEvent) -> void:

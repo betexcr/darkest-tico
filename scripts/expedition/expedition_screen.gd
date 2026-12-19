@@ -162,7 +162,14 @@ func _ready() -> void:
 
 ## The hero/enemy details panel closes on a click anywhere but a fighter or the panel itself
 ## (owner 2026-11-19). Seen before the GUI, so the click still does whatever it was for.
+## P7-10: the keyboard is read here too, before the GUI, so a focused button never eats the
+## arrows the map and the target cursor use (see `_keyboard`).
 func _input(event: InputEvent) -> void:
+	var key := event as InputEventKey
+	if key != null and key.pressed and not key.echo:
+		if is_visible_in_tree() and _keyboard(key):
+			get_viewport().set_input_as_handled()
+		return
 	var mb := event as InputEventMouseButton
 	if mb == null or not mb.pressed or mb.button_index != MOUSE_BUTTON_LEFT or not _enemy_info.visible:
 		return
@@ -176,20 +183,153 @@ func _input(event: InputEvent) -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	for action in DIRS:
-		if event.is_action_pressed(action):
-			_try_move(DIRS[action])
-			get_viewport().set_input_as_handled()
-			return
+	# A gamepad's d-pad still walks the map (the keyboard's arrows are read in _input).
+	if not event is InputEventKey:
+		for action in DIRS:
+			if event.is_action_pressed(action):
+				_try_move(DIRS[action])
+				get_viewport().set_input_as_handled()
+				return
 	var key := event as InputEventKey
 	if key != null and key.pressed and not key.echo:
-		if key.keycode == KEY_ESCAPE and not _pending.is_empty():
-			_cancel_pending()
-			get_viewport().set_input_as_handled()
-		elif key.keycode == KEY_M:
+		if key.keycode == KEY_M:
 			_show_page(false)
 		elif key.keycode == KEY_I:
 			_show_page(true)
+
+
+# --- Keyboard (P7-10) ---------------------------------------------------------------
+## Map: the arrows walk, 1–4 show that hero's card. Fight, a hero's turn: 1–4 the skills, 5
+## Alforja, 6 Moverse, 7 Guardia, 8 Retirada, 9 Pasar (BAR_KEYS; each button shows its key);
+## ← → change the target. Picking a target: the arrows or Tab move the cursor, Enter or Space
+## confirm, Esc cancels. Alforja: 1–9 the items, Esc back. Tab / Enter reach every button.
+const BAR_KEYS := {"_items": "5", "_move": "6", "_guard": "7", "_retreat": "8", "_pass": "9"}
+## Units the target cursor moves over (left to right on the stage) and the one it is on.
+var _cursor_units: Array = []
+var _cursor = null
+
+
+## Handles one key press; true if it was used.
+func _keyboard(key: InputEventKey) -> bool:
+	var digit: int = _digit(key)
+	match _mode:
+		Mode.EXPLORE:
+			var dir: Vector2i = {KEY_UP: Vector2i.UP, KEY_DOWN: Vector2i.DOWN, KEY_LEFT: Vector2i.LEFT,
+				KEY_RIGHT: Vector2i.RIGHT}.get(key.keycode, Vector2i.ZERO)
+			if dir != Vector2i.ZERO:
+				_try_move(dir)
+				return true
+			if digit >= 1 and digit <= _hero_units.size():
+				var u = _hero_units[digit - 1]
+				if is_instance_valid(u) and not u.is_dead():
+					_view_hero(u.data)
+					return true
+		Mode.COMBAT:
+			if not _pending.is_empty():
+				match key.keycode:
+					KEY_LEFT, KEY_UP:
+						_move_cursor(-1)
+						return true
+					KEY_RIGHT, KEY_DOWN:
+						_move_cursor(1)
+						return true
+					KEY_TAB:
+						_move_cursor(-1 if key.shift_pressed else 1)
+						return true
+					KEY_ENTER, KEY_KP_ENTER, KEY_SPACE:
+						if _cursor != null and is_instance_valid(_cursor):
+							_execute_pending(_cursor.data)
+						return true
+					KEY_ESCAPE:
+						_cancel_pending()
+						return true
+				return false
+			if _combat.active_hero().is_empty():
+				return false
+			var kids: Array = _bar_kids()
+			var skill_bar: bool = not kids.is_empty() and kids.all(func(c): return c is SkillButtonScript)
+			if digit > 0:
+				if skill_bar:
+					for b in kids:
+						if b.hotkey == str(digit):
+							if not b.disabled:
+								b.pressed.emit()
+							return true
+					return true
+				var items: Array = kids.filter(func(c): return c is InventorySlotScript)
+				if digit <= items.size() and not items[digit - 1].disabled:
+					items[digit - 1].pressed.emit()
+				return true
+			if key.keycode == KEY_ESCAPE and not skill_bar:
+				_on_hero_turn(_combat.active_hero())
+				return true
+			if skill_bar and key.keycode in [KEY_LEFT, KEY_RIGHT]:
+				_cycle_target(-1 if key.keycode == KEY_LEFT else 1)
+				return true
+	return false
+
+
+## 1–9 from the number row or the keypad; 0 for any other key.
+static func _digit(key: InputEventKey) -> int:
+	var k: int = key.keycode
+	if k >= KEY_1 and k <= KEY_9:
+		return k - KEY_1 + 1
+	if k >= KEY_KP_1 and k <= KEY_KP_9:
+		return k - KEY_KP_1 + 1
+	return 0
+
+
+## ← / → in a hero's turn: the next enemy a single-target attack can reach becomes the target.
+func _cycle_target(step: int) -> void:
+	var open: Array = _combat.targetable_enemies()
+	var units: Array = _enemy_units.filter(func(u): return is_instance_valid(u) and not u.is_dead() and open.has(u.data))
+	if units.is_empty():
+		return
+	units.sort_custom(func(a, b): return a.global_position.x < b.global_position.x)
+	var at: int = -1
+	var tgt: Dictionary = _combat.current_target()
+	for i in units.size():
+		if is_same(units[i].data, tgt):
+			at = i
+	var nxt = units[posmod(at + step, units.size())] if at >= 0 else units[units.size() - 1]
+	_select_enemy(nxt.data)
+	_narration.text = tr("Objetivo: %s") % str(nxt.data.get("name", "?"))
+
+
+## Puts the target cursor on the pickable `options` (P7-10): on the chosen enemy, else the one
+## nearest the middle; on the acting hero for an ally pick, else the first.
+func _start_cursor(options: Array, side: String) -> void:
+	_cursor_units = options.duplicate()
+	_cursor_units.sort_custom(func(a, b): return a.global_position.x < b.global_position.x)
+	var start = null
+	for u in _cursor_units:
+		if (side == "enemy" and is_same(u.data, _combat.current_target())) or (side == "ally" and is_same(u.data, _combat.active_hero())):
+			start = u
+	if start == null and not _cursor_units.is_empty():
+		# Enemies stand on the left with position 1 nearest the middle (the rightmost one).
+		start = _cursor_units[_cursor_units.size() - 1] if side == "enemy" else _cursor_units[0]
+	_set_cursor(start)
+
+
+func _move_cursor(step: int) -> void:
+	if _cursor_units.is_empty():
+		return
+	var at: int = _cursor_units.find(_cursor)
+	_set_cursor(_cursor_units[posmod(at + step, _cursor_units.size())] if at >= 0 else _cursor_units[0])
+
+
+func _set_cursor(u) -> void:
+	if _cursor != null and is_instance_valid(_cursor):
+		_cursor.set_key_cursor(false)
+	_cursor = u
+	if u != null and is_instance_valid(u):
+		u.set_key_cursor(true)
+		_narration.text = tr("Elegido: %s (Enter para confirmar)") % str(u.data.get("name", "?"))
+
+
+func _end_cursor() -> void:
+	_set_cursor(null)
+	_cursor_units = []
 
 
 # --- Stage ------------------------------------------------------------------------
@@ -657,7 +797,6 @@ func _build_formation_row() -> void:
 		b.text = spec[1]
 		b.tooltip_text = spec[2]
 		CardScript.set_font_size(b, 12)
-		b.focus_mode = Control.FOCUS_NONE
 		var delta: int = spec[0]
 		b.pressed.connect(func(): _reorder_party(_viewed_hero, delta))
 		_formation_row.add_child(b)
@@ -1008,6 +1147,10 @@ func _event_button(text: String, cb: Callable) -> void:
 		cb.call()
 	)
 	_event_actions.add_child(b)
+	# P7-10: the first choice takes the keyboard focus (hidden until Tab is used), so Enter
+	# answers it and the arrows / Tab move between the choices.
+	if _event_actions.get_children().filter(func(c): return not c.is_queued_for_deletion()).size() == 1:
+		b.grab_focus.call_deferred(true)
 
 
 func _close_event() -> void:
@@ -1531,24 +1674,27 @@ func _begin_pending(action: Dictionary) -> void:
 	_pending = action
 	_clear_skills()
 	if bool(action.get("move", false)):
-		_turn_label.text = tr("Moverse: elige con quién cambiar de lugar (clic en un héroe al lado; Esc o Cancelar para volver).")
+		_turn_label.text = tr("Moverse: elige con quién cambiar de lugar (clic en un héroe al lado, o flechas y Enter; Esc o Cancelar para volver).")
 	else:
 		var what: String = str(action["skill"].get("name", "")) if action.has("skill") else str(GameState.get_item(str(action["item"])).get("name", ""))
-		_turn_label.text = tr("%s: elige a quién %s (clic en %s; Esc o Cancelar para volver).") % [
+		_turn_label.text = tr("%s: elige a quién %s (clic en %s, o flechas y Enter; Esc o Cancelar para volver).") % [
 			what, tr("atacar") if side == "enemy" else tr("ayudar"), tr("un enemigo") if side == "enemy" else tr("un héroe")]
 	for u in options:
 		u.set_selectable(true)
+	_start_cursor(options, side)
 	# Only what this skill can reach glows: the current-target marker steps aside meanwhile.
 	for u in _enemy_units:
 		if not options.has(u):
 			u.set_targeted(false)
 	var cancel := Button.new()
 	cancel.text = tr("Cancelar")
+	cancel.tooltip_text = tr("Cancelar\nVuelve a elegir acción. Tecla: Esc")
 	cancel.pressed.connect(_cancel_pending)
 	_skills.add_child(cancel)
 
 
 func _clear_selectable() -> void:
+	_end_cursor()
 	for u in _hero_units + _enemy_units:
 		u.set_selectable(false)
 	if _mode == Mode.COMBAT and _combat.is_running():
@@ -1603,7 +1749,7 @@ func _on_hero_turn(hero: Dictionary) -> void:
 		var side: String = {"enemy": "enemy", "ally": "ally"}.get(str(sk.get("target", "enemy" if str(sk.get("kind", "")) == "attack" else "self")), "")
 		var usable: bool = _combat.skill_usable(hero, sk)
 		_bar_button(str(sid), str(sk.get("kind", "attack")), tr("%s (rango %d)") % [sk.get("name", sid), rank], _skill_tooltip(sk),
-			func(): _begin_pending({"side": side, "skill": sk}), usable, rank, SkillRanksScript.max_rank())
+			func(): _begin_pending({"side": side, "skill": sk}), usable, rank, SkillRanksScript.max_rank(), str(_bar_slot + 1))
 		if not usable:
 			blocked += 1
 	_bar_button("_items", "item", tr("Alforja"), tr("Usar un artículo (agua de pipa, venda, café...). Usarlo gasta el turno."),
@@ -1647,7 +1793,7 @@ func _bar_begin() -> void:
 
 
 func _bar_button(icon_id: String, kind: String, title: String, body: String, action: Callable,
-		enabled: bool = true, rank: int = 0, max_rank: int = 5) -> void:
+		enabled: bool = true, rank: int = 0, max_rank: int = 5, key: String = "") -> void:
 	var kids: Array = _bar_kids()
 	var b
 	if _bar_slot < kids.size():
@@ -1657,6 +1803,7 @@ func _bar_button(icon_id: String, kind: String, title: String, body: String, act
 		_skills.add_child(b)
 	_bar_slot += 1
 	b.setup(icon_id, kind, title, body, rank, max_rank)
+	b.set_hotkey(key if key != "" else str(BAR_KEYS.get(icon_id, "")))
 	b.action = action
 	b.disabled = not enabled
 	b.modulate = Color.WHITE if enabled else Color(1, 1, 1, 0.35)
@@ -1699,7 +1846,7 @@ func _show_combat_items(hero: Dictionary) -> void:
 		var b = InventorySlotScript.new()
 		b.setup(id, int(slot["qty"]))
 		b.custom_minimum_size = Vector2(52, 52)
-		b.tooltip_note = tr("Usarlo gasta el turno.")
+		b.tooltip_note = tr("Usarlo gasta el turno. Tecla: %d") % (shown + 1) if shown < 9 else tr("Usarlo gasta el turno.")
 		b.used.connect(_on_item_pressed)
 		_skills.add_child(b)
 		shown += 1
@@ -1707,6 +1854,7 @@ func _show_combat_items(hero: Dictionary) -> void:
 		_log_line(tr("La alforja no tiene nada que sirva en combate."), "999999")
 	var back := Button.new()
 	back.text = tr("Volver")
+	back.tooltip_text = tr("Volver\nA las habilidades. Tecla: Esc")
 	back.pressed.connect(func(): _on_hero_turn(hero))
 	_skills.add_child(back)
 	_turn_label.text = tr("Alforja de %s: elige un artículo (gasta el turno).") % hero.get("name", "?")
