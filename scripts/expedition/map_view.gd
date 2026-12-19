@@ -31,7 +31,7 @@ const TYPE_COLORS := {
 	"safe": Color(0.6, 0.57, 0.5),
 	"boss": Color(0.9, 0.12, 0.1),
 }
-const TYPE_NAMES := {"combat": "Pelea", "trap": "Trampa", "curio": "Curiosidad", "camp": "Fogata", "boss": "Jefe"}
+const TYPE_NAMES := {"combat": "Pelea", "trap": "Trampa", "curio": "Curiosidad", "camp": "Fogata", "boss": "Jefe"}  # i18n
 
 var _icons: Dictionary = {}
 
@@ -130,7 +130,7 @@ func _legend_layout() -> Array:
 	var x: float = 8.0
 	var row: int = 0
 	for t in TYPE_NAMES:
-		var w: float = 14.0 + font.get_string_size(TYPE_NAMES[t], HORIZONTAL_ALIGNMENT_LEFT, -1, LEGEND_FONT).x
+		var w: float = 14.0 + font.get_string_size(tr(TYPE_NAMES[t]), HORIZONTAL_ALIGNMENT_LEFT, -1, LEGEND_FONT).x
 		if x + w > size.x - 4.0 and x > 8.0:
 			x = 8.0
 			row += 1
@@ -154,7 +154,7 @@ func _draw_legend() -> void:
 	for it in _legend_layout():
 		var at: Vector2 = Vector2(it[1].x, top + 3.0 + it[1].y)
 		draw_rect(Rect2(at + Vector2(0, 4), Vector2(9, 9)), TYPE_COLORS[it[0]])
-		draw_string(font, at + Vector2(13, 13), TYPE_NAMES[it[0]], HORIZONTAL_ALIGNMENT_LEFT, -1, LEGEND_FONT, Color(0.85, 0.8, 0.7))
+		draw_string(font, at + Vector2(13, 13), tr(TYPE_NAMES[it[0]]), HORIZONTAL_ALIGNMENT_LEFT, -1, LEGEND_FONT, Color(0.85, 0.8, 0.7))
 
 
 func _gui_input(event: InputEvent) -> void:
@@ -178,8 +178,8 @@ func _get_tooltip(at_position: Vector2) -> String:
 		var r := Rect2(_room_center(id) - Vector2(ROOM, ROOM) / 2.0, Vector2(ROOM, ROOM))
 		if r.has_point(at_position):
 			var nd: Dictionary = GameState.mission_nodes_index[id]
-			var tag: String = " (despejado)" if GameState.is_node_cleared(id) else ""
+			var tag: String = tr(" (despejado)") if GameState.is_node_cleared(id) else ""
 			if id == GameState.roaming_node():
-				tag += "\n¡Rastro del %s! Anda rondando: se mueve de sala en sala." % GameState.roaming_enemy_name()
+				tag += tr("\n¡Rastro del %s! Anda rondando: se mueve de sala en sala.") % GameState.roaming_enemy_name()
 			return "%s%s" % [nd.get("label", id), tag]
 	return ""

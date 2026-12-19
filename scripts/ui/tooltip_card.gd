@@ -26,7 +26,7 @@ const GOOD := Color(0.62, 0.86, 0.52)
 const BAD := Color(0.93, 0.47, 0.4)
 const HINT := Color(0.75, 0.8, 0.9)
 ## Body lines that start like this are instructions and get the hint colour.
-const HINT_PREFIXES := ["Clic ", "Arrastra", "Arrástra", "Esc "]
+const HINT_PREFIXES := ["Clic ", "Arrastra", "Arrástra", "Esc "]  # i18n
 ## "Tamaño del texto" (P7-01): every card label's font size is multiplied by this. The
 ## Settings autoload sets it; cards built before a change keep their old size until rebuilt.
 static var text_scale: float = 1.0
@@ -90,7 +90,7 @@ static func text_card(title: String, lines: Array, bullets: Array = [], hint: St
 			col.add_child(rule())
 	for l in lines:
 		var s: String = str(l)
-		var is_hint: bool = HINT_PREFIXES.any(func(p): return s.begins_with(p))
+		var is_hint: bool = HINT_PREFIXES.any(func(p): return s.begins_with(I18n.t(p)))
 		col.add_child(label(s, 12 if is_hint else 13, HINT if is_hint else TEXT, wide, inner))
 	if not bullets.is_empty():
 		col.add_child(bullet_list(bullets, wide))
@@ -104,18 +104,18 @@ static func text_card(title: String, lines: Array, bullets: Array = [], hint: St
 static func is_bad_line(s: String) -> bool:
 	var t: String = s.strip_edges()
 	# "no va a la Iglesia Vieja": a refusal (quirks) is a drawback too.
-	if t.begins_with("no "):
+	if t.begins_with(I18n.t("no ")):
 		return true
 	# A curse, a weakness or a lower resistance ("Resist. estrés % -15") is bad news too.
-	if t.begins_with("Maldito") or t.begins_with("Débil a"):
+	if t.begins_with(I18n.t("Maldito")) or t.begins_with(I18n.t("Débil a")):
 		return true
 	var negative: bool = t.begins_with("-") or t.contains(" -")
-	if negative and t.begins_with("Resist."):
+	if negative and t.begins_with(I18n.t("Resist.")):
 		return true
-	if t.contains("estrés recibido"):
+	if t.contains(I18n.t("estrés recibido")):
 		return not negative
 	# Less stress is good ("-50 estrés a todos").
-	if negative and t.contains("estrés"):
+	if negative and t.contains(I18n.t("estrés")):
 		return false
 	return negative
 

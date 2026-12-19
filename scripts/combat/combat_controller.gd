@@ -139,15 +139,15 @@ func start(p_party: Array, p_enemies: Array, p_hero_units: Array, p_enemy_units:
 	if note != "":
 		tier = note + " "
 	elif ambush:
-		tier = "¡Emboscada nocturna! "
+		tier = tr("¡Emboscada nocturna! ")
 	elif boss:
-		tier = "¡Jefe! "
+		tier = tr("¡Jefe! ")
 	elif elite:
-		tier = "Enemigo de élite. "
+		tier = tr("Enemigo de élite. ")
 	var names: PackedStringArray = PackedStringArray()
 	for e in enemies:
 		names.append(str(e.get("name", "?")))
-	_log("%s%s bloquean el paso." % [tier, ", ".join(names)] if enemies.size() > 1 else "%s%s bloquea el paso." % [tier, names[0]], "dd8866")
+	_log(tr("%s%s bloquean el paso.") % [tier, ", ".join(names)] if enemies.size() > 1 else tr("%s%s bloquea el paso.") % [tier, names[0]], "dd8866")
 	# P6-06: a boss's Veterano / Campeón variant says how it changed.
 	for e in enemies:
 		if str(e.get("tier_text", "")) != "":
@@ -188,7 +188,7 @@ func use_skill(skill: Dictionary, ally: Dictionary = {}) -> void:
 	var party_before: Array = _party_snapshot()
 	if kind != "attack" and StressSystemScript.refuses_support(hero):
 		# Paranoia (doc 01 §3.3): refuses buffs/heals; the turn is lost.
-		_log("%s (paranoia) desconfía y no usa %s." % [hero.get("name", "?"), skill.get("name", "?")], "cc7744")
+		_log(tr("%s (paranoia) desconfía y no usa %s.") % [hero.get("name", "?"), skill.get("name", "?")], "cc7744")
 		await _after_action(enemy_before, party_before)
 		return
 	await _unit_for_hero(hero).play_action("attack" if kind == "attack" else "cast")
@@ -213,7 +213,7 @@ func use_item(item_id: String, ally: Dictionary) -> void:
 	if item.is_empty() or GameState.item_count(item_id) <= 0:
 		return
 	if not ItemEffectsScript.is_usable(item, true):
-		_log("%s no se usa en combate." % item.get("name", item_id), "aaaaaa")
+		_log(tr("%s no se usa en combate.") % item.get("name", item_id), "aaaaaa")
 		return
 	_busy = true
 	_awaiting_hero = false
@@ -221,18 +221,18 @@ func use_item(item_id: String, ally: Dictionary) -> void:
 	var enemy_before: Array = _enemy_snapshot()
 	var party_before: Array = _party_snapshot()
 	await _unit_for_hero(hero).play_action("cast")
-	_log("%s usa %s." % [hero.get("name", "?"), item.get("name", item_id)], "")
+	_log(tr("%s usa %s.") % [hero.get("name", "?"), item.get("name", item_id)], "")
 	match str(item.get("target", "ally")):
 		"enemy":
 			var tgt: Dictionary = current_target()
 			var dmg: int = _elemental(ItemEffectsScript.damage_roll(item), str(item.get("effects", {}).get("element", "")), tgt)
 			if dmg > 0 and not tgt.is_empty() and StatusEffectsScript.use_aegis(tgt):
 				# Santiguado blocks a thrown item like any other hit.
-				_log("¡%s se santiguó: no le hace nada!" % tgt.get("name", "?"), "e6e0c8")
+				_log(tr("¡%s se santiguó: no le hace nada!") % tgt.get("name", "?"), "e6e0c8")
 				dmg = 0
 			if dmg > 0 and not tgt.is_empty():
 				_apply_damage_to_enemy(tgt, dmg)
-				_log("%s recibe %d de daño." % [tgt.get("name", "?"), dmg], "ddbb55")
+				_log(tr("%s recibe %d de daño.") % [tgt.get("name", "?"), dmg], "ddbb55")
 			var ap = item.get("effects", {}).get("applies", null)
 			if ap is Dictionary and not tgt.is_empty() and not tgt.get("dead", false) and randf() < float(ap.get("chance", 0.0)):
 				var msg: String = StatusEffectsScript.apply(tgt, str(ap.get("status", "")), int(ap.get("turns", 1)), int(ap.get("value", 0)))
@@ -261,7 +261,7 @@ func guard() -> void:
 	_awaiting_hero = false
 	hero["guarding"] = true
 	_sfx("guard")
-	_log("%s se pone en guardia (mitad de daño físico hasta su próximo turno)." % hero.get("name", "?"), "88aacc")
+	_log(tr("%s se pone en guardia (mitad de daño físico hasta su próximo turno).") % hero.get("name", "?"), "88aacc")
 	var u = _unit_for_hero(hero)
 	if u != null:
 		u.refresh()
@@ -283,11 +283,11 @@ func retreat() -> void:
 		return
 	_awaiting_hero = false
 	if not CombatResolverScript.roll_retreat():
-		_log("%s busca por dónde salir, pero les cierran el paso: no hay retirada este turno." % hero.get("name", "?"), "cc7744")
+		_log(tr("%s busca por dónde salir, pero les cierran el paso: no hay retirada este turno.") % hero.get("name", "?"), "cc7744")
 		_turn_index += 1
 		_process_turn()
 		return
-	_log("¡Retirada! La cuadrilla sale de la pelea como puede.", "ffd27a")
+	_log(tr("¡Retirada! La cuadrilla sale de la pelea como puede."), "ffd27a")
 	_sfx("retreat")
 	var cost: int = BalanceScript.int_of("combat.retreat_stress")
 	for h in party:
@@ -295,12 +295,12 @@ func retreat() -> void:
 			var before: int = int(h.get("stress", 0))
 			_log_all(StressSystemScript.add_stress(h, _stress_after_mods(h, cost)))
 			if int(h.get("stress", 0)) > before:
-				_log("  %s: estrés +%d" % [h.get("name", "?"), int(h.get("stress", 0)) - before], "aa88cc")
+				_log(tr("  %s: estrés +%d") % [h.get("name", "?"), int(h.get("stress", 0)) - before], "aa88cc")
 	if _living_heroes() <= 0:
 		_finish(false)
 		return
 	_close_fight()
-	actor_changed.emit("Retirada")
+	actor_changed.emit(tr("Retirada"))
 	combat_fled.emit()
 
 
@@ -309,7 +309,7 @@ func pass_turn() -> void:
 	if hero.is_empty():
 		return
 	_awaiting_hero = false
-	_log("%s espera." % hero.get("name", "?"), "")
+	_log(tr("%s espera.") % hero.get("name", "?"), "")
 	_turn_index += 1
 	_process_turn()
 
@@ -331,7 +331,7 @@ func move_hero(other: Dictionary) -> void:
 	hero["_moved"] = true
 	other["_moved"] = true
 	_swap_units(party, hero_units, hero, other)
-	_log("%s pasa a la posición %d (%s, a la %d)." % [hero.get("name", "?"), FormationScript.position_of(hero, party),
+	_log(tr("%s pasa a la posición %d (%s, a la %d).") % [hero.get("name", "?"), FormationScript.position_of(hero, party),
 		other.get("name", "?"), FormationScript.position_of(other, party)], "88aacc")
 	_refresh_units()
 	await _pause(0.25)
@@ -348,7 +348,7 @@ func spend_turn_on_equipment() -> void:
 	if hero.is_empty():
 		return
 	_awaiting_hero = false
-	_log("%s se cambia el equipo y pierde el turno." % hero.get("name", "?"), "aaaaaa")
+	_log(tr("%s se cambia el equipo y pierde el turno.") % hero.get("name", "?"), "aaaaaa")
 	var u = _unit_for_hero(hero)
 	if u != null:
 		u.refresh()
@@ -389,9 +389,9 @@ func _apply_drag_stress() -> void:
 	var drag: int = StressSystemScript.drag_stress(_round, is_boss)
 	if drag <= 0:
 		if StressSystemScript.drag_stress(_round + 1, is_boss) > 0:
-			_log("La pelea se está alargando: la cuadrilla empieza a desesperarse.", "aa88cc")
+			_log(tr("La pelea se está alargando: la cuadrilla empieza a desesperarse."), "aa88cc")
 		return
-	_log("La pelea se alarga y los nervios no dan más.", "aa88cc")
+	_log(tr("La pelea se alarga y los nervios no dan más."), "aa88cc")
 	for k in party.size():
 		var h = party[k]
 		if not (h is Dictionary) or h.get("dead", false):
@@ -400,9 +400,9 @@ func _apply_drag_stress() -> void:
 		_log_all(StressSystemScript.apply_drag(h, _stress_after_mods(h, drag)))
 		var up: int = int(h.get("stress", 0)) - before
 		if up > 0:
-			_log("  %s: estrés +%d" % [h.get("name", "?"), up], "aa88cc")
+			_log(tr("  %s: estrés +%d") % [h.get("name", "?"), up], "aa88cc")
 			if k < hero_units.size():
-				hero_units[k].float_text("+%d estrés" % up, hero_units[k].COLOR_STRESS)
+				hero_units[k].float_text(tr("+%d estrés") % up, hero_units[k].COLOR_STRESS)
 
 
 func _roll_initiative_queue() -> void:
@@ -429,7 +429,7 @@ func _roll_initiative_queue() -> void:
 		var foes2: Array = entries.filter(func(x): return x["kind"] == "enemy")
 		entries = heroes2 + foes2
 	_turn_queue = entries
-	_log("— Ronda %d —" % _round, "888888")
+	_log(tr("— Ronda %d —") % _round, "888888")
 
 
 func _sort_initiative(a: Dictionary, b: Dictionary) -> bool:
@@ -454,7 +454,7 @@ func _process_turn() -> void:
 		if step["kind"] == "enemy":
 			var foe: Dictionary = step["actor"]
 			if not foe.get("dead", false):
-				actor_changed.emit("Turno: %s" % foe.get("name", "?"))
+				actor_changed.emit(tr("Turno: %s") % foe.get("name", "?"))
 				_set_active(foe)
 				await _pause(0.35)
 				await _enemy_turn(foe)
@@ -489,13 +489,13 @@ func _process_turn() -> void:
 			_turn_index += 1
 			continue
 		if StressSystemScript.hero_turn_blocked(hero):
-			_log("%s no actúa (cobardía)." % hero.get("name", "?"), "cc7744")
+			_log(tr("%s no actúa (cobardía).") % hero.get("name", "?"), "cc7744")
 			await _pause(0.6)
 			_turn_index += 1
 			if _check_end():
 				return
 			continue
-		actor_changed.emit("Turno: %s" % str(hero.get("name", "?")))
+		actor_changed.emit(tr("Turno: %s") % str(hero.get("name", "?")))
 		_awaiting_hero = true
 		_hint("hero_turn")
 		hero_turn_started.emit(hero)
@@ -527,12 +527,12 @@ func _check_end() -> bool:
 
 func _finish(victory: bool) -> void:
 	_close_fight()
-	actor_changed.emit("Victoria" if victory else "Derrota")
+	actor_changed.emit(tr("Victoria") if victory else tr("Derrota"))
 	_sfx("victory" if victory else "defeat")
 	if victory:
-		_log("Victoria. Cae el último enemigo.", "66aa66")
+		_log(tr("Victoria. Cae el último enemigo."), "66aa66")
 	else:
-		_log("Derrota. La hacienda guarda silencio.", "aa4444")
+		_log(tr("Derrota. La hacienda guarda silencio."), "aa4444")
 	await _pause(1.0)
 	combat_over.emit(victory)
 
@@ -580,12 +580,12 @@ func _resolve_support(hero: Dictionary, skill: Dictionary, ally: Dictionary) -> 
 	var who: PackedStringArray = PackedStringArray()
 	for t in targets:
 		who.append(str(t.get("name", "?")))
-	_log("%s usa %s → %s" % [hero.get("name", "?"), skill.get("name", "?"), ", ".join(who)], "88bb88")
+	_log(tr("%s usa %s → %s") % [hero.get("name", "?"), skill.get("name", "?"), ", ".join(who)], "88bb88")
 	for t in targets:
 		if skill.has("heal_min"):
 			var amt: int = randi_range(int(skill["heal_min"]), int(skill.get("heal_max", skill["heal_min"])))
 			if _heal(t, amt):
-				_log("  %s +%d PV" % [t.get("name", "?"), amt], "88bb88")
+				_log(tr("  %s +%d PV") % [t.get("name", "?"), amt], "88bb88")
 		for ap in _applies_list(skill.get("applies", null)):
 			_try_apply(t, ap, false, "  ")
 		if bool(skill.get("guard_ally", false)) and not is_same(t, hero):
@@ -597,30 +597,30 @@ func _resolve_support(hero: Dictionary, skill: Dictionary, ally: Dictionary) -> 
 			var turns: int = int(skill.get("guard_turns", 2))
 			StatusEffectsScript.apply(t, "cuidado", turns, 0, {"by_uid": int(hero.get("uid", -1))})
 			StatusEffectsScript.apply(hero, "cuidando", turns, 0)
-			_log("  %s cuida a %s (recibe sus golpes)." % [hero.get("name", "?"), t.get("name", "?")], "88aacc")
+			_log(tr("  %s cuida a %s (recibe sus golpes).") % [hero.get("name", "?"), t.get("name", "?")], "88aacc")
 		var rel: int = int(skill.get("stress_relief", skill.get("self_stress_relief", 0)))
 		if rel > 0:
 			_log_all(StressSystemScript.add_stress(t, -rel))
-			_log("  %s estrés -%d" % [t.get("name", "?"), rel], "88bb88")
+			_log(tr("  %s estrés -%d") % [t.get("name", "?"), rel], "88bb88")
 		for st in skill.get("cure", []):
 			if StatusEffectsScript.has(t, str(st)):
 				StatusEffectsScript.remove(t, str(st))
-				_log("  %s ya no está %s" % [t.get("name", "?"), StatusEffectsScript.display_name(str(st)).to_lower()], "88bb88")
+				_log(tr("  %s ya no está %s") % [t.get("name", "?"), StatusEffectsScript.display_name(str(st)).to_lower()], "88bb88")
 		if bool(skill.get("cure_all", false)):
 			var gone: PackedStringArray = StatusEffectsScript.remove_all_negative(t)
 			if not gone.is_empty():
-				_log("  %s queda limpio: %s" % [t.get("name", "?"), ", ".join(gone)], "88bb88")
+				_log(tr("  %s queda limpio: %s") % [t.get("name", "?"), ", ".join(gone)], "88bb88")
 		if bool(skill.get("grant_guard", false)):
 			t["guarding"] = true
-			_log("  %s queda en guardia" % t.get("name", "?"), "88aacc")
+			_log(tr("  %s queda en guardia") % t.get("name", "?"), "88aacc")
 		# P6-04: Pulido de Reliquia — a Chiva worth part of the target's accessory bonuses.
 		if int(skill.get("trinket_boost_pct", 0)) > 0:
 			var tm: Dictionary = trinket_boost_mods(t, int(skill["trinket_boost_pct"]))
 			if tm.is_empty():
-				_log("  %s no lleva accesorios que pulir." % t.get("name", "?"), "999999")
+				_log(tr("  %s no lleva accesorios que pulir.") % t.get("name", "?"), "999999")
 			else:
 				StatusEffectsScript.apply(t, "chiva", int(skill.get("turns", 2)), 0, {"mods": tm})
-				_log("  %s: accesorios pulidos (%s)" % [t.get("name", "?"), CampingSystemScript.mods_text(tm)], "88bb88")
+				_log(tr("  %s: accesorios pulidos (%s)") % [t.get("name", "?"), CampingSystemScript.mods_text(tm)], "88bb88")
 		# P6-04: a buff that lasts a few fights (trap disarm, loot, scouting…), like a camp buff.
 		if skill.get("expedition_buff", null) is Dictionary:
 			add_expedition_buff(t, skill)
@@ -640,23 +640,23 @@ func _resolve_hero_attack(hero: Dictionary, skill: Dictionary, foes: Array, move
 		return
 	# Attacking gives away a hidden hero.
 	if StatusEffectsScript.remove(hero, "agazapado"):
-		_log("%s sale de su escondite." % hero.get("name", "?"), "999999")
+		_log(tr("%s sale de su escondite.") % hero.get("name", "?"), "999999")
 	var ff: Dictionary = StressSystemScript.ira_ciega_friendly_fire_target(hero, party)
 	if not ff.is_empty():
 		var fdmg: int = StressSystemScript.friendly_fire_damage()
 		_apply_damage_to_hero(ff, fdmg)
-		_log("%s (ira ciega) hiere a %s por %d" % [hero.get("name", "?"), ff.get("name", "?"), fdmg], "cc7744")
+		_log(tr("%s (ira ciega) hiere a %s por %d") % [hero.get("name", "?"), ff.get("name", "?"), fdmg], "cc7744")
 		_log_all(StressSystemScript.add_stress(hero, BalanceScript.int_of("afflictions.ira_ciega_self_stress")))
 		return
 	var light_cost: int = StressSystemScript.bravata_light_cost(hero)
 	if light_cost > 0:
 		GameState.mission_light = maxi(GameState.mission_light - light_cost, 0)
-		_log("%s (bravata) agita la candela para lucirse: Luz -%d." % [hero.get("name", "?"), light_cost], "cc7744")
+		_log(tr("%s (bravata) agita la candela para lucirse: Luz -%d.") % [hero.get("name", "?"), light_cost], "cc7744")
 	for ap in _applies_list(skill.get("self_applies", null)):
 		_try_apply(hero, ap, false, "")
 	var am: Dictionary = skill.get("after_move", {}) if moved and skill.get("after_move", null) is Dictionary else {}
 	if not am.is_empty():
-		_log("  %s viene en movimiento: %s." % [hero.get("name", "?"), skill.get("name", "?")], "88aacc")
+		_log(tr("  %s viene en movimiento: %s.") % [hero.get("name", "?"), skill.get("name", "?")], "88aacc")
 	var hit_any: bool = false
 	for enemy in foes:
 		if _strike(hero, skill, enemy, am):
@@ -665,7 +665,7 @@ func _resolve_hero_attack(hero: Dictionary, skill: Dictionary, foes: Array, move
 	var cost: int = int(skill.get("self_stress", 0))
 	if cost > 0 and hit_any:
 		_log_all(StressSystemScript.add_stress(hero, cost))
-		_log("  %s: estrés +%d (costo)" % [hero.get("name", "?"), cost], "aa88cc")
+		_log(tr("  %s: estrés +%d (costo)") % [hero.get("name", "?"), cost], "aa88cc")
 
 
 ## One hit of a hero attack on one enemy. `am`: the after_move bonus in force ({} if none).
@@ -677,10 +677,10 @@ func _strike(hero: Dictionary, skill: Dictionary, enemy: Dictionary, am: Diction
 	var dod: int = int(enemy.get("dodge", 5)) + StatusEffectsScript.stat(enemy, "dodge")
 	var p: float = CombatResolverScript.hit_chance(acc, sk_acc, dod)
 	if randf() > p:
-		_log("%s falla %s." % [hero.get("name", "?"), skill.get("name", "")], "")
+		_log(tr("%s falla %s.") % [hero.get("name", "?"), skill.get("name", "")], "")
 		var mu = _unit_for_enemy(enemy)
 		if mu != null:
-			mu.float_text("Falla", COLOR_MISS)
+			mu.float_text(tr("Falla"), COLOR_MISS)
 		_sfx("miss")
 		_log_all(StressSystemScript.add_stress(hero, BalanceScript.int_of("combat.miss_stress")))
 		_enemy_riposte(enemy, hero)
@@ -702,7 +702,7 @@ func _strike(hero: Dictionary, skill: Dictionary, enemy: Dictionary, am: Diction
 	if crit:
 		enemy["_crit_hit"] = true
 	if StatusEffectsScript.use_aegis(enemy):
-		_log("¡%s se santiguó: el golpe no le hace nada!" % enemy.get("name", "?"), "e6e0c8")
+		_log(tr("¡%s se santiguó: el golpe no le hace nada!") % enemy.get("name", "?"), "e6e0c8")
 		dmg = 0
 	else:
 		_apply_damage_to_enemy(enemy, dmg)
@@ -718,10 +718,10 @@ func _strike(hero: Dictionary, skill: Dictionary, enemy: Dictionary, am: Diction
 	_enemy_riposte(enemy, hero)
 	# P6-03: striking a mirror image unsettles the hero (illusion punish).
 	if bool(enemy.get("illusion", false)) and int(enemy.get("illusion_stress", 0)) > 0:
-		_log("  ¡Era un reflejo! %s se asusta." % hero.get("name", "?"), "aa88cc")
+		_log(tr("  ¡Era un reflejo! %s se asusta.") % hero.get("name", "?"), "aa88cc")
 		_log_all(StressSystemScript.add_stress(hero, int(enemy["illusion_stress"])))
 	if crit:
-		_log("%s — %s a %s ¡CRÍTICO! %d" % [hero.get("name", "?"), skill.get("name", "?"), enemy.get("name", "?"), dmg], "ddbb55")
+		_log(tr("%s — %s a %s ¡CRÍTICO! %d") % [hero.get("name", "?"), skill.get("name", "?"), enemy.get("name", "?"), dmg], "ddbb55")
 		_crit_relief()
 	else:
 		_log("%s — %s a %s: %d" % [hero.get("name", "?"), skill.get("name", "?"), enemy.get("name", "?"), dmg], "")
@@ -777,11 +777,11 @@ func _on_kill(hero: Dictionary, skill: Dictionary, was_marked: bool) -> void:
 	if ok.has("heal_min"):
 		var amt: int = randi_range(int(ok["heal_min"]), int(ok.get("heal_max", ok["heal_min"])))
 		if _heal(hero, amt):
-			_log("  %s se repone: +%d PV" % [hero.get("name", "?"), amt], "88bb88")
+			_log(tr("  %s se repone: +%d PV") % [hero.get("name", "?"), amt], "88bb88")
 	var rel: int = int(ok.get("stress_relief", 0))
 	if rel > 0:
 		_log_all(StressSystemScript.add_stress(hero, -rel))
-		_log("  %s estrés -%d" % [hero.get("name", "?"), rel], "88bb88")
+		_log(tr("  %s estrés -%d") % [hero.get("name", "?"), rel], "88bb88")
 
 
 ## self_move (P6-04: Derrape lunges forward, Patinazo steps back): the attacker moves `delta`
@@ -796,15 +796,15 @@ func _self_move(hero: Dictionary, delta: int) -> void:
 	if to == before:
 		return
 	if StatusEffectsScript.has(hero, "amarrado"):
-		_log("  %s está amarrado: no se mueve." % hero.get("name", "?"), "999999")
+		_log(tr("  %s está amarrado: no se mueve.") % hero.get("name", "?"), "999999")
 		return
 	var order: Array = FormationScript.move_to(party, hero, to)
 	_mark_moved(party, order)
 	_reorder_side(party, hero_units, order)
-	_log("  %s %s a la posición %d." % [hero.get("name", "?"), "avanza" if to < before else "retrocede", to], "88aacc")
+	_log(tr("  %s %s a la posición %d.") % [hero.get("name", "?"), tr("avanza") if to < before else tr("retrocede"), to], "88aacc")
 	var u = _unit_for_hero(hero)
 	if u != null:
-		u.float_text("¡Avanza!" if to < before else "¡Atrás!", COLOR_MOVE)
+		u.float_text(tr("¡Avanza!") if to < before else tr("¡Atrás!"), COLOR_MOVE)
 	_refresh_units()
 	_refresh_markers()
 	await _pause(0.25)
@@ -829,7 +829,7 @@ func _apply_damage_to_enemy(enemy: Dictionary, dmg: int) -> void:
 		if stolen > 0:
 			GameState.colones += stolen
 			enemy["stolen"] = 0
-			_log("%s suelta los %d colones que se había robado." % [enemy.get("name", "?"), stolen], "ddbb55")
+			_log(tr("%s suelta los %d colones que se había robado.") % [enemy.get("name", "?"), stolen], "ddbb55")
 		_council_react(enemy)
 	elif int(enemy["hp"]) <= 0:
 		enemy["hp"] = 0
@@ -884,9 +884,9 @@ func _check_phases(enemy: Dictionary) -> void:
 			var before: int = int(enemy.get("prot", 0))
 			enemy["prot"] = maxi(0, before + int(ph["prot"]))
 			if int(ph["prot"]) > 0:
-				_log("  %s se endurece: +%d%% protección." % [enemy.get("name", "?"), int(ph["prot"])], "dd8844")
+				_log(tr("  %s se endurece: +%d%% protección.") % [enemy.get("name", "?"), int(ph["prot"])], "dd8844")
 			else:
-				_log("  %s pierde %d%% de protección." % [enemy.get("name", "?"), before - int(enemy["prot"])], "dd8844")
+				_log(tr("  %s pierde %d%% de protección.") % [enemy.get("name", "?"), before - int(enemy["prot"])], "dd8844")
 		if ph.get("clones", null) is Dictionary:
 			_spawn_clones(enemy, ph["clones"])
 		# P6-42: phases that change the arena (El Corazón del Portón): Luz, stress, a shuffled
@@ -903,7 +903,7 @@ func _check_phases(enemy: Dictionary) -> void:
 		for sid in ph.get("spawn", []):
 			var ne: Dictionary = spawn_enemy(str(sid))
 			if not ne.is_empty():
-				_log("  Llega %s." % ne.get("name", "?"), "dd8866")
+				_log(tr("  Llega %s.") % ne.get("name", "?"), "dd8866")
 
 
 ## Mirror images of `enemy`: its basic attack only, `hp_pct` % of its PV; no drops, no phases; a hero who
@@ -921,10 +921,10 @@ func _spawn_clones(enemy: Dictionary, spec: Dictionary) -> void:
 		c["illusion_stress"] = int(spec.get("stress_on_hit", 0))
 		c["hp_max"] = maxi(1, int(round(int(enemy.get("hp_max", 1)) * float(spec.get("hp_pct", 20)) / 100.0)))
 		c["hp"] = c["hp_max"]
-		c["name"] = "%s (reflejo)" % str(enemy.get("name", "?")).split(" (")[0]
+		c["name"] = tr("%s (reflejo)") % str(enemy.get("name", "?")).split(" (")[0]
 		c["uid"] = -1 - enemies.size()
 		_add_enemy(c)
-		_log("  Aparece %s." % c["name"], "aa88cc")
+		_log(tr("  Aparece %s.") % c["name"], "aa88cc")
 
 
 ## P6-42: an `ends_fight` enemy (El Corazón del Portón) is the fight's objective: once it dies,
@@ -940,7 +940,7 @@ func _objective_fallen() -> void:
 		e["dead"] = true
 		e["fled"] = true
 		e["hp"] = maxi(int(e.get("hp", 0)), 1)
-	_log("Sin %s, los demás se deshacen en ceniza." % _lower_article(str(fallen[0].get("name", "?"))), "dd8866")
+	_log(tr("Sin %s, los demás se deshacen en ceniza.") % _lower_article(str(fallen[0].get("name", "?"))), "dd8866")
 	_refresh_units()
 
 
@@ -959,7 +959,7 @@ func _dispel_lone_illusions() -> void:
 	for e in alive:
 		e["dead"] = true
 		e["hp"] = 0
-	_log("Los reflejos se deshacen en la niebla.", "aa88cc")
+	_log(tr("Los reflejos se deshacen en la niebla."), "aa88cc")
 	_refresh_units()
 
 
@@ -969,13 +969,13 @@ func _elemental(dmg: int, element: String, target: Dictionary) -> int:
 		return dmg
 	var table = target.get("elements", target.get("resist", {}))
 	var mult: float = float(table.get(element, 1.0)) if table is Dictionary else 1.0
-	var elname: String = str(GameState.ELEMENT_NAMES.get(element, element))
+	var elname: String = str(I18n.t(str(GameState.ELEMENT_NAMES.get(element, element))))
 	if mult == 0.0:
-		_log("  %s es inmune a %s." % [target.get("name", "?"), elname], "999999")
+		_log(tr("  %s es inmune a %s.") % [target.get("name", "?"), elname], "999999")
 	elif mult > 1.0:
-		_log("  ¡%s es débil a %s!" % [target.get("name", "?"), elname], "ffcc55")
+		_log(tr("  ¡%s es débil a %s!") % [target.get("name", "?"), elname], "ffcc55")
 	elif mult < 1.0:
-		_log("  %s resiste %s." % [target.get("name", "?"), elname], "999999")
+		_log(tr("  %s resiste %s.") % [target.get("name", "?"), elname], "999999")
 	return int(round(dmg * mult))
 
 
@@ -984,7 +984,7 @@ func _elemental(dmg: int, element: String, target: Dictionary) -> int:
 func _pick_enemy_skill(enemy: Dictionary) -> Dictionary:
 	var all: Array = enemy.get("skills", [])
 	if all.is_empty():
-		all = [{"name": "Zarpazo", "type": "physical", "damage": [4, 9], "target": "single", "stress": 5}]
+		all = [{"name": tr("Zarpazo"), "type": "physical", "damage": [4, 9], "target": "single", "stress": 5}]
 	# El Mayordomo (P2-05): some skills come on a beat ("cycle": every N rounds).
 	var cyc = enemy.get("cycle", null)
 	if cyc is Dictionary and _round > 0 and _round % maxi(int(cyc.get("every", 1)), 1) == 0:
@@ -1014,10 +1014,10 @@ func _enemy_reposition(enemy: Dictionary) -> void:
 	if not FormationScript.can_move(enemy) or (not other.is_empty() and not FormationScript.can_move(other)):
 		other = {}
 	if other.is_empty():
-		_log("%s no alcanza a nadie y espera." % enemy.get("name", "?"), "999999")
+		_log(tr("%s no alcanza a nadie y espera.") % enemy.get("name", "?"), "999999")
 		return
 	_swap_units(enemies, enemy_units, enemy, other)
-	_log("%s no alcanza a nadie y se reacomoda (posición %d)." % [enemy.get("name", "?"), FormationScript.position_of(enemy, enemies)], "999999")
+	_log(tr("%s no alcanza a nadie y se reacomoda (posición %d).") % [enemy.get("name", "?"), FormationScript.position_of(enemy, enemies)], "999999")
 	_refresh_units()
 	await _pause(0.3)
 
@@ -1068,13 +1068,13 @@ func _enemy_turn(enemy: Dictionary) -> void:
 		# Al cuido: the guardian steps in front of single-target attacks.
 		var guard: Dictionary = StatusEffectsScript.guardian_of(pick, party)
 		if not guard.is_empty():
-			_log("%s se interpone y recibe el golpe dirigido a %s." % [guard.get("name", "?"), pick.get("name", "?")], "88aacc")
+			_log(tr("%s se interpone y recibe el golpe dirigido a %s.") % [guard.get("name", "?"), pick.get("name", "?")], "88aacc")
 			pick = guard
 		else:
 			# Virtud Abnegación: a companion may step in on their own.
 			var hero_shield: Dictionary = StressSystemScript.find_protector(pick, party)
 			if not hero_shield.is_empty():
-				_log("%s (abnegación) se interpone por %s." % [hero_shield.get("name", "?"), pick.get("name", "?")], "88bb88")
+				_log(tr("%s (abnegación) se interpone por %s.") % [hero_shield.get("name", "?"), pick.get("name", "?")], "88bb88")
 				pick = hero_shield
 		targets = [pick]
 	# Attacking gives away a hidden enemy (unless this skill is the one that hides it).
@@ -1082,12 +1082,12 @@ func _enemy_turn(enemy: Dictionary) -> void:
 	for ap in _applies_list(skill.get("self_applies", null)):
 		hides = hides or str(ap.get("status", "")) == "agazapado"
 	if not hides and StatusEffectsScript.remove(enemy, "agazapado"):
-		_log("%s sale de las sombras." % enemy.get("name", "?"), "999999")
+		_log(tr("%s sale de las sombras.") % enemy.get("name", "?"), "999999")
 	var party_before: Array = _party_snapshot()
 	var eu = _unit_for_enemy(enemy)
 	if eu != null:
 		await eu.play_action("cast" if magical else "attack")
-	_log("%s usa %s%s." % [enemy.get("name", "?"), skill.get("name", "?"), " (mágico)" if magical else ""], "cc6655")
+	_log(tr("%s usa %s%s.") % [enemy.get("name", "?"), skill.get("name", "?"), tr(" (mágico)") if magical else ""], "cc6655")
 	var dmg_range: Array = skill.get("damage", [4, 9])
 	var physical: bool = not magical and not bool(skill.get("ignores_guard", false))
 	for t in targets:
@@ -1095,10 +1095,10 @@ func _enemy_turn(enemy: Dictionary) -> void:
 		var dod: int = int(t.get("dodge", 5)) + StatusEffectsScript.stat(t, "dodge")
 		var p: float = CombatResolverScript.hit_chance(acc, int(skill.get("accuracy", 0)), dod)
 		if randf() > p:
-			_log("  %s esquiva." % t.get("name", "?"), "")
+			_log(tr("  %s esquiva.") % t.get("name", "?"), "")
 			var du = _unit_for_hero(t)
 			if du != null:
-				du.float_text("Esquiva", COLOR_MISS)
+				du.float_text(tr("Esquiva"), COLOR_MISS)
 			_sfx("miss")
 			if single:
 				await _hero_riposte(t, enemy)
@@ -1113,18 +1113,18 @@ func _enemy_turn(enemy: Dictionary) -> void:
 		dmg = _scaled_damage(dmg, enemy, t, skill)
 		dmg = _elemental(dmg, str(skill.get("element", "")), t)
 		if crit:
-			_log("  ¡CRÍTICO de %s!" % enemy.get("name", "?"), "ddbb55")
+			_log(tr("  ¡CRÍTICO de %s!") % enemy.get("name", "?"), "ddbb55")
 			var cu = _unit_for_hero(t)
 			if cu != null:
-				cu.float_text("¡Crítico!", COLOR_CRIT)
+				cu.float_text(tr("¡Crítico!"), COLOR_CRIT)
 		if dmg > 0:
-			_log("  %s recibe %d." % [t.get("name", "?"), dmg], "cc6655")
+			_log(tr("  %s recibe %d.") % [t.get("name", "?"), dmg], "cc6655")
 			_apply_damage_to_hero(t, dmg, physical)
 		# Murciélago de bodega (P2-04): every hit drains the Luz.
 		var hit_light: int = int(enemy.get("on_hit_light", 0))
 		if hit_light != 0:
 			GameState.mission_light = clampi(GameState.mission_light + hit_light, 0, GameState.light_max())
-			_log("  Las alas apagan un poco la luz (%d)." % GameState.mission_light, "aa8866")
+			_log(tr("  Las alas apagan un poco la luz (%d).") % GameState.mission_light, "aa8866")
 		# Doc 01 §2.3 stress shock: an enemy crit shakes the hero it hits.
 		# The skill's own stress grows with the expedition difficulty (progression.json enemy_stress).
 		var base_stress: int = int(round(int(skill.get("stress", 0)) * float(enemy.get("stress_mult", 1.0)))) + (BalanceScript.int_of("crits.enemy_crit_stress") if crit else 0)
@@ -1132,7 +1132,7 @@ func _enemy_turn(enemy: Dictionary) -> void:
 		stress = _stress_after_mods(t, stress)
 		if stress > 0 and not t.get("dead", false):
 			_log_all(StressSystemScript.add_stress(t, stress))
-			_log("  %s: estrés +%d" % [t.get("name", "?"), stress], "aa88cc")
+			_log(tr("  %s: estrés +%d") % [t.get("name", "?"), stress], "aa88cc")
 		if dmg > 0:
 			_log_all(StressSystemScript.spread_despair(t, party))
 		if not t.get("dead", false):
@@ -1147,13 +1147,13 @@ func _enemy_turn(enemy: Dictionary) -> void:
 	var light: int = int(skill.get("light", 0))
 	if light != 0:
 		GameState.mission_light = clampi(GameState.mission_light + light, 0, GameState.light_max())
-		_log("La luz baja a %d." % GameState.mission_light, "aa8866")
+		_log(tr("La luz baja a %d.") % GameState.mission_light, "aa8866")
 	var steal: int = int(skill.get("steal_colones", 0))
 	if steal > 0:
 		var taken: int = mini(steal, GameState.colones)
 		GameState.colones -= taken
 		enemy["stolen"] = int(enemy.get("stolen", 0)) + taken
-		_log("Se llevó %d colones." % taken, "aa8866")
+		_log(tr("Se llevó %d colones.") % taken, "aa8866")
 	await _animate_party_changes(party_before)
 	await _apply_queued_moves()
 
@@ -1164,14 +1164,14 @@ func _apply_damage_to_hero(hero: Dictionary, dmg: int, physical: bool = true, di
 	if hero.get("dead", false):
 		return
 	if direct and StatusEffectsScript.use_aegis(hero):
-		_log("¡%s estaba santiguado: el golpe no le hace nada!" % hero.get("name", "?"), "e6e0c8")
+		_log(tr("¡%s estaba santiguado: el golpe no le hace nada!") % hero.get("name", "?"), "e6e0c8")
 		return
 	var prot: int = clampi(int(hero.get("prot", 0)) + StatusEffectsScript.stat(hero, "prot"), 0, CombatResolverScript.prot_cap())
 	if physical and prot > 0:
 		dmg = CombatResolverScript.final_damage(dmg, 0, prot)
 	if physical and bool(hero.get("guarding", false)):
 		dmg = maxi(int(ceil(dmg * BalanceScript.num("combat.guard_mult"))), 1)
-		_log("%s bloquea con su guardia: daño reducido a %d." % [hero.get("name", "?"), dmg], "88aacc")
+		_log(tr("%s bloquea con su guardia: daño reducido a %d.") % [hero.get("name", "?"), dmg], "88aacc")
 	# PV, Al Borde and the Golpe de gracia roll: the rule shared with traps and curios.
 	for line in HeroDamageScript.take(hero, dmg):
 		_log(line, "cc4444" if hero.get("dead", false) else "dd8844")
@@ -1183,13 +1183,13 @@ func _heal(hero: Dictionary, amount: int) -> bool:
 	if hero.get("dead", false) or amount <= 0:
 		return false
 	if StatusEffectsScript.has(hero, "embargado"):
-		_log("  %s está embargado: no se cura." % hero.get("name", "?"), "c0a060")
+		_log(tr("  %s está embargado: no se cura.") % hero.get("name", "?"), "c0a060")
 		return false
 	hero["hp"] = mini(int(hero["hp"]) + amount, int(hero["hp_max"]))
 	if int(hero["hp"]) > 0 and bool(hero.get("al_borde", false)):
 		hero["al_borde"] = false
 		hero["convaleciente"] = true
-		_log("%s sale de Al Borde, pero queda convaleciente." % hero.get("name", "?"), "c09090")
+		_log(tr("%s sale de Al Borde, pero queda convaleciente.") % hero.get("name", "?"), "c09090")
 	return true
 
 
@@ -1223,7 +1223,7 @@ func _crit_relief() -> void:
 	for h in party:
 		if h is Dictionary and not h.get("dead", false) and int(h.get("stress", 0)) > 0:
 			_log_all(StressSystemScript.add_stress(h, -BalanceScript.int_of("crits.party_relief")))
-	_log("  El crítico anima a la cuadrilla: estrés -%d a todos." % BalanceScript.int_of("crits.party_relief"), "88bb88")
+	_log(tr("  El crítico anima a la cuadrilla: estrés -%d a todos.") % BalanceScript.int_of("crits.party_relief"), "88bb88")
 
 
 func _stress_after_mods(hero: Dictionary, stress: int) -> int:
@@ -1267,7 +1267,7 @@ func _enemy_riposte(enemy: Dictionary, hero: Dictionary) -> void:
 			basic = s
 	var dr: Array = basic.get("damage", [3, 6])
 	var dmg: int = _scaled_damage(randi_range(int(dr[0]), int(dr[1])), enemy, hero, basic)
-	_log("%s responde el golpe: %d a %s." % [enemy.get("name", "?"), dmg, hero.get("name", "?")], "cc6655")
+	_log(tr("%s responde el golpe: %d a %s.") % [enemy.get("name", "?"), dmg, hero.get("name", "?")], "cc6655")
 	_apply_damage_to_hero(hero, dmg, true)
 
 
@@ -1284,7 +1284,7 @@ func _hero_riposte(hero: Dictionary, enemy: Dictionary) -> void:
 	if StatusEffectsScript.use_aegis(enemy):
 		dmg = 0
 	_apply_damage_to_enemy(enemy, dmg)
-	_log("%s responde el golpe: %d a %s." % [hero.get("name", "?"), dmg, enemy.get("name", "?")], "ddbb55")
+	_log(tr("%s responde el golpe: %d a %s.") % [hero.get("name", "?"), dmg, enemy.get("name", "?")], "ddbb55")
 	await _animate_enemy_changes(before)
 
 
@@ -1311,7 +1311,7 @@ func _enemy_support(enemy: Dictionary, skill: Dictionary) -> void:
 	var eu = _unit_for_enemy(enemy)
 	if eu != null:
 		await eu.play_action("cast")
-	_log("%s usa %s → %s." % [enemy.get("name", "?"), skill.get("name", "?"), ", ".join(targets.map(func(e): return str(e.get("name", "?"))))], "cc6655")
+	_log(tr("%s usa %s → %s.") % [enemy.get("name", "?"), skill.get("name", "?"), ", ".join(targets.map(func(e): return str(e.get("name", "?"))))], "cc6655")
 	for e in targets:
 		for ap in _applies_list(skill.get("applies", null)):
 			_try_apply(e, ap, false, "  ")
@@ -1327,7 +1327,7 @@ func _on_hero_healed(healer: Dictionary) -> void:
 			e["grudge_uid"] = int(healer.get("uid", -1))
 			e["grudge_stacks"] = 0
 		e["grudge_stacks"] = mini(int(e.get("grudge_stacks", 0)) + 1, int(e["grudge"].get("max", 1)))
-		_log("%s le guarda rencor a %s por curar (+%d%% de daño contra él)." % [e.get("name", "?"), healer.get("name", "?"),
+		_log(tr("%s le guarda rencor a %s por curar (+%d%% de daño contra él).") % [e.get("name", "?"), healer.get("name", "?"),
 			int(e["grudge_stacks"]) * int(e["grudge"].get("dmg_pct", 0))], "cc7744")
 
 
@@ -1348,9 +1348,9 @@ func _call_reinforcements() -> void:
 			if not ne.is_empty():
 				came.append(str(ne.get("name", "?")))
 		if came.is_empty():
-			_log("%s pita, pero no cabe nadie más." % e.get("name", "?"), "999999")
+			_log(tr("%s pita, pero no cabe nadie más.") % e.get("name", "?"), "999999")
 		else:
-			_log("¡%s pitó: llegan refuerzos! %s." % [e.get("name", "?"), ", ".join(came)], "dd8866")
+			_log(tr("¡%s pitó: llegan refuerzos! %s.") % [e.get("name", "?"), ", ".join(came)], "dd8866")
 
 
 ## Round start for bosses and mini-bosses (P2-05): the Mayordomo rings for servants
@@ -1364,10 +1364,10 @@ func _boss_round_start() -> void:
 			e["dead"] = true
 			e["fled"] = true
 			e["hp"] = maxi(int(e["hp"]), 1)
-			_log("¡%s se escapa! Ya no lo van a alcanzar." % e.get("name", "?"), "dd8866")
+			_log(tr("¡%s se escapa! Ya no lo van a alcanzar.") % e.get("name", "?"), "dd8866")
 			var fu = _unit_for_enemy(e)
 			if fu != null:
-				fu.float_text("¡Se escapó!", COLOR_MISS)
+				fu.float_text(tr("¡Se escapó!"), COLOR_MISS)
 			continue
 		var sm = e.get("summon", null)
 		if not sm is Dictionary or _round <= 1 or (_round - 1) % maxi(int(sm.get("every", 1)), 1) != 0:
@@ -1382,7 +1382,7 @@ func _boss_round_start() -> void:
 		var ne: Dictionary = spawn_enemy(sid)
 		if not ne.is_empty():
 			e["summoned"] = int(e.get("summoned", 0)) + 1
-			_log("%s %s: llega %s." % [e.get("name", "?"), str(sm.get("text", "llama refuerzos")), ne.get("name", "?")], "dd8866")
+			_log(tr("%s %s: llega %s.") % [e.get("name", "?"), str(sm.get("text", tr("llama refuerzos"))), ne.get("name", "?")], "dd8866")
 	_collapse_ranks()
 
 
@@ -1473,19 +1473,19 @@ func _force_move(unit: Dictionary, skill: Dictionary) -> void:
 	if target_pos == before:
 		return
 	if StatusEffectsScript.has(unit, "amarrado"):
-		_log("  %s está amarrado: no se mueve." % who, "999999")
+		_log(tr("  %s está amarrado: no se mueve.") % who, "999999")
 		return
 	var r: int = StatusEffectsScript.resist_chance(unit, "movimiento")
 	if r > 0 and randi() % 100 < r:
-		_log("  %s aguanta el empujón y no se mueve." % who, "999999")
+		_log(tr("  %s aguanta el empujón y no se mueve.") % who, "999999")
 		if u != null:
-			u.float_text("Aguanta", COLOR_MISS)
+			u.float_text(tr("Aguanta"), COLOR_MISS)
 		return
 	var order: Array = FormationScript.move_to(side, unit, target_pos)
 	_mark_moved(side, order)
 	_reorder_side(side, units, order)
-	var word: String = "¡Revuelto!" if shuffle else ("¡Jalado!" if target_pos < before else "¡Empujado!")
-	_log("  %s pasa a la posición %d (%s)." % [who, target_pos, word.trim_prefix("¡").trim_suffix("!").to_lower()], "88aacc")
+	var word: String = tr("¡Revuelto!") if shuffle else (tr("¡Jalado!") if target_pos < before else tr("¡Empujado!"))
+	_log(tr("  %s pasa a la posición %d (%s).") % [who, target_pos, word.trim_prefix("¡").trim_suffix("!").to_lower()], "88aacc")
 	if u != null:
 		u.float_text(word, COLOR_MOVE)
 	_refresh_units()
@@ -1655,7 +1655,7 @@ func _animate_party_changes(before: Array) -> void:
 		var lost: int = int(b["hp"]) - int(h.get("hp", 0))
 		var stress_up: int = int(h.get("stress", 0)) - int(b["stress"])
 		if stress_up > 0:
-			hero_units[k].float_text("+%d estrés" % stress_up, hero_units[k].COLOR_STRESS)
+			hero_units[k].float_text(tr("+%d estrés") % stress_up, hero_units[k].COLOR_STRESS)
 			_sfx("stress")
 			_hint("stress")
 		# P4-04a: the resolve test's outcome and Al Borde have their own sounds.

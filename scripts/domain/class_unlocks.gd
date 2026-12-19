@@ -41,7 +41,7 @@ static func lock_reason(row: Dictionary, cleared: Dictionary, levels: Dictionary
 	var region_reason: String = RegionProgressScript.lock_reason({"unlock": _region_part(u)}, cleared, name_of, boss_of)
 	if region_reason != "":
 		# "Se abre al vencer X." -> "vencer X"
-		parts.append(region_reason.trim_prefix("Se abre al ").trim_suffix("."))
+		parts.append(region_reason.trim_prefix(I18n.t("Se abre al ")).trim_suffix("."))
 	var up = u.get("upgrade", null)
 	if up is Dictionary:
 		var b: String = str(up.get("building", ""))
@@ -50,8 +50,8 @@ static func lock_reason(row: Dictionary, cleared: Dictionary, levels: Dictionary
 		if BuildingUpgradesScript.level(levels, b, t) < need:
 			var tr: Dictionary = BuildingUpgradesScript.track(b, t)
 			var where: String = "%s (%s)" % [str(tr.get("name", t)), building_name(b)]
-			parts.append(("comprar " + where) if need <= 1 else ("subir %s a nivel %d" % [where, need]))
-	return "Llega al " + " y ".join(parts) + "."
+			parts.append((I18n.t("comprar %s") % [where]) if need <= 1 else (I18n.t("subir %s a nivel %d") % [where, need]))
+	return I18n.t("Llega al %s.") % [I18n.t(" y ").join(parts)]
 
 
 ## A town building's name from data/town.json ("Feria Nocturna"); the id if it isn't there.

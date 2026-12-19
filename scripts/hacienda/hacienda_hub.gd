@@ -27,8 +27,9 @@ const HubActivitiesScript := preload("res://scripts/domain/hub_activities.gd")
 const QuirksScript := preload("res://scripts/domain/quirks.gd")
 # P4-15: menus in the item-card style.
 const CardScript := preload("res://scripts/ui/tooltip_card.gd")
-## Hero sheet stats, one line each (P7-04).
-const STAT_TIPS := {
+## Hero sheet stats, one line each (P7-04). Keyed by the untranslated label; both are
+## translated where shown.
+const STAT_TIPS := {  # i18n
 	"PV": "Puntos de vida. Quien llega a 0 queda Al Borde.",
 	"Estrés": "A 100 se pone a prueba (Quebranto o Virtud); a 200, Colapso.",
 	"Velocidad": "Quién actúa primero en cada ronda.",
@@ -83,7 +84,7 @@ const EQUIP_PAGES := ["taller", "feria"]
 @onready var _feria_grid: HFlowContainer = $Building/VBox/Pages/feria/ShopScroll/ShopGrid
 @onready var _btn_sell_feria: Button = $Building/VBox/Pages/feria/ShopHead/BtnSell
 
-const SHOP_FILTERS := [
+const SHOP_FILTERS := [  # i18n
 	["todo", "Todo"], ["weapon", "Armas"], ["armor", "Armaduras"],
 ]
 ## The Taller's filter.
@@ -188,8 +189,8 @@ func _ready() -> void:
 	$Banner/Row.add_child(VolumeButtonScript.new())
 	if OS.is_debug_build():
 		var dev := Button.new()
-		dev.text = "DEV"
-		dev.tooltip_text = "Menú de desarrollo (F12)\nPlata infinita, pasar la semana, subir resolución."
+		dev.text = "DEV"  # notr (debug builds only)
+		dev.tooltip_text = tr("Menú de desarrollo (F12)\nPlata infinita, pasar la semana, subir resolución.")
 		dev.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 		dev.pressed.connect(_show_dev_menu)
 		$Banner/Row.add_child(dev)
@@ -209,19 +210,19 @@ func _build_region_picker() -> void:
 	_region_rows = GameState.region_rows()
 	# The list may hold long names: the button keeps its width (the popup shows them whole).
 	_region_option.fit_to_longest_item = false
-	_region_option.tooltip_text = "Región\nA dónde va la próxima expedición."
+	_region_option.tooltip_text = tr("Región\nA dónde va la próxima expedición.")
 	_region_option.clear()
 	for i in _region_rows.size():
 		var r: Dictionary = _region_rows[i]
 		var rl: int = int(r["level"])
-		var tag: String = " · en construcción" if bool(r["wip"]) else ""
+		var tag: String = tr(" · en construcción") if bool(r["wip"]) else ""
 		_region_option.add_item("%s%s%s%s" % [r["name"], " (+%d)" % rl if rl > 0 else "", tag,
-			"" if bool(r["unlocked"]) else " · bloqueada"])
+			"" if bool(r["unlocked"]) else tr(" · bloqueada")])
 		_region_option.set_item_disabled(i, not bool(r["unlocked"]))
 		var danger: PackedStringArray = GameState.RegionHazardsScript.describe(GameState.ExpeditionLoaderScript.load_region(str(r["path"])))
 		_region_option.set_item_tooltip(i, str(r["name"]) + "\n" + (str(r["reason"]) if not bool(r["unlocked"]) else
-			"Abierta. Nivel de región +%d sobre la dificultad elegida." % rl)
-			+ ("\nPeligros: " + " ".join(danger) if not danger.is_empty() else "")
+			tr("Abierta. Nivel de región +%d sobre la dificultad elegida.") % rl)
+			+ (tr("\nPeligros: %s") % [" ".join(danger)] if not danger.is_empty() else "")
 			+ ("\n" + str(r.get("act_intro", "")) if bool(r["unlocked"]) and str(r.get("act_intro", "")) != "" else ""))
 
 
@@ -251,11 +252,11 @@ func _build_difficulty_picker() -> void:
 	bar.add_child(row)
 	bar.move_child(row, _region_option.get_index() + 1)
 	var lbl := Label.new()
-	lbl.text = "Dificultad:"
+	lbl.text = tr("Dificultad:")
 	row.add_child(lbl)
 	_difficulty_label = lbl
 	_difficulty_option = OptionButton.new()
-	_difficulty_option.tooltip_text = "Dificultad\nLa de la próxima expedición: enemigos más duros, mejor paga."
+	_difficulty_option.tooltip_text = tr("Dificultad\nLa de la próxima expedición: enemigos más duros, mejor paga.")
 	_difficulty_option.custom_minimum_size = Vector2(160, 0)
 	var diffs: Array = ResolveSystemScript.difficulties()
 	for i in diffs.size():
@@ -268,13 +269,13 @@ func _build_difficulty_picker() -> void:
 	)
 	row.add_child(_difficulty_option)
 	_pura_vida = CheckBox.new()
-	_pura_vida.text = "Pura Vida"
-	_pura_vida.tooltip_text = "Modo Pura Vida (como el modo Radiante): suben de resolución más rápido y aceptan expediciones de hasta 2 niveles menos."
+	_pura_vida.text = tr("Pura Vida")
+	_pura_vida.tooltip_text = tr("Modo Pura Vida (como el modo Radiante): suben de resolución más rápido y aceptan expediciones de hasta 2 niveles menos.")
 	_pura_vida.button_pressed = GameState.radiant_mode
 	_pura_vida.toggled.connect(func(on: bool):
 		GameState.set_radiant_mode(on)
 		_refresh_difficulty_labels()
-		_say("Modo Pura Vida %s." % ("activado" if on else "desactivado"))
+		_say(tr("Modo Pura Vida %s.") % (tr("activado") if on else tr("desactivado")))
 	)
 	row.add_child(_pura_vida)
 	_refresh_difficulty_labels()
@@ -287,8 +288,8 @@ func _refresh_difficulty_labels() -> void:
 	var diffs: Array = ResolveSystemScript.difficulties()
 	for i in diffs.size():
 		var e: Dictionary = GameState.selected_expedition(str(diffs[i].get("id", "")))
-		_difficulty_option.set_item_text(i, "%s (nivel %d)" % [e.get("name", "?"), int(e.get("level", 1))])
-		_difficulty_option.set_item_tooltip(i, "Héroes de resolución %d–%d. Sobrevivientes ganan %d XP de resolución. Enemigos x%.2f PV, x%.2f daño, x%.2f estrés; paga x%.2f." % [
+		_difficulty_option.set_item_text(i, tr("%s (nivel %d)") % [e.get("name", "?"), int(e.get("level", 1))])
+		_difficulty_option.set_item_tooltip(i, tr("Héroes de resolución %d–%d. Sobrevivientes ganan %d XP de resolución. Enemigos x%.2f PV, x%.2f daño, x%.2f estrés; paga x%.2f.") % [
 			int(e.get("min_level", 0)), int(e.get("max_level", 6)), int(e.get("xp", 0)),
 			float(e.get("enemy_hp", 1.0)), float(e.get("enemy_dmg", 1.0)), float(e.get("enemy_stress", 1.0)), float(e.get("reward", 1.0))])
 
@@ -342,9 +343,9 @@ func _say(msg: String) -> void:
 
 
 func _refresh() -> void:
-	_gold.text = ("%d ₡ · %d R · %d F" if _gold_compact else "%d ₡ · %d Reliq. · %d Frag.") % [GameState.colones, GameState.reliquias, GameState.fragmentos]
-	_gold.tooltip_text = "Colones, Reliquias del Abuelo y Fragmentos Infernales\nLas Reliquias salen de los objetivos cumplidos, de las peleas de élite y de algunas curiosidades. Con colones, pagan las mejoras de los edificios.\nLos Fragmentos Infernales salen de los jefes vencidos en Veterano (1) y Campeón (2) y del mini-jefe errante cazado. Pagan el último rango del Taller, el último nivel de varias mejoras y el equipo infernal de la Fragua Infernal y el Puesto de Medianoche."
-	_week.text = "Semana %d" % GameState.week
+	_gold.text = ("%d ₡ · %d R · %d F" if _gold_compact else tr("%d ₡ · %d Reliq. · %d Frag.")) % [GameState.colones, GameState.reliquias, GameState.fragmentos]
+	_gold.tooltip_text = tr("Colones, Reliquias del Abuelo y Fragmentos Infernales\nLas Reliquias salen de los objetivos cumplidos, de las peleas de élite y de algunas curiosidades. Con colones, pagan las mejoras de los edificios.\nLos Fragmentos Infernales salen de los jefes vencidos en Veterano (1) y Campeón (2) y del mini-jefe errante cazado. Pagan el último rango del Taller, el último nivel de varias mejoras y el equipo infernal de la Fragua Infernal y el Puesto de Medianoche.")
+	_week.text = tr("Semana %d") % GameState.week
 	_refresh_equipment()
 	_refresh_skills()
 	if _feria_shown != GameState.feria_stock or _taller_shown != GameState.taller_stock:
@@ -365,11 +366,11 @@ func _refresh() -> void:
 	_refresh_roster()
 	var refusing: Array = GameState.party_refusals()
 	_btn_start.disabled = GameState.living_party_count() <= 0 or not refusing.is_empty()
-	_btn_start.text = "Salir de expedición"
-	_btn_start.tooltip_text = "Salir con la cuadrilla (%d héroes)." % GameState.living_party_count()
+	_btn_start.text = tr("Salir de expedición")
+	_btn_start.tooltip_text = tr("Salir con la cuadrilla (%d héroes).") % GameState.living_party_count()
 	if not refusing.is_empty():
-		_btn_start.text = "No quieren ir"
-		_btn_start.tooltip_text = "%s no quiere ir a una expedición tan fácil: suba la dificultad o cambie la cuadrilla." % ", ".join(refusing.map(func(h): return str(h.get("name", "?"))))
+		_btn_start.text = tr("No quieren ir")
+		_btn_start.tooltip_text = tr("%s no quiere ir a una expedición tan fácil: suba la dificultad o cambie la cuadrilla.") % ", ".join(refusing.map(func(h): return str(h.get("name", "?"))))
 	_fit_bars()
 
 
@@ -388,7 +389,7 @@ func _fit_bars() -> void:
 		_difficulty_label.visible = st[0]
 		if _gold_compact != st[1]:
 			_gold_compact = st[1]
-			_gold.text = ("%d ₡ · %d R · %d F" if _gold_compact else "%d ₡ · %d Reliq. · %d Frag.") % [GameState.colones, GameState.reliquias, GameState.fragmentos]
+			_gold.text = ("%d ₡ · %d R · %d F" if _gold_compact else tr("%d ₡ · %d Reliq. · %d Frag.")) % [GameState.colones, GameState.reliquias, GameState.fragmentos]
 		if row.get_combined_minimum_size().x <= room:
 			break
 	var banner: Control = $Banner
@@ -408,7 +409,7 @@ func _build_shop_filters() -> void:
 	var group := ButtonGroup.new()
 	for f in SHOP_FILTERS:
 		var b := Button.new()
-		b.text = f[1]
+		b.text = tr(str(f[1]))
 		b.toggle_mode = true
 		b.button_group = group
 		b.button_pressed = f[0] == _shop_filter
@@ -449,7 +450,7 @@ func _build_shop() -> void:
 		(_taller_grid if shop == "taller" else _shop_grid).add_child(b)
 	_taller_shown = GameState.taller_stock.duplicate()
 	if _taller_grid.get_child_count() == 0 or _taller_grid.get_children().all(func(c): return c.is_queued_for_deletion()):
-		_taller_grid.add_child(CardScript.label("No queda nada de esto en el taller esta semana. La otra semana el herrero trae otras armas y armaduras.", 13, CardScript.HINT, true))
+		_taller_grid.add_child(CardScript.label(tr("No queda nada de esto en el taller esta semana. La otra semana el herrero trae otras armas y armaduras."), 13, CardScript.HINT, true))
 	_build_feria()
 
 
@@ -474,7 +475,7 @@ func _build_feria() -> void:
 		b.pressed.connect(func(): _act("buy", func(): return GameState.buy_item(str(id))))
 		_feria_grid.add_child(b)
 	if _feria_shown.is_empty():
-		_feria_grid.add_child(CardScript.label("Ya se vendió todo lo del puesto. La otra semana la Feria trae otros accesorios.", 13, CardScript.HINT, true))
+		_feria_grid.add_child(CardScript.label(tr("Ya se vendió todo lo del puesto. La otra semana la Feria trae otros accesorios."), 13, CardScript.HINT, true))
 
 
 ## Sell mode is one switch shown in every shop.
@@ -512,31 +513,31 @@ func _fill_relief(box: VBoxContainer, b: Dictionary) -> void:
 	var head := CardScript.label("", 14, CardScript.TEXT, true, 0.0)
 	box.add_child(head)
 	if h.is_empty():
-		head.text = "Elija un héroe a la derecha."
+		head.text = tr("Elija un héroe a la derecha.")
 		return
 	if GameState.in_clinic(h):
-		head.text = "%s pasa la semana en la Clínica de Espantos. No sale de expedición." % h.get("name", "?")
+		head.text = tr("%s pasa la semana en la Clínica de Espantos. No sale de expedición.") % h.get("name", "?")
 		return
 	if HubActivitiesScript.is_busy(h):
 		var act: Dictionary = HubActivitiesScript.booked(h)
 		var bname: String = HubActivitiesScript.building_name(str(h["busy"].get("building", "")))
 		if HubActivitiesScript.is_pending(h):
-			head.text = "%s pasa la semana en %s: %s. No sale de expedición." % [h.get("name", "?"), bname, act.get("name", "?")]
+			head.text = tr("%s pasa la semana en %s: %s. No sale de expedición.") % [h.get("name", "?"), bname, act.get("name", "?")]
 			if str(h["busy"].get("building", "")) == bid:
 				var cancel := Button.new()
-				cancel.text = "Cancelar %s (+%d ₡ de vuelta)" % [act.get("name", "?"), int(h["busy"].get("cost", 0))]
+				cancel.text = tr("Cancelar %s (+%d ₡ de vuelta)") % [act.get("name", "?"), int(h["busy"].get("cost", 0))]
 				cancel.pressed.connect(func(): _act("sell", func(): return GameState.cancel_activity(h)))
 				box.add_child(cancel)
 		else:
-			head.text = "%s sigue en %s una semana más (%s)." % [h.get("name", "?"), bname, act.get("name", "?")]
+			head.text = tr("%s sigue en %s una semana más (%s).") % [h.get("name", "?"), bname, act.get("name", "?")]
 		return
-	head.text = "Mandar a %s (estrés %d) una semana — no sale de expedición:" % [h.get("name", "?"), int(h.get("stress", 0))]
+	head.text = tr("Mandar a %s (estrés %d) una semana — no sale de expedición:") % [h.get("name", "?"), int(h.get("stress", 0))]
 	var tm: float = GameState.tier_price_mult(h)
 	if tm > 1.0:
-		box.add_child(CardScript.label("Precio para Resolución %d: ×%s (los héroes curtidos pagan más; las mejoras del edificio lo bajan)." % [int(h.get("resolve_level", 0)), str(snappedf(tm, 0.01))], 12, CardScript.MUTED, true, 0.0))
+		box.add_child(CardScript.label(tr("Precio para Resolución %d: ×%s (los héroes curtidos pagan más; las mejoras del edificio lo bajan).") % [int(h.get("resolve_level", 0)), str(snappedf(tm, 0.01))], 12, CardScript.MUTED, true, 0.0))
 	var closed: bool = TownEventsScript.is_closed(GameState.active_event(), bid)
 	if closed:
-		box.add_child(CardScript.label("Cerrada esta semana: no recibe a nadie.", 14, CardScript.BAD, false))
+		box.add_child(CardScript.label(tr("Cerrada esta semana: no recibe a nadie."), 14, CardScript.BAD, false))
 	for a in b.get("activities", []):
 		var aid: String = str(a.get("id", ""))
 		var btn = CardButtonScript.new()
@@ -546,12 +547,12 @@ func _fill_relief(box: VBoxContainer, b: Dictionary) -> void:
 		var rel: Array = GameState.activity_relief_range(bid, aid)
 		var used: int = GameState.activity_slots_used(bid, aid)
 		var cap: int = GameState.activity_slots(bid, aid)
-		btn.text = "%s — %s · quita %d–%d de estrés · cupos %d/%d" % [a.get("name", aid),
-			"gratis" if price == 0 else "%d ₡" % price, int(rel[0]), int(rel[1]), used, cap]
+		btn.text = tr("%s — %s · quita %d–%d de estrés · cupos %d/%d") % [a.get("name", aid),
+			tr("gratis") if price == 0 else "%d ₡" % price, int(rel[0]), int(rel[1]), used, cap]
 		var why: String = GameState.activity_block_reason(h, bid, aid)
 		var lines: PackedStringArray = PackedStringArray([str(a.get("name", aid)), str(a.get("text", "")),
-			"Quita %d–%d de estrés y el Quebranto al terminar la semana." % [int(rel[0]), int(rel[1])],
-			"Cupos ocupados: %d de %d. Puede tener efectos secundarios." % [used, cap]])
+			tr("Quita %d–%d de estrés y el Quebranto al terminar la semana.") % [int(rel[0]), int(rel[1])],
+			tr("Cupos ocupados: %d de %d. Puede tener efectos secundarios.") % [used, cap]])
 		if why != "":
 			lines.append(why)
 		btn.tooltip_text = "\n".join(lines)
@@ -576,9 +577,9 @@ func _refresh_guardabosques() -> void:
 	var closed: String = GameState.camp_closed_reason()
 	if closed != "":
 		_ranger_box.add_child(CardScript.label(closed, 13, CardScript.BAD, true, 0.0))
-	_ranger_box.add_child(CardScript.label("En cada fogata, %s lleva sus 2 habilidades compartidas y %d de las de su oficio que conozca, al azar. Una fija sale siempre." % [h.get("name", "?"), per],
+	_ranger_box.add_child(CardScript.label(tr("En cada fogata, %s lleva sus 2 habilidades compartidas y %d de las de su oficio que conozca, al azar. Una fija sale siempre.") % [h.get("name", "?"), per],
 		13, CardScript.MUTED, true, 0.0))
-	_ranger_box.add_child(CardScript.section("De su oficio — conoce %d de %d" % [CampingSystemScript.known_ids(h).size(), CampingSystemScript.class_pool(h).size()]))
+	_ranger_box.add_child(CardScript.section(tr("De su oficio — conoce %d de %d") % [CampingSystemScript.known_ids(h).size(), CampingSystemScript.class_pool(h).size()]))
 	var fixed: String = CampingSystemScript.fixed_id(h)
 	for sk in CampingSystemScript.class_pool(h):
 		var sid: String = str(sk["id"])
@@ -586,37 +587,37 @@ func _refresh_guardabosques() -> void:
 		var b := Button.new()
 		b.custom_minimum_size = Vector2(150, 0)
 		if not known:
-			b.text = "Aprender — %d ₡" % GameState.camp_price("learn")
+			b.text = tr("Aprender — %d ₡") % GameState.camp_price("learn")
 			var why: String = GameState.camp_learn_block_reason(h, sid)
 			b.disabled = why != ""
-			b.tooltip_text = "Aprender %s\n%s" % [sk.get("name", sid), why if why != "" else "Desde ahora puede salirle en las fogatas."]
+			b.tooltip_text = tr("Aprender %s\n%s") % [sk.get("name", sid), why if why != "" else tr("Desde ahora puede salirle en las fogatas.")]
 			b.pressed.connect(func(): _act("skill_learn", func(): return GameState.learn_camp_skill(h, sid)))
 		elif sid == fixed:
-			b.text = "Soltar (gratis)"
-			b.tooltip_text = "Soltar %s\nVuelve a salir al azar, como las demás." % sk.get("name", sid)
+			b.text = tr("Soltar (gratis)")
+			b.tooltip_text = tr("Soltar %s\nVuelve a salir al azar, como las demás.") % sk.get("name", sid)
 			b.pressed.connect(func(): _act("ui_page", func(): return GameState.fix_camp_skill(h, "")))
 		else:
-			b.text = "Fijar — %d ₡" % GameState.camp_price("fix")
+			b.text = tr("Fijar — %d ₡") % GameState.camp_price("fix")
 			var why2: String = GameState.camp_fix_block_reason(h, sid)
 			b.disabled = why2 != ""
-			b.tooltip_text = "Fijar %s\n%s" % [sk.get("name", sid), why2 if why2 != "" else "Le sale en cada fogata%s." % (" (en vez de %s)" % CampingSystemScript.skill(fixed).get("name", "") if fixed != "" else "")]
+			b.tooltip_text = tr("Fijar %s\n%s") % [sk.get("name", sid), why2 if why2 != "" else tr("Le sale en cada fogata%s.") % (tr(" (en vez de %s)") % CampingSystemScript.skill(fixed).get("name", "") if fixed != "" else "")]
 			b.pressed.connect(func(): _act("skill_learn", func(): return GameState.fix_camp_skill(h, sid)))
-		var tag: String = "Fija" if sid == fixed else ("La conoce" if known else "No la conoce")
+		var tag: String = tr("Fija") if sid == fixed else (tr("La conoce") if known else tr("No la conoce"))
 		var tag_col: Color = CardScript.GOOD if sid == fixed else (CardScript.TEXT if known else CardScript.MUTED)
 		_ranger_box.add_child(_ranger_row(sk, tag, tag_col, [b], known))
-	_ranger_box.add_child(CardScript.section("Compartidas — lleva 2 de 3"))
+	_ranger_box.add_child(CardScript.section(tr("Compartidas — lleva 2 de 3")))
 	var others: Array = GameState.camp_shared_options(h)
 	for sk in CampingSystemScript.shared_skills(h):
 		var btns: Array = []
 		for nid in others:
 			var b := Button.new()
-			b.text = "Cambiar por %s — %d ₡" % [CampingSystemScript.skill(nid).get("name", nid), GameState.camp_price("shared_swap")]
+			b.text = tr("Cambiar por %s — %d ₡") % [CampingSystemScript.skill(nid).get("name", nid), GameState.camp_price("shared_swap")]
 			var why3: String = GameState.camp_swap_block_reason(h, str(sk["id"]), nid)
 			b.disabled = why3 != ""
 			b.tooltip_text = "%s\n%s" % [CampingSystemScript.skill(nid).get("name", nid), why3 if why3 != "" else str(CampingSystemScript.skill(nid).get("desc", ""))]
 			b.pressed.connect(func(): _act("skill_learn", func(): return GameState.swap_shared_camp_skill(h, str(sk["id"]), nid)))
 			btns.append(b)
-		_ranger_box.add_child(_ranger_row(sk, "La lleva", CardScript.TEXT, btns, true))
+		_ranger_box.add_child(_ranger_row(sk, tr("La lleva"), CardScript.TEXT, btns, true))
 
 
 func _ranger_row(sk: Dictionary, tag: String, tag_col: Color, buttons: Array, lit: bool) -> Control:
@@ -627,7 +628,7 @@ func _ranger_row(sk: Dictionary, tag: String, tag_col: Color, buttons: Array, li
 	panel.add_child(row)
 	var info := VBoxContainer.new()
 	info.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	info.add_child(CardScript.label("%s (%d pts.)" % [sk.get("name", "?"), int(sk.get("cost", 0))], 13, CardScript.TEXT if lit else CardScript.MUTED, false))
+	info.add_child(CardScript.label(tr("%s (%d pts.)") % [sk.get("name", "?"), int(sk.get("cost", 0))], 13, CardScript.TEXT if lit else CardScript.MUTED, false))
 	info.add_child(CardScript.label(str(sk.get("desc", "")), 12, CardScript.MUTED, true, 0.0))
 	row.add_child(info)
 	var chip: Control = CardScript.chip(tag, tag_col, 11)
@@ -674,9 +675,9 @@ func _refresh_upgrades() -> void:
 		var bar := Button.new()
 		bar.alignment = HORIZONTAL_ALIGNMENT_LEFT
 		bar.set_meta("mejoras_bar", true)
-		bar.text = "%s Mejoras del edificio (%d/%d) — %d Reliquia%s del Abuelo" % ["▾" if open else "▸", lv_sum, lv_top,
+		bar.text = tr("%s Mejoras del edificio (%d/%d) — %d Reliquia%s del Abuelo") % ["▾" if open else "▸", lv_sum, lv_top,
 			GameState.reliquias, "" if GameState.reliquias == 1 else "s"]
-		bar.tooltip_text = "Mejoras del edificio\nClic para %s la lista." % ("cerrar" if open else "abrir")
+		bar.tooltip_text = tr("Mejoras del edificio\nClic para %s la lista.") % (tr("cerrar") if open else tr("abrir"))
 		bar.pressed.connect(func():
 			_mejoras_open[bid] = not bool(_mejoras_open.get(bid, false))
 			_refresh_upgrades()
@@ -712,23 +713,23 @@ func _upgrade_row(bid: String, t: Dictionary) -> Control:
 	var info := VBoxContainer.new()
 	info.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	info.add_child(CardScript.label("%s  %s" % [t.get("name", tid), "●".repeat(lv) + "○".repeat(top - lv)], 13, CardScript.TEXT, false))
-	var now: String = UpgradesScript.effect_text(eff, UpgradesScript.value_at(t, lv)) if lv > 0 or eff == "rank_cap" else "sin mejora"
-	var line: String = "%s Ahora: %s." % [t.get("desc", ""), now]
+	var now: String = UpgradesScript.effect_text(eff, UpgradesScript.value_at(t, lv)) if lv > 0 or eff == "rank_cap" else tr("sin mejora")
+	var line: String = tr("%s Ahora: %s.") % [t.get("desc", ""), now]
 	if lv < top:
-		line += " Siguiente: %s." % UpgradesScript.effect_text(eff, UpgradesScript.value_at(t, lv + 1))
+		line += tr(" Siguiente: %s.") % UpgradesScript.effect_text(eff, UpgradesScript.value_at(t, lv + 1))
 	info.add_child(CardScript.label(line, 12, CardScript.MUTED, true, 0.0))
 	row.add_child(info)
 	var b := Button.new()
 	b.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	var cost: Dictionary = UpgradesScript.next_cost(GameState.building_levels, bid, tid)
 	if cost.is_empty():
-		b.text = "Al máximo"
+		b.text = tr("Al máximo")
 		b.disabled = true
 	else:
-		b.text = "Mejorar — %d Reliq.%s + %d ₡" % [int(cost["reliquias"]), (" + %d Frag." % int(cost["fragmentos"])) if int(cost["fragmentos"]) > 0 else "", int(cost["colones"])]
+		b.text = tr("Mejorar — %d Reliq.%s + %d ₡") % [int(cost["reliquias"]), (tr(" + %d Frag.") % int(cost["fragmentos"])) if int(cost["fragmentos"]) > 0 else "", int(cost["colones"])]
 		var why: String = GameState.upgrade_block_reason(bid, tid)
 		b.disabled = why != ""
-		b.tooltip_text = "%s, nivel %d\n%s" % [t.get("name", tid), lv + 1, why if why != "" else "Pasa a: %s." % UpgradesScript.effect_text(eff, UpgradesScript.value_at(t, lv + 1))]
+		b.tooltip_text = tr("%s, nivel %d\n%s") % [t.get("name", tid), lv + 1, why if why != "" else tr("Pasa a: %s.") % UpgradesScript.effect_text(eff, UpgradesScript.value_at(t, lv + 1))]
 		b.pressed.connect(func(): _act("upgrade", func(): return GameState.buy_upgrade(bid, tid)))
 	row.add_child(b)
 	return panel
@@ -738,10 +739,10 @@ func _refresh_clinic_page() -> void:
 	for c in _clinic_box.get_children():
 		c.queue_free()
 	var closed: bool = TownEventsScript.is_closed(GameState.active_event(), "clinica")
-	_clinic_box.add_child(CardScript.label("Cerrada esta semana." if closed else
-		("Un rasgo malo y uno bueno por semana" if int(GameState.upgrade_effect("clinica", "extra_treatments")) == 0 else
-			"Hasta %d rasgos malos y %d buenos por semana (Sala de Pacientes)" % [1 + int(GameState.upgrade_effect("clinica", "extra_treatments")), 1 + int(GameState.upgrade_effect("clinica", "extra_treatments"))])
-			+ "; las enfermedades, cuando sea. Cada tratamiento deja al héroe aquí el resto de la semana.",
+	_clinic_box.add_child(CardScript.label(tr("Cerrada esta semana.") if closed else
+		(tr("Un rasgo malo y uno bueno por semana") if int(GameState.upgrade_effect("clinica", "extra_treatments")) == 0 else
+			tr("Hasta %d rasgos malos y %d buenos por semana (Sala de Pacientes)") % [1 + int(GameState.upgrade_effect("clinica", "extra_treatments")), 1 + int(GameState.upgrade_effect("clinica", "extra_treatments"))])
+			+ tr("; las enfermedades, cuando sea. Cada tratamiento deja al héroe aquí el resto de la semana."),
 		13, CardScript.BAD if closed else CardScript.MUTED, true, 0.0))
 	for h in GameState.roster:
 		_add_clinic_button(h, closed)
@@ -763,19 +764,19 @@ func _add_clinic_button(h: Dictionary, closed: bool = false) -> void:
 	info.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	info.add_theme_constant_override("separation", 6)
 	var qs: Array = QuirksScript.of(h)
-	var stay: String = " · en la Clínica esta semana" if GameState.in_clinic(h) else ""
-	info.add_child(CardScript.label("PV %d/%d · Estrés %d%s" % [int(h.get("hp", 0)), int(h.get("hp_max", 0)), int(h.get("stress", 0)), stay], 13, CardScript.TEXT, false))
+	var stay: String = tr(" · en la Clínica esta semana") if GameState.in_clinic(h) else ""
+	info.add_child(CardScript.label(tr("PV %d/%d · Estrés %d%s") % [int(h.get("hp", 0)), int(h.get("hp_max", 0)), int(h.get("stress", 0)), stay], 13, CardScript.TEXT, false))
 	if qs.is_empty():
-		info.add_child(CardScript.label("Sin rasgos ni enfermedades.", 12, CardScript.MUTED, false))
+		info.add_child(CardScript.label(tr("Sin rasgos ni enfermedades."), 12, CardScript.MUTED, false))
 	else:
 		info.add_child(HeroCardScript.quirk_chips(h))
 	row.add_child(info)
 	var b := Button.new()
-	b.text = "Tratar\n(%d)" % qs.size()
+	b.text = tr("Tratar\n(%d)") % qs.size()
 	b.custom_minimum_size = Vector2(110, 0)
 	b.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	b.disabled = qs.is_empty() or closed
-	b.tooltip_text = "Clínica de Espantos — cerrada esta semana" if closed else ("Clínica de Espantos\nQuitar rasgos malos, fijar o quitar los buenos y curar enfermedades de %s." % h.get("name", "?"))
+	b.tooltip_text = tr("Clínica de Espantos — cerrada esta semana") if closed else (tr("Clínica de Espantos\nQuitar rasgos malos, fijar o quitar los buenos y curar enfermedades de %s.") % h.get("name", "?"))
 	b.pressed.connect(_show_clinic.bind(h))
 	row.add_child(b)
 	panel.set_meta("treat", b)
@@ -785,19 +786,19 @@ func _add_clinic_button(h: Dictionary, closed: bool = false) -> void:
 ## The Clínica card for one hero (P3-06, restyled P4-15): hero header, then one row per
 ## quirk grouped by kind, each with its effects and the treatments it allows.
 func _show_clinic(h: Dictionary) -> void:
-	var made: Array = _card_dialog("Clínica de Espantos — %s" % h.get("name", "?"), 600.0)
+	var made: Array = _card_dialog(tr("Clínica de Espantos — %s") % h.get("name", "?"), 600.0)
 	var dlg: AcceptDialog = made[0]
 	var col: VBoxContainer = made[1]
-	dlg.ok_button_text = "Cerrar"
+	dlg.ok_button_text = tr("Cerrar")
 	col.add_child(HeroCardScript.header(h, 64.0))
-	var stay: String = "%s pasa esta semana en la Clínica." % h.get("name", "?") if GameState.in_clinic(h) else \
-		"Cada tratamiento deja a %s en la Clínica el resto de la semana (no sale de expedición)." % h.get("name", "?")
+	var stay: String = tr("%s pasa esta semana en la Clínica.") % h.get("name", "?") if GameState.in_clinic(h) else \
+		tr("Cada tratamiento deja a %s en la Clínica el resto de la semana (no sale de expedición).") % h.get("name", "?")
 	col.add_child(CardScript.label(stay, 12, CardScript.HINT, true, 576.0))
-	col.add_child(CardScript.label("Por semana: un tratamiento de rasgos malos y uno de rasgos buenos; las enfermedades, cuando sea. Precios según la resolución.", 12, CardScript.MUTED, true, 576.0))
+	col.add_child(CardScript.label(tr("Por semana: un tratamiento de rasgos malos y uno de rasgos buenos; las enfermedades, cuando sea. Precios según la resolución."), 12, CardScript.MUTED, true, 576.0))
 	var opts: Array = GameState.clinic_options(h)
 	if opts.is_empty():
 		col.add_child(CardScript.rule())
-		col.add_child(CardScript.label("%s no tiene rasgos ni enfermedades." % h.get("name", "?"), 14, CardScript.TEXT, false))
+		col.add_child(CardScript.label(tr("%s no tiene rasgos ni enfermedades.") % h.get("name", "?"), 14, CardScript.TEXT, false))
 	# Long lists scroll inside the card so the dialog always fits the screen.
 	var list := VBoxContainer.new()
 	list.add_theme_constant_override("separation", 8)
@@ -816,7 +817,7 @@ func _show_clinic(h: Dictionary) -> void:
 		if group.is_empty():
 			continue
 		list.add_child(CardScript.rule())
-		list.add_child(CardScript.section({"disease": "Enfermedades", "negative": "Rasgos malos", "positive": "Rasgos buenos"}[kind]))
+		list.add_child(CardScript.section({"disease": tr("Enfermedades"), "negative": tr("Rasgos malos"), "positive": tr("Rasgos buenos")}[kind]))
 		for o in group:
 			list.add_child(_clinic_row(dlg, h, o))
 	add_child(dlg)
@@ -842,9 +843,9 @@ func _clinic_row(dlg: AcceptDialog, h: Dictionary, o: Dictionary) -> Control:
 	var nm := CardScript.title_label(str(o["name"]), 15, 0.0)
 	nm.add_theme_color_override("font_color", hue.lightened(0.35))
 	name_row.add_child(nm)
-	name_row.add_child(CardScript.chip(HeroCardScript.QUIRK_TAGS.get(str(o["kind"]), ""), hue))
+	name_row.add_child(CardScript.chip(I18n.t(str(HeroCardScript.QUIRK_TAGS.get(str(o["kind"]), ""))), hue))
 	if bool(o["locked"]):
-		name_row.add_child(CardScript.chip("Fijado", CardScript.GOLD.darkened(0.2)))
+		name_row.add_child(CardScript.chip(tr("Fijado"), CardScript.GOLD.darkened(0.2)))
 	info.add_child(name_row)
 	info.add_child(CardScript.label(str(o["desc"]), 12, CardScript.MUTED, true, 340.0))
 	info.add_child(CardScript.bullet_list(str(o["effects"]).split(", "), true))
@@ -857,7 +858,7 @@ func _clinic_row(dlg: AcceptDialog, h: Dictionary, o: Dictionary) -> Control:
 		b.text = str(a["label"])
 		b.custom_minimum_size = Vector2(150, 0)
 		b.disabled = not bool(a["enabled"])
-		b.tooltip_text = str(a["reason"]) if not bool(a["enabled"]) else "%s\n%s" % [a["label"], "Se queda la semana en la Clínica."]
+		b.tooltip_text = str(a["reason"]) if not bool(a["enabled"]) else "%s\n%s" % [a["label"], tr("Se queda la semana en la Clínica.")]
 		var qid: String = str(o["id"])
 		var act: String = str(a["action"])
 		b.pressed.connect(func():
@@ -917,43 +918,43 @@ func _activity_card(b: Dictionary, a: Dictionary, price: int, rel: Array, used: 
 	col.add_child(CardScript.label(str(a.get("text", "")), 13, CardScript.MUTED))
 	col.add_child(CardScript.rule())
 	col.add_child(CardScript.bullet_list([
-		"Quita %d–%d de estrés al terminar la semana" % [int(rel[0]), int(rel[1])],
-		"Le quita el Quebranto",
-		"No sale de expedición esta semana",
-		"Cupos: %d de %d ocupados" % [used, cap],
+		tr("Quita %d–%d de estrés al terminar la semana") % [int(rel[0]), int(rel[1])],
+		tr("Le quita el Quebranto"),
+		tr("No sale de expedición esta semana"),
+		tr("Cupos: %d de %d ocupados") % [used, cap],
 	]))
 	var fx: Array = a.get("side_effects", [])
 	if not fx.is_empty():
-		col.add_child(CardScript.section("Puede pasar (%d%%)" % int(round(float(a.get("side_chance", 0)) * 100.0))))
+		col.add_child(CardScript.section(tr("Puede pasar (%d%%)") % int(round(float(a.get("side_chance", 0)) * 100.0))))
 		var names: PackedStringArray = PackedStringArray()
 		for s in fx:
 			names.append(_side_effect_name(s))
 		col.add_child(CardScript.label(", ".join(names), 12, CardScript.TEXT))
 	col.add_child(CardScript.rule())
-	col.add_child(CardScript.label("Cuesta %s" % ("gratis" if price == 0 else "%d ₡" % price), 14, CardScript.GOLD, false))
+	col.add_child(CardScript.label(tr("Cuesta %s") % (tr("gratis") if price == 0 else "%d ₡" % price), 14, CardScript.GOLD, false))
 	if why != "":
 		col.add_child(CardScript.label(why, 12, CardScript.BAD))
 	else:
-		col.add_child(CardScript.label("Clic para mandarlo esta semana.", 12, CardScript.HINT))
+		col.add_child(CardScript.label(tr("Clic para mandarlo esta semana."), 12, CardScript.HINT))
 	return made[0]
 
 
 static func _side_effect_name(s: Dictionary) -> String:
 	match str(s.get("kind", "")):
 		"buff":
-			return "%s (bueno)" % s.get("name", "")
+			return I18n.t("%s (bueno)") % s.get("name", "")
 		"debuff":
-			return "%s (malo)" % s.get("name", "")
+			return I18n.t("%s (malo)") % s.get("name", "")
 		"lose_colones":
-			return "pierde plata"
+			return I18n.t("pierde plata")
 		"gain_colones":
-			return "gana plata"
+			return I18n.t("gana plata")
 		"lose_item":
-			return "empeña algo"
+			return I18n.t("empeña algo")
 		"extra_week":
-			return "una semana más"
+			return I18n.t("una semana más")
 		"stress":
-			return "más estrés"
+			return I18n.t("más estrés")
 	return str(s.get("kind", ""))
 
 # --- Equipment (drag from the alforja onto a slot; click a slot to unequip) ---------
@@ -961,13 +962,13 @@ static func _side_effect_name(s: Dictionary) -> String:
 func _refresh_equipment() -> void:
 	if _selected.is_empty() or not GameState.roster.has(_selected):
 		_selected = GameState.roster[0] if not GameState.roster.is_empty() else {}
-	_equip_title.text = "Arrastre armas, armaduras y accesorios desde la alforja (a la derecha) hasta un espacio, o haga clic en la pieza en la alforja. Clic en un espacio para quitarla. En expedición no se cambia el equipo en plena pelea."
+	_equip_title.text = tr("Arrastre armas, armaduras y accesorios desde la alforja (a la derecha) hasta un espacio, o haga clic en la pieza en la alforja. Clic en un espacio para quitarla. En expedición no se cambia el equipo en plena pelea.")
 	var pack_title: Label = $Right/VBox/PackTitle
 	if _selling():
-		pack_title.text = "Vendiendo: clic en un artículo (mitad de precio)"
+		pack_title.text = tr("Vendiendo: clic en un artículo (mitad de precio)")
 		pack_title.add_theme_color_override("font_color", Color(1, 0.7, 0.45))
 	else:
-		pack_title.text = "Alforja (%d/%d espacios)" % [GameState.inventory.size(), GameState.inventory_slots()]
+		pack_title.text = tr("Alforja (%d/%d espacios)") % [GameState.inventory.size(), GameState.inventory_slots()]
 		pack_title.remove_theme_color_override("font_color")
 	for es in _equip_slots:
 		es.show_hero(_selected)
@@ -1003,9 +1004,9 @@ func _refresh_skills() -> void:
 	for c in more.get_children():
 		c.queue_free()
 	if _selected.is_empty():
-		_skills_title.text = "Casa Comunal de Oficios"
+		_skills_title.text = tr("Casa Comunal de Oficios")
 		return
-	_skills_title.text = "Casa Comunal de Oficios — habilidades de %s (Resolución %d)" % [
+	_skills_title.text = tr("Casa Comunal de Oficios — habilidades de %s (Resolución %d)") % [
 		_selected.get("name", "—"), int(_selected.get("resolve_level", 0))]
 	var h: Dictionary = _selected
 	var ids: Array = h.get("skill_ids", [])
@@ -1019,7 +1020,7 @@ func _refresh_skills() -> void:
 	var others: Array = SkillLoadoutScript.class_skills(t).filter(func(sid): return not ids.has(sid))
 	if others.is_empty():
 		return
-	more.add_child(CardScript.section("Otras habilidades del oficio — lleva 4; cambiarlas es gratis en el pueblo"))
+	more.add_child(CardScript.section(tr("Otras habilidades del oficio — lleva 4; cambiarlas es gratis en el pueblo")))
 	var row := HBoxContainer.new()
 	row.add_theme_constant_override("separation", 10)
 	more.add_child(row)
@@ -1062,14 +1063,14 @@ func _skill_column(h: Dictionary, sid: String, known: bool) -> VBoxContainer:
 	var top := HBoxContainer.new()
 	top.add_theme_constant_override("separation", 6)
 	var icon = SkillButtonScript.new()
-	icon.setup(sid, str(sk.get("kind", "attack")), "%s (rango %d)" % [sk.get("name", sid), rank],
+	icon.setup(sid, str(sk.get("kind", "attack")), tr("%s (rango %d)") % [sk.get("name", sid), rank],
 		SkillButtonScript.body_for(sk), rank if known else 0, SkillRanksScript.max_rank())
 	if not known:
 		icon.modulate = Color(1, 1, 1, 0.45)
 	top.add_child(icon)
 	var nm := Label.new()
 	var slot: int = (h.get("skill_ids", []) as Array).find(sid)
-	nm.text = str(sk.get("name", sid)) + ("\n(básico, siempre va)" if slot == 0 else "")
+	nm.text = str(sk.get("name", sid)) + (tr("\n(básico, siempre va)") if slot == 0 else "")
 	CardScript.set_font_size(nm, 12)
 	nm.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	nm.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -1089,24 +1090,24 @@ func _skill_rank_button(h: Dictionary, sid: String) -> Button:
 	buy.clip_text = true
 	var why: String = GameState.skill_rank_block_reason(h, sid)
 	if rank >= SkillRanksScript.max_rank():
-		buy.text = "Rango máx."
+		buy.text = tr("Rango máx.")
 		buy.disabled = true
-		buy.tooltip_text = "%s ya está en el rango más alto." % sk.get("name", sid)
+		buy.tooltip_text = tr("%s ya está en el rango más alto.") % sk.get("name", sid)
 		return buy
 	var cost: int = GameState.skill_rank_cost(h, sid)
 	var need: int = SkillRanksScript.min_resolve_for(rank + 1)
 	# Disabled buttons may not show a tooltip, so the resolve gate is in the label itself.
 	if int(h.get("resolve_level", 0)) < need:
-		buy.text = "Rango %d: Resolución %d" % [rank + 1, need]
+		buy.text = tr("Rango %d: Resolución %d") % [rank + 1, need]
 	elif rank >= GameState.skill_rank_cap():
-		buy.text = "Rango %d: Maestría" % (rank + 1)
+		buy.text = tr("Rango %d: Maestría") % (rank + 1)
 	else:
-		buy.text = "Rango %d — %s" % [rank + 1, "gratis" if cost == 0 else "%d ₡" % cost]
+		buy.text = tr("Rango %d — %s") % [rank + 1, tr("gratis") if cost == 0 else "%d ₡" % cost]
 	buy.disabled = why != ""
 	var gain: PackedStringArray = SkillRanksScript.preview_lines(GameState.get_skill(sid), rank)
-	var lines: PackedStringArray = PackedStringArray(["Entrenar %s al rango %d" % [sk.get("name", sid), rank + 1]])
+	var lines: PackedStringArray = PackedStringArray([tr("Entrenar %s al rango %d") % [sk.get("name", sid), rank + 1]])
 	if not gain.is_empty():
-		lines.append("Al subir: " + ", ".join(gain))
+		lines.append(tr("Al subir: %s") % [", ".join(gain)])
 	if why != "":
 		lines.append(why)
 	buy.tooltip_text = "\n".join(lines)
@@ -1123,9 +1124,9 @@ func _skill_learn_button(h: Dictionary, sid: String) -> Button:
 	b.set_meta("learn", sid)
 	var cost: int = GameState.skill_learn_cost(h)
 	var why: String = GameState.skill_learn_block_reason(h, sid)
-	b.text = "Aprender — %d ₡" % cost
+	b.text = tr("Aprender — %d ₡") % cost
 	b.disabled = why != ""
-	b.tooltip_text = "Aprender %s\n%s%s" % [sk.get("name", sid), "Una sola vez: después la puede llevar en vez de otra, gratis.",
+	b.tooltip_text = tr("Aprender %s\n%s%s") % [sk.get("name", sid), tr("Una sola vez: después la puede llevar en vez de otra, gratis."),
 		("\n" + why) if why != "" else ""]
 	b.pressed.connect(func(): _act("skill_learn", func(): return GameState.learn_skill(h, sid)))
 	return b
@@ -1136,14 +1137,14 @@ func _skill_bring_button(h: Dictionary, sid: String) -> Button:
 	var b := MenuButton.new()
 	b.flat = false
 	CardScript.set_font_size(b, 12)
-	b.text = "Llevar…"
+	b.text = tr("Llevar…")
 	b.set_meta("bring", sid)
-	b.tooltip_text = "Llevar %s en vez de otra habilidad (gratis, solo en el pueblo)." % GameState.get_skill(sid).get("name", sid)
+	b.tooltip_text = tr("Llevar %s en vez de otra habilidad (gratis, solo en el pueblo).") % GameState.get_skill(sid).get("name", sid)
 	var menu: PopupMenu = b.get_popup()
 	var ids: Array = h.get("skill_ids", [])
 	for slot in range(1, ids.size()):
 		var why: String = GameState.skill_slot_block_reason(h, slot, sid)
-		menu.add_item("En vez de %s" % GameState.get_skill(str(ids[slot])).get("name", ids[slot]), slot)
+		menu.add_item(tr("En vez de %s") % GameState.get_skill(str(ids[slot])).get("name", ids[slot]), slot)
 		var idx: int = menu.get_item_count() - 1
 		menu.set_item_disabled(idx, why != "")
 		if why != "":
@@ -1171,7 +1172,7 @@ func _refresh_recruits() -> void:
 		c.queue_free()
 	if GameState.recruit_pool.is_empty():
 		var l := Label.new()
-		l.text = "No hay más candidatos esta semana."
+		l.text = tr("No hay más candidatos esta semana.")
 		_recruit_box.add_child(l)
 	var closed: bool = TownEventsScript.is_closed(GameState.active_event(), "terminal")
 	for i in GameState.recruit_pool.size():
@@ -1188,7 +1189,7 @@ func _refresh_locked_classes() -> void:
 	if locked.is_empty():
 		return
 	v.add_child(CardScript.rule())
-	v.add_child(CardScript.section("Todavía no llegan en el bus (%d)" % locked.size()))
+	v.add_child(CardScript.section(tr("Todavía no llegan en el bus (%d)") % locked.size()))
 	for c in locked:
 		var row := HBoxContainer.new()
 		row.add_theme_constant_override("separation", 8)
@@ -1213,7 +1214,7 @@ func _recruit_row(i: int, h: Dictionary, closed: bool) -> Control:
 	info.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	info.add_theme_constant_override("separation", 4)
 	var ideal: Array = GameState.get_hero_template(str(h.get("hero_id", ""))).get("ranks", [])
-	info.add_child(CardScript.label("PV %d · Vel %d · Prot %d%% · Posiciones %s" % [int(h.get("hp_max", 0)), int(h.get("speed", 0)),
+	info.add_child(CardScript.label(tr("PV %d · Vel %d · Prot %d%% · Posiciones %s") % [int(h.get("hp_max", 0)), int(h.get("speed", 0)),
 		int(h.get("prot", 0)), FormationScript.ranks_text(ideal) if not ideal.is_empty() else "1–4"], 13, CardScript.TEXT, false))
 	var skills := HBoxContainer.new()
 	skills.add_theme_constant_override("separation", 4)
@@ -1223,7 +1224,7 @@ func _recruit_row(i: int, h: Dictionary, closed: bool) -> Control:
 		if sk.is_empty():
 			continue
 		var icon = SkillButtonScript.new()
-		icon.setup(str(sid), str(sk.get("kind", "attack")), "%s (rango %d)" % [sk.get("name", sid), int(sk.get("rank", 1))],
+		icon.setup(str(sid), str(sk.get("kind", "attack")), tr("%s (rango %d)") % [sk.get("name", sid), int(sk.get("rank", 1))],
 			SkillButtonScript.body_for(sk), int(sk.get("rank", 1)), SkillRanksScript.max_rank())
 		icon.custom_minimum_size = Vector2(36, 36)
 		skills.add_child(icon)
@@ -1236,12 +1237,12 @@ func _recruit_row(i: int, h: Dictionary, closed: bool) -> Control:
 	var price: int = GameState.hire_cost(h)
 	var full: bool = GameState.roster.size() >= GameState.roster_cap()
 	var hire := Button.new()
-	hire.text = "Contratar\n%s" % ("gratis" if price == 0 else "%d ₡" % price)
+	hire.text = tr("Contratar\n%s") % (tr("gratis") if price == 0 else "%d ₡" % price)
 	hire.custom_minimum_size = Vector2(120, 0)
 	hire.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	hire.disabled = GameState.colones < price or full or closed
-	hire.tooltip_text = "" if not hire.disabled else ("La terminal está cerrada esta semana." if closed
-		else ("No hay más camas en la hacienda." if full else "No alcanza la plata."))
+	hire.tooltip_text = "" if not hire.disabled else (tr("La terminal está cerrada esta semana.") if closed
+		else (tr("No hay más camas en la hacienda.") if full else tr("No alcanza la plata.")))
 	hire.pressed.connect(func(): _act("hire", func(): return GameState.hire_recruit(i)))
 	row.add_child(hire)
 	panel.set_meta("hire", hire)
@@ -1253,9 +1254,9 @@ func _recruit_row(i: int, h: Dictionary, closed: bool) -> Control:
 func _refresh_roster() -> void:
 	for c in _roster_list.get_children():
 		c.queue_free()
-	_roster_title.text = "Héroes %d/%d · cuadrilla %d/%d" % [
+	_roster_title.text = tr("Héroes %d/%d · cuadrilla %d/%d") % [
 		GameState.roster.size(), GameState.roster_cap(), GameState.party.size(), GameState.PARTY_SIZE]
-	_roster_title.tooltip_text = "Cuadrilla en orden de posición: 1 = adelante. Use ↑ ↓ para cambiar el orden."
+	_roster_title.tooltip_text = tr("Cuadrilla en orden de posición: 1 = adelante. Use ↑ ↓ para cambiar el orden.")
 	_roster_title.mouse_filter = Control.MOUSE_FILTER_PASS
 	# Party first (rank order), then the rest.
 	var ordered: Array = GameState.party.duplicate()
@@ -1271,7 +1272,7 @@ func _refresh_roster() -> void:
 ## What a click on a roster row does: the full sheet in the town view, else pick the hero
 ## for the open building.
 func _roster_click_hint() -> String:
-	return "Clic para ver su ficha completa." if _open_building == "" else "Clic para elegirlo en este edificio."
+	return tr("Clic para ver su ficha completa.") if _open_building == "" else tr("Clic para elegirlo en este edificio.")
 
 
 ## Resistances in the hero sheet: icon + name + % per category, with a tooltip saying what
@@ -1287,7 +1288,7 @@ func _resist_grid(h: Dictionary) -> Control:
 		var cell := HBoxContainer.new()
 		cell.add_theme_constant_override("separation", 6)
 		cell.mouse_filter = Control.MOUSE_FILTER_STOP
-		cell.tooltip_text = "%s — %s\n%s" % [cat.get("name", id), "Inmune" if v >= 100 else "%d%%" % v, cat.get("desc", "")]
+		cell.tooltip_text = "%s — %s\n%s" % [cat.get("name", id), tr("Inmune") if v >= 100 else "%d%%" % v, cat.get("desc", "")]
 		var tex: Texture2D = GameState.load_texture("res://assets/status/%s.png" % str(cat.get("icon", id)))
 		if tex != null:
 			var icon := TextureRect.new()
@@ -1303,7 +1304,7 @@ func _resist_grid(h: Dictionary) -> Control:
 			badge.mouse_filter = Control.MOUSE_FILTER_IGNORE
 			cell.add_child(badge)
 		cell.add_child(CardScript.label(str(cat.get("name", id)), 12, CardScript.MUTED, false))
-		cell.add_child(CardScript.label("Inmune" if v >= 100 else "%d%%" % v, 12, Color(0.53, 0.67, 1.0) if v >= 100 else CardScript.TEXT, false))
+		cell.add_child(CardScript.label(tr("Inmune") if v >= 100 else "%d%%" % v, 12, Color(0.53, 0.67, 1.0) if v >= 100 else CardScript.TEXT, false))
 		grid.add_child(cell)
 	return grid
 
@@ -1313,10 +1314,10 @@ func _resist_grid(h: Dictionary) -> Control:
 ## the four skills with their rank (skill cards on hover), quirks with what they do, and the
 ## expedition record.
 func _show_hero_sheet(h: Dictionary) -> void:
-	var made: Array = _card_dialog("Ficha de %s" % h.get("name", "?"), 620.0)
+	var made: Array = _card_dialog(tr("Ficha de %s") % h.get("name", "?"), 620.0)
 	var dlg: AcceptDialog = made[0]
 	var outer: VBoxContainer = made[1]
-	dlg.ok_button_text = "Cerrar"
+	dlg.ok_button_text = tr("Cerrar")
 	_close_on_outside_click(dlg)
 	var scroll := ScrollContainer.new()
 	scroll.name = "SheetScroll"
@@ -1340,33 +1341,33 @@ func _show_hero_sheet(h: Dictionary) -> void:
 	titles.add_child(CardScript.label(str(h.get("class_name", "")), 15, CardScript.MUTED, false))
 	var lvl: int = int(h.get("resolve_level", 0))
 	var pr: Dictionary = ResolveSystemScript.progress(h)
-	var xp: String = "máxima" if lvl >= ResolveSystemScript.MAX_LEVEL else "%d/%d XP para la siguiente" % [int(pr["current"]), int(pr["needed"])]
-	titles.add_child(CardScript.label("Resolución %d · %s (%s)" % [lvl, ResolveSystemScript.level_name(lvl), xp], 13, CardScript.TEXT, false))
+	var xp: String = tr("máxima") if lvl >= ResolveSystemScript.MAX_LEVEL else tr("%d/%d XP para la siguiente") % [int(pr["current"]), int(pr["needed"])]
+	titles.add_child(CardScript.label(tr("Resolución %d · %s (%s)") % [lvl, ResolveSystemScript.level_name(lvl), xp], 13, CardScript.TEXT, false))
 	var chips := HFlowContainer.new()
 	chips.add_theme_constant_override("h_separation", 4)
 	chips.add_theme_constant_override("v_separation", 3)
 	var aff: String = str(h.get("affliction_id", ""))
 	if aff != "":
-		chips.add_child(CardScript.chip("Quebranto: %s" % StressSystemScript.affliction_name(aff), Color(0.82, 0.32, 0.28), 11))
+		chips.add_child(CardScript.chip(tr("Quebranto: %s") % StressSystemScript.affliction_name(aff), Color(0.82, 0.32, 0.28), 11))
 	elif str(h.get("virtud_id", "")) != "":
-		chips.add_child(CardScript.chip("Virtud: %s" % StressSystemScript.virtud_name(str(h["virtud_id"])), Color(0.45, 0.72, 0.4), 11))
+		chips.add_child(CardScript.chip(tr("Virtud: %s") % StressSystemScript.virtud_name(str(h["virtud_id"])), Color(0.45, 0.72, 0.4), 11))
 	if GameState.is_in_party(h):
-		chips.add_child(CardScript.chip("Cuadrilla · posición %d" % (GameState.party.find(h) + 1), Color(0.72, 0.56, 0.3), 11))
+		chips.add_child(CardScript.chip(tr("Cuadrilla · posición %d") % (GameState.party.find(h) + 1), Color(0.72, 0.56, 0.3), 11))
 	if GameState.busy_place(h) != "":
-		chips.add_child(CardScript.chip("Esta semana en %s" % GameState.busy_place(h), Color(0.5, 0.55, 0.7), 11))
+		chips.add_child(CardScript.chip(tr("Esta semana en %s") % GameState.busy_place(h), Color(0.5, 0.55, 0.7), 11))
 	titles.add_child(chips)
 	var ideal: Array = GameState.get_hero_template(str(h.get("hero_id", ""))).get("ranks", [])
-	titles.add_child(CardScript.label("Posiciones ideales en combate: %s" % (FormationScript.ranks_text(ideal) if not ideal.is_empty() else "1–4"), 12, CardScript.MUTED, false))
+	titles.add_child(CardScript.label(tr("Posiciones ideales en combate: %s") % (FormationScript.ranks_text(ideal) if not ideal.is_empty() else "1–4"), 12, CardScript.MUTED, false))
 	top.add_child(titles)
 	col.add_child(top)
 	col.add_child(CardScript.rule())
 	# Stats.
-	col.add_child(CardScript.section("Estadísticas"))
+	col.add_child(CardScript.section(tr("Estadísticas")))
 	var grid := GridContainer.new()
 	grid.columns = 4
 	grid.add_theme_constant_override("h_separation", 18)
 	grid.add_theme_constant_override("v_separation", 4)
-	var stat_rows: Array = [
+	var stat_rows: Array = [  # i18n (labels; translated below)
 		["PV", "%d/%d" % [int(h.get("hp", 0)), int(h.get("hp_max", 0))]],
 		["Estrés", "%d/200" % int(h.get("stress", 0))],
 		["Velocidad", str(int(h.get("speed", 0)))],
@@ -1378,31 +1379,31 @@ func _show_hero_sheet(h: Dictionary) -> void:
 		["Resist. estrés", "%d%%" % int(h.get("stress_resist", 0))],
 	]
 	if str(h.get("element", "")) != "":
-		stat_rows.append(["Arma de", str(GameState.ELEMENT_NAMES.get(str(h["element"]), h["element"]))])
+		stat_rows.append(["Arma de", I18n.t(str(GameState.ELEMENT_NAMES.get(str(h["element"]), h["element"])))])  # i18n
 	for r in stat_rows:
 		# P7-04: name and number both explain the stat on hover.
-		for cell in [CardScript.label(str(r[0]), 13, CardScript.MUTED, false), CardScript.label(str(r[1]), 13, CardScript.TEXT, false)]:
-			cell.tooltip_text = "%s\n%s" % [r[0], STAT_TIPS.get(str(r[0]), "")]
+		for cell in [CardScript.label(tr(str(r[0])), 13, CardScript.MUTED, false), CardScript.label(str(r[1]), 13, CardScript.TEXT, false)]:
+			cell.tooltip_text = "%s\n%s" % [tr(str(r[0])), tr(str(STAT_TIPS.get(str(r[0]), "")))]
 			cell.mouse_filter = Control.MOUSE_FILTER_PASS
 			grid.add_child(cell)
 	col.add_child(grid)
 	# Resistances (status) and elements from equipment.
-	col.add_child(CardScript.section("Resistencias"))
+	col.add_child(CardScript.section(tr("Resistencias")))
 	col.add_child(_resist_grid(h))
 	var el: PackedStringArray = PackedStringArray()
 	var rs = h.get("resist", {})
 	if rs is Dictionary:
 		for e in rs:
-			el.append("%s ×%s" % [GameState.ELEMENT_NAMES.get(str(e), e), String.num(float(rs[e]), 2)])
+			el.append("%s ×%s" % [I18n.t(str(GameState.ELEMENT_NAMES.get(str(e), e))), String.num(float(rs[e]), 2)])
 	if not el.is_empty():
-		col.add_child(CardScript.label("Elementos: " + " · ".join(el), 12, CardScript.TEXT, true, CW))
+		col.add_child(CardScript.label(tr("Elementos: %s") % [" · ".join(el)], 12, CardScript.TEXT, true, CW))
 	col.add_child(CardScript.rule())
 	# Equipment.
-	col.add_child(CardScript.section("Equipo"))
+	col.add_child(CardScript.section(tr("Equipo")))
 	var eq_row := HBoxContainer.new()
 	eq_row.add_theme_constant_override("separation", 8)
 	var eq = h.get("equipment", {})
-	var slot_names := {"weapon": "Arma", "armor": "Armadura", "accessory1": "Accesorio", "accessory2": "Accesorio"}
+	var slot_names := {"weapon": tr("Arma"), "armor": tr("Armadura"), "accessory1": tr("Accesorio"), "accessory2": tr("Accesorio")}
 	for slot in GameState.EQUIP_SLOTS:
 		var id: String = str(eq.get(slot, "")) if eq is Dictionary else ""
 		var box := VBoxContainer.new()
@@ -1410,7 +1411,7 @@ func _show_hero_sheet(h: Dictionary) -> void:
 		box.add_theme_constant_override("separation", 2)
 		box.add_child(CardScript.label(str(slot_names.get(slot, slot)), 11, CardScript.HINT, false))
 		if id == "":
-			box.add_child(CardScript.label("— vacío —", 12, CardScript.MUTED, false))
+			box.add_child(CardScript.label(tr("— vacío —"), 12, CardScript.MUTED, false))
 		else:
 			var tile = ItemHoverScript.new()
 			tile.setup(id)
@@ -1424,7 +1425,7 @@ func _show_hero_sheet(h: Dictionary) -> void:
 	col.add_child(eq_row)
 	col.add_child(CardScript.rule())
 	# Skills: icon (card on hover) with rank pips, then name and what it does.
-	col.add_child(CardScript.section("Habilidades"))
+	col.add_child(CardScript.section(tr("Habilidades")))
 	for sid in h.get("skill_ids", []):
 		var sk: Dictionary = GameState.hero_skill(h, str(sid))
 		if sk.is_empty():
@@ -1433,13 +1434,13 @@ func _show_hero_sheet(h: Dictionary) -> void:
 		var srow := HBoxContainer.new()
 		srow.add_theme_constant_override("separation", 10)
 		var icon = SkillButtonScript.new()
-		icon.setup(str(sid), str(sk.get("kind", "attack")), "%s (rango %d)" % [sk.get("name", sid), rank],
+		icon.setup(str(sid), str(sk.get("kind", "attack")), tr("%s (rango %d)") % [sk.get("name", sid), rank],
 			SkillButtonScript.body_for(sk), rank, SkillRanksScript.max_rank())
 		icon.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 		srow.add_child(icon)
 		var stext := VBoxContainer.new()
 		stext.add_theme_constant_override("separation", 1)
-		stext.add_child(CardScript.label("%s · rango %d/%d" % [sk.get("name", sid), rank, SkillRanksScript.max_rank()], 14, CardScript.GOLD, false))
+		stext.add_child(CardScript.label(tr("%s · rango %d/%d") % [sk.get("name", sid), rank, SkillRanksScript.max_rank()], 14, CardScript.GOLD, false))
 		var body: PackedStringArray = SkillButtonScript.body_for(sk).split("\n")
 		for line in body:
 			stext.add_child(CardScript.label(line, 12, CardScript.TEXT if line == body[body.size() - 1] else CardScript.MUTED, true, 520.0))
@@ -1450,20 +1451,20 @@ func _show_hero_sheet(h: Dictionary) -> void:
 	var home: Array = SkillLoadoutScript.benched(h, tmpl).map(func(id): return str(GameState.get_skill(str(id)).get("name", id)))
 	var to_learn: Array = SkillLoadoutScript.learnable(h, tmpl).map(func(id): return str(GameState.get_skill(str(id)).get("name", id)))
 	if not home.is_empty():
-		col.add_child(CardScript.label("También sabe (no la lleva): %s" % ", ".join(home), 12, CardScript.TEXT, true, 560.0))
+		col.add_child(CardScript.label(tr("También sabe (no la lleva): %s") % ", ".join(home), 12, CardScript.TEXT, true, 560.0))
 	if not to_learn.is_empty():
-		col.add_child(CardScript.label("Se aprende en la Casa Comunal: %s" % ", ".join(to_learn), 12, CardScript.MUTED, true, 560.0))
+		col.add_child(CardScript.label(tr("Se aprende en la Casa Comunal: %s") % ", ".join(to_learn), 12, CardScript.MUTED, true, 560.0))
 	col.add_child(CardScript.rule())
 	# Quirks: badge (tooltip) and the flavour + effect written out.
-	col.add_child(CardScript.section("Rasgos y enfermedades"))
+	col.add_child(CardScript.section(tr("Rasgos y enfermedades")))
 	var qs: Array = QuirksScript.of(h)
 	if qs.is_empty():
-		col.add_child(CardScript.label("Ninguno.", 12, CardScript.MUTED, false))
+		col.add_child(CardScript.label(tr("Ninguno."), 12, CardScript.MUTED, false))
 	for e in qs:
 		var q: Dictionary = QuirksScript.get_quirk(str(e["id"]))
 		var qrow := HBoxContainer.new()
 		qrow.add_theme_constant_override("separation", 8)
-		var chip: Control = CardScript.chip(str(q.get("name", "")) + (" · fijado" if bool(e.get("locked", false)) else ""),
+		var chip: Control = CardScript.chip(str(q.get("name", "")) + (tr(" · fijado") if bool(e.get("locked", false)) else ""),
 			HeroCardScript.QUIRK_COLORS.get(str(q.get("kind", "")), CardScript.MUTED), 11)
 		chip.tooltip_text = HeroCardScript.quirk_tooltip(str(e["id"]), bool(e.get("locked", false)))
 		chip.mouse_filter = Control.MOUSE_FILTER_STOP
@@ -1475,17 +1476,17 @@ func _show_hero_sheet(h: Dictionary) -> void:
 	var camp: Array = CampingSystemScript.hero_skills(h)
 	if not camp.is_empty():
 		col.add_child(CardScript.rule())
-		col.add_child(CardScript.section("Habilidades de fogata"))
+		col.add_child(CardScript.section(tr("Habilidades de fogata")))
 		for cs in CampingSystemScript.shared_skills(h):
-			col.add_child(CardScript.label("◆ %s (%d pts.) — %s" % [cs.get("name", "?"), int(cs.get("cost", 0)), cs.get("desc", "")], 12, CardScript.TEXT, true, CW))
-		col.add_child(CardScript.label("De su oficio (en cada fogata le salen %d de las que conoce, al azar):" % GameState.camp_class_skills_per_camp(), 12, CardScript.MUTED, true, CW))
+			col.add_child(CardScript.label(tr("◆ %s (%d pts.) — %s") % [cs.get("name", "?"), int(cs.get("cost", 0)), cs.get("desc", "")], 12, CardScript.TEXT, true, CW))
+		col.add_child(CardScript.label(tr("De su oficio (en cada fogata le salen %d de las que conoce, al azar):") % GameState.camp_class_skills_per_camp(), 12, CardScript.MUTED, true, CW))
 		var fx: String = CampingSystemScript.fixed_id(h)
 		for cs in CampingSystemScript.class_pool(h):
 			var k: bool = CampingSystemScript.knows(h, str(cs["id"]))
-			var mark: String = " · fija" if str(cs["id"]) == fx else ("" if k else " · no la conoce (Guardabosques)")
-			col.add_child(CardScript.label("%s %s (%d pts.)%s — %s" % ["◇" if k else "·", cs.get("name", "?"), int(cs.get("cost", 0)), mark, cs.get("desc", "")], 12, CardScript.TEXT if k else CardScript.MUTED, true, CW))
+			var mark: String = tr(" · fija") if str(cs["id"]) == fx else ("" if k else tr(" · no la conoce (Guardabosques)"))
+			col.add_child(CardScript.label(tr("%s %s (%d pts.)%s — %s") % ["◇" if k else "·", cs.get("name", "?"), int(cs.get("cost", 0)), mark, cs.get("desc", "")], 12, CardScript.TEXT if k else CardScript.MUTED, true, CW))
 	if int(h.get("borde_checks", 0)) > 0:
-		col.add_child(CardScript.label("Ya sobrevivió %d golpe(s) de gracia en esta expedición." % int(h["borde_checks"]), 12, CardScript.BAD, true, CW))
+		col.add_child(CardScript.label(tr("Ya sobrevivió %d golpe(s) de gracia en esta expedición.") % int(h["borde_checks"]), 12, CardScript.BAD, true, CW))
 	add_child(dlg)
 	_popup_card(dlg)
 
@@ -1535,13 +1536,13 @@ func _roster_row(h: Dictionary) -> Control:
 	var extra: String = ""
 	var aff: String = str(h.get("affliction_id", ""))
 	if aff != "":
-		extra = " · Quebranto: %s" % StressSystemScript.affliction_name(aff)
+		extra = tr(" · Quebranto: %s") % StressSystemScript.affliction_name(aff)
 	elif str(h.get("virtud_id", "")) != "":
-		extra = " · Virtud: %s" % StressSystemScript.virtud_name(str(h["virtud_id"]))
+		extra = tr(" · Virtud: %s") % StressSystemScript.virtud_name(str(h["virtud_id"]))
 	if GameState.in_clinic(h):
-		extra += " · En la Clínica esta semana"
+		extra += tr(" · En la Clínica esta semana")
 	elif HubActivitiesScript.is_busy(h):
-		extra += " · En %s (%s)" % [HubActivitiesScript.building_name(str(h["busy"].get("building", ""))),
+		extra += tr(" · En %s (%s)") % [HubActivitiesScript.building_name(str(h["busy"].get("building", ""))),
 			HubActivitiesScript.booked(h).get("name", "?")]
 	var in_party: bool = GameState.is_in_party(h)
 	var rank: String = ""
@@ -1549,19 +1550,19 @@ func _roster_row(h: Dictionary) -> Control:
 		rank = "%d. " % (GameState.party.find(h) + 1)
 	var lvl: int = int(h.get("resolve_level", 0))
 	var pr: Dictionary = ResolveSystemScript.progress(h)
-	var xp: String = "máx." if lvl >= ResolveSystemScript.MAX_LEVEL else "%d/%d XP" % [int(pr["current"]), int(pr["needed"])]
+	var xp: String = tr("máx.") if lvl >= ResolveSystemScript.MAX_LEVEL else tr("%d/%d XP") % [int(pr["current"]), int(pr["needed"])]
 	var diff: Dictionary = GameState.selected_expedition()
 	var warn: String = ""
 	if ResolveSystemScript.refuses(h, diff):
-		warn = " ⚠ no va a %s" % diff.get("name", "")
+		warn = tr(" ⚠ no va a %s") % diff.get("name", "")
 	elif ResolveSystemScript.underlevel(h, diff) > 0:
-		warn = " ⚠ le falta resolución"
+		warn = tr(" ⚠ le falta resolución")
 	# Formation (P1-03a): party order = battlefield position; warn outside the class's positions.
 	var ideal: Array = GameState.get_hero_template(str(h.get("hero_id", ""))).get("ranks", [])
 	var ideal_txt: String = FormationScript.ranks_text(ideal) if not ideal.is_empty() else "1–4"
 	if in_party and not ideal.is_empty() and not ideal.map(func(x): return int(x)).has(GameState.party.find(h) + 1):
-		warn += " ⚠ fuera de posición (ideal %s)" % ideal_txt
-	info.text = "%s%s — %s%s\nPV %d/%d · Estrés %d · Res. %d%s" % [
+		warn += tr(" ⚠ fuera de posición (ideal %s)") % ideal_txt
+	info.text = tr("%s%s — %s%s\nPV %d/%d · Estrés %d · Res. %d%s") % [
 		rank, h.get("name", "?"), h.get("class_name", ""), extra,
 		int(h.get("hp", 0)), int(h.get("hp_max", 0)), int(h.get("stress", 0)), lvl, warn]
 	if warn != "":
@@ -1573,14 +1574,14 @@ func _roster_row(h: Dictionary) -> Control:
 	var ranks: PackedStringArray = PackedStringArray()
 	for sid in h.get("skill_ids", []):
 		ranks.append("%s %d" % [GameState.get_skill(str(sid)).get("name", sid), SkillRanksScript.rank(h, str(sid))])
-	info.tooltip_text = "%s\nResolución %d: %s (%s)\nPosiciones ideales en combate: %s (el orden de la cuadrilla es la posición: 1 = adelante)\nHabilidades (rango): %s\n%s" % [
+	info.tooltip_text = tr("%s\nResolución %d: %s (%s)\nPosiciones ideales en combate: %s (el orden de la cuadrilla es la posición: 1 = adelante)\nHabilidades (rango): %s\n%s") % [
 		info.text, lvl, ResolveSystemScript.level_name(lvl), xp, ideal_txt, ", ".join(ranks), _roster_click_hint()]
-	var quirk_names: Array = QuirksScript.of(h).map(func(e): return "%s%s" % [QuirksScript.get_quirk(str(e["id"])).get("name", ""), " (fijado)" if e.get("locked", false) else ""])
+	var quirk_names: Array = QuirksScript.of(h).map(func(e): return "%s%s" % [QuirksScript.get_quirk(str(e["id"])).get("name", ""), tr(" (fijado)") if e.get("locked", false) else ""])
 	if not quirk_names.is_empty():
-		info.tooltip_text += "\nRasgos: " + ", ".join(quirk_names)
-	var card_lines: Array = ["Posiciones ideales: %s" % ideal_txt]
+		info.tooltip_text += tr("\nRasgos: %s") % [", ".join(quirk_names)]
+	var card_lines: Array = [tr("Posiciones ideales: %s") % ideal_txt]
 	if GameState.busy_place(h) != "":
-		card_lines.append("Esta semana en %s." % GameState.busy_place(h))
+		card_lines.append(tr("Esta semana en %s.") % GameState.busy_place(h))
 	info.card = HeroCardScript.build.bind(h, _roster_click_hint(), warn.strip_edges().trim_prefix("⚠ "), card_lines)
 	mid.add_child(info)
 	row.add_child(mid)
@@ -1588,16 +1589,16 @@ func _roster_row(h: Dictionary) -> Control:
 	if int(h.get("hp", 0)) < int(h.get("hp_max", 0)) and not h.get("dead", false):
 		var heal := Button.new()
 		var ebais_closed: bool = TownEventsScript.is_closed(GameState.active_event(), "ebais")
-		heal.text = "EBAIS cerrado" if ebais_closed else ("EBAIS gratis" if cost == 0 else "EBAIS %d ₡" % cost)
-		heal.tooltip_text = "Curar todos los PV en el EBAIS del pueblo.%s" % ("" if GameState.tier_price_mult(h) <= 1.0 else
-			"\nPrecio ×%s por la Resolución %d: los héroes curtidos pagan más." % [str(snappedf(GameState.tier_price_mult(h), 0.01)), int(h.get("resolve_level", 0))])
+		heal.text = tr("EBAIS cerrado") if ebais_closed else (tr("EBAIS gratis") if cost == 0 else tr("EBAIS %d ₡") % cost)
+		heal.tooltip_text = tr("Curar todos los PV en el EBAIS del pueblo.%s") % ("" if GameState.tier_price_mult(h) <= 1.0 else
+			tr("\nPrecio ×%s por la Resolución %d: los héroes curtidos pagan más.") % [str(snappedf(GameState.tier_price_mult(h), 0.01)), int(h.get("resolve_level", 0))])
 		heal.disabled = ebais_closed or GameState.colones < cost
 		heal.pressed.connect(func(): _act("heal_town", func(): return GameState.heal_hero(h)))
 		btns.add_child(heal)
 	if in_party:
 		var up := Button.new()
 		up.text = "↑"
-		up.tooltip_text = "Subir de rango (más adelante)"
+		up.tooltip_text = tr("Subir de rango (más adelante)")
 		up.pressed.connect(func():
 			GameState.move_in_party(h, -1)
 			_say("")
@@ -1605,21 +1606,21 @@ func _roster_row(h: Dictionary) -> Control:
 		arrows.add_child(up)
 		var down := Button.new()
 		down.text = "↓"
-		down.tooltip_text = "Bajar de rango (más atrás)"
+		down.tooltip_text = tr("Bajar de rango (más atrás)")
 		down.pressed.connect(func():
 			GameState.move_in_party(h, 1)
 			_say("")
 		)
 		arrows.add_child(down)
 	var fire := Button.new()
-	fire.text = "Despedir"
-	fire.tooltip_text = "Despedir a este héroe para siempre. Su equipo vuelve a la alforja."
+	fire.text = tr("Despedir")
+	fire.tooltip_text = tr("Despedir a este héroe para siempre. Su equipo vuelve a la alforja.")
 	fire.add_theme_color_override("font_color", Color(0.95, 0.55, 0.5))
 	fire.disabled = GameState.roster.size() <= 1
 	fire.pressed.connect(_confirm_dismiss.bind(h))
 	btns.add_child(fire)
 	var cb := CheckBox.new()
-	cb.text = "Cuadrilla"
+	cb.text = tr("Cuadrilla")
 	cb.set_meta("no_ui_sfx", true)  # owner 2026-11-25: silent
 	cb.button_pressed = in_party
 	cb.disabled = GameState.hero_busy(h) and not in_party
@@ -1639,15 +1640,15 @@ func _roster_row(h: Dictionary) -> Control:
 
 
 func _confirm_dismiss(h: Dictionary) -> void:
-	var made: Array = _card_dialog("Despedir a %s" % h.get("name", "?"), 460.0, true)
+	var made: Array = _card_dialog(tr("Despedir a %s") % h.get("name", "?"), 460.0, true)
 	var dlg: ConfirmationDialog = made[0]
 	var col: VBoxContainer = made[1]
 	col.add_child(HeroCardScript.header(h))
 	col.add_child(CardScript.rule())
-	col.add_child(CardScript.label("Se va de la hacienda y no vuelve.", 14, CardScript.BAD, false))
-	col.add_child(CardScript.label("Su equipo regresa a la alforja.", 12, CardScript.MUTED, false))
-	dlg.ok_button_text = "Despedir"
-	dlg.cancel_button_text = "Cancelar"
+	col.add_child(CardScript.label(tr("Se va de la hacienda y no vuelve."), 14, CardScript.BAD, false))
+	col.add_child(CardScript.label(tr("Su equipo regresa a la alforja."), 12, CardScript.MUTED, false))
+	dlg.ok_button_text = tr("Despedir")
+	dlg.cancel_button_text = tr("Cancelar")
 	dlg.confirmed.connect(func():
 		if is_same(_selected, h):
 			_selected = {}
@@ -1659,10 +1660,10 @@ func _confirm_dismiss(h: Dictionary) -> void:
 
 func _on_start_pressed() -> void:
 	if GameState.living_party_count() <= 0:
-		_hub_status.text = "Elige al menos un héroe para la cuadrilla."
+		_hub_status.text = tr("Elige al menos un héroe para la cuadrilla.")
 		return
 	if not GameState.party_refusals().is_empty():
-		_hub_status.text = "Héroes de mucha resolución no salen a expediciones fáciles: sube la dificultad o cambia la cuadrilla."
+		_hub_status.text = tr("Héroes de mucha resolución no salen a expediciones fáciles: sube la dificultad o cambia la cuadrilla.")
 		return
 	# Covered for exploring every room: nothing to ask.
 	if GameState.missing_provisions("", "full").is_empty():
@@ -1675,18 +1676,18 @@ func _on_start_pressed() -> void:
 ## recommended kits (a run straight to the boss, or exploring every room) against the
 ## alforja, and offer to buy what either one lacks at the Pulpería.
 func _confirm_provisions() -> void:
-	var made: Array = _card_dialog("Provisiones", 480.0, true)
+	var made: Array = _card_dialog(tr("Provisiones"), 480.0, true)
 	var dlg: ConfirmationDialog = made[0]
 	var col: VBoxContainer = made[1]
-	col.add_child(CardScript.label("Provisiones recomendadas para esta expedición:", 14, CardScript.TEXT, false))
+	col.add_child(CardScript.label(tr("Provisiones recomendadas para esta expedición:"), 14, CardScript.TEXT, false))
 	var totals: Dictionary = {}
 	for kit in ["short", "full"]:
 		var missing: Array = GameState.missing_provisions("", kit)
 		var total: int = 0
 		col.add_child(CardScript.rule())
-		col.add_child(CardScript.section("Vuelta corta (directo al jefe)" if kit == "short" else "Explorar todo"))
+		col.add_child(CardScript.section(tr("Vuelta corta (directo al jefe)") if kit == "short" else tr("Explorar todo")))
 		if missing.is_empty():
-			col.add_child(CardScript.label("Ya está completa.", 13, CardScript.GOOD, false))
+			col.add_child(CardScript.label(tr("Ya está completa."), 13, CardScript.GOOD, false))
 		for m in missing:
 			var row := HBoxContainer.new()
 			row.add_theme_constant_override("separation", 10)
@@ -1704,12 +1705,12 @@ func _confirm_provisions() -> void:
 			total += int(m["price"])
 		totals[kit] = total
 	if HintCardScript.inline(col, "provisions", 456.0) == null:  # P7-02
-		col.add_child(CardScript.label("Sin comida, la cuadrilla pasa hambre; sin candelas, camina a oscuras.", 12, CardScript.HINT, true, 456.0))
-	dlg.ok_button_text = "Salir así"
-	dlg.cancel_button_text = "Volver"
+		col.add_child(CardScript.label(tr("Sin comida, la cuadrilla pasa hambre; sin candelas, camina a oscuras."), 12, CardScript.HINT, true, 456.0))
+	dlg.ok_button_text = tr("Salir así")
+	dlg.cancel_button_text = tr("Volver")
 	if int(totals["short"]) > 0:
-		dlg.add_button("Vuelta corta (%d ₡)" % int(totals["short"]), true, "short")
-	dlg.add_button("Explorar todo (%d ₡)" % int(totals["full"]), true, "full")
+		dlg.add_button(tr("Vuelta corta (%d ₡)") % int(totals["short"]), true, "short")
+	dlg.add_button(tr("Explorar todo (%d ₡)") % int(totals["full"]), true, "full")
 	dlg.confirmed.connect(func(): start_mission_requested.emit())
 	dlg.custom_action.connect(func(action: StringName):
 		dlg.hide()
@@ -1727,23 +1728,23 @@ func _on_quit_pressed() -> void:
 
 ## Esc in the town (or the "Menú" button): Ajustes / Volver al título / Salir del juego.
 func show_pause_card() -> AcceptDialog:
-	var made: Array = _card_dialog("Menú", 300.0)
+	var made: Array = _card_dialog(tr("Menú"), 300.0)
 	var dlg: AcceptDialog = made[0]
 	var col: VBoxContainer = made[1]
 	dlg.name = "PauseCard"
-	dlg.ok_button_text = "Seguir jugando"
-	col.add_child(CardScript.label("La partida se guarda sola.", 13, CardScript.MUTED, true, 300.0))
+	dlg.ok_button_text = tr("Seguir jugando")
+	col.add_child(CardScript.label(tr("La partida se guarda sola."), 13, CardScript.MUTED, true, 300.0))
 	var entries: Array = [
-		["Settings", "Ajustes", "Ajustes\nSonido, pantalla, tamaño del texto, velocidad de combate y consejos.", func():
+		["Settings", tr("Ajustes"), tr("Ajustes\nSonido, pantalla, tamaño del texto, velocidad de combate y consejos."), func():
 			dlg.hide()
 			_show_settings_card.call_deferred()],
-		["Title", "Volver al título", "Volver al título\nGuarda la partida y vuelve a la pantalla de inicio.", func():
+		["Title", tr("Volver al título"), tr("Volver al título\nGuarda la partida y vuelve a la pantalla de inicio."), func():
 			dlg.hide()
 			SaveService.save_game()
 			title_requested.emit.call_deferred()],
 	]
 	if not OS.has_feature("web"):
-		entries.append(["Quit", "Salir del juego", "Salir del juego\nGuarda la partida y cierra el juego.", func():
+		entries.append(["Quit", tr("Salir del juego"), tr("Salir del juego\nGuarda la partida y cierra el juego."), func():
 			SaveService.save_game()
 			get_tree().quit()])
 	for e in entries:
@@ -1760,8 +1761,8 @@ func show_pause_card() -> AcceptDialog:
 
 
 func _show_settings_card() -> void:
-	var made: Array = _card_dialog("Ajustes", 420.0)
-	made[0].ok_button_text = "Listo"
+	var made: Array = _card_dialog(tr("Ajustes"), 420.0)
+	made[0].ok_button_text = tr("Listo")
 	SettingsCardScript.build_settings(made[1])
 	add_child(made[0])
 	_popup_card(made[0])
@@ -1892,7 +1893,7 @@ func _refresh_town() -> void:
 			closed = closed or TownEventsScript.is_closed(ev, str(c))
 		var notes: PackedStringArray = PackedStringArray()
 		if closed:
-			notes.append("Cerrada esta semana")
+			notes.append(tr("Cerrada esta semana"))
 		var note_by: Dictionary = row.get("note_by", {})
 		for c in note_by:
 			if TownEventsScript.is_closed(ev, str(c)):
@@ -1955,7 +1956,7 @@ func _refresh_who() -> void:
 	var head: Control = HeroCardScript.header(_selected, 44.0)
 	head.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_who.add_child(head)
-	_who.add_child(CardScript.label("Clic en otro héroe a la derecha para cambiar.", 12, CardScript.HINT, false))
+	_who.add_child(CardScript.label(tr("Clic en otro héroe a la derecha para cambiar."), 12, CardScript.HINT, false))
 	_who.get_child(1).size_flags_vertical = Control.SIZE_SHRINK_CENTER
 
 
@@ -1987,23 +1988,23 @@ func _refresh_gear_ranks() -> void:
 		var worn: bool = str(h.get("equipment", {}).get(kind, "")) != ""
 		var row := HBoxContainer.new()
 		row.add_theme_constant_override("separation", 10)
-		var text: String = "%s de %s: rango %d %s — %s" % ["Arma" if kind == "weapon" else "Armadura", h.get("name", "?"), r,
+		var text: String = tr("%s de %s: rango %d %s — %s") % [tr("Arma") if kind == "weapon" else tr("Armadura"), h.get("name", "?"), r,
 			"●".repeat(r) + "○".repeat(top - r), GearRanksScript.bonus_text(kind, r)]
 		if not worn and r > 1:
-			text += " (cuenta cuando lleve %s)" % ("un arma" if kind == "weapon" else "una armadura")
+			text += tr(" (cuenta cuando lleve %s)") % (tr("un arma") if kind == "weapon" else tr("una armadura"))
 		var l := CardScript.label(text, 13, CardScript.TEXT, true, 0.0)
 		l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		row.add_child(l)
 		var b := Button.new()
 		var why: String = GameState.gear_rank_block_reason(h, kind)
 		if r >= top:
-			b.text = "Rango máximo"
+			b.text = tr("Rango máximo")
 			b.disabled = true
 		else:
 			var frag: int = GearRanksScript.fragmentos_for(r + 1)
-			b.text = "%s — %d ₡%s" % ["Afilar" if kind == "weapon" else "Reforzar", GameState.gear_rank_cost(h, kind), (" + %d Frag." % frag) if frag > 0 else ""]
+			b.text = "%s — %d ₡%s" % [tr("Afilar") if kind == "weapon" else tr("Reforzar"), GameState.gear_rank_cost(h, kind), (tr(" + %d Frag.") % frag) if frag > 0 else ""]
 			b.disabled = why != ""
-			b.tooltip_text = "Rango %d: %s%s" % [r + 1, GearRanksScript.bonus_text(kind, r + 1), ("\n" + why) if why != "" else ""]
+			b.tooltip_text = tr("Rango %d: %s%s") % [r + 1, GearRanksScript.bonus_text(kind, r + 1), ("\n" + why) if why != "" else ""]
 			b.pressed.connect(func(): _act("upgrade", func(): return GameState.buy_gear_rank(h, kind)))
 		row.add_child(b)
 		_gear_box.add_child(row)
@@ -2031,7 +2032,7 @@ func _refresh_equip_fold() -> void:
 	if _equip_bar == null:
 		_equip_bar = Button.new()
 		_equip_bar.alignment = HORIZONTAL_ALIGNMENT_LEFT
-		_equip_bar.tooltip_text = "Equipo del héroe\nClic aquí o en un héroe a la derecha para abrirlo; clic en el mismo héroe para cerrarlo."
+		_equip_bar.tooltip_text = tr("Equipo del héroe\nClic aquí o en un héroe a la derecha para abrirlo; clic en el mismo héroe para cerrarlo.")
 		_equip_bar.pressed.connect(func():
 			_equip_open = not _equip_open
 			_refresh_who()
@@ -2041,7 +2042,7 @@ func _refresh_equip_fold() -> void:
 		page.move_child(_equip_bar, 0)
 		_move_equip_to(_open_building if _open_building in EQUIP_PAGES else "taller")
 	var who: String = str(_selected.get("name", "—"))
-	_equip_bar.text = ("▾ Equipo de %s  ✕" % who) if _equip_open else ("▸ Equipo de %s (clic en un héroe para ponerle o quitarle equipo)" % who)
+	_equip_bar.text = (tr("▾ Equipo de %s  ✕") % who) if _equip_open else (tr("▸ Equipo de %s (clic en un héroe para ponerle o quitarle equipo)") % who)
 	_equip_title.visible = _equip_open
 	_equip_row.visible = _equip_open
 	_refresh_gear_ranks()
@@ -2054,25 +2055,25 @@ func _refresh_equip_fold() -> void:
 func _show_dev_menu() -> void:
 	if not OS.is_debug_build():
 		return
-	var made: Array = _card_dialog("Menú de desarrollo", 480.0)
+	var made: Array = _card_dialog(tr("Menú de desarrollo"), 480.0)
 	var dlg: AcceptDialog = made[0]
 	var col: VBoxContainer = made[1]
-	dlg.ok_button_text = "Cerrar"
+	dlg.ok_button_text = tr("Cerrar")
 	var reopen := func():
 		dlg.hide()
 		_show_dev_menu.call_deferred()
 	var money := CheckBox.new()
-	money.text = "Plata infinita (%d ₡ siempre)" % GameState.DEV_MONEY
+	money.text = tr("Plata infinita (%d ₡ siempre)") % GameState.DEV_MONEY
 	money.button_pressed = GameState.dev_infinite_money
 	money.toggled.connect(func(on: bool):
 		GameState.dev_set_infinite_money(on)
-		_say("Plata infinita %s." % ("activada" if on else "desactivada"))
+		_say(tr("Plata infinita %s.") % (tr("activada") if on else tr("desactivada")))
 	)
 	col.add_child(money)
 	var cash_row := HBoxContainer.new()
 	cash_row.add_theme_constant_override("separation", 10)
 	var cash_lbl := Label.new()
-	cash_lbl.text = "Colones en la bolsa:"
+	cash_lbl.text = tr("Colones en la bolsa:")
 	cash_lbl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	cash_row.add_child(cash_lbl)
 	var cash := SpinBox.new()
@@ -2084,21 +2085,21 @@ func _show_dev_menu() -> void:
 	cash.custom_minimum_size = Vector2(150, 0)
 	cash_row.add_child(cash)
 	var set_cash := Button.new()
-	set_cash.text = "Poner"
-	set_cash.tooltip_text = "Deja exactamente esa cantidad de colones (apaga la plata infinita)."
+	set_cash.text = tr("Poner")
+	set_cash.tooltip_text = tr("Deja exactamente esa cantidad de colones (apaga la plata infinita).")
 	set_cash.pressed.connect(func():
 		cash.apply()
 		GameState.dev_set_colones(int(cash.value))
 		SaveService.save_game()
-		_say("Ahora hay %d ₡ en la bolsa." % GameState.colones)
+		_say(tr("Ahora hay %d ₡ en la bolsa.") % GameState.colones)
 		_refresh()
 		reopen.call()
 	)
 	cash_row.add_child(set_cash)
 	col.add_child(cash_row)
 	var week := Button.new()
-	week.text = "Pasar a la semana %d ya (sin expedición)" % (GameState.week + 1)
-	week.tooltip_text = "Todo lo de un cambio de semana: descanso en la hacienda, fin de la Iglesia/Cantina y la Clínica, candidatos nuevos y el evento del pueblo."
+	week.text = tr("Pasar a la semana %d ya (sin expedición)") % (GameState.week + 1)
+	week.tooltip_text = tr("Todo lo de un cambio de semana: descanso en la hacienda, fin de la Iglesia/Cantina y la Clínica, candidatos nuevos y el evento del pueblo.")
 	week.pressed.connect(func():
 		GameState.dev_skip_week()
 		SaveService.save_game()
@@ -2111,7 +2112,7 @@ func _show_dev_menu() -> void:
 	)
 	col.add_child(week)
 	col.add_child(CardScript.rule())
-	col.add_child(CardScript.section("Resolución"))
+	col.add_child(CardScript.section(tr("Resolución")))
 	# The hero list scrolls (up to 30 beds), so the dialog never runs off the screen.
 	var hero_scroll := ScrollContainer.new()
 	hero_scroll.name = "DevHeroes"
@@ -2129,7 +2130,7 @@ func _show_dev_menu() -> void:
 		head.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		row.add_child(head)
 		var up := Button.new()
-		up.text = "+1 Resolución"
+		up.text = tr("+1 Resolución")
 		up.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 		up.disabled = int(h.get("resolve_level", 0)) >= ResolveSystemScript.MAX_LEVEL
 		up.pressed.connect(func():
@@ -2140,8 +2141,8 @@ func _show_dev_menu() -> void:
 		hero_col.add_child(row)
 	col.add_child(CardScript.rule())
 	var wipe := Button.new()
-	wipe.text = "Reiniciar el juego desde cero…"
-	wipe.tooltip_text = "Borra la partida guardada y empieza como la primera vez: semana 1, los cuatro héroes iniciales, la alforja y la plata de inicio."
+	wipe.text = tr("Reiniciar el juego desde cero…")
+	wipe.tooltip_text = tr("Borra la partida guardada y empieza como la primera vez: semana 1, los cuatro héroes iniciales, la alforja y la plata de inicio.")
 	wipe.add_theme_color_override("font_color", Color(1.0, 0.55, 0.45))
 	wipe.pressed.connect(func():
 		dlg.hide()
@@ -2154,12 +2155,12 @@ func _show_dev_menu() -> void:
 
 ## Asks before wiping the campaign; then the save is deleted and the town reloads fresh.
 func _confirm_dev_reset() -> void:
-	var made: Array = _card_dialog("¿Reiniciar todo?", 420.0)
+	var made: Array = _card_dialog(tr("¿Reiniciar todo?"), 420.0)
 	var dlg: AcceptDialog = made[0]
 	var col: VBoxContainer = made[1]
-	col.add_child(CardScript.label("Se borra la partida guardada (y su respaldo) y el juego empieza como la primera vez. No se puede deshacer.", 14, CardScript.TEXT, true))
-	dlg.ok_button_text = "Reiniciar"
-	dlg.add_cancel_button("Cancelar")
+	col.add_child(CardScript.label(tr("Se borra la partida guardada (y su respaldo) y el juego empieza como la primera vez. No se puede deshacer."), 14, CardScript.TEXT, true))
+	dlg.ok_button_text = tr("Reiniciar")
+	dlg.add_cancel_button(tr("Cancelar"))
 	dlg.confirmed.connect(dev_reset_game)
 	add_child(dlg)
 	_popup_card(dlg)
@@ -2217,15 +2218,15 @@ func _refresh_journal_button() -> void:
 	if _journal_btn == null:
 		return
 	var unread: int = GameState.journal_unread_count()
-	_journal_btn.text = "Diario" + ((" (%d nuevo%s)" % [unread, "" if unread == 1 else "s"]) if unread > 0 else "")
+	_journal_btn.text = tr("Diario") + ((tr(" (%d nuevo%s)") % [unread, "" if unread == 1 else "s"]) if unread > 0 else "")
 	_journal_btn.add_theme_color_override("font_color", CardScript.GOLD if unread > 0 else CardScript.TEXT)
-	_journal_btn.tooltip_text = "Diario del abuelo\n%s" % str(GameState.current_chapter().get("title", ""))
+	_journal_btn.tooltip_text = tr("Diario del abuelo\n%s") % str(GameState.current_chapter().get("title", ""))
 
 
 ## The chapter, then the letter and one memory per boss beaten; the rest stay as "???".
 ## Opening it marks every found entry as read.
 func _show_journal() -> void:
-	var made: Array = _card_dialog("Diario del abuelo", 620.0)
+	var made: Array = _card_dialog(tr("Diario del abuelo"), 620.0)
 	var dlg: AcceptDialog = made[0]
 	var col: VBoxContainer = made[1]
 	var ch: Dictionary = GameState.current_chapter()
@@ -2250,7 +2251,7 @@ func _show_journal() -> void:
 		head.add_theme_constant_override("separation", 8)
 		head.add_child(CardScript.title_label(str(e.get("title", "")), 16, 0.0))
 		if not bool(e["read"]):
-			head.add_child(CardScript.chip("NUEVO", CardScript.GOOD))
+			head.add_child(CardScript.chip(tr("NUEVO"), CardScript.GOOD))
 		col.add_child(head)
 		col.add_child(CardScript.label(str(e.get("date", "")), 12, CardScript.HINT, true, 600.0))
 		col.add_child(CardScript.label(str(e.get("text", "")), 14, CardScript.TEXT, true, 600.0))
@@ -2258,7 +2259,7 @@ func _show_journal() -> void:
 	var portal: Dictionary = StoryScript.portal()
 	if not portal.is_empty():
 		col.add_child(CardScript.rule())
-		col.add_child(CardScript.section(str(portal.get("key_name", "Llave del Portón"))))
+		col.add_child(CardScript.section(str(portal.get("key_name", tr("Llave del Portón")))))
 		for c in GameState.portal_components():
 			if bool(c["found"]):
 				col.add_child(CardScript.label("✔ %s — %s" % [c.get("name", ""), c.get("text", "")], 14, CardScript.GOOD, true, 600.0))
@@ -2267,7 +2268,7 @@ func _show_journal() -> void:
 		if GameState.final_arc_open():
 			col.add_child(CardScript.label(str(portal.get("ready_text", "")), 15, CardScript.GOLD, true, 600.0))
 		elif GameState.portal_key_complete():
-			col.add_child(CardScript.label("La llave está completa. Falta vencer a %d jefes de región (van %d)." % [
+			col.add_child(CardScript.label(tr("La llave está completa. Falta vencer a %d jefes de región (van %d).") % [
 				int(portal.get("clears_needed", 0)), RegionProgressScript.cleared_count(GameState.regions_cleared)], 14, CardScript.HINT, true, 600.0))
 	var muts: Array = []
 	for r in RegionProgressScript.entries():
@@ -2276,7 +2277,7 @@ func _show_journal() -> void:
 			muts.append("%s: %s" % [m.get("name", ""), m.get("text", "")])
 	if not muts.is_empty():
 		col.add_child(CardScript.rule())
-		col.add_child(CardScript.section("Mutaciones en las regiones ya limpiadas"))
+		col.add_child(CardScript.section(tr("Mutaciones en las regiones ya limpiadas")))
 		col.add_child(CardScript.bullet_list(muts))
 	outer.custom_minimum_size.x = 640.0
 	GameState.mark_journal_read()
@@ -2292,11 +2293,11 @@ func _component_hint(c: Dictionary) -> String:
 	for rid in c.get("regions", []):
 		who.append("%s (%s)" % [_lower_article(GameState.region_boss_name(str(rid))), GameState.region_name(str(rid))])
 	var diff: String = str(ResolveSystemScript.difficulty(str(c.get("min_difficulty", ""))).get("name", ""))
-	return "la tiene %s; sale al vencer a ese jefe en %s o más difícil." % [" o ".join(who), diff]
+	return tr("la tiene %s; sale al vencer a ese jefe en %s o más difícil.") % [tr(" o ").join(who), diff]
 
 
 func _journal_hint(region_id: String) -> String:
-	return "una libreta que guarda %s (%s)" % [_lower_article(GameState.region_boss_name(region_id)), GameState.region_name(region_id)]
+	return tr("una libreta que guarda %s (%s)") % [_lower_article(GameState.region_boss_name(region_id)), GameState.region_name(region_id)]
 
 
 ## "El Herrero del Cráter" -> "el Herrero del Cráter", for the middle of a sentence.
@@ -2312,7 +2313,7 @@ func _refresh_event_button() -> void:
 		return
 	var ev: Dictionary = GameState.active_event()
 	_event_btn.disabled = ev.is_empty()
-	_event_btn.text = "Sin novedades esta semana" if ev.is_empty() else "Evento: %s" % ev.get("name", "")
+	_event_btn.text = tr("Sin novedades esta semana") if ev.is_empty() else tr("Evento: %s") % ev.get("name", "")
 	var col := Color(0.6, 0.85, 0.55) if str(ev.get("kind", "")) == "positive" else (Color(0.95, 0.55, 0.5) if str(ev.get("kind", "")) == "negative" else Color(0.95, 0.82, 0.55))
 	_event_btn.add_theme_color_override("font_color", col)
 	_event_btn.tooltip_text = "" if ev.is_empty() else "\n".join(TownEventsScript.effect_lines(ev))
@@ -2331,7 +2332,7 @@ func _show_event_card() -> void:
 	var dlg: AcceptDialog = made[0]
 	var col: VBoxContainer = made[1]
 	dlg.set_meta("event_id", str(ev.get("id", "")))
-	dlg.ok_button_text = "Entendido"
+	dlg.ok_button_text = tr("Entendido")
 	col.add_theme_constant_override("separation", 10)
 	var hue: Color = {"positive": Color(0.45, 0.72, 0.4), "negative": Color(0.82, 0.38, 0.32)}.get(str(ev.get("kind", "")), Color(0.78, 0.64, 0.3))
 	var title := CardScript.title_label(str(ev.get("name", "")), 24, W)
@@ -2362,12 +2363,12 @@ func _show_event_card() -> void:
 	var back: Array = GameState.resurrect_candidates()
 	if not back.is_empty():
 		col.add_child(CardScript.rule())
-		col.add_child(CardScript.section("Traer de vuelta a uno"))
+		col.add_child(CardScript.section(tr("Traer de vuelta a uno")))
 	for h in back:
 		var b = CardButtonScript.new()
-		b.text = "Traer de vuelta a %s — %s, Resolución %d" % [h.get("name", "?"), h.get("class_name", ""), int(h.get("resolve_level", 0))]
+		b.text = tr("Traer de vuelta a %s — %s, Resolución %d") % [h.get("name", "?"), h.get("class_name", ""), int(h.get("resolve_level", 0))]
 		b.tooltip_text = b.text
-		b.card = HeroCardScript.build.bind(h, "Vuelve con su resolución, pero sin equipo.")
+		b.card = HeroCardScript.build.bind(h, tr("Vuelve con su resolución, pero sin equipo."))
 		b.pressed.connect(func():
 			dlg.hide()
 			_act("virtud", func(): return GameState.resurrect(int(h.get("uid", 0))))

@@ -19,7 +19,7 @@ func _init() -> void:
 	CardScript.set_font_size(self, 17)
 	custom_minimum_size = Vector2(34, 34)
 	size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	tooltip_text = "Glosario (F1)\nLas reglas, los estados, los elementos, la Luz y los edificios, explicados."
+	tooltip_text = tr("Glosario (F1)\nLas reglas, los estados, los elementos, la Luz y los edificios, explicados.")
 	pressed.connect(open)
 
 

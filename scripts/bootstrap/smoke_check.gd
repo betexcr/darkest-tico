@@ -6,6 +6,7 @@ extends Node
 ## It checks that every data file the game reads at runtime is in the pack and parses, that
 ## the title screen comes up, that the town opens and that an expedition plays to its end. Prints
 ## "SMOKE ok …" or "SMOKE FAIL …" lines and quits with 0 or 1.
+## Console-only English: left out of the translation lint.  # notr-file
 
 ## Scripts and the constants that name the non-resource files they read (the export's
 ## include_filter must cover each one), so this list follows the code.

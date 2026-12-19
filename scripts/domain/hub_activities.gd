@@ -116,4 +116,4 @@ static func roll_amount(side: Dictionary) -> int:
 
 ## "Meditación — 1000 ₡, -25–40 estrés" line for buttons and tooltips.
 static func summary(act: Dictionary, price: int, relief: Array) -> String:
-	return "%s — %s, -%d–%d estrés" % [act.get("name", "?"), "gratis" if price == 0 else "%d ₡" % price, int(relief[0]), int(relief[1])]
+	return I18n.t("%s — %s, -%d–%d estrés") % [act.get("name", "?"), I18n.t("gratis") if price == 0 else "%d ₡" % price, int(relief[0]), int(relief[1])]

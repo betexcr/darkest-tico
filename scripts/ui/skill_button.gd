@@ -11,7 +11,7 @@ const FormationScript := preload("res://scripts/domain/formation.gd")
 const CampingSystemScript := preload("res://scripts/domain/camping_system.gd")
 const SIZE := Vector2(52, 52)
 ## How an effects line starts (see `body_for`).
-const EFFECT_PREFIXES := ["Ataque:", "Cura ", "Alivia ", "Objetivo:", "Desde posición"]
+const EFFECT_PREFIXES := ["Ataque:", "Cura ", "Alivia ", "Objetivo:", "Desde posición"]  # i18n
 
 var title: String = ""
 var body: String = ""
@@ -89,16 +89,16 @@ func _add_pips(rank: int, max_rank: int) -> void:
 static func body_for(sk: Dictionary) -> String:
 	var parts: PackedStringArray = PackedStringArray()
 	if str(sk.get("kind", "")) == "attack":
-		parts.append("Ataque: %d–%d de daño" % [int(sk.get("damage_min", 0)), int(sk.get("damage_max", 0))])
+		parts.append(I18n.t("Ataque: %d–%d de daño") % [int(sk.get("damage_min", 0)), int(sk.get("damage_max", 0))])
 		if int(sk.get("skill_accuracy", 0)) > 0:
-			parts.append("Precisión +%d" % int(sk["skill_accuracy"]))
+			parts.append(I18n.t("Precisión +%d") % int(sk["skill_accuracy"]))
 		if int(sk.get("skill_crit", 0)) > 0:
-			parts.append("Crítico +%d%%" % int(sk["skill_crit"]))
+			parts.append(I18n.t("Crítico +%d%%") % int(sk["skill_crit"]))
 	if sk.has("heal_min"):
-		parts.append("Cura %d–%d PV" % [int(sk.get("heal_min", 0)), int(sk.get("heal_max", 0))])
+		parts.append(I18n.t("Cura %d–%d PV") % [int(sk.get("heal_min", 0)), int(sk.get("heal_max", 0))])
 	var rel: int = int(sk.get("stress_relief", sk.get("self_stress_relief", 0)))
 	if rel > 0:
-		parts.append("Alivia %d de estrés" % rel)
+		parts.append(I18n.t("Alivia %d de estrés") % rel)
 	for key in ["applies", "self_applies"]:
 		for ap in SkillRanksScript.as_list(sk.get(key, null)):
 			var nm: String = StatusEffectsScript.display_name(str(ap.get("status", "")))
@@ -108,57 +108,57 @@ static func body_for(sk: Dictionary) -> String:
 			if ap.get("mods") is Dictionary:
 				for m in ap["mods"]:
 					if ap["mods"][m] is float or ap["mods"][m] is int:
-						parts.append("%s: %+d %s" % [nm, int(ap["mods"][m]), SkillRanksScript.MOD_NAMES.get(str(m), str(m))])
-	var who: String = {"self": "a sí mismo", "ally": "al aliado elegido", "party": "a toda la cuadrilla",
-		"enemies": "todos los enemigos a su alcance"}.get(str(sk.get("target", "")), "")
+						parts.append("%s: %+d %s" % [nm, int(ap["mods"][m]), I18n.t(str(SkillRanksScript.MOD_NAMES.get(str(m), str(m))))])
+	var who: String = {"self": I18n.t("a sí mismo"), "ally": I18n.t("al aliado elegido"), "party": I18n.t("a toda la cuadrilla"),
+		"enemies": I18n.t("todos los enemigos a su alcance")}.get(str(sk.get("target", "")), "")
 	if who != "":
-		parts.append("Objetivo: " + who)
+		parts.append(I18n.t("Objetivo: %s") % [who])
 	# Forced moves (P1-03b).
 	var mt: int = int(sk.get("move_target", 0))
 	if mt < 0:
-		parts.append("Lo jala %d posición%s hacia adelante" % [-mt, "" if mt == -1 else "es"])
+		parts.append(I18n.t("Lo jala %d posición%s hacia adelante") % [-mt, "" if mt == -1 else "es"])
 	elif mt > 0:
-		parts.append("Lo empuja %d posición%s hacia atrás" % [mt, "" if mt == 1 else "es"])
+		parts.append(I18n.t("Lo empuja %d posición%s hacia atrás") % [mt, "" if mt == 1 else "es"])
 	if bool(sk.get("shuffle_target", false)):
-		parts.append("Lo revuelve a otra posición")
+		parts.append(I18n.t("Lo revuelve a otra posición"))
 	# P6-04 hero engine (doc 03 nos. 11-16).
 	var sm: int = int(sk.get("self_move", 0))
 	if sm != 0:
-		parts.append("%s %d posición%s" % ["Avanza" if sm < 0 else "Retrocede", absi(sm), "" if absi(sm) == 1 else "es"])
+		parts.append(I18n.t("%s %d posición%s") % [I18n.t("Avanza") if sm < 0 else I18n.t("Retrocede"), absi(sm), "" if absi(sm) == 1 else "es"])
 	var am = sk.get("after_move", null)
 	if am is Dictionary:
 		var bits: PackedStringArray = PackedStringArray()
 		for k in am:
-			bits.append("%+d %s" % [int(am[k]), SkillRanksScript.MOD_NAMES.get(str(k), str(k))])
-		parts.append("Si se movió: " + ", ".join(bits))
+			bits.append("%+d %s" % [int(am[k]), I18n.t(str(SkillRanksScript.MOD_NAMES.get(str(k), str(k))))])
+		parts.append(I18n.t("Si se movió: %s") % [", ".join(bits)])
 	if int(sk.get("pierce_pct", 0)) > 0:
-		parts.append("Ignora %d%% de protección" % int(sk["pierce_pct"]))
+		parts.append(I18n.t("Ignora %d%% de protección") % int(sk["pierce_pct"]))
 	if int(sk.get("vs_large_pct", 0)) > 0:
-		parts.append("+%d%% de daño a enemigos grandes" % int(sk["vs_large_pct"]))
+		parts.append(I18n.t("+%d%% de daño a enemigos grandes") % int(sk["vs_large_pct"]))
 	var ok = sk.get("on_kill", null)
 	if ok is Dictionary:
 		var gain: PackedStringArray = PackedStringArray()
 		if ok.has("heal_min"):
-			gain.append("cura %d–%d PV" % [int(ok["heal_min"]), int(ok.get("heal_max", ok["heal_min"]))])
+			gain.append(I18n.t("cura %d–%d PV") % [int(ok["heal_min"]), int(ok.get("heal_max", ok["heal_min"]))])
 		if int(ok.get("stress_relief", 0)) > 0:
-			gain.append("alivia %d de estrés" % int(ok["stress_relief"]))
-		parts.append("%s: %s" % ["Si mata a un fichado" if bool(ok.get("marked_only", false)) else "Si mata", ", ".join(gain)])
+			gain.append(I18n.t("alivia %d de estrés") % int(ok["stress_relief"]))
+		parts.append("%s: %s" % [I18n.t("Si mata a un fichado") if bool(ok.get("marked_only", false)) else I18n.t("Si mata"), ", ".join(gain)])
 	if int(sk.get("trinket_boost_pct", 0)) > 0:
-		parts.append("Potencia los accesorios un %d%% (%d turnos)" % [int(sk["trinket_boost_pct"]), int(sk.get("turns", 2))])
+		parts.append(I18n.t("Potencia los accesorios un %d%% (%d turnos)") % [int(sk["trinket_boost_pct"]), int(sk.get("turns", 2))])
 	var eb = sk.get("expedition_buff", null)
 	if eb is Dictionary:
-		parts.append("Por %d pelea%s: %s" % [int(eb.get("fights", 1)), "" if int(eb.get("fights", 1)) == 1 else "s",
+		parts.append(I18n.t("Por %d pelea%s: %s") % [int(eb.get("fights", 1)), "" if int(eb.get("fights", 1)) == 1 else "s",
 			CampingSystemScript.mods_text(eb.get("mods", {}))])
 	# P6-03: more damage against one enemy family.
 	var vf = sk.get("vs_family", null)
 	if vf is Dictionary:
 		for f in vf:
-			parts.append("+%d%% de daño a: %s" % [int(vf[f]), GameState.family_name(str(f)).to_lower()])
+			parts.append(I18n.t("+%d%% de daño a: %s") % [int(vf[f]), GameState.family_name(str(f)).to_lower()])
 	# Battlefield positions (P1-03a): where it is used from and which enemy positions it reaches.
 	if sk.has("use_ranks"):
-		var where: String = "Desde posición %s" % FormationScript.ranks_text(FormationScript.use_ranks(sk))
+		var where: String = I18n.t("Desde posición %s") % FormationScript.ranks_text(FormationScript.use_ranks(sk))
 		if sk.has("target_ranks"):
-			where += ", alcanza %s" % FormationScript.ranks_text(FormationScript.target_ranks(sk))
+			where += I18n.t(", alcanza %s") % FormationScript.ranks_text(FormationScript.target_ranks(sk))
 		parts.append(where)
 	var desc: String = str(sk.get("description", ""))
 	return "%s\n%s" % [desc, " · ".join(parts)] if desc != "" else " · ".join(parts)
@@ -170,6 +170,6 @@ func _make_custom_tooltip(_for_text: String) -> Object:
 	var lines: Array = Array(body.split("\n", false))
 	var bullets: Array = []
 	var last: String = str(lines[-1]) if not lines.is_empty() else ""
-	if lines.size() > 1 or last.contains(" · ") or EFFECT_PREFIXES.any(func(p): return last.begins_with(p)):
+	if lines.size() > 1 or last.contains(" · ") or EFFECT_PREFIXES.any(func(p): return last.begins_with(I18n.t(p))):
 		bullets = Array(str(lines.pop_back()).split(" · ", false))
 	return TooltipCardScript.text_card(title, lines, bullets)

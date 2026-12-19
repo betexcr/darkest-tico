@@ -17,7 +17,7 @@ const CREDITS_PATH := "res://assets/audio/CREDITS.md"
 static func card_dialog(title: String, width: float = 420.0) -> Array:
 	var dlg := AcceptDialog.new()
 	dlg.title = title
-	dlg.ok_button_text = "Listo"
+	dlg.ok_button_text = I18n.t("Listo")
 	var col := VBoxContainer.new()
 	col.custom_minimum_size = Vector2(width, 0)
 	col.add_theme_constant_override("separation", 8)
@@ -41,51 +41,55 @@ static func popup(dlg: AcceptDialog) -> void:
 
 ## Fills `col` with every setting. Each control is named (tests find them by name).
 static func build_settings(col: VBoxContainer) -> void:
-	col.add_child(CardScript.section("Sonido"))
+	col.add_child(CardScript.section(I18n.t("Sonido")))
 	var vol := VBoxContainer.new()
 	vol.name = "Sound"
 	VolumeButtonScript.add_volume_controls(vol)
 	col.add_child(vol)
 	col.add_child(CardScript.rule())
 
-	col.add_child(CardScript.section("Pantalla"))
-	col.add_child(_check("Fullscreen", "Pantalla completa", "fullscreen",
-		"Pantalla completa\nEl juego ocupa toda la pantalla; si no, va en una ventana."))
-	col.add_child(_choice("TextScale", "Tamaño del texto", "text_scale", Settings.TEXT_SCALES,
-		"Tamaño del texto\nLetra más grande o más pequeña en los menús y las tarjetas. Lo que ya está abierto cambia al volver a abrirlo."))
+	col.add_child(CardScript.section(I18n.t("Pantalla")))
+	col.add_child(_check("Fullscreen",  # notr (node name)
+		I18n.t("Pantalla completa"), "fullscreen",
+		I18n.t("Pantalla completa\nEl juego ocupa toda la pantalla; si no, va en una ventana.")))
+	col.add_child(_choice("TextScale", I18n.t("Tamaño del texto"), "text_scale", Settings.TEXT_SCALES,
+		I18n.t("Tamaño del texto\nLetra más grande o más pequeña en los menús y las tarjetas. Lo que ya está abierto cambia al volver a abrirlo.")))
+	# P7-05a: the language. Spanish is the game's own; a language shows up here once its
+	# catalog is in locale/ and registered in project.godot.
+	col.add_child(_language_choice())
 	col.add_child(CardScript.rule())
 
-	col.add_child(CardScript.section("Combate"))
-	col.add_child(_choice("CombatSpeed", "Velocidad", "combat_speed", Settings.COMBAT_SPEEDS,
-		"Velocidad de combate\nQué tan rápido van los golpes, las pausas y las animaciones de las peleas."))
-	col.add_child(_check("ScreenShake", "Sacudir al recibir golpes", "screen_shake",
-		"Sacudida\nEl personaje golpeado tiembla. Apáguelo si le marea."))
+	col.add_child(CardScript.section(I18n.t("Combate")))
+	col.add_child(_choice("CombatSpeed", I18n.t("Velocidad"), "combat_speed", Settings.COMBAT_SPEEDS,
+		I18n.t("Velocidad de combate\nQué tan rápido van los golpes, las pausas y las animaciones de las peleas.")))
+	col.add_child(_check("ScreenShake", I18n.t("Sacudir al recibir golpes"), "screen_shake",
+		I18n.t("Sacudida\nEl personaje golpeado tiembla. Apáguelo si le marea.")))
 	col.add_child(CardScript.rule())
 
-	col.add_child(CardScript.section("Ayuda"))
-	col.add_child(_check("ShowHints", "Mostrar consejos", "show_hints",
-		"Consejos\nTarjetas de ayuda la primera vez que aparece algo nuevo (el pueblo, el mapa, la primera pelea…)."))
+	col.add_child(CardScript.section(I18n.t("Ayuda")))
+	col.add_child(_check("ShowHints", I18n.t("Mostrar consejos"), "show_hints",
+		I18n.t("Consejos\nTarjetas de ayuda la primera vez que aparece algo nuevo (el pueblo, el mapa, la primera pelea…).")))
 	# P7-02: every hint shows again (the seen list is in the campaign save).
 	var reset := Button.new()
 	reset.name = "ResetHints"
-	reset.text = "Reiniciar consejos"
-	reset.tooltip_text = "Reiniciar consejos\nLas tarjetas de ayuda vuelven a salir, una vez cada una, como en la primera semana."
+	reset.text = I18n.t("Reiniciar consejos")
+	reset.tooltip_text = I18n.t("Reiniciar consejos\nLas tarjetas de ayuda vuelven a salir, una vez cada una, como en la primera semana.")
 	reset.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
 	reset.disabled = GameState.hints_seen.is_empty()
 	reset.pressed.connect(func():
 		GameState.reset_hints()
 		SaveService.save_game()
-		reset.text = "Consejos reiniciados"
+		reset.text = I18n.t("Consejos reiniciados")
 		reset.disabled = true)
 	col.add_child(reset)
 
 	# P8-02: the report zip (save, logs, telemetry, version); nothing is sent by itself.
 	col.add_child(CardScript.rule())
-	col.add_child(CardScript.section("Problemas"))
+	col.add_child(CardScript.section(I18n.t("Problemas")))
 	var report := Button.new()
 	report.name = "ReportProblem"
-	report.text = "Reportar problema"
-	report.tooltip_text = "Reportar problema\nGuarda un .zip con la partida, el registro del juego y la versión, para adjuntarlo en la página de reportes. No se envía nada solo."
+	report.text = I18n.t("Reportar problema")
+	report.tooltip_text = I18n.t("Reportar problema\nGuarda un .zip con la partida, el registro del juego y la versión, para adjuntarlo en la página de reportes. No se envía nada solo.")
 	report.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
 	# load(): report_card.gd preloads this script.
 	report.pressed.connect(func(): load("res://scripts/ui/report_card.gd").save_report(col))
@@ -114,9 +118,32 @@ static func _choice(node_name: String, text: String, key: String, choices: Array
 	o.tooltip_text = tip
 	o.custom_minimum_size = Vector2(190, 0)
 	for c in choices:
-		o.add_item(str(c[1]))
+		o.add_item(I18n.t(str(c[1])))
 	o.select(Settings.choice_index(key))
 	o.item_selected.connect(func(i: int): Settings.set_value(key, float(choices[i][0])))
+	row.add_child(o)
+	return row
+
+
+## "Idioma": one entry per language with a catalog, each written in its own language.
+static func _language_choice() -> Control:
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", 10)
+	var l := CardScript.label(I18n.t("Idioma"), 14, CardScript.TEXT, false)
+	l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	l.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	row.add_child(l)
+	var o := OptionButton.new()
+	o.name = "Language"
+	o.custom_minimum_size = Vector2(190, 0)
+	var langs: Array = Settings.available_languages()
+	for lang in langs:
+		o.add_item(str(lang[1]))
+	o.select(Settings.choice_index("language"))
+	o.disabled = langs.size() < 2
+	o.tooltip_text = I18n.t("Idioma\nEl idioma de los textos del juego. Lo que ya está abierto cambia al volver a abrirlo.") \
+		if langs.size() > 1 else I18n.t("Idioma\nPor ahora el juego está solo en español.")
+	o.item_selected.connect(func(i: int): Settings.set_value("language", str(langs[i][0])))
 	row.add_child(o)
 	return row
 
@@ -127,19 +154,19 @@ static func _choice(node_name: String, text: String, key: String, choices: Array
 ## (its table); the rest is written here.
 static func credits_sections() -> Array:
 	var out: Array = []
-	out.append(["Darkest Tico", [
-		"Un roguelike de horror gótico tico: la hacienda del abuelo, los espantos de los cuentos y una deuda que no se paga sola.",
-		"Versión %s" % version(),
+	out.append([I18n.t("Darkest Tico"), [
+		I18n.t("Un roguelike de horror gótico tico: la hacienda del abuelo, los espantos de los cuentos y una deuda que no se paga sola."),
+		I18n.t("Versión %s") % version(),
 	]])
-	out.append(["Arte", [
-		"Ilustraciones, retratos, poses y el pueblo generados en una computadora local con Stable Diffusion 1.5 (modelo DreamShaper 8, de Lykon), ControlNet e IP-Adapter, con las herramientas del proyecto (tools/).",
+	out.append([I18n.t("Arte"), [
+		I18n.t("Ilustraciones, retratos, poses y el pueblo generados en una computadora local con Stable Diffusion 1.5 (modelo DreamShaper 8, de Lykon), ControlNet e IP-Adapter, con las herramientas del proyecto (tools/)."),
 	]])
 	var sounds: Array = sound_credit_lines()
 	if sounds.is_empty():
-		sounds = ["Efectos de sonido de paquetes CC0 (dominio público) de OpenGameArt."]
-	out.append(["Sonido", sounds])
-	out.append(["Motor", ["Godot Engine 4.7 (licencia MIT), godotengine.org."]])
-	out.append(["Herramientas", ["Programado con ayuda de Claude Code (Anthropic)."]])
+		sounds = [I18n.t("Efectos de sonido de paquetes CC0 (dominio público) de OpenGameArt.")]
+	out.append([I18n.t("Sonido"), sounds])
+	out.append([I18n.t("Motor"), [I18n.t("Godot Engine 4.7 (licencia MIT), godotengine.org.")]])
+	out.append([I18n.t("Herramientas"), [I18n.t("Programado con ayuda de Claude Code (Anthropic).")]])
 	return out
 
 
@@ -157,7 +184,7 @@ static func sound_credit_lines() -> Array:
 		var cells: PackedStringArray = t.trim_prefix("|").trim_suffix("|").split("|")
 		if cells.size() < 5:
 			continue
-		out.append("%s — %s (%s, OpenGameArt)" % [cells[1].strip_edges(), cells[2].strip_edges(), cells[4].strip_edges()])
+		out.append(I18n.t("%s — %s (%s, OpenGameArt)") % [cells[1].strip_edges(), cells[2].strip_edges(), cells[4].strip_edges()])
 	return out
 
 

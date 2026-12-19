@@ -39,7 +39,7 @@ static func thresholds() -> Array:
 static func level_name(level: int) -> String:
 	var names: Array = cfg().get("level_names", [])
 	var l: int = clampi(level, 0, MAX_LEVEL)
-	return str(names[l]) if l < names.size() else "Nivel %d" % l
+	return str(names[l]) if l < names.size() else I18n.t("Nivel %d") % l
 
 
 static func xp_for_level(level: int) -> int:
@@ -92,7 +92,7 @@ static func difficulty(id: String) -> Dictionary:
 		if str(d.get("id", "")) == id:
 			return d
 	var all: Array = difficulties()
-	return all[0] if not all.is_empty() else {"id": "aprendiz", "name": "Aprendiz", "level": 1, "min_level": 0, "max_level": 2, "xp": 4}
+	return all[0] if not all.is_empty() else {"id": "aprendiz", "name": I18n.t("Aprendiz"), "level": 1, "min_level": 0, "max_level": 2, "xp": 4}
 
 
 ## The picked difficulty applied to a region (region_level from the region JSON, doc 05 §4).

@@ -212,16 +212,16 @@ static func _status_entries(category: String) -> Array:
 		var good: bool = str(s.get("kind", "")) == "positive"
 		var bullets: Array = []
 		if bool(s.get("stacks", false)):
-			bullets.append("Se acumula: cada aplicación nueva se suma a la anterior.")
+			bullets.append(I18n.t("Se acumula: cada aplicación nueva se suma a la anterior."))
 		if bool(s.get("irresistible", false)):
-			bullets.append("No se puede resistir.")
+			bullets.append(I18n.t("No se puede resistir."))
 		var see: Array = []
 		if str(s.get("resist", "")) == "movimiento":
-			bullets.append("Se resiste con Empujones.")
+			bullets.append(I18n.t("Se resiste con Empujones."))
 			see.append("empujones")
 		out.append({"id": "status_" + str(sid), "category": category, "title": str(s.get("name", sid)),
 			"text": str(s.get("description", "")), "bullets": bullets, "see": see,
-			"chip": "Bueno" if good else "Malo", "chip_color": Color.html(str(s.get("color", "#888888")))})
+			"chip": I18n.t("Bueno") if good else I18n.t("Malo"), "chip_color": Color.html(str(s.get("color", "#888888")))})
 	return out
 
 
@@ -231,9 +231,9 @@ static func _element_entries(category: String) -> Array:
 		return out
 	var texts: Dictionary = data().get("element_text", {})
 	for el in GameState.ELEMENT_NAMES:
-		out.append({"id": "element_" + str(el), "category": category, "title": str(GameState.ELEMENT_NAMES[el]),
+		out.append({"id": "element_" + str(el), "category": category, "title": str(I18n.t(str(GameState.ELEMENT_NAMES[el]))),
 			"text": str(texts.get(el, "")), "bullets": [], "see": ["elementos", "lentes"],
-			"chip": "Elemento", "chip_color": C.HINT})
+			"chip": I18n.t("Elemento"), "chip_color": C.HINT})
 	return out
 
 
@@ -254,10 +254,10 @@ static func _family_entries(category: String) -> Array:
 				names.append(str(en.get("name", eid)))
 		var text: String = str(texts.get(fid, ""))
 		if not names.is_empty():
-			text += "\n\nPor ejemplo: %s." % ", ".join(names)
+			text += I18n.t("\n\nPor ejemplo: %s.") % ", ".join(names)
 		out.append({"id": "family_" + str(fid), "category": category, "title": str(fams[fid]),
 			"text": text, "bullets": [], "see": ["elementos", "enemigos_grandes"],
-			"chip": "Familia", "chip_color": C.BAD})
+			"chip": I18n.t("Familia"), "chip_color": C.BAD})
 	return out
 
 
@@ -269,18 +269,18 @@ static func _difficulty_entries(category: String) -> Array:
 	for d in raw.get("difficulties", []):
 		var lo: int = int(d.get("min_level", 0))
 		var hi: int = int(d.get("max_level", 0))
-		var text: String = "Para héroes de resolución %d a %d (%s a %s), antes de sumar el nivel de la región." % [
+		var text: String = I18n.t("Para héroes de resolución %d a %d (%s a %s), antes de sumar el nivel de la región.") % [
 			lo, hi, ResolveSystemScript.level_name(lo), ResolveSystemScript.level_name(hi)]
 		var bullets: Array = [
-			{"text": "Enemigos: ×%s de vida y ×%s de daño" % [number(float(d.get("enemy_hp", 1))), number(float(d.get("enemy_dmg", 1)))], "tone": "bad" if float(d.get("enemy_hp", 1)) > 1.0 else ""},
-			{"text": "Paga: ×%s" % number(float(d.get("reward", 1))), "tone": "good" if float(d.get("reward", 1)) > 1.0 else ""},
-			"Reliquias al cumplir el encargo: %d" % int(d.get("reliquias", 0)),
+			{"text": I18n.t("Enemigos: ×%s de vida y ×%s de daño") % [number(float(d.get("enemy_hp", 1))), number(float(d.get("enemy_dmg", 1)))], "tone": "bad" if float(d.get("enemy_hp", 1)) > 1.0 else ""},
+			{"text": I18n.t("Paga: ×%s") % number(float(d.get("reward", 1))), "tone": "good" if float(d.get("reward", 1)) > 1.0 else ""},
+			I18n.t("Reliquias al cumplir el encargo: %d") % int(d.get("reliquias", 0)),
 		]
 		if int(d.get("fragmentos", 0)) > 0:
-			bullets.append("Fragmentos Infernales del jefe: %d" % int(d["fragmentos"]))
+			bullets.append(I18n.t("Fragmentos Infernales del jefe: %d") % int(d["fragmentos"]))
 		out.append({"id": "dificultad_" + str(d.get("id", "")), "category": category, "title": str(d.get("name", "")),
 			"text": text, "bullets": bullets, "see": ["dificultad", "resolucion"],
-			"chip": "Dificultad", "chip_color": C.BORDER})
+			"chip": I18n.t("Dificultad"), "chip_color": C.BORDER})
 	return out
 
 
@@ -296,27 +296,27 @@ static func _light_entries(category: String) -> Array:
 		var hi: int = top if i == 0 else int(tiers[i - 1].get("min", 0)) - 1
 		var bullets: Array = []
 		# [key, text, good when positive]
-		for row in [["hero_accuracy", "%+d de precisión de los héroes", true],
-				["enemy_dmg_pct", "%+d%% de daño de los enemigos", false],
-				["enemy_crit", "%+d de crítico de los enemigos", false],
-				["stress_pct", "%+d%% de estrés en las peleas", false],
-				["loot_pct", "%+d%% de plata en peleas y curiosidades", true],
-				["party_surprised_pct", "%d%% de que sorprendan a la cuadrilla", false],
-				["enemies_surprised_pct", "%d%% de sorprender a los enemigos", true],
-				["trap_pct", "%+d para desarmar trampas", true]]:
+		for row in [["hero_accuracy", I18n.t("%+d de precisión de los héroes"), true],
+				["enemy_dmg_pct", I18n.t("%+d%% de daño de los enemigos"), false],
+				["enemy_crit", I18n.t("%+d de crítico de los enemigos"), false],
+				["stress_pct", I18n.t("%+d%% de estrés en las peleas"), false],
+				["loot_pct", I18n.t("%+d%% de plata en peleas y curiosidades"), true],
+				["party_surprised_pct", I18n.t("%d%% de que sorprendan a la cuadrilla"), false],
+				["enemies_surprised_pct", I18n.t("%d%% de sorprender a los enemigos"), true],
+				["trap_pct", I18n.t("%+d para desarmar trampas"), true]]:
 			var v: int = int(t.get(row[0], 0))
 			if v != 0:
 				bullets.append({"text": row[1] % v, "tone": "good" if (v > 0) == bool(row[2]) else "bad"})
 		var ms: int = int(t.get("move_stress", 0))
 		if ms > 0:
-			var who: String = "a toda la cuadrilla" if bool(t.get("move_stress_all", false)) else "a un héroe al azar"
-			bullets.append({"text": "+%d de estrés %s en cada paso" % [ms, who], "tone": "bad"})
+			var who: String = I18n.t("a toda la cuadrilla") if bool(t.get("move_stress_all", false)) else I18n.t("a un héroe al azar")
+			bullets.append({"text": I18n.t("+%d de estrés %s en cada paso") % [ms, who], "tone": "bad"})
 		if bool(t.get("low", false)):
-			bullets.append({"text": "Cuenta como poca luz para la emboscada de la fogata", "tone": "bad"})
-		var range_text: String = ("Luz %d" % lo) if lo == hi else ("Luz %d a %d" % [lo, hi])
+			bullets.append({"text": I18n.t("Cuenta como poca luz para la emboscada de la fogata"), "tone": "bad"})
+		var range_text: String = (I18n.t("Luz %d") % lo) if lo == hi else (I18n.t("Luz %d a %d") % [lo, hi])
 		out.append({"id": "luz_" + str(t.get("id", "")), "category": category, "title": str(t.get("name", "")),
 			"text": range_text + ".", "bullets": bullets, "see": ["luz"],
-			"chip": "Nivel de Luz", "chip_color": C.GOLD})
+			"chip": I18n.t("Nivel de Luz"), "chip_color": C.GOLD})
 	return out
 
 
@@ -331,10 +331,10 @@ static func _building_entries(category: String) -> Array:
 		var bid: String = str(b.get("id", ""))
 		var bullets: Array = []
 		for tr in tracks.get(bid, []):
-			bullets.append("Mejora · %s: %s" % [tr.get("name", ""), tr.get("desc", "")])
+			bullets.append(I18n.t("Mejora · %s: %s") % [tr.get("name", ""), tr.get("desc", "")])
 		out.append({"id": "building_" + bid, "category": category, "title": str(b.get("name", bid)),
 			"text": str(b.get("text", "")), "bullets": bullets, "see": ["reliquias"],
-			"chip": "Edificio", "chip_color": C.BORDER})
+			"chip": I18n.t("Edificio"), "chip_color": C.BORDER})
 	return out
 
 
@@ -349,8 +349,8 @@ static func open(host: Node, start: String = "") -> AcceptDialog:
 		return null
 	var dlg := AcceptDialog.new()
 	dlg.name = "Glosario"
-	dlg.title = "Glosario"
-	dlg.ok_button_text = "Cerrar"
+	dlg.title = I18n.t("Glosario")
+	dlg.ok_button_text = I18n.t("Cerrar")
 	var card = (load("res://scripts/ui/glossary_card.gd") as GDScript).new()
 	dlg.add_child(card)
 	dlg.visibility_changed.connect(func():
@@ -373,10 +373,10 @@ func _init() -> void:
 	add_child(col)
 	var head := HBoxContainer.new()
 	head.add_theme_constant_override("separation", 8)
-	head.add_child(C.label("Buscar", 13, C.MUTED, false))
+	head.add_child(C.label(tr("Buscar"), 13, C.MUTED, false))
 	_search = LineEdit.new()
 	_search.name = "Search"
-	_search.placeholder_text = "Sangrado, Luz, Reliquias…"
+	_search.placeholder_text = tr("Sangrado, Luz, Reliquias…")
 	_search.clear_button_enabled = true
 	_search.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	for st in [["normal", C.BORDER.darkened(0.3)], ["focus", C.GOLD]]:
@@ -392,7 +392,7 @@ func _init() -> void:
 			show_entry(str(shown_ids[0]))
 	)
 	head.add_child(_search)
-	head.add_child(C.label("F1 abre y cierra", 11, C.HINT, false))
+	head.add_child(C.label(tr("F1 abre y cierra"), 11, C.HINT, false))
 	col.add_child(head)
 	col.add_child(C.rule())
 	var body := HBoxContainer.new()
@@ -501,7 +501,7 @@ func _refresh_list(select: String = "") -> void:
 	if q != "":
 		for k in _cat_buttons:
 			_cat_buttons[k].set_pressed_no_signal(false)
-		_list_box.add_child(C.section("%d resultado%s" % [list.size(), "" if list.size() == 1 else "s"]))
+		_list_box.add_child(C.section(tr("%d resultado%s") % [list.size(), "" if list.size() == 1 else "s"]))
 	shown_ids = list.map(func(e): return str(e["id"]))
 	var group := ButtonGroup.new()
 	for e in list:
@@ -520,7 +520,7 @@ func _refresh_list(select: String = "") -> void:
 		b.set_meta("entry_id", eid)
 		_list_box.add_child(b)
 	if list.is_empty():
-		_list_box.add_child(C.label("Nada con «%s»." % q if q != "" else "Nada aquí todavía.", 12, C.MUTED, true, LIST_W - 14.0))
+		_list_box.add_child(C.label(tr("Nada con «%s».") % q if q != "" else tr("Nada aquí todavía."), 12, C.MUTED, true, LIST_W - 14.0))
 		_show_detail({})
 		return
 	var want: String = select if shown_ids.has(select) else str(shown_ids[0])
@@ -559,7 +559,7 @@ func _show_detail(e: Dictionary) -> void:
 		_detail.add_child(_bullets(bullets))
 	var see: Array = (e.get("see", []) as Array).filter(func(s): return not entry(str(s)).is_empty())
 	if not see.is_empty():
-		_detail.add_child(C.section("Ver también"))
+		_detail.add_child(C.section(tr("Ver también")))
 		var flow := HFlowContainer.new()
 		flow.add_theme_constant_override("h_separation", 6)
 		flow.add_theme_constant_override("v_separation", 4)

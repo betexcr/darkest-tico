@@ -134,18 +134,18 @@ static func report_sources(user_dir: String = "user://") -> Array:
 ## info.txt: what the person reading the report needs before opening the save.
 func info_text() -> String:
 	var lines: PackedStringArray = []
-	lines.append("Darkest Tico — reporte de problema")
-	lines.append("Fecha: %s" % Time.get_datetime_string_from_system(false, true))
-	lines.append("Versión del juego: %s" % ProjectSettings.get_setting("application/config/version", "?"))
-	lines.append("Versión de la partida (SAVE_VERSION): %d" % GameState.SAVE_VERSION)
-	lines.append("Sistema: %s %s" % [OS.get_name(), OS.get_version()])
-	lines.append("Idioma: %s" % OS.get_locale())
-	lines.append("Pantalla: %s" % str(DisplayServer.screen_get_size()))
-	lines.append("Ventana: %s" % str(DisplayServer.window_get_size()))
-	lines.append("Video: %s" % RenderingServer.get_video_adapter_name())
-	lines.append("Semana de la campaña: %d" % GameState.week)
+	lines.append(tr("Darkest Tico — reporte de problema"))
+	lines.append(tr("Fecha: %s") % Time.get_datetime_string_from_system(false, true))
+	lines.append(tr("Versión del juego: %s") % ProjectSettings.get_setting("application/config/version", "?"))
+	lines.append(tr("Versión de la partida (SAVE_VERSION): %d") % GameState.SAVE_VERSION)
+	lines.append(tr("Sistema: %s %s") % [OS.get_name(), OS.get_version()])
+	lines.append(tr("Idioma: %s") % OS.get_locale())
+	lines.append(tr("Pantalla: %s") % str(DisplayServer.screen_get_size()))
+	lines.append(tr("Ventana: %s") % str(DisplayServer.window_get_size()))
+	lines.append(tr("Video: %s") % RenderingServer.get_video_adapter_name())
+	lines.append(tr("Semana de la campaña: %d") % GameState.week)
 	if crash_detected or not last_session.is_empty():
-		lines.append("La sesión anterior se cerró de golpe: versión %s, empezó %s" % [
+		lines.append(tr("La sesión anterior se cerró de golpe: versión %s, empezó %s") % [
 			last_session.get("version", "?"), last_session.get("started", "?")])
 	return "\n".join(lines) + "\n"
 

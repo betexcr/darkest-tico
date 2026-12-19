@@ -90,22 +90,22 @@ static func lock_reason(e: Dictionary, cleared: Dictionary, name_of: Callable, b
 		return ""
 	var u: Dictionary = e.get("unlock", {})
 	if u.has("closed_by") and bool(flags.get(str(u["closed_by"]), false)):
-		return str(story_texts.get(str(u["closed_by"]), "Esta región está cerrada."))
+		return str(story_texts.get(str(u["closed_by"]), I18n.t("Esta región está cerrada.")))
 	if u.has("story") and not bool(flags.get(str(u["story"]), false)):
-		return str(story_texts.get(str(u["story"]), "Todavía no se puede llegar."))
+		return str(story_texts.get(str(u["story"]), I18n.t("Todavía no se puede llegar.")))
 	var parts: PackedStringArray = PackedStringArray()
 	for id in u.get("cleared", []):
 		if not is_cleared(cleared, str(id)):
-			parts.append("vencer %s (%s)" % [_a(str(boss_of.call(str(id)))), name_of.call(str(id))])
+			parts.append(I18n.t("vencer %s (%s)") % [_a(str(boss_of.call(str(id)))), name_of.call(str(id))])
 	var any: Array = u.get("cleared_any", [])
 	if not any.is_empty() and not any.any(func(id): return is_cleared(cleared, str(id))):
-		parts.append("vencer al jefe de " + " o de ".join(PackedStringArray(any.map(func(id): return str(name_of.call(str(id)))))))
+		parts.append(I18n.t("vencer al jefe de %s") % [I18n.t(" o de ").join(PackedStringArray(any.map(func(id): return str(name_of.call(str(id))))))])
 	var need: int = int(u.get("cleared_count", 0))
 	if cleared_count(cleared) < need:
-		parts.append("vencer a los jefes de %d regiones (van %d)" % [need, cleared_count(cleared)])
-	return "Se abre al " + " y ".join(parts) + "."
+		parts.append(I18n.t("vencer a los jefes de %d regiones (van %d)") % [need, cleared_count(cleared)])
+	return I18n.t("Se abre al %s.") % [I18n.t(" y ").join(parts)]
 
 
 ## "a" + a name, with Spanish contraction: "El Mayordomo" -> "al Mayordomo".
 static func _a(name: String) -> String:
-	return "al " + name.substr(3) if name.begins_with("El ") else "a " + name
+	return I18n.t("al %s") % [name.substr(3)] if name.begins_with("El ") else I18n.t("a %s") % [name]

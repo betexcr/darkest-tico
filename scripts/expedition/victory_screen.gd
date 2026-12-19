@@ -56,7 +56,7 @@ func _ready() -> void:
 	var col := VBoxContainer.new()
 	col.add_theme_constant_override("separation", 10)
 	margin.add_child(col)
-	col.add_child(_label("¡Victoria!", 32, GOLD, true))
+	col.add_child(_label(tr("¡Victoria!"), 32, GOLD, true))
 	col.add_child(_label("%s — %s" % [summary.get("region_name", ""), summary.get("difficulty_name", "")], 15, DIM, true))
 	# P7-04: the story lines and the page scroll when they don't fit the screen (a first boss
 	# that opens regions, with four level-ups, is taller than 720 px, and large text more so).
@@ -73,32 +73,32 @@ func _ready() -> void:
 	_inner.minimum_size_changed.connect(_fit_scroll, CONNECT_DEFERRED)
 	# P6-01: beating this boss opened new regions.
 	for rname in summary.get("regions_opened", []):
-		col.add_child(_label("Se abre una región nueva: %s." % rname, 16, GOLD, true))
+		col.add_child(_label(tr("Se abre una región nueva: %s.") % rname, 16, GOLD, true))
 	# P6-24: and maybe a new class at the Terminal de Buses.
 	for cname in summary.get("classes_opened", []):
-		col.add_child(_label("Llega a la Terminal de Buses: %s." % cname, 16, GOLD, true))
+		col.add_child(_label(tr("Llega a la Terminal de Buses: %s.") % cname, 16, GOLD, true))
 	# P6-40: the boss's memory for the Diario del abuelo, a new chapter, and its mutation.
 	if str(summary.get("chapter", "")) != "":
 		col.add_child(_label(str(summary["chapter"]), 18, GOLD, true))
 	if str(summary.get("memory", "")) != "":
-		col.add_child(_label("Nuevo recuerdo en el Diario del abuelo: «%s»." % summary["memory"], 16, GOLD, true))
+		col.add_child(_label(tr("Nuevo recuerdo en el Diario del abuelo: «%s».") % summary["memory"], 16, GOLD, true))
 	# P6-41: ritual components and the Llave del Portón.
 	for cname in summary.get("components", []):
-		col.add_child(_label("Componente ritual: %s." % cname, 16, GOLD, true))
+		col.add_child(_label(tr("Componente ritual: %s.") % cname, 16, GOLD, true))
 	if bool(summary.get("key_done", false)):
-		col.add_child(_label("Las tres piezas encajan: la Llave del Portón está completa.", 16, GOLD, true))
+		col.add_child(_label(tr("Las tres piezas encajan: la Llave del Portón está completa."), 16, GOLD, true))
 	if bool(summary.get("final_arc_opened", false)):
-		col.add_child(_label("El Portón espera debajo de la bodega.", 18, GOLD, true))
+		col.add_child(_label(tr("El Portón espera debajo de la bodega."), 18, GOLD, true))
 	# P6-42: an act of the final arc.
 	if str(summary.get("act", "")) != "":
-		col.add_child(_label("%s: superado." % summary["act"], 18, GOLD, true))
+		col.add_child(_label(tr("%s: superado.") % summary["act"], 18, GOLD, true))
 		var after := _label(str(summary.get("act_after", "")), 15, DIM, true)
 		after.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		after.custom_minimum_size = Vector2(680, 0)
 		col.add_child(after)
 	var mut = summary.get("mutation", {})
 	if mut is Dictionary and not mut.is_empty():
-		col.add_child(_label("Mutación en las regiones ya limpiadas: %s. %s" % [mut.get("name", ""), mut.get("text", "")], 14, DIM, true))
+		col.add_child(_label(tr("Mutación en las regiones ya limpiadas: %s. %s") % [mut.get("name", ""), mut.get("text", "")], 14, DIM, true))
 	_body = VBoxContainer.new()
 	_body.add_theme_constant_override("separation", 8)
 	col.add_child(_body)
@@ -133,10 +133,10 @@ func _show_page(p: int) -> void:
 		c.queue_free()
 	if p == 0:
 		_build_rewards()
-		_next.text = "Siguiente"
+		_next.text = tr("Siguiente")
 	else:
 		_build_heroes()
-		_next.text = "Volver a la hacienda"
+		_next.text = tr("Volver a la hacienda")
 
 
 # --- Page 1: rewards ---------------------------------------------------------------
@@ -145,22 +145,22 @@ func _build_rewards() -> void:
 	var led: Dictionary = summary.get("ledger", {})
 	var quest: int = int(led.get("objective_colones", 0))
 	var loot: int = int(led.get("loot_colones", 0))
-	_body.add_child(_banner("Recompensa del encargo"))
-	_body.add_child(_money_row("Foco de corrupción purgado", quest))
-	_body.add_child(_banner("Botín recogido"))
-	_body.add_child(_money_row("Colones de peleas y curiosidades", loot))
+	_body.add_child(_banner(tr("Recompensa del encargo")))
+	_body.add_child(_money_row(tr("Foco de corrupción purgado"), quest))
+	_body.add_child(_banner(tr("Botín recogido")))
+	_body.add_child(_money_row(tr("Colones de peleas y curiosidades"), loot))
 	var treasure: int = int(led.get("treasure_colones", 0))
 	if treasure > 0:
-		_body.add_child(_money_row("Botija desenterrada", treasure))
+		_body.add_child(_money_row(tr("Botija desenterrada"), treasure))
 	var rel: int = int(led.get("reliquias", 0))
 	if rel > 0:
-		_body.add_child(_label("Reliquias del Abuelo: +%d (para mejorar los edificios de la hacienda)" % rel, 15, GOLD, true))
+		_body.add_child(_label(tr("Reliquias del Abuelo: +%d (para mejorar los edificios de la hacienda)") % rel, 15, GOLD, true))
 	var frag: int = int(led.get("fragmentos", 0))
 	if frag > 0:
-		_body.add_child(_label("Fragmentos Infernales: +%d (para el último rango del Taller y la Maestría de Oficio)" % frag, 15, GOLD, true))
+		_body.add_child(_label(tr("Fragmentos Infernales: +%d (para el último rango del Taller y la Maestría de Oficio)") % frag, 15, GOLD, true))
 	var items: Dictionary = led.get("items", {})
 	if items.is_empty():
-		_body.add_child(_label("Ningún artículo encontrado.", 14, DIM, true))
+		_body.add_child(_label(tr("Ningún artículo encontrado."), 14, DIM, true))
 	else:
 		var grid := HFlowContainer.new()
 		grid.alignment = FlowContainer.ALIGNMENT_CENTER
@@ -168,19 +168,19 @@ func _build_rewards() -> void:
 		for id in items:
 			grid.add_child(_item_tile(str(id), int(items[id])))
 		_body.add_child(grid)
-	_body.add_child(_banner("La expedición"))
+	_body.add_child(_banner(tr("La expedición")))
 	var parts: PackedStringArray = PackedStringArray()
-	parts.append("Peleas ganadas: %d" % int(led.get("fights", 0)))
+	parts.append(tr("Peleas ganadas: %d") % int(led.get("fights", 0)))
 	if int(led.get("elites", 0)) > 0:
-		parts.append("élites: %d" % int(led["elites"]))
+		parts.append(tr("élites: %d") % int(led["elites"]))
 	if int(led.get("bosses", 0)) > 0:
-		parts.append("jefes: %d" % int(led["bosses"]))
-	parts.append("curiosidades: %d" % int(led.get("curios", 0)))
-	parts.append("fogatas: %d" % int(led.get("camps", 0)))
+		parts.append(tr("jefes: %d") % int(led["bosses"]))
+	parts.append(tr("curiosidades: %d") % int(led.get("curios", 0)))
+	parts.append(tr("fogatas: %d") % int(led.get("camps", 0)))
 	if int(led.get("ambushes", 0)) > 0:
-		parts.append("emboscadas: %d" % int(led["ambushes"]))
+		parts.append(tr("emboscadas: %d") % int(led["ambushes"]))
 	_body.add_child(_label(" · ".join(parts), 14, Color(0.85, 0.82, 0.76), true))
-	var total := _label("Total: %d ₡" % (quest + loot + treasure), 22, GOLD, true)
+	var total := _label(tr("Total: %d ₡") % (quest + loot + treasure), 22, GOLD, true)
 	_body.add_child(total)
 
 
@@ -224,7 +224,7 @@ func _item_tile(id: String, qty: int) -> Control:
 # --- Page 2: heroes --------------------------------------------------------------------
 
 func _build_heroes() -> void:
-	_body.add_child(_banner("La cuadrilla — +%d XP de resolución por sobreviviente" % int(summary.get("xp", 0))))
+	_body.add_child(_banner(tr("La cuadrilla — +%d XP de resolución por sobreviviente") % int(summary.get("xp", 0))))
 	for e in summary.get("heroes", []):
 		_body.add_child(_hero_card(e))
 
@@ -255,21 +255,21 @@ func _hero_card(e: Dictionary) -> Control:
 	var nm := _label("%s — %s" % [e.get("name", "?"), e.get("class_name", "")], 16, GOLD if not dead else DIM, false)
 	nm.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	head.add_child(nm)
-	head.add_child(_label("Sin XP" if dead else "+%d XP de resolución" % int(e.get("xp_gained", 0)), 14, DIM if dead else GREEN, false))
+	head.add_child(_label(tr("Sin XP") if dead else tr("+%d XP de resolución") % int(e.get("xp_gained", 0)), 14, DIM if dead else GREEN, false))
 	mid.add_child(head)
 	var lines: Array = []
 	if dead:
-		lines.append(["Cayó en la expedición. Descanse en paz.", RED])
+		lines.append([tr("Cayó en la expedición. Descanse en paz."), RED])
 	else:
 		if int(e.get("level_after", 0)) > int(e.get("level_before", 0)):
-			lines.append(["¡Sube a Resolución %d: %s!" % [int(e["level_after"]), ResolveSystemScript.level_name(int(e["level_after"]))], GOLD])
+			lines.append([tr("¡Sube a Resolución %d: %s!") % [int(e["level_after"]), ResolveSystemScript.level_name(int(e["level_after"]))], GOLD])
 		var aff: String = str(e.get("affliction_id", ""))
 		var vir: String = str(e.get("virtud_id", ""))
 		if aff != "":
-			lines.append(["%sQuebranto: %s" % ["Nuevo " if bool(e.get("new_affliction", false)) else "", StressSystemScript.affliction_name(aff)], RED])
+			lines.append([tr("%sQuebranto: %s") % [tr("Nuevo ") if bool(e.get("new_affliction", false)) else "", StressSystemScript.affliction_name(aff)], RED])
 		if vir != "":
-			lines.append(["%sVirtud: %s" % ["Nueva " if bool(e.get("new_virtud", false)) else "", StressSystemScript.virtud_name(vir)], BLUE])
-		lines.append(["PV %d/%d · Estrés %d" % [int(e.get("hp", 0)), int(e.get("hp_max", 0)), int(e.get("stress", 0))], DIM])
+			lines.append([tr("%sVirtud: %s") % [tr("Nueva ") if bool(e.get("new_virtud", false)) else "", StressSystemScript.virtud_name(vir)], BLUE])
+		lines.append([tr("PV %d/%d · Estrés %d") % [int(e.get("hp", 0)), int(e.get("hp_max", 0)), int(e.get("stress", 0))], DIM])
 	for l in lines:
 		mid.add_child(_label(str(l[0]), 13, l[1], false))
 	row.add_child(mid)
@@ -285,7 +285,7 @@ func _hero_card(e: Dictionary) -> Control:
 	bs.set_corner_radius_all(20)
 	badge.add_theme_stylebox_override("panel", bs)
 	badge.add_child(_label(str(lvl), 20, Color.WHITE, true))
-	badge.tooltip_text = "Resolución %d — %s\nSube con la XP de resolución de cada expedición cumplida." % [lvl, ResolveSystemScript.level_name(lvl)]
+	badge.tooltip_text = tr("Resolución %d — %s\nSube con la XP de resolución de cada expedición cumplida.") % [lvl, ResolveSystemScript.level_name(lvl)]
 	right.add_child(badge)
 	right.add_child(_label(ResolveSystemScript.level_name(lvl), 12, DIM, true))
 	var bar := ProgressBar.new()
@@ -298,7 +298,7 @@ func _hero_card(e: Dictionary) -> Control:
 	bar.max_value = maxi(int(pr["needed"]), 1)
 	bar.value = int(pr["current"])
 	right.add_child(bar)
-	right.add_child(_label("máximo" if lvl >= ResolveSystemScript.MAX_LEVEL else "%d/%d XP" % [int(pr["current"]), int(pr["needed"])], 11, DIM, true))
+	right.add_child(_label(tr("máximo") if lvl >= ResolveSystemScript.MAX_LEVEL else tr("%d/%d XP") % [int(pr["current"]), int(pr["needed"])], 11, DIM, true))
 	row.add_child(right)
 	return card
 

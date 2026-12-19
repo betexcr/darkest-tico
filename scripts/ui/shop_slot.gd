@@ -33,14 +33,14 @@ func refresh() -> void:
 	var base: int = int(GameState.get_item(item_id).get("price", 0))
 	var now: int = GameState.item_price(item_id)
 	var blocked: bool = GameState.buy_block_reason(item_id) != ""
-	var price: String = "gratis" if now == 0 else "%d ₡" % now
+	var price: String = tr("gratis") if now == 0 else "%d ₡" % now
 	# P6-50 infernal gear: Fragmentos too ("2800 ₡ +2F").
 	var frag: int = GameState.item_fragmentos(item_id)
 	if frag > 0:
 		price += " +%dF" % frag
 	if icon == null:
 		price = "%s\n%s" % [str(GameState.get_item(item_id).get("name", item_id)).split(" ")[0].substr(0, 8), price]
-	text = "cerrado" if blocked else price
+	text = tr("cerrado") if blocked else price
 	var color: Color = Color(0.96, 0.84, 0.56)
 	if now < base:
 		color = Color(0.62, 0.86, 0.52)
@@ -56,7 +56,7 @@ func refresh() -> void:
 func _make_custom_tooltip(_for_text: String) -> Object:
 	var warning: String = GameState.buy_block_reason(item_id)
 	if warning == "" and GameState.colones < GameState.item_price(item_id):
-		warning = "No alcanza la plata."
+		warning = tr("No alcanza la plata.")
 	elif warning == "" and GameState.fragmentos < GameState.item_fragmentos(item_id):
-		warning = "Faltan Fragmentos Infernales: cuesta %d (hay %d)." % [GameState.item_fragmentos(item_id), GameState.fragmentos]
-	return ItemTooltipScript.build(item_id, "Clic para comprar." if warning == "" else "", warning)
+		warning = tr("Faltan Fragmentos Infernales: cuesta %d (hay %d).") % [GameState.item_fragmentos(item_id), GameState.fragmentos]
+	return ItemTooltipScript.build(item_id, tr("Clic para comprar.") if warning == "" else "", warning)

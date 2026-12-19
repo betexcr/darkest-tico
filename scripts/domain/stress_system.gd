@@ -59,14 +59,14 @@ static func _resolve_at_100(hero: Dictionary) -> PackedStringArray:
 		var aff: String = AFFLICTIONS[randi() % AFFLICTIONS.size()]
 		hero["affliction_id"] = aff
 		hero["virtud_id"] = ""
-		logs.append("%s: ¡Quebranto! (%s)" % [hero.get("name", "?"), affliction_name(aff)])
+		logs.append(I18n.t("%s: ¡Quebranto! (%s)") % [hero.get("name", "?"), affliction_name(aff)])
 		_spike(hero, "quebranto:" + aff)
 	else:
 		var v: String = VIRTUDES[randi() % VIRTUDES.size()]
 		hero["virtud_id"] = v
 		hero["affliction_id"] = ""
 		hero["stress"] = BalanceScript.int_of("stress.virtud_reset")
-		logs.append("%s: ¡Virtud! (%s)" % [hero.get("name", "?"), virtud_name(v)])
+		logs.append(I18n.t("%s: ¡Virtud! (%s)") % [hero.get("name", "?"), virtud_name(v)])
 		_spike(hero, "virtud:" + v)
 	return logs
 
@@ -74,19 +74,19 @@ static func _resolve_at_100(hero: Dictionary) -> PackedStringArray:
 static func affliction_name(id: String) -> String:
 	match id:
 		"paranoia":
-			return "Paranoia"
+			return I18n.t("Paranoia")
 		"cobardia":
-			return "Cobardía"
+			return I18n.t("Cobardía")
 		"ira_ciega":
-			return "Ira ciega"
+			return I18n.t("Ira ciega")
 		"bravata":
-			return "Bravata"
+			return I18n.t("Bravata")
 		"desesperanza":
-			return "Desesperanza"
+			return I18n.t("Desesperanza")
 		"nervios":
-			return "Nervios"
+			return I18n.t("Nervios")
 		"fatalismo":
-			return "Fatalismo"
+			return I18n.t("Fatalismo")
 		_:
 			return id
 
@@ -94,19 +94,19 @@ static func affliction_name(id: String) -> String:
 static func virtud_name(id: String) -> String:
 	match id:
 		"serenidad":
-			return "Serenidad"
+			return I18n.t("Serenidad")
 		"firmeza":
-			return "Firmeza"
+			return I18n.t("Firmeza")
 		"valentia":
-			return "Valentía"
+			return I18n.t("Valentía")
 		"punteria":
-			return "Puntería"
+			return I18n.t("Puntería")
 		"esperanza":
-			return "Esperanza"
+			return I18n.t("Esperanza")
 		"vigor":
-			return "Vigor"
+			return I18n.t("Vigor")
 		"abnegacion":
-			return "Abnegación"
+			return I18n.t("Abnegación")
 		_:
 			return id
 
@@ -114,7 +114,7 @@ static func virtud_name(id: String) -> String:
 static func _apply_colapso(hero: Dictionary) -> PackedStringArray:
 	var logs: PackedStringArray = PackedStringArray()
 	hero["stress"] = BalanceScript.int_of("stress.colapso")
-	logs.append("%s: ¡Colapso mental!" % hero.get("name", "?"))
+	logs.append(I18n.t("%s: ¡Colapso mental!") % hero.get("name", "?"))
 	if hero.get("dead", false):
 		return logs
 	# The first Colapso of a fight drops the hero to Al Borde. A second one in the same fight
@@ -124,7 +124,7 @@ static func _apply_colapso(hero: Dictionary) -> PackedStringArray:
 		hero["al_borde"] = true
 		hero["hp"] = 0
 		hero["collapsed_this_fight"] = true
-		logs.append("%s cae a Al Borde por el colapso." % hero.get("name", "?"))
+		logs.append(I18n.t("%s cae a Al Borde por el colapso.") % hero.get("name", "?"))
 		_spike(hero, "colapso")
 		return logs
 	hero["al_borde"] = true
@@ -136,12 +136,12 @@ static func _apply_colapso(hero: Dictionary) -> PackedStringArray:
 	if CombatResolverScript.roll_death_save(chance):
 		hero["hp"] = 0
 		hero["stress"] = BalanceScript.int_of("stress.colapso_survive")
-		logs.append("%s se aferra a la vida tras el colapso (%d%%)." % [hero.get("name", "?"), int(round(chance * 100))])
+		logs.append(I18n.t("%s se aferra a la vida tras el colapso (%d%%).") % [hero.get("name", "?"), int(round(chance * 100))])
 		_spike(hero, "colapso_sobrevive")
 	else:
 		hero["dead"] = true
 		hero["hp"] = 0
-		logs.append("%s no sobrevive el colapso." % hero.get("name", "?"))
+		logs.append(I18n.t("%s no sobrevive el colapso.") % hero.get("name", "?"))
 		_spike(hero, "colapso_muere")
 	return logs
 
@@ -204,7 +204,7 @@ static func spread_despair(hero: Dictionary, party: Array) -> PackedStringArray:
 	var logs: PackedStringArray = PackedStringArray()
 	if hero.get("dead", false) or _aff(hero) != "desesperanza" or randf() >= BalanceScript.num("afflictions.desesperanza_chance"):
 		return logs
-	logs.append("%s (desesperanza): «¡Aquí nos morimos todos!»" % hero.get("name", "?"))
+	logs.append(I18n.t("%s (desesperanza): «¡Aquí nos morimos todos!»") % hero.get("name", "?"))
 	for h in _living_others(hero, party):
 		logs.append_array(add_stress(h, BalanceScript.int_of("afflictions.desesperanza_stress")))
 	return logs
@@ -246,11 +246,11 @@ static func round_start_effects(party: Array) -> PackedStringArray:
 			"esperanza":
 				var others: Array = _living_others(h, party)
 				if not others.is_empty():
-					logs.append("%s (esperanza) anima a la cuadrilla: -%d estrés." % [h.get("name", "?"), BalanceScript.int_of("afflictions.esperanza_relief")])
+					logs.append(I18n.t("%s (esperanza) anima a la cuadrilla: -%d estrés.") % [h.get("name", "?"), BalanceScript.int_of("afflictions.esperanza_relief")])
 					for o in others:
 						logs.append_array(add_stress(o, -BalanceScript.int_of("afflictions.esperanza_relief")))
 			"vigor":
 				if not h.get("al_borde", false) and int(h.get("hp", 0)) < int(h.get("hp_max", 0)):
 					h["hp"] = mini(int(h["hp"]) + BalanceScript.int_of("afflictions.vigor_regen"), int(h["hp_max"]))
-					logs.append("%s (vigor) recupera %d HP." % [h.get("name", "?"), BalanceScript.int_of("afflictions.vigor_regen")])
+					logs.append(I18n.t("%s (vigor) recupera %d HP.") % [h.get("name", "?"), BalanceScript.int_of("afflictions.vigor_regen")])
 	return logs

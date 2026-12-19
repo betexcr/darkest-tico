@@ -57,11 +57,11 @@ static func meal_summary(meal: Dictionary) -> String:
 	var parts: PackedStringArray = PackedStringArray()
 	var hp: int = int(meal.get("heal_pct", 0))
 	if hp != 0:
-		parts.append("%+d%% PV" % hp)
+		parts.append(I18n.t("%+d%% PV") % hp)
 	var st: int = int(meal.get("stress", 0))
 	if st != 0:
-		parts.append("%+d estrés" % st)
-	return ", ".join(parts) if not parts.is_empty() else "sin efecto"
+		parts.append(I18n.t("%+d estrés") % st)
+	return ", ".join(parts) if not parts.is_empty() else I18n.t("sin efecto")
 
 
 static func apply_meal(meal: Dictionary, party: Array) -> PackedStringArray:
@@ -107,9 +107,9 @@ static func travel_meal(party: Array, fed: int) -> PackedStringArray:
 			continue
 		var h: Dictionary = alive[k]
 		var lost: int = -heal_pct(h, -BalanceScript.int_of("hunger.hp_pct"))
-		logs.append("%s pasa hambre: -%d PV." % [h.get("name", "?"), lost])
+		logs.append(I18n.t("%s pasa hambre: -%d PV.") % [h.get("name", "?"), lost])
 		logs.append_array(StressSystemScript.add_stress(h, BalanceScript.int_of("hunger.stress")))
-		logs.append("%s: estrés +%d (hambre)." % [h.get("name", "?"), BalanceScript.int_of("hunger.stress")])
+		logs.append(I18n.t("%s: estrés +%d (hambre).") % [h.get("name", "?"), BalanceScript.int_of("hunger.stress")])
 	return logs
 
 
@@ -226,11 +226,11 @@ static func targets(user: Dictionary, sk: Dictionary, party: Array, ally: Dictio
 ## Applies a camp skill. Returns {"logs": PackedStringArray, "prevent_ambush": bool}.
 static func use_skill(user: Dictionary, sk: Dictionary, party: Array, ally: Dictionary = {}) -> Dictionary:
 	var logs: PackedStringArray = PackedStringArray()
-	logs.append("%s usa %s." % [user.get("name", "?"), sk.get("name", "?")])
+	logs.append(I18n.t("%s usa %s.") % [user.get("name", "?"), sk.get("name", "?")])
 	for t in targets(user, sk, party, ally):
 		# Paranoia (doc 01 §3.3): may refuse a companion's care.
 		if not is_same(t, user) and StressSystemScript.refuses_support(t):
-			logs.append("  %s (paranoia) no se deja ayudar." % t.get("name", "?"))
+			logs.append(I18n.t("  %s (paranoia) no se deja ayudar.") % t.get("name", "?"))
 			continue
 		logs.append_array(_apply_effects(t, sk.get("effects", {}), sk))
 	var se = sk.get("self_effects", {})
@@ -243,21 +243,21 @@ static func _apply_effects(hero: Dictionary, eff: Dictionary, sk: Dictionary) ->
 	var logs: PackedStringArray = PackedStringArray()
 	var who: String = str(hero.get("name", "?"))
 	if eff.has("heal_pct"):
-		logs.append("  %s %+d PV." % [who, heal_pct(hero, int(eff["heal_pct"]))])
+		logs.append(I18n.t("  %s %+d PV.") % [who, heal_pct(hero, int(eff["heal_pct"]))])
 	for st in eff.get("cure", []):
 		if str(st) == "all_negative":
 			var gone: PackedStringArray = StatusEffectsScript.remove_all_negative(hero)
 			if not gone.is_empty():
-				logs.append("  %s queda limpio: %s." % [who, ", ".join(gone)])
+				logs.append(I18n.t("  %s queda limpio: %s.") % [who, ", ".join(gone)])
 		elif StatusEffectsScript.remove(hero, str(st)):
-			logs.append("  %s ya no está %s." % [who, StatusEffectsScript.display_name(str(st)).to_lower()])
+			logs.append(I18n.t("  %s ya no está %s.") % [who, StatusEffectsScript.display_name(str(st)).to_lower()])
 	if eff.has("stress"):
-		logs.append("  %s %+d estrés." % [who, int(eff["stress"])])
+		logs.append(I18n.t("  %s %+d estrés.") % [who, int(eff["stress"])])
 		logs.append_array(StressSystemScript.add_stress(hero, int(eff["stress"])))
 	var b = eff.get("buff", null)
 	if b is Dictionary:
 		add_buff(hero, str(sk.get("id", "")), str(sk.get("name", "")), b.get("mods", {}), int(BalanceScript.req(b, "fights", "camp_skills.json buff")))
-		logs.append("  %s: %s por %d peleas." % [who, mods_text(b.get("mods", {})), int(BalanceScript.req(b, "fights", "camp_skills.json buff"))])
+		logs.append(I18n.t("  %s: %s por %d peleas.") % [who, mods_text(b.get("mods", {})), int(BalanceScript.req(b, "fights", "camp_skills.json buff"))])
 	return logs
 
 
@@ -290,7 +290,7 @@ static func tick_fight(hero: Dictionary) -> void:
 	hero["camp_buffs"] = kept
 
 
-const MOD_LABELS := {
+const MOD_LABELS := {  # i18n (translated where shown)
 	"accuracy": "precisión", "dodge": "esquiva", "speed": "velocidad", "crit": "crítico",
 	"prot": "% protección", "dmg_pct": "% daño", "stress_pct": "% estrés recibido",
 	"trap_pct": "% desarmar trampas", "loot_pct": "% botín", "scout_pct": "% explorar salas",
@@ -300,7 +300,7 @@ const MOD_LABELS := {
 static func mods_text(mods: Dictionary) -> String:
 	var parts: PackedStringArray = PackedStringArray()
 	for k in mods:
-		parts.append("%+d %s" % [int(mods[k]), MOD_LABELS.get(str(k), str(k))])
+		parts.append("%+d %s" % [int(mods[k]), I18n.t(str(MOD_LABELS.get(str(k), str(k))))])
 	return ", ".join(parts)
 
 

@@ -98,15 +98,15 @@ static func build(item_id: String, note: String = "", warning: String = "", qty:
 	col.add_child(prices)
 	var now: int = int(p["now"])
 	var base: int = int(p["price"])
-	var buy_text: String = "Compra %d ₡" % base
+	var buy_text: String = I18n.t("Compra %d ₡") % base
 	var buy_color: Color = GOLD
 	if now != base:
-		buy_text = "Compra %s (antes %d)" % ["gratis" if now == 0 else "%d ₡" % now, base]
+		buy_text = I18n.t("Compra %s (antes %d)") % [I18n.t("gratis") if now == 0 else "%d ₡" % now, base]
 		buy_color = GOOD if now < base else BAD
 	var buy := _label(buy_text, 13, buy_color, false)
 	buy.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	prices.add_child(buy)
-	prices.add_child(_label("Venta %d ₡" % int(p["sell"]), 13, MUTED, false))
+	prices.add_child(_label(I18n.t("Venta %d ₡") % int(p["sell"]), 13, MUTED, false))
 
 	if warning != "":
 		col.add_child(_label(warning, 12, BAD))

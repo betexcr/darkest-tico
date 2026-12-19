@@ -60,19 +60,19 @@ static func move_stress(light: int) -> Dictionary:
 static func effects_text(light: int) -> String:
 	var lines: PackedStringArray = PackedStringArray()
 	if val(light, "hero_accuracy") != 0:
-		lines.append("La cuadrilla: %+d precisión." % val(light, "hero_accuracy"))
+		lines.append(I18n.t("La cuadrilla: %+d precisión.") % val(light, "hero_accuracy"))
 	var dmg: int = val(light, "enemy_dmg_pct")
 	var crit: int = val(light, "enemy_crit")
 	if dmg != 0 or crit != 0:
-		lines.append("Enemigos: %+d%% daño, %+d crítico." % [dmg, crit])
+		lines.append(I18n.t("Enemigos: %+d%% daño, %+d crítico.") % [dmg, crit])
 	if val(light, "stress_pct") != 0:
-		lines.append("La cuadrilla recibe %+d%% de estrés en combate." % val(light, "stress_pct"))
+		lines.append(I18n.t("La cuadrilla recibe %+d%% de estrés en combate.") % val(light, "stress_pct"))
 	if val(light, "loot_pct") != 0:
-		lines.append("Botín: %+d%% colones." % val(light, "loot_pct"))
-	lines.append("Sorpresa: %d%% que los sorprendan, %d%% de sorprenderlos." % [val(light, "party_surprised_pct"), val(light, "enemies_surprised_pct")])
+		lines.append(I18n.t("Botín: %+d%% colones.") % val(light, "loot_pct"))
+	lines.append(I18n.t("Sorpresa: %d%% que los sorprendan, %d%% de sorprenderlos.") % [val(light, "party_surprised_pct"), val(light, "enemies_surprised_pct")])
 	if val(light, "trap_pct") != 0:
-		lines.append("Desarmar trampas: %+d%%." % val(light, "trap_pct"))
+		lines.append(I18n.t("Desarmar trampas: %+d%%.") % val(light, "trap_pct"))
 	var ms: Dictionary = move_stress(light)
 	if int(ms["amount"]) > 0:
-		lines.append("Caminar a oscuras: +%d estrés a %s por sala." % [int(ms["amount"]), "todos" if ms["all"] else "alguien"])
+		lines.append(I18n.t("Caminar a oscuras: +%d estrés a %s por sala.") % [int(ms["amount"]), I18n.t("todos") if ms["all"] else I18n.t("alguien")])
 	return "\n".join(lines)

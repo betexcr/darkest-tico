@@ -9,7 +9,7 @@ extends RefCounted
 ## Pure rules; GameState.make_enemy calls apply() before the difficulty multipliers.
 
 const ORDER := ["veterano", "campeon"]  # structural: the tiers above Aprendiz, in order
-const LABELS := {"veterano": "Veterano", "campeon": "Campeón"}
+const LABELS := {"veterano": "Veterano", "campeon": "Campeón"}  # i18n
 const KEYS := ["text", "add_skills", "replace_skills", "phases", "summon", "cycle", "status_resist", "prot"]
 
 
@@ -65,6 +65,6 @@ static func apply(enemy: Dictionary, difficulty_id: String) -> Dictionary:
 			en["status_resist"] = sr
 		if b.has("prot"):
 			en["prot"] = int(en.get("prot", 0)) + int(b["prot"])
-	en["tier_label"] = str(LABELS.get(difficulty_id, difficulty_id))
+	en["tier_label"] = I18n.t(str(LABELS.get(difficulty_id, difficulty_id)))
 	en["tier_text"] = " ".join(texts)
 	return en

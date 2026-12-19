@@ -15,7 +15,8 @@ const TownEventsScript := preload("res://scripts/domain/town_events.gd")
 ## Every effect key the rules understand (the validator keeps its own copy).
 const EFFECT_KEYS := ["light_decay_pct", "drop_pct", "loot_pct", "stress_pct", "price_pct",
 	"event_gold_pct", "reliquias_bonus", "enemy_hp_pct"]
-const FAMILY_NAMES := {"espantos": "espantos", "culto": "el Culto del Portón", "bestias": "bestias",
+const FAMILY_NAMES := {  # i18n (translated where shown)
+	"espantos": "espantos", "culto": "el Culto del Portón", "bestias": "bestias",
 	"penados": "penados", "infernales": "entes infernales"}
 
 static var _data: Dictionary = {}
@@ -128,7 +129,7 @@ static func reliquias_bonus(m: Dictionary) -> int:
 
 
 static func _more_less(pct: int) -> String:
-	return "%d%% más" % pct if pct >= 0 else "%d%% menos" % -pct
+	return I18n.t("%d%% más") % pct if pct >= 0 else I18n.t("%d%% menos") % -pct
 
 
 ## Plain-language lines for the banner chip's tooltip (Spanish).
@@ -137,30 +138,30 @@ static func effect_lines(m: Dictionary) -> PackedStringArray:
 	var out: PackedStringArray = PackedStringArray()
 	if fx.has("light_decay_pct"):
 		var p: int = int(fx["light_decay_pct"])
-		out.append("La Luz se gasta un %s rápido" % _more_less(p) if p >= 0 else "La Luz se gasta un %d%% más despacio" % -p)
+		out.append(I18n.t("La Luz se gasta un %s rápido") % _more_less(p) if p >= 0 else I18n.t("La Luz se gasta un %d%% más despacio") % -p)
 	if fx.has("drop_pct"):
-		out.append("Los enemigos sueltan botín un %s seguido" % _more_less(int(fx["drop_pct"])))
+		out.append(I18n.t("Los enemigos sueltan botín un %s seguido") % _more_less(int(fx["drop_pct"])))
 	if fx.has("loot_pct"):
-		out.append("Colones encontrados en expedición: %s" % TownEventsScript._pct_text(int(fx["loot_pct"])))
+		out.append(I18n.t("Colones encontrados en expedición: %s") % TownEventsScript._pct_text(int(fx["loot_pct"])))
 	if fx.has("stress_pct"):
-		out.append("Estrés en expedición: %s" % TownEventsScript._pct_text(int(fx["stress_pct"])))
+		out.append(I18n.t("Estrés en expedición: %s") % TownEventsScript._pct_text(int(fx["stress_pct"])))
 	for k in fx.get("price_pct", {}):
-		out.append("%s, %s: %s" % [TownEventsScript.CATEGORY_SHOP.get(k, "Pulpería"), TownEventsScript.CATEGORY_NAMES.get(k, k), TownEventsScript._pct_text(int(fx["price_pct"][k]))])
+		out.append("%s, %s: %s" % [I18n.t(TownEventsScript.CATEGORY_SHOP.get(k, "Pulpería")), I18n.t(str(TownEventsScript.CATEGORY_NAMES.get(k, k))), TownEventsScript._pct_text(int(fx["price_pct"][k]))])
 	if fx.has("event_gold_pct"):
-		out.append("Plata de los sucesos del pueblo: %s" % TownEventsScript._pct_text(int(fx["event_gold_pct"])))
+		out.append(I18n.t("Plata de los sucesos del pueblo: %s") % TownEventsScript._pct_text(int(fx["event_gold_pct"])))
 	if fx.has("reliquias_bonus"):
 		var r: int = int(fx["reliquias_bonus"])
-		out.append("+%d Reliquia%s del Abuelo cada vez que se gana alguna" % [r, "" if r == 1 else "s"])
+		out.append(I18n.t("+%d Reliquia%s del Abuelo cada vez que se gana alguna") % [r, "" if r == 1 else "s"])
 	for fam in fx.get("enemy_hp_pct", {}):
-		out.append("PV de %s: %s" % [FAMILY_NAMES.get(fam, fam), TownEventsScript._pct_text(int(fx["enemy_hp_pct"][fam]))])
+		out.append(I18n.t("PV de %s: %s") % [I18n.t(str(FAMILY_NAMES.get(fam, fam))), TownEventsScript._pct_text(int(fx["enemy_hp_pct"][fam]))])
 	return out
 
 
 ## "Quedan N semanas" / "Toda la campaña" for the active slot.
 static func left_text(left: int) -> String:
 	if left < 0:
-		return "Toda la campaña"
-	return "Última semana" if left <= 1 else "Quedan %d semanas" % left
+		return I18n.t("Toda la campaña")
+	return I18n.t("Última semana") if left <= 1 else I18n.t("Quedan %d semanas") % left
 
 
 ## The chip's tooltip: "Title\nbody" (TooltipStyler draws it as a card).
@@ -169,7 +170,7 @@ static func tooltip(week: int) -> String:
 	var m: Dictionary = slot["modifier"]
 	if m.is_empty():
 		return ""
-	var lines: PackedStringArray = PackedStringArray(["Temporada: %s" % str(m.get("name", "")), str(m.get("desc", ""))])
+	var lines: PackedStringArray = PackedStringArray([I18n.t("Temporada: %s") % str(m.get("name", "")), str(m.get("desc", ""))])
 	lines.append_array(effect_lines(m))
 	lines.append(left_text(int(slot["left"])))
 	return "\n".join(lines)

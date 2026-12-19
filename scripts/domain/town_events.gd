@@ -152,10 +152,10 @@ static func removes_level_limits(ev: Dictionary) -> bool:
 static func kind_label(ev: Dictionary) -> String:
 	match str(ev.get("kind", "")):
 		"positive":
-			return "Buena noticia"
+			return I18n.t("Buena noticia")
 		"negative":
-			return "Mala noticia"
-	return "Suceso"
+			return I18n.t("Mala noticia")
+	return I18n.t("Suceso")
 
 
 ## Picture shown on the event card (generated from tools/art_manifest.json `event_<id>`).
@@ -163,19 +163,24 @@ static func image_path(ev: Dictionary) -> String:
 	return "res://assets/events/%s.png" % str(ev.get("id", ""))
 
 
-const CATEGORY_NAMES := {"consumable": "consumibles", "healing": "remedios y vendas", "weapon": "armas", "armor": "armaduras", "accessory": "accesorios"}
-const SERVICE_NAMES := {"iglesia": "Iglesia Vieja", "cantina": "Cantina del Centro", "ebais": "EBAIS", "terminal": "Terminal de Buses",
+const CATEGORY_NAMES := {  # i18n
+	"consumable": "consumibles", "healing": "remedios y vendas", "weapon": "armas", "armor": "armaduras", "accessory": "accesorios"}
+const SERVICE_NAMES := {  # i18n
+	"iglesia": "Iglesia Vieja", "cantina": "Cantina del Centro", "ebais": "EBAIS", "terminal": "Terminal de Buses",
 	"pulperia_compra": "Pulpería (comprar)", "pulperia_venta": "Pulpería (vender)", "taller_compra": "Taller (comprar)",
 	"taller_venta": "Taller (vender)", "feria_compra": "Feria Nocturna (comprar)", "feria_venta": "Feria Nocturna (vender)", "casa_comunal": "Casa Comunal", "clinica": "Clínica de Espantos", "guardabosques": "Guardabosques"}
+## Labels: translated where shown (I18n.t).
 ## Which shop sells each price category (P4-18, P3-05a): weapons and armor at the Taller,
 ## accessories at the Feria Nocturna, the rest at the Pulpería.
-const CATEGORY_SHOP := {"consumable": "Pulpería", "healing": "Pulpería", "weapon": "Taller", "armor": "Taller", "accessory": "Feria Nocturna"}
-const SHOP_ARTICLE := {"Pulpería": "La pulpería", "Taller": "El taller", "Feria Nocturna": "La Feria Nocturna"}
+const CATEGORY_SHOP := {  # i18n
+	"consumable": "Pulpería", "healing": "Pulpería", "weapon": "Taller", "armor": "Taller", "accessory": "Feria Nocturna"}
+const SHOP_ARTICLE := {  # i18n
+	"Pulpería": "La pulpería", "Taller": "El taller", "Feria Nocturna": "La Feria Nocturna"}
 
 
 static func _pct_text(pct: int) -> String:
 	if pct <= -100:
-		return "gratis"
+		return I18n.t("gratis")
 	return "%+d%%" % pct
 
 
@@ -186,69 +191,69 @@ static func effect_lines(ev: Dictionary, immediate: bool = true) -> PackedString
 	var out: PackedStringArray = PackedStringArray()
 	if immediate:
 		if fx.has("gift_colones"):
-			out.append("+%d ₡ para la hacienda" % int(fx["gift_colones"]))
+			out.append(I18n.t("+%d ₡ para la hacienda") % int(fx["gift_colones"]))
 		if fx.has("gift_item"):
-			out.append("Regalo: una pieza de %s" % CATEGORY_NAMES.get(str(fx["gift_item"]), fx["gift_item"]))
+			out.append(I18n.t("Regalo: una pieza de %s") % I18n.t(str(CATEGORY_NAMES.get(str(fx["gift_item"]), fx["gift_item"]))))
 		if fx.has("idle_stress"):
-			out.append("Héroes que se quedaron: %+d estrés" % int(fx["idle_stress"]))
+			out.append(I18n.t("Héroes que se quedaron: %+d estrés") % int(fx["idle_stress"]))
 		if bool(fx.get("idle_cure_quebranto", false)):
-			out.append("Héroes que se quedaron: salen del quebranto")
+			out.append(I18n.t("Héroes que se quedaron: salen del quebranto"))
 		if bool(fx.get("all_cure_quebranto", false)):
-			out.append("Todos los héroes salen del quebranto")
+			out.append(I18n.t("Todos los héroes salen del quebranto"))
 		if fx.has("idle_class_level"):
-			out.append("Héroes que se quedaron, clase %s: +1 de resolución" % str(fx["idle_class_level"]).replace("_", " "))
+			out.append(I18n.t("Héroes que se quedaron, clase %s: +1 de resolución") % str(fx["idle_class_level"]).replace("_", " "))
 		if fx.get("add_recruits", null) is Dictionary:
-			out.append("+%d candidatos de clase %s en la terminal" % [int(fx["add_recruits"].get("count", 1)), str(fx["add_recruits"].get("class", "")).replace("_", " ")])
+			out.append(I18n.t("+%d candidatos de clase %s en la terminal") % [int(fx["add_recruits"].get("count", 1)), str(fx["add_recruits"].get("class", "")).replace("_", " ")])
 		if fx.has("extra_recruits"):
-			out.append("+%d candidatos en la terminal" % int(fx["extra_recruits"]))
+			out.append(I18n.t("+%d candidatos en la terminal") % int(fx["extra_recruits"]))
 		if fx.has("add_roster_free"):
-			out.append("Un héroe se une gratis a la hacienda")
+			out.append(I18n.t("Un héroe se une gratis a la hacienda"))
 	for k in fx.get("price_pct", {}):
-		out.append("%s, %s: %s" % [CATEGORY_SHOP.get(k, "Pulpería"), CATEGORY_NAMES.get(k, k), _pct_text(int(fx["price_pct"][k]))])
+		out.append("%s, %s: %s" % [I18n.t(CATEGORY_SHOP.get(k, "Pulpería")), I18n.t(str(CATEGORY_NAMES.get(k, k))), _pct_text(int(fx["price_pct"][k]))])
 	for k in fx.get("first_buy_pct", {}):
-		out.append("Primer %s de la semana: %s" % [str(CATEGORY_NAMES.get(k, k)).trim_suffix("s"), _pct_text(int(fx["first_buy_pct"][k]))])
+		out.append(I18n.t("Primer %s de la semana: %s") % [str(I18n.t(str(CATEGORY_NAMES.get(k, k)))).trim_suffix("s"), _pct_text(int(fx["first_buy_pct"][k]))])
 	for k in fx.get("sell_rate", {}):
-		out.append("%s compra %s al %d%% del precio" % [SHOP_ARTICLE.get(CATEGORY_SHOP.get(k, "Pulpería"), "La pulpería"), CATEGORY_NAMES.get(k, k), int(round(float(fx["sell_rate"][k]) * 100))])
+		out.append(I18n.t("%s compra %s al %d%% del precio") % [I18n.t(SHOP_ARTICLE.get(CATEGORY_SHOP.get(k, "Pulpería"), "La pulpería")), I18n.t(str(CATEGORY_NAMES.get(k, k))), int(round(float(fx["sell_rate"][k]) * 100))])
 	for c in fx.get("closed", []):
-		out.append("Cerrado: %s" % SERVICE_NAMES.get(c, c))
+		out.append(I18n.t("Cerrado: %s") % I18n.t(str(SERVICE_NAMES.get(c, c))))
 	for k in fx.get("service_pct", {}):
-		out.append("%s: %s" % [SERVICE_NAMES.get(k, k), _pct_text(int(fx["service_pct"][k]))])
+		out.append("%s: %s" % [I18n.t(str(SERVICE_NAMES.get(k, k))), _pct_text(int(fx["service_pct"][k]))])
 	if fx.has("blocked_items"):
-		out.append("Artículos que no se venden: %d" % fx["blocked_items"].size())
+		out.append(I18n.t("Artículos que no se venden: %d") % fx["blocked_items"].size())
 	if fx.has("relief_pct"):
-		out.append("La Iglesia Vieja alivia %+d%% de estrés" % int(fx["relief_pct"]))
+		out.append(I18n.t("La Iglesia Vieja alivia %+d%% de estrés") % int(fx["relief_pct"]))
 	var m: Dictionary = fx.get("mission", {})
-	var where: String = " (solo %s)" % m["region"] if m.has("region") else ""
+	var where: String = I18n.t(" (solo %s)") % m["region"] if m.has("region") else ""
 	if m.has("xp_pct"):
-		out.append("Próxima expedición%s: %+d%% XP de resolución" % [where, int(m["xp_pct"])])
+		out.append(I18n.t("Próxima expedición%s: %+d%% XP de resolución") % [where, int(m["xp_pct"])])
 	if m.has("dmg_pct"):
-		out.append("Próxima expedición%s: %+d%% de daño" % [where, int(m["dmg_pct"])])
+		out.append(I18n.t("Próxima expedición%s: %+d%% de daño") % [where, int(m["dmg_pct"])])
 	if m.has("virtue_pct"):
-		out.append("Próxima expedición: %+d%% de probabilidad de Virtud" % int(m["virtue_pct"]))
+		out.append(I18n.t("Próxima expedición: %+d%% de probabilidad de Virtud") % int(m["virtue_pct"]))
 	if m.has("light_decay_pct"):
-		out.append("Próxima expedición: la Luz baja %+d%%" % int(m["light_decay_pct"]))
+		out.append(I18n.t("Próxima expedición: la Luz baja %+d%%") % int(m["light_decay_pct"]))
 	if m.has("loot_pct"):
-		out.append("Próxima expedición: colones encontrados %+d%%" % int(m["loot_pct"]))
+		out.append(I18n.t("Próxima expedición: colones encontrados %+d%%") % int(m["loot_pct"]))
 	if m.has("items_pct"):
-		out.append("Próxima expedición: artículos encontrados %+d%%" % int(m["items_pct"]))
+		out.append(I18n.t("Próxima expedición: artículos encontrados %+d%%") % int(m["items_pct"]))
 	if m.has("firewood"):
-		out.append("Próxima expedición: +%d leña" % int(m["firewood"]))
+		out.append(I18n.t("Próxima expedición: +%d leña") % int(m["firewood"]))
 	if bool(m.get("no_level_limits", false)):
-		out.append("Ningún héroe rechaza una expedición por su resolución")
+		out.append(I18n.t("Ningún héroe rechaza una expedición por su resolución"))
 	if m.get("tough", null) is Dictionary:
 		var t: Dictionary = m["tough"]
-		out.append("Próxima expedición: enemigos x%.2f PV y x%.2f daño; paga x%.1f y XP x%.1f" % [
+		out.append(I18n.t("Próxima expedición: enemigos x%.2f PV y x%.2f daño; paga x%.1f y XP x%.1f") % [
 			float(t.get("enemy_hp", 1)), float(t.get("enemy_dmg", 1)), float(t.get("reward", 1)), float(t.get("xp", 1))])
 	if m.has("treasure"):
-		out.append("Al completar la próxima expedición: %d–%d ₡ extra" % [int(m["treasure"][0]), int(m["treasure"][1])])
+		out.append(I18n.t("Al completar la próxima expedición: %d–%d ₡ extra") % [int(m["treasure"][0]), int(m["treasure"][1])])
 	if m.has("quebranto_start_stress"):
-		out.append("Próxima expedición: los quebrantados empiezan con +%d estrés" % int(m["quebranto_start_stress"]))
+		out.append(I18n.t("Próxima expedición: los quebrantados empiezan con +%d estrés") % int(m["quebranto_start_stress"]))
 	if fx.has("hire_veteran"):
-		out.append("En la terminal: un héroe de Resolución %d por %d ₡" % [int(BalanceScript.req(fx["hire_veteran"], "level", "town_events.json hire_veteran")), int(fx["hire_veteran"].get("price", 0))])
+		out.append(I18n.t("En la terminal: un héroe de Resolución %d por %d ₡") % [int(BalanceScript.req(fx["hire_veteran"], "level", "town_events.json hire_veteran")), int(fx["hire_veteran"].get("price", 0))])
 	if fx.has("resurrect"):
-		out.append("Escoja a un caído para que vuelva")
+		out.append(I18n.t("Escoja a un caído para que vuelva"))
 	if fx.has("steal_items"):
-		out.append("Lo robado aparece al completar la próxima expedición")
+		out.append(I18n.t("Lo robado aparece al completar la próxima expedición"))
 	if fx.get("offer", null) is Dictionary:
-		out.append("Oferta: %s (%d ₡)" % [fx["offer"].get("label", ""), int(fx["offer"].get("cost", 0))])
+		out.append(I18n.t("Oferta: %s (%d ₡)") % [fx["offer"].get("label", ""), int(fx["offer"].get("cost", 0))])
 	return out

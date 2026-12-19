@@ -44,7 +44,7 @@ const ENEMIES_PATH := "res://data/enemies.json"
 const ITEMS_PATH := "res://data/items.json"
 const CURIOS_PATH := "res://data/curios.json"
 const EQUIP_SLOTS := ["weapon", "armor", "accessory1", "accessory2"]
-const ELEMENT_NAMES := {
+const ELEMENT_NAMES := {  # i18n (translated where shown)
 	"fuego": "Fuego", "hielo": "Hielo", "rayo": "Rayo", "agua": "Agua",
 	"tierra": "Tierra", "viento": "Viento", "sagrado": "Sagrado", "oscuridad": "Oscuridad",
 }
@@ -342,7 +342,7 @@ func curio_options(curio: Dictionary) -> Array:
 		for ko in kos:
 			if str(ko.get("text", "")) == "":
 				ko["text"] = str(curio.get("key_text", ""))
-		out.append({"label": "Usar %s" % get_item(key).get("name", key), "enabled": true, "reason": "",
+		out.append({"label": tr("Usar %s") % get_item(key).get("name", key), "enabled": true, "reason": "",
 			"item": key, "cost": 0, "outcomes": kos})
 	var choices = curio.get("choices", null)
 	if choices is Array and not (choices as Array).is_empty():
@@ -352,17 +352,17 @@ func curio_options(curio: Dictionary) -> Array:
 			var label: String = str(c.get("label", "?"))
 			var reason: String = ""
 			if item != "":
-				label += " (gasta %s)" % get_item(item).get("name", item)
+				label += tr(" (gasta %s)") % get_item(item).get("name", item)
 				if item_count(item) <= 0:
-					reason = "No llevan %s." % get_item(item).get("name", item)
+					reason = tr("No llevan %s.") % get_item(item).get("name", item)
 			if cost > 0:
 				label += " (%d ₡)" % cost
 				if colones < cost:
-					reason = "No alcanza la plata (%d ₡)." % cost
+					reason = tr("No alcanza la plata (%d ₡).") % cost
 			out.append({"label": label, "enabled": reason == "", "reason": reason, "item": item, "cost": cost,
 				"outcomes": c.get("outcomes", [])})
 	else:
-		out.append({"label": "Examinar", "enabled": true, "reason": "", "item": "", "cost": 0, "outcomes": curio.get("blind", [])})
+		out.append({"label": tr("Examinar"), "enabled": true, "reason": "", "item": "", "cost": 0, "outcomes": curio.get("blind", [])})
 	return out
 
 
@@ -424,7 +424,7 @@ func pick_curio_option(option: Dictionary) -> Dictionary:
 		roll -= float(o.get("weight", 1))
 		if roll <= 0.0:
 			return o
-	return table.back() if not table.is_empty() else {"text": "No pasa nada."}
+	return table.back() if not table.is_empty() else {"text": tr("No pasa nada.")}
 
 
 ## Applies an event outcome (curios.json, traps.json) to the party/mission. Returns log
@@ -444,25 +444,25 @@ func apply_event_outcome(outcome: Dictionary) -> PackedStringArray:
 			if bool(h.get("al_borde", false)):
 				h["al_borde"] = false
 				h["convaleciente"] = true
-		logs.append("+%d PV a la cuadrilla." % int(outcome["heal_party"]))
+		logs.append(tr("+%d PV a la cuadrilla.") % int(outcome["heal_party"]))
 	if outcome.has("stress_party"):
 		for h in living:
 			logs.append_array(StressSystemScript.add_stress(h, int(outcome["stress_party"])))
-		logs.append("Estrés %+d a la cuadrilla." % int(outcome["stress_party"]))
+		logs.append(tr("Estrés %+d a la cuadrilla.") % int(outcome["stress_party"]))
 	if outcome.has("stress_random") and not victim.is_empty():
-		logs.append("%s: estrés %+d." % [victim.get("name", "?"), int(outcome["stress_random"])])
+		logs.append(tr("%s: estrés %+d.") % [victim.get("name", "?"), int(outcome["stress_random"])])
 		logs.append_array(StressSystemScript.add_stress(victim, int(outcome["stress_random"])))
 	if outcome.has("light"):
 		var before: int = mission_light
 		mission_light = clampi(mission_light + int(outcome["light"]), 0, light_max())
-		logs.append("Luz %+d." % (mission_light - before))
+		logs.append(tr("Luz %+d.") % (mission_light - before))
 	if outcome.has("damage_random") and not victim.is_empty():
 		var amt: int = int(outcome["damage_random"])
-		logs.append("%s pierde %d PV." % [victim.get("name", "?"), amt])
+		logs.append(tr("%s pierde %d PV.") % [victim.get("name", "?"), amt])
 		logs.append_array(HeroDamageScript.take(victim, amt))
 	if outcome.has("damage_party"):
 		for h in living:
-			logs.append("%s pierde %d PV." % [h.get("name", "?"), int(outcome["damage_party"])])
+			logs.append(tr("%s pierde %d PV.") % [h.get("name", "?"), int(outcome["damage_party"])])
 			logs.append_array(HeroDamageScript.take(h, int(outcome["damage_party"])))
 	var ap = outcome.get("applies", null)
 	if ap is Dictionary and not victim.is_empty():
@@ -479,15 +479,15 @@ func apply_event_outcome(outcome: Dictionary) -> PackedStringArray:
 		if b is Dictionary and not victim.is_empty():
 			var fights: int = int(BalanceScript.req(b, "fights", "event %s" % key))
 			for h in (living if bool(b.get("party", false)) else [victim]):
-				CampingSystemScript.add_buff(h, "evento", str(b.get("name", "")), b.get("mods", {}), fights, "lugar extraño")
-				logs.append("%s: %s (%s) por %d peleas." % [h.get("name", "?"), b.get("name", ""), CampingSystemScript.mods_text(b.get("mods", {})), fights])
+				CampingSystemScript.add_buff(h, "evento", str(b.get("name", "")), b.get("mods", {}), fights, tr("lugar extraño"))
+				logs.append(tr("%s: %s (%s) por %d peleas.") % [h.get("name", "?"), b.get("name", ""), CampingSystemScript.mods_text(b.get("mods", {})), fights])
 	if outcome.has("colones"):
 		var c = outcome["colones"]
 		var amt_c: int = randi_range(int(c[0]), int(c[1])) if c is Array and c.size() >= 2 else int(c)
 		amt_c = int(round(amt_c * loot_mult()))
 		colones += amt_c
 		ledger_add("loot_colones", amt_c)
-		logs.append("+%d colones." % amt_c)
+		logs.append(tr("+%d colones.") % amt_c)
 	if outcome.has("reliquias"):
 		logs.append(grant_reliquias(int(outcome["reliquias"])))
 	if outcome.has("fragmentos"):
@@ -499,27 +499,27 @@ func apply_event_outcome(outcome: Dictionary) -> PackedStringArray:
 			var got_eq: int = add_item(pick, items_mult())
 			if got_eq > 0:
 				ledger_item(pick, got_eq)
-				logs.append("Encuentran: %s." % get_item(pick).get("name", pick))
+				logs.append(tr("Encuentran: %s.") % get_item(pick).get("name", pick))
 			else:
-				logs.append("Había %s, pero no cabe en la alforja." % get_item(pick).get("name", pick))
+				logs.append(tr("Había %s, pero no cabe en la alforja.") % get_item(pick).get("name", pick))
 	var add = outcome.get("add_item", null)
 	if add is Dictionary:
 		var got: int = add_item(str(add.get("id", "")), int(add.get("qty", 1)) * items_mult())
 		ledger_item(str(add.get("id", "")), got)
 		if got > 0:
-			logs.append("Encuentran: %s." % get_item(str(add.get("id", ""))).get("name", ""))
+			logs.append(tr("Encuentran: %s.") % get_item(str(add.get("id", ""))).get("name", ""))
 	if bool(outcome.get("reveal_neighbors", false)):
 		scout_from(current_node_id)
-		logs.append("Se revelan las salas cercanas.")
+		logs.append(tr("Se revelan las salas cercanas."))
 	# P6-02: forced-movement terrain shuffles the formation; a false exit leads back.
 	if bool(outcome.get("shuffle_party", false)) and party.size() > 1:
 		party.shuffle()
-		logs.append("La cuadrilla queda revuelta: cambian de posición.")
+		logs.append(tr("La cuadrilla queda revuelta: cambian de posición."))
 	if bool(outcome.get("send_back", false)) and previous_node_id != "" and mission_active:
 		var back: String = previous_node_id
 		previous_node_id = current_node_id
 		current_node_id = back
-		logs.append("Era una salida falsa: vuelven al cuarto de antes.")
+		logs.append(tr("Era una salida falsa: vuelven al cuarto de antes."))
 	# P6-12 party split (owner 2026-11-28): the fog takes one living hero for the next fight.
 	if outcome.get("lose_hero", null) != null:
 		logs.append_array(_lose_a_hero(outcome["lose_hero"]))
@@ -527,7 +527,7 @@ func apply_event_outcome(outcome: Dictionary) -> PackedStringArray:
 		for nid in mission_nodes_index.keys():
 			if not scouted_node_ids.has(str(nid)):
 				scouted_node_ids.append(str(nid))
-		logs.append("Se revela todo el mapa.")
+		logs.append(tr("Se revela todo el mapa."))
 	return logs
 
 
@@ -543,7 +543,7 @@ func _lose_a_hero(spec) -> PackedStringArray:
 	var h: Dictionary = living[randi() % living.size()]
 	h["lost_fights"] = 1
 	h["lost_stress"] = int(spec.get("stress", 0)) if spec is Dictionary else 0
-	logs.append("La niebla se lleva a %s: se pierde de la cuadrilla y no estará en la próxima pelea." % h.get("name", "?"))
+	logs.append(tr("La niebla se lleva a %s: se pierde de la cuadrilla y no estará en la próxima pelea.") % h.get("name", "?"))
 	return logs
 
 
@@ -576,7 +576,7 @@ func rejoin_lost_heroes(fought: Array) -> PackedStringArray:
 			h.erase("lost_fights")
 			var st: int = int(h.get("lost_stress", 0))
 			h.erase("lost_stress")
-			logs.append("%s encuentra el camino de vuelta a la cuadrilla." % h.get("name", "?"))
+			logs.append(tr("%s encuentra el camino de vuelta a la cuadrilla.") % h.get("name", "?"))
 			if st > 0:
 				logs.append_array(StressSystemScript.add_stress(h, st))
 	return logs
@@ -682,9 +682,9 @@ func is_cursed(item_id: String) -> bool:
 	return bool(get_item(item_id).get("cursed", false))
 
 
-const SHOP_NAMES := {"pulperia": "La pulpería", "taller": "El taller", "feria": "La Feria Nocturna"}
+const SHOP_NAMES := {"pulperia": "La pulpería", "taller": "El taller", "feria": "La Feria Nocturna"}  # i18n
 ## What each shop buys back, for the "wrong shop" message.
-const SHOP_BUYS := {"pulperia": "consumibles", "taller": "armas y armaduras", "feria": "accesorios"}
+const SHOP_BUYS := {"pulperia": "consumibles", "taller": "armas y armaduras", "feria": "accesorios"}  # i18n
 
 
 ## Why its shop won't sell this now ("" if it will).
@@ -692,13 +692,13 @@ func buy_block_reason(item_id: String) -> String:
 	var ev: Dictionary = active_event()
 	var shop: String = shop_of(item_id)
 	if TownEventsScript.is_closed(ev, shop + "_compra"):
-		return "%s está cerrad%s esta semana (%s)." % [SHOP_NAMES[shop], "o" if shop == "taller" else "a", ev.get("name", "")]
+		return tr("%s está cerrad%s esta semana (%s).") % [I18n.t(str(SHOP_NAMES[shop])), "o" if shop == "taller" else "a", ev.get("name", "")]
 	if shop == "feria" and not feria_stock.has(item_id):
-		return "La Feria Nocturna no trae %s esta semana." % get_item(item_id).get("name", item_id)
+		return tr("La Feria Nocturna no trae %s esta semana.") % get_item(item_id).get("name", item_id)
 	if shop == "taller" and not taller_stock.has(item_id):
-		return "El taller no tiene %s esta semana." % get_item(item_id).get("name", item_id)
+		return tr("El taller no tiene %s esta semana.") % get_item(item_id).get("name", item_id)
 	if TownEventsScript.is_blocked(ev, item_id):
-		return "Esta semana no se vende %s (%s)." % [get_item(item_id).get("name", item_id), ev.get("name", "")]
+		return tr("Esta semana no se vende %s (%s).") % [get_item(item_id).get("name", item_id), ev.get("name", "")]
 	return ""
 
 
@@ -706,18 +706,18 @@ func buy_block_reason(item_id: String) -> String:
 func buy_item(item_id: String) -> String:
 	var item: Dictionary = get_item(item_id)
 	if item.is_empty():
-		return "Ese artículo no existe."
+		return tr("Ese artículo no existe.")
 	var why: String = buy_block_reason(item_id)
 	if why != "":
 		return why
 	var price: int = item_price(item_id)
 	if colones < price:
-		return "No alcanza: %s cuesta %d ₡." % [item.get("name", item_id), price]
+		return tr("No alcanza: %s cuesta %d ₡.") % [item.get("name", item_id), price]
 	var frag: int = item_fragmentos(item_id)
 	if fragmentos < frag:
-		return "Faltan Fragmentos Infernales: %s cuesta %d (hay %d)." % [item.get("name", item_id), frag, fragmentos]
+		return tr("Faltan Fragmentos Infernales: %s cuesta %d (hay %d).") % [item.get("name", item_id), frag, fragmentos]
 	if add_item(item_id, 1) == 0:
-		return "No cabe más en la alforja."
+		return tr("No cabe más en la alforja.")
 	colones -= price
 	fragmentos -= frag
 	if shop_of(item_id) == "feria":
@@ -726,7 +726,7 @@ func buy_item(item_id: String) -> String:
 		taller_stock.erase(item_id)
 	if TownEventsScript.first_buy_pct(active_event(), item) != 0:
 		event_flags["first_buy_used"] = true
-	return "Compraste %s (-%d ₡)." % [item.get("name", item_id), price]
+	return tr("Compraste %s (-%d ₡).") % [item.get("name", item_id), price]
 
 
 ## Fragmentos Infernales an infernal piece costs on top of its colones (P6-50; 0 for the rest).
@@ -842,36 +842,36 @@ func sell_price(item_id: String) -> int:
 ## Returns a message for the hub.
 func sell_item(item_id: String, shop: String = "") -> String:
 	if item_count(item_id) <= 0:
-		return "No tienes ese artículo."
+		return tr("No tienes ese artículo.")
 	if shop == "":
 		shop = shop_of(item_id)
 	var own: String = shop_of(item_id)
 	if shop != own:
 		if shop == "pulperia":
-			return "La pulpería no compra equipo; %s se vende%s en %s." % ["los accesorios" if own == "feria" else "las armas y armaduras", "n", "la Feria Nocturna" if own == "feria" else "el taller"]
-		return "%s solo compra %s; esto se vende en %s." % [SHOP_NAMES.get(shop, shop), SHOP_BUYS.get(shop, ""), str(SHOP_NAMES.get(own, own)).to_lower()]
+			return tr("La pulpería no compra equipo; %s se vende%s en %s.") % [tr("los accesorios") if own == "feria" else tr("las armas y armaduras"), "n", tr("la Feria Nocturna") if own == "feria" else tr("el taller")]
+		return tr("%s solo compra %s; esto se vende en %s.") % [I18n.t(str(SHOP_NAMES.get(shop, shop))), I18n.t(str(SHOP_BUYS.get(shop, ""))), str(I18n.t(str(SHOP_NAMES.get(own, own)))).to_lower()]
 	if TownEventsScript.is_closed(active_event(), shop + "_venta"):
-		return "%s no compra nada esta semana (%s)." % [SHOP_NAMES.get(shop, shop), active_event().get("name", "")]
+		return tr("%s no compra nada esta semana (%s).") % [I18n.t(str(SHOP_NAMES.get(shop, shop))), active_event().get("name", "")]
 	var price: int = sell_price(item_id)
 	remove_item(item_id, 1)
 	colones += price
-	return "Vendiste %s (+%d ₡)." % [get_item(item_id).get("name", item_id), price]
+	return tr("Vendiste %s (+%d ₡).") % [get_item(item_id).get("name", item_id), price]
 
 
 ## Why `hero` can't use an item right now outside combat, or "" if they can.
 func item_block_reason_outside_combat(item_id: String, hero: Dictionary) -> String:
 	var item: Dictionary = get_item(item_id)
 	if item.is_empty() or item_count(item_id) <= 0:
-		return "No tienes ese artículo."
+		return tr("No tienes ese artículo.")
 	if not ItemEffectsScript.is_usable(item, false):
 		if str(item.get("usable", "")) == "curio":
-			return "Se usa en un lugar extraño."
-		return "Solo se usa en combate."
+			return tr("Se usa en un lugar extraño.")
+		return tr("Solo se usa en combate.")
 	if hero.is_empty() or bool(hero.get("dead", false)):
-		return "Elige un héroe vivo."
+		return tr("Elige un héroe vivo.")
 	var limit: int = int(item.get("uses_per_node", 1))
 	if int(node_item_uses.get(_item_use_key(hero, item_id), 0)) >= limit:
-		return "%s ya usó %s en este lugar." % [hero.get("name", "?"), item.get("name", item_id)]
+		return tr("%s ya usó %s en este lugar.") % [hero.get("name", "?"), item.get("name", item_id)]
 	return ""
 
 
@@ -890,7 +890,7 @@ func use_item_outside_combat(item_id: String, hero: Dictionary) -> PackedStringA
 	var light: int = ItemEffectsScript.light_amount(item)
 	if light != 0:
 		mission_light = clampi(mission_light + light, 0, light_max())
-		logs.append("La luz sube a %d." % mission_light)
+		logs.append(tr("La luz sube a %d.") % mission_light)
 	if str(item.get("target", "")) == "party":
 		for h in party:
 			if h is Dictionary:
@@ -922,7 +922,7 @@ func skill_rank_cost(hero: Dictionary, skill_id: String) -> int:
 ## "" when the next rank can be bought now; otherwise the reason (Spanish).
 func skill_rank_block_reason(hero: Dictionary, skill_id: String) -> String:
 	if TownEventsScript.is_closed(active_event(), "casa_comunal"):
-		return "La Casa Comunal está cerrada esta semana (%s)." % active_event().get("name", "")
+		return tr("La Casa Comunal está cerrada esta semana (%s).") % active_event().get("name", "")
 	return SkillRanksScript.block_reason(hero, skill_id, colones, skill_rank_cost(hero, skill_id), skill_rank_cap())
 
 
@@ -937,7 +937,7 @@ func buy_skill_rank(hero: Dictionary, skill_id: String) -> String:
 		hero["skill_ranks"] = {}
 	var r: int = SkillRanksScript.rank(hero, skill_id) + 1
 	hero["skill_ranks"][skill_id] = r
-	return "En la Casa Comunal, %s practica %s: ahora es rango %d (-%d ₡)." % [hero.get("name", "?"), sk_name, r, cost]
+	return tr("En la Casa Comunal, %s practica %s: ahora es rango %d (-%d ₡).") % [hero.get("name", "?"), sk_name, r, cost]
 
 
 # --- Casa Comunal: learning skills and the 4 brought (P3-17, owner 2026-11-23) ------------
@@ -957,7 +957,7 @@ func skill_learn_cost(hero: Dictionary) -> int:
 
 func skill_learn_block_reason(hero: Dictionary, skill_id: String) -> String:
 	if TownEventsScript.is_closed(active_event(), "casa_comunal"):
-		return "La Casa Comunal está cerrada esta semana (%s)." % active_event().get("name", "")
+		return tr("La Casa Comunal está cerrada esta semana (%s).") % active_event().get("name", "")
 	return SkillLoadoutScript.learn_block_reason(hero, hero_template(hero), skill_id, colones, skill_learn_cost(hero))
 
 
@@ -971,7 +971,7 @@ func learn_skill(hero: Dictionary, skill_id: String) -> String:
 	var k: Array = SkillLoadoutScript.known(hero)
 	k.append(skill_id)
 	hero["skill_known"] = k
-	return "En la Casa Comunal, %s aprende %s (-%d ₡). Puede llevarla en vez de otra." % [hero.get("name", "?"), sk_name, cost]
+	return tr("En la Casa Comunal, %s aprende %s (-%d ₡). Puede llevarla en vez de otra.") % [hero.get("name", "?"), sk_name, cost]
 
 
 ## "" when `skill_id` can go in loadout slot `slot` now (free, in town only).
@@ -988,8 +988,8 @@ func set_skill_slot(hero: Dictionary, slot: int, skill_id: String) -> String:
 	var old: String = str(hero["skill_ids"][slot])
 	hero["skill_ids"] = SkillLoadoutScript.swapped(hero, slot, skill_id)
 	if not (hero["skill_ids"] as Array).has(old):
-		return "%s lleva %s en vez de %s." % [hero.get("name", "?"), sk_name, get_skill(old).get("name", old)]
-	return "%s cambia de lugar %s y %s." % [hero.get("name", "?"), sk_name, get_skill(old).get("name", old)]
+		return tr("%s lleva %s en vez de %s.") % [hero.get("name", "?"), sk_name, get_skill(old).get("name", old)]
+	return tr("%s cambia de lugar %s y %s.") % [hero.get("name", "?"), sk_name, get_skill(old).get("name", old)]
 
 
 # --- Taller: weapon and armor ranks (P3-05d, doc 04 §3.4) ---------------------------------
@@ -1009,14 +1009,14 @@ func gear_rank_cost(hero: Dictionary, kind: String) -> int:
 
 func gear_rank_block_reason(hero: Dictionary, kind: String) -> String:
 	if TownEventsScript.is_closed(active_event(), "taller_compra"):
-		return "El taller está cerrado esta semana (%s)." % active_event().get("name", "")
+		return tr("El taller está cerrado esta semana (%s).") % active_event().get("name", "")
 	return GearRanksScript.block_reason(hero, kind, gear_rank_cap(kind), colones, gear_rank_cost(hero, kind), fragmentos)
 
 
 ## Afilar el arma / Reforzar la armadura. Returns a message for the hub.
 func buy_gear_rank(hero: Dictionary, kind: String) -> String:
 	var why: String = gear_rank_block_reason(hero, kind)
-	var what: String = "el arma" if kind == "weapon" else "la armadura"
+	var what: String = tr("el arma") if kind == "weapon" else tr("la armadura")
 	if why != "":
 		return "%s — %s: %s" % [hero.get("name", "?"), what, why]
 	var r: int = GearRanksScript.rank(hero, kind) + 1
@@ -1028,8 +1028,8 @@ func buy_gear_rank(hero: Dictionary, kind: String) -> String:
 		hero["gear_ranks"] = {}
 	hero["gear_ranks"][kind] = r
 	recompute_stats(hero)
-	return "En el taller %s %s de %s: rango %d, %s (-%d ₡%s)." % ["afilan" if kind == "weapon" else "refuerzan", what,
-		hero.get("name", "?"), r, GearRanksScript.bonus_text(kind, r), cost, (", -%d Fragmento%s Infernal%s" % [frag, "" if frag == 1 else "s", "" if frag == 1 else "es"]) if frag > 0 else ""]
+	return tr("En el taller %s %s de %s: rango %d, %s (-%d ₡%s).") % [tr("afilan") if kind == "weapon" else tr("refuerzan"), what,
+		hero.get("name", "?"), r, GearRanksScript.bonus_text(kind, r), cost, (tr(", -%d Fragmento%s Infernal%s") % [frag, "" if frag == 1 else "s", "" if frag == 1 else "es"]) if frag > 0 else ""]
 
 
 # --- Guardabosques del Arenal (camp skills, P3-13, doc 02 §9) ------------------------------
@@ -1054,7 +1054,7 @@ func camp_extra_class_skills() -> int:
 ## "" when the Guardabosques is open this week; otherwise the reason.
 func camp_closed_reason() -> String:
 	if TownEventsScript.is_closed(active_event(), "guardabosques"):
-		return "El Guardabosques está cerrado esta semana (%s)." % active_event().get("name", "")
+		return tr("El Guardabosques está cerrado esta semana (%s).") % active_event().get("name", "")
 	return ""
 
 
@@ -1063,11 +1063,11 @@ func camp_learn_block_reason(hero: Dictionary, sid: String) -> String:
 	if camp_closed_reason() != "":
 		return camp_closed_reason()
 	if not CampingSystemScript.class_pool(hero).any(func(sk): return str(sk["id"]) == sid):
-		return "No es de su oficio."
+		return tr("No es de su oficio.")
 	if CampingSystemScript.knows(hero, sid):
-		return "Ya la conoce."
+		return tr("Ya la conoce.")
 	if colones < camp_price("learn"):
-		return "No alcanza la plata."
+		return tr("No alcanza la plata.")
 	return ""
 
 
@@ -1079,7 +1079,7 @@ func learn_camp_skill(hero: Dictionary, sid: String) -> String:
 	var cost: int = camp_price("learn")
 	colones -= cost
 	hero["camp_known"] = CampingSystemScript.known_ids(hero) + [sid]
-	return "El guardabosques le enseña a %s: %s (-%d ₡)." % [hero.get("name", "?"), nm, cost]
+	return tr("El guardabosques le enseña a %s: %s (-%d ₡).") % [hero.get("name", "?"), nm, cost]
 
 
 ## "" when `sid` can be made the hero's fixed camp skill now; otherwise the reason.
@@ -1087,11 +1087,11 @@ func camp_fix_block_reason(hero: Dictionary, sid: String) -> String:
 	if camp_closed_reason() != "":
 		return camp_closed_reason()
 	if not CampingSystemScript.knows(hero, sid):
-		return "Primero tiene que aprenderla."
+		return tr("Primero tiene que aprenderla.")
 	if CampingSystemScript.fixed_id(hero) == sid:
-		return "Ya es la fija."
+		return tr("Ya es la fija.")
 	if colones < camp_price("fix"):
-		return "No alcanza la plata."
+		return tr("No alcanza la plata.")
 	return ""
 
 
@@ -1100,7 +1100,7 @@ func fix_camp_skill(hero: Dictionary, sid: String) -> String:
 	if sid == "":
 		var old: String = CampingSystemScript.fixed_id(hero)
 		hero["camp_fixed"] = ""
-		return "%s ya no lleva %s fija." % [hero.get("name", "?"), CampingSystemScript.skill(old).get("name", old)] if old != "" else ""
+		return tr("%s ya no lleva %s fija.") % [hero.get("name", "?"), CampingSystemScript.skill(old).get("name", old)] if old != "" else ""
 	var nm: String = str(CampingSystemScript.skill(sid).get("name", sid))
 	var why: String = camp_fix_block_reason(hero, sid)
 	if why != "":
@@ -1108,7 +1108,7 @@ func fix_camp_skill(hero: Dictionary, sid: String) -> String:
 	var cost: int = camp_price("fix")
 	colones -= cost
 	hero["camp_fixed"] = sid
-	return "%s va a usar %s en cada fogata (-%d ₡)." % [hero.get("name", "?"), nm, cost]
+	return tr("%s va a usar %s en cada fogata (-%d ₡).") % [hero.get("name", "?"), nm, cost]
 
 
 ## The shared camp skills the hero could switch to (the one of the 3 they don't carry).
@@ -1122,9 +1122,9 @@ func camp_swap_block_reason(hero: Dictionary, old_id: String, new_id: String) ->
 	if camp_closed_reason() != "":
 		return camp_closed_reason()
 	if not hero.get("camp_skill_ids", []).has(old_id) or not camp_shared_options(hero).has(new_id):
-		return "No se puede cambiar."
+		return tr("No se puede cambiar.")
 	if colones < camp_price("shared_swap"):
-		return "No alcanza la plata."
+		return tr("No alcanza la plata.")
 	return ""
 
 
@@ -1138,7 +1138,7 @@ func swap_shared_camp_skill(hero: Dictionary, old_id: String, new_id: String) ->
 	var ids: Array = hero["camp_skill_ids"].duplicate()
 	ids[ids.find(old_id)] = new_id
 	hero["camp_skill_ids"] = ids
-	return "%s cambia %s por %s (-%d ₡)." % [hero.get("name", "?"), CampingSystemScript.skill(old_id).get("name", old_id), nm, cost]
+	return tr("%s cambia %s por %s (-%d ₡).") % [hero.get("name", "?"), CampingSystemScript.skill(old_id).get("name", old_id), nm, cost]
 
 
 func get_hero_template(hero_id: String) -> Dictionary:
@@ -1333,14 +1333,14 @@ func item_tooltip(item_id: String) -> String:
 	if not parts.is_empty():
 		lines.append(" · ".join(parts))
 	lines.append(str(p["where"]))
-	lines.append("Compra %d ₡ · Venta %d ₡" % [int(p["price"]), int(p["sell"])])
+	lines.append(tr("Compra %d ₡ · Venta %d ₡") % [int(p["price"]), int(p["sell"])])
 	return "\n".join(lines)
 
 
 ## The facts an item tooltip shows, split so the UI can lay them out:
 ## {name, description, kind, slot, stats: Array[String], where, price (list price),
 ## now (this week's price, town events included), sell}.
-const GEAR_STAT_LABELS := {"damage": "Daño", "accuracy": "Precisión", "crit": "Crítico", "dodge": "Esquiva",
+const GEAR_STAT_LABELS := {"damage": "Daño", "accuracy": "Precisión", "crit": "Crítico", "dodge": "Esquiva",  # i18n
 	"speed": "Velocidad", "hp_max": "PV máx.", "prot": "Protección %", "stress_resist": "Resist. estrés %"}
 
 
@@ -1351,91 +1351,91 @@ func item_tooltip_parts(item_id: String) -> Dictionary:
 	var labels: Dictionary = GEAR_STAT_LABELS
 	var parts: PackedStringArray = PackedStringArray()
 	if bool(it.get("cursed", false)):
-		parts.append("Maldito: mucho poder, con su precio")
+		parts.append(tr("Maldito: mucho poder, con su precio"))
 	if is_infernal(item_id):
-		parts.append("Infernal: cuesta también %d Fragmento%s Infernal%s" % [item_fragmentos(item_id), "" if item_fragmentos(item_id) == 1 else "s", "" if item_fragmentos(item_id) == 1 else "es"])
-	var slot_names := {"weapon": "Arma", "armor": "Armadura", "accessory": "Accesorio"}
+		parts.append(tr("Infernal: cuesta también %d Fragmento%s Infernal%s") % [item_fragmentos(item_id), "" if item_fragmentos(item_id) == 1 else "s", "" if item_fragmentos(item_id) == 1 else "es"])
+	var slot_names := {"weapon": tr("Arma"), "armor": tr("Armadura"), "accessory": tr("Accesorio")}
 	for k in it.get("bonus", {}):
-		parts.append("%s %+d" % [labels.get(k, k), int(it["bonus"][k])])
+		parts.append("%s %+d" % [tr(str(labels.get(k, k))), int(it["bonus"][k])])
 	if str(it.get("element", "")) != "":
-		parts.append("Elemento: %s" % ELEMENT_NAMES.get(str(it["element"]), it["element"]))
+		parts.append(tr("Elemento: %s") % I18n.t(str(ELEMENT_NAMES.get(str(it["element"]), it["element"]))))
 	for e in it.get("resist", {}):
 		var m: float = float(it["resist"][e])
-		parts.append("%s %s" % ["Inmune a" if m == 0.0 else ("Débil a" if m > 1.0 else "Resiste"), ELEMENT_NAMES.get(str(e), e)])
+		parts.append("%s %s" % [tr("Inmune a") if m == 0.0 else (tr("Débil a") if m > 1.0 else tr("Resiste")), I18n.t(str(ELEMENT_NAMES.get(str(e), e)))])
 	var SE = load("res://scripts/domain/status_effects.gd")
 	for st in it.get("immune", []):
-		parts.append("Inmune: %s" % SE.display_name(str(st)))
+		parts.append(tr("Inmune: %s") % SE.display_name(str(st)))
 	var cats: Dictionary = {}
 	for c in SE.resist_categories():
 		cats[str(c["id"])] = str(c["name"])
 	for k in it.get("status_resist", {}):
-		parts.append("Resist. %s %+d%%" % [cats.get(k, k), int(it["status_resist"][k])])
+		parts.append(tr("Resist. %s %+d%%") % [cats.get(k, k), int(it["status_resist"][k])])
 	# P8-06: a trinket set piece names its set and what the full set adds.
 	var set_def: Dictionary = ItemSetsScript.get_set(str(it.get("set", "")))
 	if not set_def.is_empty():
-		parts.append("Juego: %s (%s)" % [set_def.get("name", ""), " + ".join(ItemSetsScript.piece_names(str(set_def["id"]), _items_by_id))])
-		parts.append("Con %d piezas: %s" % [ItemSetsScript.pieces(set_def), ", ".join(set_bonus_lines(set_def))])
+		parts.append(tr("Juego: %s (%s)") % [set_def.get("name", ""), " + ".join(ItemSetsScript.piece_names(str(set_def["id"]), _items_by_id))])
+		parts.append(tr("Con %d piezas: %s") % [ItemSetsScript.pieces(set_def), ", ".join(set_bonus_lines(set_def))])
 	var oh = it.get("on_hit", null)
 	if oh is Dictionary:
-		parts.append("Al golpear: %d%% %s" % [int(round(float(oh.get("chance", 1.0)) * 100)), SE.display_name(str(oh.get("status", ""))).to_lower()])
+		parts.append(tr("Al golpear: %d%% %s") % [int(round(float(oh.get("chance", 1.0)) * 100)), SE.display_name(str(oh.get("status", ""))).to_lower()])
 	var ss = it.get("start_status", null)
 	if ss is Dictionary:
-		parts.append("Empieza cada pelea: %s" % SE.display_name(str(ss.get("status", ""))).to_lower())
+		parts.append(tr("Empieza cada pelea: %s") % SE.display_name(str(ss.get("status", ""))).to_lower())
 	var fx: Dictionary = it.get("effects", {})
 	# What a consumable does, in the order the rules apply it (item_effects.gd; owner
 	# 2026-11-19: every item says what it does). The validator rejects effect keys not
 	# described here (ITEM_EFFECT_KEYS in tools/validate_data.py).
-	var who: String = {"ally": "un aliado", "party": "toda la cuadrilla", "enemy": "un enemigo"}.get(str(it.get("target", "")), "")
+	var who: String = {"ally": tr("un aliado"), "party": tr("toda la cuadrilla"), "enemy": tr("un enemigo")}.get(str(it.get("target", "")), "")
 	if fx.has("heal"):
-		parts.append("Cura %d PV%s" % [int(fx["heal"]), " a " + who if who != "" and str(it.get("target", "")) != "ally" else ""])
+		parts.append(tr("Cura %d PV%s") % [int(fx["heal"]), " a " + who if who != "" and str(it.get("target", "")) != "ally" else ""])
 	if fx.has("stress"):
 		var st: int = int(fx["stress"])
-		parts.append(("Quita %d de estrés" % -st) if st < 0 else ("Suma %d de estrés" % st))
+		parts.append((tr("Quita %d de estrés") % -st) if st < 0 else (tr("Suma %d de estrés") % st))
 	if fx.has("damage"):
 		var dmg: Array = fx["damage"]
 		var el: String = str(fx.get("element", ""))
-		parts.append("Daño %d–%d%s a %s" % [int(dmg[0]), int(dmg[1]), (" de " + str(ELEMENT_NAMES.get(el, el)).to_lower()) if el != "" else "", who if who != "" else "un enemigo"])
+		parts.append(tr("Daño %d–%d%s a %s") % [int(dmg[0]), int(dmg[1]), (tr(" de %s") % [str(I18n.t(str(ELEMENT_NAMES.get(el, el)))).to_lower()]) if el != "" else "", who if who != "" else tr("un enemigo")])
 	if fx.has("light"):
-		parts.append("Luz %+d" % int(fx["light"]))
+		parts.append(tr("Luz %+d") % int(fx["light"]))
 	var risk = fx.get("hp_risk", null)
 	if risk is Dictionary:
-		parts.append("%d%% de que le dé la goma: −%d PV" % [int(round(float(risk.get("chance", 0)) * 100)), int(risk.get("amount", 0))])
+		parts.append(tr("%d%% de que le dé la goma: −%d PV") % [int(round(float(risk.get("chance", 0)) * 100)), int(risk.get("amount", 0))])
 	if bool(fx.get("cure_all", false)):
-		parts.append("Quita TODOS los males")
+		parts.append(tr("Quita TODOS los males"))
 	elif not fx.get("cure", []).is_empty():
 		var cn: PackedStringArray = PackedStringArray()
 		for c in fx["cure"]:
 			cn.append(SE.display_name(str(c)).to_lower())
-		parts.append("Quita: " + ", ".join(cn))
+		parts.append(tr("Quita: %s") % [", ".join(cn)])
 	var ap = it.get("effects", {}).get("applies", null)
 	if ap is Dictionary:
 		var line: String = SE.display_name(str(ap.get("status", "")))
 		if float(ap.get("chance", 1.0)) < 1.0:
-			line = "%d%% de %s" % [int(round(float(ap["chance"]) * 100)), line.to_lower()]
+			line = tr("%d%% de %s") % [int(round(float(ap["chance"]) * 100)), line.to_lower()]
 		if int(ap.get("turns", 0)) > 0:
-			line += " (%d turno%s)" % [int(ap["turns"]), "" if int(ap["turns"]) == 1 else "s"]
+			line += tr(" (%d turno%s)") % [int(ap["turns"]), "" if int(ap["turns"]) == 1 else "s"]
 		var mods: PackedStringArray = PackedStringArray()
 		if ap.get("mods") is Dictionary:
 			for m in ap["mods"]:
-				mods.append("%+d %s" % [int(ap["mods"][m]), SkillRanksScript.MOD_NAMES.get(str(m), str(m))])
-		parts.append(("Al enemigo: " if str(it.get("target", "")) == "enemy" else "Deja ") + line + (": " + ", ".join(mods) if not mods.is_empty() else ""))
+				mods.append("%+d %s" % [int(ap["mods"][m]), I18n.t(str(SkillRanksScript.MOD_NAMES.get(str(m), str(m))))])
+		parts.append((tr("Al enemigo: ") if str(it.get("target", "")) == "enemy" else tr("Deja ")) + line + (": " + ", ".join(mods) if not mods.is_empty() else ""))
 	var keys: Array = it.get("curio_keys", [])
 	if not keys.is_empty():
-		parts.append("Sirve en: " + ", ".join(keys.map(func(c): return str(get_curio(str(c)).get("name", c)))))
+		parts.append(tr("Sirve en: %s") % [", ".join(keys.map(func(c): return str(get_curio(str(c)).get("name", c))))])
 	if bool(it.get("scout", false)):
-		parts.append("Muestra la vida exacta, los ataques y las debilidades de los enemigos")
+		parts.append(tr("Muestra la vida exacta, los ataques y las debilidades de los enemigos"))
 	if who != "" and not fx.is_empty():
-		parts.append("Se usa en %s" % who)
+		parts.append(tr("Se usa en %s") % who)
 	var where: String = {
-		"explore": "Fuera de combate", "combat": "Solo en combate (gasta el turno)", "both": "Dentro y fuera de combate (en combate gasta el turno)",
-		"curio": "Se usa en lugares extraños", "equip": "Arrástralo a un héroe para equiparlo",
+		"explore": tr("Fuera de combate"), "combat": tr("Solo en combate (gasta el turno)"), "both": tr("Dentro y fuera de combate (en combate gasta el turno)"),
+		"curio": tr("Se usa en lugares extraños"), "equip": tr("Arrástralo a un héroe para equiparlo"),
 	}.get(str(it.get("usable", "")), "")
 	if str(it.get("usable", "")) in ["explore", "both"]:
-		where += " · %d uso(s) por héroe en cada lugar" % int(it.get("uses_per_node", 1))
+		where += tr(" · %d uso(s) por héroe en cada lugar") % int(it.get("uses_per_node", 1))
 	return {
 		"name": str(it.get("name", item_id)),
 		"description": str(it.get("description", "")),
-		"kind": str(slot_names.get(str(it.get("slot", "")), it.get("slot", ""))) if it.has("slot") else "Consumible",
+		"kind": str(slot_names.get(str(it.get("slot", "")), it.get("slot", ""))) if it.has("slot") else tr("Consumible"),
 		"slot": str(it.get("slot", "")),
 		"stats": Array(parts),
 		"where": where,
@@ -1473,14 +1473,14 @@ func can_change_equipment(hero: Dictionary) -> bool:
 ## Whatever was in the slot goes back to the inventory. Returns an error, or "".
 func equip(hero: Dictionary, item_id: String, slot: String = "") -> String:
 	if not can_change_equipment(hero):
-		return "En combate solo el héroe en turno cambia su equipo (le cuesta el turno)."
+		return tr("En combate solo el héroe en turno cambia su equipo (le cuesta el turno).")
 	var allowed: Array = slots_for(item_id)
 	if allowed.is_empty():
-		return "Eso no se puede equipar."
+		return tr("Eso no se puede equipar.")
 	if item_count(item_id) <= 0:
-		return "No tienes ese artículo."
+		return tr("No tienes ese artículo.")
 	if bool(hero.get("dead", false)):
-		return "%s ya no puede equiparse." % hero.get("name", "?")
+		return tr("%s ya no puede equiparse.") % hero.get("name", "?")
 	if not hero.get("equipment") is Dictionary:
 		hero["equipment"] = {}
 	var eq: Dictionary = hero["equipment"]
@@ -1491,12 +1491,12 @@ func equip(hero: Dictionary, item_id: String, slot: String = "") -> String:
 				slot = s
 				break
 	if not allowed.has(slot):
-		return "%s no va en ese espacio." % get_item(item_id).get("name", item_id)
+		return tr("%s no va en ese espacio.") % get_item(item_id).get("name", item_id)
 	remove_item(item_id, 1)
 	var old: String = str(eq.get(slot, ""))
 	if old != "" and add_item(old, 1) == 0:
 		add_item(item_id, 1)
-		return "No hay espacio en la alforja para guardar %s." % get_item(old).get("name", old)
+		return tr("No hay espacio en la alforja para guardar %s.") % get_item(old).get("name", old)
 	eq[slot] = item_id
 	recompute_stats(hero)
 	return ""
@@ -1504,13 +1504,13 @@ func equip(hero: Dictionary, item_id: String, slot: String = "") -> String:
 
 func unequip(hero: Dictionary, slot: String) -> String:
 	if not can_change_equipment(hero):
-		return "En combate solo el héroe en turno cambia su equipo (le cuesta el turno)."
+		return tr("En combate solo el héroe en turno cambia su equipo (le cuesta el turno).")
 	var eq = hero.get("equipment", {})
 	if not eq is Dictionary or str(eq.get(slot, "")) == "":
 		return ""
 	var id: String = str(eq[slot])
 	if add_item(id, 1) == 0:
-		return "La alforja está llena."
+		return tr("La alforja está llena.")
 	eq.erase(slot)
 	recompute_stats(hero)
 	return ""
@@ -1544,15 +1544,15 @@ func hero_sets(hero: Dictionary) -> Array:
 func set_bonus_lines(set_def: Dictionary) -> PackedStringArray:
 	var out: PackedStringArray = PackedStringArray()
 	for k in set_def.get("bonus", {}):
-		out.append("%s %+d" % [GEAR_STAT_LABELS.get(k, k), int(set_def["bonus"][k])])
+		out.append("%s %+d" % [I18n.t(str(GEAR_STAT_LABELS.get(k, k))), int(set_def["bonus"][k])])
 	for e in set_def.get("resist", {}):
 		var m: float = float(set_def["resist"][e])
-		out.append("%s %s" % ["inmune a" if m == 0.0 else ("débil a" if m > 1.0 else "resiste"), ELEMENT_NAMES.get(str(e), e)])
+		out.append("%s %s" % [tr("inmune a") if m == 0.0 else (tr("débil a") if m > 1.0 else tr("resiste")), I18n.t(str(ELEMENT_NAMES.get(str(e), e)))])
 	var cats: Dictionary = {}
 	for c in StatusEffectsScript.resist_categories():
 		cats[str(c["id"])] = str(c["name"])
 	for k in set_def.get("status_resist", {}):
-		out.append("Resist. %s %+d%%" % [cats.get(k, k), int(set_def["status_resist"][k])])
+		out.append(tr("Resist. %s %+d%%") % [cats.get(k, k), int(set_def["status_resist"][k])])
 	return out
 
 
@@ -1714,15 +1714,15 @@ func _season_recruit(h: Dictionary, level: int) -> void:
 ## Terminal de Buses de Sarchí. Returns a message for the hub.
 func hire_recruit(index: int) -> String:
 	if index < 0 or index >= recruit_pool.size():
-		return "Ese candidato ya se fue en el bus."
+		return tr("Ese candidato ya se fue en el bus.")
 	if TownEventsScript.is_closed(active_event(), "terminal"):
-		return "La terminal está cerrada esta semana (%s)." % active_event().get("name", "")
+		return tr("La terminal está cerrada esta semana (%s).") % active_event().get("name", "")
 	if roster.size() >= roster_cap():
-		return "La hacienda no tiene más camas (máximo %d héroes)." % roster_cap()
+		return tr("La hacienda no tiene más camas (máximo %d héroes).") % roster_cap()
 	var h: Dictionary = recruit_pool[index]
 	var cost: int = hire_cost(h)
 	if colones < cost:
-		return "No alcanza: contratar a %s cuesta %d ₡." % [h.get("name", "?"), cost]
+		return tr("No alcanza: contratar a %s cuesta %d ₡.") % [h.get("name", "?"), cost]
 	colones -= cost
 	h["uid"] = _take_uid()
 	h.erase("hire_price")
@@ -1730,18 +1730,18 @@ func hire_recruit(index: int) -> String:
 	recruit_pool.remove_at(index)
 	if party.size() < PARTY_SIZE:
 		party.append(h)
-	return "%s (%s) se baja del bus y se une a la hacienda%s." % [h.get("name", "?"), h.get("class_name", ""), (" (-%d ₡)" % cost) if cost > 0 else ""]
+	return tr("%s (%s) se baja del bus y se une a la hacienda%s.") % [h.get("name", "?"), h.get("class_name", ""), (" (-%d ₡)" % cost) if cost > 0 else ""]
 
 
 ## Dismiss a hero for good: equipment goes back to the inventory first (refused if it
 ## doesn't fit, so nothing is lost). The last hero can't be dismissed.
 func dismiss_hero(hero: Dictionary) -> String:
 	if roster.size() <= 1:
-		return "La hacienda no puede quedarse sin nadie."
+		return tr("La hacienda no puede quedarse sin nadie.")
 	var eq = hero.get("equipment", {})
 	var gear: Array = eq.values() if eq is Dictionary else []
 	if inventory.size() + gear.size() > inventory_slots():
-		return "No hay espacio en la alforja para guardar el equipo de %s." % hero.get("name", "?")
+		return tr("No hay espacio en la alforja para guardar el equipo de %s.") % hero.get("name", "?")
 	for id in gear:
 		add_item(str(id), 1)
 	set_in_party(hero, false)
@@ -1749,9 +1749,9 @@ func dismiss_hero(hero: Dictionary) -> String:
 		if is_same(roster[k], hero):
 			roster.remove_at(k)
 			break
-	var msg: String = "%s se despide de la hacienda y se va en el bus." % hero.get("name", "?")
+	var msg: String = tr("%s se despide de la hacienda y se va en el bus.") % hero.get("name", "?")
 	if not gear.is_empty():
-		msg += " Su equipo quedó en la alforja."
+		msg += tr(" Su equipo quedó en la alforja.")
 	return msg
 
 
@@ -1767,11 +1767,11 @@ func set_in_party(hero: Dictionary, on: bool) -> String:
 		if is_in_party(hero):
 			return ""
 		if party.size() >= PARTY_SIZE:
-			return "La cuadrilla ya tiene %d héroes." % PARTY_SIZE
+			return tr("La cuadrilla ya tiene %d héroes.") % PARTY_SIZE
 		if bool(hero.get("dead", false)):
-			return "%s ya no puede salir." % hero.get("name", "?")
+			return tr("%s ya no puede salir.") % hero.get("name", "?")
 		if hero_busy(hero):
-			return "%s está ocupado en %s esta semana." % [hero.get("name", "?"), busy_place(hero)]
+			return tr("%s está ocupado en %s esta semana.") % [hero.get("name", "?"), busy_place(hero)]
 		party.append(hero)
 		return ""
 	for k in party.size():
@@ -1812,16 +1812,16 @@ func heal_cost(hero: Dictionary) -> int:
 
 func heal_hero(hero: Dictionary) -> String:
 	if TownEventsScript.is_closed(active_event(), "ebais"):
-		return "El EBAIS está cerrado esta semana (%s)." % active_event().get("name", "")
+		return tr("El EBAIS está cerrado esta semana (%s).") % active_event().get("name", "")
 	var cost: int = heal_cost(hero)
 	if cost <= 0 and int(hero.get("hp", 0)) >= int(hero.get("hp_max", 0)):
-		return "%s no necesita el EBAIS." % hero.get("name", "?")
+		return tr("%s no necesita el EBAIS.") % hero.get("name", "?")
 	if colones < cost:
-		return "No alcanza: curar a %s cuesta %d ₡." % [hero.get("name", "?"), cost]
+		return tr("No alcanza: curar a %s cuesta %d ₡.") % [hero.get("name", "?"), cost]
 	colones -= cost
 	hero["hp"] = int(hero["hp_max"])
 	hero["al_borde"] = false
-	return "En el EBAIS atienden a %s: PV al máximo (-%d ₡)." % [hero.get("name", "?"), cost]
+	return tr("En el EBAIS atienden a %s: PV al máximo (-%d ₡).") % [hero.get("name", "?"), cost]
 
 
 ## One week passes after every expedition (doc 02 §1): the fallen leave the roster,
@@ -1861,16 +1861,16 @@ func end_of_expedition_week(went_out: bool = true) -> void:
 			StressSystemScript.add_stress(h, -rest)
 			rested_names.append(str(h.get("name", "?")))
 	if not rested_names.is_empty():
-		quirk_lines.append("Descansaron en la hacienda (-%d estrés): %s." % [rest, ", ".join(rested_names)])
+		quirk_lines.append(tr("Descansaron en la hacienda (-%d estrés): %s.") % [rest, ", ".join(rested_names)])
 	var activity_lines: PackedStringArray = _resolve_hub_activities()
 	_log_week(fallen.size(), roster.filter(func(h): return hero_busy(h)).size())
 	refresh_recruits()
 	refresh_feria()
 	refresh_taller()
-	last_week_report = "Semana %d." % week
+	last_week_report = tr("Semana %d.") % week
 	if not fallen.is_empty():
-		last_week_report += " Descansen en paz: %s." % ", ".join(fallen)
-	last_week_report += " Llegaron candidatos nuevos a la terminal, la Feria Nocturna trae otros accesorios y el taller otras armas y armaduras."
+		last_week_report += tr(" Descansen en paz: %s.") % ", ".join(fallen)
+	last_week_report += tr(" Llegaron candidatos nuevos a la terminal, la Feria Nocturna trae otros accesorios y el taller otras armas y armaduras.")
 	if not quirk_lines.is_empty():
 		last_week_report += "\n" + "\n".join(quirk_lines)
 	if not activity_lines.is_empty():
@@ -1926,10 +1926,10 @@ func dev_reset_campaign() -> void:
 func dev_add_resolve(h: Dictionary) -> String:
 	var lvl: int = int(h.get("resolve_level", 0))
 	if lvl >= ResolveSystemScript.MAX_LEVEL:
-		return "%s ya está en la resolución máxima." % h.get("name", "?")
+		return tr("%s ya está en la resolución máxima.") % h.get("name", "?")
 	ResolveSystemScript.grant_xp(h, ResolveSystemScript.xp_for_level(lvl + 1) - int(h.get("resolve_xp", 0)))
 	recompute_stats(h)
-	return "%s sube a resolución %d." % [h.get("name", "?"), int(h["resolve_level"])]
+	return tr("%s sube a resolución %d.") % [h.get("name", "?"), int(h["resolve_level"])]
 
 
 # --- Quirks and the Clínica de Espantos (P3-06, doc 02 §6; data/quirks.json) ------------
@@ -1942,7 +1942,7 @@ func _roll_expedition_quirks() -> PackedStringArray:
 			continue
 		for id in QuirksScript.roll_after_expedition(h):
 			var q: Dictionary = QuirksScript.get_quirk(str(id))
-			var what: String = {"positive": "ganó", "negative": "se le pegó", "disease": "se enfermó de"}.get(str(q.get("kind", "")), "ganó")
+			var what: String = {"positive": tr("ganó"), "negative": tr("se le pegó"), "disease": tr("se enfermó de")}.get(str(q.get("kind", "")), tr("ganó"))
 			out.append("%s %s %s (%s)." % [h.get("name", "?"), what, q.get("name", id), QuirksScript.mods_text(str(id))])
 	return out
 
@@ -1962,7 +1962,7 @@ func hero_busy(hero: Dictionary) -> bool:
 ## Where a busy hero is ("la Clínica de Espantos", "Cantina del Centro"…), "" if free.
 func busy_place(hero: Dictionary) -> String:
 	if in_clinic(hero):
-		return "la Clínica de Espantos"
+		return tr("la Clínica de Espantos")
 	if HubActivitiesScript.is_busy(hero):
 		return HubActivitiesScript.building_name(str(hero["busy"].get("building", "")))
 	return ""
@@ -1980,23 +1980,23 @@ func clinic_options(hero: Dictionary) -> Array:
 		var price: int = int(round(QuirksScript.cost(op, hero) * TownEventsScript.service_mult(active_event(), "clinica")
 			* (1.0 - upgrade_effect("clinica", "cost_discount"))))
 		var acts: Array = []
-		var wanted: Array = [["remove", "Quitar" if op != "disease" else "Curar"]]
+		var wanted: Array = [["remove", tr("Quitar") if op != "disease" else tr("Curar")]]
 		if op == "positive" and not bool(e.get("locked", false)):
-			wanted.push_front(["lock", "Fijar"])
+			wanted.push_front(["lock", tr("Fijar")])
 		for w in wanted:
 			var why: String = ""
 			if closed:
-				why = "La Clínica está cerrada esta semana."
+				why = tr("La Clínica está cerrada esta semana.")
 			elif HubActivitiesScript.is_busy(hero):
-				why = "%s pasa la semana en %s." % [hero.get("name", "?"), busy_place(hero)]
+				why = tr("%s pasa la semana en %s.") % [hero.get("name", "?"), busy_place(hero)]
 			elif not in_clinic(hero) and _free_heroes().size() <= 1:
-				why = "Alguien tiene que salir de expedición: %s es el único libre." % hero.get("name", "?")
+				why = tr("Alguien tiene que salir de expedición: %s es el único libre.") % hero.get("name", "?")
 			elif bool(e.get("locked", false)) and w[0] == "remove":
-				why = "Está fijado: ya no se quita."
+				why = tr("Está fijado: ya no se quita.")
 			elif QuirksScript.used_this_week(hero, op, week, 1 + int(upgrade_effect("clinica", "extra_treatments"))):
-				why = "%s ya tuvo su tratamiento %s esta semana." % [hero.get("name", "?"), "de rasgos buenos" if op == "positive" else "de rasgos malos"]
+				why = tr("%s ya tuvo su tratamiento %s esta semana.") % [hero.get("name", "?"), tr("de rasgos buenos") if op == "positive" else tr("de rasgos malos")]
 			elif colones < price:
-				why = "No alcanza: cuesta %d ₡." % price
+				why = tr("No alcanza: cuesta %d ₡.") % price
 			acts.append({"action": w[0], "label": "%s — %d ₡" % [w[1], price], "cost": price, "enabled": why == "", "reason": why})
 		out.append({"id": id, "name": str(q.get("name", id)), "kind": str(q.get("kind", "")), "desc": str(q.get("desc", "")),
 			"effects": QuirksScript.mods_text(id), "locked": bool(e.get("locked", false)), "actions": acts})
@@ -2022,12 +2022,12 @@ func clinic_treat(hero: Dictionary, quirk_id: String, action: String) -> String:
 			set_in_party(hero, false)
 			if action == "lock":
 				QuirksScript.set_locked(hero, quirk_id, true)
-				return "En la Clínica le fijan a %s lo de %s: ya no se le quita (-%d ₡). Se queda la semana en la Clínica." % [hero.get("name", "?"), opt["name"], int(a["cost"])]
+				return tr("En la Clínica le fijan a %s lo de %s: ya no se le quita (-%d ₡). Se queda la semana en la Clínica.") % [hero.get("name", "?"), opt["name"], int(a["cost"])]
 			QuirksScript.remove(hero, quirk_id)
 			if op == "disease":
-				return "En la Clínica curan a %s del %s (-%d ₡). Se queda la semana en la Clínica." % [hero.get("name", "?"), opt["name"], int(a["cost"])]
-			return "En la Clínica le quitan a %s lo de %s (-%d ₡). Se queda la semana en la Clínica." % [hero.get("name", "?"), opt["name"], int(a["cost"])]
-	return "Eso no se trata aquí."
+				return tr("En la Clínica curan a %s del %s (-%d ₡). Se queda la semana en la Clínica.") % [hero.get("name", "?"), opt["name"], int(a["cost"])]
+			return tr("En la Clínica le quitan a %s lo de %s (-%d ₡). Se queda la semana en la Clínica.") % [hero.get("name", "?"), opt["name"], int(a["cost"])]
+	return tr("Eso no se trata aquí.")
 
 
 # --- Building upgrades + Reliquias del Abuelo (P3-14/P3-16/P3-18/P3-21) ----------------
@@ -2058,7 +2058,7 @@ func skill_rank_cap() -> int:
 ## "" when the next level of the track can be bought now; otherwise why not (Spanish).
 func upgrade_block_reason(building_id: String, track_id: String) -> String:
 	if TownEventsScript.is_closed(active_event(), building_id):
-		return "Está cerrado esta semana (%s)." % active_event().get("name", "")
+		return tr("Está cerrado esta semana (%s).") % active_event().get("name", "")
 	return BuildingUpgradesScript.block_reason(building_levels, building_id, track_id, reliquias, colones, fragmentos)
 
 
@@ -2098,10 +2098,10 @@ func buy_upgrade(building_id: String, track_id: String) -> String:
 			QuirksScript.roll_recruit(r)
 			recruit_pool.append(r)
 	var arrivals: PackedStringArray = _classes_opened_since(classes_before)
-	var arrive_txt: String = (" Llega a la Terminal de Buses: %s." % ", ".join(arrivals)) if not arrivals.is_empty() else ""
-	return "%s sube a nivel %d: %s (-%d Reliquias%s, -%d ₡).%s" % [t.get("name", track_id), lv,
+	var arrive_txt: String = (tr(" Llega a la Terminal de Buses: %s.") % ", ".join(arrivals)) if not arrivals.is_empty() else ""
+	return tr("%s sube a nivel %d: %s (-%d Reliquias%s, -%d ₡).%s") % [t.get("name", track_id), lv,
 		BuildingUpgradesScript.effect_text(str(t.get("effect", "")), BuildingUpgradesScript.value_at(t, lv)),
-		int(c["reliquias"]), (", -%d Fragmento%s Infernal%s" % [int(c["fragmentos"]), "" if int(c["fragmentos"]) == 1 else "s", "" if int(c["fragmentos"]) == 1 else "es"]) if int(c["fragmentos"]) > 0 else "", int(c["colones"]), arrive_txt]
+		int(c["reliquias"]), (tr(", -%d Fragmento%s Infernal%s") % [int(c["fragmentos"]), "" if int(c["fragmentos"]) == 1 else "s", "" if int(c["fragmentos"]) == 1 else "es"]) if int(c["fragmentos"]) > 0 else "", int(c["colones"]), arrive_txt]
 
 
 ## Adds Reliquias (counted in the expedition ledger when one is running). Returns a log line.
@@ -2112,7 +2112,7 @@ func grant_reliquias(n: int) -> String:
 	n += ModifiersScript.reliquias_bonus(active_modifier())
 	reliquias += n
 	ledger_add("reliquias", n)
-	return "+%d Reliquia%s del Abuelo." % [n, "" if n == 1 else "s"]
+	return tr("+%d Reliquia%s del Abuelo.") % [n, "" if n == 1 else "s"]
 
 
 ## Adds Fragmentos Infernales (P6-05; counted in the expedition ledger). Returns a log line.
@@ -2121,7 +2121,7 @@ func grant_fragmentos(n: int) -> String:
 		return ""
 	fragmentos += n
 	ledger_add("fragmentos", n)
-	return "+%d Fragmento%s Infernal%s." % [n, "" if n == 1 else "s", "" if n == 1 else "es"]
+	return tr("+%d Fragmento%s Infernal%s.") % [n, "" if n == 1 else "s", "" if n == 1 else "es"]
 
 
 ## An elite fight won or a roaming mini-boss killed: maybe one Reliquia. "" if none.
@@ -2170,28 +2170,28 @@ func _free_heroes() -> Array:
 func activity_block_reason(hero: Dictionary, building_id: String, activity_id: String) -> String:
 	var act: Dictionary = HubActivitiesScript.activity(building_id, activity_id)
 	if act.is_empty() or hero.is_empty():
-		return "Esa actividad no existe."
+		return tr("Esa actividad no existe.")
 	var bname: String = HubActivitiesScript.building_name(building_id)
 	if TownEventsScript.is_closed(active_event(), building_id):
-		return "%s está cerrada esta semana (%s)." % [bname, active_event().get("name", "")]
+		return tr("%s está cerrada esta semana (%s).") % [bname, active_event().get("name", "")]
 	if bool(hero.get("dead", false)):
-		return "%s ya no está con nosotros." % hero.get("name", "?")
+		return tr("%s ya no está con nosotros.") % hero.get("name", "?")
 	if hero_busy(hero):
-		return "%s ya está ocupado esta semana (%s)." % [hero.get("name", "?"), busy_place(hero)]
+		return tr("%s ya está ocupado esta semana (%s).") % [hero.get("name", "?"), busy_place(hero)]
 	if int(hero.get("stress", 0)) <= 0:
-		return "%s no tiene estrés que quitarse." % hero.get("name", "?")
+		return tr("%s no tiene estrés que quitarse.") % hero.get("name", "?")
 	# Quirks (P3-06): some heroes won't set foot in one of the two.
 	var refusal: Dictionary = QuirksScript.refusal(hero, building_id)
 	if not refusal.is_empty():
-		return "%s (%s) no pone un pie en %s." % [hero.get("name", "?"), refusal.get("name", ""), bname]
+		return tr("%s (%s) no pone un pie en %s.") % [hero.get("name", "?"), refusal.get("name", ""), bname]
 	if activity_slots_used(building_id, activity_id) >= activity_slots(building_id, activity_id):
-		return "%s: no quedan cupos esta semana." % act.get("name", "?")
+		return tr("%s: no quedan cupos esta semana.") % act.get("name", "?")
 	# Someone has to go on the expedition, or the week never ends.
 	if _free_heroes().size() <= 1:
-		return "Alguien tiene que salir de expedición: %s es el único libre." % hero.get("name", "?")
+		return tr("Alguien tiene que salir de expedición: %s es el único libre.") % hero.get("name", "?")
 	var price: int = activity_cost(building_id, activity_id, hero)
 	if colones < price:
-		return "No alcanza: %s cuesta %d ₡." % [act.get("name", "?"), price]
+		return tr("No alcanza: %s cuesta %d ₡.") % [act.get("name", "?"), price]
 	return ""
 
 
@@ -2205,19 +2205,19 @@ func send_to_activity(hero: Dictionary, building_id: String, activity_id: String
 	colones -= price
 	set_in_party(hero, false)
 	hero["busy"] = {"building": building_id, "activity": activity_id, "cost": price, "weeks_left": 1, "resolved": false}
-	return "%s se va a %s (%s) esta semana (-%d ₡). No sale de expedición." % [
+	return tr("%s se va a %s (%s) esta semana (-%d ₡). No sale de expedición.") % [
 		hero.get("name", "?"), act.get("name", "?"), HubActivitiesScript.building_name(building_id), price]
 
 
 ## Cancels a booking that hasn't happened yet and refunds what was paid.
 func cancel_activity(hero: Dictionary) -> String:
 	if not HubActivitiesScript.is_pending(hero):
-		return "%s no tiene nada que cancelar." % hero.get("name", "?")
+		return tr("%s no tiene nada que cancelar.") % hero.get("name", "?")
 	var refund: int = int(hero["busy"].get("cost", 0))
 	var act: Dictionary = HubActivitiesScript.booked(hero)
 	colones += refund
 	hero.erase("busy")
-	return "%s ya no va a %s (+%d ₡ de vuelta)." % [hero.get("name", "?"), act.get("name", "?"), refund]
+	return tr("%s ya no va a %s (+%d ₡ de vuelta).") % [hero.get("name", "?"), act.get("name", "?"), refund]
 
 
 ## Week end: booked heroes lose stress (and their Quebranto) and may get a side effect;
@@ -2238,9 +2238,9 @@ func _resolve_hub_activities() -> PackedStringArray:
 			b["resolved"] = true
 			var relief: int = HubActivitiesScript.roll_relief(act, activity_relief_mult(bid))
 			StressSystemScript.add_stress(h, -relief)
-			var line: String = "%s: %s (-%d estrés)." % [who, act.get("name", "?"), relief]
+			var line: String = tr("%s: %s (-%d estrés).") % [who, act.get("name", "?"), relief]
 			if str(h.get("affliction_id", "")) != "":
-				line += " Se le quitó el %s." % StressSystemScript.affliction_name(str(h["affliction_id"]))
+				line += tr(" Se le quitó el %s.") % StressSystemScript.affliction_name(str(h["affliction_id"]))
 				h["affliction_id"] = ""
 			out.append(line)
 			var side: Dictionary = HubActivitiesScript.roll_side_effect(act)
@@ -2254,7 +2254,7 @@ func _resolve_hub_activities() -> PackedStringArray:
 		for h in roster:
 			if h is Dictionary and HubActivitiesScript.is_busy(h):
 				h.erase("busy")
-				out.append("%s vuelve antes de tiempo: la hacienda lo necesita." % h.get("name", "?"))
+				out.append(tr("%s vuelve antes de tiempo: la hacienda lo necesita.") % h.get("name", "?"))
 	return out
 
 
@@ -2269,8 +2269,7 @@ func _apply_activity_side_effect(h: Dictionary, building_id: String, side: Dicti
 			h["town_buffs"].append({"source": building_id, "from": HubActivitiesScript.building_name(building_id),
 				"name": str(side.get("name", "")), "mods": (side.get("mods", {}) as Dictionary).duplicate(),
 				"fights": int(BalanceScript.req(side, "fights", "hub_activities.json side effect"))})
-			out.append("  " + text % who + " %s: %s por %d peleas." % [side.get("name", ""),
-				CampingSystemScript.mods_text(side.get("mods", {})), int(side.get("fights", 0))])
+			out.append(tr("  %s %s: %s por %d peleas.") % [text % who, side.get("name", ""), CampingSystemScript.mods_text(side.get("mods", {})), int(side.get("fights", 0))])
 		"lose_colones":
 			var n: int = mini(HubActivitiesScript.roll_amount(side), colones)
 			colones -= n
@@ -2382,12 +2381,12 @@ func _prepare_party_for_mission() -> void:
 				"mods": {"dmg_pct": int(mission_event["dmg_pct"])}, "fights": 999})
 		var qs: int = int(mission_event.get("quebranto_start_stress", 0))
 		if qs > 0 and str(h.get("affliction_id", "")) != "":
-			mission_start_logs.append("%s carga con el chisme: +%d estrés." % [h.get("name", "?"), qs])
+			mission_start_logs.append(tr("%s carga con el chisme: +%d estrés.") % [h.get("name", "?"), qs])
 			mission_start_logs.append_array(StressSystemScript.add_stress(h, qs))
 		var short: int = ResolveSystemScript.underlevel(h, mission_difficulty)
 		if short > 0:
 			var st: int = ResolveSystemScript.underlevel_start_stress(short)
-			mission_start_logs.append("%s no tiene la resolución para una expedición %s: +%d estrés y %+d%% de estrés recibido." % [
+			mission_start_logs.append(tr("%s no tiene la resolución para una expedición %s: +%d estrés y %+d%% de estrés recibido.") % [
 				h.get("name", "?"), str(mission_difficulty.get("name", "")), st, ResolveSystemScript.underlevel_stress_pct(short)])
 			mission_start_logs.append_array(StressSystemScript.add_stress(h, st))
 			h["underlevel_stress_pct"] = ResolveSystemScript.underlevel_stress_pct(short)
@@ -2539,7 +2538,7 @@ func move_to_node(target_id: String) -> bool:
 		# P6-04: Vista de Águila-style buffs (scout_pct) may reveal the rooms beyond this one.
 		if randi() % 100 < scout_chance():
 			if scout_from(target_id) > 0:
-				pending_scout_note = "Desde aquí se ve más allá: se revelan las salas cercanas."
+				pending_scout_note = tr("Desde aquí se ve más allá: se revelan las salas cercanas.")
 	_apply_low_light_stress_on_travel()
 	roaming_tick()
 	_roll_move_hazards()
@@ -2675,12 +2674,12 @@ func finish_roaming(killed: bool) -> PackedStringArray:
 	mission_roaming = {}
 	var out: PackedStringArray = PackedStringArray()
 	if not killed:
-		out.append("Se escapó: esta vez no hay recompensa.")
+		out.append(tr("Se escapó: esta vez no hay recompensa."))
 		return out
 	var b: Array = BalanceScript.req(rc, "bounty_colones", "region roaming")
 	var pay: int = int(round(randi_range(int(b[0]), int(b[1])) * float(mission_difficulty.get("reward", 1.0))))
 	ledger_add("elites")
-	out.append("¡Cazaron al %s!" % str(_enemies_by_id.get(str(rc.get("enemy_id", "")), {}).get("name", "mini-jefe")))
+	out.append(tr("¡Cazaron al %s!") % str(_enemies_by_id.get(str(rc.get("enemy_id", "")), {}).get("name", tr("mini-jefe"))))
 	var rel_line: String = roll_elite_reliquia()
 	if rel_line != "":
 		out.append(rel_line)
@@ -2723,7 +2722,7 @@ func travel_meal(fed: int) -> PackedStringArray:
 	moves_since_meal = 0
 	var logs: PackedStringArray = PackedStringArray()
 	if n > 0:
-		logs.append("Comen %d gallo pinto." % n)
+		logs.append(tr("Comen %d gallo pinto.") % n)
 	logs.append_array(CampingSystemScript.travel_meal(party, n))
 	return logs
 
@@ -2754,9 +2753,9 @@ func buy_missing_provisions(region_path: String = "", kit: String = "short") -> 
 			var before: int = item_count(str(m["id"]))
 			last = buy_item(str(m["id"]))
 			if item_count(str(m["id"])) == before:
-				return "Compraste %d provisiones. %s" % [bought, last] if bought > 0 else last
+				return tr("Compraste %d provisiones. %s") % [bought, last] if bought > 0 else last
 			bought += 1
-	return "Compraste %d provisiones para el camino." % bought
+	return tr("Compraste %d provisiones para el camino.") % bought
 
 
 ## "Apagar la candela" (DD: lowering the torch): less Luz for more loot and more danger.
@@ -2942,7 +2941,7 @@ func _build_single_context(node_id: String) -> void:
 	if en.is_empty():
 		en = {
 			"id": "espanto",
-			"name": "Espanto del Sótano",
+			"name": tr("Espanto del Sótano"),
 			"hp_max": 45,
 			"speed": 4,
 			"dodge": 5,
@@ -3030,8 +3029,8 @@ func complete_mission() -> Dictionary:
 		e["stress"] = int(h.get("stress", 0))
 		heroes.append(e)
 	last_expedition_summary = {
-		"region_name": str(mission_region_data.get("name", "Expedición")),
-		"difficulty_name": "%s, nivel %d" % [str(mission_difficulty.get("name", "")), int(mission_difficulty.get("level", 1))],
+		"region_name": str(mission_region_data.get("name", tr("Expedición"))),
+		"difficulty_name": tr("%s, nivel %d") % [str(mission_difficulty.get("name", "")), int(mission_difficulty.get("level", 1))],
 		"xp": xp,
 		"ledger": mission_ledger.duplicate(true),
 		"heroes": heroes,
@@ -3105,7 +3104,7 @@ func region_name(id: String) -> String:
 
 func region_boss_name(id: String) -> String:
 	var e: Dictionary = RegionProgressScript.entry_by_id(id)
-	return str(ExpeditionLoaderScript.load_region(str(e.get("path", ""))).get("boss_name", "su jefe")) if not e.is_empty() else "su jefe"
+	return str(ExpeditionLoaderScript.load_region(str(e.get("path", ""))).get("boss_name", tr("su jefe"))) if not e.is_empty() else tr("su jefe")
 
 
 func region_unlocked(path: String) -> bool:
@@ -3117,14 +3116,14 @@ func region_unlocked(path: String) -> bool:
 func region_lock_reason(path: String) -> String:
 	var e: Dictionary = RegionProgressScript.entry_by_path(path)
 	if e.is_empty():
-		return "Esa región no existe."
+		return tr("Esa región no existe.")
 	return RegionProgressScript.lock_reason(e, regions_cleared, region_name, region_boss_name, story_flags, _region_story_texts())
 
 
 ## Reasons for story locks (P6-42): the Portón before the key, and after the ending.
 func _region_story_texts() -> Dictionary:
 	return {
-		"final_arc_open": "Se abre con la %s completa y %d jefes vencidos." % [str(StoryScript.portal().get("key_name", "llave")), int(StoryScript.portal().get("clears_needed", 0))],
+		"final_arc_open": tr("Se abre con la %s completa y %d jefes vencidos.") % [str(StoryScript.portal().get("key_name", tr("llave"))), int(StoryScript.portal().get("clears_needed", 0))],
 		StoryScript.CAMPAIGN_WON_FLAG: str(StoryScript.finale().get("sealed_text", "")),
 	}
 
@@ -3658,29 +3657,29 @@ func _apply_event_now(ev: Dictionary) -> PackedStringArray:
 		# P8-06: the season's event_gold_pct.
 		var gift: int = int(round(int(fx["gift_colones"]) * ModifiersScript.mult(active_modifier(), "event_gold_pct")))
 		colones += gift
-		out.append("+%d ₡ para la hacienda." % gift)
+		out.append(tr("+%d ₡ para la hacienda.") % gift)
 	if fx.has("gift_item"):
 		var slot: String = str(fx["gift_item"])
 		var pool: Array = _item_order.filter(func(i): return str(get_item(str(i)).get("slot", "")) == slot and not is_cursed(str(i)))
 		if not pool.is_empty():
 			var pick: String = str(pool[randi() % pool.size()])
 			if add_item(pick, 1) > 0:
-				out.append("Regalo: %s (en la alforja)." % get_item(pick).get("name", pick))
+				out.append(tr("Regalo: %s (en la alforja).") % get_item(pick).get("name", pick))
 			else:
-				out.append("Regalaban %s, pero no cabía en la alforja." % get_item(pick).get("name", pick))
+				out.append(tr("Regalaban %s, pero no cabía en la alforja.") % get_item(pick).get("name", pick))
 	if fx.has("idle_stress"):
 		for h in _idle_heroes():
 			StressSystemScript.add_stress(h, int(fx["idle_stress"]))
-		out.append("Héroes que se quedaron: %+d estrés." % int(fx["idle_stress"]))
+		out.append(tr("Héroes que se quedaron: %+d estrés.") % int(fx["idle_stress"]))
 	if bool(fx.get("idle_cure_quebranto", false)):
 		for h in _idle_heroes():
 			if str(h.get("affliction_id", "")) != "":
-				out.append("%s sale de su quebranto." % h.get("name", "?"))
+				out.append(tr("%s sale de su quebranto.") % h.get("name", "?"))
 				h["affliction_id"] = ""
 	if bool(fx.get("all_cure_quebranto", false)):
 		for h in roster:
 			if str(h.get("affliction_id", "")) != "":
-				out.append("%s sale de su quebranto." % h.get("name", "?"))
+				out.append(tr("%s sale de su quebranto.") % h.get("name", "?"))
 				h["affliction_id"] = ""
 	if fx.has("idle_class_level"):
 		for h in _idle_heroes():
@@ -3688,18 +3687,18 @@ func _apply_event_now(ev: Dictionary) -> PackedStringArray:
 				h["resolve_level"] = int(h["resolve_level"]) + 1
 				h["resolve_xp"] = maxi(int(h.get("resolve_xp", 0)), ResolveSystemScript.xp_for_level(int(h["resolve_level"])))
 				recompute_stats(h)
-				out.append("%s sube a Resolución %d." % [h.get("name", "?"), int(h["resolve_level"])])
+				out.append(tr("%s sube a Resolución %d.") % [h.get("name", "?"), int(h["resolve_level"])])
 	if fx.get("add_recruits", null) is Dictionary:
 		var ar: Dictionary = fx["add_recruits"]
 		for _k in int(ar.get("count", 1)):
 			var t: Dictionary = _random_template(str(ar.get("class", "")))
 			if not t.is_empty():
 				recruit_pool.append(_instantiate_hero(t))
-		out.append("Nuevos candidatos en la terminal.")
+		out.append(tr("Nuevos candidatos en la terminal."))
 	if fx.has("extra_recruits"):
 		for _k in int(fx["extra_recruits"]):
 			recruit_pool.append(_instantiate_hero(_random_template()))
-		out.append("+%d candidatos en la terminal." % int(fx["extra_recruits"]))
+		out.append(tr("+%d candidatos en la terminal.") % int(fx["extra_recruits"]))
 	if fx.get("hire_veteran", null) is Dictionary:
 		var hv: Dictionary = fx["hire_veteran"]
 		var vet: Dictionary = _instantiate_hero(_random_template())
@@ -3707,15 +3706,15 @@ func _apply_event_now(ev: Dictionary) -> PackedStringArray:
 		_season_recruit(vet, int(hv.get("level", 6)))
 		vet["hire_price"] = int(hv.get("price", 6000))
 		recruit_pool.append(vet)
-		out.append("%s (%s, Resolución %d) espera en la terminal." % [vet.get("name", "?"), vet.get("class_name", ""), int(vet["resolve_level"])])
+		out.append(tr("%s (%s, Resolución %d) espera en la terminal.") % [vet.get("name", "?"), vet.get("class_name", ""), int(vet["resolve_level"])])
 	for _k in int(fx.get("add_roster_free", 0)):
 		if roster.size() >= roster_cap():
-			out.append("No hay camas libres para el forastero.")
+			out.append(tr("No hay camas libres para el forastero."))
 			break
 		var fr: Dictionary = _instantiate_hero(_random_template())
 		fr["uid"] = _take_uid()
 		roster.append(fr)
-		out.append("%s (%s) se une a la hacienda." % [fr.get("name", "?"), fr.get("class_name", "")])
+		out.append(tr("%s (%s) se une a la hacienda.") % [fr.get("name", "?"), fr.get("class_name", "")])
 	var steal: int = int(fx.get("steal_items", 0))
 	for _k in steal:
 		if inventory.is_empty():
@@ -3724,7 +3723,7 @@ func _apply_event_now(ev: Dictionary) -> PackedStringArray:
 		var sid: String = str(slot_d["id"])
 		remove_item(sid, 1)
 		stolen_items.append(sid)
-		out.append("Se robaron: %s." % get_item(sid).get("name", sid))
+		out.append(tr("Se robaron: %s.") % get_item(sid).get("name", sid))
 	return out
 
 
@@ -3748,9 +3747,9 @@ func resurrect_candidates() -> Array:
 
 func resurrect(uid: int) -> String:
 	if resurrect_candidates().filter(func(h): return int(h.get("uid", 0)) == uid).is_empty():
-		return "Ya no se puede."
+		return tr("Ya no se puede.")
 	if roster.size() >= roster_cap():
-		return "No hay camas libres en la hacienda."
+		return tr("No hay camas libres en la hacienda.")
 	for k in graveyard.size():
 		var h: Dictionary = graveyard[k]
 		if int(h.get("uid", 0)) == uid:
@@ -3765,8 +3764,8 @@ func resurrect(uid: int) -> String:
 			h["hp"] = int(h["hp_max"])
 			roster.append(h)
 			event_flags["resurrected"] = true
-			return "%s vuelve del más allá (Resolución %d, sin equipo)." % [h.get("name", "?"), int(h.get("resolve_level", 0))]
-	return "No se encontró."
+			return tr("%s vuelve del más allá (Resolución %d, sin equipo).") % [h.get("name", "?"), int(h.get("resolve_level", 0))]
+	return tr("No se encontró.")
 
 
 ## Paid offers (Limpia general, Agua de coco). Returns a message.
@@ -3778,10 +3777,10 @@ func event_offer() -> Dictionary:
 func take_event_offer() -> String:
 	var o: Dictionary = event_offer()
 	if o.is_empty():
-		return "Esa oferta ya no está."
+		return tr("Esa oferta ya no está.")
 	var cost: int = int(o.get("cost", 0))
 	if colones < cost:
-		return "No alcanza: cuesta %d ₡." % cost
+		return tr("No alcanza: cuesta %d ₡.") % cost
 	colones -= cost
 	event_flags["offer_taken"] = true
 	for h in roster:
@@ -3792,5 +3791,5 @@ func take_event_offer() -> String:
 		if bool(o.get("all_heal", false)):
 			h["hp"] = int(h["hp_max"])
 			h["al_borde"] = false
-	return "%s (-%d ₡)." % [str(o.get("label", "Hecho")), cost]
+	return "%s (-%d ₡)." % [str(o.get("label", tr("Hecho"))), cost]
 

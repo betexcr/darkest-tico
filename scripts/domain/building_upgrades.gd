@@ -90,16 +90,16 @@ static func next_cost(levels: Dictionary, building_id: String, track_id: String)
 static func block_reason(levels: Dictionary, building_id: String, track_id: String, reliquias: int, colones: int, fragmentos: int = 0) -> String:
 	var t: Dictionary = track(building_id, track_id)
 	if t.is_empty():
-		return "Esa mejora no existe."
+		return I18n.t("Esa mejora no existe.")
 	var c: Dictionary = next_cost(levels, building_id, track_id)
 	if c.is_empty():
-		return "Ya está al máximo."
+		return I18n.t("Ya está al máximo.")
 	if reliquias < int(c["reliquias"]):
-		return "Faltan Reliquias del Abuelo: cuesta %d (hay %d)." % [int(c["reliquias"]), reliquias]
+		return I18n.t("Faltan Reliquias del Abuelo: cuesta %d (hay %d).") % [int(c["reliquias"]), reliquias]
 	if fragmentos < int(c["fragmentos"]):
-		return "Faltan Fragmentos Infernales: cuesta %d (hay %d)." % [int(c["fragmentos"]), fragmentos]
+		return I18n.t("Faltan Fragmentos Infernales: cuesta %d (hay %d).") % [int(c["fragmentos"]), fragmentos]
 	if colones < int(c["colones"]):
-		return "No alcanza: cuesta %d ₡." % int(c["colones"])
+		return I18n.t("No alcanza: cuesta %d ₡.") % int(c["colones"])
 	return ""
 
 
@@ -107,38 +107,38 @@ static func block_reason(levels: Dictionary, building_id: String, track_id: Stri
 static func effect_text(effect: String, v: float) -> String:
 	match effect:
 		"rank_cap":
-			return "rango máximo %d" % int(v)
+			return I18n.t("rango máximo %d") % int(v)
 		"rank_discount", "cost_discount", "lesson_discount":
-			return "-%d%% de precio" % int(round(v * 100.0))
+			return I18n.t("-%d%% de precio") % int(round(v * 100.0))
 		"relief_bonus":
-			return "+%d%% de alivio" % int(round(v * 100.0))
+			return I18n.t("+%d%% de alivio") % int(round(v * 100.0))
 		"extra_slots":
-			return "+%d cupo%s por actividad" % [int(v), "" if int(v) == 1 else "s"]
+			return I18n.t("+%d cupo%s por actividad") % [int(v), "" if int(v) == 1 else "s"]
 		"weapon_rank_cap":
-			return "armas hasta rango %d" % int(v)
+			return I18n.t("armas hasta rango %d") % int(v)
 		"armor_rank_cap":
-			return "armaduras hasta rango %d" % int(v)
+			return I18n.t("armaduras hasta rango %d") % int(v)
 		"extra_stock":
-			return "+%d accesorio%s en el puesto" % [int(v), "" if int(v) == 1 else "s"]
+			return I18n.t("+%d accesorio%s en el puesto") % [int(v), "" if int(v) == 1 else "s"]
 		"extra_gear_stock":
-			return "+%d arma%s y +%d armadura%s en el taller" % [int(v), "" if int(v) == 1 else "s", int(v), "" if int(v) == 1 else "s"]
+			return I18n.t("+%d arma%s y +%d armadura%s en el taller") % [int(v), "" if int(v) == 1 else "s", int(v), "" if int(v) == 1 else "s"]
 		"camp_extra_class_skills":
-			return "+%d habilidad%s de oficio por fogata" % [int(v), "" if int(v) == 1 else "es"]
+			return I18n.t("+%d habilidad%s de oficio por fogata") % [int(v), "" if int(v) == 1 else "es"]
 		# P6-50
 		"extra_recruits":
-			return "+%d candidato%s por semana" % [int(v), "" if int(v) == 1 else "s"]
+			return I18n.t("+%d candidato%s por semana") % [int(v), "" if int(v) == 1 else "s"]
 		"roster_cap":
-			return "%d camas en la hacienda" % int(v)
+			return I18n.t("%d camas en la hacienda") % int(v)
 		"recruit_level":
-			return "candidatos hasta Resolución %d" % int(v)
+			return I18n.t("candidatos hasta Resolución %d") % int(v)
 		"heal_discount":
-			return "-%d%% en el EBAIS" % int(round(v * 100.0))
+			return I18n.t("-%d%% en el EBAIS") % int(round(v * 100.0))
 		"extra_treatments":
-			return "+%d tratamiento%s por héroe a la semana" % [int(v), "" if int(v) == 1 else "s"]
+			return I18n.t("+%d tratamiento%s por héroe a la semana") % [int(v), "" if int(v) == 1 else "s"]
 		"extra_inventory":
-			return "+%d espacio%s en la alforja" % [int(v), "" if int(v) == 1 else "s"]
+			return I18n.t("+%d espacio%s en la alforja") % [int(v), "" if int(v) == 1 else "s"]
 		"late_gear":
-			return "%d pieza%s infernal%s por semana" % [int(v), "" if int(v) == 1 else "s", "" if int(v) == 1 else "es"]
+			return I18n.t("%d pieza%s infernal%s por semana") % [int(v), "" if int(v) == 1 else "s", "" if int(v) == 1 else "es"]
 	return str(v)
 
 

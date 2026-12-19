@@ -146,11 +146,11 @@ func _ready() -> void:
 	_fit_layout()
 	_show_page(false)
 	_view_hero(_first_living_hero())
-	_log_line("La cuadrilla entra a %s (%s)." % [GameState.mission_region_data.get("name", "la oscuridad"),
+	_log_line(tr("La cuadrilla entra a %s (%s).") % [GameState.mission_region_data.get("name", tr("la oscuridad")),
 		GameState.mission_difficulty.get("name", "")], "dddddd")
 	# P6-02: the region's own dangers.
 	for l in GameState.RegionHazardsScript.describe(GameState.mission_region_data):
-		_log_line("Peligro de la región — " + l, "cc9966")
+		_log_line(tr("Peligro de la región — %s") % [l], "cc9966")
 	for l in GameState.mission_start_logs:
 		_log_line(l, "cc7744")
 	GameState.mission_start_logs = PackedStringArray()
@@ -297,9 +297,9 @@ func _refresh_all() -> void:
 	_light_bar.value = GameState.mission_light
 	var lux: int = GameState.mission_light
 	_style_light_bar(lux)
-	_light_label.text = "Luz %d · %s" % [lux, LightSystemScript.tier_name(lux)]
-	var light_tip: String = "Luz %d · %s
-%s" % [lux, LightSystemScript.tier_name(lux), LightSystemScript.effects_text(lux)]
+	_light_label.text = tr("Luz %d · %s") % [lux, LightSystemScript.tier_name(lux)]
+	var light_tip: String = tr("Luz %d · %s
+%s") % [lux, LightSystemScript.tier_name(lux), LightSystemScript.effects_text(lux)]
 	_light_label.tooltip_text = light_tip
 	# Labels ignore the mouse by default; the Luz tooltip needs hover.
 	_light_label.mouse_filter = Control.MOUSE_FILTER_PASS
@@ -367,35 +367,35 @@ func _show_enemy_info(e: Dictionary) -> void:
 	if GameState.family_name(str(e.get("family", ""))) != "":
 		kind.append(GameState.family_name(str(e["family"])))
 	if int(e.get("size", 1)) == 2:
-		kind.append("grande: ocupa dos posiciones")
+		kind.append(tr("grande: ocupa dos posiciones"))
 	if bool(e.get("illusion", false)):
-		kind.append("reflejo: si lo golpean, asusta")
+		kind.append(tr("reflejo: si lo golpean, asusta"))
 	if str(e.get("tier_label", "")) != "":
-		kind.append("variante %s" % e["tier_label"])
+		kind.append(tr("variante %s") % e["tier_label"])
 	# P6-40: mutations from bosses beaten elsewhere (regions already cleared).
 	for mname in e.get("mutations", []):
-		kind.append("mutación: %s" % mname)
+		kind.append(tr("mutación: %s") % mname)
 	if not kind.is_empty():
 		lines.append("[color=#c9b98f]%s[/color]" % " · ".join(kind))
 	if bool(e.get("dead", false)):
-		lines.append("Derrotado.")
+		lines.append(tr("Derrotado."))
 	elif not GameState.party_can_scout():
-		lines.append("Salud: [b]%d%%[/b]" % pct)
-		lines.append("[color=#999999]Con los Lentes del abuelo verías su vida exacta, sus ataques y sus debilidades.[/color]")
+		lines.append(tr("Salud: [b]%d%%[/b]") % pct)
+		lines.append(tr("[color=#999999]Con los Lentes del abuelo verías su vida exacta, sus ataques y sus debilidades.[/color]"))
 	else:
-		lines.append("PV [b]%d/%d[/b] (%d%%) · Vel %d · Esq %d · Prec %d" % [
+		lines.append(tr("PV [b]%d/%d[/b] (%d%%) · Vel %d · Esq %d · Prec %d") % [
 			hp, hp_max, pct, int(e.get("speed", 0)), int(e.get("dodge", 0)), int(e.get("accuracy", 0))])
-		lines.append("[color=#e8d7a8]Ataques[/color]")
+		lines.append(tr("[color=#e8d7a8]Ataques[/color]"))
 		for sk in e.get("skills", []):
 			lines.append("• [b]%s[/b] — %s" % [sk.get("name", "?"), _enemy_skill_summary(sk)])
-		lines.append("[color=#e8d7a8]Afinidades[/color]")
+		lines.append(tr("[color=#e8d7a8]Afinidades[/color]"))
 		lines.append(_affinity_summary(e.get("elements", {})))
 	if not bool(e.get("dead", false)):
 		lines.append(_effects_bbcode(e))
 		if GameState.party_can_scout():
 			lines.append(_resist_bbcode(e, false))
 		else:
-			lines.append("[color=#e8d7a8]Resistencias[/color]\n[color=#999999]Con los Lentes del abuelo verías sus resistencias.[/color]")
+			lines.append(tr("[color=#e8d7a8]Resistencias[/color]\n[color=#999999]Con los Lentes del abuelo verías sus resistencias.[/color]"))
 	_enemy_info_body.text = "\n".join(lines)
 
 
@@ -415,19 +415,19 @@ func _show_hero_info(h: Dictionary) -> void:
 	_enemy_info_health.max_value = 100
 	_enemy_info_health.value = int(round(100.0 * hp / hp_max))
 	var lines: PackedStringArray = PackedStringArray()
-	lines.append("PV [b]%d/%d[/b] · Estrés [b]%d[/b]/200" % [hp, hp_max, int(h.get("stress", 0))])
+	lines.append(tr("PV [b]%d/%d[/b] · Estrés [b]%d[/b]/200") % [hp, hp_max, int(h.get("stress", 0))])
 	lines.append(_resolve_line(h))
 	var se = StatusEffectsScript
-	lines.append("Prec %d · Esq %d · Vel %d · Crít %d%% · Prot %d%%" % [
+	lines.append(tr("Prec %d · Esq %d · Vel %d · Crít %d%% · Prot %d%%") % [
 		int(h.get("accuracy", 0)) + se.stat(h, "accuracy"), int(h.get("dodge", 0)) + se.stat(h, "dodge"),
 		int(h.get("speed", 0)) + se.stat(h, "speed"), int(h.get("crit", 0)) + se.stat(h, "crit"),
 		clampi(int(h.get("prot", 0)) + se.stat(h, "prot"), 0, 80)])
 	if bool(h.get("dead", false)):
-		lines.append("Caído.")
+		lines.append(tr("Caído."))
 	else:
 		if bool(h.get("al_borde", false)):
 			# Doc 01 §2.4: the odds of surviving the next hit (drop with each roll and high stress).
-			lines.append("[color=#dd8844]Al Borde: sobrevive al próximo golpe con [b]%d%%[/b].[/color]" % int(round(CombatResolver.death_save_chance(h) * 100)))
+			lines.append(tr("[color=#dd8844]Al Borde: sobrevive al próximo golpe con [b]%d%%[/b].[/color]") % int(round(CombatResolver.death_save_chance(h) * 100)))
 		lines.append(_effects_bbcode(h))
 		lines.append(_resist_bbcode(h, true))
 	_enemy_info_body.text = "\n".join(lines)
@@ -448,7 +448,7 @@ func _fit_layout() -> void:
 	$BottomPanel/Row.add_theme_constant_override("separation", 10)
 	_enemy_info.set_meta("audit_overlay", true)
 	_event_panel.set_meta("audit_overlay", true)
-	$Stage/EnemyInfo/VBox/Head/Close.tooltip_text = "Cerrar\nCierra esta ficha."
+	$Stage/EnemyInfo/VBox/Head/Close.tooltip_text = tr("Cerrar\nCierra esta ficha.")
 	$BottomPanel.resized.connect(_fit_stage)
 	_narration.resized.connect(_fit_stage)
 	_fit_stage()
@@ -482,20 +482,20 @@ func _status_icon_bb(id: String) -> String:
 func _resolve_line(h: Dictionary) -> String:
 	var lvl: int = int(h.get("resolve_level", 0))
 	var pr: Dictionary = ResolveSystemScript.progress(h)
-	var xp: String = "máximo" if lvl >= ResolveSystemScript.MAX_LEVEL else "%d/%d XP" % [int(pr["current"]), int(pr["needed"])]
-	return "Resolución [b]%d[/b] · %s (%s)" % [lvl, ResolveSystemScript.level_name(lvl), xp]
+	var xp: String = tr("máximo") if lvl >= ResolveSystemScript.MAX_LEVEL else tr("%d/%d XP") % [int(pr["current"]), int(pr["needed"])]
+	return tr("Resolución [b]%d[/b] · %s (%s)") % [lvl, ResolveSystemScript.level_name(lvl), xp]
 
 
 ## Active buffs/debuffs: one line each with icon, name, turns/stacks and what it does.
 func _effects_bbcode(u: Dictionary) -> String:
-	var out: PackedStringArray = PackedStringArray(["[color=#e8d7a8]Efectos[/color]"])
+	var out: PackedStringArray = PackedStringArray([tr("[color=#e8d7a8]Efectos[/color]")])
 	var list: Array = StatusEffectsScript.entries(u)
 	var camp: Array = u.get("camp_buffs", [])
 	if list.is_empty() and camp.is_empty():
-		out.append("[color=#999999]Ninguno.[/color]")
+		out.append(tr("[color=#999999]Ninguno.[/color]"))
 	for b in camp:
 		var n: int = int(b.get("fights", 0))
-		var when: String = "toda la expedición" if n >= 99 else "%d pelea%s" % [n, "" if n == 1 else "s"]
+		var when: String = tr("toda la expedición") if n >= 99 else tr("%d pelea%s") % [n, "" if n == 1 else "s"]
 		var bad: bool = CampingSystemScript.is_debuff(b.get("mods", {}))
 		out.append("[color=#%s][b]%s[/b][/color] [color=#bbbbbb](%s, %s)[/color] [%s]" % [
 			"e07a6a" if bad else "ffd27a", str(b.get("name", "?")), str(b.get("from", "fogata")), when,
@@ -506,17 +506,17 @@ func _effects_bbcode(u: Dictionary) -> String:
 		var extra: PackedStringArray = PackedStringArray()
 		match id:
 			"sangrado", "veneno":
-				extra.append("%d PV/turno" % int(e["value"]))
+				extra.append(tr("%d PV/turno") % int(e["value"]))
 			"sobado":
-				extra.append("+%d PV/turno" % int(e["value"]))
+				extra.append(tr("+%d PV/turno") % int(e["value"]))
 			"susto":
-				extra.append("+%d estrés/turno" % int(e["value"]))
+				extra.append(tr("+%d estrés/turno") % int(e["value"]))
 			"santiguado":
-				extra.append("%d golpe%s" % [int(e["value"]), "" if int(e["value"]) == 1 else "s"])
+				extra.append(tr("%d golpe%s") % [int(e["value"]), "" if int(e["value"]) == 1 else "s"])
 		if int(e["stacks"]) > 1:
 			extra.append("×%d" % int(e["stacks"]))
 		if int(e["turns"]) > 0 and int(e["turns"]) < 90:
-			extra.append("%d turno%s" % [int(e["turns"]), "" if int(e["turns"]) == 1 else "s"])
+			extra.append(tr("%d turno%s") % [int(e["turns"]), "" if int(e["turns"]) == 1 else "s"])
 		var mods: String = _mods_text(u, id)
 		var col: String = "#ff8a7a" if StatusEffectsScript.is_negative(id) else "#9fd4ff"
 		# Hover the name for the full description.
@@ -534,7 +534,7 @@ func _mods_text(u: Dictionary, id: String) -> String:
 	for s in u["statuses"][id]["stacks"]:
 		for k in s.get("mods", {}):
 			tot[k] = int(tot.get(k, 0)) + int(s["mods"][k])
-	var names := {"accuracy": "Prec", "dodge": "Esq", "speed": "Vel", "crit": "Crít", "prot": "Prot", "dmg_pct": "Daño", "stress_pct": "Estrés"}
+	var names := {"accuracy": tr("Prec"), "dodge": tr("Esq"), "speed": tr("Vel"), "crit": tr("Crít"), "prot": tr("Prot"), "dmg_pct": tr("Daño"), "stress_pct": tr("Estrés")}
 	var parts: PackedStringArray = PackedStringArray()
 	for k in tot:
 		var pct: String = "%" if k in ["dmg_pct", "stress_pct", "prot", "crit"] else ""
@@ -545,12 +545,12 @@ func _mods_text(u: Dictionary, id: String) -> String:
 ## Resistances as a two-column % table (Darkest Dungeon style).
 func _resist_bbcode(u: Dictionary, hero: bool) -> String:
 	var cats: Array = StatusEffectsScript.resist_categories().filter(func(c): return hero or not bool(c.get("heroes_only", false)))
-	var t: String = "[color=#e8d7a8]Resistencias[/color]\n[table=6]"
+	var t: String = tr("[color=#e8d7a8]Resistencias[/color]\n[table=6]")
 	for c in cats:
 		var v: int = StatusEffectsScript.resist_value(u, str(c["id"]))
 		var col: String = "#ffffff" if v < 100 else "#88aaff"
 		t += "[cell]%s[/cell][cell] %s [/cell][cell][color=%s]%s[/color]   [/cell]" % [
-			_status_icon_bb(str(c.get("icon", c["id"]))), str(c["name"]), col, ("Inmune" if v >= 100 else "%d%%" % v)]
+			_status_icon_bb(str(c.get("icon", c["id"]))), str(c["name"]), col, (tr("Inmune") if v >= 100 else "%d%%" % v)]
 	if cats.size() % 2 == 1:
 		t += "[cell][/cell][cell][/cell][cell][/cell]"
 	return t + "[/table]"
@@ -558,41 +558,41 @@ func _resist_bbcode(u: Dictionary, hero: bool) -> String:
 
 func _enemy_skill_summary(sk: Dictionary) -> String:
 	var parts: PackedStringArray = PackedStringArray()
-	var kind: String = "mágico" if str(sk.get("type", "")) == "magical" else "físico"
+	var kind: String = tr("mágico") if str(sk.get("type", "")) == "magical" else tr("físico")
 	var el: String = str(sk.get("element", ""))
 	if el != "":
-		kind += " de %s" % GameState.ELEMENT_NAMES.get(el, el)
+		kind += tr(" de %s") % I18n.t(str(GameState.ELEMENT_NAMES.get(el, el)))
 	parts.append(kind)
 	var dmg: Array = sk.get("damage", [0, 0])
 	if int(dmg[1]) > 0:
-		parts.append("%d–%d daño" % [int(dmg[0]), int(dmg[1])])
+		parts.append(tr("%d–%d daño") % [int(dmg[0]), int(dmg[1])])
 	if str(sk.get("target", "")) == "party":
-		parts.append("a toda la cuadrilla")
+		parts.append(tr("a toda la cuadrilla"))
 	if int(sk.get("stress", 0)) > 0:
-		parts.append("+%d estrés" % int(sk["stress"]))
+		parts.append(tr("+%d estrés") % int(sk["stress"]))
 	for ap in _applies_of(sk.get("applies", null)):
 		var c: int = int(round(float(ap.get("chance", 1.0)) * 100))
 		parts.append(("%d%% " % c if c < 100 else "") + StatusEffectsScript.display_name(str(ap.get("status", ""))).to_lower())
 	for ap in _applies_of(sk.get("self_applies", null)):
-		parts.append("se vuelve " + StatusEffectsScript.display_name(str(ap.get("status", ""))).to_lower())
+		parts.append(tr("se vuelve %s") % [StatusEffectsScript.display_name(str(ap.get("status", ""))).to_lower()])
 	if int(sk.get("vs_marked_pct", 0)) > 0:
-		parts.append("+%d%% a fichados" % int(sk["vs_marked_pct"]))
+		parts.append(tr("+%d%% a fichados") % int(sk["vs_marked_pct"]))
 	if bool(sk.get("ignores_guard", false)):
-		parts.append("ignora la guardia")
+		parts.append(tr("ignora la guardia"))
 	# Reach (P1-03a) and forced moves (P1-03b).
 	if str(sk.get("target", "single")) != "party":
-		parts.append("alcanza %s" % FormationScript.ranks_text(FormationScript.target_ranks(sk)))
+		parts.append(tr("alcanza %s") % FormationScript.ranks_text(FormationScript.target_ranks(sk)))
 	var mt: int = int(sk.get("move_target", 0))
 	if mt != 0:
-		parts.append("jala %d adelante" % -mt if mt < 0 else "empuja %d atrás" % mt)
+		parts.append(tr("jala %d adelante") % -mt if mt < 0 else tr("empuja %d atrás") % mt)
 	if bool(sk.get("shuffle_target", false)):
-		parts.append("revuelve la posición")
+		parts.append(tr("revuelve la posición"))
 	if int(sk.get("light", 0)) != 0:
-		parts.append("luz %+d" % int(sk["light"]))
+		parts.append(tr("luz %+d") % int(sk["light"]))
 	if int(sk.get("steal_colones", 0)) > 0:
-		parts.append("roba colones")
+		parts.append(tr("roba colones"))
 	if bool(sk.get("basic", false)):
-		parts.append("ataque básico")
+		parts.append(tr("ataque básico"))
 	return ", ".join(parts)
 
 
@@ -608,7 +608,7 @@ func _affinity_summary(els) -> String:
 	var imm: PackedStringArray = PackedStringArray()
 	if els is Dictionary:
 		for k in els:
-			var n: String = str(GameState.ELEMENT_NAMES.get(str(k), k))
+			var n: String = str(I18n.t(str(GameState.ELEMENT_NAMES.get(str(k), k))))
 			var m: float = float(els[k])
 			if m == 0.0:
 				imm.append(n)
@@ -618,12 +618,12 @@ func _affinity_summary(els) -> String:
 				res.append("%s ×%s" % [n, str(m)])
 	var out: PackedStringArray = PackedStringArray()
 	if not weak.is_empty():
-		out.append("[color=#ffcc55]Débil:[/color] " + ", ".join(weak))
+		out.append(tr("[color=#ffcc55]Débil:[/color] %s") % [", ".join(weak)])
 	if not res.is_empty():
-		out.append("[color=#aaaaaa]Resiste:[/color] " + ", ".join(res))
+		out.append(tr("[color=#aaaaaa]Resiste:[/color] %s") % [", ".join(res)])
 	if not imm.is_empty():
-		out.append("[color=#88aaff]Inmune:[/color] " + ", ".join(imm))
-	return "\n".join(out) if not out.is_empty() else "Ninguna"
+		out.append(tr("[color=#88aaff]Inmune:[/color] %s") % [", ".join(imm)])
+	return "\n".join(out) if not out.is_empty() else tr("Ninguna")
 
 
 # --- Hero card --------------------------------------------------------------------
@@ -645,8 +645,8 @@ func _build_equip_row() -> void:
 func _build_formation_row() -> void:
 	_formation_row = HBoxContainer.new()
 	_formation_row.add_theme_constant_override("separation", 4)
-	for spec in [[-1, "← Adelante", "Pasar una posición hacia adelante (más cerca de los enemigos)."],
-			[1, "Atrás →", "Pasar una posición hacia atrás."]]:
+	for spec in [[-1, tr("← Adelante"), tr("Pasar una posición hacia adelante (más cerca de los enemigos).")],
+			[1, tr("Atrás →"), tr("Pasar una posición hacia atrás.")]]:
 		var b := Button.new()
 		b.text = spec[1]
 		b.tooltip_text = spec[2]
@@ -677,7 +677,7 @@ func _reorder_party(hero: Dictionary, delta: int) -> void:
 		_hero_row.move_child(units[k], k)
 	var after: int = FormationScript.position_of(hero, GameState.party)
 	if after != before:
-		_log_line("%s pasa a la posición %d." % [hero.get("name", "?"), after], "88aacc")
+		_log_line(tr("%s pasa a la posición %d.") % [hero.get("name", "?"), after], "88aacc")
 	_refresh_all()
 
 
@@ -726,27 +726,27 @@ func _view_hero(hero: Dictionary) -> void:
 	_hero_portrait.texture = GameState.load_texture(p)
 	_hero_name.text = "%s\n%s" % [hero.get("name", "?"), hero.get("class_name", "")]
 	var lines: PackedStringArray = PackedStringArray()
-	lines.append("PV %d/%d · Estrés %d · Resolución %d" % [int(hero.get("hp", 0)), int(hero.get("hp_max", 0)),
+	lines.append(tr("PV %d/%d · Estrés %d · Resolución %d") % [int(hero.get("hp", 0)), int(hero.get("hp_max", 0)),
 		int(hero.get("stress", 0)), int(hero.get("resolve_level", 0))])
-	lines.append("Prec %d · Crít %d%% · Esq %d" % [int(hero.get("accuracy", 0)), int(hero.get("crit", 0)), int(hero.get("dodge", 0))])
-	lines.append("Vel %d · Prot %d%% · Daño %+d" % [int(hero.get("speed", 0)), int(hero.get("prot", 0)), int(hero.get("dmg_bonus", 0))])
+	lines.append(tr("Prec %d · Crít %d%% · Esq %d") % [int(hero.get("accuracy", 0)), int(hero.get("crit", 0)), int(hero.get("dodge", 0))])
+	lines.append(tr("Vel %d · Prot %d%% · Daño %+d") % [int(hero.get("speed", 0)), int(hero.get("prot", 0)), int(hero.get("dmg_bonus", 0))])
 	# Battlefield position (P1-03a) and the class's preferred ones.
 	var pos: int = FormationScript.position_of(hero, GameState.party)
 	if pos > 0:
 		var ideal: Array = GameState.get_hero_template(str(hero.get("hero_id", ""))).get("ranks", [])
-		lines.append("Posición %d%s" % [pos, " (ideal %s)" % FormationScript.ranks_text(ideal) if not ideal.is_empty() else ""])
+		lines.append(tr("Posición %d%s") % [pos, tr(" (ideal %s)") % FormationScript.ranks_text(ideal) if not ideal.is_empty() else ""])
 	if str(hero.get("element", "")) != "":
-		lines.append("Arma de %s" % GameState.ELEMENT_NAMES.get(str(hero["element"]), hero["element"]))
+		lines.append(tr("Arma de %s") % I18n.t(str(GameState.ELEMENT_NAMES.get(str(hero["element"]), hero["element"]))))
 	if bool(hero.get("dead", false)):
-		lines.append("Caído")
+		lines.append(tr("Caído"))
 	elif bool(hero.get("al_borde", false)):
-		lines.append("Al Borde")
+		lines.append(tr("Al Borde"))
 	var aff: String = str(hero.get("affliction_id", ""))
 	if aff != "":
-		lines.append("Quebranto: %s" % StressSystemScript.affliction_name(aff))
+		lines.append(tr("Quebranto: %s") % StressSystemScript.affliction_name(aff))
 	var vir: String = str(hero.get("virtud_id", ""))
 	if vir != "":
-		lines.append("Virtud: %s" % StressSystemScript.virtud_name(vir))
+		lines.append(tr("Virtud: %s") % StressSystemScript.virtud_name(vir))
 	_hero_stats.text = "\n".join(lines)
 	for es in _equip_slots:
 		es.show_hero(hero)
@@ -792,7 +792,7 @@ func _on_item_pressed(item_id: String) -> void:
 				return
 			target = GameState.equip_turn_hero
 			if target.is_empty():
-				_log_line("Ahora no: espera el turno del héroe que se va a cambiar.", "888888")
+				_log_line(tr("Ahora no: espera el turno del héroe que se va a cambiar."), "888888")
 				return
 		_on_equipment_changed(GameState.equip(target, item_id))
 		return
@@ -802,7 +802,7 @@ func _on_item_pressed(item_id: String) -> void:
 				return
 			var item: Dictionary = GameState.get_item(item_id)
 			if not ItemEffectsScript.is_usable(item, true):
-				_log_line("%s no se usa en combate." % item.get("name", item_id), "aaaaaa")
+				_log_line(tr("%s no se usa en combate.") % item.get("name", item_id), "aaaaaa")
 				return
 			var t: String = str(item.get("target", "ally"))
 			_begin_pending({"side": "enemy" if t == "enemy" else ("ally" if t == "ally" else ""), "item": item_id})
@@ -815,7 +815,7 @@ func _on_item_pressed(item_id: String) -> void:
 				_log_line(l, "")
 			_refresh_all()
 		_:
-			_log_line("Ahora no.", "888888")
+			_log_line(tr("Ahora no."), "888888")
 
 
 # --- Exploration ------------------------------------------------------------------
@@ -886,12 +886,12 @@ func _resolve_room() -> void:
 	var nid: String = GameState.current_node_id
 	# The roaming mini-boss (P2-05) is waiting here, cleared room or not.
 	if GameState.roaming_here():
-		_narrate(str(GameState.mission_region_data.get("generator", {}).get("roaming", {}).get("encounter_text", "Algo les cierra el paso.")))
+		_narrate(str(GameState.mission_region_data.get("generator", {}).get("roaming", {}).get("encounter_text", tr("Algo les cierra el paso."))))
 		GameState.build_roaming_context(nid)
 		_start_combat_from_context(nid)
 		return
 	if GameState.is_node_cleared(nid):
-		_narrate("%s (despejado)." % nd.get("label", nid))
+		_narrate(tr("%s (despejado).") % nd.get("label", nid))
 		return
 	Sfx.play("door")
 	match str(nd.get("type", "")):
@@ -904,7 +904,7 @@ func _resolve_room() -> void:
 		"camp":
 			_open_camp()
 		"safe":
-			_narrate("%s. Por ahora, silencio." % nd.get("label", ""))
+			_narrate(tr("%s. Por ahora, silencio.") % nd.get("label", ""))
 			GameState.mark_node_cleared(nid)
 		_:
 			_narrate("%s." % nd.get("label", ""))
@@ -913,15 +913,15 @@ func _resolve_room() -> void:
 
 func _show_explore_actions() -> void:
 	_clear_skills()
-	_turn_label.text = "Explorando: flechas o clic en una sala vecina. Clic en un héroe para verlo."
+	_turn_label.text = tr("Explorando: flechas o clic en una sala vecina. Clic en un héroe para verlo.")
 	var flee := Button.new()
-	flee.text = "Abandonar expedición"
-	flee.tooltip_text = "Volver a la hacienda sin completar el objetivo. La cuadrilla se lleva los colones y artículos que ya encontró; no hay paga del objetivo ni experiencia de resolución."
+	flee.text = tr("Abandonar expedición")
+	flee.tooltip_text = tr("Volver a la hacienda sin completar el objetivo. La cuadrilla se lleva los colones y artículos que ya encontró; no hay paga del objetivo ni experiencia de resolución.")
 	flee.pressed.connect(_on_flee_pressed)
 	_skills.add_child(flee)
 	var snuff := Button.new()
-	snuff.text = "Apagar la candela (-%d Luz)" % BalanceScript.int_of("light.snuff")
-	snuff.tooltip_text = "Bajar la Luz a propósito: más botín, pero más peligro y más estrés."
+	snuff.text = tr("Apagar la candela (-%d Luz)") % BalanceScript.int_of("light.snuff")
+	snuff.tooltip_text = tr("Bajar la Luz a propósito: más botín, pero más peligro y más estrés.")
 	snuff.disabled = GameState.mission_light <= 0
 	snuff.pressed.connect(_on_snuff_pressed)
 	_skills.add_child(snuff)
@@ -933,7 +933,7 @@ func _on_snuff_pressed() -> void:
 	var lost: int = GameState.snuff_light()
 	if lost > 0:
 		Sfx.play("light")
-		_narrate("Bajan la mecha de la candela (-%d Luz). Ahora: %s." % [lost, LightSystemScript.tier_name(GameState.mission_light)])
+		_narrate(tr("Bajan la mecha de la candela (-%d Luz). Ahora: %s.") % [lost, LightSystemScript.tier_name(GameState.mission_light)])
 	_refresh_all()
 	_show_explore_actions()
 
@@ -941,7 +941,7 @@ func _on_snuff_pressed() -> void:
 func _on_flee_pressed() -> void:
 	if _mode != Mode.EXPLORE:
 		return
-	_end_expedition("flee", "La cuadrilla vuelve a la hacienda sin terminar el trabajo. Se llevan lo que ya habían encontrado; la paga del objetivo y la experiencia se quedan en el sótano.")
+	_end_expedition("flee", tr("La cuadrilla vuelve a la hacienda sin terminar el trabajo. Se llevan lo que ya habían encontrado; la paga del objetivo y la experiencia se quedan en el sótano."))
 
 
 # --- Travel hunger (P1-18) -------------------------------------------------------------
@@ -951,12 +951,12 @@ func _open_hunger() -> void:
 	HintCardScript.fire(self, "hunger")  # P7-02
 	var need: int = CampingSystemScript.travel_meal_cost(GameState.party)
 	var food: int = GameState.item_count("gallo_pinto")
-	_open_event("Hambre", "La cuadrilla tiene hambre. Comer cuesta %d gallo pinto (uno por héroe); llevan %d. Quien no come lo va a sentir." % [need, food])
+	_open_event(tr("Hambre"), tr("La cuadrilla tiene hambre. Comer cuesta %d gallo pinto (uno por héroe); llevan %d. Quien no come lo va a sentir.") % [need, food])
 	if food >= need:
-		_event_button("Comer (%d gallo pinto)" % need, _hunger_meal.bind(need))
+		_event_button(tr("Comer (%d gallo pinto)") % need, _hunger_meal.bind(need))
 	elif food > 0:
-		_event_button("Repartir lo que hay (%d de %d comen)" % [food, need], _hunger_meal.bind(food))
-	_event_button("Aguantar el hambre", _hunger_meal.bind(0))
+		_event_button(tr("Repartir lo que hay (%d de %d comen)") % [food, need], _hunger_meal.bind(food))
+	_event_button(tr("Aguantar el hambre"), _hunger_meal.bind(0))
 
 
 func _hunger_meal(fed: int) -> void:
@@ -1048,11 +1048,11 @@ static func _result_tone(line: String) -> int:
 ## The result of an event as a card dialog: what happened, then each effect (bad ones in
 ## red). Exploring waits until it is closed; `then` runs after (an ambush starts its fight).
 func _show_result(title: String, text: String, lines: PackedStringArray, then: Callable = Callable()) -> void:
-	_card_dialog(title if title != "" else "Resultado", func(col: VBoxContainer):
+	_card_dialog(title if title != "" else tr("Resultado"), func(col: VBoxContainer):
 		col.add_child(CardScript.label(text, 15, CardScript.TEXT, true, 460.0))
 		if not lines.is_empty():
 			col.add_child(CardScript.rule())
-			col.add_child(CardScript.section("Resultado"))
+			col.add_child(CardScript.section(tr("Resultado")))
 			for l in lines:
 				col.add_child(_tone_label(l))
 	, then)
@@ -1074,7 +1074,7 @@ func _card_dialog(title: String, fill: Callable, then: Callable = Callable()) ->
 		return
 	var dlg := AcceptDialog.new()
 	dlg.title = title
-	dlg.ok_button_text = "Continuar"
+	dlg.ok_button_text = tr("Continuar")
 	dlg.exclusive = true
 	var col := VBoxContainer.new()
 	col.custom_minimum_size = Vector2(460, 0)
@@ -1106,14 +1106,14 @@ func _card_dialog(title: String, fill: Callable, then: Callable = Callable()) ->
 ## and how each hero came out of it (PV, stress, fallen, new Quebranto / Virtud).
 func _show_battle_result(title: String, pay: int, drops: Dictionary, then: Callable = Callable()) -> void:
 	_card_dialog(title, func(col: VBoxContainer):
-		col.add_child(CardScript.section("Botín"))
+		col.add_child(CardScript.section(tr("Botín")))
 		var any: bool = false
 		if pay > 0:
-			col.add_child(_tone_label("+%d colones" % pay))
+			col.add_child(_tone_label(tr("+%d colones") % pay))
 			any = true
 			Sfx.play("loot")
 		if int(drops.get("reliquias", 0)) > 0:
-			col.add_child(_tone_label("+%d Reliquia del Abuelo" % int(drops["reliquias"])))
+			col.add_child(_tone_label(tr("+%d Reliquia del Abuelo") % int(drops["reliquias"])))
 			any = true
 		for id in drops.get("got", []):
 			# Hover the row for the item's card, as in the alforja (owner 2026-11-19).
@@ -1132,36 +1132,36 @@ func _show_battle_result(title: String, pay: int, drops: Dictionary, then: Calla
 			col.add_child(hover)
 			any = true
 		for id in drops.get("lost", []):
-			col.add_child(_tone_label("%s: no cabe en la alforja" % GameState.get_item(str(id)).get("name", id)))
+			col.add_child(_tone_label(tr("%s: no cabe en la alforja") % GameState.get_item(str(id)).get("name", id)))
 			any = true
 		if not any:
-			col.add_child(CardScript.label("Nada esta vez.", 13, CardScript.MUTED, false))
+			col.add_child(CardScript.label(tr("Nada esta vez."), 13, CardScript.MUTED, false))
 		col.add_child(CardScript.rule())
-		col.add_child(CardScript.section("La cuadrilla"))
+		col.add_child(CardScript.section(tr("La cuadrilla")))
 		for h in GameState.party:
 			var b: Dictionary = _battle_start.get(int(h.get("uid", 0)), {})
 			if b.is_empty() or bool(b.get("dead", false)):
 				continue
 			var who: String = str(h.get("name", "?"))
 			if bool(h.get("dead", false)):
-				col.add_child(_tone_label("%s cae en la pelea" % who))
+				col.add_child(_tone_label(tr("%s cae en la pelea") % who))
 				continue
 			var parts: PackedStringArray = PackedStringArray()
 			var dhp: int = int(h.get("hp", 0)) - int(b["hp"])
 			var dst: int = int(h.get("stress", 0)) - int(b["stress"])
 			if dhp != 0:
-				parts.append("PV %d → %d" % [int(b["hp"]), int(h.get("hp", 0))])
+				parts.append(tr("PV %d → %d") % [int(b["hp"]), int(h.get("hp", 0))])
 			if dst != 0:
-				parts.append("estrés %+d" % dst)
-			var line: String = "%s: %s" % [who, ", ".join(parts) if not parts.is_empty() else "sin un rasguño"]
+				parts.append(tr("estrés %+d") % dst)
+			var line: String = "%s: %s" % [who, ", ".join(parts) if not parts.is_empty() else tr("sin un rasguño")]
 			var lbl := CardScript.label(line, 14, CardScript.BAD if (dhp < 0 or dst > 0) else (CardScript.GOOD if parts.is_empty() or dhp > 0 or dst < 0 else CardScript.TEXT), true, 460.0)
 			col.add_child(lbl)
 			var aff: String = str(h.get("affliction_id", ""))
 			if aff != "" and aff != str(b["aff"]):
-				col.add_child(_tone_label("%s: Quebranto — %s" % [who, StressSystemScript.affliction_name(aff)]))
+				col.add_child(_tone_label(tr("%s: Quebranto — %s") % [who, StressSystemScript.affliction_name(aff)]))
 			var vir: String = str(h.get("virtud_id", ""))
 			if vir != "" and vir != str(b["vir"]):
-				col.add_child(_tone_label("%s: +Virtud — %s" % [who, StressSystemScript.virtud_name(vir)]))
+				col.add_child(_tone_label(tr("%s: +Virtud — %s") % [who, StressSystemScript.virtud_name(vir)]))
 	, then)
 
 
@@ -1169,7 +1169,7 @@ func _show_battle_result(title: String, pay: int, drops: Dictionary, then: Calla
 func _check_wipe() -> bool:
 	if GameState.living_party_count() > 0:
 		return false
-	_end_expedition("defeat", "La cuadrilla ha caído. La hacienda guarda silencio.")
+	_end_expedition("defeat", tr("La cuadrilla ha caído. La hacienda guarda silencio."))
 	return true
 
 
@@ -1184,33 +1184,33 @@ func _open_trap() -> void:
 	var careful_light: int = TrapRulesScript.num("careful_light")
 	var careful_pct: int = TrapRulesScript.num("careful_trigger_pct")
 	# Owner 2026-11-22: event choices never show odds or outcomes; the result shows after the pick.
-	_open_event(str(trap.get("name", "Trampa")), "%s
+	_open_event(str(trap.get("name", tr("Trampa"))), tr("%s
 
-%s la vio primero." % [trap.get("text", ""), spotter.get("name", "Alguien")])
-	_event_button("Desarmar", func():
+%s la vio primero.") % [trap.get("text", ""), spotter.get("name", tr("Alguien"))])
+	_event_button(tr("Desarmar"), func():
 		if randi() % 100 < chance:
 			var relief: int = TrapRulesScript.num("disarm_relief")
-			var got: PackedStringArray = PackedStringArray(["%s: -%d estrés" % [spotter.get("name", "Alguien"), relief]])
+			var got: PackedStringArray = PackedStringArray([tr("%s: -%d estrés") % [spotter.get("name", tr("Alguien")), relief]])
 			for l in StressSystemScript.add_stress(spotter, -relief):
 				_log_line(l, "88bb88")
 				got.append(l)
 			Sfx.play("disarm")
-			_resolve_event("%s desarma la trampa. ¡Qué nivel!" % spotter.get("name", "Alguien"), got)
+			_resolve_event(tr("%s desarma la trampa. ¡Qué nivel!") % spotter.get("name", tr("Alguien")), got)
 		else:
 			_spring_trap(trap)
 	)
-	_event_button("Pasar con cuidado", func():
+	_event_button(tr("Pasar con cuidado"), func():
 		GameState.mission_light = maxi(GameState.mission_light - careful_light, 0)
 		if randi() % 100 < careful_pct:
 			_spring_trap(trap)
 		else:
-			_resolve_event("Pasan despacio, tanteando cada paso. La trampa no salta.", PackedStringArray(["Luz -%d" % careful_light]))
+			_resolve_event(tr("Pasan despacio, tanteando cada paso. La trampa no salta."), PackedStringArray([tr("Luz -%d") % careful_light]))
 	)
 
 
 func _spring_trap(trap: Dictionary) -> void:
 	Sfx.play("trap")
-	_apply_outcome(str(trap.get("fail_text", "¡La trampa salta!")), trap.get("effects", {}))
+	_apply_outcome(str(trap.get("fail_text", tr("¡La trampa salta!"))), trap.get("effects", {}))
 
 
 func _open_curio() -> void:
@@ -1223,15 +1223,15 @@ func _open_curio() -> void:
 		_narrate(str(rc["note"]))
 		_room_label.text = "%s — %s" % [GameState.mission_region_data.get("name", ""), GameState.current_node().get("label", "")]
 	if curio.is_empty():
-		_open_event("Lugar extraño", "%s. Algo te llama." % GameState.current_node().get("label", ""))
-		_event_button("Dejarlo", func(): _resolve_event("Siguen adelante sin mirar atrás."))
+		_open_event(tr("Lugar extraño"), tr("%s. Algo te llama.") % GameState.current_node().get("label", ""))
+		_event_button(tr("Dejarlo"), func(): _resolve_event(tr("Siguen adelante sin mirar atrás.")))
 		return
-	_open_event(str(curio.get("name", "Lugar extraño")), str(curio.get("text", "")))
+	_open_event(str(curio.get("name", tr("Lugar extraño"))), str(curio.get("text", "")))
 	for opt in GameState.curio_options(curio):
 		_event_button(str(opt["label"]), func():
 			var o: Dictionary = GameState.pick_curio_option(opt)
 			if o.is_empty():
-				_resolve_event("No pasa nada.")
+				_resolve_event(tr("No pasa nada."))
 			else:
 				_curio_result(str(o.get("text", "")), o)
 		)
@@ -1240,7 +1240,7 @@ func _open_curio() -> void:
 			b.disabled = true
 			b.tooltip_text = str(opt["reason"])
 	if GameState.curio_can_leave(curio):
-		_event_button("Dejarlo", func(): _resolve_event("Siguen adelante sin mirar atrás."))
+		_event_button(tr("Dejarlo"), func(): _resolve_event(tr("Siguen adelante sin mirar atrás.")))
 
 
 func _curio_result(text: String, outcome: Dictionary) -> void:
@@ -1261,7 +1261,7 @@ func _apply_outcome(text: String, outcome: Dictionary) -> void:
 		_narrate(text)
 		GameState.ledger_add("ambushes")
 		GameState.build_ambush_context(GameState.current_node_id, amb if amb is Array else [])
-		lines.append("¡Emboscada!")
+		lines.append(tr("¡Emboscada!"))
 		_show_result(title, text, lines, func(): _start_combat_from_context(GameState.current_node_id))
 		return
 	_resolve_event(text, lines)
@@ -1272,21 +1272,21 @@ func _open_camp() -> void:
 	HintCardScript.fire(self, "camp")  # P7-02
 	var nid: String = GameState.current_node_id
 	if not GameState.can_camp_at(nid):
-		_open_event("Fogata de trocha", "No queda leña para acampar. Solo pueden calentarse las manos.")
+		_open_event(tr("Fogata de trocha"), tr("No queda leña para acampar. Solo pueden calentarse las manos."))
 		var warm: int = int(BalanceScript.req(CampingSystemScript.data(), "no_firewood_relief", "camp_skills.json"))
-		_event_button("Calentarse", func():
+		_event_button(tr("Calentarse"), func():
 			_party_stress(-warm)
-			_resolve_event("Un respiro corto. -%d estrés." % warm)
+			_resolve_event(tr("Un respiro corto. -%d estrés.") % warm)
 		)
 		return
-	_open_event("Fogata de trocha", "Leña: %d. Acampar gasta una: comen, usan habilidades de campamento (%d puntos de respiro) y duermen. La Luz vuelve a %d, pero la noche puede traer una emboscada." % [
+	_open_event(tr("Fogata de trocha"), tr("Leña: %d. Acampar gasta una: comen, usan habilidades de campamento (%d puntos de respiro) y duermen. La Luz vuelve a %d, pero la noche puede traer una emboscada.") % [
 		GameState.mission_firewood, CampingSystemScript.respite_points(), GameState.light_max()])
-	_event_button("Acampar", _camp_begin)
-	_event_button("Seguir sin acampar", func():
+	_event_button(tr("Acampar"), _camp_begin)
+	_event_button(tr("Seguir sin acampar"), func():
 		# Not cleared: the fogata stays available if they come back.
 		_close_event()
 		_mode = Mode.EXPLORE
-		_narrate("Guardan la leña para más adelante.")
+		_narrate(tr("Guardan la leña para más adelante."))
 		_refresh_all()
 	)
 
@@ -1301,16 +1301,16 @@ func _camp_begin() -> void:
 	_camp_hands = {}
 	for h in CampingSystemScript.living(GameState.party):
 		_camp_hands[int(h.get("uid", 0))] = CampingSystemScript.deal_hand(h, GameState.camp_extra_class_skills())
-	_log_line("Encienden la fogata (-1 leña).", "ffd27a")
+	_log_line(tr("Encienden la fogata (-1 leña)."), "ffd27a")
 	_camp_meal()
 
 
 func _camp_meal() -> void:
 	var food: int = GameState.item_count("gallo_pinto")
-	_open_event("Fogata — la comida", "¿Cuánto comen? Tienen %d gallo pinto. La cuenta es para 4 héroes; baja si son menos." % food)
+	_open_event(tr("Fogata — la comida"), tr("¿Cuánto comen? Tienen %d gallo pinto. La cuenta es para 4 héroes; baja si son menos.") % food)
 	for meal in CampingSystemScript.meals():
 		var cost: int = CampingSystemScript.meal_cost(meal, GameState.party)
-		_event_button("%s (%d gallo pinto): %s" % [meal.get("name", "?"), cost, CampingSystemScript.meal_summary(meal)], func():
+		_event_button(tr("%s (%d gallo pinto): %s") % [meal.get("name", "?"), cost, CampingSystemScript.meal_summary(meal)], func():
 			if GameState.item_count("gallo_pinto") < cost:
 				_camp_meal()
 				return
@@ -1331,12 +1331,12 @@ func _camp_meal() -> void:
 
 ## Respite: every living hero's camp skills; ally skills then ask for a companion.
 func _camp_respite_menu() -> void:
-	_open_event("Fogata — respiro: %d puntos" % _camp_respite,
-		"Cada héroe puede usar cada una de sus habilidades una vez. Las de su oficio cambian en cada fogata.%s Pasa el mouse por una habilidad para ver qué hace." % (
-			" Alguien hace guardia: no habrá emboscada." if _camp_watch else ""))
+	_open_event(tr("Fogata — respiro: %d puntos") % _camp_respite,
+		tr("Cada héroe puede usar cada una de sus habilidades una vez. Las de su oficio cambian en cada fogata.%s Pasa el mouse por una habilidad para ver qué hace.") % (
+			tr(" Alguien hace guardia: no habrá emboscada.") if _camp_watch else ""))
 	var rest := Button.new()
-	rest.text = "Dormir"
-	rest.tooltip_text = "Terminar el campamento (los puntos que sobren se pierden)."
+	rest.text = tr("Dormir")
+	rest.tooltip_text = tr("Terminar el campamento (los puntos que sobren se pierden).")
 	rest.pressed.connect(_camp_sleep)
 	_event_actions.add_child(rest)
 	# One row per hero: name, then tonight's camp skills (cost in brackets; hover for the effect).
@@ -1372,13 +1372,13 @@ func _camp_pick(user: Dictionary, sk: Dictionary) -> void:
 	if str(sk.get("target", "")) != "ally":
 		_camp_use(user, sk, {})
 		return
-	_open_event("Fogata — %s" % sk.get("name", "?"), "%s: ¿a quién? %s" % [user.get("name", "?"), sk.get("desc", "")])
+	_open_event(tr("Fogata — %s") % sk.get("name", "?"), tr("%s: ¿a quién? %s") % [user.get("name", "?"), sk.get("desc", "")])
 	for h in CampingSystemScript.living(GameState.party):
 		if is_same(h, user):
 			continue
-		_event_button("%s (PV %d/%d, estrés %d)" % [h.get("name", "?"), int(h.get("hp", 0)), int(h.get("hp_max", 0)), int(h.get("stress", 0))],
+		_event_button(tr("%s (PV %d/%d, estrés %d)") % [h.get("name", "?"), int(h.get("hp", 0)), int(h.get("hp_max", 0)), int(h.get("stress", 0))],
 			_camp_use.bind(user, sk, h))
-	_event_button("Cancelar", _camp_respite_menu)
+	_event_button(tr("Cancelar"), _camp_respite_menu)
 
 
 func _camp_use(user: Dictionary, sk: Dictionary, ally: Dictionary) -> void:
@@ -1401,12 +1401,12 @@ func _camp_sleep() -> void:
 	GameState.mark_node_cleared(GameState.current_node_id)
 	if randi() % 100 < chance:
 		_close_event()
-		_log_line("¡Emboscada nocturna! Algo sale de la oscuridad.", "cc4444")
+		_log_line(tr("¡Emboscada nocturna! Algo sale de la oscuridad."), "cc4444")
 		GameState.ledger_add("ambushes")
 		GameState.build_ambush_context(GameState.current_node_id)
 		_start_combat_from_context(GameState.current_node_id)
 		return
-	_resolve_event("La noche pasa tranquila. Amanece y la Luz vuelve a %d." % GameState.light_max())
+	_resolve_event(tr("La noche pasa tranquila. Amanece y la Luz vuelve a %d.") % GameState.light_max())
 
 
 func _party_stress(delta: int) -> void:
@@ -1448,9 +1448,9 @@ func _start_combat_from_context(node_id: String) -> void:
 	var surprise: String = str(ctx.get("surprise", ""))
 	var note: String = ""
 	if surprise == "party":
-		note = "¡Los agarraron desprevenidos en la %s!" % LightSystemScript.tier_name(GameState.mission_light).to_lower()
+		note = tr("¡Los agarraron desprevenidos en la %s!") % LightSystemScript.tier_name(GameState.mission_light).to_lower()
 	elif surprise == "enemies":
-		note = "¡La cuadrilla los agarra desprevenidos!"
+		note = tr("¡La cuadrilla los agarra desprevenidos!")
 	_combat.enemy_spawner = _spawn_enemy_unit
 	# P6-12 party split: a hero lost in the fog sits this fight out (off the stage).
 	_fight_party = GameState.fight_party()
@@ -1464,7 +1464,7 @@ func _start_combat_from_context(node_id: String) -> void:
 		fight_units = _hero_units  # nobody lost: share the row so formation changes stay in step
 	for h in GameState.party:
 		if GameState.is_lost(h):
-			note = ("%s " % note if note != "" else "") + "%s no está: se perdió en la niebla." % h.get("name", "?")
+			note = tr("%s%s no está: se perdió en la niebla.") % [("%s " % note if note != "" else ""), h.get("name", "?")]
 	_combat.start(_fight_party, squad, fight_units, _enemy_units,
 		bool(ctx.get("is_elite", false)), bool(ctx.get("is_boss", false)), _combat_is_ambush or surprise == "party",
 		surprise == "enemies", note)
@@ -1474,7 +1474,7 @@ func _update_turn_label() -> void:
 	var hero: Dictionary = _combat.active_hero()
 	if hero.is_empty():
 		return
-	_turn_label.text = "Turno de %s — habilidad, artículo de la alforja, o cambiar equipo (pierde el turno)." % hero.get("name", "?")
+	_turn_label.text = tr("Turno de %s — habilidad, artículo de la alforja, o cambiar equipo (pierde el turno).") % hero.get("name", "?")
 
 
 # --- Choosing a target after pressing a skill or item -----------------------------
@@ -1515,7 +1515,7 @@ func _begin_pending(action: Dictionary) -> void:
 		return
 	var options: Array = _living_units(side == "ally", action)
 	if options.is_empty() and side == "ally" and _action_heals(action):
-		_log_line("Nadie se puede curar: los heridos están embargados.", "c0a060")
+		_log_line(tr("Nadie se puede curar: los heridos están embargados."), "c0a060")
 		return
 	if options.size() <= 1 and not bool(action.get("move", false)):
 		_execute_pending(options[0].data if not options.is_empty() else {}, action)
@@ -1528,11 +1528,11 @@ func _begin_pending(action: Dictionary) -> void:
 	_pending = action
 	_clear_skills()
 	if bool(action.get("move", false)):
-		_turn_label.text = "Moverse: elige con quién cambiar de lugar (clic en un héroe al lado; Esc o Cancelar para volver)."
+		_turn_label.text = tr("Moverse: elige con quién cambiar de lugar (clic en un héroe al lado; Esc o Cancelar para volver).")
 	else:
 		var what: String = str(action["skill"].get("name", "")) if action.has("skill") else str(GameState.get_item(str(action["item"])).get("name", ""))
-		_turn_label.text = "%s: elige a quién %s (clic en %s; Esc o Cancelar para volver)." % [
-			what, "atacar" if side == "enemy" else "ayudar", "un enemigo" if side == "enemy" else "un héroe"]
+		_turn_label.text = tr("%s: elige a quién %s (clic en %s; Esc o Cancelar para volver).") % [
+			what, tr("atacar") if side == "enemy" else tr("ayudar"), tr("un enemigo") if side == "enemy" else tr("un héroe")]
 	for u in options:
 		u.set_selectable(true)
 	# Only what this skill can reach glows: the current-target marker steps aside meanwhile.
@@ -1540,7 +1540,7 @@ func _begin_pending(action: Dictionary) -> void:
 		if not options.has(u):
 			u.set_targeted(false)
 	var cancel := Button.new()
-	cancel.text = "Cancelar"
+	cancel.text = tr("Cancelar")
 	cancel.pressed.connect(_cancel_pending)
 	_skills.add_child(cancel)
 
@@ -1599,30 +1599,30 @@ func _on_hero_turn(hero: Dictionary) -> void:
 		var rank: int = int(sk.get("rank", 1))
 		var side: String = {"enemy": "enemy", "ally": "ally"}.get(str(sk.get("target", "enemy" if str(sk.get("kind", "")) == "attack" else "self")), "")
 		var usable: bool = _combat.skill_usable(hero, sk)
-		_bar_button(str(sid), str(sk.get("kind", "attack")), "%s (rango %d)" % [sk.get("name", sid), rank], _skill_tooltip(sk),
+		_bar_button(str(sid), str(sk.get("kind", "attack")), tr("%s (rango %d)") % [sk.get("name", sid), rank], _skill_tooltip(sk),
 			func(): _begin_pending({"side": side, "skill": sk}), usable, rank, SkillRanksScript.max_rank())
 		if not usable:
 			blocked += 1
-	_bar_button("_items", "item", "Alforja", "Usar un artículo (agua de pipa, venda, café...). Usarlo gasta el turno.",
+	_bar_button("_items", "item", tr("Alforja"), tr("Usar un artículo (agua de pipa, venda, café...). Usarlo gasta el turno."),
 		_show_combat_items.bind(hero))
-	_bar_button("_move", "guard", "Moverse", "Cambia de lugar con el héroe de al lado (adelante o atrás). Gasta el turno.",
+	_bar_button("_move", "guard", tr("Moverse"), tr("Cambia de lugar con el héroe de al lado (adelante o atrás). Gasta el turno."),
 		func(): _begin_pending({"side": "ally", "move": true}), not _combat.move_options(hero).is_empty())
 	var act := func(what: Callable) -> Callable:
 		return func():
 			GameState.equip_turn_hero = {}
 			_lock_skills()
 			what.call()
-	_bar_button("_guard", "guard", "Guardia", "Se cubre: recibe la mitad del daño físico hasta su próximo turno.",
+	_bar_button("_guard", "guard", tr("Guardia"), tr("Se cubre: recibe la mitad del daño físico hasta su próximo turno."),
 		act.call(_combat.guard))
-	_bar_button("_retreat", "pass", "Retirada", "Sacar a la cuadrilla de la pelea: %d%% de salir (si falla, se pierde el turno). Todos ganan %d de estrés y vuelven a la sala anterior; los enemigos se quedan esperando.%s" % [
+	_bar_button("_retreat", "pass", tr("Retirada"), tr("Sacar a la cuadrilla de la pelea: %d%% de salir (si falla, se pierde el turno). Todos ganan %d de estrés y vuelven a la sala anterior; los enemigos se quedan esperando.%s") % [
 		int(round(BalanceScript.num("combat.retreat_chance") * 100.0)), BalanceScript.int_of("combat.retreat_stress"),
-		"" if _combat.can_retreat() else " De una emboscada no hay retirada."],
+		"" if _combat.can_retreat() else tr(" De una emboscada no hay retirada.")],
 		act.call(_combat.retreat), _combat.can_retreat())
-	_bar_button("_pass", "pass", "Pasar", "No hace nada este turno.", act.call(_combat.pass_turn))
+	_bar_button("_pass", "pass", tr("Pasar"), tr("No hace nada este turno."), act.call(_combat.pass_turn))
 	_bar_end()
 	if blocked > 0:
-		_turn_label.text += " Desde la posición %d, %s." % [_combat.position_of(hero),
-			"una habilidad no alcanza" if blocked == 1 else "%d habilidades no alcanzan" % blocked]
+		_turn_label.text += tr(" Desde la posición %d, %s.") % [_combat.position_of(hero),
+			tr("una habilidad no alcanza") if blocked == 1 else tr("%d habilidades no alcanzan") % blocked]
 	_refresh_all()
 
 
@@ -1696,17 +1696,17 @@ func _show_combat_items(hero: Dictionary) -> void:
 		var b = InventorySlotScript.new()
 		b.setup(id, int(slot["qty"]))
 		b.custom_minimum_size = Vector2(52, 52)
-		b.tooltip_note = "Usarlo gasta el turno."
+		b.tooltip_note = tr("Usarlo gasta el turno.")
 		b.used.connect(_on_item_pressed)
 		_skills.add_child(b)
 		shown += 1
 	if shown == 0:
-		_log_line("La alforja no tiene nada que sirva en combate.", "999999")
+		_log_line(tr("La alforja no tiene nada que sirva en combate."), "999999")
 	var back := Button.new()
-	back.text = "Volver"
+	back.text = tr("Volver")
 	back.pressed.connect(func(): _on_hero_turn(hero))
 	_skills.add_child(back)
-	_turn_label.text = "Alforja de %s: elige un artículo (gasta el turno)." % hero.get("name", "?")
+	_turn_label.text = tr("Alforja de %s: elige un artículo (gasta el turno).") % hero.get("name", "?")
 
 
 func _skill_tooltip(sk: Dictionary) -> String:
@@ -1758,7 +1758,7 @@ func _on_combat_fled() -> void:
 	var nd: Dictionary = GameState.current_node()
 	_room_label.text = "%s — %s" % [GameState.mission_region_data.get("name", ""), nd.get("label", GameState.current_node_id)]
 	_show_explore_actions()
-	_narrate("La cuadrilla retrocede a %s. Lo que dejaron atrás sigue ahí." % nd.get("label", "la sala anterior"))
+	_narrate(tr("La cuadrilla retrocede a %s. Lo que dejaron atrás sigue ahí.") % nd.get("label", tr("la sala anterior")))
 	_view_hero(_viewed_hero if not _viewed_hero.get("dead", false) else _first_living_hero())
 	_refresh_all()
 
@@ -1773,7 +1773,7 @@ func _on_combat_over(victory: bool) -> void:
 	_clear_selectable()
 	var nd: Dictionary = GameState.mission_nodes_index.get(_combat_node_id, {})
 	if not victory:
-		_end_expedition("defeat", "La cuadrilla ha caído. La hacienda guarda silencio.")
+		_end_expedition("defeat", tr("La cuadrilla ha caído. La hacienda guarda silencio."))
 		return
 	var roaming: bool = bool(GameState.combat_context.get("is_roaming", false))
 	if not roaming or GameState.roaming_clears_room(_combat_node_id):
@@ -1789,7 +1789,7 @@ func _on_combat_over(victory: bool) -> void:
 			_log_line(l, "66aa66" if not fled else "cc9944")
 	elif _combat_is_ambush:
 		var at_camp: bool = str(nd.get("type", "")) == "camp"
-		_log_line("Repelieron la emboscada.%s" % (" Amanece." if at_camp else ""), "66aa66")
+		_log_line(tr("Repelieron la emboscada.%s") % (tr(" Amanece.") if at_camp else ""), "66aa66")
 	else:
 		var pay: int = GameState.combat_reward(_combat_node_id)
 		won_pay = pay
@@ -1799,7 +1799,7 @@ func _on_combat_over(victory: bool) -> void:
 			GameState.ledger_add("bosses")
 		elif bool(nd.get("is_elite", false)):
 			GameState.ledger_add("elites")
-		_log_line("Botín: +%d colones." % pay, "66aa66")
+		_log_line(tr("Botín: +%d colones.") % pay, "66aa66")
 		if bool(nd.get("is_elite", false)) and not bool(nd.get("is_boss", false)):
 			var rel: String = GameState.roll_elite_reliquia()
 			if rel != "":
@@ -1809,12 +1809,12 @@ func _on_combat_over(victory: bool) -> void:
 	var drops: Dictionary = GameState.roll_drops(_combat.enemies)
 	drops["reliquias"] = won_rel
 	for id in drops["got"]:
-		_log_line("Botín: %s." % GameState.get_item(str(id)).get("name", id), "66aa66")
+		_log_line(tr("Botín: %s.") % GameState.get_item(str(id)).get("name", id), "66aa66")
 	for id in drops["lost"]:
-		_log_line("%s no cabe en la alforja." % GameState.get_item(str(id)).get("name", id), "cc9944")
+		_log_line(tr("%s no cabe en la alforja.") % GameState.get_item(str(id)).get("name", id), "cc9944")
 	if not _combat_is_ambush and (bool(nd.get("is_boss", false)) or _combat_node_id == GameState.objective_node_id):
 		GameState.complete_mission()
-		_end_expedition("objective", "%s ha caído. La corrupción del sótano retrocede… por ahora." % GameState.combat_context.get("enemies", [{}])[0].get("name", "El jefe"))
+		_end_expedition("objective", tr("%s ha caído. La corrupción del sótano retrocede… por ahora.") % GameState.combat_context.get("enemies", [{}])[0].get("name", tr("El jefe")))
 		return
 	await get_tree().create_timer(0.6).timeout
 	_clear_enemies()
@@ -1824,7 +1824,7 @@ func _on_combat_over(victory: bool) -> void:
 	_mode = Mode.EXPLORE
 	_actor_label.text = ""
 	_show_explore_actions()
-	_narrate("La sala queda en silencio.")
+	_narrate(tr("La sala queda en silencio."))
 	_view_hero(_viewed_hero if not _viewed_hero.get("dead", false) else _first_living_hero())
 	_refresh_all()
 	# The battle card (P5-10); after a roaming mini-boss in a curio or trap room, the room's
@@ -1832,16 +1832,16 @@ func _on_combat_over(victory: bool) -> void:
 	var after := func():
 		if roaming and not GameState.is_node_cleared(_combat_node_id):
 			_resolve_room()
-	_show_battle_result("¡Victoria!", won_pay, drops, after)
+	_show_battle_result(tr("¡Victoria!"), won_pay, drops, after)
 
 
 func _end_expedition(reason: String, text: String) -> void:
 	GameState.log_mission_end(reason)
 	_mode = Mode.ENDED
 	_clear_skills()
-	_open_event("Fin de la expedición", text)
+	_open_event(tr("Fin de la expedición"), text)
 	_mode = Mode.ENDED
-	_event_button("Volver a la hacienda", func():
+	_event_button(tr("Volver a la hacienda"), func():
 		GameState.end_mission_abandon()
 		expedition_finished.emit(reason)
 	)

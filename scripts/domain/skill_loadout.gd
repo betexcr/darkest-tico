@@ -51,13 +51,13 @@ static func benched(hero: Dictionary, template: Dictionary) -> Array:
 ## "" when the hero can learn `sid` for `price`; otherwise why not (Spanish, for the UI).
 static func learn_block_reason(hero: Dictionary, template: Dictionary, sid: String, colones: int, price: int) -> String:
 	if not class_skills(template).has(sid):
-		return "No es una habilidad de su oficio."
+		return I18n.t("No es una habilidad de su oficio.")
 	if knows(hero, sid):
-		return "Ya la sabe."
+		return I18n.t("Ya la sabe.")
 	if bool(hero.get("dead", false)):
-		return "Ya no está entre los vivos."
+		return I18n.t("Ya no está entre los vivos.")
 	if colones < price:
-		return "No alcanza: aprenderla cuesta %d ₡." % price
+		return I18n.t("No alcanza: aprenderla cuesta %d ₡.") % price
 	return ""
 
 
@@ -90,17 +90,17 @@ static func swap_block_reason(hero: Dictionary, template: Dictionary, slot: int,
 		on_expedition: bool, skill_of: Callable) -> String:
 	var ids: Array = hero.get("skill_ids", [])
 	if on_expedition:
-		return "En plena expedición no se cambian las habilidades."
+		return I18n.t("En plena expedición no se cambian las habilidades.")
 	if slot < 0 or slot >= mini(ids.size(), LOADOUT_SIZE):
-		return "No hay ese espacio."
+		return I18n.t("No hay ese espacio.")
 	if slot == 0 or (not ids.is_empty() and sid == str(ids[0])):
-		return "El ataque básico del oficio siempre va primero."
+		return I18n.t("El ataque básico del oficio siempre va primero.")
 	if not class_skills(template).has(sid):
-		return "No es una habilidad de su oficio."
+		return I18n.t("No es una habilidad de su oficio.")
 	if not knows(hero, sid):
-		return "Todavía no la sabe: se aprende en la Casa Comunal."
+		return I18n.t("Todavía no la sabe: se aprende en la Casa Comunal.")
 	if str(ids[slot]) == sid:
-		return "Ya la lleva ahí."
+		return I18n.t("Ya la lleva ahí.")
 	if not reaches_front(swapped(hero, slot, sid), template, skill_of):
-		return "Así no tendría con qué pegarle al enemigo de adelante."
+		return I18n.t("Así no tendría con qué pegarle al enemigo de adelante.")
 	return ""

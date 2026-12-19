@@ -61,10 +61,10 @@ func _ready() -> void:
 func _show_choice() -> void:
 	_clear()
 	var acts: Array = StoryScript.acts()
-	_body.add_child(_label("El contrato", 30, GOLD))
+	_body.add_child(_label(tr("El contrato"), 30, GOLD))
 	if not acts.is_empty():
 		_body.add_child(_text(str(acts[acts.size() - 1].get("after", ""))))
-	_body.add_child(_label("¿Qué hace con el contrato del abuelo?", 18, GOLD))
+	_body.add_child(_label(tr("¿Qué hace con el contrato del abuelo?"), 18, GOLD))
 	for e in GameState.available_endings():
 		var b := Button.new()
 		b.text = str(e.get("choice", ""))
@@ -86,13 +86,13 @@ func _show_choice() -> void:
 static func _effect_line(e: Dictionary) -> String:
 	var parts: PackedStringArray = PackedStringArray()
 	if int(e.get("colones", 0)) != 0:
-		parts.append("%+d ₡ para la hacienda" % int(e["colones"]))
+		parts.append(I18n.t("%+d ₡ para la hacienda") % int(e["colones"]))
 	if int(e.get("colones_pct", 0)) != 0:
-		parts.append("la hacienda pierde el %d%% de sus colones" % absi(int(e["colones_pct"])) if int(e["colones_pct"]) < 0 \
-			else "la hacienda gana un %d%% de colones" % int(e["colones_pct"]))
+		parts.append(I18n.t("la hacienda pierde el %d%% de sus colones") % absi(int(e["colones_pct"])) if int(e["colones_pct"]) < 0 \
+			else I18n.t("la hacienda gana un %d%% de colones") % int(e["colones_pct"]))
 	if bool(e.get("end_mutations", false)):
-		parts.append("se acaban las mutaciones en todas las regiones")
-	return ("Efecto: " + ", ".join(parts) + ".") if not parts.is_empty() else "La historia termina aquí."
+		parts.append(I18n.t("se acaban las mutaciones en todas las regiones"))
+	return (I18n.t("Efecto: %s.") % [", ".join(parts)]) if not parts.is_empty() else I18n.t("La historia termina aquí.")
 
 
 func _choose(ending_id: String) -> void:
@@ -121,9 +121,9 @@ func _show_ending(e: Dictionary) -> void:
 	_body.add_child(_text(str(e.get("text", ""))))
 	_body.add_child(_label(_effect_line(e), 14, DIM))
 	_body.add_child(_label(" · ".join(stats_lines()), 14, DIM))
-	_body.add_child(_label("La hacienda sigue: puede seguir jugando con su cuadrilla.", 13, DIM))
+	_body.add_child(_label(tr("La hacienda sigue: puede seguir jugando con su cuadrilla."), 13, DIM))
 	var b := Button.new()
-	b.text = "Volver a la hacienda"
+	b.text = tr("Volver a la hacienda")
 	b.custom_minimum_size = Vector2(260, 42)
 	b.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	CardScript.set_font_size(b, 18)
@@ -134,10 +134,10 @@ func _show_ending(e: Dictionary) -> void:
 ## How the campaign went, for the last page.
 static func stats_lines() -> PackedStringArray:
 	var out: PackedStringArray = PackedStringArray()
-	out.append("Semanas: %d" % GameState.week)
-	out.append("Regiones limpiadas: %d" % RegionProgressScript.cleared_count(GameState.regions_cleared))
-	out.append("Héroes en la hacienda: %d" % GameState.roster.filter(func(h): return not bool(h.get("dead", false))).size())
-	out.append("Caídos: %d" % GameState.graveyard.size())
+	out.append(I18n.t("Semanas: %d") % GameState.week)
+	out.append(I18n.t("Regiones limpiadas: %d") % RegionProgressScript.cleared_count(GameState.regions_cleared))
+	out.append(I18n.t("Héroes en la hacienda: %d") % GameState.roster.filter(func(h): return not bool(h.get("dead", false))).size())
+	out.append(I18n.t("Caídos: %d") % GameState.graveyard.size())
 	return out
 
 

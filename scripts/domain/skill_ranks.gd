@@ -56,19 +56,19 @@ static func next_cost(hero: Dictionary, sid: String) -> int:
 static func block_reason(hero: Dictionary, sid: String, colones: int, price: int, cap: int = -1) -> String:
 	# P3-17: any skill the hero knows can be trained, brought or left at home.
 	if not SkillLoadoutScript.knows(hero, sid):
-		return "No conoce esa habilidad."
+		return I18n.t("No conoce esa habilidad.")
 	if bool(hero.get("dead", false)):
-		return "Ya no está entre los vivos."
+		return I18n.t("Ya no está entre los vivos.")
 	var r: int = rank(hero, sid)
 	if r >= max_rank():
-		return "Rango máximo."
+		return I18n.t("Rango máximo.")
 	if cap >= 0 and r >= cap:
-		return "La Casa Comunal enseña hasta el rango %d: falta Maestría de Oficio." % cap
+		return I18n.t("La Casa Comunal enseña hasta el rango %d: falta Maestría de Oficio.") % cap
 	var need: int = min_resolve_for(r + 1)
 	if int(hero.get("resolve_level", 0)) < need:
-		return "El rango %d necesita Resolución %d." % [r + 1, need]
+		return I18n.t("El rango %d necesita Resolución %d.") % [r + 1, need]
 	if colones < price:
-		return "No alcanza: el rango %d cuesta %d ₡." % [r + 1, price]
+		return I18n.t("No alcanza: el rango %d cuesta %d ₡.") % [r + 1, price]
 	return ""
 
 
@@ -145,15 +145,15 @@ static func preview_lines(skill: Dictionary, from_rank: int) -> PackedStringArra
 	var a: Dictionary = ranked(skill, from_rank)
 	var z: Dictionary = ranked(skill, from_rank + 1)
 	if a.has("damage_min"):
-		_diff_line(lines, int(a["damage_min"]), int(z["damage_min"]), "de daño mínimo")
-		_diff_line(lines, int(a["damage_max"]), int(z["damage_max"]), "de daño máximo")
-		_diff_line(lines, int(a.get("skill_accuracy", 0)), int(z.get("skill_accuracy", 0)), "de precisión")
-		_diff_line(lines, int(a.get("skill_crit", 0)), int(z.get("skill_crit", 0)), "%% de crítico")
+		_diff_line(lines, int(a["damage_min"]), int(z["damage_min"]), I18n.t("de daño mínimo"))
+		_diff_line(lines, int(a["damage_max"]), int(z["damage_max"]), I18n.t("de daño máximo"))
+		_diff_line(lines, int(a.get("skill_accuracy", 0)), int(z.get("skill_accuracy", 0)), I18n.t("de precisión"))
+		_diff_line(lines, int(a.get("skill_crit", 0)), int(z.get("skill_crit", 0)), I18n.t("%% de crítico"))
 	if a.has("heal_min"):
-		_diff_line(lines, int(a["heal_min"]), int(z["heal_min"]), "de curación mínima")
-		_diff_line(lines, int(a["heal_max"]), int(z["heal_max"]), "de curación máxima")
+		_diff_line(lines, int(a["heal_min"]), int(z["heal_min"]), I18n.t("de curación mínima"))
+		_diff_line(lines, int(a["heal_max"]), int(z["heal_max"]), I18n.t("de curación máxima"))
 	for key in ["stress_relief", "self_stress_relief"]:
-		_diff_line(lines, int(a.get(key, 0)), int(z.get(key, 0)), "de estrés aliviado")
+		_diff_line(lines, int(a.get(key, 0)), int(z.get(key, 0)), I18n.t("de estrés aliviado"))
 	for key in ["applies", "self_applies"]:
 		var la: Array = as_list(a.get(key, null))
 		var lz: Array = as_list(z.get(key, null))
@@ -162,7 +162,7 @@ static func preview_lines(skill: Dictionary, from_rank: int) -> PackedStringArra
 			var ca: int = int(round(float(la[k].get("chance", 1.0)) * 100.0))
 			var cz: int = int(round(float(lz[k].get("chance", 1.0)) * 100.0))
 			if cz > ca:
-				lines.append("+%d%% de probabilidad de %s" % [cz - ca, nm])
+				lines.append(I18n.t("+%d%% de probabilidad de %s") % [cz - ca, nm])
 			var va: int = int(la[k].get("value", 0))
 			var vz: int = int(lz[k].get("value", 0))
 			if vz > va:
@@ -173,12 +173,14 @@ static func preview_lines(skill: Dictionary, from_rank: int) -> PackedStringArra
 				for m in mz:
 					var d: int = int(mz[m]) - int(ma.get(m, 0))
 					if d > 0:
-						lines.append("+%d %s con %s" % [d, MOD_NAMES.get(str(m), str(m)), nm])
+						lines.append(I18n.t("+%d %s con %s") % [d, I18n.t(str(MOD_NAMES.get(str(m), str(m)))), nm])
 	return lines
 
 
-## Display names of status mods (statuses.json "mods" keys) for the rank preview.
-const MOD_NAMES := {"prot": "de protección", "dmg_pct": "% de daño", "accuracy": "de precisión", "dodge": "de esquiva",
+## Display names of status mods (statuses.json "mods" keys) for the rank preview; translated
+## where shown.
+const MOD_NAMES := {  # i18n
+	"prot": "de protección", "dmg_pct": "% de daño", "accuracy": "de precisión", "dodge": "de esquiva",
 	"crit": "% de crítico", "speed": "de velocidad", "stress_pct": "% de estrés",
 	"trap_pct": "% para desarmar trampas", "loot_pct": "% de botín", "scout_pct": "% de explorar salas"}
 

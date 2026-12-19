@@ -102,12 +102,12 @@ func _build() -> void:
 	col.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
 	margin.add_child(col)
 
-	var title := CardScript.title_label("DARKEST TICO", 64, 0.0)
+	var title := CardScript.title_label(tr("DARKEST TICO"), 64, 0.0)
 	title.name = "Title"
 	title.add_theme_color_override("font_outline_color", Color(0.05, 0.03, 0.02))
 	title.add_theme_constant_override("outline_size", 10)
 	col.add_child(title)
-	var sub := CardScript.label("La hacienda del abuelo, los espantos de los cuentos y una deuda que no se paga sola.", 16, CardScript.TEXT, true, 460.0)
+	var sub := CardScript.label(tr("La hacienda del abuelo, los espantos de los cuentos y una deuda que no se paga sola."), 16, CardScript.TEXT, true, 460.0)
 	sub.add_theme_color_override("font_outline_color", Color(0.05, 0.03, 0.02))
 	sub.add_theme_constant_override("outline_size", 6)
 	col.add_child(sub)
@@ -129,7 +129,7 @@ func _build() -> void:
 
 	var ver := CardScript.label("v%s" % SettingsCardScript.version(), 13, CardScript.MUTED, false)
 	ver.name = "Version"
-	ver.tooltip_text = "Versión del juego\nBeta: el contenido está completo; falta pulir y balancear."
+	ver.tooltip_text = tr("Versión del juego\nBeta: el contenido está completo; falta pulir y balancear.")
 	ver.mouse_filter = Control.MOUSE_FILTER_PASS
 	ver.set_anchors_preset(Control.PRESET_BOTTOM_RIGHT)
 	ver.grow_horizontal = Control.GROW_DIRECTION_BEGIN
@@ -153,24 +153,24 @@ func _menu_button(id: String, saved: bool) -> Button:
 	CardScript.set_font_size(b, 18)
 	match id:
 		"continue":
-			b.text = "Continuar"
-			b.tooltip_text = "Continuar\n%s" % _campaign_summary()
+			b.text = tr("Continuar")
+			b.tooltip_text = tr("Continuar\n%s") % _campaign_summary()
 			b.pressed.connect(func(): continue_requested.emit())
 		"new":
-			b.text = "Nueva campaña"
-			b.tooltip_text = "Nueva campaña\n" + ("Empieza de cero. La partida guardada se pierde." if saved else "La hacienda del abuelo espera a su heredero.")
+			b.text = tr("Nueva campaña")
+			b.tooltip_text = tr("Nueva campaña\n") + (tr("Empieza de cero. La partida guardada se pierde.") if saved else tr("La hacienda del abuelo espera a su heredero."))
 			b.pressed.connect(_on_new)
 		"settings":
-			b.text = "Ajustes"
-			b.tooltip_text = "Ajustes\nSonido, pantalla, tamaño del texto, velocidad de combate y consejos."
+			b.text = tr("Ajustes")
+			b.tooltip_text = tr("Ajustes\nSonido, pantalla, tamaño del texto, velocidad de combate y consejos.")
 			b.pressed.connect(show_settings)
 		"credits":
-			b.text = "Créditos"
-			b.tooltip_text = "Créditos\nQuién y qué hizo este juego."
+			b.text = tr("Créditos")
+			b.tooltip_text = tr("Créditos\nQuién y qué hizo este juego.")
 			b.pressed.connect(show_credits)
 		"quit":
-			b.text = "Salir"
-			b.tooltip_text = "Salir\nCierra el juego."
+			b.text = tr("Salir")
+			b.tooltip_text = tr("Salir\nCierra el juego.")
 			b.pressed.connect(func(): get_tree().quit())
 	return b
 
@@ -180,7 +180,7 @@ func _campaign_summary() -> String:
 	for h in GameState.roster:
 		if h is Dictionary and not bool(h.get("dead", false)):
 			alive += 1
-	return "Semana %d · %d héroes en la cuadrilla · %d ₡" % [GameState.week, alive, GameState.colones]
+	return tr("Semana %d · %d héroes en la cuadrilla · %d ₡") % [GameState.week, alive, GameState.colones]
 
 
 func _on_new() -> void:
@@ -197,13 +197,13 @@ func _on_new() -> void:
 func confirm_new_campaign() -> ConfirmationDialog:
 	var dlg := ConfirmationDialog.new()
 	dlg.name = "ConfirmNew"
-	dlg.title = "¿Nueva campaña?"
+	dlg.title = tr("¿Nueva campaña?")
 	var col := VBoxContainer.new()
 	col.custom_minimum_size = Vector2(400, 0)
-	col.add_child(CardScript.label("Se borra la partida guardada (%s) y la hacienda empieza como la primera vez. No se puede deshacer." % _campaign_summary(), 14, CardScript.TEXT, true, 400.0))
+	col.add_child(CardScript.label(tr("Se borra la partida guardada (%s) y la hacienda empieza como la primera vez. No se puede deshacer.") % _campaign_summary(), 14, CardScript.TEXT, true, 400.0))
 	dlg.add_child(col)
-	dlg.ok_button_text = "Empezar de cero"
-	dlg.cancel_button_text = "Cancelar"
+	dlg.ok_button_text = tr("Empezar de cero")
+	dlg.cancel_button_text = tr("Cancelar")
 	dlg.confirmed.connect(func(): new_campaign_requested.emit(true))
 	dlg.visibility_changed.connect(func():
 		if not dlg.visible:
@@ -214,7 +214,7 @@ func confirm_new_campaign() -> ConfirmationDialog:
 
 
 func show_settings() -> AcceptDialog:
-	var made: Array = SettingsCardScript.card_dialog("Ajustes", 420.0)
+	var made: Array = SettingsCardScript.card_dialog(tr("Ajustes"), 420.0)
 	made[0].name = "SettingsCard"
 	SettingsCardScript.build_settings(made[1])
 	add_child(made[0])
@@ -223,7 +223,7 @@ func show_settings() -> AcceptDialog:
 
 
 func show_credits() -> AcceptDialog:
-	var made: Array = SettingsCardScript.card_dialog("Créditos", 480.0)
+	var made: Array = SettingsCardScript.card_dialog(tr("Créditos"), 480.0)
 	made[0].name = "CreditsCard"
 	SettingsCardScript.build_credits(made[1])
 	add_child(made[0])

@@ -87,7 +87,7 @@ static func text_of(h: Dictionary) -> String:
 static func _head(h: Dictionary, width: float) -> Control:
 	var head := HBoxContainer.new()
 	head.add_theme_constant_override("separation", 8)
-	head.add_child(CardScript.chip("Consejo", CardScript.HINT))
+	head.add_child(CardScript.chip(I18n.t("Consejo"), CardScript.HINT))
 	var t := CardScript.title_label(str(h.get("title", "")), 15, width - 90.0)
 	t.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	head.add_child(t)
@@ -196,14 +196,14 @@ func _build(h: Dictionary, host: Node) -> Control:
 	if gid != "":
 		var g := Button.new()
 		g.name = "Glossary"
-		g.text = "Ver en el Glosario"
-		g.tooltip_text = "Glosario\nAbre la entrada que explica esto con más detalle."
+		g.text = tr("Ver en el Glosario")
+		g.tooltip_text = tr("Glosario\nAbre la entrada que explica esto con más detalle.")
 		g.pressed.connect(func():
 			GlossaryCardScript.open(_glossary_host(host), gid))
 		row.add_child(g)
 	var ok := Button.new()
 	ok.name = "Ok"
-	ok.text = "Entendido"
+	ok.text = tr("Entendido")
 	ok.pressed.connect(dismiss)
 	row.add_child(ok)
 	col.add_child(row)

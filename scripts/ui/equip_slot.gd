@@ -5,9 +5,9 @@ extends Button
 
 signal changed(message: String)
 
-const LABELS := {"weapon": "Arma", "armor": "Armadura", "accessory1": "Accesorio", "accessory2": "Accesorio"}
+const LABELS := {"weapon": "Arma", "armor": "Armadura", "accessory1": "Accesorio", "accessory2": "Accesorio"}  # i18n
 ## What an empty cell shows (P7-04: short enough to stay readable in a 44 px cell).
-const SHORT := {"weapon": "Arma", "armor": "Armad.", "accessory1": "Acces.", "accessory2": "Acces."}
+const SHORT := {"weapon": "Arma", "armor": "Armad.", "accessory1": "Acces.", "accessory2": "Acces."}  # i18n
 
 const ItemTooltipScript := preload("res://scripts/ui/item_tooltip.gd")
 const TooltipCardScript := preload("res://scripts/ui/tooltip_card.gd")
@@ -58,8 +58,8 @@ func show_hero(h: Dictionary) -> void:
 	var id: String = str(h.get("equipment", {}).get(slot, "")) if not h.is_empty() else ""
 	_item_id = id
 	if id == "":
-		text = SHORT.get(slot, slot)
-		tooltip_text = "%s\nVacío. Arrastra aquí un artículo de la alforja." % LABELS.get(slot, slot)
+		text = tr(str(SHORT.get(slot, slot)))
+		tooltip_text = tr("%s\nVacío. Arrastra aquí un artículo de la alforja.") % tr(str(LABELS.get(slot, slot)))
 		modulate = Color(1, 1, 1, 0.6)
 		TooltipCardScript.fit_font_size(self, 10, 9)
 		return
@@ -72,13 +72,13 @@ func show_hero(h: Dictionary) -> void:
 	else:
 		text = str(GameState.get_item(id).get("name", id)).split(" ")[0].substr(0, 8)
 	TooltipCardScript.fit_font_size(self, 10, 9)
-	tooltip_text = GameState.item_tooltip(id) + "\nClic para quitarlo."
+	tooltip_text = tr("%s\nClic para quitarlo.") % [GameState.item_tooltip(id)]
 
 
 ## Item card for a worn item; an empty slot gets the standard text card.
 func _make_custom_tooltip(for_text: String) -> Object:
 	if _item_id != "":
-		return ItemTooltipScript.build(_item_id, "Clic para quitarlo.")
+		return ItemTooltipScript.build(_item_id, tr("Clic para quitarlo."))
 	return TooltipCardScript.from_text(for_text)
 
 

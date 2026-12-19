@@ -1,6 +1,7 @@
 extends Node
 
-## Player settings (P7-01): screen, combat speed, text size, screen shake and hints, kept in
+## Player settings (P7-01): screen, combat speed, text size, screen shake, hints and language
+## (P7-05a), kept in
 ## user://settings.cfg (section "settings"). The same file holds the "Efectos" volume, which
 ## the Sfx autoload owns (section "audio"); each side loads the file before writing, so
 ## neither wipes the other. Not in the save: settings belong to the machine, not the campaign.
@@ -14,6 +15,11 @@ const UiThemeScript := preload("res://scripts/ui/ui_theme.gd")
 
 const SETTINGS_PATH := "user://settings.cfg"
 const SECTION := "settings"
+## P7-05a: the game's own language (the text in the code and the catalog keys).
+const SOURCE_LOCALE := "es_CR"
+## Languages offered in Ajustes, each in its own name: [locale, name]. Only those with a loaded
+## catalog (project.godot internationalization/locale/translations) are listed.
+const LANGUAGES := [["es_CR", "Español"], ["en", "English"]]
 
 const DEFAULTS := {
 	"fullscreen": false,
@@ -21,11 +27,13 @@ const DEFAULTS := {
 	"text_scale": 1.0,
 	"screen_shake": true,
 	"show_hints": true,
+	"language": SOURCE_LOCALE,
 }
 
 ## The choices offered in Ajustes: [value, label]. Values outside them are clamped on load.
-const COMBAT_SPEEDS := [[1.0, "Normal"], [1.5, "Rápida (×1.5)"], [2.0, "Muy rápida (×2)"], [3.0, "Relámpago (×3)"]]
-const TEXT_SCALES := [[0.9, "Pequeño"], [1.0, "Normal"], [1.15, "Grande"], [1.3, "Muy grande"]]
+## The labels are translated where shown (I18n.t).
+const COMBAT_SPEEDS := [[1.0, "Normal"], [1.5, "Rápida (×1.5)"], [2.0, "Muy rápida (×2)"], [3.0, "Relámpago (×3)"]]  # i18n
+const TEXT_SCALES := [[0.9, "Pequeño"], [1.0, "Normal"], [1.15, "Grande"], [1.3, "Muy grande"]]  # i18n
 
 ## Emitted after a value changes (key, new value).
 signal changed(key: String, value: Variant)
@@ -87,6 +95,16 @@ func fullscreen() -> bool:
 	return bool(get_value("fullscreen"))
 
 
+func language() -> String:
+	return str(get_value("language"))
+
+
+## The LANGUAGES with a catalog loaded ([locale, name]); Spanish always.
+static func available_languages() -> Array:
+	var loaded: PackedStringArray = TranslationServer.get_loaded_locales()
+	return LANGUAGES.filter(func(l): return str(l[0]) == SOURCE_LOCALE or loaded.has(str(l[0])))
+
+
 # --- Writing ------------------------------------------------------------------------------
 
 ## Sets one value (unknown keys are ignored), applies it and saves. Returns whether it changed.
@@ -118,6 +136,9 @@ static func _sanitize(key: String, value: Variant) -> Variant:
 			return _nearest(COMBAT_SPEEDS, float(value))
 		"text_scale":
 			return _nearest(TEXT_SCALES, float(value))
+		"language":
+			var want := str(value)
+			return want if available_languages().any(func(l): return str(l[0]) == want) else SOURCE_LOCALE
 		_:
 			return bool(value)
 
@@ -130,8 +151,15 @@ static func _nearest(choices: Array, v: float) -> float:
 	return best
 
 
-## Index of the current value in COMBAT_SPEEDS / TEXT_SCALES (for the Ajustes dropdowns).
+## Index of the current value in COMBAT_SPEEDS / TEXT_SCALES / available_languages() (for the
+## Ajustes dropdowns).
 func choice_index(key: String) -> int:
+	if key == "language":
+		var langs: Array = available_languages()
+		for i in langs.size():
+			if str(langs[i][0]) == language():
+				return i
+		return 0
 	var choices: Array = COMBAT_SPEEDS if key == "combat_speed" else TEXT_SCALES
 	for i in choices.size():
 		if is_equal_approx(float(choices[i][0]), float(get_value(key))):
@@ -150,6 +178,9 @@ func _apply(key: String) -> void:
 	match key:
 		"fullscreen":
 			_apply_window_mode()
+		"language":
+			# Text built by code follows on the next screen or card; Godot redraws its own.
+			TranslationServer.set_locale(language())
 		"text_scale":
 			TooltipCardScript.text_scale = text_scale()
 			if is_inside_tree():

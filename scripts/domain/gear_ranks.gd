@@ -53,8 +53,8 @@ static func bonus(kind: String, r: int) -> Dictionary:
 static func bonus_text(kind: String, r: int) -> String:
 	var b: Dictionary = bonus(kind, r)
 	if b.is_empty():
-		return "sin mejora"
-	var names := {"damage": "daño", "accuracy": "precisión", "prot": "% protección", "hp_max": "PV máx."}
+		return I18n.t("sin mejora")
+	var names := {"damage": I18n.t("daño"), "accuracy": I18n.t("precisión"), "prot": I18n.t("% protección"), "hp_max": I18n.t("PV máx.")}
 	var parts: PackedStringArray = PackedStringArray()
 	for k in b:
 		parts.append("+%d %s" % [int(b[k]), names.get(k, k)])
@@ -65,20 +65,20 @@ static func bonus_text(kind: String, r: int) -> String:
 ## current cap for this kind; `price` / `fragmentos_have` are what it costs and what is in hand.
 static func block_reason(hero: Dictionary, kind: String, cap: int, colones: int, price: int, fragmentos_have: int) -> String:
 	if bool(hero.get("dead", false)):
-		return "Ya no está entre los vivos."
+		return I18n.t("Ya no está entre los vivos.")
 	var r: int = rank(hero, kind)
 	if r >= max_rank():
-		return "Ya está al rango máximo."
+		return I18n.t("Ya está al rango máximo.")
 	if r >= cap:
-		return "El taller todavía no trabaja %s de rango %d (mejore la %s)." % [
+		return I18n.t("El taller todavía no trabaja %s de rango %d (mejore la %s).") % [
 			"armas" if kind == "weapon" else "armaduras", r + 1,
-			"Forja de Machetes" if kind == "weapon" else "Chapería de Armaduras"]
+			I18n.t("Forja de Machetes") if kind == "weapon" else I18n.t("Chapería de Armaduras")]
 	var need: int = SkillRanksScript.min_resolve_for(r + 1)
 	if int(hero.get("resolve_level", 0)) < need:
-		return "Necesita resolución %d." % need
+		return I18n.t("Necesita resolución %d.") % need
 	if colones < price:
-		return "No alcanza: cuesta %d ₡." % price
+		return I18n.t("No alcanza: cuesta %d ₡.") % price
 	var frag: int = fragmentos_for(r + 1)
 	if fragmentos_have < frag:
-		return "Necesita %d Fragmento%s Infernal%s (hay %d)." % [frag, "" if frag == 1 else "s", "" if frag == 1 else "es", fragmentos_have]
+		return I18n.t("Necesita %d Fragmento%s Infernal%s (hay %d).") % [frag, "" if frag == 1 else "s", "" if frag == 1 else "es", fragmentos_have]
 	return ""

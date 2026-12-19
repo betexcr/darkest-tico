@@ -15,7 +15,7 @@ var mute_box: CheckBox = null
 func _init() -> void:
 	custom_minimum_size = Vector2(38, 34)
 	size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	tooltip_text = "Sonido\nVolumen de los efectos y los sonidos de los menús."
+	tooltip_text = tr("Sonido\nVolumen de los efectos y los sonidos de los menús.")
 	pressed.connect(_open)
 
 
@@ -41,7 +41,7 @@ func _open() -> void:
 		_popup.add_theme_stylebox_override("panel", StyleBoxEmpty.new())
 		var parts: Array = CardScript.new_card(false)
 		var col: VBoxContainer = parts[1]
-		col.add_child(CardScript.title_label("Sonido", 18, 240.0))
+		col.add_child(CardScript.title_label(tr("Sonido"), 18, 240.0))
 		var made: Array = add_volume_controls(col, queue_redraw)
 		slider = made[0]
 		mute_box = made[1]
@@ -58,18 +58,18 @@ func _open() -> void:
 ## user://settings.cfg). Shared by this button's card and the Ajustes card (P7-01), so the
 ## two never drift apart. `on_change` runs after every change. Returns [slider, mute_box].
 static func add_volume_controls(col: VBoxContainer, on_change: Callable = Callable()) -> Array:
-	col.add_child(CardScript.section("Efectos"))
+	col.add_child(CardScript.section(I18n.t("Efectos")))
 	var s := HSlider.new()
 	s.min_value = 0
 	s.max_value = 100
 	s.step = 1
 	s.custom_minimum_size = Vector2(220, 24)
-	s.tooltip_text = "Efectos\nVolumen de los golpes, los pasos y los sonidos de los menús."
+	s.tooltip_text = I18n.t("Efectos\nVolumen de los golpes, los pasos y los sonidos de los menús.")
 	col.add_child(s)
 	var m := CheckBox.new()
-	m.text = "Silenciar"
+	m.text = I18n.t("Silenciar")
 	col.add_child(m)
-	col.add_child(CardScript.label("La música y las voces vienen después.", 12, CardScript.MUTED, true, 230.0))
+	col.add_child(CardScript.label(I18n.t("La música y las voces vienen después."), 12, CardScript.MUTED, true, 230.0))
 	s.set_value_no_signal(roundf(Sfx.volume * 100.0))
 	m.set_pressed_no_signal(Sfx.muted)
 	s.value_changed.connect(func(v: float):

@@ -203,11 +203,11 @@ static func mark_used(hero: Dictionary, op: String, week: int) -> void:
 ## "+2 velocidad, -10% daño" for tooltips.
 static func mods_text(id: String) -> String:
 	var parts: PackedStringArray = PackedStringArray()
-	var labels: Dictionary = {"accuracy": "precisión", "dodge": "esquiva", "speed": "velocidad", "crit": "crítico",
-		"prot": "% protección", "dmg_pct": "% daño", "stress_pct": "% estrés recibido"}
+	var labels: Dictionary = {"accuracy": I18n.t("precisión"), "dodge": I18n.t("esquiva"), "speed": I18n.t("velocidad"), "crit": I18n.t("crítico"),
+		"prot": I18n.t("% protección"), "dmg_pct": I18n.t("% daño"), "stress_pct": I18n.t("% estrés recibido")}
 	var m: Dictionary = get_quirk(id).get("mods", {})
 	for k in m:
 		parts.append("%+d %s" % [int(m[k]), labels.get(str(k), str(k))])
 	for b in get_quirk(id).get("refuses", []):
-		parts.append("no va a la %s" % ("Iglesia Vieja" if str(b) == "iglesia" else "Cantina"))
+		parts.append(I18n.t("no va a la %s") % (I18n.t("Iglesia Vieja") if str(b) == "iglesia" else I18n.t("Cantina")))
 	return ", ".join(parts)

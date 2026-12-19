@@ -32,25 +32,25 @@ static func apply_to_hero(item: Dictionary, hero: Dictionary) -> PackedStringArr
 	var fx: Dictionary = item.get("effects", {})
 	var who: String = str(hero.get("name", "?"))
 	if fx.has("heal") and StatusEffectsScript.has(hero, "embargado"):
-		logs.append("%s está embargado: no se cura." % who)
+		logs.append(I18n.t("%s está embargado: no se cura.") % who)
 	elif fx.has("heal"):
 		var before: int = int(hero.get("hp", 0))
 		hero["hp"] = mini(before + int(fx["heal"]), int(hero.get("hp_max", 1)))
 		if int(hero["hp"]) > 0 and bool(hero.get("al_borde", false)):
 			hero["al_borde"] = false
 			hero["convaleciente"] = true   # Death's Door recovery: lasts the expedition
-		logs.append("%s recupera %d PV." % [who, int(hero["hp"]) - before])
+		logs.append(I18n.t("%s recupera %d PV.") % [who, int(hero["hp"]) - before])
 	if fx.has("stress"):
 		var delta: int = int(fx["stress"])
 		logs.append_array(StressSystemScript.add_stress(hero, delta))
-		logs.append("%s: estrés %+d." % [who, delta])
+		logs.append(I18n.t("%s: estrés %+d.") % [who, delta])
 	for status in fx.get("cure", []):
 		if StatusEffectsScript.has(hero, str(status)):
 			StatusEffectsScript.remove(hero, str(status))
-			logs.append("%s ya no está %s." % [who, StatusEffectsScript.display_name(str(status)).to_lower()])
+			logs.append(I18n.t("%s ya no está %s.") % [who, StatusEffectsScript.display_name(str(status)).to_lower()])
 	if bool(fx.get("cure_all", false)):
 		var gone: PackedStringArray = StatusEffectsScript.remove_all_negative(hero)
-		logs.append("%s queda limpio de todo mal%s." % [who, (": " + ", ".join(gone)) if not gone.is_empty() else ""])
+		logs.append(I18n.t("%s queda limpio de todo mal%s.") % [who, (": " + ", ".join(gone)) if not gone.is_empty() else ""])
 	# Buffs from ally/party items (enemy-target items are handled by the combat controller).
 	var ap = fx.get("applies", null)
 	if ap is Dictionary and str(item.get("target", "ally")) != "enemy":
@@ -64,5 +64,5 @@ static func apply_to_hero(item: Dictionary, hero: Dictionary) -> PackedStringArr
 	if risk is Dictionary and randf() < float(risk.get("chance", 0.0)):
 		var hp: int = int(hero.get("hp", 0))
 		hero["hp"] = maxi(hp - int(risk.get("amount", 0)), mini(hp, 1))
-		logs.append("%s sufre la goma (-%d PV)." % [who, hp - int(hero["hp"])])
+		logs.append(I18n.t("%s sufre la goma (-%d PV).") % [who, hp - int(hero["hp"])])
 	return logs

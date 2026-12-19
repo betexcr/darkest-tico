@@ -185,7 +185,7 @@ func setup(unit_data: Dictionary, hero: bool, fallback_path: String) -> void:
 	_load_textures(fallback_path)
 	if not hero:
 		# Details live in the enemy info panel (click); full data needs the Lentes del abuelo.
-		tooltip_text = "%s — clic para ver" % data.get("name", "?")
+		tooltip_text = tr("%s — clic para ver") % data.get("name", "?")
 
 
 ## A hero who could take the piece of equipment being dragged glows green until the drag ends.
@@ -297,9 +297,9 @@ func _make_buff_icon(b: Dictionary) -> Control:
 	var n: int = int(b.get("fights", 0))
 	var box: Control = _make_status_icon("salado" if bad else "chiva", 0, 0)
 	var forever: bool = n >= 99  # structural: the camp's "whole expedition" marker
-	box.tooltip_text = "%s — %s\n%s · %s\n%s" % [str(b.get("name", "?")), "maldición" if bad else "bendición",
+	box.tooltip_text = "%s — %s\n%s · %s\n%s" % [str(b.get("name", "?")), tr("maldición") if bad else tr("bendición"),
 		str(b.get("from", "fogata")).capitalize(),
-		"toda la expedición" if forever else "%d pelea%s más" % [n, "" if n == 1 else "s"],
+		tr("toda la expedición") if forever else tr("%d pelea%s más") % [n, "" if n == 1 else "s"],
 		CampingSystemScript.mods_text(mods)]
 	if not forever:
 		var l := Label.new()
@@ -329,17 +329,17 @@ func _make_status_icon(id: String, turns: int, value: int, stacks: int = 1) -> C
 	var tip: String = str(d.get("name", id))
 	match id:
 		"sangrado", "veneno", "quemado":
-			tip += " (%d PV por turno)" % value
+			tip += tr(" (%d PV por turno)") % value
 		"sobado":
-			tip += " (+%d PV por turno)" % value
+			tip += tr(" (+%d PV por turno)") % value
 		"susto":
-			tip += " (+%d estrés por turno)" % value
+			tip += tr(" (+%d estrés por turno)") % value
 		"santiguado":
-			tip += " (%d golpe%s)" % [value, "" if value == 1 else "s"]
+			tip += tr(" (%d golpe%s)") % [value, "" if value == 1 else "s"]
 	if stacks > 1:
 		tip += " ×%d" % stacks
 	if turns > 0 and turns < 90:
-		tip += " — %d turno%s" % [turns, "" if turns == 1 else "s"]
+		tip += tr(" — %d turno%s") % [turns, "" if turns == 1 else "s"]
 	tip += "\n" + str(d.get("description", ""))
 	box.tooltip_text = tip
 	if _status_tex.has(id):
@@ -418,7 +418,7 @@ func float_text(text: String, color: Color, big: bool = false) -> void:
 
 func _status_text() -> String:
 	if is_dead():
-		return "Caído"
+		return tr("Caído")
 	var parts: PackedStringArray = PackedStringArray()
 	var aff: String = str(data.get("affliction_id", ""))
 	if aff != "":
@@ -624,7 +624,7 @@ func play_heal(hp_gain: int = 0, stress_relief: int = 0) -> void:
 	if hp_gain > 0:
 		float_text("+%d" % hp_gain, COLOR_HEAL)
 	if stress_relief > 0:
-		float_text("-%d estrés" % stress_relief, COLOR_STRESS)
+		float_text(tr("-%d estrés") % stress_relief, COLOR_STRESS)
 	var t := _fx_tween()
 	t.tween_property(_sprite, "modulate", Color(0.7, 1.5, 0.8), 0.15)
 	t.tween_property(_sprite, "modulate", Color.WHITE, 0.35)

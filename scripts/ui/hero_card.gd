@@ -16,7 +16,7 @@ const QUIRK_COLORS := {
 	"negative": Color(0.82, 0.38, 0.32),
 	"disease": Color(0.78, 0.64, 0.3),
 }
-const QUIRK_TAGS := {"positive": "Bueno", "negative": "Malo", "disease": "Enfermedad"}
+const QUIRK_TAGS := {"positive": "Bueno", "negative": "Malo", "disease": "Enfermedad"}  # i18n
 
 
 static func portrait_path(h: Dictionary) -> String:
@@ -40,17 +40,17 @@ static func header(h: Dictionary, side: float = 56.0) -> Control:
 	chips.add_theme_constant_override("h_separation", 4)
 	chips.add_theme_constant_override("v_separation", 3)
 	var lvl: int = int(h.get("resolve_level", 0))
-	chips.add_child(C.chip("Res. %d · %s" % [lvl, ResolveSystemScript.level_name(lvl)], Color(0.72, 0.56, 0.3)))
+	chips.add_child(C.chip(I18n.t("Res. %d · %s") % [lvl, ResolveSystemScript.level_name(lvl)], Color(0.72, 0.56, 0.3)))
 	var aff: String = str(h.get("affliction_id", ""))
 	if aff != "":
-		chips.add_child(C.chip("Quebranto: %s" % StressSystemScript.affliction_name(aff), Color(0.82, 0.32, 0.28)))
+		chips.add_child(C.chip(I18n.t("Quebranto: %s") % StressSystemScript.affliction_name(aff), Color(0.82, 0.32, 0.28)))
 	elif str(h.get("virtud_id", "")) != "":
-		chips.add_child(C.chip("Virtud: %s" % StressSystemScript.virtud_name(str(h["virtud_id"])), Color(0.45, 0.72, 0.4)))
+		chips.add_child(C.chip(I18n.t("Virtud: %s") % StressSystemScript.virtud_name(str(h["virtud_id"])), Color(0.45, 0.72, 0.4)))
 	# P8-06: trinket sets ("Juego: X (2/2)"), green once the bonus is on.
 	for st in GameState.hero_sets(h):
-		var sc: Control = C.chip("Juego: %s (%d/%d)" % [st["name"], int(st["worn"]), int(st["pieces"])], C.GOOD if bool(st["on"]) else C.MUTED)
-		sc.tooltip_text = "%s\n%s\n%s" % [st["name"], ("Con %d piezas: " % int(st["pieces"])) + ", ".join(GameState.set_bonus_lines(ItemSetsScript.get_set(str(st["id"])))),
-			"Activo." if bool(st["on"]) else "Falta %d pieza%s." % [int(st["pieces"]) - int(st["worn"]), "" if int(st["pieces"]) - int(st["worn"]) == 1 else "s"]]
+		var sc: Control = C.chip(I18n.t("Juego: %s (%d/%d)") % [st["name"], int(st["worn"]), int(st["pieces"])], C.GOOD if bool(st["on"]) else C.MUTED)
+		sc.tooltip_text = "%s\n%s\n%s" % [st["name"], (I18n.t("Con %d piezas: ") % int(st["pieces"])) + ", ".join(GameState.set_bonus_lines(ItemSetsScript.get_set(str(st["id"])))),
+			I18n.t("Activo.") if bool(st["on"]) else I18n.t("Falta %d pieza%s.") % [int(st["pieces"]) - int(st["worn"]), "" if int(st["pieces"]) - int(st["worn"]) == 1 else "s"]]
 		sc.mouse_filter = Control.MOUSE_FILTER_STOP
 		chips.add_child(sc)
 	titles.add_child(chips)
@@ -65,7 +65,7 @@ static func quirk_chips(h: Dictionary) -> Control:
 	flow.add_theme_constant_override("v_separation", 3)
 	for e in QuirksScript.of(h):
 		var q: Dictionary = QuirksScript.get_quirk(str(e["id"]))
-		var name: String = str(q.get("name", "")) + (" · fijado" if bool(e.get("locked", false)) else "")
+		var name: String = str(q.get("name", "")) + (I18n.t(" · fijado") if bool(e.get("locked", false)) else "")
 		var chip: Control = C.chip(name, QUIRK_COLORS.get(str(q.get("kind", "")), C.MUTED), 10)
 		chip.tooltip_text = quirk_tooltip(str(e["id"]), bool(e.get("locked", false)))
 		chip.mouse_filter = Control.MOUSE_FILTER_STOP
@@ -76,13 +76,13 @@ static func quirk_chips(h: Dictionary) -> Control:
 ## Tooltip for a quirk badge (owner 2026-11-19): name, kind, flavour, then what it does.
 static func quirk_tooltip(id: String, locked: bool = false) -> String:
 	var q: Dictionary = QuirksScript.get_quirk(id)
-	var kind: String = {"positive": "Rasgo bueno", "negative": "Rasgo malo", "disease": "Enfermedad"}.get(str(q.get("kind", "")), "")
+	var kind: String = {"positive": I18n.t("Rasgo bueno"), "negative": I18n.t("Rasgo malo"), "disease": I18n.t("Enfermedad")}.get(str(q.get("kind", "")), "")
 	var lines: PackedStringArray = PackedStringArray(["%s — %s" % [q.get("name", id), kind], str(q.get("desc", "")),
-		"Efecto: " + QuirksScript.mods_text(id)])
+		I18n.t("Efecto: %s") % [QuirksScript.mods_text(id)]])
 	if locked:
-		lines.append("Fijado: no se pierde con rasgos nuevos.")
+		lines.append(I18n.t("Fijado: no se pierde con rasgos nuevos."))
 	elif str(q.get("kind", "")) == "disease":
-		lines.append("Se cura en la Clínica de Espantos.")
+		lines.append(I18n.t("Se cura en la Clínica de Espantos."))
 	return "\n".join(lines)
 
 
@@ -92,10 +92,10 @@ static func build(h: Dictionary, note: String = "", warning: String = "", extra_
 	col.add_child(header(h))
 	col.add_child(C.rule())
 	var stats := PackedStringArray([
-		"PV %d/%d" % [int(h.get("hp", 0)), int(h.get("hp_max", 0))],
-		"Estrés %d" % int(h.get("stress", 0)),
-		"Vel %d" % int(h.get("speed", 0)),
-		"Prot %d%%" % int(h.get("prot", 0)),
+		I18n.t("PV %d/%d") % [int(h.get("hp", 0)), int(h.get("hp_max", 0))],
+		I18n.t("Estrés %d") % int(h.get("stress", 0)),
+		I18n.t("Vel %d") % int(h.get("speed", 0)),
+		I18n.t("Prot %d%%") % int(h.get("prot", 0)),
 	])
 	col.add_child(C.label(" · ".join(stats), 13, C.TEXT, false))
 	for l in extra_lines:
@@ -104,10 +104,10 @@ static func build(h: Dictionary, note: String = "", warning: String = "", extra_
 	for sid in h.get("skill_ids", []):
 		skills.append("%s %d" % [GameState.get_skill(str(sid)).get("name", sid), SkillRanksScript.rank(h, str(sid))])
 	if not skills.is_empty():
-		col.add_child(C.section("Habilidades"))
+		col.add_child(C.section(I18n.t("Habilidades")))
 		col.add_child(C.label(", ".join(skills), 12, C.TEXT, true))
 	if not QuirksScript.of(h).is_empty():
-		col.add_child(C.section("Rasgos"))
+		col.add_child(C.section(I18n.t("Rasgos")))
 		col.add_child(quirk_chips(h))
 	if warning != "":
 		col.add_child(C.label(warning, 12, C.BAD, true))
