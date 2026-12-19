@@ -24,6 +24,7 @@ const SkillButtonScript := preload("res://scripts/ui/skill_button.gd")
 const SkillRanksScript := preload("res://scripts/domain/skill_ranks.gd")
 const FormationScript := preload("res://scripts/domain/formation.gd")
 const LightSystemScript := preload("res://scripts/domain/light_system.gd")
+const HintCardScript := preload("res://scripts/ui/hint_card.gd")
 const BalanceScript := preload("res://scripts/domain/balance.gd")
 const TrapRulesScript := preload("res://scripts/domain/trap_rules.gd")
 const CardScript := preload("res://scripts/ui/tooltip_card.gd")
@@ -93,6 +94,8 @@ var _camp_used: Array = []
 var _camp_watch: bool = false
 ## Camp skills each hero got at this fogata (uid -> ids): shared + a random draw of class skills.
 var _camp_hands: Dictionary = {}
+## P7-02: the Luz tier the expedition started in (its min); falling below it fires a hint.
+var _start_light_min: int = 0
 var _combat_is_ambush: bool = false
 ## P6-12: the heroes in the current fight (lost heroes left out); empty outside fights.
 var _fight_party: Array = []
@@ -138,6 +141,8 @@ func _ready() -> void:
 	for l in GameState.mission_start_logs:
 		_log_line(l, "cc7744")
 	GameState.mission_start_logs = PackedStringArray()
+	_start_light_min = int(LightSystemScript.tier(GameState.mission_light).get("min", 0))
+	HintCardScript.fire(self, "map")  # P7-02
 	_enter_room()
 
 
@@ -267,6 +272,7 @@ func _refresh_all() -> void:
 	# Labels ignore the mouse by default; the Luz tooltip needs hover.
 	_light_label.mouse_filter = Control.MOUSE_FILTER_PASS
 	_light_bar.tooltip_text = light_tip
+	_state_hints()
 	_view_hero(_viewed_hero)
 	_refresh_inventory()
 	_map_view.refresh()
@@ -275,6 +281,19 @@ func _refresh_all() -> void:
 			_show_hero_info(_inspected)
 		else:
 			_show_enemy_info(_inspected)
+
+
+## P7-02: hints for what the party's state shows: Luz fell below the starting tier, a hero
+## Al Borde or quebrado (a trap or a curio; in a fight the controller fires them as they happen).
+func _state_hints() -> void:
+	if int(LightSystemScript.tier(GameState.mission_light).get("min", 0)) < _start_light_min:
+		HintCardScript.fire(self, "light_drop")
+	for h in GameState.party:
+		if h is Dictionary and not bool(h.get("dead", false)):
+			if bool(h.get("al_borde", false)):
+				HintCardScript.fire(self, "al_borde")
+			if str(h.get("affliction_id", "")) != "":
+				HintCardScript.fire(self, "quebranto")
 
 
 # --- Enemy info (click an enemy): health %, or everything with the Lentes del abuelo --
@@ -867,6 +886,7 @@ func _on_flee_pressed() -> void:
 
 ## DD hunger check: time to eat, one gallo pinto per living hero; then the room resolves.
 func _open_hunger() -> void:
+	HintCardScript.fire(self, "hunger")  # P7-02
 	var need: int = CampingSystemScript.travel_meal_cost(GameState.party)
 	var food: int = GameState.item_count("gallo_pinto")
 	_open_event("Hambre", "La cuadrilla tiene hambre. Comer cuesta %d gallo pinto (uno por héroe); llevan %d. Quien no come lo va a sentir." % [need, food])
@@ -1093,6 +1113,7 @@ func _check_wipe() -> bool:
 
 ## Trap rooms (P2-01, doc 07 §4; data/traps.json): disarm it, or cross carefully and spend Luz.
 func _open_trap() -> void:
+	HintCardScript.fire(self, "trap")  # P7-02
 	var trap: Dictionary = TrapRulesScript.get_trap(str(GameState.current_node().get("trap_id", "")))
 	if trap.is_empty():
 		trap = TrapRulesScript.get_trap(str(TrapRulesScript.data().get("traps", [{}])[0].get("id", "")))
@@ -1132,6 +1153,7 @@ func _spring_trap(trap: Dictionary) -> void:
 
 func _open_curio() -> void:
 	Sfx.play("curio")
+	HintCardScript.fire(self, "curio")  # P7-02
 	# P2-10: a choice event out of its moment turns into its fallback curio.
 	var rc: Dictionary = GameState.room_curio()
 	var curio: Dictionary = rc["curio"]
@@ -1185,6 +1207,7 @@ func _apply_outcome(text: String, outcome: Dictionary) -> void:
 
 func _open_camp() -> void:
 	Sfx.play("camp")
+	HintCardScript.fire(self, "camp")  # P7-02
 	var nid: String = GameState.current_node_id
 	if not GameState.can_camp_at(nid):
 		_open_event("Fogata de trocha", "No queda leña para acampar. Solo pueden calentarse las manos.")

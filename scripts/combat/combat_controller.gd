@@ -17,6 +17,7 @@ const FormationScript := preload("res://scripts/domain/formation.gd")
 const BalanceScript := preload("res://scripts/domain/balance.gd")
 const HeroDamageScript := preload("res://scripts/domain/hero_damage.gd")
 const LightSystemScript := preload("res://scripts/domain/light_system.gd")
+const HintCardScript := preload("res://scripts/ui/hint_card.gd")
 
 ## A hero is waiting for the player's choice.
 signal hero_turn_started(hero: Dictionary)
@@ -167,6 +168,9 @@ func start(p_party: Array, p_enemies: Array, p_hero_units: Array, p_enemy_units:
 				_try_apply(h, ss, false, "")
 	_refresh_markers()
 	_collapse_ranks()
+	_hint("fight_start")
+	if boss:
+		_hint("boss")
 	_start_round()
 
 
@@ -493,6 +497,7 @@ func _process_turn() -> void:
 			continue
 		actor_changed.emit("Turno: %s" % str(hero.get("name", "?")))
 		_awaiting_hero = true
+		_hint("hero_turn")
 		hero_turn_started.emit(hero)
 		return
 	_start_round()
@@ -1652,13 +1657,17 @@ func _animate_party_changes(before: Array) -> void:
 		if stress_up > 0:
 			hero_units[k].float_text("+%d estrés" % stress_up, hero_units[k].COLOR_STRESS)
 			_sfx("stress")
+			_hint("stress")
 		# P4-04a: the resolve test's outcome and Al Borde have their own sounds.
 		if str(h.get("affliction_id", "")) != "" and str(h.get("affliction_id", "")) != str(b.get("aff", "")):
 			_sfx("quebranto")
+			_hint("quebranto")
 		elif str(h.get("virtud_id", "")) != "" and str(h.get("virtud_id", "")) != str(b.get("vir", "")):
 			_sfx("virtud")
+			_hint("virtud")
 		if bool(h.get("al_borde", false)) and not bool(b["borde"]) and not bool(h.get("dead", false)):
 			_sfx("al_borde")
+			_hint("al_borde")
 		if bool(h.get("dead", false)) and not bool(b["dead"]):
 			await hero_units[k].play_death(maxi(lost, 0))
 		elif lost > 0 or (bool(h.get("al_borde", false)) and not bool(b["borde"])):
@@ -1693,6 +1702,12 @@ func _animate_enemy_changes(before: Array) -> void:
 func _sfx(id: String) -> void:
 	if not instant:
 		Sfx.play(id)
+
+
+## A tutorial hint card (P7-02); none in `instant` mode.
+func _hint(trigger: String) -> void:
+	if not instant:
+		HintCardScript.fire(self, trigger)
 
 
 func _log(text: String, color: String) -> void:

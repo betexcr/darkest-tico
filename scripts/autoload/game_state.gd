@@ -7,6 +7,7 @@ extends Node
 const DataLoaderScript := preload("res://scripts/data/data_loader.gd")
 const ClassUnlocksScript := preload("res://scripts/domain/class_unlocks.gd")
 const StoryScript := preload("res://scripts/domain/story.gd")
+const HintsScript := preload("res://scripts/domain/hints.gd")
 
 const ExpeditionLoaderScript := preload("res://scripts/domain/expedition_loader.gd")
 const StressSystemScript := preload("res://scripts/domain/stress_system.gd")
@@ -51,7 +52,7 @@ const DEFAULT_REGION_PATH := "res://data/regions/sotanos.json"
 ## scripts/domain/region_progress.gd. regions_cleared records each boss beaten.
 
 
-const SAVE_VERSION := 22
+const SAVE_VERSION := 23
 const PARTY_SIZE := 4
 ## EBAIS (hub clinic): colones per missing HP, with a minimum per visit.
 ## Items sell for half their buying price (owner, 2026-11-07).
@@ -181,6 +182,8 @@ var regions_cleared: Dictionary = {}
 var story_flags: Dictionary = {}
 ## P6-40: Diario del abuelo entries already opened (entry id -> true), for the "new" mark.
 var journal_read: Dictionary = {}
+## P7-02: tutorial hints already shown (ids from data/hints.json), so each shows once.
+var hints_seen: Array = []
 ## P6-02: what region hazards did on the last room move, for the expedition screen
 ## ([{name, text, lines}]); the screen shows and clears it.
 var pending_hazards: Array = []
@@ -3103,6 +3106,34 @@ func current_chapter() -> Dictionary:
 
 
 ## Diary entries: [{id, title, date, text, region, found, read}].
+# --- Tutorial hints (P7-02; data/hints.json, scripts/domain/hints.gd) ------------------
+
+## Whether hint cards may show: "Mostrar consejos" on, and not in a `-s` run (Settings).
+func hints_enabled() -> bool:
+	var st: Node = get_node_or_null("/root/Settings")
+	return st != null and st.hints_active()
+
+
+## The hint `trigger` shows now, marked seen; {} when hints are off or all of its are seen.
+func take_hint(trigger: String) -> Dictionary:
+	if not hints_enabled():
+		return {}
+	var h: Dictionary = HintsScript.next_for(trigger, hints_seen)
+	if not h.is_empty():
+		hints_seen.append(str(h["id"]))
+	return h
+
+
+## A hint that was taken but never shown (its screen closed first) can show again.
+func unsee_hint(id: String) -> void:
+	hints_seen.erase(id)
+
+
+## "Reiniciar consejos" (Ajustes): every hint shows again.
+func reset_hints() -> void:
+	hints_seen.clear()
+
+
 func journal_entries() -> Array:
 	var out: Array = StoryScript.entries(story_flags)
 	for e in out:
@@ -3239,6 +3270,9 @@ func apply_save_data(data: Dictionary) -> void:
 	if jr is Dictionary:
 		for k in jr:
 			journal_read[str(k)] = bool(jr[k])
+	# v23 (P7-02): tutorial hints already seen. Older saves have seen none (the guide shows
+	# from the next thing they meet; "Mostrar consejos" in Ajustes turns it off).
+	hints_seen = HintsScript.known_ids(data.get("hints_seen", []) if data.get("hints_seen", null) is Array else [])
 	# v4: inventory. Older saves keep the starter pack and convert hub purchases to items.
 	var raw_inv = data.get("inventory", null)
 	if raw_inv is Array:
@@ -3468,6 +3502,7 @@ func to_save_dict() -> Dictionary:
 		"regions_cleared": regions_cleared.duplicate(true),
 		"story_flags": story_flags.duplicate(),
 		"journal_read": journal_read.duplicate(),
+		"hints_seen": hints_seen.duplicate(),
 		"selected_difficulty_id": selected_difficulty_id,
 		"radiant_mode": radiant_mode,
 		"active_event_id": active_event_id,

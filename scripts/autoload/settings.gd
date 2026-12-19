@@ -35,6 +35,9 @@ var _values: Dictionary = DEFAULTS.duplicate()
 var persist: bool = true
 ## The file (tests point it at a scratch folder).
 var settings_path: String = SETTINGS_PATH
+## P7-02: tutorial hints never show in a `-s` run (tests, sims, the campaign bot) unless a
+## test or a screenshot tool turns this on; the player's own switch is "show_hints".
+var hints_in_script_runs: bool = false
 
 
 func _ready() -> void:
@@ -72,6 +75,12 @@ func shake_on() -> bool:
 
 func show_hints() -> bool:
 	return bool(get_value("show_hints"))
+
+
+## Whether hint cards may show now (P7-02): the player's "Mostrar consejos", and never in a
+## `-s` run unless `hints_in_script_runs` is set.
+func hints_active() -> bool:
+	return show_hints() and (persist or hints_in_script_runs)
 
 
 func fullscreen() -> bool:

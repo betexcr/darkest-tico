@@ -33,6 +33,7 @@ const HeroCardScript := preload("res://scripts/ui/hero_card.gd")
 const CardButtonScript := preload("res://scripts/ui/card_button.gd")
 const VolumeButtonScript := preload("res://scripts/ui/volume_button.gd")
 const GlossaryButtonScript := preload("res://scripts/ui/glossary_button.gd")
+const HintCardScript := preload("res://scripts/ui/hint_card.gd")
 const SettingsCardScript := preload("res://scripts/ui/settings_card.gd")
 const TownBuildingScript := preload("res://scripts/hacienda/town_building.gd")
 const ItemHoverScript := preload("res://scripts/ui/item_hover.gd")
@@ -172,6 +173,12 @@ func _ready() -> void:
 	_refresh()
 	if not GameState.event_seen and GameState.active_event_id != "":
 		_show_event_card.call_deferred()
+	# P7-02: tutorial hints (the town, a week change, the first Reliquias).
+	HintCardScript.fire(self, "town")
+	if GameState.last_week_report != "":
+		HintCardScript.fire(self, "week")
+	if GameState.reliquias > 0:
+		HintCardScript.fire(self, "reliquias")
 
 
 ## P6-01: every region in campaign order; a closed one is greyed out and says why on hover.
@@ -1632,7 +1639,8 @@ func _confirm_provisions() -> void:
 			col.add_child(row)
 			total += int(m["price"])
 		totals[kit] = total
-	col.add_child(CardScript.label("Sin comida, la cuadrilla pasa hambre; sin candelas, camina a oscuras.", 12, CardScript.HINT, true, 456.0))
+	if HintCardScript.inline(col, "provisions", 456.0) == null:  # P7-02
+		col.add_child(CardScript.label("Sin comida, la cuadrilla pasa hambre; sin candelas, camina a oscuras.", 12, CardScript.HINT, true, 456.0))
 	dlg.ok_button_text = "Salir así"
 	dlg.cancel_button_text = "Volver"
 	if int(totals["short"]) > 0:
@@ -1845,6 +1853,7 @@ func open_building(bid: String) -> void:
 		_equip_open = false
 		_move_equip_to(bid)
 	_refresh_who()
+	HintCardScript.fire(self, "building_" + bid)  # P7-02
 
 
 func close_building() -> void:

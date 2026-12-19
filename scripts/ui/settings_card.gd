@@ -65,6 +65,19 @@ static func build_settings(col: VBoxContainer) -> void:
 	col.add_child(CardScript.section("Ayuda"))
 	col.add_child(_check("ShowHints", "Mostrar consejos", "show_hints",
 		"Consejos\nTarjetas de ayuda la primera vez que aparece algo nuevo (el pueblo, el mapa, la primera pelea…)."))
+	# P7-02: every hint shows again (the seen list is in the campaign save).
+	var reset := Button.new()
+	reset.name = "ResetHints"
+	reset.text = "Reiniciar consejos"
+	reset.tooltip_text = "Reiniciar consejos\nLas tarjetas de ayuda vuelven a salir, una vez cada una, como en la primera semana."
+	reset.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+	reset.disabled = GameState.hints_seen.is_empty()
+	reset.pressed.connect(func():
+		GameState.reset_hints()
+		SaveService.save_game()
+		reset.text = "Consejos reiniciados"
+		reset.disabled = true)
+	col.add_child(reset)
 
 
 static func _check(node_name: String, text: String, key: String, tip: String) -> CheckBox:

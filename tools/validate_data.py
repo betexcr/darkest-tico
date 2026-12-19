@@ -1281,7 +1281,8 @@ def main() -> int:
     check_sfx(errors)
     check_region_list(errors)
     check_story(errors)
-    check_glossary(errors)
+    glossary_ids = check_glossary(errors)
+    check_hints(errors, glossary_ids)
     fams = (load(DATA / "enemies.json") or {}).get("families", {})
     if set(fams) != ENEMY_FAMILIES or not all(isinstance(v, str) and v for v in fams.values()):
         errors.append(f"enemies.json: families must name exactly {sorted(ENEMY_FAMILIES)} in Spanish")
@@ -1499,15 +1500,15 @@ GLOSSARY_ELEMENTS = {"fuego", "hielo", "rayo", "agua", "tierra", "viento", "sagr
 GLOSSARY_PLACEHOLDER = re.compile(r"\{([a-z_]+(?:\.[a-z_]+)+)(%?)\}")
 
 
-def check_glossary(errors: list) -> None:
+def check_glossary(errors: list) -> set:
     g = load(DATA / "glossary.json")
     if not isinstance(g, dict):
         errors.append("glossary.json: missing or invalid")
-        return
+        return set()
     cats = g.get("categories")
     if not isinstance(cats, list) or not cats:
         errors.append("glossary.json: categories must be a non-empty list of {id, name}")
-        return
+        return set()
     cat_ids = []
     for c in cats:
         if not isinstance(c, dict) or not c.get("id") or not isinstance(c.get("name"), str) or not c["name"]:
@@ -1555,7 +1556,7 @@ def check_glossary(errors: list) -> None:
     def check_text(where: str, text) -> None:
         if not isinstance(text, str):
             errors.append(f"glossary.json: {where} must be text")
-            return
+            return set()
         for m in GLOSSARY_PLACEHOLDER.finditer(text):
             path, pct = m.group(1), m.group(2)
             if path not in BALANCE_KEYS:
@@ -1568,7 +1569,7 @@ def check_glossary(errors: list) -> None:
     entries = g.get("entries")
     if not isinstance(entries, list):
         errors.append("glossary.json: entries must be a list")
-        return
+        return set()
     hand = {}
     for e in entries:
         if not isinstance(e, dict) or not e.get("id"):
@@ -1624,6 +1625,80 @@ def check_glossary(errors: list) -> None:
     for cid in cat_ids:
         if cid not in filled:
             errors.append(f"glossary.json: category '{cid}' has no entries")
+    return every
+
+
+# Tutorial hints (P7-02): data/hints.json. Unique ids, known triggers (each fired somewhere in
+# scripts/ and each with a hint), Spanish title and text whose {balance.path} placeholders exist,
+# and a "Ver en el Glosario" link that names a Glosario entry.
+HINT_KEYS = {"id", "trigger", "title", "text", "glossary"}
+HINT_MIN = 15
+HINT_FIRE = re.compile(r'(?:HintCardScript\.(?:fire|inline)\([^,()]+,\s*|_hint\()"([a-z_]+)"\s*[,)]')
+
+
+def check_hints(errors: list, glossary_ids: set) -> None:
+    hd = load(DATA / "hints.json")
+    if not isinstance(hd, dict):
+        errors.append("hints.json: missing or invalid")
+        return
+    trig = hd.get("triggers")
+    if not isinstance(trig, dict) or not trig or not all(isinstance(v, str) and v for v in trig.values()):
+        errors.append("hints.json: triggers must map each trigger id to where the game fires it")
+        trig = trig if isinstance(trig, dict) else {}
+    hints = hd.get("hints")
+    if not isinstance(hints, list):
+        errors.append("hints.json: hints must be a list")
+        return
+    if len(hints) < HINT_MIN:
+        errors.append(f"hints.json: at least {HINT_MIN} hints (P7-02), found {len(hints)}")
+    ids, used = set(), set()
+    for h in hints:
+        if not isinstance(h, dict) or not h.get("id"):
+            errors.append(f"hints.json: hint without id: {h!r}"[:160])
+            continue
+        hid = h["id"]
+        if hid in ids:
+            errors.append(f"hints.json: duplicate hint id '{hid}'")
+        ids.add(hid)
+        extra = set(h) - HINT_KEYS
+        if extra:
+            errors.append(f"hints.json: '{hid}' has unknown keys {sorted(extra)}")
+        if h.get("trigger") not in trig:
+            errors.append(f"hints.json: '{hid}' trigger '{h.get('trigger')}' is not in triggers")
+        used.add(h.get("trigger"))
+        for k in ("title", "text"):
+            if not isinstance(h.get(k), str) or not h[k].strip():
+                errors.append(f"hints.json: '{hid}' needs a {k}")
+        text = h.get("text", "") if isinstance(h.get("text"), str) else ""
+        for m in GLOSSARY_PLACEHOLDER.finditer(text):
+            path, pct = m.group(1), m.group(2)
+            if path not in BALANCE_KEYS:
+                errors.append(f"hints.json: '{hid}' names unknown balance key {{{path}}}")
+            elif pct and BALANCE_KEYS[path] != "chance":
+                errors.append(f"hints.json: '{hid}' {{{path}%}} is only for 0-1 chances")
+        if re.search(r"\{[^}]*\}", GLOSSARY_PLACEHOLDER.sub("", text)):
+            errors.append(f"hints.json: '{hid}' has a malformed {{placeholder}}")
+        if "glossary" in h and h["glossary"] not in glossary_ids:
+            errors.append(f"hints.json: '{hid}' glossary '{h['glossary']}' is not a Glosario entry")
+    for t in trig:
+        if t not in used:
+            errors.append(f"hints.json: trigger '{t}' has no hint")
+    # Every trigger is fired by the game, and the game fires only known triggers.
+    fired = set()
+    for f in (ROOT / "scripts").rglob("*.gd"):
+        fired |= set(HINT_FIRE.findall(f.read_text(encoding="utf-8")))
+    hub = (ROOT / "scripts/hacienda/hacienda_hub.gd").read_text(encoding="utf-8")
+    town_ids = {b.get("id") for b in (load(DATA / "town.json") or {}).get("buildings", [])}
+    for t in trig:
+        if t.startswith("building_"):
+            if t[len("building_"):] not in town_ids:
+                errors.append(f"hints.json: trigger '{t}' names no building in town.json")
+            elif 'HintCardScript.fire(self, "building_" + bid)' not in hub:
+                errors.append(f"hints.json: trigger '{t}': open_building no longer fires building_<id>")
+        elif t not in fired:
+            errors.append(f"hints.json: trigger '{t}' is never fired in scripts/ (HintCardScript.fire / inline, _hint)")
+    for t in sorted(fired - set(trig)):
+        errors.append(f"hints.json: scripts fire unknown trigger '{t}'")
 
 
 # Sound effects (P4-04a): data/sfx.json ids -> files; every file exists with its .metadata.json

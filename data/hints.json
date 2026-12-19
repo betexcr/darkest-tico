@@ -1,0 +1,183 @@
+{
+  "_doc": "Tutorial hints (P7-02): one-time cards the first time the player meets something. `triggers` lists every trigger id and where the game fires it (HintCard.fire / inline). Each hint: id, trigger, title, text (Tico Spanish, doc 08 tone; numbers only as {balance.path} or {balance.path%} placeholders, filled from balance.json like the Glosario), optional glossary (a Glosario entry id for the \"Ver en el Glosario\" button). A trigger may have several hints: each firing shows the next one not seen yet. Rules: scripts/domain/hints.gd; seen ids: GameState.hints_seen (saved); card: scripts/ui/hint_card.gd. Checked by tools/validate_data.py.",
+  "triggers": {
+    "town": "the hub opens (hacienda_hub.gd _ready)",
+    "week": "the hub opens after a week change (last_week_report)",
+    "reliquias": "the hub opens with Reliquias in the purse",
+    "building_terminal": "the Terminal de Buses opens (open_building)",
+    "building_pulperia": "the Pulpería opens (open_building)",
+    "building_casa_comunal": "the Casa Comunal opens (open_building)",
+    "building_taller": "the Taller opens (open_building)",
+    "building_feria": "the Feria Nocturna opens (open_building)",
+    "provisions": "the provisions prompt before leaving (inline in that card)",
+    "map": "the expedition screen opens",
+    "trap": "a trap room",
+    "curio": "a curio room",
+    "hunger": "a hunger stop on the road",
+    "camp": "a fogata room",
+    "light_drop": "Luz falls below the tier the expedition started in",
+    "fight_start": "a fight starts (combat_controller.gd start)",
+    "boss": "a boss fight starts",
+    "hero_turn": "a hero's turn starts",
+    "stress": "a hero gains stress in a fight",
+    "al_borde": "a hero falls Al Borde (combat, or a trap / curio on the map)",
+    "quebranto": "a hero's resolve test ends in a Quebranto",
+    "virtud": "a hero's resolve test ends in a Virtud"
+  },
+  "hints": [
+    {
+      "id": "pueblo",
+      "trigger": "town",
+      "title": "La hacienda del abuelo",
+      "text": "Este es el pueblo. Clic en un edificio para entrar: cada uno ayuda a la cuadrilla a su manera. Escoja cuatro héroes, revise la alforja y, cuando esté listo, «Salir de expedición».",
+      "glossary": "tiendas"
+    },
+    {
+      "id": "terminal",
+      "trigger": "building_terminal",
+      "title": "Terminal de Buses",
+      "text": "Cada semana llega gente buscando brete. Contratar es gratis; lo que limita son las camas de los Dormitorios. Más vale tener gente de repuesto: no todos vuelven enteros.",
+      "glossary": "reclutas"
+    },
+    {
+      "id": "pulperia",
+      "trigger": "building_pulperia",
+      "title": "La Pulpería",
+      "text": "Gallo pinto, candelas, vendas y remedios: lo que se gasta en el camino. Antes de salir, la hacienda le dice qué le falta. La Pulpería le compra de vuelta lo que vende, al {hub.sell_rate%} del precio.",
+      "glossary": "gallo_pinto"
+    },
+    {
+      "id": "provisiones",
+      "trigger": "provisions",
+      "title": "Provisiones",
+      "text": "«Vuelta corta» alcanza para ir derecho al jefe; «Explorar todo», para entrar a cada cuarto. Sin gallo pinto la cuadrilla pasa hambre, y sin candelas camina a oscuras.",
+      "glossary": "gallo_pinto"
+    },
+    {
+      "id": "mapa",
+      "trigger": "map",
+      "title": "El mapa",
+      "text": "Cada cuadro es un cuarto. Clic en uno de al lado, o las flechas, para avanzar; cada paso gasta Luz. El encargo se cumple al vencer al jefe de la región. Si la cosa se pone fea, «Abandonar expedición» los trae de vuelta con lo que llevan.",
+      "glossary": "luz"
+    },
+    {
+      "id": "trampa",
+      "trigger": "trap",
+      "title": "Una trampa",
+      "text": "Desarmarla depende de la mejor mano para trampas de la cuadrilla y de la Luz. Pasar con cuidado cuesta Luz y aun así puede saltar. Una trampa puede dejar a un héroe Al Borde.",
+      "glossary": "trampas"
+    },
+    {
+      "id": "curiosidad",
+      "trigger": "curio",
+      "title": "Una curiosidad",
+      "text": "Examinarla a ciegas es jugársela: puede dar plata, objetos o Reliquias, o un buen susto. Si la cuadrilla lleva el objeto que calza (una llave, agua bendita…), úselo y sale mejor.",
+      "glossary": "curiosidades"
+    },
+    {
+      "id": "posiciones",
+      "trigger": "fight_start",
+      "title": "Posiciones",
+      "text": "Cada bando forma en las posiciones 1 a 4; la 1 es la del frente. Cada habilidad dice desde qué posiciones se usa y a cuáles alcanza. El orden de la cuadrilla en la hacienda es la formación de salida.",
+      "glossary": "posicion"
+    },
+    {
+      "id": "turno",
+      "trigger": "hero_turn",
+      "title": "Su turno",
+      "text": "Escoja una habilidad y después el blanco. «Guardia» gasta el turno: hasta el próximo, el héroe recibe solo el {combat.guard_mult%} del daño físico (la magia pasa igual). «Moverse» lo cambia de lugar con un vecino. Usar un objeto también gasta el turno.",
+      "glossary": "guardia"
+    },
+    {
+      "id": "estres",
+      "trigger": "stress",
+      "title": "Estrés",
+      "text": "Los golpes duros, los sustos, la oscuridad y el hambre le suben el estrés a un héroe. Al llegar a {stress.resolve_threshold} se pone a prueba: se quiebra o se crece. En el pueblo se baja en la Iglesia Vieja y en la Cantina del Centro.",
+      "glossary": "estres"
+    },
+    {
+      "id": "jefe",
+      "trigger": "boss",
+      "title": "El jefe de la región",
+      "text": "Vencerlo cumple el encargo. Muchos jefes cambian a media pelea: se protegen, llaman refuerzos o apagan la Luz. Si no da para más, la retirada sigue siendo una opción.",
+      "glossary": "jefes"
+    },
+    {
+      "id": "luz_baja",
+      "trigger": "light_drop",
+      "title": "Se gasta la candela",
+      "text": "La Luz bajó de nivel. Entre más oscuro, más pegan y más sorprenden los enemigos y más se estresan los héroes, pero también sale mejor botín. Una candela la vuelve a subir.",
+      "glossary": "luz"
+    },
+    {
+      "id": "hambre",
+      "trigger": "hunger",
+      "title": "Hambre",
+      "text": "Cada {hunger.every_moves} pasos la cuadrilla para a comer: un gallo pinto por héroe. El que no come pierde vida y gana {hunger.stress} de estrés. Una comida en la fogata vuelve a empezar la cuenta.",
+      "glossary": "hambre"
+    },
+    {
+      "id": "fogata",
+      "trigger": "camp",
+      "title": "La fogata",
+      "text": "Acampar gasta leña: comen, usan habilidades de fogata y duermen. La Luz vuelve al máximo, pero la noche puede traer una emboscada; hacer guardia la evita. También pueden seguir y volver después.",
+      "glossary": "fogata"
+    },
+    {
+      "id": "al_borde",
+      "trigger": "al_borde",
+      "title": "Al Borde",
+      "text": "Un héroe quedó en 0 PV. Todavía está vivo, pero cada golpe más es una tirada de Golpe de gracia. Solo una cura lo saca de ahí.",
+      "glossary": "status_al_borde"
+    },
+    {
+      "id": "quebranto",
+      "trigger": "quebranto",
+      "title": "Un Quebranto",
+      "text": "El estrés pudo más que un héroe. Ahora se porta mal en las peleas y en la fogata, y así sigue hasta que se le quite en la Iglesia Vieja o en la Cantina del Centro. Si su estrés llega a {stress.colapso}, colapsa.",
+      "glossary": "quebranto"
+    },
+    {
+      "id": "virtud",
+      "trigger": "virtud",
+      "title": "Una Virtud",
+      "text": "Bajo presión, un héroe se creció: el estrés le bajó y ganó una virtud que le dura. No siempre sale así; la próxima vez puede ser un Quebranto.",
+      "glossary": "virtud"
+    },
+    {
+      "id": "semana",
+      "trigger": "week",
+      "title": "Pasó una semana",
+      "text": "Cada regreso de expedición es una semana nueva: los que se quedaron descansan, llegan reclutas a la Terminal, las tiendas se surten de nuevo y puede pasar algo en el pueblo.",
+      "glossary": "eventos"
+    },
+    {
+      "id": "reliquias",
+      "trigger": "reliquias",
+      "title": "Reliquias del Abuelo",
+      "text": "Ya tiene Reliquias. Junto con los colones pagan las mejoras de los edificios: más camas, mejores rangos, tiendas más grandes. Cada edificio enseña las suyas abajo, en «Mejoras del edificio».",
+      "glossary": "reliquias"
+    },
+    {
+      "id": "casa_comunal",
+      "trigger": "building_casa_comunal",
+      "title": "Casa Comunal de Oficios",
+      "text": "Aquí los héroes suben de rango sus habilidades y aprenden las que les faltan. Cada héroe lleva cuatro a la expedición; aquí en el pueblo se cambian gratis, en el camino no.",
+      "glossary": "rango"
+    },
+    {
+      "id": "taller",
+      "trigger": "building_taller",
+      "title": "El Taller",
+      "text": "Cada semana trae unas pocas armas y armaduras, una de cada una, y la otra semana trae otras. También afila el arma y refuerza la armadura de cada héroe, un rango a la vez.",
+      "glossary": "tiendas"
+    },
+    {
+      "id": "feria",
+      "trigger": "building_feria",
+      "title": "La Feria Nocturna",
+      "text": "Unos pocos accesorios por semana, uno de cada uno. A veces aparece un amuleto maldito: bono fuerte, defecto de verdad. Lo que no compre esta semana tal vez no vuelva.",
+      "glossary": "malditos"
+    }
+  ]
+}
