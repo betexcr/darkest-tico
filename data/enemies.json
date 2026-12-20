@@ -243,6 +243,7 @@
           },
           "campeon": {
             "text": "La bodega entera está inundada: el agua obedece al Mayordomo, la oscuridad vuelve más seguido y llama a más sirvientes.",
+            "prot": 25,
             "replace_skills": {
               "la_cuenta_por_favor": {
                 "id": "agua_de_la_bodega",
@@ -271,6 +272,20 @@
             "cycle": {
               "every": 3
             },
+            "phases": [
+              {
+                "at_hp_pct": 35,
+                "text": "El agua negra sube hasta el techo y el Mayordomo se planta en medio de la bodega: «Aquí no sale nadie».",
+                "prot": 20,
+                "self_applies": {
+                  "status": "chiva",
+                  "turns": 4,
+                  "mods": {
+                    "dmg_pct": 30
+                  }
+                }
+              }
+            ],
             "summon": {
               "max_alive": 3,
               "max_total": 3

@@ -10469,6 +10469,11 @@ msgid "Abre la llave de la bodega vieja: el agua helada les llega a las rodillas
 msgstr ""
 
 #: data/enemies.json
+msgctxt "data:enemies:enemies.mayordomo_hundido.tiers.campeon.phases.0:text"
+msgid "El agua negra sube hasta el techo y el Mayordomo se planta en medio de la bodega: «Aquí no sale nadie»."
+msgstr ""
+
+#: data/enemies.json
 msgctxt "data:enemies:enemies.mayordomo_hundido.skills.bandeja_de_plata:name"
 msgid "Bandeja de plata"
 msgstr ""

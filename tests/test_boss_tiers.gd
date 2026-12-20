@@ -37,7 +37,9 @@ func _run() -> void:
 	_check((v.get("phases", []) as Array).size() == 1 and int(v["phases"][0]["at_hp_pct"]) == 50 and v["tier_label"] == "Veterano", "Veterano: a phase at 50% PV")
 	_check(_skill_ids(v) == _skill_ids(raw) and int(v["cycle"]["every"]) == 4, "…same skills and darkness beat")
 	var c: Dictionary = BossTiersScript.apply(raw, "campeon")
-	_check((c.get("phases", []) as Array).size() == 1, "Campeón keeps the Veterano phase")
+	_check((c.get("phases", []) as Array).size() == 2 and int(c["phases"][0]["at_hp_pct"]) == 50 and int(c["phases"][1]["at_hp_pct"]) == 35,
+		"Campeón keeps the Veterano phase and adds its own at 35% (P6-52)")
+	_check(int(c.get("prot", 0)) > int(raw.get("prot", 0)), "…and starts with more protection (P6-52)")
 	_check(_skill_ids(c).has("agua_de_la_bodega") and not _skill_ids(c).has("la_cuenta_por_favor") and _skill_ids(c).size() == _skill_ids(raw).size(), "…Agua de la bodega replaces La cuenta, por favor")
 	_check(int(c["cycle"]["every"]) == 3 and str(c["cycle"]["skill"]) == "pulso_de_oscuridad", "…darkness every 3 rounds (same skill)")
 	_check(int(c["summon"]["max_alive"]) == 3 and int(c["summon"]["max_total"]) == 3 and str(c["summon"]["id"]) == "sirviente_ahogado", "…up to 3 servants")

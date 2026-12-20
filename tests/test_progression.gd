@@ -207,6 +207,10 @@ func _run() -> void:
 	var ruinas_v: Dictionary = rs.expedition("veterano", 3)
 	_check(int(ruinas_v["min_level"]) == 5 and int(ruinas_v["level"]) == 6, "P6-52: Veterano in a level-3 region asks for level 5 (min_level_cap), shown as level 6")
 	_check(int(rs.expedition("veterano", 2)["min_level"]) == 5 and int(rs.expedition("veterano", 1)["min_level"]) == 4, "the cap leaves lower regions alone")
+	var floor_rl: int = int(rs.difficulty("campeon").get("min_enemy_region_level", 0))
+	_check(floor_rl >= 1 and is_equal_approx(float(base_c["enemy_hp"]), float(rs.expedition("campeon", floor_rl)["enemy_hp"]))
+		and int(base_c["level"]) == 5 and is_equal_approx(float(base_c["reward"]), float(rs.difficulty("campeon")["reward"])),
+		"P6-52: Campeón enemies in the Sótanos scale as a deeper region; level and pay keep region level 0")
 	_check(gs.region_level(gs.DEFAULT_REGION_PATH) == 0 and gs.region_level("res://data/regions/bosque.json") == 1, "Sótanos is region level 0, Bosque 1")
 	gs.selected_difficulty_id = "aprendiz"
 	hero["resolve_level"] = 3

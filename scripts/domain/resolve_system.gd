@@ -112,11 +112,14 @@ static func expedition(diff_id: String, region_level: int) -> Dictionary:
 		d["min_level"] = mini(int(d["min_level"]), int(d["min_level_cap"]))
 	if radiant:
 		d["max_level"] = mini(int(d["max_level"]) + int(BalanceScript.req(cfg(), "radiant_extra_levels", "progression.json")), MAX_LEVEL)
-	d["enemy_hp"] = float(d.get("enemy_hp", 1.0)) * (1.0 + float(rs.get("enemy_hp", 0.0)) * rl)
-	d["enemy_dmg"] = float(d.get("enemy_dmg", 1.0)) * (1.0 + float(rs.get("enemy_dmg", 0.0)) * rl)
-	d["enemy_stress"] = float(d.get("enemy_stress", 1.0)) * (1.0 + float(rs.get("enemy_stress", 0.0)) * rl)
-	d["enemy_accuracy"] = int(d.get("enemy_accuracy", 0)) + int(rs.get("enemy_accuracy", 0)) * rl
-	d["enemy_resist"] = int(d.get("enemy_resist", 0)) + int(rs.get("enemy_resist", 0)) * rl
+	# P6-52: min_enemy_region_level scales a high difficulty's enemies as if the region were at
+	# least that deep (Campeón in the Sótanos is not a walk); levels, rewards and XP keep rl.
+	var erl: int = maxi(rl, int(d.get("min_enemy_region_level", 0)))
+	d["enemy_hp"] = float(d.get("enemy_hp", 1.0)) * (1.0 + float(rs.get("enemy_hp", 0.0)) * erl)
+	d["enemy_dmg"] = float(d.get("enemy_dmg", 1.0)) * (1.0 + float(rs.get("enemy_dmg", 0.0)) * erl)
+	d["enemy_stress"] = float(d.get("enemy_stress", 1.0)) * (1.0 + float(rs.get("enemy_stress", 0.0)) * erl)
+	d["enemy_accuracy"] = int(d.get("enemy_accuracy", 0)) + int(rs.get("enemy_accuracy", 0)) * erl
+	d["enemy_resist"] = int(d.get("enemy_resist", 0)) + int(rs.get("enemy_resist", 0)) * erl
 	d["reward"] = float(d.get("reward", 1.0)) * (1.0 + float(rs.get("reward", 0.0)) * rl)
 	d["xp"] = int(BalanceScript.req(d, "xp", "progression.json difficulty")) + int(rs.get("xp", 0)) * rl
 	return d
