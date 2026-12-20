@@ -77,6 +77,12 @@ func _run() -> void:
 	gs.mission_active = false
 	gs.inventory.clear()
 	gs.add_item("gallo_pinto", 3)
+	# P6-52: a full alforja, so the card also says the kit doesn't fit.
+	for iid in gs._items_by_id.keys():
+		if gs.inventory.size() >= gs.inventory_slots():
+			break
+		if str(gs.get_item(iid).get("slot", "")) in ["weapon", "armor"] and not gs.is_infernal(iid):
+			gs.add_item(iid, 1)
 	var hub = load("res://scenes/hacienda/hacienda_hub.tscn").instantiate()
 	root.add_child(hub)
 	await process_frame

@@ -1707,7 +1707,7 @@ func _confirm_provisions() -> void:
 		# P6-52: a full alforja takes no more provisions; say so before the player pays.
 		var short_slots: int = GameState.provisions_slots_short("", kit)
 		if short_slots > 0:
-			var warn := CardScript.label(tr("No cabe en la alforja: faltan %d espacios. Vende botín en las tiendas antes de salir.") % short_slots,
+			var warn := CardScript.label(tr_n("No cabe en la alforja: falta %d espacio. Vende botín en las tiendas antes de salir.", "No cabe en la alforja: faltan %d espacios. Vende botín en las tiendas antes de salir.", short_slots) % short_slots,
 				12, CardScript.BAD, true, 456.0)
 			col.add_child(warn)
 		totals[kit] = total
