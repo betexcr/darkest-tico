@@ -1350,7 +1350,7 @@ BALANCE_KEYS = {
     "afflictions.abnegacion_chance": "chance",
     "enemies.boss_hp_mult": "mult", "enemies.elite_hp_mult": "mult",
     "hub.start_colones": "int>=0", "hub.sell_rate": "chance", "hub.heal_cost_per_hp": "int>=0",
-    "hub.heal_min_cost": "int>=0", "hub.idle_stress_relief": "int>=0", "hub.skill_learn_cost": "int>=0",
+    "hub.heal_min_cost": "int>=0", "hub.idle_stress_relief": "int>=0", "hub.idle_hp_relief_pct": "int>=0", "hub.skill_learn_cost": "int>=0",
     "upgrades.elite_reliquia_chance": "chance", "upgrades.veteran_recruit_chance": "chance", "fragmentos.roaming_kill": "int>=0",
     "camp.known_at_hire": "pos", "camp.learn_price": "int>=0", "camp.fix_price": "int>=0",
     "camp.shared_swap_price": "int>=0",

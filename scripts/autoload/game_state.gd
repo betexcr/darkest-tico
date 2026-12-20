@@ -1875,12 +1875,21 @@ func end_of_expedition_week(went_out: bool = true) -> void:
 	# broke hacienda can still recover). The Iglesia/Cantina do much more.
 	var rest: int = BalanceScript.int_of("hub.idle_stress_relief")
 	var rested_names: PackedStringArray = PackedStringArray()
+	# P6-52: and some PV comes back, so a broke hacienda's wounded don't go out at 1 PV.
+	var rest_hp_pct: int = BalanceScript.int_of("hub.idle_hp_relief_pct")
 	for h in rested:
+		var rested_one: bool = false
 		if rest > 0 and int(h.get("stress", 0)) > 0:
 			StressSystemScript.add_stress(h, -rest)
+			rested_one = true
+		var hp_max: int = int(h.get("hp_max", 0))
+		if rest_hp_pct > 0 and int(h.get("hp", 0)) < hp_max:
+			h["hp"] = mini(int(h.get("hp", 0)) + ceili(hp_max * rest_hp_pct / 100.0), hp_max)
+			rested_one = true
+		if rested_one:
 			rested_names.append(str(h.get("name", "?")))
 	if not rested_names.is_empty():
-		quirk_lines.append(tr("Descansaron en la hacienda (-%d estrés): %s.") % [rest, ", ".join(rested_names)])
+		quirk_lines.append(tr("Descansaron en la hacienda (-%d estrés, +%d%% PV): %s.") % [rest, rest_hp_pct, ", ".join(rested_names)])
 	var activity_lines: PackedStringArray = _resolve_hub_activities()
 	_log_week(fallen.size(), roster.filter(func(h): return hero_busy(h)).size())
 	refresh_recruits()

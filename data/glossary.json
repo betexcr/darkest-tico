@@ -45,7 +45,7 @@
         "Se baja en la Iglesia Vieja y en la Cantina del Centro.",
         "La fogata, algunos objetos y habilidades también lo bajan.",
         "Cuando un héroe mete un crítico, a toda la cuadrilla le baja {crits.party_relief}.",
-        "Los que se quedan la semana en la hacienda descansan {hub.idle_stress_relief}."
+        "Los que se quedan la semana en la hacienda descansan {hub.idle_stress_relief} y recuperan el {hub.idle_hp_relief_pct}% de su PV."
       ],
       "see": ["quebranto", "virtud", "colapso", "building_iglesia", "building_cantina"]
     },

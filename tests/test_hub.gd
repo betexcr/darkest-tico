@@ -234,8 +234,11 @@ func _run() -> void:
 	var wk: int = gs.week
 	var stressed: Dictionary = gs.party[0]
 	stressed["stress"] = 50
+	stressed["hp"] = 1
 	var old_pool: Array = gs.recruit_pool.duplicate()
 	gs.dev_skip_week()
+	var hp_back: int = mini(1 + ceili(int(stressed["hp_max"]) * gs.BalanceScript.int_of("hub.idle_hp_relief_pct") / 100.0), int(stressed["hp_max"]))
+	_check(int(stressed["hp"]) == hp_back, "P6-52: a week at home brings back %d%% PV (1 -> %d)" % [gs.BalanceScript.int_of("hub.idle_hp_relief_pct"), int(stressed["hp"])])
 	_check(gs.week == wk + 1, "next week: the week number goes up")
 	_check(int(stressed["stress"]) == 50 - gs.BalanceScript.int_of("hub.idle_stress_relief"), "…a party hero rests at home too (no expedition)")
 	_check(gs.recruit_pool != old_pool or old_pool.is_empty(), "…new candidates at the terminal")
