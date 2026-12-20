@@ -1408,6 +1408,7 @@ func _progress(c: int, rows: Array) -> Dictionary:
 	var ending: Dictionary = StoryScript.chosen_ending(_gs.story_flags)
 	return {"campaign": c, "seed": int(_opts["seed"]), "weeks": rows.size(), "last_week": int(rows[-1]["week"]) if not rows.is_empty() else 0,
 		"expeditions": rows.size(), "objectives": objectives, "deaths": deaths,
+		"stuck": rows.filter(func(r): return str(r.get("result", "")) == "stuck").size(),
 		"regions": _gs.regions_cleared.duplicate(true), "cleared_count": RegionProgressScript.cleared_count(_gs.regions_cleared),
 		"first_clears": first, "components": comps, "key": bool(_gs.story_flags.get("porton_key", false)),
 		"final_arc_open": bool(_gs.story_flags.get("final_arc_open", false)),

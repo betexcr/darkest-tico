@@ -21,9 +21,10 @@ extends SceneTree
 ##   --bot "ARGS"      more options for the bot, e.g. --bot "--route direct --set k=v"
 ##
 ## A session line: {"kind": "soak_session", "t", "week" (the week the campaign reached),
-## "session", "seed", "result": ok | crash | timeout | script_error, "exit_code",
+## "session", "seed", "result": ok | crash | timeout | script_error | stall, "exit_code",
 ## "script_errors", "seconds", "weeks", "first_error"}. "crash" = a non-zero exit, a signal or
-## no "Done in" line at the end; "script_error" = it finished but printed SCRIPT ERROR.
+## no "Done in" line at the end; "script_error" = it finished but printed SCRIPT ERROR;
+## "stall" (P6-53) = an expedition did not end within the bot's MAX_STEPS frames (a softlock).
 ## Runs are independent processes, so one crash never stops the soak. Ctrl+C stops it; the
 ## lines already written stay.
 
@@ -128,6 +129,14 @@ func _session(exe: String, project: String, out: String, log_dir: String, k: int
 		result = "crash"
 	elif errors > 0:
 		result = "script_error"
+	elif text.contains("did not end in"):
+		# P6-53: the bot's expedition ran MAX_STEPS frames without ending (a softlock).
+		result = "stall"
+		if first == "":
+			for ln in lines:
+				if ln.contains("did not end in"):
+					first = ln.strip_edges()
+					break
 	# The week the campaign reached: from the bot's last "week N" in the log (--quiet prints
 	# one progress line per campaign).
 	var week: int = 0

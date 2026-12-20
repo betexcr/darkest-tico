@@ -1141,7 +1141,7 @@ Every region task includes: the generator and pools; 8–10 enemies following do
 - Done when: [ ] every region/tier in band; [ ] no class far behind (sim); [ ] economy solvent; [ ] reports
 
 ### P6-53 · S · Stability
-- Status: `todo` · Depends: P6-51
+- Status: `in-progress (Claude Code, betomm/blissful-dijkstra-f06pdx, 2026-12-19)` · Depends: P6-51
 - Long soak runs (bot campaigns to the finale over every region and tier); crash-free rate > 98% from telemetry; a save fixture for every save bump in P6.
 - Done when: [ ] soak report; [ ] crash-free > 98%; [ ] fixtures complete
 
