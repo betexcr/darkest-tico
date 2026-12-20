@@ -17,6 +17,27 @@ Newest entry first. Every agent session ends by adding an entry here (rules: [..
 
 ---
 
+## 2026-12-20 (95) — P6-53: stability soak
+- **Agent / branch:** Claude Code (orchestrated subagent) / `betomm/blissful-dijkstra-f06pdx`
+- **Status after session:** P6-53 done.
+- **Changed:**
+  - `tools/soak_campaigns.gd` now counts an expedition that never ends as `stall`.
+  - `tools/playtest_campaign.gd`'s `campaign_end` records `stuck`.
+  - Report: `docs/playtests/2026-12-19-p6-53.md`.
+- **Verified:**
+  - 45 soak sessions on snapshot worktrees of 4bb98c7 and 8f3bdac. They covered full campaigns, the direct route, Veterano starts, level 3 and 5 starts, single regions, and Campeón at level 6.
+  - 100% crash-free (target > 98%), no SCRIPT ERROR or softlock, and 30 of 30 full campaigns reached the finale.
+  - Fixtures v19–v22 are complete and `test_save_migration` passes. The validator reports 0 errors and the full suite 47/47.
+- **Decided for the owner:**
+  - A "stall" is an expedition past the bot's frame limit.
+  - Sessions cut off by a container restart are not counted.
+  - No v23 fixture until the next save bump.
+- **Found (passed to P6-52 / P7-07):**
+  - The Portón is always played on Aprendiz and cleared 96% of the time, so it may be too easy.
+  - The bot never reaches Campeón in the Pueblo Fantasma or the Ruinas.
+  - `--targets` fails `broke` (18.6%) and `class_top` (tecnologo 77%).
+- **Next step:** P6-60 (the owner's Alpha sign-off) once P6-52 is done. Rerun the soak after any big change, giving each driver its own `--out` log.
+
 ## 2026-12-19 (94) — P8-04: store and press material
 - **Agent / branch:** Claude Code (orchestrated subagent) / `betomm/blissful-dijkstra-f06pdx`
 - **Status after session:** P8-04 review. The capsules wait for the key art, which the orchestrator generates and picks; the owner reads the texts.
