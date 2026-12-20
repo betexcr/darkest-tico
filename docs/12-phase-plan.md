@@ -1141,9 +1141,10 @@ Every region task includes: the generator and pools; 8–10 enemies following do
 - Done when: [ ] every region/tier in band; [ ] no class far behind (sim); [ ] economy solvent; [ ] reports
 
 ### P6-53 · S · Stability
-- Status: `in-progress (Claude Code, betomm/blissful-dijkstra-f06pdx, 2026-12-19)` · Depends: P6-51
+- Status: `done` (Claude Code, `betomm/blissful-dijkstra-f06pdx`, 2026-12-20) · Depends: P6-51
 - Long soak runs (bot campaigns to the finale over every region and tier); crash-free rate > 98% from telemetry; a save fixture for every save bump in P6.
-- Done when: [ ] soak report; [ ] crash-free > 98%; [ ] fixtures complete
+- Done when: [x] soak report (`docs/playtests/2026-12-19-p6-53.md`); [x] crash-free > 98%; [x] fixtures complete
+- Result: 45 bot sessions (4.4 h of bot time, 1 190 weeks, 30 of 30 full campaigns won) on 4bb98c7 and 8f3bdac, every region on Aprendiz and Veterano, Campeón in the Sótanos, Bosque and Cañaverales: **100% crash-free**, no SCRIPT ERROR, no softlock, no engine error line. `tools/soak_campaigns.gd` now flags a softlocked expedition as `stall`; `campaign_end` counts `stuck`. Fixtures v19–v22 (the outgoing versions of every bump since P6-01) were already there; nothing was missing. Not reached by the bot: Campeón in the Pueblo Fantasma and the Ruinas (level 6 still fits Veterano there).
 
 ### P6-60 · S · Alpha sign-off (owner)
 - Status: `todo` · Depends: all P6
