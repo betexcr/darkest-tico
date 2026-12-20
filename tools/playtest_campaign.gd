@@ -45,7 +45,8 @@ extends SceneTree
 ##
 ## The player bot (P5-02a: it spends like a player):
 ##   Hub: hires up to SPARE_ROSTER living heroes (recruits are free), preferring
-##        a recruit who isn't a second healer; picks the difficulty for which it can send the
+##        a dedicated healer while the roster has fewer than one per 4 heroes, else a
+##        recruit who isn't one (P6-52); picks the difficulty for which it can send the
 ##        fullest party with the fewest under-leveled heroes (_plan_party): heroes of that
 ##        range, the most seasoned first (those at REST_AT stress or more go last; those at
 ##        sim_policy RETREAT_STRESS stay home to rest when 4 calmer heroes, free recruits
@@ -920,7 +921,7 @@ func _is_healer(h: Dictionary) -> bool:
 	return false
 
 
-## The cheapest recruit the bot can pay for; one who isn't a second healer when there is a choice.
+## The cheapest recruit the bot can pay for; a healer while the roster lacks one per 4 heroes, else not (P6-52).
 ## Books the cheapest Iglesia/Cantina activity with a free slot for `h`, keeping RESERVE.
 ## Returns the activity id, or "" if none could be booked.
 ## Heroes free this week whose stress is under the bot's retreat line (sim_policy RETREAT_STRESS).
@@ -942,7 +943,12 @@ func _book_relief(h: Dictionary) -> String:
 
 
 func _pick_recruit() -> int:
-	var has_healer: bool = _living_roster().any(func(h): return _is_healer(h))
+	# P6-52: one dedicated healer for every party of 4 the roster (with this hire) can field, so
+	# the B-team that goes out while the core team rests has its own (a party without one
+	# cleared 42% of fresh Sótanos runs, with one 96%); past that, not another healer.
+	var living: Array = _living_roster()
+	var healers: int = living.filter(func(h): return _is_healer(h)).size()
+	var want_healer: bool = healers < ceili((living.size() + 1) / 4.0)
 	var best: int = -1
 	var best_key: Array = []
 	for k in _gs.recruit_pool.size():
@@ -950,7 +956,7 @@ func _pick_recruit() -> int:
 		var c: int = _gs.hire_cost(r)
 		if c > _gs.colones:
 			continue
-		var key: Array = [1 if (has_healer and _is_healer(r)) else 0, c]
+		var key: Array = [0 if _is_healer(r) == want_healer else 1, c]
 		if best < 0 or key < best_key:
 			best = k
 			best_key = key
