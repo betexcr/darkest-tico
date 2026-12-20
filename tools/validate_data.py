@@ -165,6 +165,9 @@ def main() -> int:
             errors.append(f"progression.json: difficulty '{d.get('id')}' needs 0 <= min_level <= level <= max_level <= 6")
         if "min_level_cap" in d and not (isinstance(d["min_level_cap"], int) and d.get("min_level", 0) <= d["min_level_cap"] <= 6):
             errors.append(f"progression.json: difficulty '{d.get('id')}' min_level_cap must be a whole number from min_level to 6 (P6-52)")
+        for k, v in (d.get("region_scaling") or {}).items():
+            if k not in ("enemy_hp", "enemy_dmg", "enemy_stress", "enemy_accuracy", "enemy_resist", "reward", "xp") or not isinstance(v, (int, float)) or isinstance(v, bool) or v < 0:
+                errors.append(f"progression.json: difficulty '{d.get('id')}' region_scaling '{k}' must be a known key with a number >= 0 (P6-52)")
         if "min_enemy_region_level" in d and not (isinstance(d["min_enemy_region_level"], int) and 0 <= d["min_enemy_region_level"] <= 6):
             errors.append(f"progression.json: difficulty '{d.get('id')}' min_enemy_region_level must be a whole number from 0 to 6 (P6-52)")
         if int(d.get("xp", 0)) <= 0:

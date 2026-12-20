@@ -102,7 +102,11 @@ static func difficulty(id: String) -> Dictionary:
 static func expedition(diff_id: String, region_level: int) -> Dictionary:
 	var d: Dictionary = difficulty(diff_id).duplicate()
 	var rl: int = maxi(region_level, 0)
-	var rs: Dictionary = data().get("region_scaling", {})
+	# P6-52: a difficulty may override region_scaling keys (Aprendiz grows faster with the
+	# region than the shared values, which Veterano and Campeón keep).
+	var rs: Dictionary = (data().get("region_scaling", {}) as Dictionary).duplicate()
+	if d.get("region_scaling", null) is Dictionary:
+		rs.merge(d["region_scaling"], true)
 	d["region_level"] = rl
 	for k in ["level", "min_level", "max_level"]:
 		d[k] = mini(int(d.get(k, 0)) + rl, MAX_LEVEL)
