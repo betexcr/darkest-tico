@@ -17,6 +17,29 @@ Newest entry first. Every agent session ends by adding an entry here (rules: [..
 
 ---
 
+## 2026-12-19 (94) — P8-04: store and press material
+- **Agent / branch:** Claude Code (orchestrated subagent) / `betomm/blissful-dijkstra-f06pdx`
+- **Status after session:** P8-04 review. The capsules wait for the key art, which the orchestrator generates and picks; the owner reads the texts.
+- **Changed:**
+  - `tools/screens/store_shots.gd` takes 8 clean 1920×1080 shots under xvfb into `docs/press/screenshots/`.
+  - `tools/press_capsules.py` makes the Steam header, small, main, vertical and library-hero capsules plus a logo from `assets/press/key_art.png` and `capsule_tall.png`.
+  - Game icon: `assets/icon.png` and `assets/icon.ico`, cut from the Cadejo portrait. The Windows export embeds it without rcedit.
+  - `docs/press/README.md` (press kit), `store_page.md` (ES/EN texts, content notes, AI disclosure, requirements, tags) and `trailer_shotlist.md`.
+  - The validator now errors on a `docs/press` PNG without metadata.
+  - Docs: doc 10 "Builds" and the CHANGELOG.
+- **Verified:** validator 0 errors; run_tests 46/47. `test_fragmentos` failed while P6-52 was changing the Fragmentos numbers and passes when rerun. Every screenshot checked by eye. Not checked: the icon in a real Windows window.
+- **Decided for the owner:**
+  - Icon: the Cadejo head in a gold frame.
+  - Ratings aimed at ESRB T / PEGI 12; the store lists Spanish only until `en.po` is complete.
+  - Requirements: 4 GB RAM, Vulkan, 200 MB disk.
+  - The capsule font is a system serif for now.
+- **Decisions needed:**
+  - A licensed display font for the capsules.
+  - The final AI-content disclosure wording.
+  - Fill in the `<propietario>`, contact and price placeholders.
+- **Found:** most armor icons in `assets/items` show a person rather than the item. A new task, P8-08, covers redrawing them.
+- **Next step:** pick the key art, then run `python3 tools/press_capsules.py` and commit `docs/press/capsules/`.
+
 ## 2026-12-19 (93) — P7-09: telemetry targets
 - **Agent / branch:** Claude Code (orchestrated subagent) / `betomm/blissful-dijkstra-f06pdx`
 - **Status after session:** P7-09 review (the owner reads the seven bands in doc 06 §4).

@@ -906,9 +906,9 @@
         "contrast": 1.15
       },
       "seed": 6210,
-      "subject": "coarse white cotton peasant shirt, isolated object, close-up, plain black background",
+      "subject": "coarse white cotton peasant shirt, empty, hanging on an iron hook, still life, nobody, plain black background",
       "style": "dark gothic oil painting, folk horror, dramatic rim lighting, deep shadows, muted earthy colors, painterly, game item icon",
-      "negative_extra": "candle, candles, fire, flame, table, scenery"
+      "negative_extra": "candle, candles, fire, flame, table, scenery, person, man, woman, face, head, body, mannequin"
     },
     {
       "id": "item_cotona_de_cuero",
@@ -926,9 +926,9 @@
         "contrast": 1.15
       },
       "seed": 6211,
-      "subject": "brown leather vest, isolated object, close-up, plain black background",
+      "subject": "brown leather vest, empty, hanging on an iron hook, still life, nobody, plain black background",
       "style": "dark gothic oil painting, folk horror, dramatic rim lighting, deep shadows, muted earthy colors, painterly, game item icon",
-      "negative_extra": "candle, candles, fire, flame, table, scenery"
+      "negative_extra": "candle, candles, fire, flame, table, scenery, person, man, woman, face, head, body, mannequin"
     },
     {
       "id": "item_chaleco_de_guachiman",
@@ -946,9 +946,9 @@
         "contrast": 1.15
       },
       "seed": 6212,
-      "subject": "padded night watchman vest, isolated object, close-up, plain black background",
+      "subject": "padded night watchman vest, empty, hanging on an iron hook, still life, nobody, plain black background",
       "style": "dark gothic oil painting, folk horror, dramatic rim lighting, deep shadows, muted earthy colors, painterly, game item icon",
-      "negative_extra": "candle, candles, fire, flame, table, scenery"
+      "negative_extra": "candle, candles, fire, flame, table, scenery, person, man, woman, face, head, body, mannequin"
     },
     {
       "id": "item_capa_de_hule",
@@ -966,9 +966,9 @@
         "contrast": 1.15
       },
       "seed": 6213,
-      "subject": "black rubber rain poncho, isolated object, close-up, plain black background",
+      "subject": "black rubber rain poncho, empty, hanging on an iron hook, still life, nobody, plain black background",
       "style": "dark gothic oil painting, folk horror, dramatic rim lighting, deep shadows, muted earthy colors, painterly, game item icon",
-      "negative_extra": "candle, candles, fire, flame, table, scenery"
+      "negative_extra": "candle, candles, fire, flame, table, scenery, person, man, woman, face, head, body, mannequin"
     },
     {
       "id": "item_poncho_de_zarcero",
@@ -986,9 +986,9 @@
         "contrast": 1.15
       },
       "seed": 6214,
-      "subject": "thick wool poncho, isolated object, close-up, plain black background",
+      "subject": "thick wool poncho, empty, hanging on an iron hook, still life, nobody, plain black background",
       "style": "dark gothic oil painting, folk horror, dramatic rim lighting, deep shadows, muted earthy colors, painterly, game item icon",
-      "negative_extra": "candle, candles, fire, flame, table, scenery"
+      "negative_extra": "candle, candles, fire, flame, table, scenery, person, man, woman, face, head, body, mannequin"
     },
     {
       "id": "item_delantal_de_herreria",
@@ -1026,9 +1026,9 @@
         "contrast": 1.15
       },
       "seed": 6216,
-      "subject": "patched black priest cassock, isolated object, close-up, plain black background",
+      "subject": "patched black priest cassock, empty, hanging on an iron hook, still life, nobody, plain black background",
       "style": "dark gothic oil painting, folk horror, dramatic rim lighting, deep shadows, muted earthy colors, painterly, game item icon",
-      "negative_extra": "candle, candles, fire, flame, table, scenery"
+      "negative_extra": "candle, candles, fire, flame, table, scenery, person, man, woman, face, head, body, mannequin"
     },
     {
       "id": "item_escapulario",
@@ -1586,9 +1586,9 @@
         "contrast": 1.15
       },
       "seed": 6314,
-      "subject": "vest covered in clay adobe plates, isolated object, close-up, plain black background",
+      "subject": "vest covered in clay adobe plates, empty, hanging on an iron hook, still life, nobody, plain black background",
       "style": "dark gothic oil painting, folk horror, dramatic rim lighting, deep shadows, muted earthy colors, painterly, game item icon",
-      "negative_extra": "candle, candles, fire, flame, table, scenery"
+      "negative_extra": "candle, candles, fire, flame, table, scenery, person, man, woman, face, head, body, mannequin"
     },
     {
       "id": "item_rompevientos_de_ochomogo",
@@ -1606,9 +1606,9 @@
         "contrast": 1.15
       },
       "seed": 6315,
-      "subject": "light windbreaker jacket, isolated object, close-up, plain black background",
+      "subject": "light windbreaker jacket, empty, hanging on an iron hook, still life, nobody, plain black background",
       "style": "dark gothic oil painting, folk horror, dramatic rim lighting, deep shadows, muted earthy colors, painterly, game item icon",
-      "negative_extra": "candle, candles, fire, flame, table, scenery"
+      "negative_extra": "candle, candles, fire, flame, table, scenery, person, man, woman, face, head, body, mannequin"
     },
     {
       "id": "item_manto_de_cofradia",
@@ -1626,9 +1626,9 @@
         "contrast": 1.15
       },
       "seed": 6316,
-      "subject": "purple procession cloak with gold trim, isolated object, close-up, plain black background",
+      "subject": "purple procession cloak with gold trim, empty, hanging on an iron hook, still life, nobody, plain black background",
       "style": "dark gothic oil painting, folk horror, dramatic rim lighting, deep shadows, muted earthy colors, painterly, game item icon",
-      "negative_extra": "candle, candles, fire, flame, table, scenery"
+      "negative_extra": "candle, candles, fire, flame, table, scenery, person, man, woman, face, head, body, mannequin"
     },
     {
       "id": "item_lentes_del_abuelo",
@@ -3267,9 +3267,9 @@
         "contrast": 1.15
       },
       "seed": 7640,
-      "subject": "heavy breastplate of black basalt stone slabs tied with leather straps, glowing cracks, single object lying diagonally, isolated, close-up, plain black background",
+      "subject": "heavy breastplate of black basalt stone slabs tied with leather straps, glowing cracks, single object lying diagonally, isolated, close-up, empty, hanging on an iron hook, still life, nobody, plain black background",
       "style": "dark gothic oil painting, folk horror, dramatic rim lighting, deep shadows, muted earthy colors, painterly, game item icon",
-      "negative_extra": "person, man, woman, face, hands, candle, candles, fire, flame, table, scenery"
+      "negative_extra": "person, man, woman, face, hands, candle, candles, fire, flame, table, scenery, person, man, woman, face, head, body, mannequin"
     },
     {
       "id": "item_poncho_de_ceniza",
@@ -3287,9 +3287,9 @@
         "contrast": 1.15
       },
       "seed": 7650,
-      "subject": "folded grey woven wool poncho dusted with ash, smoke curling from it, single object lying diagonally, isolated, close-up, plain black background",
+      "subject": "folded grey woven wool poncho dusted with ash, smoke curling from it, single object lying diagonally, isolated, close-up, empty, hanging on an iron hook, still life, nobody, plain black background",
       "style": "dark gothic oil painting, folk horror, dramatic rim lighting, deep shadows, muted earthy colors, painterly, game item icon",
-      "negative_extra": "person, man, woman, face, hands, candle, candles, fire, flame, table, scenery"
+      "negative_extra": "person, man, woman, face, hands, candle, candles, fire, flame, table, scenery, person, man, woman, face, head, body, mannequin"
     },
     {
       "id": "item_capa_de_la_cofradia",
@@ -3307,9 +3307,9 @@
         "contrast": 1.15
       },
       "seed": 7660,
-      "subject": "folded black hooded cloak with a purple cord and small silver cross, single object lying diagonally, isolated, close-up, plain black background",
+      "subject": "folded black hooded cloak with a purple cord and small silver cross, single object lying diagonally, isolated, close-up, empty, hanging on an iron hook, still life, nobody, plain black background",
       "style": "dark gothic oil painting, folk horror, dramatic rim lighting, deep shadows, muted earthy colors, painterly, game item icon",
-      "negative_extra": "person, man, woman, face, hands, candle, candles, fire, flame, table, scenery"
+      "negative_extra": "person, man, woman, face, hands, candle, candles, fire, flame, table, scenery, person, man, woman, face, head, body, mannequin"
     },
     {
       "id": "item_cuera_del_cadejo",
@@ -3327,9 +3327,9 @@
         "contrast": 1.15
       },
       "seed": 7670,
-      "subject": "black shaggy leather jerkin made of dog hide, chain links on the shoulders, single object lying diagonally, isolated, close-up, plain black background",
+      "subject": "black shaggy leather jerkin made of dog hide, chain links on the shoulders, single object lying diagonally, isolated, close-up, empty, hanging on an iron hook, still life, nobody, plain black background",
       "style": "dark gothic oil painting, folk horror, dramatic rim lighting, deep shadows, muted earthy colors, painterly, game item icon",
-      "negative_extra": "person, man, woman, face, hands, candle, candles, fire, flame, table, scenery"
+      "negative_extra": "person, man, woman, face, hands, candle, candles, fire, flame, table, scenery, person, man, woman, face, head, body, mannequin"
     },
     {
       "id": "item_llavecita_del_porton",
@@ -3427,9 +3427,9 @@
         "contrast": 1.15
       },
       "seed": 6827,
-      "subject": "burlap coffee sack worn as a tunic, isolated object, close-up, plain black background",
+      "subject": "burlap coffee sack worn as a tunic, empty, hanging on an iron hook, still life, nobody, plain black background",
       "style": "dark gothic oil painting, folk horror, dramatic rim lighting, deep shadows, muted earthy colors, painterly, game item icon",
-      "negative_extra": "candle, candles, fire, flame, table, scenery"
+      "negative_extra": "candle, candles, fire, flame, table, scenery, person, man, woman, face, head, body, mannequin"
     },
     {
       "id": "item_gabacha_de_pulperia",
@@ -3447,9 +3447,9 @@
         "contrast": 1.15
       },
       "seed": 6828,
-      "subject": "shopkeeper apron with pen in pocket, isolated object, close-up, plain black background",
+      "subject": "shopkeeper apron with pen in pocket, empty, hanging on an iron hook, still life, nobody, plain black background",
       "style": "dark gothic oil painting, folk horror, dramatic rim lighting, deep shadows, muted earthy colors, painterly, game item icon",
-      "negative_extra": "candle, candles, fire, flame, table, scenery"
+      "negative_extra": "candle, candles, fire, flame, table, scenery, person, man, woman, face, head, body, mannequin"
     },
     {
       "id": "item_chaqueta_de_mezclilla",
@@ -3467,9 +3467,9 @@
         "contrast": 1.15
       },
       "seed": 6829,
-      "subject": "worn blue denim jacket, isolated object, close-up, plain black background",
+      "subject": "worn blue denim jacket, empty, hanging on an iron hook, still life, nobody, plain black background",
       "style": "dark gothic oil painting, folk horror, dramatic rim lighting, deep shadows, muted earthy colors, painterly, game item icon",
-      "negative_extra": "candle, candles, fire, flame, table, scenery"
+      "negative_extra": "candle, candles, fire, flame, table, scenery, person, man, woman, face, head, body, mannequin"
     },
     {
       "id": "item_chaleco_de_mecate",
@@ -3487,9 +3487,9 @@
         "contrast": 1.15
       },
       "seed": 6830,
-      "subject": "vest woven from thick rope, isolated object, close-up, plain black background",
+      "subject": "vest woven from thick rope, empty, hanging on an iron hook, still life, nobody, plain black background",
       "style": "dark gothic oil painting, folk horror, dramatic rim lighting, deep shadows, muted earthy colors, painterly, game item icon",
-      "negative_extra": "candle, candles, fire, flame, table, scenery"
+      "negative_extra": "candle, candles, fire, flame, table, scenery, person, man, woman, face, head, body, mannequin"
     },
     {
       "id": "item_capote_de_boyero",
@@ -3507,9 +3507,9 @@
         "contrast": 1.15
       },
       "seed": 6832,
-      "subject": "man wearing a dark waxed hooded rain cloak, portrait, plain dark background",
+      "subject": "man wearing a dark waxed hooded rain cloak, portrait, plain dark background, empty, hanging on an iron hook, still life, nobody, plain black background",
       "style": "dark gothic oil painting, folk horror, dramatic rim lighting, deep shadows, muted earthy colors, painterly, game item icon",
-      "negative_extra": "ox, cow, horse, animal, candle, candles, fire, flame, table, scenery"
+      "negative_extra": "ox, cow, horse, animal, candle, candles, fire, flame, table, scenery, person, man, woman, face, head, body, mannequin"
     },
     {
       "id": "item_mantilla_de_la_abuela",
@@ -3527,9 +3527,9 @@
         "contrast": 1.15
       },
       "seed": 6832,
-      "subject": "black lace church veil shawl, isolated object, close-up, plain black background",
+      "subject": "black lace church veil shawl, empty, hanging on an iron hook, still life, nobody, plain black background",
       "style": "dark gothic oil painting, folk horror, dramatic rim lighting, deep shadows, muted earthy colors, painterly, game item icon",
-      "negative_extra": "candle, candles, fire, flame, table, scenery"
+      "negative_extra": "candle, candles, fire, flame, table, scenery, person, man, woman, face, head, body, mannequin"
     },
     {
       "id": "item_traje_de_apicultor",
@@ -3547,9 +3547,9 @@
         "contrast": 1.15
       },
       "seed": 6833,
-      "subject": "beekeeper suit with mesh hat, isolated object, close-up, plain black background",
+      "subject": "beekeeper suit with mesh hat, empty, hanging on an iron hook, still life, nobody, plain black background",
       "style": "dark gothic oil painting, folk horror, dramatic rim lighting, deep shadows, muted earthy colors, painterly, game item icon",
-      "negative_extra": "candle, candles, fire, flame, table, scenery"
+      "negative_extra": "candle, candles, fire, flame, table, scenery, person, man, woman, face, head, body, mannequin"
     },
     {
       "id": "item_armadura_de_latas",
@@ -3567,9 +3567,9 @@
         "contrast": 1.15
       },
       "seed": 6835,
-      "subject": "man wearing crude armor made of flattened rusty tin cans tied with wire, portrait, plain dark background",
+      "subject": "man wearing crude armor made of flattened rusty tin cans tied with wire, portrait, plain dark background, empty, hanging on an iron hook, still life, nobody, plain black background",
       "style": "dark gothic oil painting, folk horror, dramatic rim lighting, deep shadows, muted earthy colors, painterly, game item icon",
-      "negative_extra": "knight, plate armor, helmet, candle, candles, fire, flame, table, scenery"
+      "negative_extra": "knight, plate armor, helmet, candle, candles, fire, flame, table, scenery, person, man, woman, face, head, body, mannequin"
     },
     {
       "id": "item_overol_bananero",
@@ -3587,9 +3587,9 @@
         "contrast": 1.15
       },
       "seed": 6835,
-      "subject": "yellow rubber work overalls, isolated object, close-up, plain black background",
+      "subject": "yellow rubber work overalls, empty, hanging on an iron hook, still life, nobody, plain black background",
       "style": "dark gothic oil painting, folk horror, dramatic rim lighting, deep shadows, muted earthy colors, painterly, game item icon",
-      "negative_extra": "candle, candles, fire, flame, table, scenery"
+      "negative_extra": "candle, candles, fire, flame, table, scenery, person, man, woman, face, head, body, mannequin"
     },
     {
       "id": "item_chaleco_de_transito",
@@ -3607,9 +3607,9 @@
         "contrast": 1.15
       },
       "seed": 6836,
-      "subject": "reflective fluorescent safety vest, isolated object, close-up, plain black background",
+      "subject": "reflective fluorescent safety vest, empty, hanging on an iron hook, still life, nobody, plain black background",
       "style": "dark gothic oil painting, folk horror, dramatic rim lighting, deep shadows, muted earthy colors, painterly, game item icon",
-      "negative_extra": "candle, candles, fire, flame, table, scenery"
+      "negative_extra": "candle, candles, fire, flame, table, scenery, person, man, woman, face, head, body, mannequin"
     },
     {
       "id": "item_cuera_de_sabanero",
@@ -3627,9 +3627,9 @@
         "contrast": 1.15
       },
       "seed": 6837,
-      "subject": "leather cowboy jacket with fringes, isolated object, close-up, plain black background",
+      "subject": "leather cowboy jacket with fringes, empty, hanging on an iron hook, still life, nobody, plain black background",
       "style": "dark gothic oil painting, folk horror, dramatic rim lighting, deep shadows, muted earthy colors, painterly, game item icon",
-      "negative_extra": "candle, candles, fire, flame, table, scenery"
+      "negative_extra": "candle, candles, fire, flame, table, scenery, person, man, woman, face, head, body, mannequin"
     },
     {
       "id": "item_bata_del_san_juan",
@@ -3647,9 +3647,9 @@
         "contrast": 1.15
       },
       "seed": 6838,
-      "subject": "tired man wearing a long white doctor lab coat with a stethoscope, portrait, plain dark background",
+      "subject": "tired man wearing a long white doctor lab coat with a stethoscope, portrait, plain dark background, empty, hanging on an iron hook, still life, nobody, plain black background",
       "style": "dark gothic oil painting, folk horror, dramatic rim lighting, deep shadows, muted earthy colors, painterly, game item icon",
-      "negative_extra": "skull, mirror, frame, candle, candles, fire, flame, table, scenery"
+      "negative_extra": "skull, mirror, frame, candle, candles, fire, flame, table, scenery, person, man, woman, face, head, body, mannequin"
     },
     {
       "id": "item_chaqueta_de_tope",
@@ -3667,9 +3667,9 @@
         "contrast": 1.15
       },
       "seed": 6913,
-      "subject": "waist-up portrait of a man standing, wearing an embroidered short black bolero jacket with silver buttons, plain dark background",
+      "subject": "waist-up portrait of a man standing, wearing an embroidered short black bolero jacket with silver buttons, plain dark background, empty, hanging on an iron hook, still life, nobody, plain black background",
       "style": "dark gothic oil painting, folk horror, dramatic rim lighting, deep shadows, muted earthy colors, painterly, game item icon",
-      "negative_extra": "horse, rider, saddle, reins, animal, riding, candle, candles, fire, flame, table, scenery"
+      "negative_extra": "horse, rider, saddle, reins, animal, riding, candle, candles, fire, flame, table, scenery, person, man, woman, face, head, body, mannequin"
     },
     {
       "id": "item_chaqueta_de_chirripo",
@@ -3687,9 +3687,9 @@
         "contrast": 1.15
       },
       "seed": 6840,
-      "subject": "thick wool mountain jacket with frost, isolated object, close-up, plain black background",
+      "subject": "thick wool mountain jacket with frost, empty, hanging on an iron hook, still life, nobody, plain black background",
       "style": "dark gothic oil painting, folk horror, dramatic rim lighting, deep shadows, muted earthy colors, painterly, game item icon",
-      "negative_extra": "candle, candles, fire, flame, table, scenery"
+      "negative_extra": "candle, candles, fire, flame, table, scenery, person, man, woman, face, head, body, mannequin"
     },
     {
       "id": "item_overol_del_ice",
@@ -3707,9 +3707,9 @@
         "contrast": 1.15
       },
       "seed": 6842,
-      "subject": "man wearing blue electrician work overalls with a tool belt and thick rubber gloves, portrait, plain dark background",
+      "subject": "man wearing blue electrician work overalls with a tool belt and thick rubber gloves, portrait, plain dark background, empty, hanging on an iron hook, still life, nobody, plain black background",
       "style": "dark gothic oil painting, folk horror, dramatic rim lighting, deep shadows, muted earthy colors, painterly, game item icon",
-      "negative_extra": "candle, candles, fire, flame, table, scenery"
+      "negative_extra": "candle, candles, fire, flame, table, scenery, person, man, woman, face, head, body, mannequin"
     },
     {
       "id": "item_traje_de_buzo",
@@ -3727,9 +3727,9 @@
         "contrast": 1.15
       },
       "seed": 6842,
-      "subject": "black neoprene diving wetsuit, isolated object, close-up, plain black background",
+      "subject": "black neoprene diving wetsuit, empty, hanging on an iron hook, still life, nobody, plain black background",
       "style": "dark gothic oil painting, folk horror, dramatic rim lighting, deep shadows, muted earthy colors, painterly, game item icon",
-      "negative_extra": "candle, candles, fire, flame, table, scenery"
+      "negative_extra": "candle, candles, fire, flame, table, scenery, person, man, woman, face, head, body, mannequin"
     },
     {
       "id": "item_gabardina_del_oij",
@@ -3747,9 +3747,9 @@
         "contrast": 1.15
       },
       "seed": 6843,
-      "subject": "long beige detective trench coat, isolated object, close-up, plain black background",
+      "subject": "long beige detective trench coat, empty, hanging on an iron hook, still life, nobody, plain black background",
       "style": "dark gothic oil painting, folk horror, dramatic rim lighting, deep shadows, muted earthy colors, painterly, game item icon",
-      "negative_extra": "candle, candles, fire, flame, table, scenery"
+      "negative_extra": "candle, candles, fire, flame, table, scenery, person, man, woman, face, head, body, mannequin"
     },
     {
       "id": "item_traje_de_mascarada",
@@ -3767,9 +3767,9 @@
         "contrast": 1.15
       },
       "seed": 6844,
-      "subject": "colorful giant carnival costume with papier mache head, isolated object, close-up, plain black background",
+      "subject": "colorful giant carnival costume with papier mache head, empty, hanging on an iron hook, still life, nobody, plain black background",
       "style": "dark gothic oil painting, folk horror, dramatic rim lighting, deep shadows, muted earthy colors, painterly, game item icon",
-      "negative_extra": "candle, candles, fire, flame, table, scenery"
+      "negative_extra": "candle, candles, fire, flame, table, scenery, person, man, woman, face, head, body, mannequin"
     },
     {
       "id": "item_uniforme_de_bombero",
@@ -3787,9 +3787,9 @@
         "contrast": 1.15
       },
       "seed": 6845,
-      "subject": "firefighter turnout coat with reflective stripes, isolated object, close-up, plain black background",
+      "subject": "firefighter turnout coat with reflective stripes, empty, hanging on an iron hook, still life, nobody, plain black background",
       "style": "dark gothic oil painting, folk horror, dramatic rim lighting, deep shadows, muted earthy colors, painterly, game item icon",
-      "negative_extra": "candle, candles, fire, flame, table, scenery"
+      "negative_extra": "candle, candles, fire, flame, table, scenery, person, man, woman, face, head, body, mannequin"
     },
     {
       "id": "item_coraza_de_cuero_de_res",
@@ -3807,9 +3807,9 @@
         "contrast": 1.15
       },
       "seed": 6846,
-      "subject": "thick brown leather breastplate, isolated object, close-up, plain black background",
+      "subject": "thick brown leather breastplate, empty, hanging on an iron hook, still life, nobody, plain black background",
       "style": "dark gothic oil painting, folk horror, dramatic rim lighting, deep shadows, muted earthy colors, painterly, game item icon",
-      "negative_extra": "candle, candles, fire, flame, table, scenery"
+      "negative_extra": "candle, candles, fire, flame, table, scenery, person, man, woman, face, head, body, mannequin"
     },
     {
       "id": "item_coraza_de_comal",
@@ -3847,9 +3847,9 @@
         "contrast": 1.15
       },
       "seed": 6848,
-      "subject": "brown monk robe with rope belt, isolated object, close-up, plain black background",
+      "subject": "brown monk robe with rope belt, empty, hanging on an iron hook, still life, nobody, plain black background",
       "style": "dark gothic oil painting, folk horror, dramatic rim lighting, deep shadows, muted earthy colors, painterly, game item icon",
-      "negative_extra": "candle, candles, fire, flame, table, scenery"
+      "negative_extra": "candle, candles, fire, flame, table, scenery, person, man, woman, face, head, body, mannequin"
     },
     {
       "id": "item_chaleco_del_reten",
@@ -3867,9 +3867,9 @@
         "contrast": 1.15
       },
       "seed": 6849,
-      "subject": "black tactical bulletproof vest, isolated object, close-up, plain black background",
+      "subject": "black tactical bulletproof vest, empty, hanging on an iron hook, still life, nobody, plain black background",
       "style": "dark gothic oil painting, folk horror, dramatic rim lighting, deep shadows, muted earthy colors, painterly, game item icon",
-      "negative_extra": "candle, candles, fire, flame, table, scenery"
+      "negative_extra": "candle, candles, fire, flame, table, scenery, person, man, woman, face, head, body, mannequin"
     },
     {
       "id": "item_coraza_de_carreta",
@@ -3907,9 +3907,9 @@
         "contrast": 1.15
       },
       "seed": 6851,
-      "subject": "chainmail shirt made of iron gate chains, isolated object, close-up, plain black background",
+      "subject": "chainmail shirt made of iron gate chains, empty, hanging on an iron hook, still life, nobody, plain black background",
       "style": "dark gothic oil painting, folk horror, dramatic rim lighting, deep shadows, muted earthy colors, painterly, game item icon",
-      "negative_extra": "candle, candles, fire, flame, table, scenery"
+      "negative_extra": "candle, candles, fire, flame, table, scenery, person, man, woman, face, head, body, mannequin"
     },
     {
       "id": "item_casulla_de_la_basilica",
@@ -3927,9 +3927,9 @@
         "contrast": 1.15
       },
       "seed": 6852,
-      "subject": "embroidered gold and white priest chasuble, isolated object, close-up, plain black background",
+      "subject": "embroidered gold and white priest chasuble, empty, hanging on an iron hook, still life, nobody, plain black background",
       "style": "dark gothic oil painting, folk horror, dramatic rim lighting, deep shadows, muted earthy colors, painterly, game item icon",
-      "negative_extra": "candle, candles, fire, flame, table, scenery"
+      "negative_extra": "candle, candles, fire, flame, table, scenery, person, man, woman, face, head, body, mannequin"
     },
     {
       "id": "town_terminal",
@@ -5828,7 +5828,7 @@
         640,
         360
       ],
-      "seed": 7420,
+      "seed": 7421,
       "subject": "a colossal iron gate closing in an underground chamber, a toothed iron key in its lock, five old notebooks on the stone floor, soft light through dust",
       "style": "dark gothic oil painting, folk horror, soft moonlight, deep shadows, rich warm colors, painterly, game art",
       "negative_extra": "monochrome, sepia, grayscale, candle, candles, text, signature, person"

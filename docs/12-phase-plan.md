@@ -1268,3 +1268,8 @@ Broken down 2026-12-19 (same mandate). Doc 06 §5: a stable day-1 patch, a hotfi
 ### P8-07 · S · Day-1 readiness (owner)
 - Status: `todo` · Depends: all P8
 - Done when: [ ] the owner runs the release checklist in doc 14 on a release candidate build
+
+### P8-08 · S · Armor icons show the garment
+- Status: `in-progress (Claude Code, betomm/blissful-dijkstra-f06pdx, 2026-12-20)` · Depends: — · Spec: `.cursor/rules/stable-diffusion-assets.mdc`
+- Found by P8-04: 37 of 40 armor icons in `assets/items` show a person wearing the garment instead of the garment itself, so they read badly on the hero sheet and in the Taller. Their manifest subjects now ask for the empty garment hanging on an iron hook (still life), with person/face/body in the negative; regenerated on CPU with the same seeds. The three that already showed the object (delantal de herrería, coraza de comal, coraza de carreta) are kept.
+- Done when: [ ] every armor icon shows the object; [ ] metadata; [ ] validator clean
