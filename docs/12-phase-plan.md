@@ -1087,7 +1087,7 @@ Every region task includes: the generator and pools; 8–10 enemies following do
   - Queued after it: Pistero / Pistera / Cazadora / Cazador sprite redo (bike cropped out of the reference with `ref_crop`), then their face pass.
 
 ### P6-30 · M · Events to 120+
-- Status: `done` (owner 2026-12-17: "events look good"; a 4-seed retry of the *Callan las campanas* and *El yunque frío* pictures is queued) · Depends: P6-10–P6-13 · Spec: `07`, `05` §5
+- Status: `done` (owner 2026-12-17: "events look good"; the *Callan las campanas* (7063) and *El yunque frío* (7065) retries are installed) · Depends: P6-10–P6-13 · Spec: `07`, `05` §5
 - Dungeon events (curios + traps) total ≥ 120 across all regions, plus one new hacienda (town) event type per boss defeat. The validator counts events per region.
 - Done when: [x] ≥ 120 dungeon events (121 already: 87 curios + 34 traps, every one in a region pool); [x] boss-unlocked town events (5, `requires.cleared`); [x] validator counts (≥ 120 total, ≥ 25 per region pool, none unpooled, one boss event per region, `requires` keys); [x] event pictures (CPU: the 5 new town events)
 - Result: doc 02 §12.2, doc 07 §5.2. Curios and traps still have no pictures; only town events show one. Adding 121 pictures would be its own art task.
@@ -1105,7 +1105,7 @@ Every region task includes: the generator and pools; 8–10 enemies following do
 - Result: doc 05 §5 "Built (P6-41)". The components come from region bosses (not random drops), on Veterano or harder, so the final arc needs harder runs.
 
 ### P6-42 · L · Final arc
-- Status: `review` (Claude Code, `betomm/blissful-dijkstra-f06pdx`, 2026-12-17; the art is queued in the art chain, handoff 76) · Depends: P6-41 · Spec: `05` §3.3
+- Status: `review` (Claude Code, `betomm/blissful-dijkstra-f06pdx`, 2026-12-17; art installed 2026-12-20: the six enemy portraits, the Portón backgrounds and the three ending pictures, picked by the orchestrator; the owner looks at them in a playthrough) · Depends: P6-41 · Spec: `05` §3.3
 - *Los Tres Notarios del Pacto* (multi-phase council fight), *Corazón del Portón* (arena-transforming objective boss), *Pacto del Abuelo* (final confrontation with a branching finale), and an ending screen.
 - Built:
   - **The region.** *El Portón del Pacto* (`data/regions/porton.json`, `final: true` in `regions.json`) opens with the Llave (`unlock.story: final_arc_open`) and closes once the campaign is won (`closed_by: campaign_won`). Its boss room holds the next act not yet beaten (`story.json finale.acts`, `StoryScript.region_for_act`); a run that beats an act sets `porton_<act>`, and the last act sets `finale_pending`.
