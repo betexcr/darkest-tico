@@ -17,7 +17,7 @@ There are two version numbers. They are independent.
 
 | | Game version | Save version |
 |---|---|---|
-| Where | `application/config/version` in `project.godot` | `const SAVE_VERSION` in `scripts/autoload/game_state.gd` |
+| Where | `application/config/version` in `project.godot` | `const SAVE_VERSION` in `scripts/state/campaign_save.gd` |
 | Format | Semver `MAJOR.MINOR.PATCH[-pre]`, e.g. `0.7.0-beta`, `1.0.0-rc.1`, `1.0.0` | A plain integer, e.g. `22` |
 | Who sees it | Players: the title screen corner (P7-01), the changelog, the store page, bug reports | Nobody in the UI; it is written into `save.json` |
 | Changes when | A build is released | The save's shape changes |
