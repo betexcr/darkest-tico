@@ -26,12 +26,25 @@ Units are plain dictionaries everywhere. A hero is one dictionary that lives in 
 
 | Layer (bottom first) | Holds |
 |---|---|
-| `scripts/state/state_core.gd` | The state variables and the rules on them |
+| `scripts/state/state_core.gd` | Variables more than one layer uses (colones, roster, party, inventory, catalogs, town event, story flags) and the helpers everybody calls: `add_item`, `recompute_stats`, `_instantiate_hero`, `upgrade_effect`, `active_event`, `ledger_add`, `record_region_clear` |
+| `scripts/state/hacienda_state.gd` | The town between expeditions: shops and weekly stock, skill / gear / camp ranks, recruits, the party list, EBAIS and Clínica, Iglesia/Cantina bookings, building upgrades, `end_of_expedition_week`, drawing and applying town events |
 | `scripts/state/expedition_state.gd` | One expedition: the mission variables, `start_mission` … `complete_mission`, moving, Luz, hunger, curios and event outcomes, hazards, the roaming mini-boss, `build_combat_context_for_node`, rewards |
 | `scripts/state/campaign_save.gd` | `SAVE_VERSION`, `to_save_dict`, `apply_save_data` and its migrations, `_sanitize_runtime_hero` |
 | `scripts/autoload/game_state.gd` | The autoload: boot and catalogs, hero creation and art, item cards, equipping, story and diary, hints, the dev menu |
 
 - **Calls only go down.** A layer can use anything below it and nothing above; Godot refuses to compile the other way round. If a lower layer needs a helper from above, move the helper down.
+- **Where new code goes:**
+
+| New code | Rules | State and hooks |
+|---|---|---|
+| Missions: objectives, lengths, room events, anything during a run | A pure file in `scripts/domain/` (`missions.gd`), data in `data/` | `scripts/state/expedition_state.gd` |
+| Saves: a new key, a migration, the mid-expedition save | — | `to_save_dict` / `apply_save_data` in `scripts/state/campaign_save.gd`; files, backups and slots in `SaveService` |
+| Town: buildings, shops, recruits, weekly happenings | `scripts/domain/` | `scripts/state/hacienda_state.gd` |
+| A variable or helper that two layers need | — | `scripts/state/state_core.gd` |
+| Hero or item presentation, story, hints, dev tools | `scripts/domain/` | `scripts/autoload/game_state.gd` |
+
+- **A feature with its own state and few ties to the rest** (more than about 200 lines) gets its own file: another layer in the chain, or a plain `scripts/domain/` file that receives the dictionaries it needs. Keep each layer under about 1,300 lines.
+- Telemetry, `tr()` and the validator's scans read every file in `scripts/`, so moving a function between layers needs no other change. Two exceptions: `ELEMENT_NAMES` must stay in `game_state.gd` (validator) and data-path constants are listed per file in `scripts/bootstrap/smoke_check.gd` `FILE_CONSTS`.
 
 ## 2. Save system
 
