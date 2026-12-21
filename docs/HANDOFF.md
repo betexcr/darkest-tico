@@ -17,6 +17,44 @@ Newest entry first. Every agent session ends by adding an entry here (rules: [..
 
 ---
 
+## 2026-12-21 (96) — P6-52: balance pass #1
+- **Agent / branch:** Claude Code (orchestrated subagent) / `betomm/blissful-dijkstra-f06pdx`
+- **Status after session:** P6-52 review. The rest goes to P7-07.
+- **Changed:**
+  - Region scaling and difficulties:
+    - Region scaling is 0.15 / 0.09, plus enemy stress +0.10 per region level.
+    - Aprendiz enemy stress ×0.8.
+    - Veterano ×1.2 / ×1.12 with `min_level_cap` 5.
+    - Campeón has `min_enemy_region_level` 1, and the Campanera, the Segua and the Mayordomo get Campeón tiers.
+  - Fragmentos are 0 / 2 / 3; the roaming mini-boss gives 2.
+  - A week at home heals 50% PV (`hub.idle_hp_relief_pct`).
+  - Médica Josefina's heals are raised.
+  - The provisions card warns when the kit doesn't fit in the alforja.
+  - The bot hires one healer per 4 heroes.
+  - Docs: `docs/playtests/2026-12-19-p6-52.md`, doc 04 §1.3/§3.6, CHANGELOG.
+- **Verified:**
+  - Validator 0 errors; run_tests 47/47.
+  - Soaks on seeds 1–3, same bot, before → after:
+    - overall 86% → 96%;
+    - Sótanos Aprendiz 67% → 91%;
+    - weeks to the finale 91/43/48 → 35/31/38.
+  - Campeón is 58–72% in the sim in every region.
+  - Not verified: infernal gear purchases on the final data; the soaks use only 3 seeds.
+- **Decided for the owner:**
+  - Veterano's level cap is data.
+  - The Aprendiz stress cut.
+  - The PV recovered at home.
+  - The Fragmentos numbers.
+  - The Campeón Sótanos changes.
+  - The Josefina numbers.
+  - Not keeping the harsher Veterano (×1.3 / ×1.2) or the steeper Aprendiz scaling. They made walls, and a wall is worse for the sign-off playthrough than a game a little too easy.
+- **Next step:** P7-07 works through "Left for P7-07" in the report:
+  - region-specific enemy numbers for Bosque / Pueblo Aprendiz and the Portón (the bot clears 96–100%, band 85–90);
+  - re-measure Veterano with ≥ 10 seeds;
+  - make Campeón reachable in the Pueblo and the Ruinas;
+  - class parity (Pistero high; Artesano, Cafetalera and Josefina low);
+  - decide whether the bot or the targets change for `broke` / `class_top`.
+
 ## 2026-12-20 (95) — P6-53: stability soak
 - **Agent / branch:** Claude Code (orchestrated subagent) / `betomm/blissful-dijkstra-f06pdx`
 - **Status after session:** P6-53 done.
