@@ -45,7 +45,7 @@ msgid ""
 "Rasgos: %s"
 msgstr ""
 
-#: scripts/expedition/map_view.gd:225
+#: scripts/expedition/map_view.gd:231
 #, c-format
 msgid ""
 "\n"
@@ -237,6 +237,11 @@ msgstr ""
 msgid "  ¡Era un reflejo! %s se asusta."
 msgstr ""
 
+#: scripts/domain/i18n.gd:69
+msgctxt "i18n:percent"
+msgid " %"
+msgstr ""
+
 #: scripts/combat/battle_unit.gd:360
 #, c-format
 msgid " (%d golpe)"
@@ -278,7 +283,7 @@ msgstr ""
 msgid " (cuenta cuando lleve %s)"
 msgstr ""
 
-#: scripts/expedition/map_view.gd:223
+#: scripts/expedition/map_view.gd:229
 msgid " (despejado)"
 msgstr ""
 
@@ -305,7 +310,7 @@ msgstr ""
 msgid " (mágico)"
 msgstr ""
 
-#: scripts/domain/town_events.gd:226
+#: scripts/domain/town_events.gd:238
 #, c-format
 msgid " (solo %s)"
 msgstr ""
@@ -313,6 +318,11 @@ msgstr ""
 #: scripts/hacienda/hacienda_hub.gd:729 scripts/hacienda/hacienda_hub.gd:2062
 #, c-format
 msgid " + %d Frag."
+msgstr ""
+
+#: scripts/autoload/game_state.gd:278
+#, c-format
+msgid " a %s"
 msgstr ""
 
 #: scripts/expedition/expedition_screen.gd:1483
@@ -603,6 +613,11 @@ msgstr[1] ""
 
 #: scripts/hacienda/hacienda_hub.gd:346 scripts/hacienda/hacienda_hub.gd:392
 #, c-format
+msgid "%d ₡ · %d R · %d F"
+msgstr ""
+
+#: scripts/hacienda/hacienda_hub.gd:346 scripts/hacienda/hacienda_hub.gd:392
+#, c-format
 msgid "%d ₡ · %d Reliq. · %d Frag."
 msgstr ""
 
@@ -833,7 +848,7 @@ msgstr ""
 msgid "%s carga con el chisme: +%d estrés."
 msgstr ""
 
-#: scripts/domain/town_events.gd:216
+#: scripts/domain/town_events.gd:228
 #, c-format
 msgid "%s compra %s al %d%% del precio"
 msgstr ""
@@ -1436,6 +1451,11 @@ msgstr ""
 msgid "+%d %s con %s"
 msgstr ""
 
+#: scripts/domain/skill_ranks.gd:169
+#, c-format
+msgid "+%d a %s"
+msgstr ""
+
 #: scripts/domain/building_upgrades.gd:122
 #, c-format
 msgid "+%d accesorio en el puesto"
@@ -1457,12 +1477,12 @@ msgid_plural "+%d candidatos por semana"
 msgstr[0] ""
 msgstr[1] ""
 
-#: scripts/domain/town_events.gd:206
+#: scripts/domain/town_events.gd:218
 #, c-format
 msgid "+%d candidatos de clase %s en la terminal"
 msgstr ""
 
-#: scripts/domain/town_events.gd:208
+#: scripts/domain/town_events.gd:220
 #, c-format
 msgid "+%d candidatos en la terminal"
 msgstr ""
@@ -1566,7 +1586,7 @@ msgstr[1] ""
 msgid "+%d XP de resolución"
 msgstr ""
 
-#: scripts/domain/town_events.gd:194
+#: scripts/domain/town_events.gd:206
 #, c-format
 msgid "+%d ₡ para la hacienda"
 msgstr ""
@@ -1766,7 +1786,7 @@ msgstr ""
 msgid "Accesorio"
 msgstr ""
 
-#: scripts/domain/town_events.gd:167 scripts/state/hacienda_state.gd:63
+#: scripts/domain/town_events.gd:169 scripts/state/hacienda_state.gd:63
 msgid "accesorios"
 msgstr ""
 
@@ -1841,7 +1861,7 @@ msgstr ""
 msgid "Al Borde"
 msgstr ""
 
-#: scripts/domain/town_events.gd:248
+#: scripts/domain/town_events.gd:260
 #, c-format
 msgid "Al completar la próxima expedición: %d–%d ₡ extra"
 msgstr ""
@@ -1972,7 +1992,7 @@ msgstr ""
 msgid "Armaduras"
 msgstr ""
 
-#: scripts/domain/town_events.gd:167
+#: scripts/domain/town_events.gd:169
 msgid "armaduras"
 msgstr ""
 
@@ -1985,7 +2005,7 @@ msgstr ""
 msgid "Armas"
 msgstr ""
 
-#: scripts/domain/town_events.gd:167
+#: scripts/domain/town_events.gd:169
 msgid "armas"
 msgstr ""
 
@@ -2022,7 +2042,7 @@ msgstr ""
 msgid "Arte"
 msgstr ""
 
-#: scripts/domain/town_events.gd:222
+#: scripts/domain/town_events.gd:234
 #, c-format
 msgid "Artículos que no se venden: %d"
 msgstr ""
@@ -2143,7 +2163,7 @@ msgstr ""
 msgid "Bravata"
 msgstr ""
 
-#: scripts/domain/town_events.gd:155
+#: scripts/domain/town_events.gd:157
 msgid "Buena noticia"
 msgstr ""
 
@@ -2153,6 +2173,11 @@ msgstr ""
 
 #: scripts/ui/glossary_card.gd:381
 msgid "Buscar"
+msgstr ""
+
+#: scripts/expedition/map_view.gd:160
+msgctxt "map_letter:curio"
+msgid "C"
 msgstr ""
 
 #: scripts/expedition/expedition_screen.gd:1482
@@ -2212,11 +2237,11 @@ msgstr ""
 msgid "Cantina"
 msgstr ""
 
-#: scripts/domain/town_events.gd:169
+#: scripts/domain/town_events.gd:171
 msgid "Cantina del Centro"
 msgstr ""
 
-#: scripts/domain/town_events.gd:171
+#: scripts/domain/town_events.gd:173
 msgid "Casa Comunal"
 msgstr ""
 
@@ -2262,7 +2287,7 @@ msgstr ""
 msgid "cerrado"
 msgstr ""
 
-#: scripts/domain/town_events.gd:218
+#: scripts/domain/town_events.gd:230
 #, c-format
 msgid "Cerrado: %s"
 msgstr ""
@@ -2317,7 +2342,7 @@ msgstr ""
 msgid "Clic para ver su ficha completa."
 msgstr ""
 
-#: scripts/domain/town_events.gd:171
+#: scripts/domain/town_events.gd:173
 msgid "Clínica de Espantos"
 msgstr ""
 
@@ -2447,7 +2472,7 @@ msgstr ""
 msgid "Consumible"
 msgstr ""
 
-#: scripts/domain/town_events.gd:167 scripts/state/hacienda_state.gd:63
+#: scripts/domain/town_events.gd:169 scripts/state/hacienda_state.gd:63
 msgid "consumibles"
 msgstr ""
 
@@ -2795,7 +2820,7 @@ msgstr ""
 msgid "débil a"
 msgstr ""
 
-#: scripts/domain/town_events.gd:169
+#: scripts/domain/town_events.gd:171
 msgid "EBAIS"
 msgstr ""
 
@@ -2892,7 +2917,7 @@ msgstr ""
 msgid "El reporte es un .zip con la partida, el registro del juego y la versión. No se envía nada solo: usted decide si lo adjunta en la página de reportes."
 msgstr ""
 
-#: scripts/domain/town_events.gd:178 scripts/state/hacienda_state.gd:61
+#: scripts/domain/town_events.gd:180 scripts/state/hacienda_state.gd:61
 msgid "El taller"
 msgstr ""
 
@@ -3041,7 +3066,7 @@ msgstr ""
 msgid "En la Clínica le quitan a %s lo de %s (-%d ₡). Se queda la semana en la Clínica."
 msgstr ""
 
-#: scripts/domain/town_events.gd:252
+#: scripts/domain/town_events.gd:264
 #, c-format
 msgid "En la terminal: un héroe de Resolución %d por %d ₡"
 msgstr ""
@@ -3137,7 +3162,7 @@ msgstr ""
 msgid "Esc "
 msgstr ""
 
-#: scripts/domain/town_events.gd:254
+#: scripts/domain/town_events.gd:266
 msgid "Escoja a un caído para que vuelva"
 msgstr ""
 
@@ -3285,6 +3310,11 @@ msgstr ""
 msgid "Explorar todo (%d ₡)"
 msgstr ""
 
+#: scripts/expedition/map_view.gd:161
+msgctxt "map_letter:camp"
+msgid "F"
+msgstr ""
+
 #: scripts/ui/glossary_card.gd:400
 msgid "F1 abre y cierra"
 msgstr ""
@@ -3328,15 +3358,15 @@ msgstr ""
 msgid "Fecha: %s"
 msgstr ""
 
-#: scripts/domain/town_events.gd:176
+#: scripts/domain/town_events.gd:178
 msgid "Feria Nocturna"
 msgstr ""
 
-#: scripts/domain/town_events.gd:171
+#: scripts/domain/town_events.gd:173
 msgid "Feria Nocturna (comprar)"
 msgstr ""
 
-#: scripts/domain/town_events.gd:171
+#: scripts/domain/town_events.gd:173
 msgid "Feria Nocturna (vender)"
 msgstr ""
 
@@ -3474,12 +3504,12 @@ msgstr ""
 msgid "grande: ocupa dos posiciones"
 msgstr ""
 
-#: scripts/domain/hub_activities.gd:119 scripts/domain/town_events.gd:183 scripts/hacienda/hacienda_hub.gd:551 scripts/hacienda/hacienda_hub.gd:934
+#: scripts/domain/hub_activities.gd:119 scripts/domain/town_events.gd:195 scripts/hacienda/hacienda_hub.gd:551 scripts/hacienda/hacienda_hub.gd:934
 #: scripts/hacienda/hacienda_hub.gd:1105 scripts/hacienda/hacienda_hub.gd:1240 scripts/ui/item_tooltip.gd:104 scripts/ui/shop_slot.gd:35
 msgid "gratis"
 msgstr ""
 
-#: scripts/domain/town_events.gd:171
+#: scripts/domain/town_events.gd:173
 msgid "Guardabosques"
 msgstr ""
 
@@ -3564,12 +3594,12 @@ msgstr ""
 msgid "Héroes en la hacienda: %d"
 msgstr ""
 
-#: scripts/domain/town_events.gd:204
+#: scripts/domain/town_events.gd:216
 #, c-format
 msgid "Héroes que se quedaron, clase %s: +1 de resolución"
 msgstr ""
 
-#: scripts/domain/town_events.gd:198
+#: scripts/domain/town_events.gd:210
 #, c-format
 msgid "Héroes que se quedaron: %+d estrés"
 msgstr ""
@@ -3579,7 +3609,7 @@ msgstr ""
 msgid "Héroes que se quedaron: %+d estrés."
 msgstr ""
 
-#: scripts/domain/town_events.gd:200
+#: scripts/domain/town_events.gd:212
 msgid "Héroes que se quedaron: salen del quebranto"
 msgstr ""
 
@@ -3604,7 +3634,7 @@ msgstr ""
 msgid "Idioma: %s"
 msgstr ""
 
-#: scripts/domain/quirks.gd:212 scripts/domain/town_events.gd:169
+#: scripts/domain/quirks.gd:212 scripts/domain/town_events.gd:171
 msgid "Iglesia Vieja"
 msgstr ""
 
@@ -3652,6 +3682,11 @@ msgstr ""
 
 #: scripts/domain/stress_system.gd:81
 msgid "Ira ciega"
+msgstr ""
+
+#: scripts/expedition/map_view.gd:162
+msgctxt "map_letter:boss"
+msgid "J"
 msgstr ""
 
 #: scripts/expedition/expedition_screen.gd:733
@@ -3767,7 +3802,7 @@ msgstr ""
 msgid "La expedición"
 msgstr ""
 
-#: scripts/domain/town_events.gd:178 scripts/state/hacienda_state.gd:61
+#: scripts/domain/town_events.gd:180 scripts/state/hacienda_state.gd:61
 msgid "La Feria Nocturna"
 msgstr ""
 
@@ -3815,7 +3850,7 @@ msgstr ""
 msgid "La historia termina aquí."
 msgstr ""
 
-#: scripts/domain/town_events.gd:224
+#: scripts/domain/town_events.gd:236
 #, c-format
 msgid "La Iglesia Vieja alivia %+d%% de estrés"
 msgstr ""
@@ -3879,7 +3914,7 @@ msgstr ""
 msgid "La pelea se está alargando: la cuadrilla empieza a desesperarse."
 msgstr ""
 
-#: scripts/domain/town_events.gd:178 scripts/state/hacienda_state.gd:61
+#: scripts/domain/town_events.gd:180 scripts/state/hacienda_state.gd:61
 msgid "La pulpería"
 msgstr ""
 
@@ -3994,7 +4029,7 @@ msgstr[1] ""
 msgid "Lo revuelve a otra posición"
 msgstr ""
 
-#: scripts/domain/town_events.gd:256
+#: scripts/domain/town_events.gd:268
 msgid "Lo robado aparece al completar la próxima expedición"
 msgstr ""
 
@@ -4065,7 +4100,7 @@ msgstr ""
 msgid "Luz 100"
 msgstr ""
 
-#: scripts/domain/town_events.gd:157
+#: scripts/domain/town_events.gd:159
 msgid "Mala noticia"
 msgstr ""
 
@@ -4267,7 +4302,7 @@ msgstr ""
 msgid "Ningún artículo encontrado."
 msgstr ""
 
-#: scripts/domain/town_events.gd:242
+#: scripts/domain/town_events.gd:254
 msgid "Ningún héroe rechaza una expedición por su resolución"
 msgstr ""
 
@@ -4478,7 +4513,7 @@ msgstr ""
 msgid "Objetivo: %s"
 msgstr ""
 
-#: scripts/domain/town_events.gd:258
+#: scripts/domain/town_events.gd:270
 #, c-format
 msgid "Oferta: %s (%d ₡)"
 msgstr ""
@@ -4489,6 +4524,11 @@ msgstr ""
 
 #: scripts/hacienda/hacienda_hub.gd:1023
 msgid "Otras habilidades del oficio — lleva 4; cambiarlas es gratis en el pueblo"
+msgstr ""
+
+#: scripts/expedition/map_view.gd:158
+msgctxt "map_letter:combat"
+msgid "P"
 msgstr ""
 
 #: scripts/ui/glossary_card.gd:281
@@ -4674,7 +4714,7 @@ msgstr ""
 msgid "Precisión +%d"
 msgstr ""
 
-#: scripts/domain/town_events.gd:214
+#: scripts/domain/town_events.gd:226
 #, c-format
 msgid "Primer %s de la semana: %s"
 msgstr ""
@@ -4724,47 +4764,47 @@ msgstr ""
 msgid "Provisiones recomendadas para esta expedición:"
 msgstr ""
 
-#: scripts/domain/town_events.gd:230
+#: scripts/domain/town_events.gd:242
 #, c-format
 msgid "Próxima expedición%s: %+d%% de daño"
 msgstr ""
 
-#: scripts/domain/town_events.gd:228
+#: scripts/domain/town_events.gd:240
 #, c-format
 msgid "Próxima expedición%s: %+d%% XP de resolución"
 msgstr ""
 
-#: scripts/domain/town_events.gd:232
+#: scripts/domain/town_events.gd:244
 #, c-format
 msgid "Próxima expedición: %+d%% de probabilidad de Virtud"
 msgstr ""
 
-#: scripts/domain/town_events.gd:240
+#: scripts/domain/town_events.gd:252
 #, c-format
 msgid "Próxima expedición: +%d leña"
 msgstr ""
 
-#: scripts/domain/town_events.gd:238
+#: scripts/domain/town_events.gd:250
 #, c-format
 msgid "Próxima expedición: artículos encontrados %+d%%"
 msgstr ""
 
-#: scripts/domain/town_events.gd:236
+#: scripts/domain/town_events.gd:248
 #, c-format
 msgid "Próxima expedición: colones encontrados %+d%%"
 msgstr ""
 
-#: scripts/domain/town_events.gd:245
+#: scripts/domain/town_events.gd:257
 #, c-format
 msgid "Próxima expedición: enemigos x%.2f PV y x%.2f daño; paga x%.1f y XP x%.1f"
 msgstr ""
 
-#: scripts/domain/town_events.gd:234
+#: scripts/domain/town_events.gd:246
 #, c-format
 msgid "Próxima expedición: la Luz baja %+d%%"
 msgstr ""
 
-#: scripts/domain/town_events.gd:250
+#: scripts/domain/town_events.gd:262
 #, c-format
 msgid "Próxima expedición: los quebrantados empiezan con +%d estrés"
 msgstr ""
@@ -4774,15 +4814,15 @@ msgstr ""
 msgid "Puede pasar (%d%%)"
 msgstr ""
 
-#: scripts/domain/town_events.gd:176 scripts/domain/town_events.gd:176
+#: scripts/domain/town_events.gd:178 scripts/domain/town_events.gd:178
 msgid "Pulpería"
 msgstr ""
 
-#: scripts/domain/town_events.gd:170
+#: scripts/domain/town_events.gd:172
 msgid "Pulpería (comprar)"
 msgstr ""
 
-#: scripts/domain/town_events.gd:170
+#: scripts/domain/town_events.gd:172
 msgid "Pulpería (vender)"
 msgstr ""
 
@@ -4995,7 +5035,7 @@ msgstr ""
 msgid "Regalo: %s (en la alforja)."
 msgstr ""
 
-#: scripts/domain/town_events.gd:196
+#: scripts/domain/town_events.gd:208
 #, c-format
 msgid "Regalo: una pieza de %s"
 msgstr ""
@@ -5047,7 +5087,7 @@ msgstr ""
 msgid "Relámpago (×3)"
 msgstr ""
 
-#: scripts/domain/town_events.gd:167
+#: scripts/domain/town_events.gd:169
 msgid "remedios y vendas"
 msgstr ""
 
@@ -5516,7 +5556,7 @@ msgstr ""
 msgid "Subir de rango (más adelante)"
 msgstr ""
 
-#: scripts/domain/town_events.gd:158
+#: scripts/domain/town_events.gd:160
 msgid "Suceso"
 msgstr ""
 
@@ -5525,15 +5565,20 @@ msgstr ""
 msgid "Suma %d de estrés"
 msgstr ""
 
-#: scripts/domain/town_events.gd:176 scripts/domain/town_events.gd:176
+#: scripts/expedition/map_view.gd:159
+msgctxt "map_letter:trap"
+msgid "T"
+msgstr ""
+
+#: scripts/domain/town_events.gd:178 scripts/domain/town_events.gd:178
 msgid "Taller"
 msgstr ""
 
-#: scripts/domain/town_events.gd:170
+#: scripts/domain/town_events.gd:172
 msgid "Taller (comprar)"
 msgstr ""
 
-#: scripts/domain/town_events.gd:171
+#: scripts/domain/town_events.gd:173
 msgid "Taller (vender)"
 msgstr ""
 
@@ -5562,7 +5607,7 @@ msgstr ""
 msgid "Temporada: %s"
 msgstr ""
 
-#: scripts/domain/town_events.gd:169
+#: scripts/domain/town_events.gd:171
 msgid "Terminal de Buses"
 msgstr ""
 
@@ -5619,7 +5664,7 @@ msgstr ""
 msgid "todos los enemigos a su alcance"
 msgstr ""
 
-#: scripts/domain/town_events.gd:202
+#: scripts/domain/town_events.gd:214
 msgid "Todos los héroes salen del quebranto"
 msgstr ""
 
@@ -5674,7 +5719,7 @@ msgstr ""
 msgid "un héroe"
 msgstr ""
 
-#: scripts/domain/town_events.gd:210
+#: scripts/domain/town_events.gd:222
 msgid "Un héroe se une gratis a la hacienda"
 msgstr ""
 
@@ -15522,6 +15567,41 @@ msgstr ""
 #: data/modifiers.json
 msgctxt "data:modifiers:modifiers.mes_de_los_difuntos:desc"
 msgid "Noviembre: el cementerio se llena de flores y de velas, y los espantos andan más tercos que nunca. Las ánimas cansan a cualquiera, pero en cada rincón aparece algo que el abuelo dejó guardado."
+msgstr ""
+
+#: data/progression.json
+msgctxt "data:progression:resolve:level_names.0"
+msgid "Novato"
+msgstr ""
+
+#: data/progression.json
+msgctxt "data:progression:resolve:level_names.1"
+msgid "Aprendiz"
+msgstr ""
+
+#: data/progression.json
+msgctxt "data:progression:resolve:level_names.2"
+msgid "Baquiano"
+msgstr ""
+
+#: data/progression.json
+msgctxt "data:progression:resolve:level_names.3"
+msgid "Veterano"
+msgstr ""
+
+#: data/progression.json
+msgctxt "data:progression:resolve:level_names.4"
+msgid "Maestro"
+msgstr ""
+
+#: data/progression.json
+msgctxt "data:progression:resolve:level_names.5"
+msgid "Campeón"
+msgstr ""
+
+#: data/progression.json
+msgctxt "data:progression:resolve:level_names.6"
+msgid "Leyenda"
 msgstr ""
 
 #: data/progression.json
