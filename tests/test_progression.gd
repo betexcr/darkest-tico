@@ -207,11 +207,19 @@ func _run() -> void:
 	var ruinas_v: Dictionary = rs.expedition("veterano", 3)
 	_check(int(ruinas_v["min_level"]) == 5 and int(ruinas_v["level"]) == 6, "P6-52: Veterano in a level-3 region asks for level 5 (min_level_cap), shown as level 6")
 	_check(int(rs.expedition("veterano", 2)["min_level"]) == 5 and int(rs.expedition("veterano", 1)["min_level"]) == 4, "the cap leaves lower regions alone")
-	var a_rs: Dictionary = rs.difficulty("aprendiz").get("region_scaling", {})
-	var a3: float = float(rs.expedition("aprendiz", 3)["enemy_hp"]) / float(base_a["enemy_hp"])
+	# A difficulty's own region_scaling replaces the shared keys (none in the data after P6-52:
+	# the test puts one in the cached Aprendiz entry and takes it out again).
+	var a_diff: Dictionary = rs.difficulty("aprendiz")
+	var had_rs: bool = a_diff.has("region_scaling")
+	var old_rs = a_diff.get("region_scaling", null)
+	a_diff["region_scaling"] = {"enemy_hp": 0.5}
+	var a3: float = float(rs.expedition("aprendiz", 3)["enemy_hp"]) / float(a_diff["enemy_hp"])
 	var v3: float = float(rs.expedition("veterano", 3)["enemy_hp"]) / float(base_v["enemy_hp"])
-	_check(a_rs.has("enemy_hp") and is_equal_approx(a3, 1.0 + 3.0 * float(a_rs["enemy_hp"])) and a3 > v3,
-		"P6-52: Aprendiz's own region_scaling replaces the shared one (Veterano keeps the shared)")
+	_check(is_equal_approx(a3, 2.5) and a3 > v3, "P6-52: a difficulty's own region_scaling replaces the shared one (Veterano keeps the shared)")
+	if had_rs:
+		a_diff["region_scaling"] = old_rs
+	else:
+		a_diff.erase("region_scaling")
 	var floor_rl: int = int(rs.difficulty("campeon").get("min_enemy_region_level", 0))
 	_check(floor_rl >= 1 and is_equal_approx(float(base_c["enemy_hp"]), float(rs.expedition("campeon", floor_rl)["enemy_hp"]))
 		and int(base_c["level"]) == 5 and is_equal_approx(float(base_c["reward"]), float(rs.difficulty("campeon")["reward"])),

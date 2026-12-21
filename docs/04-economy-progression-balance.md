@@ -65,7 +65,7 @@ Primary sources:
 - Regional apex bosses
 - Portal event chains
 
-Built (P6-05, 2026-11-29): a hacienda counter beside the colones and Reliquias (save v21). Sources: the region boss (the objective) gives 0 / 1 / 2 on Aprendiz / Veterano / Campeón (`progression.json difficulties[].fragmentos`), the roaming mini-boss 1 (`balance.json fragmentos.roaming_kill`), curios may give them (outcome `fragmentos`). Sinks: the Taller's rank 5 (2, `taller.top_rank_fragmentos`, instead of the Reliquia that stood in) and Maestría de Oficio's last level (rank cap 5, 1 on top of its Reliquias and colones; an upgrade level may list `fragmentos`). P6-50 adds two more sinks. The last level of seven tracks costs Fragmentos too (doc 02 §11). Late gear is 11 infernal pieces sold at the Taller and the Feria once *Fragua Infernal* / *Puesto de Medianoche* are bought (2 F a level). Each piece costs 1–2 F plus 1400–3000 ₡. The Ruinas Volcánicas (P6-13) and portal events add more.
+Built (P6-05, 2026-11-29): a hacienda counter beside the colones and Reliquias (save v21). Sources: the region boss (the objective) gives 0 / 1 / 2 on Aprendiz / Veterano / Campeón (`progression.json difficulties[].fragmentos`), the roaming mini-boss 1 (`balance.json fragmentos.roaming_kill`), curios may give them (outcome `fragmentos`). Sinks: the Taller's rank 5 (2, `taller.top_rank_fragmentos`, instead of the Reliquia that stood in) and Maestría de Oficio's last level (rank cap 5, 1 on top of its Reliquias and colones; an upgrade level may list `fragmentos`). P6-50 adds two more sinks. The last level of seven tracks costs Fragmentos too (doc 02 §11). Late gear is 11 infernal pieces sold at the Taller and the Feria once *Fragua Infernal* / *Puesto de Medianoche* are bought (2 F a level). Each piece costs 1–2 F plus 1400–3000 ₡. The Ruinas Volcánicas (P6-13) and portal events add more. P6-52 (2026-12-19) raised the sources because the P6-51 campaigns never bought infernal gear: the region boss now gives 0 / 2 / 3 on Aprendiz / Veterano / Campeón and the roaming mini-boss 2 (Aprendiz stays at 0, so the early game is unchanged).
 
 ## 2) Expedition Reward Bands
 
@@ -139,6 +139,12 @@ Built (P3-05d, 2026-11-21) at 600 / 1,300 / 2,200 / 3,500 ₡ and 1 Reliquia del
 ## 3.6 Measured (P5-02, 2026-11-17)
 
 The first balance pass against these targets is in doc 09 §6: 71% success, ~1 Quebranto/Virtud per mission, weekly money in ≈ out, deaths 0.52 per mission (above target; P2-11).
+
+Balance pass #1 (P6-52, 2026-12-19, [docs/playtests/2026-12-19-p6-52.md](playtests/2026-12-19-p6-52.md)) after the full campaign existed:
+- Region scaling (`progression.json region_scaling`): enemy PV +15%, damage +9% and enemy stress +10% per region level (was +11% / +6% / none), so Bosque, Pueblo Fantasma, Ruinas and the Portón stop being easier than the Sótanos for a party at their level. Aprendiz enemy stress ×0.8 (was 0.95) for fresh recruits in the Sótanos. A difficulty may carry its own `region_scaling` (none set: a steeper Aprendiz, 0.2 / 0.13 / 0.12, made the bot clear 64% and miss the finale in one campaign of three; left for P7-07).
+- Veterano enemies ×1.2 PV / ×1.12 damage (was 1.1 / 1.06; ×1.3 / ×1.2 was tried and the bot cleared 3 of 19 Veterano runs); `min_level_cap` 5, so Veterano in the Ruinas asks for level 5 (owner 2026-12-19). Campeón enemies scale as region level 1 at least (`min_enemy_region_level`), so Campeón in the Sótanos is not a walk.
+- Campeón bosses: the Campanera and the Segua summon on Campeón, the Mayordomo gets +25 protection and a second phase.
+- A week at home (a hero not sent out) brings back half the PV as well as the stress (`balance.json hub.idle_hp_relief_pct` 50): a broke hacienda that can't pay the EBAIS no longer sends heroes out at 1 PV and spirals.
 
 ## 4) Attrition and Recovery Targets
 

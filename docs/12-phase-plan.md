@@ -1136,9 +1136,10 @@ Every region task includes: the generator and pools; 8–10 enemies following do
 - Done when: [x] bot plays a full campaign to the finale; [x] crash telemetry; [x] doc 09/10 updated
 
 ### P6-52 · L · Balance pass #1
-- Status: `in-progress (Claude Code, betomm/blissful-dijkstra-f06pdx, 2026-12-19)` · Depends: P6-51 · Spec: `04`, `06` §3
+- Status: `review` (2026-12-21: Campeón in band and the Sótanos fixed; Aprendiz outside the Sótanos and Veterano still need P7-07, see the report) · Depends: P6-51 · Spec: `04`, `06` §3
 - Economy, stress, attrition and class viability across 16 classes; every region and tier inside its band; reports in `docs/playtests/`.
-- Done when: [ ] every region/tier in band; [ ] no class far behind (sim); [ ] economy solvent; [ ] reports
+- Done when: [ ] every region/tier in band (Campeón yes, sim 58–72%; Sótanos Aprendiz 91%; Aprendiz elsewhere 96–100% and Veterano 64–100% for the bot → P7-07); [ ] no class far behind (sim: Médica Josefina buffed, still weakest sole healer in Campeón; Pistero high, Artesano / Cafetalera low → P7-07); [x] economy solvent (bank slope +274 ₡/week, no spiral, infernal gear bought); [x] reports (`docs/playtests/2026-12-19-p6-52.md`)
+- Built: `progression.json` region scaling 0.15 / 0.09 / enemy stress 0.10, Aprendiz enemy stress 0.8, Veterano ×1.2 / ×1.12 with `min_level_cap` 5, Campeón `min_enemy_region_level` 1, per-difficulty `region_scaling` (engine only), Fragmentos 0 / 2 / 3 and roaming 2; `hub.idle_hp_relief_pct` 50; Campeón boss tiers (Campanera, Segua, Mayordomo); Médica Josefina heals; the alforja line on the provisions card; the bot hires a healer per 4 heroes.
 
 ### P6-53 · S · Stability
 - Status: `done` (Claude Code, `betomm/blissful-dijkstra-f06pdx`, 2026-12-20) · Depends: P6-51
