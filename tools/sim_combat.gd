@@ -33,6 +33,8 @@ extends SceneTree
 ##   --ranks R           every skill at Casa Comunal rank R (default 1)
 ##   --gear              every hero wears the dearest weapon and armor the Taller sells (not
 ##                       infernal, no element)
+##   --wear id=a+b       the hero with that id wears those accessories (repeatable; "all=a+b" for the
+##                       whole party; P9-50/51: trinket sets and cursed trinkets)
 ##   --no-retreat        the smart policy fights to the end (it retreats by default, P5-05)
 ##   --bring a,b,...     skill ids (P3-17): each hero learns and brings the listed skills of its
 ##                       own class, filling its loadout from the last slot (the basic stays)
@@ -63,7 +65,7 @@ var _light0: int = 0
 var _rng := RandomNumberGenerator.new()
 var _opts := {"runs": 10000, "node": "all", "policy": "smart", "seed": 1, "chain": 0,
 	"region": "res://data/regions/sotanos.json", "difficulty": "aprendiz", "light": -1, "set": [], "log": false, "log-long": 0, "party": [],
-	"level": 0, "ranks": 1, "gear": false, "no-retreat": false, "bring": [], "act": 1}
+	"level": 0, "ranks": 1, "gear": false, "no-retreat": false, "bring": [], "act": 1, "wear": []}
 var _log_on: bool = false
 ## --log-long: the current fight's log, printed once if the fight runs long.
 var _buffer: PackedStringArray = PackedStringArray()
@@ -168,6 +170,14 @@ func _run() -> void:
 						best = str(id)
 				if best != "" and _gs.add_item(best, 1) > 0:
 					_gs.equip(h, best, slot)
+		for w in _opts["wear"]:
+			var kv: PackedStringArray = str(w).split("=", true, 1)
+			if kv.size() == 2 and (kv[0] == "all" or kv[0] == str(h.get("hero_id", ""))):
+				for iid in kv[1].split("+", false):
+					if _gs.add_item(iid, 1) <= 0 or _gs.equip(h, iid) != "":
+						push_error("sim_combat: --wear can't put '%s' on %s" % [iid, h.get("hero_id", "?")])
+						quit(1)
+						return
 		_gs.recompute_stats(h)
 		h["hp"] = int(h["hp_max"])
 	_gs.selected_difficulty_id = str(_opts["difficulty"])
@@ -207,7 +217,7 @@ func _run() -> void:
 		(", overrides " + ", ".join(PackedStringArray(_opts["set"]))) if not _opts["set"].is_empty() else ""])
 	print("Party (formation order): %s. Level %d, skill rank %d%s. Difficulty: %s. Luz %d (%s).\n" % [
 		", ".join(PackedStringArray(_template.map(func(h): return str(h.get("class_name", "?"))))),
-		int(_opts["level"]), int(_opts["ranks"]), ", best weapon and armor" if bool(_opts["gear"]) else "", _gs.selected_difficulty_id,
+		int(_opts["level"]), int(_opts["ranks"]), (", best weapon and armor" if bool(_opts["gear"]) else "") + "".join(PackedStringArray(_opts["wear"].map(func(x): return "; wears " + str(x)))), _gs.selected_difficulty_id,
 		_light0, load("res://scripts/domain/light_system.gd").tier_name(_light0)])
 	var t0: int = Time.get_ticks_msec()
 	if chain > 0:
@@ -304,8 +314,8 @@ func _parse_args() -> void:
 			"--node", "--policy", "--region", "--difficulty":
 				_opts[flag.trim_prefix("--")] = val
 				k += 1
-			"--set":
-				_opts["set"].append(val)
+			"--set", "--wear":
+				_opts[flag.trim_prefix("--")].append(val)
 				k += 1
 			"--log":
 				_opts["log"] = true

@@ -230,4 +230,18 @@ Two data-only levers for the post-launch cadence (doc 06 §5). Both are in place
   - *Temporada de lluvias*: Luz drain +20%, drops +15% (more risk, more loot).
   - *Feria de la calle*: Feria Nocturna −20%, town-event gold +50% (a faucet week).
   - *Mes de los difuntos*: espantos +15% PV, +1 Reliquia per grant, +10% stress (a Reliquias week with a price).
-- **Trinket sets**, `data/item_sets.json` + `set` on accessories in `data/items.json`, rules in `scripts/domain/item_sets.gd`. Two different pieces worn by one hero add the set bonus on top of each piece's own. A set adds a reason to buy a second accessory at the Feria instead of the strongest single one, so its bonus should stay around one ordinary accessory's worth. The shipped set, *Atuendo de sabanero* (Faja de sabanero + Pañuelo rojo de sabanero, 950 ₡ together), adds +1 Velocidad, +2 Precisión and +10% Resist. Atarantado; it is live in the base game.
+- **Trinket sets**, `data/item_sets.json` + `set` on accessories in `data/items.json`, rules in `scripts/domain/item_sets.gd`. Two different pieces worn by one hero add the set bonus on top of each piece's own. A set adds a reason to buy a second accessory at the Feria instead of the strongest single one, so its bonus should stay around one ordinary accessory's worth. The first set, *Atuendo de sabanero* (Faja de sabanero + Pañuelo rojo de sabanero, 950 ₡ together), adds +1 Velocidad, +2 Precisión and +10% Resist. Atarantado; it is live in the base game.
+  - **Eight sets (P9-50, 2026-12-21)**, each two ordinary Feria accessories aimed at a role. A full set takes both accessory slots, so it has to be worth it for that role without beating the best two singles for everyone (sim: `docs/playtests/2026-12-21-p9-items.md`).
+
+    | Set | Pieces | Bonus | For |
+    |---|---|---|---|
+    | Atuendo de sabanero | Faja de sabanero + Pañuelo rojo de sabanero | +1 Velocidad, +2 Precisión, +10% Resist. Atarantado | fast front hero |
+    | Contra el mal de ojo | Pulsera de azabache + Ojo de venado | +2 Esquiva, +5% Resist. estrés, +10% Resist. Susto | anyone facing curses and debuffs |
+    | La herencia de la abuela | Pañuelo de la abuela + Anillo de la abuela | +3 PV, +5% Resist. Golpe de gracia | survival |
+    | Promesa de romero | Medalla de la romería + *Tenis de romero* | +10% Resist. estrés, +2 PV | healers and support on long routes |
+    | Lagartero del Tárcoles | Collar de dientes de lagarto + *Foco de carburo* | +2 Crítico, +1 Precisión | damage dealers |
+    | Domingo de estadio | Gorra de la Sele + *Radio de transistores* | +1 Velocidad, +1 Daño | openers |
+    | Cogida de café | Chonete + *Canasto de coger café* | +3 PV, +3% Protección | front line |
+    | Turno de la noche | Silbato de guachimán + *Llavero de guachimán* | +4% Protección, +5% Resist. estrés, +10% Resist. Atarantado | tank |
+
+    The five pieces in italics are new (450–550 ₡). The sets measured within a point or two of two good ordinary trinkets on the same hero, so buying the second piece is a choice, not an upgrade everyone needs.

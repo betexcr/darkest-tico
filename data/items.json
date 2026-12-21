@@ -569,6 +569,7 @@
       "usable": "equip",
       "target": "none",
       "slot": "accessory",
+      "set": "herencia_de_la_abuela",
       "effects": {},
       "bonus": {
         "hp_max": 2
@@ -606,6 +607,7 @@
       "usable": "equip",
       "target": "none",
       "slot": "accessory",
+      "set": "contra_mal_de_ojo",
       "effects": {},
       "bonus": {},
       "status_resist": {
@@ -1987,6 +1989,7 @@
       "usable": "equip",
       "target": "none",
       "slot": "accessory",
+      "set": "promesa_de_romero",
       "effects": {},
       "bonus": {
         "stress_resist": 10
@@ -2008,6 +2011,7 @@
       "usable": "equip",
       "target": "none",
       "slot": "accessory",
+      "set": "contra_mal_de_ojo",
       "effects": {},
       "bonus": {
         "dodge": 1,
@@ -2065,6 +2069,7 @@
       "usable": "equip",
       "target": "none",
       "slot": "accessory",
+      "set": "turno_de_la_noche",
       "effects": {},
       "bonus": {
         "accuracy": 2
@@ -2080,6 +2085,7 @@
       "usable": "equip",
       "target": "none",
       "slot": "accessory",
+      "set": "herencia_de_la_abuela",
       "effects": {},
       "bonus": {
         "crit": 2,
@@ -2115,6 +2121,7 @@
       "usable": "equip",
       "target": "none",
       "slot": "accessory",
+      "set": "lagartero",
       "effects": {},
       "bonus": {
         "crit": 2,
@@ -2149,6 +2156,7 @@
       "usable": "equip",
       "target": "none",
       "slot": "accessory",
+      "set": "cogida_de_cafe",
       "effects": {},
       "bonus": {
         "dodge": 1
@@ -2281,6 +2289,7 @@
       "usable": "equip",
       "target": "none",
       "slot": "accessory",
+      "set": "domingo_de_estadio",
       "effects": {},
       "bonus": {},
       "start_status": {
@@ -2308,6 +2317,97 @@
       },
       "status_resist": {
         "susto": 25
+      }
+    },
+    {
+      "id": "tenis_de_romero",
+      "name": "Tenis de romero",
+      "description": "Gastadas de tanto caminar hasta Cartago. Ya se saben la cuesta de memoria.",
+      "price": 500,
+      "max_stack": 1,
+      "uses_per_node": 1,
+      "usable": "equip",
+      "target": "none",
+      "slot": "accessory",
+      "set": "promesa_de_romero",
+      "effects": {},
+      "bonus": {
+        "speed": 1,
+        "hp_max": 2
+      }
+    },
+    {
+      "id": "foco_de_carburo",
+      "name": "Foco de carburo",
+      "description": "Lámpara de monteador, de las que se amarran en la frente. Encandila al lagarto y al que se atraviese.",
+      "price": 500,
+      "max_stack": 1,
+      "uses_per_node": 1,
+      "usable": "equip",
+      "target": "none",
+      "slot": "accessory",
+      "set": "lagartero",
+      "effects": {},
+      "bonus": {
+        "accuracy": 2
+      },
+      "status_resist": {
+        "trampa": 10
+      }
+    },
+    {
+      "id": "radio_de_transistores",
+      "name": "Radio de transistores",
+      "description": "Pegado a la oreja todo el domingo. Narra hasta los goles que no fueron.",
+      "price": 500,
+      "max_stack": 1,
+      "uses_per_node": 1,
+      "usable": "equip",
+      "target": "none",
+      "slot": "accessory",
+      "set": "domingo_de_estadio",
+      "effects": {},
+      "bonus": {
+        "stress_resist": 8
+      },
+      "status_resist": {
+        "susto": 10
+      }
+    },
+    {
+      "id": "canasto_de_cafe",
+      "name": "Canasto de coger café",
+      "description": "De bejuco, amarrado a la cintura. Aguanta lo que caiga: granos, golpes o el almuerzo.",
+      "price": 550,
+      "max_stack": 1,
+      "uses_per_node": 1,
+      "usable": "equip",
+      "target": "none",
+      "slot": "accessory",
+      "set": "cogida_de_cafe",
+      "effects": {},
+      "bonus": {
+        "hp_max": 3,
+        "prot": 2
+      }
+    },
+    {
+      "id": "llavero_de_guachiman",
+      "name": "Llavero de guachimán",
+      "description": "Treinta llaves y ninguna rotulada. Con él encima no hay portón que lo agarre de sorpresa.",
+      "price": 500,
+      "max_stack": 1,
+      "uses_per_node": 1,
+      "usable": "equip",
+      "target": "none",
+      "slot": "accessory",
+      "set": "turno_de_la_noche",
+      "effects": {},
+      "bonus": {
+        "prot": 3
+      },
+      "status_resist": {
+        "trampa": 15
       }
     },
     {

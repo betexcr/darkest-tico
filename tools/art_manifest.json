@@ -2412,6 +2412,106 @@
       "negative_extra": "person, man, woman, girl, face, portrait, figure, body, hands, building, frame, candle, fire, text, letters"
     },
     {
+      "id": "item_tenis_de_romero",
+      "out": "assets/items/tenis_de_romero.png",
+      "size": [
+        512,
+        512
+      ],
+      "out_size": [
+        128,
+        128
+      ],
+      "post": {
+        "brightness": 1.4,
+        "contrast": 1.15
+      },
+      "seed": 9501,
+      "subject": "a pair of old worn-out canvas sneakers tied together by the laces, dusty, frayed, isolated object, close-up, plain black background",
+      "style": "dark gothic oil painting, folk horror, dramatic rim lighting, deep shadows, muted earthy colors, painterly, game item icon",
+      "negative_extra": "candle, candles, fire, flame, table, scenery, person, legs, feet"
+    },
+    {
+      "id": "item_foco_de_carburo",
+      "out": "assets/items/foco_de_carburo.png",
+      "size": [
+        512,
+        512
+      ],
+      "out_size": [
+        128,
+        128
+      ],
+      "post": {
+        "brightness": 1.4,
+        "contrast": 1.15
+      },
+      "seed": 9502,
+      "subject": "an old brass miner headlamp with a round polished reflector and a leather head strap, isolated object, close-up, plain black background",
+      "style": "dark gothic oil painting, folk horror, dramatic rim lighting, deep shadows, muted earthy colors, painterly, game item icon",
+      "negative_extra": "candle, candles, fire, flame, table, scenery, person, face, helmet"
+    },
+    {
+      "id": "item_radio_de_transistores",
+      "out": "assets/items/radio_de_transistores.png",
+      "size": [
+        512,
+        512
+      ],
+      "out_size": [
+        128,
+        128
+      ],
+      "post": {
+        "brightness": 1.4,
+        "contrast": 1.15
+      },
+      "seed": 9503,
+      "subject": "a small old transistor radio, cracked plastic case, round speaker grille, bent metal antenna, isolated object, close-up, plain black background",
+      "style": "dark gothic oil painting, folk horror, dramatic rim lighting, deep shadows, muted earthy colors, painterly, game item icon",
+      "negative_extra": "candle, candles, fire, flame, table, scenery, text, letters, person"
+    },
+    {
+      "id": "item_canasto_de_cafe",
+      "out": "assets/items/canasto_de_cafe.png",
+      "size": [
+        512,
+        512
+      ],
+      "out_size": [
+        128,
+        128
+      ],
+      "post": {
+        "brightness": 1.4,
+        "contrast": 1.15
+      },
+      "seed": 9504,
+      "subject": "a round woven wicker basket full of red coffee cherries, cloth waist strap, isolated object, close-up, plain black background",
+      "style": "dark gothic oil painting, folk horror, dramatic rim lighting, deep shadows, muted earthy colors, painterly, game item icon",
+      "negative_extra": "candle, candles, fire, flame, table, scenery, person, hands"
+    },
+    {
+      "id": "item_llavero_de_guachiman",
+      "out": "assets/items/llavero_de_guachiman.png",
+      "size": [
+        512,
+        512
+      ],
+      "out_size": [
+        128,
+        128
+      ],
+      "post": {
+        "brightness": 1.4,
+        "contrast": 1.15
+      },
+      "seed": 9505,
+      "subject": "a big iron ring crowded with many old rusty keys, isolated object, close-up, plain black background",
+      "style": "dark gothic oil painting, folk horror, dramatic rim lighting, deep shadows, muted earthy colors, painterly, game item icon",
+      "negative_extra": "candle, candles, fire, flame, table, scenery, person, hands, lock, door"
+    },
+    {
       "id": "item_agua_de_sapo",
       "out": "assets/items/agua_de_sapo.png",
       "size": [
