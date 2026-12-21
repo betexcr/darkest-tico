@@ -495,8 +495,8 @@
         3,
         4
       ],
-      "heal_min": 2,
-      "heal_max": 3,
+      "heal_min": 3,
+      "heal_max": 5,
       "cure": [
         "sangrado",
         "veneno"
@@ -515,7 +515,7 @@
       ],
       "heal_min": 4,
       "heal_max": 6,
-      "stress_relief": 8,
+      "stress_relief": 12,
       "description": "Devuelve a la vida al que está Al Borde: cura y le quita el susto. Le quita lo atarantado y el susto.",
       "cure": [
         "aturdido",
@@ -926,9 +926,9 @@
         3,
         4
       ],
-      "heal_min": 1,
-      "heal_max": 3,
-      "stress_relief": 3,
+      "heal_min": 2,
+      "heal_max": 4,
+      "stress_relief": 4,
       "description": "Sobrecitos de suero para todos: cura un poco a toda la cuadrilla."
     },
     {
@@ -1557,15 +1557,14 @@
       "kind": "attack",
       "target": "enemy",
       "use_ranks": [
-        2,
-        3
+        2
       ],
       "target_ranks": [
         1,
         2
       ],
-      "damage_min": 5,
-      "damage_max": 9,
+      "damage_min": 4,
+      "damage_max": 8,
       "skill_accuracy": 2,
       "skill_crit": 4,
       "self_move": -1,
@@ -1882,13 +1881,13 @@
         1,
         2
       ],
-      "damage_min": 3,
-      "damage_max": 6,
+      "damage_min": 4,
+      "damage_max": 7,
       "skill_accuracy": 3,
       "stress_on_hit_target": 2,
       "applies": {
         "status": "aturdido",
-        "chance": 0.15,
+        "chance": 0.25,
         "turns": 1
       },
       "description": "El mazo de tallar que usa para las ruedas de carreta, pero en la cabeza: poco daño y lo puede dejar atarantado."
@@ -1909,8 +1908,8 @@
         3,
         4
       ],
-      "damage_min": 1,
-      "damage_max": 3,
+      "damage_min": 2,
+      "damage_max": 4,
       "skill_accuracy": 6,
       "applies": [
         {

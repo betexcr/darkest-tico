@@ -102,6 +102,8 @@ var SPARE_ROSTER: int = 8
 ## cuadrilla like a player with a full roster (doc 04 §8, "hero downtime constraints prevent
 ## one-core-team steamroll") instead of sending the starting four every week.
 var ROTATE_AFTER: int = 2
+## P7-07: a worn weapon or armor is swapped for one at least this much dearer on the week's stock.
+const GEAR_UPGRADE_RATIO := 1.5
 ## Hero uid -> expeditions in a row (P7-07 rotation).
 var _streak: Dictionary = {}
 ## A hero at or above this stress stays home when a calmer one can go.
@@ -671,6 +673,37 @@ func _hub(row: Dictionary) -> void:
 			row["gear_n"] += 1
 			row["gear"] += mark - _gs.colones
 			break
+	# P7-07: upgrade a worn weapon or armor when this week's stock has one at least
+	# GEAR_UPGRADE_RATIO dearer (not infernal, cursed or elemental), keeping RESERVE, and sell
+	# the old piece. Before, the bot kept the first weapon it bought for the whole campaign, so
+	# its level-6 parties met Campeón in starting gear (Sótanos Campeón 0 of 7; the chain sim
+	# with level 6, rank 3: 8% in no gear, 66% in the Taller's best).
+	for h in chosen:
+		var eq_u: Dictionary = h.get("equipment", {}) if h.get("equipment") is Dictionary else {}
+		for slot in ["weapon", "armor"]:
+			var worn: String = str(eq_u.get(slot, ""))
+			if worn == "" or _gs.is_infernal(worn):
+				continue
+			var best: String = ""
+			for id in _gs.all_item_ids():
+				var sid: String = str(id)
+				if not _gs.is_equipment(sid) or not _gs.slots_for(sid).has(slot) or _gs.is_cursed(sid) or _gs.is_infernal(sid) \
+						or str(_gs.get_item(sid).get("element", "")) != "" or _gs.item_count(sid) > 0 or _gs.buy_block_reason(sid) != "" \
+						or _gs.colones - _gs.item_price(sid) < RESERVE:
+					continue
+				if _gs.item_price(sid) >= _gs.item_price(worn) * GEAR_UPGRADE_RATIO and (best == "" or _gs.item_price(sid) > _gs.item_price(best)):
+					best = sid
+			if best == "":
+				continue
+			mark = _gs.colones
+			if not _gs.buy_item(best).begins_with("Compraste"):
+				continue
+			if _gs.equip(h, best, slot) != "":
+				_gs.sell_item(best)
+				continue
+			_gs.sell_item(worn)
+			row["gear_n"] += 1
+			row["gear"] += mark - _gs.colones
 	# Building upgrades (P3-16), with what ranks and gear left: with Reliquias in hand, in
 	# UPGRADE_ORDER, keeping RESERVE (power first, as a careful player would).
 	mark = _gs.colones

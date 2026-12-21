@@ -186,7 +186,7 @@ Role model follows DD tactical ranks and FF-style clarity.
   - `Punto Ciego`: crit bonus after movement.
   - `Aceleracion`: self speed and dodge buff.
 
-- **Built (P6-21, 2026-12-05)** as `pistero_motocross` ("Pistero de Motocross" / "Pistera de Motocross", art base sex m). Basic attack *Llave de Cruz* (the tire wrench he always carries); *Derrape* (from 2–3, hits then moves forward 1, `self_move: -1`); *Patinazo* (from 1–2, hits then steps back 1, Salado −6 precisión); *Pita de Aviso* (party +2 velocidad, +5 esquiva: the class's party skill, so it is among the four known at hire). To learn: `Punto Ciego` (+25% crítico, +20% daño if he moved since his last action, `after_move`), `Aceleración` (self +4 velocidad, +10 esquiva), `Polvazo` (hits positions 1–2, `target: "enemies"`, Salado −8 precisión).
+- **Built (P6-21, 2026-12-05)** as `pistero_motocross` ("Pistero de Motocross" / "Pistera de Motocross", art base sex m). Basic attack *Llave de Cruz* (the tire wrench he always carries); *Derrape* (from 2, hits then moves forward 1, `self_move: -1`; P7-07: was from 2–3 at 5–9, now 4–8: the lunge from position 3 made him the strongest front-liner in the parity sim); *Patinazo* (from 1–2, hits then steps back 1, Salado −6 precisión); *Pita de Aviso* (party +2 velocidad, +5 esquiva: the class's party skill, so it is among the four known at hire). To learn: `Punto Ciego` (+25% crítico, +20% daño if he moved since his last action, `after_move`), `Aceleración` (self +4 velocidad, +10 esquiva), `Polvazo` (hits positions 1–2, `target: "enemies"`, Salado −8 precisión).
 
 ## 12) Cazadora de Cerro
 

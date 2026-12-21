@@ -243,10 +243,11 @@ func _run() -> void:
 		and is_equal_approx(float(modded["enemy_stress"]), float(plain["enemy_stress"])) and int(modded["level"]) == int(plain["level"]),
 		"P7-07: a region's difficulty_mods scale that tier's enemies, nothing else")
 	_check(is_equal_approx(float(rs.expedition("veterano", 1, mods)["enemy_hp"]), float(rs.expedition("veterano", 1)["enemy_hp"])), "P7-07: other tiers keep their numbers")
-	var bp: String = "res://data/regions/bosque.json"
-	var bm: Dictionary = gs.region_difficulty_mods(bp)
-	_check(is_equal_approx(float(gs.selected_expedition("aprendiz", bp)["enemy_hp"]), float(rs.expedition("aprendiz", 1, bm)["enemy_hp"])),
-		"P7-07: the hub's expedition reads the region file's difficulty_mods")
+	var pp: String = "res://data/regions/pueblo_fantasma.json"
+	var pm: Dictionary = gs.region_difficulty_mods(pp)
+	_check(pm.has("aprendiz") and is_equal_approx(float(gs.selected_expedition("aprendiz", pp)["enemy_hp"]), float(rs.expedition("aprendiz", 2, pm)["enemy_hp"]))
+		and float(gs.selected_expedition("aprendiz", pp)["enemy_hp"]) > float(rs.expedition("aprendiz", 2)["enemy_hp"]),
+		"P7-07: the hub's expedition reads the region file's difficulty_mods (Pueblo Fantasma Aprendiz)")
 	_check(gs.region_level(gs.DEFAULT_REGION_PATH) == 0 and gs.region_level("res://data/regions/bosque.json") == 1, "Sótanos is region level 0, Bosque 1")
 	gs.selected_difficulty_id = "aprendiz"
 	hero["resolve_level"] = 3
