@@ -113,6 +113,10 @@ func _ready() -> void:
 	# P7-04: the font sizes set in the .tscn follow "Tamaño del texto".
 	CardScript.rescale_fonts(self)
 	_set_background(_region_bg("background", BG_EXPLORE))
+	# P9-03: with a season chip in the bar, a long title (the Portón's acts) gives way first.
+	_room_label.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	_room_label.size_flags_stretch_ratio = 3.0
+	_room_label.mouse_filter = Control.MOUSE_FILTER_STOP
 	# P8-06: the live-ops season, as on the town banner.
 	var season_tip: String = ModifiersScript.tooltip(GameState.week)
 	if season_tip != "":
@@ -159,6 +163,12 @@ func _ready() -> void:
 	_start_light_min = int(LightSystemScript.tier(GameState.mission_light).get("min", 0))
 	HintCardScript.fire(self, "map")  # P7-02
 	_enter_room()
+
+
+## The region and the room in the top bar; the tooltip has the whole of a title cut short.
+func _set_room_text(text: String) -> void:
+	_room_label.text = text
+	_room_label.tooltip_text = text
 
 
 ## The hero/enemy details panel closes on a click anywhere but a fighter or the panel itself
@@ -1003,7 +1013,7 @@ func _enter_room() -> void:
 	_actor_label.text = ""
 	var nd: Dictionary = GameState.current_node()
 	var nid: String = GameState.current_node_id
-	_room_label.text = "%s — %s" % [GameState.mission_region_data.get("name", ""), nd.get("label", nid)]
+	_set_room_text("%s — %s" % [GameState.mission_region_data.get("name", ""), nd.get("label", nid)])
 	_mode = Mode.EXPLORE
 	_refresh_all()
 	_show_explore_actions()
@@ -1372,7 +1382,7 @@ func _open_curio() -> void:
 	var curio: Dictionary = rc["curio"]
 	if str(rc["note"]) != "":
 		_narrate(str(rc["note"]))
-		_room_label.text = "%s — %s" % [GameState.mission_region_data.get("name", ""), GameState.current_node().get("label", "")]
+		_set_room_text("%s — %s" % [GameState.mission_region_data.get("name", ""), GameState.current_node().get("label", "")])
 	if curio.is_empty():
 		_open_event(tr("Lugar extraño"), tr("%s. Algo te llama.") % GameState.current_node().get("label", ""))
 		_event_button(tr("Dejarlo"), func(): _resolve_event(tr("Siguen adelante sin mirar atrás.")))
@@ -1923,7 +1933,7 @@ func _on_combat_fled() -> void:
 	_mode = Mode.EXPLORE
 	_actor_label.text = ""
 	var nd: Dictionary = GameState.current_node()
-	_room_label.text = "%s — %s" % [GameState.mission_region_data.get("name", ""), nd.get("label", GameState.current_node_id)]
+	_set_room_text("%s — %s" % [GameState.mission_region_data.get("name", ""), nd.get("label", GameState.current_node_id)])
 	_show_explore_actions()
 	_narrate(tr("La cuadrilla retrocede a %s. Lo que dejaron atrás sigue ahí.") % nd.get("label", tr("la sala anterior")))
 	_view_hero(_viewed_hero if not _viewed_hero.get("dead", false) else _first_living_hero())
