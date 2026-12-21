@@ -330,6 +330,13 @@
       "see": ["building_terminal", "eventos"]
     },
     {
+      "id": "archivo",
+      "category": "hacienda",
+      "title": "Archivo Familiar",
+      "text": "Los libros de la hacienda, en el botón «Archivo» del pueblo o con F2. La Bitácora apunta cada expedición: semana, región, dificultad, cuadrilla, cómo terminó, qué trajo y quién no volvió. Guarda las últimas {limits.expedition_log}; los totales cuentan toda la campaña.",
+      "see": ["dificultad", "reclutas"]
+    },
+    {
       "id": "teclado",
       "category": "combate",
       "title": "Jugar con el teclado",

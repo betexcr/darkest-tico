@@ -97,6 +97,10 @@ var mission_event: Dictionary = {}
 
 ## The expedition is over (the screen calls this once): result objective | defeat | flee.
 func log_mission_end(result: String) -> void:
+	# P9-83: its row in the Bitácora (saved with the campaign; telemetry is only for balance work).
+	RecordsScript.log_expedition(records, RecordsScript.expedition_row({"week": week, "region": current_region_id,
+		"difficulty": str(mission_difficulty.get("id", "")), "level": int(mission_difficulty.get("level", 1)), "result": result,
+		"rooms": visited_node_ids.size(), "rooms_total": mission_nodes_index.size()}, mission_ledger, party))
 	Telemetry.log_event("mission_end", {
 		"result": result,
 		"region": current_region_id,

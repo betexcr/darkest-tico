@@ -141,6 +141,13 @@ func _hub(gs) -> void:
 	hub._show_journal()
 	await _audit("Diario del abuelo")
 	await _close_windows(hub)
+	# P9: the Archivo Familiar, every book.
+	var archive = load("res://scripts/ui/archive_card.gd")
+	for t in archive.TABS:
+		archive.open(hub, t[0])
+		await _audit("Archivo Familiar · %s" % t[1])
+		await _shot("archive_%s" % t[0])
+		await _close_windows(hub)
 	# P7-08: the town-event card (one with a lasting effect and one that offers a deal).
 	for ev in gs.TownEventsScript.all().slice(0, 2):
 		gs.active_event_id = str(ev["id"])

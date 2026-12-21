@@ -16,6 +16,7 @@ const BuildingUpgradesScript := preload("res://scripts/domain/building_upgrades.
 const GearRanksScript := preload("res://scripts/domain/gear_ranks.gd")
 const ModifiersScript := preload("res://scripts/domain/modifiers.gd")
 const ItemSetsScript := preload("res://scripts/domain/item_sets.gd")
+const RecordsScript := preload("res://scripts/domain/records.gd")
 
 
 const EQUIP_SLOTS := ["weapon", "armor", "accessory1", "accessory2"]
@@ -97,6 +98,8 @@ var story_flags: Dictionary = {}
 var journal_read: Dictionary = {}
 ## P7-02: tutorial hints already shown (ids from data/hints.json), so each shows once.
 var hints_seen: Array = []
+## P9: what the hacienda remembers (Bitácora, Cementerio, Bestiario); scripts/domain/records.gd.
+var records: Dictionary = RecordsScript.fresh()
 
 
 # --- Catalogs and inventory -------------------------------------------------------------

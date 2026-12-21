@@ -47,6 +47,7 @@ const HeroCardScript := preload("res://scripts/ui/hero_card.gd")
 const CardButtonScript := preload("res://scripts/ui/card_button.gd")
 const VolumeButtonScript := preload("res://scripts/ui/volume_button.gd")
 const GlossaryButtonScript := preload("res://scripts/ui/glossary_button.gd")
+const ArchiveButtonScript := preload("res://scripts/ui/archive_button.gd")
 const HintCardScript := preload("res://scripts/ui/hint_card.gd")
 const SettingsCardScript := preload("res://scripts/ui/settings_card.gd")
 const TownBuildingScript := preload("res://scripts/hacienda/town_building.gd")
@@ -180,6 +181,10 @@ func _ready() -> void:
 		Sfx.play("week")
 	_build_event_button()
 	_build_journal_button()
+	# P9: the Archivo Familiar (Bitácora…).
+	var archive := ArchiveButtonScript.new()
+	archive.host = self
+	$Banner/Row.add_child(archive)
 	_build_season_chip()
 	# P7-03: the Glosario ("?" button, F1).
 	var glossary := GlossaryButtonScript.new()

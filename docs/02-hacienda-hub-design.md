@@ -356,3 +356,13 @@ Each region boss opens one more town event, with `requires: {"cleared": "<region
 
 The validator wants one such event for every region.
 
+## 13) Archivo Familiar (P9)
+
+One dialog holds the hacienda's books, so the hub needs only one more button: *Archivo* in the banner, or F2. Each book is a tab (`scripts/ui/archive_card.gd` `TABS`, digits switch them) with a list on the left and the picked row on the right; the arrows walk the list and show each row. What is remembered is one plain dictionary, `GameState.records`, with its rules in `scripts/domain/records.gd`.
+
+### 13.1 Bitácora (P9-83)
+
+- One row per expedition, however it ends: week, region, difficulty, party (with who fell), result, rooms, fights, elites, bosses, colones, Reliquias, Fragmentos and items. Written by `GameState.log_mission_end`, not from telemetry.
+- It keeps the last `limits.expedition_log` (100). The campaign totals are counted apart, so they include the rows already dropped.
+- Older saves start an empty Bitácora in the week they are loaded, and the page says so.
+- The ending screen shows the expeditions and the fights won among its totals.

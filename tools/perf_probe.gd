@@ -552,6 +552,7 @@ func _save_check() -> void:
 		var rid: String = r.get_file().get_basename()
 		_gs.regions_cleared[rid] = {"aprendiz": true, "veterano": true, "campeon": true}
 	_gs.week = 60
+	_fill_records(items)
 	var data: Dictionary = _gs.to_save_dict()
 	var path: String = OS.get_user_data_dir().path_join("perf_probe_save.json")
 	var ss: Node = root.get_node("SaveService")
@@ -572,6 +573,19 @@ func _save_check() -> void:
 		if FileAccess.file_exists(f):
 			DirAccess.remove_absolute(f)
 	_gs.apply_save_data(saved)
+
+
+## A full Bitácora (P9-83): limits.expedition_log rows of a full party with some loot.
+func _fill_records(items: Dictionary) -> void:
+	var records = load("res://scripts/domain/records.gd")
+	var ids: Array = items.get("items", []).map(func(it): return str(it["id"]))
+	_gs.records = records.fresh()
+	for i in int(load("res://scripts/domain/balance.gd").num("limits.expedition_log")):
+		var loot: Dictionary = {}
+		for j in 6:
+			loot[ids[(i * 5 + j * 11) % ids.size()]] = 1 + j
+		records.log_expedition(_gs.records, records.expedition_row({"week": i, "region": "ruinas_volcanicas", "difficulty": "veterano", "level": 3,
+			"result": "objective", "rooms": 14, "rooms_total": 18}, {"loot_colones": 1450, "fights": 7, "elites": 1, "bosses": 1, "reliquias": 4, "items": loot}, _gs.party))
 
 
 # --- Imported pictures ------------------------------------------------------------------
