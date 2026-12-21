@@ -1,13 +1,14 @@
 {
-  "_doc": "Live-ops event modifiers (P8-06, doc 06 §5: the 'event modifier' of each content patch). A modifier is a season: a data-only rule set that holds for whole campaign weeks, with no dates and nothing saved (it follows GameState.week). Rules: scripts/domain/modifiers.gd, read through GameState. Different from town events (data/town_events.json), which are drawn at random on every return and last one week. A modifier is off unless `enabled` is true, so a content patch turns one on by editing this file. `selection` says which enabled modifier is active: 'first_enabled' = the first enabled one whose weeks hold the current campaign week (`start_week`, default 1; `weeks` long, 0 = to the end of the campaign); 'rotation' = the enabled ones take turns in this order from `rotation_start_week`, each for its `weeks` (>= 1), and the cycle repeats. Effect keys (validator MODIFIER_EFFECT_KEYS): light_decay_pct (Luz lost per move, %), drop_pct (enemy drop chance, %), loot_pct (colones found in fights and curios, %), stress_pct (stress heroes gain on an expedition, %), price_pct {consumable|healing|weapon|armor|accessory: %} (shop prices, the town-event categories), event_gold_pct (colones a town event gives, %), reliquias_bonus (+N on every Reliquias grant), enemy_hp_pct {family: %} (enemy PV by family: espantos, culto, bestias, penados, infernales). The example numbers are modest; P7-07 (final balance) may retune them.",
-  "selection": "first_enabled",
-  "rotation_start_week": 1,
+  "_doc": "Live-ops event modifiers (P8-06, doc 06 §5: the 'event modifier' of each content patch). A modifier is a season: a data-only rule set that holds for whole campaign weeks, with no dates and nothing saved (it follows GameState.week). Rules: scripts/domain/modifiers.gd, read through GameState. Different from town events (data/town_events.json), which are drawn at random on every return and last one week. A modifier is off unless `enabled` is true, so a content patch turns one on or off by editing this file. `selection` says which enabled modifier is active: 'first_enabled' = the first enabled one whose weeks hold the current campaign week (`start_week`, default 1; `weeks` long, 0 = to the end of the campaign); 'rotation' = the enabled ones take turns in this order from `rotation_start_week`, each for its `weeks` (>= 1) followed by `rotation_gap_weeks` normal weeks (0 = back to back), and the cycle repeats. P9-03 (2026-12-21): all three are on in rotation, none before week 9 while the player learns, 4 weeks of season and 4 normal ones. Effect keys (validator MODIFIER_EFFECT_KEYS): light_decay_pct (Luz lost per move, %), drop_pct (enemy drop chance, %), loot_pct (colones found in fights and curios, %), stress_pct (stress heroes gain on an expedition, %), price_pct {consumable|healing|weapon|armor|accessory: %} (shop prices, the town-event categories), event_gold_pct (colones a town event gives, %), reliquias_bonus (+N on every Reliquias grant), enemy_hp_pct {family: %} (enemy PV by family: espantos, culto, bestias, penados, infernales). The numbers are modest; docs/playtests/2026-12-21-p9-items.md has the bot runs with and without seasons.",
+  "selection": "rotation",
+  "rotation_start_week": 9,
+  "rotation_gap_weeks": 4,
   "modifiers": [
     {
       "id": "temporada_de_lluvias",
       "name": "Temporada de lluvias",
       "desc": "Llueve desde el mediodía hasta la madrugada. Las candelas se apagan con cualquier gotera, pero el aguacero también saca a los bichos de sus huecos con lo que llevaban encima.",
-      "enabled": false,
+      "enabled": true,
       "weeks": 4,
       "effects": { "light_decay_pct": 20, "drop_pct": 15 }
     },
@@ -15,7 +16,7 @@
       "id": "feria_de_la_calle",
       "name": "Feria de la calle",
       "desc": "Cerraron la calle principal para la feria: toldos, chinamos y un megáfono que no se calla. Los comerciantes de la Feria Nocturna rebajan para no quedarse atrás, y cualquier buena noticia en el pueblo viene con más plata.",
-      "enabled": false,
+      "enabled": true,
       "weeks": 4,
       "effects": { "price_pct": { "accessory": -20 }, "event_gold_pct": 50 }
     },
@@ -23,7 +24,7 @@
       "id": "mes_de_los_difuntos",
       "name": "Mes de los difuntos",
       "desc": "Noviembre: el cementerio se llena de flores y de velas, y los espantos andan más tercos que nunca. Las ánimas cansan a cualquiera, pero en cada rincón aparece algo que el abuelo dejó guardado.",
-      "enabled": false,
+      "enabled": true,
       "weeks": 4,
       "effects": { "enemy_hp_pct": { "espantos": 15 }, "reliquias_bonus": 1, "stress_pct": 10 }
     }

@@ -203,6 +203,8 @@ func _ready() -> void:
 		HintCardScript.fire(self, "week")
 	if GameState.reliquias > 0:
 		HintCardScript.fire(self, "reliquias")
+	if not GameState.active_modifier().is_empty():
+		HintCardScript.fire(self, "season")
 
 
 ## P6-01: every region in campaign order; a closed one is greyed out and says why on hover.

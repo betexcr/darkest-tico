@@ -186,7 +186,7 @@ A content patch adds cadence content (doc 06 §5: an event modifier, a trinket s
 7. **Version and notes:** MINOR bump. A Spanish **Nuevo** line per piece of content. Dev notes list the data ids added.
 8. **Release:** §2 from step 3.
 
-### 6.1 Turning on or adding a season (event modifier)
+### 6.1 Turning on, turning off or adding a season (event modifier)
 
 A season holds for whole campaign weeks. Nothing about it is saved: which one is active follows `GameState.week` only, so turning one on or off never breaks a save.
 
@@ -196,12 +196,12 @@ A season holds for whole campaign weeks. Nothing about it is saved: which one is
    - `enemy_hp_pct` {family: %}: `espantos`, `culto`, `bestias`, `penados`, `infernales`;
    - `reliquias_bonus`: +N Reliquias on every grant.
 2. Pick how it runs with the file's `selection`:
-   - `first_enabled` (the default): the first enabled entry whose weeks hold the current week is active. `start_week` defaults to 1; `weeks` 0 means to the end of the campaign. To run a season for the whole patch, set `enabled: true` and `weeks: 0`.
-   - `rotation`: the enabled entries take turns in file order from `rotation_start_week`, each for its `weeks` (1 or more), and the cycle repeats.
-3. Set `enabled: true` on the one(s) the patch ships. They are all `false` in the repo, so the base game has no season.
+   - `first_enabled`: the first enabled entry whose weeks hold the current week is active. `start_week` defaults to 1; `weeks` 0 means to the end of the campaign. To run a season for the whole patch, set `enabled: true` and `weeks: 0`.
+   - `rotation`: the enabled entries take turns in file order from `rotation_start_week`, each for its `weeks` (1 or more) followed by `rotation_gap_weeks` normal weeks, and the cycle repeats. The base game ships this one (P9-03): the three seasons from week 9, with 4 normal weeks after each.
+3. Set `enabled: true` on the one(s) the patch ships. A new entry joins the rotation after the last one, which moves the later turns of campaigns already under way; to run only one season for a while, set the others to `false`.
 4. Effects stack with the week's town event: price % adds, multipliers multiply.
 5. Check it in the game: the town banner and the expedition top bar show a chip with the season's name; its tooltip lists the effects and the weeks left.
-6. Tests: `tests/test_modifiers.gd` checks every shipped example with `ModifiersScript.set_override([...])`. A new effect key is a code change (a feature release): add it to `EFFECT_KEYS` in `modifiers.gd`, `MODIFIER_EFFECT_KEYS` in the validator, `effect_lines`, the hook in `GameState` and a test.
+6. Tests: `tests/test_modifiers.gd` checks every shipped example with `ModifiersScript.set_override([...])` (the override counts from week 1 as `first_enabled`) and the order of the shipped rotation. A new effect key is a code change (a feature release): add it to `EFFECT_KEYS` in `modifiers.gd`, `MODIFIER_EFFECT_KEYS` in the validator, `effect_lines`, the hook in `GameState` and a test.
 
 ### 6.2 Adding a trinket set
 

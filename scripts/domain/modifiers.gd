@@ -48,7 +48,10 @@ static func get_modifier(id: String) -> Dictionary:
 
 
 ## "first_enabled" (default) or "rotation" (data/modifiers.json `selection`).
+## The override (tests, screenshots) always counts from week 1, whatever the file rotates.
 static func selection() -> String:
+	if _override_on:
+		return "first_enabled"
 	return str(data().get("selection", "first_enabled"))
 
 
@@ -79,9 +82,10 @@ static func active_slot(week: int) -> Dictionary:
 	var on: Array = enabled()
 	if selection() == "rotation":
 		var start: int = int(data().get("rotation_start_week", 1))
+		var gap: int = maxi(int(data().get("rotation_gap_weeks", 0)), 0)
 		var total: int = 0
 		for m in on:
-			total += maxi(int(m.get("weeks", 1)), 1)
+			total += maxi(int(m.get("weeks", 1)), 1) + gap
 		if total <= 0 or week < start:
 			return {"modifier": {}, "left": 0}
 		var pos: int = (week - start) % total
@@ -89,7 +93,9 @@ static func active_slot(week: int) -> Dictionary:
 			var w: int = maxi(int(m.get("weeks", 1)), 1)
 			if pos < w:
 				return {"modifier": m, "left": w - pos}
-			pos -= w
+			pos -= w + gap
+			if pos < 0:
+				break  # P9-03: the normal weeks after this season
 		return {"modifier": {}, "left": 0}
 	for m in on:
 		var s: int = int(m.get("start_week", 1))

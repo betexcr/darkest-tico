@@ -312,7 +312,7 @@
       "id": "temporadas",
       "category": "hacienda",
       "title": "Temporadas",
-      "text": "A veces el pueblo vive una temporada que dura semanas enteras de la campaña: lluvias, ferias, el mes de los difuntos. Mientras dura cambia algo del juego (la Luz, el botín, los precios, las Reliquias o la vida de algunos enemigos). Arriba, junto al evento de la semana, aparece su nombre; pase el mouse por encima para ver qué cambia y cuánto falta. No es lo mismo que un evento del pueblo, que se sortea en cada regreso.",
+      "text": "Pasadas las primeras semanas de la campaña, el pueblo entra en temporadas que duran varias semanas: las lluvias, la feria de la calle, el mes de los difuntos. Se turnan, y entre una y otra hay semanas normales. Mientras dura cambia algo del juego (la Luz, el botín, los precios, las Reliquias o la vida de algunos enemigos). Arriba, junto al evento de la semana, aparece su nombre; pase el mouse por encima para ver qué cambia y cuánto falta. No es lo mismo que un evento del pueblo, que se sortea en cada regreso.",
       "see": ["eventos", "luz", "botin", "reliquias"]
     },
     {

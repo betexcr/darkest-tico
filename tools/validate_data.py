@@ -1944,6 +1944,9 @@ def check_modifiers(errors: list) -> None:
         errors.append("modifiers.json: selection must be 'first_enabled' or 'rotation'")
     if not _is_int(d.get("rotation_start_week", 1)) or d.get("rotation_start_week", 1) < 1:
         errors.append("modifiers.json: rotation_start_week must be a whole number >= 1")
+    # P9-03: normal weeks after each season in rotation (0 = back to back).
+    if not _is_int(d.get("rotation_gap_weeks", 0)) or d.get("rotation_gap_weeks", 0) < 0:
+        errors.append("modifiers.json: rotation_gap_weeks must be a whole number >= 0")
     src = (ROOT / "scripts/domain/modifiers.gd").read_text(encoding="utf-8")
     m = re.search(r"const EFFECT_KEYS := \[(.*?)\]", src, re.S)
     if not m or set(re.findall(r'"([a-z_]+)"', m.group(1))) != MODIFIER_EFFECT_KEYS:
