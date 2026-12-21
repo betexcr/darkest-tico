@@ -17,7 +17,7 @@ Rules the checker enforces: the same `%d` / `%s` / `%%` **in the same order** (G
 - **Second person** to the player ("Your crew", "You bought…"). Spanish *usted* and *vos* are both "you". The crew is "they". An unknown hero is "they / them / their", never "he or she".
 - Clear first, joke second. If a pun dies in English, write another joke about the same thing, or none. Never explain the joke.
 - Natural English over literal: *¡Qué nivel!* is "Now that is class!", not "What a level!".
-- No Darkest Dungeon lines or coinages: not "Death's Door", "Deathblow", "Affliction", "Afflicted", "Resolute", "Stalwart", "Provision", "torchlight", "hamlet", "stagecoach", "trinket", and nothing that echoes its narrator ("Remind yourself that overconfidence…").
+- No Darkest Dungeon lines or coinages: not "Death's Door", "Deathblow", "Affliction", "Afflicted", "Resolute", "Stalwart", "torchlight", "hamlet", "stagecoach", "trinket", and nothing that echoes its narrator ("Remind yourself that overconfidence…").
 - American spelling (armor, gray, color). Sentence case in text and buttons ("New campaign"); **Title Case** for proper names: items, skills, enemies, buildings, classes, statuses, upgrades, traits, places.
 - Straight quotes " " for speech (Spanish « »). Keep `—`, `·`, `₡`, `×` as they are. No `¿ ¡`.
 - Fit the space: buttons and chips no longer than the Spanish where possible. Use the short stats of §4.
@@ -30,7 +30,7 @@ Rules the checker enforces: the same `%d` / `%s` / `%%` **in the same order** (G
 | Folklore with a name of its own: **Cadejo, Segua, Llorona, Tulevieja, duende** | Gloss once, in the description or the Glossary, in a few words ("the Cadejo, the black dog that follows drunks home"). Adjectives around the name are translated: Black Cadejo, The Segua of the Mist, La Llorona of the River, Cellar Duende |
 | Folklore whose name is a plain phrase | **Translated**: The Oxless Cart, The Headless Priest, The Old Man of the Woods, The Faceless Bell Ringer |
 | Food and drink: **gallo pinto, guaro, agua dulce, tamal, chicharrón, cajeta, resbaladera, guarapo, Churchill** | Gloss in the item's description only ("guaro, cane liquor"). Plain things are translated: coconut water (*agua de pipa*), hand-poured coffee (*café chorreado*), linden tea (*té de tilo*) |
-| Objects with no English word: **escapulario** → scapular exists, so translate; **chonete, marimba, mecate** (rope), **chunches** (stuff) | Keep only *chonete* and *marimba*; the others have English words |
+| Objects with no English word: **chonete, marimba** | Everything with an English word is translated: scapular (*escapulario*), rope (*mecate*), odds and ends (*chunches*) |
 | Places: **hacienda, pulpería, cantina, barrio**, EBAIS, all towns, volcanoes, rivers and institutions (ICE, OIJ, San Juan de Dios) | *pulpería* = corner store, *EBAIS* = neighborhood health post; gloss in the Glossary and the building text |
 | **colones** / ₡, **Pura Vida** mode, "Darkest Tico", hero names | |
 | **la Negrita** | "la Negrita, the little black Virgin of Cartago"; always respectful |
