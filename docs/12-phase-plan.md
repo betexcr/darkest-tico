@@ -1199,7 +1199,7 @@ Order: P7-01 → P7-02 / P7-03 / P7-04 → P7-05 → P7-06 → P7-07 → P7-08 /
 - Done when: [x] budget in doc 13; [x] probe passes; [x] no leak over 10 expeditions; [x] before/after numbers in the handoff
 
 ### P7-07 · L · Balance pass #2 (final balancing)
-- Status: `todo` · Depends: P6-52 · Spec: `04`, `06` §4
+- Status: `in-progress (Claude Code, betomm/blissful-dijkstra-f06pdx, 2026-12-21)` · Depends: P6-52 · Spec: `04`, `06` §4
 - Class parity across 16 classes (sim, every class within a band of the median), boss difficulty ramps across regions and tiers, economy faucet/sink equilibrium over a whole campaign (bank slope, Reliquias and Fragmentos spent), class diversity in the bot's winning parties. Reports in `docs/playtests/`.
 - Done when: [ ] class band; [ ] boss ramp table; [ ] economy slope chart; [ ] report
 
