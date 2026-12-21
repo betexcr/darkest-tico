@@ -881,6 +881,8 @@ Goal: roadmap Phase 2 scope. 1 region, 8 classes, 1 apex boss + 1 mini-boss, 30�
 
 Roadmap Phase 3 (Alpha) is broken down below as P6 (owner 2026-11-26). Phase 4 (Beta/polish) and Phase 5 (Launch) are not broken down yet: do that near the end of P6.
 
+Additions beyond the roadmap (mission types, hero voices, new game+, bestiary, English…) are in P9 at the end of this file (owner 2026-12-21).
+
 ---
 
 ## P6 — Alpha (roadmap Phase 3)
@@ -1278,3 +1280,219 @@ Broken down 2026-12-19 (same mandate). Doc 06 §5: a stable day-1 patch, a hotfi
 - Status: `in-progress (Claude Code, betomm/blissful-dijkstra-f06pdx, 2026-12-20)` · Depends: — · Spec: `.cursor/rules/stable-diffusion-assets.mdc`
 - Found by P8-04: 37 of 40 armor icons in `assets/items` show a person wearing the garment instead of the garment itself, so they read badly on the hero sheet and in the Taller. Their manifest subjects now ask for the empty garment hanging on an iron hook (still life), with person/face/body in the negative; regenerated on CPU with the same seeds. The three that already showed the object (delantal de herrería, coraza de comal, coraza de carreta) are kept.
 - Done when: [ ] every armor icon shows the object; [ ] metadata; [ ] validator clean
+
+---
+
+## P9 — Variety, voices and replay (owner 2026-12-21)
+
+Owner 2026-12-21, on a review of what the game still lacks: "add all them including the other ideas except music and ambience". So **music and ambient sound are not in this phase**: P4-04b stays as it is ("owner: later"), and so do recorded voices (P4-04c). P9-11 is written lines only.
+
+Owner 2026-12-21 (same day): **build all of P9 without stopping to ask, making the best decisions, and report when everything is done. Hero voices are text for now; no audio changes in any P9 task** (no new sounds, and `data/sfx.json` / `assets/audio/` stay untouched; reusing an existing sound id is fine). Calls made for the owner go in the handoff under *Decided for the owner*.
+
+Already in the plan, so not repeated here: the owner's and new players' playtests (P5-03, P6-60, P7-11), the Pescador and Sabanero sprites (P6-23), the key art (P8-04).
+
+Suggested order: P9-01, P9-02 → P9-10 → P9-13 → P9-11 → P9-12 → the rest in any order their dependencies allow. The owner's playtest comes before all of it if possible, because it may change these priorities. The Tico names below are working titles: check them against doc 08 when building.
+
+Every P9 task follows AGENTS §2 and §4, and also:
+- New text goes through `tr()` / `I18n.t()` or the data loaders, then `tools/extract_strings.py`. New rules get a Glosario entry (`data/glossary.json`), and a hint where a new player would be lost.
+- New data gets validator checks and a test. New numbers go in `data/balance.json`, or in the system's own data file.
+- A change to the save shape bumps `SAVE_VERSION` with a migration and the outgoing version's fixture (`tests/fixtures/README.md`). It was 23 when this was written.
+- Player-facing changes get a line in `CHANGELOG.md` under `[Sin publicar]`.
+
+### Groundwork
+
+### P9-01 · S · Automatic checks on GitHub
+- Status: `todo` · Depends: — · Spec: `10` "QA", `14`
+- There is no `.github/workflows/`. Run the validator, `tools/test_telemetry_report.py` and the headless suite on every push and pull request, with Godot 4.7.2 downloaded and cached.
+- Files: `.github/workflows/checks.yml`
+- Done when: [ ] validator and `tests/run_tests.gd` run on push and PR; [ ] a failing test fails the check and its log is kept; [ ] the Godot download is cached; [ ] doc 10 "QA" describes it
+
+### P9-02 · L→ split · Split `game_state.gd`
+- Status: split into P9-02a–c · Spec: `13`
+- `scripts/autoload/game_state.gd` has 3,851 lines and owns everything. Missions, mid-run saves and save slots all touch it. No behaviour change: `GameState` keeps its public functions as a facade and the callers don't change.
+- **P9-02a · M · Save and migrations** out to their own script (`to_save_dict`, `apply_save_data`, sanitizers). Status: `todo` · Depends: —
+- **P9-02b · M · Expedition state** (mission fields, nodes, Luz, hunger, ledger) out to its own script. Status: `todo` · Depends: P9-02a
+- **P9-02c · M · Hacienda** (shops, stock, recruits, upgrades, bookings) out to its own script. Status: `todo` · Depends: P9-02a
+- Done when (each): [ ] full test suite passes unchanged; [ ] every save fixture loads the same; [ ] doc 13 updated
+
+### P9-03 · S · Turn the seasons on
+- Status: `todo` · Depends: P8-06 · Spec: `04` §9, `14`
+- Three seasons are built in `data/modifiers.json`, all `enabled: false`. Turn them on in `rotation`. Default: leave normal weeks between seasons, and none in the first weeks while the player learns. `rotation` has no pause today, so it needs one.
+- Done when: [ ] the seasons rotate with normal weeks between them; [ ] AGENTS §4's "all `enabled: false`" line updated; [ ] a bot soak shows the difficulty bands hold; [ ] owner reads the Spanish texts
+
+### Top additions
+
+### P9-10 · L→ split · Mission types and lengths
+- Status: split into P9-10a–e · Spec: `01` §5.1–5.2, `04` §2, `05` §5, `07` §1–2
+- Today every expedition ends by killing the region's boss. Doc 01 §5 specifies six objectives and three lengths; only the boss hunt exists.
+- Rules that must hold: only the boss hunt counts as a region clear and gives memories, the portal key and Fragmentos; a region whose boss hasn't fallen always offers the boss hunt; the Portón (`final: true`) offers only its acts.
+- Decisions needed (defaults): how much resolve XP a non-boss mission gives (default: XP by length, with medium equal to today's amount); how many missions are on offer (default: 3 a week across the open regions, plus the boss hunts).
+- **P9-10a · M · Mission framework, exploring and lengths.** `data/missions.json` plus rules in `scripts/domain/missions.gd`; the hub picker shows objective, length and reward; the generator takes a length (short 8–12, medium 13–18, long 19–26 rooms); an objective tracker on the expedition screen; once the objective is met, the party chooses to go home or keep exploring. First type: *Reconocer el terreno* (explore X% of the rooms). Provision kits scale with length. Status: `todo` · Depends: P9-02b
+- **P9-10b · M · Purge the altar and recover relics.** *Limpiar el altar* (altars that need a consumable or a fight) and *Recoger las reliquias* (objects in several rooms that take up alforja space). Status: `todo` · Depends: P9-10a
+- **P9-10c · S · Hunt an elite.** *Espanto suelto*: a named elite somewhere in the region, with clues to its room. Uses the roaming mini-bosses' placement (`_place_roaming`). Status: `todo` · Depends: P9-10a
+- **P9-10d · M · Escort a survivor.** *Sacar a un vecino*: found in a far room, brought back to the entrance; has PV, can be hit in fights and doesn't fight. Failing costs stress. Status: `todo` · Depends: P9-10a
+- **P9-10e · M · Balance and the bot.** `tools/playtest_campaign.gd` picks and plays every type; rewards per length (doc 04 §2.1); a 10-seed soak. Status: `todo` · Depends: P9-10b, P9-10c, P9-10d
+- Done when (a–d): [ ] the type can be won, abandoned and lost; [ ] it generates in all 5 regular regions (test over many seeds: the objective is always reachable); [ ] tests; [ ] docs 01 §5 and 07 updated
+- Done when (e): [ ] each type and length is in its tier band; [ ] economy slope in band; [ ] report in `docs/playtests/`
+
+### P9-11 · L→ split · Hero voices and bonds
+- Status: split into P9-11a–c · Spec: `08` (read first), `03`, `01` §3
+- Heroes never speak. Written lines only, no recorded voice (P4-04c).
+- **P9-11a · M · Line engine.** `data/barks.json` ({trigger, class, sex, affliction, text}), a speech bubble over the fighter or on the party card, a cooldown and priority so it never spams, a setting to turn it off, readable with "Reducir movimiento". Triggers: crit given or taken, Al Borde, a companion's death, Quebranto or Virtud, low Luz, hunger, camp, victory, retreat. Shared lines for everyone. Status: `todo` · Depends: —
+- **P9-11b · M · Lines for the 16 classes**, at least 12 each, in each class's voice, correct for both sexes, plus lines per Quebranto. Status: `todo` · Depends: P9-11a
+- **P9-11c · M · Bonds.** *Compadres* and *Pleitos* between pairs, formed at camp and after shared fights, with small effects in combat and on stress; shown on the hero sheet; eased at the Cantina or Iglesia. Saved per pair by hero uid. Status: `todo` · Depends: P9-11a
+- Done when: [ ] the validator checks triggers, classes and both sexes; [ ] no line repeats back to back; [ ] bond effects stay inside the difficulty bands (sim); [ ] owner reads the lines
+
+### P9-12 · L→ split · After the ending
+- Status: split into P9-12a–b · Spec: `05` §3.3, `04` §8
+- Winning closes the Portón and opens nothing new.
+- **P9-12a · M · New game+.** *Otra vuelta*: a new campaign from the ending or title screen with *Maldiciones* chosen one by one (stronger enemies, dearer shops, less Luz, fewer beds…), each adding to a level that is recorded with the ending. Default: only records carry over, not heroes or colones. Status: `todo` · Depends: P9-80
+- **P9-12b · M · Endless descent.** *El Pozo sin Fondo*: opens after the ending; floors get harder, there is a camp every few floors, the party can leave with its loot between floors, and the best depth is recorded. Enemies from every region. Status: `todo` · Depends: P9-10a
+- Done when: [ ] each is reachable from a won campaign (including older won saves); [ ] tests; [ ] a sim shows how far typical parties get
+
+### P9-13 · M · Resume an expedition
+- Status: `todo` · Depends: P9-02a, P9-02b · Spec: `01` §4, `10`
+- `apply_save_data` always abandons the mission ("Never resume mid-expedition in this slice"), so closing the game mid-run loses it.
+- Save on entering a room and when its result is settled. Default for fights: loading starts that fight again from its first round with the same seed, so quitting is no way out of a bad roll. Event results are saved before they are shown, for the same reason.
+- Done when: [ ] quitting in any room, at camp or in a fight comes back to the same place; [ ] party, map, alforja, Luz, hunger, buffs and ledger match; [ ] reloading can't change a result already rolled; [ ] the crash card (P8-02) mentions the saved expedition; [ ] save bump, migration, tests
+
+### Combat
+
+### P9-20 · M · Class combos
+- Status: `todo` · Depends: — · Spec: `01` §2, `03`
+- A skill leaves an opening that a companion's skill can use, building on the statuses that exist (Fichado, Amarrado, Atarantado, Quemado…). At least 12 pairs with their own names, so that no class is without one. The skill button shows when a combo is ready.
+- Done when: [ ] 12+ combos in data; [ ] shown on the skill button, its tooltip and the log; [ ] class parity stays within ±8 (P7-07's sim frame); [ ] tests
+
+### P9-21 · M · Enemies announce their big attacks
+- Status: `todo` · Depends: — · Spec: `01` §2, `05` §2.7
+- Bosses and elites prepare their strongest skill one turn ahead, with an icon and a tooltip on the unit. Guarding, stunning, moving out of reach or killing the enemy answers it. Ordinary enemies stay unannounced.
+- Done when: [ ] `telegraph` in enemy data, checked by the validator; [ ] every apex boss has one; [ ] stunning cancels it; [ ] the icon doesn't rely on colour alone; [ ] boss sims back in band
+
+### P9-22 · M · Fights where the place matters
+- Status: `todo` · Depends: — · Spec: `05` §1, §3
+- Only a few bosses change the arena today. Add fight conditions per region (*Neblina*, *Cañal en llamas*, *Piso podrido*, *Campanadas*, *Lava cerca*) that affect both sides and that the player can use, on a share of regular fights.
+- Done when: [ ] 2 per regular region in data; [ ] shown before the first turn and in a tooltip; [ ] sims in band; [ ] tests
+
+### Heroes
+
+### P9-30 · L→ split · A personal quest per class
+- Status: split into P9-30a–c · Depends: P9-10b · Spec: `03`, `08`, `05` §5
+- A hero at high resolve gets a short story of their class: a card in town, one special mission, a choice, and a lasting reward (default: a unique accessory for that class).
+- **P9-30a · M · Framework and 4 classes** (Campesino, Abuela, Tecnólogo, Montador). Status: `todo`
+- **P9-30b · M · 6 more classes.** Status: `todo` · Depends: P9-30a
+- **P9-30c · M · The last 6**, with the Chamán Bribri written respectfully (owner 2026-11-26). Status: `todo` · Depends: P9-30a
+- Done when: [ ] each quest can be finished and failed; [ ] a hero's death ends it cleanly; [ ] owner reads the texts
+
+### P9-31 · L→ split · Specializations
+- Status: split into P9-31a–b · Spec: `03`, `01` §6.3
+- At high resolve (default: level 4) each hero chooses one of two paths at the Casa Comunal, for good. A path changes one or two known skills and a stat; it adds no eighth skill, so the 7-per-class rule holds.
+- **P9-31a · M · Engine, screen and 4 classes.** Status: `todo` · Depends: —
+- **P9-31b · M · The other 12 classes and balance.** Status: `todo` · Depends: P9-31a
+- Done when: [ ] 2 paths per class in data; [ ] both paths of a class within ±8 of the median in the sim; [ ] save bump, tests
+
+### P9-32 · S · Rename heroes
+- Status: `todo` · Depends: — · Spec: `02`
+- A pencil on the hero sheet in town. A length limit that fits every card at "Muy grande", no empty names, and recruits still skip names in use.
+- Done when: [ ] the name shows everywhere, including logs and old bookings; [ ] saved; [ ] tests
+
+### Hacienda
+
+### P9-40 · M · Cemetery
+- Status: `todo` · Depends: — · Spec: `02`, `08`
+- The fallen are saved, but they only show as a count on the ending screen and as candidates for the resurrection event. Add a *Cementerio* to the town with a grave per hero: name, class, week, region, what killed them, and an epitaph. Once a week, leaving flowers calms stress a little.
+- `limits.graveyard_cap` keeps only 12, so keep a short record of every fallen hero apart from the full hero data. The cause, region and week of death aren't kept today; older graves show what is known.
+- Done when: [ ] building with town art (repaint, P4-19); [ ] every death listed; [ ] older saves keep their dead; [ ] tests
+
+### P9-41 · L→ split · Town residents
+- Status: split into P9-41a–b · Spec: `02` §12, `08`
+- The people who run the buildings, each with a portrait and a small story told over several weeks (the padre, the cantinera, the herrero, the pulpero, the doctora del EBAIS…).
+- **P9-41a · M · Engine and 3 residents.** Conversations gated by week, region clears and earlier choices; a mark on the building when there is something new. Status: `todo` · Depends: —
+- **P9-41b · M · The other residents.** Status: `todo` · Depends: P9-41a
+- Done when: [ ] each story has at least 4 steps and one choice with an effect; [ ] portraits with metadata; [ ] owner reads the texts
+
+### P9-42 · M · The town changes as you improve it
+- Status: `todo` · Depends: — · Spec: `02` §1, `11`
+- Buildings look the same at every upgrade level. Paint three states of each (run-down, repaired, thriving) with `tools/town_paint.py`, chosen by how much of the building's upgrades are bought. Region clears also show in town (lights, people, papel picado).
+- Done when: [ ] 3 states per upgradable building, with metadata; [ ] seams invisible next to neighbours in any state; [ ] texture budget holds (`data/perf_budget.json`); [ ] owner look
+
+### Items and enemies
+
+### P9-50 · M · More trinket sets
+- Status: `todo` · Depends: P8-06 · Spec: `04` §9
+- One set exists (*Atuendo de sabanero*). Bring it to 8, mixing existing accessories with new ones and aimed at different roles. Both pieces fill both accessory slots, so a set must beat two good single trinkets for some builds, but not for all.
+- Done when: [ ] 8 sets; [ ] new icons with metadata; [ ] sim: no set moves a class out of the ±8 band
+
+### P9-51 · S · More cursed trinkets
+- Status: `todo` · Depends: P3-05b · Spec: `02` §8
+- From 5 to 15, still sold only at the Feria. Favour drawbacks that change how you play (no Guard, always drawn to position 1, eats double) over plain stat losses.
+- Done when: [ ] 15 cursed accessories; [ ] at least 5 with a rule-changing drawback; [ ] icons with metadata; [ ] validator clean
+
+### P9-60 · M · Bestiary
+- Status: `todo` · Depends: — · Spec: `05` §2, `08`
+- *Bestiario*: a page per enemy that fills in as you fight it: portrait on sight, skills once used, elements and resistances after a few kills, lore and drops later. Kill counts are saved. Bosses hide their phases until seen. Opened from the hub and from an enemy in a fight.
+- Decision needed (default): enemy tooltips keep showing what they show now; the Bestiario adds to them and hides nothing.
+- Done when: [ ] all 64 enemies; [ ] a short lore text for each; [ ] keyboard use; [ ] older saves start empty; [ ] tests
+
+### P9-61 · M · More infernales
+- Status: `todo` · Depends: — · Spec: `05` §2.5, §2.7
+- 9 infernales against 11 to 15 in the other families. Add 5 ordinary or elite ones for the Ruinas and the Portón: one basic attack + 1–3 specials, elements, 3 drops, Tico names, framed portraits.
+- Done when: [ ] 5 enemies with portraits and metadata; [ ] in the pools and at least 2 authored squads; [ ] Ruinas and Portón sims in band
+
+### Visuals
+
+### P9-70 · M · Combat effects
+- Status: `todo` · Depends: — · Spec: `10`, `13`
+- Attacks are pose swaps and tweens. Add particles for each element, for hits, crits, healing and statuses, chosen from data by skill type and element.
+- Done when: [ ] every element and skill kind has one; [ ] off or softer with "Reducir movimiento"; [ ] skipped in `instant` sims; [ ] frame budget holds
+
+### P9-71 · S · Camera on the big moments
+- Status: `todo` · Depends: P9-70 · Spec: `10`
+- A short zoom and pause on crits, Al Borde and boss phase changes, following the combat speed setting. Off with "Reducir movimiento".
+- Done when: [ ] all three moments; [ ] click targets stay right during and after the zoom; [ ] nothing leaves the screen at text size "Muy grande"
+
+### P9-72 · M · Weather and candlelight
+- Status: `todo` · Depends: — · Spec: `01` §4.5, `10`
+- Visual only (no ambient sound). Candlelight that flickers and closes in as Luz drops, rain, mist, ash and sparks by region, and rain in town during *Temporada de lluvias*.
+- Done when: [ ] each Luz tier and each region looks different; [ ] text contrast still passes in the darkest tier; [ ] off with "Reducir movimiento"; [ ] frame budget holds
+
+### Usability
+
+### P9-80 · M · Save slots
+- Status: `todo` · Depends: P9-02a · Spec: `10`, `14`
+- One `user://save.json` today. Three slots on the title screen, each showing week, colones, regions cleared and date. The existing save becomes slot 1; each slot keeps its own `.bak`, and the broken-save and newer-save handling work per slot.
+- Done when: [ ] create, load and delete (with confirmation); [ ] the old save is moved, never lost; [ ] the report zip includes every slot; [ ] tests
+
+### P9-81 · M · Gamepad
+- Status: `todo` · Depends: P7-10 · Spec: `10` "Accessibility"
+- The d-pad already walks the map through `ui_*`. Cover the rest: focus on every screen, combat hotkeys, tabs, tooltips on focus, moving items without dragging, and button prompts that follow the last device used.
+- Done when: [ ] an expedition and a week in town with only a gamepad; [ ] prompts switch by themselves; [ ] keyboard play unchanged (`test_keyboard`); [ ] tried on a real gamepad by the owner
+
+### P9-82 · M · Achievements
+- Status: `todo` · Depends: — · Spec: `08`
+- About 30 *Logros* in `data/achievements.json`, kept outside the campaign save so they last across campaigns, with a page and a small notice. Written so a store's achievements can be connected later.
+- Done when: [ ] 30 achievements, each with a test that unlocks it; [ ] secret ones hide their text; [ ] off in `-s` runs
+
+### P9-83 · S · Expedition history
+- Status: `todo` · Depends: — · Spec: `02`
+- *Bitácora*: past expeditions with week, region, difficulty, party, result, loot and deaths, plus campaign totals. Keep the last 100. Telemetry isn't the source: the player can delete it.
+- Done when: [ ] a page in the hub; [ ] saved with migration; [ ] shown in brief on the ending screen; [ ] tests
+
+### Reach
+
+### P9-90 · L→ split · English translation
+- Status: split into P9-90a–d · Depends: P7-05 · Spec: `08`, `10` "Localization"
+- `locale/en.po` has about 74 of 4,100 texts. Tico names and folklore stay in Spanish with a short gloss where needed. New P9 text adds to the total, so finish this late.
+- **P9-90a · M · Glossary of terms, then every UI string.** Status: `todo`
+- **P9-90b · M · Items, skills, statuses, enemies, quirks, upgrades.** Status: `todo` · Depends: P9-90a
+- **P9-90c · M · Events, story, hints, Glosario.** Status: `todo` · Depends: P9-90a
+- **P9-90d · S · A fluent reader plays it in English** and corrects jokes and tone. Status: `todo` (human) · Depends: P9-90b, P9-90c
+- Done when: [ ] no Spanish left on an English screen except chosen names; [ ] placeholders and plurals checked by a script; [ ] UI audit passes in English at 1.0 and 1.3; [ ] "(prueba)" removed from the language menu
+
+### P9-91 · S · Steam Deck check
+- Status: `todo` · Depends: P9-81 · Spec: `06` §4
+- 1280×800, readable text at arm's length, gamepad only, suspend and resume, and the Linux build. Whatever can be checked without the device goes first; the rest needs a real Deck.
+- Done when: [ ] UI audit at 1280×800; [ ] text on screen meets the Deck's minimum size; [ ] owner's or a tester's run on a real Deck
+
+### P9-99 · S · P9 sign-off (owner)
+- Status: `todo` · Depends: all P9
+- Done when: [ ] the owner plays the new missions, a resumed run and a won campaign's new modes
