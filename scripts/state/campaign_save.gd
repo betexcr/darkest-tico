@@ -1,4 +1,4 @@
-extends "res://scripts/state/state_core.gd"
+extends "res://scripts/state/expedition_state.gd"
 
 ## GameState (P9-02, doc 13 §2): what a save holds and how any older version loads.
 ## Files, backups and slots are SaveService's. A new saved key goes in to_save_dict and apply_save_data.

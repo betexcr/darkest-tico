@@ -12,7 +12,7 @@ extends Node
 ## include_filter must cover each one), so this list follows the code.
 const FILE_CONSTS := {
 	"res://scripts/autoload/game_state.gd": ["HEROES_PATH", "SKILLS_PATH", "ENEMIES_PATH", "ITEMS_PATH", "CURIOS_PATH"],
-	"res://scripts/state/state_core.gd": ["DEFAULT_REGION_PATH"],
+	"res://scripts/state/expedition_state.gd": ["DEFAULT_REGION_PATH"],
 	"res://scripts/autoload/sfx.gd": ["DATA_PATH"],
 	"res://scripts/domain/balance.gd": ["DATA_PATH"],
 	"res://scripts/domain/region_progress.gd": ["DATA_PATH"],

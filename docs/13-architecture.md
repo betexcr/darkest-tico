@@ -27,6 +27,7 @@ Units are plain dictionaries everywhere. A hero is one dictionary that lives in 
 | Layer (bottom first) | Holds |
 |---|---|
 | `scripts/state/state_core.gd` | The state variables and the rules on them |
+| `scripts/state/expedition_state.gd` | One expedition: the mission variables, `start_mission` … `complete_mission`, moving, Luz, hunger, curios and event outcomes, hazards, the roaming mini-boss, `build_combat_context_for_node`, rewards |
 | `scripts/state/campaign_save.gd` | `SAVE_VERSION`, `to_save_dict`, `apply_save_data` and its migrations, `_sanitize_runtime_hero` |
 | `scripts/autoload/game_state.gd` | The autoload: boot and catalogs, hero creation and art, item cards, equipping, story and diary, hints, the dev menu |
 
