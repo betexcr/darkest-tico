@@ -1,0 +1,46 @@
+{
+  "id": "sprite_pescador_pacifico_attack",
+  "prompt": "character sheet, weathered fisherman, black beard and mustache, dark green floppy cap, black work shirt, dark trousers, rubber boots, six poses, same clothes and a long fishing gaff hook in each, full body, plain flat grey background, dark gothic oil painting, folk horror, rim lighting, muted earthy colors, painterly",
+  "negative_prompt": "woman, sword, gun, empty hands, dancing, jungle, plants, foliage, trees, building, scenery, room, multiple characters, duplicate, candle, fire, cropped, close-up, sketch, signature, text, watermark, photo, 3d render, anime, blurry, lowres, deformed face, extra limbs, extra fingers",
+  "seed": 5420,
+  "steps": 20,
+  "cfg_scale": 7.0,
+  "sampler": "DPM++ 2M Karras",
+  "resolution": "960x960 sheet, cell 2 of 6",
+  "mode": "sheet",
+  "pose_control": "lllyasviel/control_v11p_sd15_openpose",
+  "reference": {
+    "image": "assets/portraits/pescador_pacifico.png",
+    "ip_adapter": "h94/IP-Adapter/models/ip-adapter-plus_sd15.safetensors",
+    "scale": 0.6
+  },
+  "cutout": "isnet-general-use",
+  "model": "Lykon/dreamshaper-8",
+  "generator": "tools/sd_sprites.py (diffusers)",
+  "timestamp": "2026-12-21T06:53:43+00:00",
+  "redo": {
+    "prompt": "weathered fisherman, black beard and mustache, dark green floppy cap, black work shirt, dark trousers, rubber boots, facing left, violent lunge, right arm raising a long fishing gaff hook toward the left, snarling, full body, plain grey background, dark gothic oil painting, folk horror, rim lighting, muted earthy colors, painterly",
+    "seed": 5421,
+    "mode": "txt2img + openpose + portrait",
+    "strength": 0.9
+  },
+  "face_pass": {
+    "tool": "tools/sd_faces.py",
+    "detector": "opencv/face_detection_yunet/face_detection_yunet_2023mar.onnx",
+    "face_box": [
+      93,
+      76,
+      42,
+      51
+    ],
+    "prompt": "close-up of the face of weathered fisherman, black beard and mustache, dark green floppy cap, black work shirt, dark trousers, rubber boots, detailed face, clear eyes, dark gothic oil painting, folk horror, rim lighting, muted earthy colors, painterly",
+    "negative_prompt": "deformed face, asymmetric eyes, extra eyes, melted face, blurry, lowres, bad anatomy, text, watermark, signature, photo, 3d render, anime, mask",
+    "seed": 7101,
+    "strength": 0.5,
+    "steps": 30,
+    "cfg_scale": 6.0,
+    "reference": "assets/portraits/pescador_pacifico.png (face crop)",
+    "ref_scale": 0.5,
+    "model": "Lykon/dreamshaper-8"
+  }
+}
