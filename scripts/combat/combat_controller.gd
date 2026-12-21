@@ -50,6 +50,8 @@ var enemy_spawner: Callable
 ## No pauses between steps (headless sim, tools/sim_combat.gd). With stub units whose
 ## play_* calls return at once, every action then resolves synchronously.
 var instant: bool = false
+## P9-70: draws the effects (scripts/combat/combat_fx.gd), set by the screen; null in sims.
+var fx = null
 
 ## Forced moves from this action's hits ({unit, skill}), applied after the animations.
 var _queued_moves: Array = []
@@ -191,6 +193,7 @@ func use_skill(skill: Dictionary, ally: Dictionary = {}) -> void:
 		_log(tr("%s (paranoia) desconfía y no usa %s.") % [hero.get("name", "?"), skill.get("name", "?")], "cc7744")
 		await _after_action(enemy_before, party_before)
 		return
+	_fx("cast", [_unit_for_hero(hero), skill, hero])
 	await _unit_for_hero(hero).play_action("attack" if kind == "attack" else "cast")
 	# P6-04: a hero who changed position since their last action gets the skill's after_move bonus.
 	var moved: bool = bool(hero.get("_moved", false))
@@ -231,6 +234,7 @@ func use_item(item_id: String, ally: Dictionary) -> void:
 				_log(tr("¡%s se santiguó: no le hace nada!") % tgt.get("name", "?"), "e6e0c8")
 				dmg = 0
 			if dmg > 0 and not tgt.is_empty():
+				_fx("prime", [_unit_for_enemy(tgt), item.get("effects", {}), {}])
 				_apply_damage_to_enemy(tgt, dmg)
 				_log(tr("%s recibe %d de daño.") % [tgt.get("name", "?"), dmg], "ddbb55")
 			var ap = item.get("effects", {}).get("applies", null)
@@ -261,6 +265,7 @@ func guard() -> void:
 	_awaiting_hero = false
 	hero["guarding"] = true
 	_sfx("guard")
+	_fx("moment", ["guard", _unit_for_hero(hero)])
 	_log(tr("%s se pone en guardia (mitad de daño físico hasta su próximo turno).") % hero.get("name", "?"), "88aacc")
 	var u = _unit_for_hero(hero)
 	if u != null:
@@ -470,6 +475,7 @@ func _process_turn() -> void:
 			continue
 		_set_active(hero)
 		hero["guarding"] = false
+		_fx("prime_statuses", [_unit_for_hero(hero)])
 		var tk: Dictionary = StatusEffectsScript.tick(hero)
 		_log_all(tk["logs"])
 		if int(tk["damage"]) > 0 or int(tk["heal"]) > 0 or int(tk["stress"]) > 0:
@@ -582,6 +588,7 @@ func _resolve_support(hero: Dictionary, skill: Dictionary, ally: Dictionary) -> 
 		who.append(str(t.get("name", "?")))
 	_log(tr("%s usa %s → %s") % [hero.get("name", "?"), skill.get("name", "?"), ", ".join(who)], "88bb88")
 	for t in targets:
+		_fx("support", [_unit_for_hero(t), skill])
 		if skill.has("heal_min"):
 			var amt: int = randi_range(int(skill["heal_min"]), int(skill.get("heal_max", skill["heal_min"])))
 			if _heal(t, amt):
@@ -681,6 +688,7 @@ func _strike(hero: Dictionary, skill: Dictionary, enemy: Dictionary, am: Diction
 		var mu = _unit_for_enemy(enemy)
 		if mu != null:
 			mu.float_text(tr("Falla"), COLOR_MISS)
+			_fx("moment", ["miss", mu])
 		_sfx("miss")
 		_log_all(StressSystemScript.add_stress(hero, BalanceScript.int_of("combat.miss_stress")))
 		_enemy_riposte(enemy, hero)
@@ -699,6 +707,7 @@ func _strike(hero: Dictionary, skill: Dictionary, enemy: Dictionary, am: Diction
 	var was_marked: bool = StatusEffectsScript.has(enemy, "fichado")
 	if eprot > 0:
 		dmg = CombatResolverScript.final_damage(dmg, 0, eprot)
+	_fx("prime", [_unit_for_enemy(enemy), skill, hero])
 	if crit:
 		enemy["_crit_hit"] = true
 	if StatusEffectsScript.use_aegis(enemy):
@@ -1023,6 +1032,7 @@ func _enemy_reposition(enemy: Dictionary) -> void:
 
 func _enemy_turn(enemy: Dictionary) -> void:
 	# Ailments tick first; a stunned enemy loses its turn.
+	_fx("prime_statuses", [_unit_for_enemy(enemy)])
 	var tk: Dictionary = StatusEffectsScript.tick(enemy)
 	_log_all(tk["logs"])
 	if int(tk["heal"]) > 0:
@@ -1085,6 +1095,7 @@ func _enemy_turn(enemy: Dictionary) -> void:
 	var party_before: Array = _party_snapshot()
 	var eu = _unit_for_enemy(enemy)
 	if eu != null:
+		_fx("cast", [eu, skill, enemy])
 		await eu.play_action("cast" if magical else "attack")
 	_log(tr("%s usa %s%s.") % [enemy.get("name", "?"), skill.get("name", "?"), tr(" (mágico)") if magical else ""], "cc6655")
 	var dmg_range: Array = skill.get("damage", [4, 9])
@@ -1098,6 +1109,7 @@ func _enemy_turn(enemy: Dictionary) -> void:
 			var du = _unit_for_hero(t)
 			if du != null:
 				du.float_text(tr("Esquiva"), COLOR_MISS)
+				_fx("moment", ["miss", du])
 			_sfx("miss")
 			if single:
 				await _hero_riposte(t, enemy)
@@ -1117,6 +1129,7 @@ func _enemy_turn(enemy: Dictionary) -> void:
 			if cu != null:
 				cu.float_text(tr("¡Crítico!"), COLOR_CRIT)
 		if dmg > 0:
+			_fx("prime", [_unit_for_hero(t), skill, enemy, crit])
 			_log(tr("  %s recibe %d.") % [t.get("name", "?"), dmg], "cc6655")
 			_apply_damage_to_hero(t, dmg, physical)
 		# Murciélago de bodega (P2-04): every hit drains the Luz.
@@ -1251,6 +1264,7 @@ func _try_apply(unit: Dictionary, ap: Dictionary, crit: bool, indent: String) ->
 	var msg: String = StatusEffectsScript.apply(unit, str(ap.get("status", "")), int(ap.get("turns", 0)), int(ap.get("value", 0)), opts)
 	if msg != "":
 		var sid: String = str(ap.get("status", ""))
+		_fx("status", [_unit_for_hero(unit) if _unit_for_hero(unit) != null else _unit_for_enemy(unit), sid])
 		_sfx("stun" if sid == "aturdido" else ("debuff" if StatusEffectsScript.is_negative(sid) else "buff"))
 		_log(indent + msg, "cc9944" if StatusEffectsScript.is_negative(sid) else "88bbdd")
 
@@ -1309,9 +1323,11 @@ func _enemy_support(enemy: Dictionary, skill: Dictionary) -> void:
 	var targets: Array = _ally_targets(enemy, skill)
 	var eu = _unit_for_enemy(enemy)
 	if eu != null:
+		_fx("cast", [eu, skill, enemy])
 		await eu.play_action("cast")
 	_log(tr("%s usa %s → %s.") % [enemy.get("name", "?"), skill.get("name", "?"), ", ".join(targets.map(func(e): return str(e.get("name", "?"))))], "cc6655")
 	for e in targets:
+		_fx("support", [_unit_for_enemy(e), skill])
 		for ap in _applies_list(skill.get("applies", null)):
 			_try_apply(e, ap, false, "  ")
 	_refresh_units()
@@ -1667,6 +1683,7 @@ func _animate_party_changes(before: Array) -> void:
 		if bool(h.get("al_borde", false)) and not bool(b["borde"]) and not bool(h.get("dead", false)):
 			_sfx("al_borde")
 			_hint("al_borde")
+		_fx("impact", [hero_units[k], lost, false, bool(h.get("dead", false)) and not bool(b["dead"])])
 		if bool(h.get("dead", false)) and not bool(b["dead"]):
 			await hero_units[k].play_death(maxi(lost, 0))
 		elif lost > 0 or (bool(h.get("al_borde", false)) and not bool(b["borde"])):
@@ -1689,6 +1706,7 @@ func _animate_enemy_changes(before: Array) -> void:
 		var lost: int = was - int(e.get("hp", 0))
 		var crit: bool = bool(e.get("_crit_hit", false))
 		e.erase("_crit_hit")
+		_fx("impact", [enemy_units[k], lost, crit, bool(e.get("dead", false)) and was > 0])
 		if bool(e.get("dead", false)) and was > 0:
 			await enemy_units[k].play_death(lost, crit)
 		elif lost > 0:
@@ -1701,6 +1719,12 @@ func _animate_enemy_changes(before: Array) -> void:
 func _sfx(id: String) -> void:
 	if not instant:
 		Sfx.play(id)
+
+
+## Tells the effect layer what happened (P9-70); nothing in `instant` mode.
+func _fx(what: String, args: Array) -> void:
+	if fx != null and not instant:
+		fx.callv(what, args)
 
 
 ## A tutorial hint card (P7-02); none in `instant` mode.

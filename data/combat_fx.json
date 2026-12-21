@@ -1,0 +1,275 @@
+{
+  "_doc": "Combat effects (P9-70), drawn by scripts/combat/combat_fx.gd; checked by tools/validate_fx.py. Only looks: nothing here changes a rule. elements: per element its colour, the effect of a hit and (color) the tint of the caster's gathering. kinds: per skill kind (hero attack | heal | buff; enemy physical | magical | allies): `weapon` true = the blow uses `hits`, `cast` = effect on whoever acts, `impact` = effect on whoever receives it (an element's own impact replaces it), `color` = tint. hits: the look of a physical blow by skill, hero class or enemy family. statuses: effect and tint when a status lands (`_good` / `_bad` for any status without a row). ticks: the effect of the damage a status does each turn. moments: crit, death, miss, guard, phase (a boss changes phase), al_borde. effects: a colour and layers. Sizes are pixels on a fighter 250 px tall, `at` is from the middle of the picture (+y down, +x away from whoever struck). Layer types: particles (tex, n, life, burst 0-1, dir and spread in degrees, speed [min,max], grav [x,y], damp, pull = radial push (negative = inward), swirl, ring = spawn on a circle, area [w,h], size [min,max], grow shrink|grow|pop|flat, spin, align, colors over life, add = light instead of paint, delay); glow (one picture that grows from size[0] to size[1] and fades; stretch, rot, spin, move, rise); slash (count, len, width, bend, gap, rot); bolt (from, to, width, branches, flicks). Textures: scripts/ui/fx_textures.gd. Colours: #rrggbb[aa], or @ / @light / @dark (the tint) with an optional :alpha.",
+  "elements": {
+    "fuego": { "color": "#ff8a2e", "impact": "fuego" },
+    "hielo": { "color": "#a8dcff", "impact": "hielo" },
+    "rayo": { "color": "#9fc4ff", "impact": "rayo" },
+    "agua": { "color": "#5fb0d8", "impact": "agua" },
+    "tierra": { "color": "#b98a50", "impact": "tierra" },
+    "viento": { "color": "#bfe0cc", "impact": "viento" },
+    "sagrado": { "color": "#ffdf8c", "impact": "sagrado" },
+    "oscuridad": { "color": "#8a4fd0", "impact": "oscuridad" }
+  },
+  "kinds": {
+    "attack": { "weapon": true },
+    "heal": { "cast": "carga", "impact": "cura", "color": "#8fe07a" },
+    "buff": { "cast": "carga", "impact": "animo", "color": "#ffcf6a" },
+    "physical": { "weapon": true },
+    "magical": { "cast": "carga", "impact": "magia", "color": "#b070c8" },
+    "allies": { "cast": "carga", "impact": "animo", "color": "#d0503c" }
+  },
+  "hits": {
+    "default": "golpe",
+    "skills": {
+      "golpe_de_faena": "golpe", "grito_de_montana": "onda", "dron_casero": "disparo", "exploit_zero_day": "chispazo",
+      "corneta_de_corral": "onda", "silbatazo": "onda", "linterna_en_la_cara": "destello", "libreta_de_reportes": "golpe",
+      "deuda_espiritual": "magia", "maldicion_del_guacimo": "magia", "marca_del_bosque": "magia", "susurro_de_sibu": "magia",
+      "raices_vivas": "tierra", "lluvia_de_talamanca": "agua", "trampa_de_lazo": "latigo", "polvazo": "polvo", "derrape": "polvo",
+      "agua_bendita_del_tubo": "salpicon", "red_enredada": "latigo", "golpe_de_remo": "golpe", "aguas_tranquilas": "corte",
+      "patada_de_corral": "golpe", "entrada_brava": "golpe", "cajuelazo": "golpe", "formon_certero": "estocada", "tiza_voladora": "polvo",
+      "espuela_corta": "estocada", "garrochazo": "estocada"
+    },
+    "classes": {
+      "campesino": "corte", "abuela": "golpe", "tecnologo": "chispazo", "montador": "latigo", "guachiman": "golpe",
+      "medica_josefina": "corte", "curandero": "golpe", "exorcista": "golpe", "chaman_bribri": "golpe", "maestra_rural": "golpe",
+      "pistero_motocross": "golpe", "cazadora_cerro": "disparo", "artesano_sarchi": "golpe", "cafetalera": "corte",
+      "pescador_pacifico": "estocada", "sabanero_guanacaste": "latigo"
+    },
+    "families": { "espantos": "garra_fria", "culto": "corte", "bestias": "garra", "penados": "golpe", "infernales": "garra" }
+  },
+  "statuses": {
+    "_good": { "effect": "animo", "color": "#ffcf6a" },
+    "_bad": { "effect": "polvo_malo", "color": "#8a5aa8" },
+    "sangrado": { "effect": "sangre", "color": "#c81e1e" },
+    "quemado": { "effect": "brasas", "color": "#ff8a2e" },
+    "veneno": { "effect": "burbujas", "color": "#8fc83c" },
+    "aturdido": { "effect": "estrellas", "color": "#ffe27a" },
+    "espabilado": { "effect": "animo", "color": "#bfe6ff" },
+    "salado": { "effect": "polvo_malo", "color": "#a07ab8" },
+    "fichado": { "effect": "marca", "color": "#e8402e" },
+    "susto": { "effect": "susto", "color": "#8f86c8" },
+    "chiva": { "effect": "animo", "color": "#ffcf6a" },
+    "encarrerado": { "effect": "animo", "color": "#ff9a3c" },
+    "cuidado": { "effect": "escudo", "color": "#8fb8e0" },
+    "cuidando": { "effect": "escudo", "color": "#8fb8e0" },
+    "guardia": { "effect": "escudo", "color": "#8fb8e0" },
+    "respondon": { "effect": "respondon", "color": "#ff7a4a" },
+    "sobado": { "effect": "cura", "color": "#8fe07a" },
+    "santiguado": { "effect": "bendicion", "color": "#ffe9b0" },
+    "agazapado": { "effect": "humo", "color": "#4a4652" },
+    "amarrado": { "effect": "amarre", "color": "#c09a5a" },
+    "embargado": { "effect": "marca", "color": "#c8a04a" }
+  },
+  "ticks": { "sangrado": "sangre", "quemado": "brasas", "veneno": "burbujas" },
+  "moments": { "crit": "critico", "death": "muerte", "miss": "falla", "guard": "escudo", "phase": "fase", "al_borde": "al_borde" },
+  "effects": {
+    "carga": { "color": "#ffcf6a", "layers": [
+      { "type": "glow", "tex": "soft", "at": [0, 20], "size": [220, 120], "color": "@:0.42", "life": 0.75, "rise": 0.5 },
+      { "type": "glow", "tex": "ring", "at": [0, 112], "size": [200, 90], "stretch": [1, 0.3], "color": "@:0.55", "life": 0.7, "rise": 0.35 },
+      { "type": "particles", "tex": "soft", "n": 26, "life": 0.62, "burst": 0.25, "ring": 105, "speed": [0, 8], "pull": -420, "swirl": 90, "size": [6, 14], "grow": "pop", "colors": ["@:0.2", "@", "@light"], "add": true },
+      { "type": "particles", "tex": "spark", "at": [0, 90], "area": [90, 20], "n": 10, "life": 0.6, "burst": 0.2, "dir": -90, "spread": 8, "speed": [90, 210], "size": [12, 26], "align": true, "colors": ["@light", "@"], "add": true, "delay": 0.1 }
+    ] },
+    "fuego": { "color": "#ff8a2e", "layers": [
+      { "type": "glow", "tex": "soft", "at": [0, 20], "size": [120, 330], "color": "#ff7a20b0", "life": 0.45 },
+      { "type": "particles", "tex": "puff", "at": [0, 70], "area": [120, 50], "n": 26, "life": 0.7, "burst": 0.55, "dir": -90, "spread": 16, "speed": [80, 260], "grav": [0, -260], "size": [30, 78], "grow": "pop", "turn": true, "spin": 90, "colors": ["#ffd070a0", "#ff8a2890", "#d0380c80", "#50120a40"], "add": true },
+      { "type": "particles", "tex": "puff", "at": [0, -10], "area": [90, 60], "n": 9, "life": 0.95, "burst": 0.6, "dir": -80, "spread": 30, "speed": [50, 120], "grav": [20, -70], "size": [50, 110], "grow": "grow", "turn": true, "spin": 30, "colors": ["#1a121000", "#1c141090", "#14101060"], "delay": 0.12 },
+      { "type": "particles", "tex": "soft", "at": [0, 30], "area": [80, 90], "n": 30, "life": 1.0, "burst": 0.8, "dir": -90, "spread": 70, "speed": [60, 300], "grav": [30, -90], "damp": 60, "size": [3, 8], "colors": ["#fff2b8", "#ffa436", "#e0400c"], "add": true }
+    ] },
+    "hielo": { "color": "#a8dcff", "layers": [
+      { "type": "glow", "tex": "soft", "size": [90, 280], "color": "#8fd0ff90", "life": 0.4 },
+      { "type": "particles", "tex": "shard", "at": [0, 10], "area": [50, 80], "n": 18, "life": 0.7, "burst": 0.95, "dir": -60, "spread": 120, "speed": [120, 360], "grav": [0, 520], "size": [14, 34], "grow": "flat", "spin": 380, "colors": ["#f2fbff", "#a8dcff", "#5c9cd0c0"] },
+      { "type": "particles", "tex": "puff", "at": [0, 60], "area": [120, 50], "n": 12, "life": 1.0, "burst": 0.7, "dir": 0, "spread": 180, "speed": [20, 70], "damp": 30, "size": [50, 105], "grow": "grow", "turn": true, "colors": ["#cfeaff70", "#a8cfe840", "#90b8d820"] },
+      { "type": "particles", "tex": "star", "area": [130, 190], "n": 9, "life": 0.7, "burst": 0.2, "speed": [0, 10], "size": [14, 34], "grow": "pop", "colors": ["#ffffff", "#bfe6ff"], "add": true, "delay": 0.08 }
+    ] },
+    "rayo": { "color": "#9fc4ff", "layers": [
+      { "type": "glow", "tex": "soft", "size": [220, 360], "color": "#88b0ffa0", "life": 0.32, "rise": 0.05 },
+      { "type": "bolt", "from": [30, -300], "to": 80, "width": 5, "branches": 4, "flicks": 4, "color": "#7fa8ff", "core": "#f6faff", "life": 0.42 },
+      { "type": "particles", "tex": "spark", "at": [0, 60], "n": 26, "life": 0.5, "burst": 0.95, "dir": -90, "spread": 100, "speed": [140, 480], "grav": [0, 700], "size": [10, 28], "align": true, "colors": ["#ffffff", "#bcd4ff", "#5a80e0"], "add": true },
+      { "type": "glow", "tex": "ring", "at": [0, 108], "size": [40, 260], "stretch": [1, 0.28], "color": "#9fc4ffb0", "life": 0.4 }
+    ] },
+    "agua": { "color": "#5fb0d8", "layers": [
+      { "type": "glow", "tex": "soft", "size": [100, 260], "color": "#4a98c070", "life": 0.45 },
+      { "type": "particles", "tex": "puff", "at": [0, 40], "area": [70, 60], "n": 14, "life": 0.6, "burst": 0.9, "dir": -80, "spread": 60, "speed": [60, 230], "grav": [0, 420], "size": [30, 74], "grow": "grow", "turn": true, "colors": ["#e8f4f890", "#9cc4d460", "#4c7c9030"] },
+      { "type": "particles", "tex": "drop", "at": [0, 0], "area": [60, 70], "n": 44, "life": 0.8, "burst": 0.88, "dir": -85, "spread": 60, "speed": [130, 420], "grav": [0, 820], "size": [6, 17], "align": true, "grow": "flat", "colors": ["#f4fbffe0", "#b4dcecd0", "#6ca8c4a0"] },
+      { "type": "glow", "tex": "ring", "at": [0, 112], "size": [40, 250], "stretch": [1, 0.28], "color": "#a8dcf0a0", "life": 0.6, "delay": 0.12 }
+    ] },
+    "tierra": { "color": "#b98a50", "layers": [
+      { "type": "particles", "tex": "puff", "at": [0, 98], "area": [140, 24], "n": 16, "life": 0.95, "burst": 0.85, "dir": -90, "spread": 80, "speed": [30, 130], "damp": 40, "size": [54, 120], "grow": "grow", "turn": true, "spin": 20, "colors": ["#a07c50a0", "#7a5a3870", "#4a382830"] },
+      { "type": "particles", "tex": "rock", "at": [0, 90], "area": [110, 20], "n": 20, "life": 0.85, "burst": 0.95, "dir": -90, "spread": 40, "speed": [190, 460], "grav": [0, 960], "size": [7, 24], "grow": "flat", "spin": 420, "colors": ["#c8a070", "#8c6a44", "#54402c"] },
+      { "type": "slash", "at": [0, 108], "count": 1, "len": 210, "width": 13, "bend": -6, "color": "#3a2818e0", "core": "#e0b070c0", "life": 0.6, "add": false }
+    ] },
+    "viento": { "color": "#bfe0cc", "layers": [
+      { "type": "slash", "at": [0, -5], "count": 3, "len": 270, "width": 15, "bend": 40, "gap": 46, "rot": -14, "color": "#a8d8bc90", "core": "#f4fff8", "life": 0.5 },
+      { "type": "particles", "tex": "spark", "at": [-90, 0], "area": [30, 190], "n": 20, "life": 0.45, "burst": 0.5, "dir": 0, "spread": 10, "speed": [320, 640], "size": [18, 44], "align": true, "colors": ["#ffffff20", "#dff4e8a0", "#a8d0b860"], "add": true },
+      { "type": "particles", "tex": "leaf", "at": [-80, 10], "area": [40, 160], "n": 12, "life": 0.95, "burst": 0.6, "dir": -10, "spread": 25, "speed": [180, 380], "grav": [-120, 90], "swirl": 160, "size": [10, 19], "grow": "flat", "spin": 420, "colors": ["#a8b870", "#7c8a48", "#5a6434"] }
+    ] },
+    "sagrado": { "color": "#ffdf8c", "layers": [
+      { "type": "glow", "tex": "beam", "at": [0, -40], "size": [70, 130], "stretch": [1, 2.3], "color": "#ffe3a0b0", "life": 0.75, "rise": 0.2 },
+      { "type": "glow", "tex": "soft", "at": [0, 10], "size": [110, 270], "color": "#ffd070a0", "life": 0.6 },
+      { "type": "glow", "tex": "ring", "at": [0, 108], "size": [60, 230], "stretch": [1, 0.28], "color": "#ffe8b0c0", "life": 0.6 },
+      { "type": "particles", "tex": "soft", "at": [0, 60], "area": [100, 80], "n": 26, "life": 1.0, "burst": 0.5, "dir": -90, "spread": 14, "speed": [60, 210], "size": [4, 10], "colors": ["#fffbe8", "#ffdc80", "#e0a040"], "add": true },
+      { "type": "particles", "tex": "star", "at": [0, -20], "area": [110, 170], "n": 7, "life": 0.7, "burst": 0.3, "speed": [0, 12], "size": [20, 46], "grow": "pop", "colors": ["#ffffff", "#ffe6a0"], "add": true, "delay": 0.08 }
+    ] },
+    "oscuridad": { "color": "#8a4fd0", "layers": [
+      { "type": "glow", "tex": "soft", "size": [310, 170], "color": "#0a0412d0", "life": 0.7, "add": false },
+      { "type": "particles", "tex": "puff", "n": 18, "life": 0.75, "burst": 0.7, "ring": 110, "speed": [0, 20], "pull": -300, "swirl": 190, "size": [54, 108], "grow": "shrink", "turn": true, "spin": 90, "colors": ["#1a0a2800", "#3a1a5cc0", "#12081ee0"] },
+      { "type": "glow", "tex": "ring", "size": [230, 60], "color": "#a868f0b0", "life": 0.45, "rise": 0.4 },
+      { "type": "particles", "tex": "soft", "area": [90, 130], "n": 24, "life": 0.95, "burst": 0.75, "dir": -90, "spread": 60, "speed": [30, 170], "grav": [0, -80], "size": [4, 10], "colors": ["#e8c8ff", "#a05ce8", "#4a1c90"], "add": true, "delay": 0.22 }
+    ] },
+    "magia": { "color": "#b070c8", "layers": [
+      { "type": "glow", "tex": "soft", "size": [90, 260], "color": "@:0.6", "life": 0.45 },
+      { "type": "glow", "tex": "ring", "size": [50, 210], "color": "@:0.55", "life": 0.45 },
+      { "type": "particles", "tex": "puff", "area": [60, 90], "n": 10, "life": 0.8, "burst": 0.8, "speed": [20, 90], "size": [44, 90], "grow": "grow", "turn": true, "colors": ["@:0.45", "@dark:0.4"] },
+      { "type": "particles", "tex": "soft", "area": [50, 80], "n": 24, "life": 0.75, "burst": 0.9, "speed": [60, 260], "damp": 120, "size": [4, 10], "colors": ["#ffffff", "@light", "@"], "add": true }
+    ] },
+    "corte": { "color": "#ffe8c8", "layers": [
+      { "type": "slash", "count": 1, "len": 260, "width": 28, "bend": 48, "rot": -34, "color": "#ffc890", "core": "#fffaf0", "life": 0.4 },
+      { "type": "particles", "tex": "spark", "at": [10, 0], "area": [60, 60], "n": 12, "life": 0.34, "burst": 0.95, "dir": -20, "spread": 40, "speed": [160, 430], "size": [10, 24], "align": true, "colors": ["#fff6e0", "#ffb060", "#a84818"], "add": true },
+      { "type": "particles", "tex": "drop", "at": [0, 0], "area": [50, 50], "n": 12, "life": 0.6, "burst": 0.95, "dir": -25, "spread": 38, "speed": [110, 330], "grav": [0, 820], "size": [5, 12], "align": true, "grow": "flat", "colors": ["#c01c18", "#7c0c0c"] }
+    ] },
+    "estocada": { "color": "#ffe8c8", "layers": [
+      { "type": "slash", "count": 1, "len": 270, "width": 21, "bend": 4, "rot": -6, "color": "#ffc890", "core": "#fffaf0", "life": 0.32 },
+      { "type": "glow", "tex": "star", "at": [20, -4], "size": [60, 150], "color": "#fff0d0", "life": 0.26 },
+      { "type": "particles", "tex": "drop", "at": [20, 0], "n": 14, "life": 0.6, "burst": 0.95, "dir": -12, "spread": 26, "speed": [160, 400], "grav": [0, 820], "size": [5, 12], "align": true, "grow": "flat", "colors": ["#c01c18", "#7c0c0c"] }
+    ] },
+    "golpe": { "color": "#ffd8a0", "layers": [
+      { "type": "glow", "tex": "star", "at": [0, -10], "size": [90, 220], "rot": 20, "color": "#fff0d0", "life": 0.24 },
+      { "type": "glow", "tex": "ring", "at": [0, -10], "size": [40, 170], "color": "#ffd8a070", "life": 0.3 },
+      { "type": "particles", "tex": "puff", "at": [0, -5], "n": 9, "life": 0.6, "burst": 0.95, "dir": -20, "spread": 90, "speed": [70, 190], "damp": 150, "size": [34, 74], "grow": "grow", "turn": true, "colors": ["#d8c0a090", "#8c765c50"] },
+      { "type": "particles", "tex": "rock", "at": [0, -5], "n": 9, "life": 0.55, "burst": 0.95, "dir": -30, "spread": 60, "speed": [150, 360], "grav": [0, 820], "size": [5, 11], "grow": "flat", "spin": 400, "colors": ["#e8d0a8", "#80684c"] }
+    ] },
+    "disparo": { "color": "#ffd890", "layers": [
+      { "type": "glow", "tex": "spark", "at": [-150, -6], "size": [16, 10], "stretch": [1, 4], "rot": 90, "move": [150, 6], "color": "#fff0c0", "life": 0.16 },
+      { "type": "glow", "tex": "star", "at": [4, -4], "size": [70, 170], "rot": 45, "color": "#ffe8b0", "life": 0.24, "delay": 0.06 },
+      { "type": "particles", "tex": "spark", "at": [4, -4], "n": 18, "life": 0.4, "burst": 0.95, "dir": 0, "spread": 70, "speed": [170, 470], "grav": [0, 500], "size": [8, 22], "align": true, "colors": ["#fffbe0", "#ffb040", "#a04010"], "add": true, "delay": 0.06 },
+      { "type": "particles", "tex": "puff", "at": [4, -4], "n": 6, "life": 0.7, "burst": 0.95, "dir": -30, "spread": 70, "speed": [30, 100], "size": [28, 64], "grow": "grow", "turn": true, "colors": ["#c8c0b470", "#80787040"], "delay": 0.06 }
+    ] },
+    "chispazo": { "color": "#a8d0ff", "layers": [
+      { "type": "glow", "tex": "soft", "size": [70, 190], "color": "#80b0ff90", "life": 0.3 },
+      { "type": "bolt", "from": [-120, -40], "to": 30, "width": 3, "branches": 3, "flicks": 4, "color": "#7fb0ff", "core": "#f4f9ff", "life": 0.32 },
+      { "type": "particles", "tex": "spark", "n": 20, "life": 0.42, "burst": 0.9, "speed": [130, 380], "grav": [0, 560], "size": [8, 20], "align": true, "colors": ["#ffffff", "#b8d4ff", "#4a70d0"], "add": true }
+    ] },
+    "latigo": { "color": "#ffdca8", "layers": [
+      { "type": "slash", "count": 1, "len": 300, "width": 11, "bend": 78, "rot": -12, "color": "#e0a860", "core": "#fff6e4", "life": 0.3 },
+      { "type": "glow", "tex": "star", "at": [80, 10], "size": [40, 130], "color": "#fff0d0", "life": 0.24, "delay": 0.08 },
+      { "type": "particles", "tex": "puff", "at": [60, 10], "n": 7, "life": 0.5, "burst": 0.95, "speed": [40, 140], "damp": 120, "size": [26, 56], "grow": "grow", "turn": true, "colors": ["#d8c0a080", "#8c765c40"], "delay": 0.08 }
+    ] },
+    "garra": { "color": "#ff7a5a", "layers": [
+      { "type": "slash", "count": 3, "len": 190, "width": 18, "bend": 26, "gap": 34, "rot": 52, "color": "#e8402a", "core": "#ffeadc", "life": 0.36 },
+      { "type": "particles", "tex": "drop", "area": [80, 90], "n": 18, "life": 0.62, "burst": 0.95, "dir": -20, "spread": 50, "speed": [110, 330], "grav": [0, 820], "size": [5, 12], "align": true, "grow": "flat", "colors": ["#c81c18", "#7c0c0c"] }
+    ] },
+    "garra_fria": { "color": "#a8c8d0", "layers": [
+      { "type": "slash", "count": 3, "len": 200, "width": 17, "bend": 30, "gap": 36, "rot": 48, "color": "#6fa8b8", "core": "#f0fcff", "life": 0.42 },
+      { "type": "particles", "tex": "puff", "area": [70, 110], "n": 10, "life": 0.8, "burst": 0.8, "dir": -40, "spread": 60, "speed": [30, 110], "size": [44, 88], "grow": "grow", "turn": true, "colors": ["#a8c4cc60", "#5c747c50", "#2c3a4030"] },
+      { "type": "particles", "tex": "soft", "area": [60, 90], "n": 12, "life": 0.7, "burst": 0.8, "speed": [40, 140], "size": [4, 9], "colors": ["#ecfaff", "#8cc0d0"], "add": true }
+    ] },
+    "onda": { "color": "#ffe0a8", "layers": [
+      { "type": "glow", "tex": "ring", "at": [-60, -30], "size": [30, 230], "stretch": [0.55, 1], "move": [70, 20], "color": "#ffe8c0c0", "life": 0.4 },
+      { "type": "glow", "tex": "ring", "at": [-60, -30], "size": [30, 230], "stretch": [0.55, 1], "move": [70, 20], "color": "#ffe8c090", "life": 0.4, "delay": 0.1 },
+      { "type": "glow", "tex": "ring", "at": [-60, -30], "size": [30, 230], "stretch": [0.55, 1], "move": [70, 20], "color": "#ffe8c060", "life": 0.4, "delay": 0.2 }
+    ] },
+    "destello": { "color": "#fff4d0", "layers": [
+      { "type": "glow", "tex": "soft", "at": [0, -50], "size": [70, 300], "color": "#fff0c8c0", "life": 0.45 },
+      { "type": "glow", "tex": "star", "at": [0, -60], "size": [120, 280], "spin": 20, "color": "#fffaf0", "life": 0.45 }
+    ] },
+    "salpicon": { "color": "#5fb0d8", "layers": [
+      { "type": "particles", "tex": "drop", "at": [-60, -30], "area": [30, 60], "n": 22, "life": 0.7, "burst": 0.7, "dir": -10, "spread": 30, "speed": [160, 380], "grav": [0, 640], "size": [7, 16], "align": true, "grow": "flat", "colors": ["#f0fbff", "#8ccbe8", "#4a92bcc0"] }
+    ] },
+    "polvo": { "color": "#c8b090", "layers": [
+      { "type": "particles", "tex": "puff", "at": [-30, 40], "area": [80, 90], "n": 16, "life": 0.85, "burst": 0.8, "dir": -10, "spread": 40, "speed": [60, 220], "damp": 130, "size": [48, 108], "grow": "grow", "turn": true, "spin": 30, "colors": ["#d8c4a4a0", "#a08a6c70", "#6c5c4830"] },
+      { "type": "particles", "tex": "rock", "at": [-10, 60], "n": 10, "life": 0.6, "burst": 0.95, "dir": -30, "spread": 45, "speed": [140, 330], "grav": [0, 820], "size": [4, 10], "grow": "flat", "spin": 400, "colors": ["#d0b890", "#7c684c"] }
+    ] },
+    "critico": { "color": "#ffd34d", "layers": [
+      { "type": "glow", "tex": "star", "at": [0, -6], "size": [180, 460], "rot": 12, "spin": 14, "color": "#fff2c0", "life": 0.42, "rise": 0.05 },
+      { "type": "glow", "tex": "ring", "at": [0, -6], "size": [60, 380], "color": "#ffd34d80", "life": 0.42 },
+      { "type": "slash", "count": 1, "len": 360, "width": 31, "bend": 30, "rot": 28, "color": "#ffb030", "core": "#fffbe8", "life": 0.4 },
+      { "type": "particles", "tex": "spark", "at": [0, -6], "n": 30, "life": 0.55, "burst": 1.0, "speed": [240, 640], "damp": 260, "size": [14, 40], "align": true, "colors": ["#ffffff", "#ffd860", "#e07810"], "add": true }
+    ] },
+    "falla": { "color": "#c0c0c0", "layers": [
+      { "type": "slash", "at": [0, -20], "count": 1, "len": 240, "width": 18, "bend": 34, "rot": -20, "color": "#a0a09c90", "core": "#e8e8e480", "life": 0.42 }
+    ] },
+    "cura": { "color": "#8fe07a", "layers": [
+      { "type": "glow", "tex": "soft", "at": [0, 20], "size": [120, 240], "color": "@:0.5", "life": 0.8, "rise": 0.3 },
+      { "type": "glow", "tex": "ring", "at": [0, 110], "size": [60, 200], "stretch": [1, 0.28], "color": "@light:0.6", "life": 0.7 },
+      { "type": "particles", "tex": "soft", "at": [0, 80], "area": [100, 50], "n": 22, "life": 1.05, "burst": 0.35, "dir": -90, "spread": 10, "speed": [70, 200], "swirl": 24, "size": [5, 12], "grow": "pop", "colors": ["#ffffff", "@light", "@"], "add": true },
+      { "type": "particles", "tex": "leaf", "at": [0, 80], "area": [110, 50], "n": 8, "life": 1.1, "burst": 0.3, "dir": -90, "spread": 20, "speed": [60, 150], "size": [9, 16], "grow": "pop", "spin": 160, "colors": ["@light", "@"] }
+    ] },
+    "animo": { "color": "#ffcf6a", "layers": [
+      { "type": "glow", "tex": "ring", "at": [0, 110], "size": [90, 210], "stretch": [1, 0.28], "move": [0, -170], "color": "@:0.75", "life": 0.75 },
+      { "type": "glow", "tex": "ring", "at": [0, 110], "size": [90, 190], "stretch": [1, 0.28], "move": [0, -120], "color": "@light:0.5", "life": 0.75, "delay": 0.14 },
+      { "type": "glow", "tex": "soft", "at": [0, 30], "size": [110, 230], "color": "@:0.4", "life": 0.7, "rise": 0.25 },
+      { "type": "particles", "tex": "spark", "at": [0, 100], "area": [120, 24], "n": 18, "life": 0.75, "burst": 0.4, "dir": -90, "spread": 5, "speed": [120, 300], "size": [14, 34], "align": true, "colors": ["@light", "@"], "add": true }
+    ] },
+    "polvo_malo": { "color": "#8a5aa8", "layers": [
+      { "type": "particles", "tex": "puff", "at": [0, -120], "area": [110, 16], "n": 10, "life": 0.95, "burst": 0.6, "dir": 90, "spread": 20, "speed": [40, 110], "grav": [0, 60], "size": [40, 84], "grow": "grow", "turn": true, "colors": ["@dark:0.5", "@:0.4", "@dark:0.25"] },
+      { "type": "particles", "tex": "flake", "at": [0, -120], "area": [110, 16], "n": 26, "life": 1.0, "burst": 0.45, "dir": 90, "spread": 12, "speed": [60, 160], "grav": [0, 160], "size": [4, 9], "grow": "flat", "colors": ["@light", "@", "@dark"] }
+    ] },
+    "sangre": { "color": "#c81e1e", "layers": [
+      { "type": "glow", "tex": "soft", "size": [70, 170], "color": "#7a0a0a90", "life": 0.5, "add": false },
+      { "type": "particles", "tex": "drop", "at": [0, -20], "area": [60, 80], "n": 20, "life": 0.85, "burst": 0.7, "dir": -90, "spread": 70, "speed": [50, 200], "grav": [0, 760], "size": [6, 14], "align": true, "grow": "flat", "colors": ["#e02a20", "#b01414", "#6c0a0a"] }
+    ] },
+    "brasas": { "color": "#ff8a2e", "layers": [
+      { "type": "glow", "tex": "soft", "at": [0, 40], "size": [90, 220], "color": "#ff7a2080", "life": 0.6, "rise": 0.3 },
+      { "type": "particles", "tex": "puff", "at": [0, 60], "area": [80, 70], "n": 9, "life": 0.6, "burst": 0.5, "dir": -90, "spread": 20, "speed": [50, 140], "grav": [0, -140], "size": [28, 60], "grow": "pop", "turn": true, "colors": ["#ffe090", "#ff8a24", "#c0300c80"], "add": true },
+      { "type": "particles", "tex": "soft", "at": [0, 60], "area": [90, 90], "n": 18, "life": 1.0, "burst": 0.4, "dir": -90, "spread": 30, "speed": [50, 180], "size": [3, 7], "colors": ["#fff0b0", "#ff9a30", "#d83808"], "add": true }
+    ] },
+    "burbujas": { "color": "#8fc83c", "layers": [
+      { "type": "particles", "tex": "puff", "at": [0, 40], "area": [90, 90], "n": 10, "life": 1.0, "burst": 0.6, "dir": -90, "spread": 50, "speed": [20, 70], "size": [46, 96], "grow": "grow", "turn": true, "colors": ["@dark:0.55", "@:0.35", "@dark:0.2"] },
+      { "type": "particles", "tex": "ring", "at": [0, 60], "area": [90, 90], "n": 14, "life": 0.95, "burst": 0.3, "dir": -90, "spread": 14, "speed": [40, 140], "swirl": 30, "size": [10, 26], "grow": "pop", "colors": ["@light", "@"] },
+      { "type": "particles", "tex": "soft", "at": [0, 60], "area": [90, 90], "n": 12, "life": 0.9, "burst": 0.3, "dir": -90, "spread": 14, "speed": [40, 140], "size": [5, 11], "grow": "pop", "colors": ["@light", "@"], "add": true }
+    ] },
+    "estrellas": { "color": "#ffe27a", "layers": [
+      { "type": "particles", "tex": "star", "at": [0, -96], "n": 10, "life": 0.95, "burst": 0.5, "area": [120, 40], "swirl": 220, "speed": [6, 34], "size": [16, 38], "grow": "pop", "colors": ["#ffffff", "@"], "add": true }
+    ] },
+    "marca": { "color": "#e8402e", "layers": [
+      { "type": "glow", "tex": "ring", "at": [0, -10], "size": [300, 110], "color": "@", "life": 0.6, "rise": 0.35 },
+      { "type": "glow", "tex": "ring", "at": [0, -10], "size": [200, 60], "color": "@light:0.8", "life": 0.6, "rise": 0.35, "delay": 0.08 },
+      { "type": "glow", "tex": "star", "at": [0, -10], "size": [50, 140], "color": "@", "life": 0.4, "delay": 0.34 }
+    ] },
+    "susto": { "color": "#8f86c8", "layers": [
+      { "type": "glow", "tex": "soft", "at": [0, -20], "size": [240, 170], "color": "#08060ec0", "life": 0.8, "rise": 0.25, "add": false },
+      { "type": "particles", "tex": "puff", "at": [0, 80], "area": [130, 40], "n": 14, "life": 1.0, "burst": 0.5, "dir": -90, "spread": 14, "speed": [70, 190], "swirl": 60, "size": [40, 86], "grow": "pop", "turn": true, "colors": ["@dark:0.3", "@:0.5", "@light:0.25"] }
+    ] },
+    "escudo": { "color": "#8fb8e0", "layers": [
+      { "type": "glow", "tex": "ring", "size": [170, 250], "stretch": [0.8, 1.1], "color": "@light:0.9", "life": 0.6, "rise": 0.12 },
+      { "type": "glow", "tex": "soft", "size": [200, 250], "stretch": [0.8, 1.1], "color": "@:0.4", "life": 0.6 },
+      { "type": "particles", "tex": "spark", "n": 14, "life": 0.45, "burst": 0.9, "ring": 95, "speed": [10, 60], "size": [8, 20], "align": true, "colors": ["#ffffff", "@"], "add": true }
+    ] },
+    "respondon": { "color": "#ff7a4a", "layers": [
+      { "type": "slash", "count": 1, "len": 210, "width": 18, "bend": 26, "rot": -45, "color": "@", "core": "#fff4e8", "life": 0.4 },
+      { "type": "slash", "count": 1, "len": 210, "width": 18, "bend": 26, "rot": 45, "color": "@", "core": "#fff4e8", "life": 0.4, "delay": 0.1 },
+      { "type": "glow", "tex": "star", "size": [40, 130], "color": "@light", "life": 0.35, "delay": 0.14 }
+    ] },
+    "bendicion": { "color": "#ffe9b0", "layers": [
+      { "type": "glow", "tex": "beam", "at": [0, -30], "size": [60, 110], "stretch": [1, 2.2], "color": "@:0.6", "life": 0.8, "rise": 0.25 },
+      { "type": "glow", "tex": "star", "at": [0, -90], "size": [60, 170], "color": "#fffaf0", "life": 0.6, "delay": 0.1 },
+      { "type": "particles", "tex": "soft", "at": [0, -60], "area": [90, 40], "n": 14, "life": 1.0, "burst": 0.5, "dir": 90, "spread": 20, "speed": [30, 110], "size": [4, 9], "colors": ["#ffffff", "@"], "add": true }
+    ] },
+    "humo": { "color": "#4a4652", "layers": [
+      { "type": "particles", "tex": "puff", "at": [0, 60], "area": [130, 110], "n": 20, "life": 1.05, "burst": 0.75, "dir": -90, "spread": 60, "speed": [20, 90], "size": [70, 140], "grow": "grow", "turn": true, "spin": 20, "colors": ["#1c1a2280", "#3c3a4690", "#1c1a2240"] }
+    ] },
+    "amarre": { "color": "#c09a5a", "layers": [
+      { "type": "glow", "tex": "ring", "at": [0, -10], "size": [260, 120], "stretch": [1, 0.3], "color": "@", "life": 0.55, "rise": 0.3, "add": false },
+      { "type": "glow", "tex": "ring", "at": [0, 30], "size": [260, 120], "stretch": [1, 0.3], "color": "@light", "life": 0.55, "rise": 0.3, "delay": 0.08, "add": false },
+      { "type": "glow", "tex": "ring", "at": [0, 70], "size": [260, 120], "stretch": [1, 0.3], "color": "@", "life": 0.55, "rise": 0.3, "delay": 0.16, "add": false }
+    ] },
+    "muerte": { "color": "#3c3238", "layers": [
+      { "type": "glow", "tex": "soft", "at": [0, 30], "size": [160, 300], "color": "#050305c0", "life": 0.9, "add": false },
+      { "type": "particles", "tex": "puff", "at": [0, 60], "area": [120, 120], "n": 16, "life": 1.25, "burst": 0.6, "dir": -90, "spread": 35, "speed": [30, 110], "grav": [0, -40], "size": [60, 130], "grow": "grow", "turn": true, "colors": ["#1c161a00", "#2a2024b0", "#120e1060"] },
+      { "type": "particles", "tex": "flake", "at": [0, 20], "area": [110, 170], "n": 30, "life": 1.35, "burst": 0.35, "dir": -90, "spread": 35, "speed": [30, 130], "swirl": 40, "size": [4, 10], "spin": 200, "colors": ["#ffb070", "#7c6c68", "#3c3436"] }
+    ] },
+    "fase": { "color": "#e04a20", "layers": [
+      { "type": "glow", "tex": "soft", "size": [140, 460], "color": "#a01c0890", "life": 0.9, "rise": 0.2 },
+      { "type": "glow", "tex": "ring", "size": [80, 520], "color": "#ff7a3c90", "life": 0.7 },
+      { "type": "glow", "tex": "ring", "size": [60, 400], "color": "#ffc07070", "life": 0.7, "delay": 0.12 },
+      { "type": "particles", "tex": "puff", "at": [0, 40], "area": [130, 140], "n": 16, "life": 1.1, "burst": 0.7, "dir": -90, "spread": 50, "speed": [40, 170], "grav": [0, -60], "size": [60, 130], "grow": "grow", "turn": true, "colors": ["#2c0c0880", "#481410a0", "#180a0a40"] },
+      { "type": "particles", "tex": "soft", "at": [0, 40], "area": [130, 140], "n": 36, "life": 1.2, "burst": 0.7, "dir": -90, "spread": 60, "speed": [70, 330], "damp": 60, "size": [4, 10], "colors": ["#fff0b8", "#ff8a30", "#c82a08"], "add": true }
+    ] },
+    "al_borde": { "color": "#b01818", "layers": [
+      { "type": "glow", "tex": "soft", "size": [330, 190], "color": "#400404c0", "life": 0.9, "rise": 0.2, "add": false },
+      { "type": "glow", "tex": "ring", "size": [320, 120], "color": "#ff3a2ac0", "life": 0.55, "rise": 0.3 },
+      { "type": "glow", "tex": "ring", "size": [320, 120], "color": "#ff3a2a80", "life": 0.55, "rise": 0.3, "delay": 0.3 },
+      { "type": "particles", "tex": "drop", "at": [0, -20], "area": [60, 80], "n": 16, "life": 0.85, "burst": 0.8, "dir": -90, "spread": 70, "speed": [60, 220], "grav": [0, 760], "size": [6, 14], "align": true, "grow": "flat", "colors": ["#e02a20", "#a01212", "#600808"] }
+    ] }
+  }
+}

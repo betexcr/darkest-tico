@@ -16,6 +16,7 @@ Checks that JSON parses and that cross-references resolve:
   - docs/press/**/*.png have one too, with kind game_screenshot | derived (error; P8-04)
   - data/items.json: valid usable/target values, starter inventory refs
   - data/modifiers.json (P8-06 live-ops seasons) and data/item_sets.json (trinket sets)
+  - data/combat_fx.json, data/atmosphere.json: effects, weather and candlelight (tools/validate_fx.py)
   - UI text in scripts/ goes through tr()/I18n.t() and locale/messages.pot is current (P7-05a)
   - tools/art_manifest.json ids are unique, write under assets/, and have been generated (warning)
 
@@ -1333,6 +1334,7 @@ def main() -> int:
     check_modifiers(errors)
     check_item_sets(errors, items_raw, statuses_raw)
     check_i18n(errors, warnings)
+    check_fx(errors)
     fams = (load(DATA / "enemies.json") or {}).get("families", {})
     if set(fams) != ENEMY_FAMILIES or not all(isinstance(v, str) and v for v in fams.values()):
         errors.append(f"enemies.json: families must name exactly {sorted(ENEMY_FAMILIES)} in Spanish")
@@ -2015,6 +2017,14 @@ def check_item_sets(errors: list, items_raw, statuses_raw) -> None:
             errors.append(f"items.json: '{iid}' has a set but is not an accessory (sets are trinkets)")
         if it.get("cursed") or "fragmentos" in it:
             errors.append(f"items.json: '{iid}' set pieces are ordinary Feria accessories (not cursed, not infernal)")
+
+
+def check_fx(errors: list) -> None:
+    """P9-70 / P9-72: the look-only data (combat effects, weather, candlelight)."""
+    sys.path.insert(0, str(ROOT / "tools"))
+    import validate_fx  # noqa: E402
+
+    validate_fx.check(errors, ROOT)
 
 
 def check_i18n(errors: list, warnings: list) -> None:

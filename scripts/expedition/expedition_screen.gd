@@ -32,6 +32,7 @@ const CombatControllerScript := preload("res://scripts/combat/combat_controller.
 const ItemHoverScript := preload("res://scripts/ui/item_hover.gd")
 const ModifiersScript := preload("res://scripts/domain/modifiers.gd")
 const ContrastScript := preload("res://scripts/ui/contrast.gd")
+const CombatFxScript := preload("res://scripts/combat/combat_fx.gd")
 
 const BG_EXPLORE := "res://assets/ui_bg/expedition_bg.png"
 const BG_COMBAT := "res://assets/ui_bg/combat_bg.png"
@@ -141,6 +142,7 @@ func _ready() -> void:
 	_combat.enemy_changed.connect(_refresh_all)
 	_combat.combat_over.connect(_on_combat_over)
 	_combat.combat_fled.connect(_on_combat_fled)
+	_build_effects()
 	_build_equip_row()
 	_build_formation_row()
 	$Stage/EnemyInfo/VBox/Head/Close.pressed.connect(_hide_enemy_info)
@@ -333,6 +335,14 @@ func _end_cursor() -> void:
 
 
 # --- Stage ------------------------------------------------------------------------
+
+## P9-70: the combat effects are drawn over both rows and under the text and the cards.
+func _build_effects() -> void:
+	_combat.fx = CombatFxScript.new()
+	_combat.fx.name = "CombatFx"
+	$Stage.add_child(_combat.fx)
+	$Stage.move_child(_combat.fx, _enemy_row.get_index() + 1)
+
 
 func _build_party() -> void:
 	# Party order = ranks 1..4. The party stands on the RIGHT half facing left (owner 2026-11-08:

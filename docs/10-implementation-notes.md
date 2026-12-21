@@ -263,6 +263,17 @@ python3 tools/telemetry_report.py <log>
 - **Expedition stats:** "PV" on its own line, then "Estrés · Resolución"; `expedition_screen.stat_line` glues each stat to its number with no-break spaces, so a narrow column wraps between stats, never inside one.
 - Screenshots: `tools/screens/a11y_screenshot.gd -- <out_dir>` (town and building focus, map letters, fight focus and target cursor, Ajustes).
 
+## Combat effects (P9-70)
+
+`scripts/combat/combat_fx.gd` is a `Node2D` that the expedition screen puts between the fighters and the stage's text. It draws what the combat controller reports; it never waits, takes the mouse or changes a rule.
+
+- **Data:** `data/combat_fx.json` (its `_doc` explains every key), checked by `tools/validate_fx.py`. Tables choose the effect: `elements`, `kinds` (hero attack / heal / buff, enemy physical / magical / allies), `hits` (a physical blow by skill, then hero class, then enemy family), `statuses` (with `_good` / `_bad` for new ones), `ticks`, `moments`. An effect is a colour and layers: `particles`, `glow`, `slash`, `bolt`.
+- **Art:** none. `scripts/ui/fx_textures.gd` paints 12 small white textures the first time each is needed (1–35 ms each) and shares them.
+- **Hooks:** one line each in `combat_controller.gd`, through `_fx(what, args)`: `cast`, `prime` (what the next impact is made of), `impact` (with the hurt motion), `support`, `status`, `prime_statuses`, `moment`. `_fx` does nothing in `instant` fights or without a layer, so the sims create no nodes.
+- **Settings:** "Velocidad de combate" speeds effects up. "Reducir movimiento" replaces each one with a single dim glow that stands still and fades.
+- **Cost:** at most 24 effects alive (the oldest goes first) and 80 particles each; each frees itself.
+- **Looking at them:** `tools/screens/fx_screenshot.gd -- --out <dir> [--effects fuego,hielo] [--reduced]` writes contact sheets with three moments of each effect.
+
 ## Builds (P8-01, 2026-12-19)
 
 - **Build:** `tools/build.sh [--templates-dir DIR] [--only linux|windows] [--godot PATH] [--no-smoke]` (Godot from `--godot`, `$GODOT` or `godot` on the PATH). It:
