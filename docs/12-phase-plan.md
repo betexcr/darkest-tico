@@ -1036,15 +1036,15 @@ Every region task includes: the generator and pools; 8–10 enemies following do
 - Result: `chaman_bribri` (Chamán / Chamana Bribri) and `maestra_rural` (Maestra / Maestro de Escuela Rural) in `data/heroes.json`, 14 skills, 12 camp skills, names (doc 03 notes). Sim (Campeón, level 5, ranks 4, gear): with the Abuela, Chamán 98.7% boss (as the base party, shorter fights) and Maestra 97.5% (after +1 damage on her two attacks); in a no-healer slot the Chamán beats the existing options (69.6% vs 38–47%). Portraits and battle sprites for both sexes (owner picks; three sprite passes: the staff and ruler needed a weapon guide).
 
 ### P6-21 · M · Classes: Pistero de Motocross + Cazadora de Cerro
-- Status: `in-progress (Claude Code, betomm/blissful-dijkstra-f06pdx, 2026-12-05)` · Depends: P6-04 · Spec: `03` nos. 11, 12
-- Done when: [ ] the class checklist for both
+- Status: `review` (Claude Code, betomm/blissful-dijkstra-f06pdx, 2026-12-21: sprites redone without the bike (owner 2026-12-05) and face-passed; the male Pistero's attack pose and the female Pistero's hair colour are being redone; the owner looks at the sprites in a fight) · Depends: P6-04 · Spec: `03` nos. 11, 12
+- Done when: [x] the class checklist for both
 - So far:
   - `pistero_motocross` (Pistero / Pistera de Motocross) and `cazadora_cerro` (Cazadora / Cazador de Cerro) in `data/heroes.json`, with 14 skills using the P6-04 keys (self_move, after_move, target enemies, expedition_buff scout_pct), 12 camp skills and names (doc 03 notes).
   - Sims, boss fights at Campeón, level 5, ranks 4, with gear, 2000 runs each. The base party wins 98.6%:
     - Pistero in position 1 / 2: 97.7 / 98.7%; with Punto Ciego / Polvazo brought: 98.3 / 98.6%.
     - Cazadora in position 4 / 3: 98.1 / 98.2%; with Tiro al Corazón: 98.8%.
     - A Guachimán in the same back slot: 56.9%.
-  - Portraits are in (owner picks). Battle sprites are being generated.
+  - Portraits are in (owner picks). Battle sprites are in (2026-12-21, no bike, face pass; P6-25 checks them).
 
 ### P6-22 · M · Classes: Artesano de Sarchí + Cafetalera
 - Status: `in-progress (Claude Code, betomm/blissful-dijkstra-f06pdx, 2026-12-17)` · Depends: P6-04 · Spec: `03` nos. 13, 14
