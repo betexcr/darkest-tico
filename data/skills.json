@@ -483,7 +483,12 @@
       ],
       "heal_min": 10,
       "heal_max": 14,
-      "description": "Atención de emergencia: cura mucho al aliado elegido."
+      "applies": {
+        "status": "sobado",
+        "turns": 3,
+        "value": 2
+      },
+      "description": "Atención de emergencia: cura mucho al aliado elegido y lo deja sobado, +2 PV por turno durante 3 turnos."
     },
     {
       "id": "antibiotico_de_guardia",

@@ -90,7 +90,7 @@ Role model follows DD tactical ranks and FF-style clarity.
 - Ranks: `[3,4]`
 - Core identity: targeted medicine, emergency stabilization.
 - Signature skills:
-  - `Triage Urbano`: strong single-target heal.
+  - `Triage Urbano`: strong single-target heal that also leaves the ally Sobado (regen 2 PV a turn for 3 turns; P7-07, so she can carry a Campeón party as its only healer).
   - `Desfibrilar`: emergency restore on Al Borde ally.
   - `Antibiotico de Guardia`: disease resist and cleanse.
   - `Protocolo Estricto`: stun heal target + self stress.

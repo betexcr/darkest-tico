@@ -16137,7 +16137,7 @@ msgstr ""
 
 #: data/skills.json
 msgctxt "data:skills:skills.triage_urbano:description"
-msgid "Atención de emergencia: cura mucho al aliado elegido."
+msgid "Atención de emergencia: cura mucho al aliado elegido y lo deja sobado, +2 PV por turno durante 3 turnos."
 msgstr ""
 
 #: data/skills.json
