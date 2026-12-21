@@ -18,6 +18,12 @@
   "light_decay_per_move": 9,
   "objective_reward_colones": 1100,
   "region_level": 1,
+  "difficulty_mods": {
+    "_doc": "P7-07: this region's tier on top of progression.json (resolve_system.gd expedition). Veterano here was cleared 67% by the campaign bot over 10 seeds (band 70-80): parties come home on stress over the whole route, not on the fights.",
+    "veterano": {
+      "enemy_stress": 0.85
+    }
+  },
   "hazards": [
     {
       "id": "flora_venenosa",
