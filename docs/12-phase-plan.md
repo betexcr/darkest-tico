@@ -1310,13 +1310,13 @@ Every P9 task follows AGENTS §2 and §4, and also:
 ### P9-02 · L→ split · Split `game_state.gd`
 - Status: split into P9-02a–c · Spec: `13`
 - `scripts/autoload/game_state.gd` has 3,851 lines and owns everything. Missions, mid-run saves and save slots all touch it. No behaviour change: `GameState` keeps its public functions as a facade and the callers don't change.
-- **P9-02a · M · Save and migrations** out to their own script (`to_save_dict`, `apply_save_data`, sanitizers). Status: `todo` · Depends: —
-- **P9-02b · M · Expedition state** (mission fields, nodes, Luz, hunger, ledger) out to its own script. Status: `todo` · Depends: P9-02a
-- **P9-02c · M · Hacienda** (shops, stock, recruits, upgrades, bookings) out to its own script. Status: `todo` · Depends: P9-02a
+- **P9-02a · M · Save and migrations** out to their own script (`to_save_dict`, `apply_save_data`, sanitizers). Status: `in-progress (Claude Code, betomm/kind-shannon-q7eqk0, 2026-12-21)` · Depends: —
+- **P9-02b · M · Expedition state** (mission fields, nodes, Luz, hunger, ledger) out to its own script. Status: `in-progress (Claude Code, betomm/kind-shannon-q7eqk0, 2026-12-21)` · Depends: P9-02a
+- **P9-02c · M · Hacienda** (shops, stock, recruits, upgrades, bookings) out to its own script. Status: `in-progress (Claude Code, betomm/kind-shannon-q7eqk0, 2026-12-21)` · Depends: P9-02a
 - Done when (each): [ ] full test suite passes unchanged; [ ] every save fixture loads the same; [ ] doc 13 updated
 
 ### P9-03 · S · Turn the seasons on
-- Status: `todo` · Depends: P8-06 · Spec: `04` §9, `14`
+- Status: `in-progress (Claude Code, betomm/kind-shannon-q7eqk0, 2026-12-21)` · Depends: P8-06 · Spec: `04` §9, `14`
 - Three seasons are built in `data/modifiers.json`, all `enabled: false`. Turn them on in `rotation`. Default: leave normal weeks between seasons, and none in the first weeks while the player learns. `rotation` has no pause today, so it needs one.
 - Done when: [ ] the seasons rotate with normal weeks between them; [ ] AGENTS §4's "all `enabled: false`" line updated; [ ] a bot soak shows the difficulty bands hold; [ ] owner reads the Spanish texts
 
@@ -1338,9 +1338,9 @@ Every P9 task follows AGENTS §2 and §4, and also:
 ### P9-11 · L→ split · Hero voices and bonds
 - Status: split into P9-11a–c · Spec: `08` (read first), `03`, `01` §3
 - Heroes never speak. Written lines only, no recorded voice (P4-04c).
-- **P9-11a · M · Line engine.** `data/barks.json` ({trigger, class, sex, affliction, text}), a speech bubble over the fighter or on the party card, a cooldown and priority so it never spams, a setting to turn it off, readable with "Reducir movimiento". Triggers: crit given or taken, Al Borde, a companion's death, Quebranto or Virtud, low Luz, hunger, camp, victory, retreat. Shared lines for everyone. Status: `todo` · Depends: —
-- **P9-11b · M · Lines for the 16 classes**, at least 12 each, in each class's voice, correct for both sexes, plus lines per Quebranto. Status: `todo` · Depends: P9-11a
-- **P9-11c · M · Bonds.** *Compadres* and *Pleitos* between pairs, formed at camp and after shared fights, with small effects in combat and on stress; shown on the hero sheet; eased at the Cantina or Iglesia. Saved per pair by hero uid. Status: `todo` · Depends: P9-11a
+- **P9-11a · M · Line engine.** `data/barks.json` ({trigger, class, sex, affliction, text}), a speech bubble over the fighter or on the party card, a cooldown and priority so it never spams, a setting to turn it off, readable with "Reducir movimiento". Triggers: crit given or taken, Al Borde, a companion's death, Quebranto or Virtud, low Luz, hunger, camp, victory, retreat. Shared lines for everyone. Status: `in-progress (Claude Code, betomm/kind-shannon-q7eqk0, 2026-12-21)` · Depends: —
+- **P9-11b · M · Lines for the 16 classes**, at least 12 each, in each class's voice, correct for both sexes, plus lines per Quebranto. Status: `in-progress (Claude Code, betomm/kind-shannon-q7eqk0, 2026-12-21)` · Depends: P9-11a
+- **P9-11c · M · Bonds.** *Compadres* and *Pleitos* between pairs, formed at camp and after shared fights, with small effects in combat and on stress; shown on the hero sheet; eased at the Cantina or Iglesia. Saved per pair by hero uid. Status: `in-progress (Claude Code, betomm/kind-shannon-q7eqk0, 2026-12-21)` · Depends: P9-11a
 - Done when: [ ] the validator checks triggers, classes and both sexes; [ ] no line repeats back to back; [ ] bond effects stay inside the difficulty bands (sim); [ ] owner reads the lines
 
 ### P9-12 · L→ split · After the ending
@@ -1359,17 +1359,17 @@ Every P9 task follows AGENTS §2 and §4, and also:
 ### Combat
 
 ### P9-20 · M · Class combos
-- Status: `todo` · Depends: — · Spec: `01` §2, `03`
+- Status: `in-progress (Claude Code, betomm/kind-shannon-q7eqk0, 2026-12-21)` · Depends: — · Spec: `01` §2, `03`
 - A skill leaves an opening that a companion's skill can use, building on the statuses that exist (Fichado, Amarrado, Atarantado, Quemado…). At least 12 pairs with their own names, so that no class is without one. The skill button shows when a combo is ready.
 - Done when: [ ] 12+ combos in data; [ ] shown on the skill button, its tooltip and the log; [ ] class parity stays within ±8 (P7-07's sim frame); [ ] tests
 
 ### P9-21 · M · Enemies announce their big attacks
-- Status: `todo` · Depends: — · Spec: `01` §2, `05` §2.7
+- Status: `in-progress (Claude Code, betomm/kind-shannon-q7eqk0, 2026-12-21)` · Depends: — · Spec: `01` §2, `05` §2.7
 - Bosses and elites prepare their strongest skill one turn ahead, with an icon and a tooltip on the unit. Guarding, stunning, moving out of reach or killing the enemy answers it. Ordinary enemies stay unannounced.
 - Done when: [ ] `telegraph` in enemy data, checked by the validator; [ ] every apex boss has one; [ ] stunning cancels it; [ ] the icon doesn't rely on colour alone; [ ] boss sims back in band
 
 ### P9-22 · M · Fights where the place matters
-- Status: `todo` · Depends: — · Spec: `05` §1, §3
+- Status: `in-progress (Claude Code, betomm/kind-shannon-q7eqk0, 2026-12-21)` · Depends: — · Spec: `05` §1, §3
 - Only a few bosses change the arena today. Add fight conditions per region (*Neblina*, *Cañal en llamas*, *Piso podrido*, *Campanadas*, *Lava cerca*) that affect both sides and that the player can use, on a share of regular fights.
 - Done when: [ ] 2 per regular region in data; [ ] shown before the first turn and in a tooltip; [ ] sims in band; [ ] tests
 
@@ -1418,12 +1418,12 @@ Every P9 task follows AGENTS §2 and §4, and also:
 ### Items and enemies
 
 ### P9-50 · M · More trinket sets
-- Status: `todo` · Depends: P8-06 · Spec: `04` §9
+- Status: `in-progress (Claude Code, betomm/kind-shannon-q7eqk0, 2026-12-21)` · Depends: P8-06 · Spec: `04` §9
 - One set exists (*Atuendo de sabanero*). Bring it to 8, mixing existing accessories with new ones and aimed at different roles. Both pieces fill both accessory slots, so a set must beat two good single trinkets for some builds, but not for all.
 - Done when: [ ] 8 sets; [ ] new icons with metadata; [ ] sim: no set moves a class out of the ±8 band
 
 ### P9-51 · S · More cursed trinkets
-- Status: `todo` · Depends: P3-05b · Spec: `02` §8
+- Status: `in-progress (Claude Code, betomm/kind-shannon-q7eqk0, 2026-12-21)` · Depends: P3-05b · Spec: `02` §8
 - From 5 to 15, still sold only at the Feria. Favour drawbacks that change how you play (no Guard, always drawn to position 1, eats double) over plain stat losses.
 - Done when: [ ] 15 cursed accessories; [ ] at least 5 with a rule-changing drawback; [ ] icons with metadata; [ ] validator clean
 
@@ -1434,24 +1434,24 @@ Every P9 task follows AGENTS §2 and §4, and also:
 - Done when: [ ] all 64 enemies; [ ] a short lore text for each; [ ] keyboard use; [ ] older saves start empty; [ ] tests
 
 ### P9-61 · M · More infernales
-- Status: `todo` · Depends: — · Spec: `05` §2.5, §2.7
+- Status: `in-progress (Claude Code, betomm/kind-shannon-q7eqk0, 2026-12-21)` · Depends: — · Spec: `05` §2.5, §2.7
 - 9 infernales against 11 to 15 in the other families. Add 5 ordinary or elite ones for the Ruinas and the Portón: one basic attack + 1–3 specials, elements, 3 drops, Tico names, framed portraits.
 - Done when: [ ] 5 enemies with portraits and metadata; [ ] in the pools and at least 2 authored squads; [ ] Ruinas and Portón sims in band
 
 ### Visuals
 
 ### P9-70 · M · Combat effects
-- Status: `todo` · Depends: — · Spec: `10`, `13`
+- Status: `in-progress (Claude Code, betomm/kind-shannon-q7eqk0, 2026-12-21)` · Depends: — · Spec: `10`, `13`
 - Attacks are pose swaps and tweens. Add particles for each element, for hits, crits, healing and statuses, chosen from data by skill type and element.
 - Done when: [ ] every element and skill kind has one; [ ] off or softer with "Reducir movimiento"; [ ] skipped in `instant` sims; [ ] frame budget holds
 
 ### P9-71 · S · Camera on the big moments
-- Status: `todo` · Depends: P9-70 · Spec: `10`
+- Status: `in-progress (Claude Code, betomm/kind-shannon-q7eqk0, 2026-12-21)` · Depends: P9-70 · Spec: `10`
 - A short zoom and pause on crits, Al Borde and boss phase changes, following the combat speed setting. Off with "Reducir movimiento".
 - Done when: [ ] all three moments; [ ] click targets stay right during and after the zoom; [ ] nothing leaves the screen at text size "Muy grande"
 
 ### P9-72 · M · Weather and candlelight
-- Status: `todo` · Depends: — · Spec: `01` §4.5, `10`
+- Status: `in-progress (Claude Code, betomm/kind-shannon-q7eqk0, 2026-12-21)` · Depends: — · Spec: `01` §4.5, `10`
 - Visual only (no ambient sound). Candlelight that flickers and closes in as Luz drops, rain, mist, ash and sparks by region, and rain in town during *Temporada de lluvias*.
 - Done when: [ ] each Luz tier and each region looks different; [ ] text contrast still passes in the darkest tier; [ ] off with "Reducir movimiento"; [ ] frame budget holds
 
