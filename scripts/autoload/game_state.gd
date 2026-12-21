@@ -54,7 +54,9 @@ const DEFAULT_REGION_PATH := "res://data/regions/sotanos.json"
 ## scripts/domain/region_progress.gd. regions_cleared records each boss beaten.
 
 
-const SAVE_VERSION := 23
+## v24 is the P9 version: every P9 task adds its own keys to it (unreleased, so no bump per
+## task), and each key must load with a safe default when it is missing.
+const SAVE_VERSION := 24
 const PARTY_SIZE := 4
 ## EBAIS (hub clinic): colones per missing HP, with a minimum per visit.
 ## Items sell for half their buying price (owner, 2026-11-07).

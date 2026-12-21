@@ -26,6 +26,7 @@ Each was made from the commit that introduced that `SAVE_VERSION` (v14 was never
 | 20 | 2ab95a2 (v20 was introduced in c9408f9) |
 | 21 | f99a5f5 (v21 was introduced in 19165d7) |
 | 22 | 73ada0b (v22 was introduced in 8a12689) |
+| 23 | 2d62888 (the last commit before P9) |
 
 How (run once per version; the save holds colones 4321, week 6, the first hero at 37 stress
 with a machete equipped, and some gallo pinto, where that version had those things):
