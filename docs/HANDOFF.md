@@ -17,6 +17,49 @@ Newest entry first. Every agent session ends by adding an entry here (rules: [..
 
 ---
 
+## 2026-12-21 (97) — P7-07: balance pass #2
+- **Agent / branch:** Claude Code (orchestrated subagent) / `betomm/blissful-dijkstra-f06pdx`
+- **Status after session:** P7-07 review (the owner plays the new Aprendiz feel in the Pueblo / Portón and the Pistero / Artesano / Médica changes).
+- **Changed:**
+  - Aprendiz levels are capped at 4 and Veterano at 5 (`max_level_cap`).
+  - Per-region `difficulty_mods` (enemy PV / damage / stress per tier, 0.5–2), applied in `ResolveSystem.expedition` + `GameState.region_difficulty_mods`, validated and tested:
+    - Pueblo Fantasma Aprendiz ×1.2 / 1.1 / 1.1;
+    - Portón Aprendiz ×1.1;
+    - Portón Campeón ×0.85;
+    - Bosque Veterano stress ×0.85.
+  - Class parity:
+    - Pistero's Derrape is nerfed: used from position 2 only, 4–8 damage.
+    - The Artesano gets buffs.
+    - The Médica gets buffs, and Triage now leaves the ally Sobado (+2 PV a turn for 3 turns).
+  - The bot gained:
+    - a reserve of 2000;
+    - 8 spare heroes;
+    - rotation after 2 runs;
+    - de-duplicated recruits;
+    - weapon and armor upgrades.
+
+    The P6-52 bot is `--reserve 1000 --roster 6 --rotate 0`.
+  - Report: `docs/playtests/2026-12-21-p7-07.md`. Docs 01 §6, 03, 04 §3.6/§9 and the CHANGELOG are updated.
+- **Verified:**
+  - Validator 0 errors; run_tests 47/47.
+  - 10-seed soak: Aprendiz 83%, Veterano 76%, Campeón 57%, 0.082 deaths per expedition.
+  - Every `--targets` metric passes: broke 0%, class_top 62.6%, class_count 15.
+  - All 16 classes are inside ±8 of the median.
+  - Campeón bosses 58–71% in every region.
+  - The Bosque Veterano stress factor is so far only checked in a Bosque-only A/B (0/22 → 10/28 cleared); a full soak is running to confirm it.
+- **Decided for the owner:**
+  - The level caps.
+  - Region factors instead of global ones.
+  - Veterano left at ×1.2 / ×1.12.
+  - The ±8 parity band.
+  - Seasons and item sets left unchanged.
+  - The bot fixed instead of the bands.
+  - **The Médica fix (orchestrator):** option (c), Triage regen, instead of adding Suero oral to her hire loadout. It keeps her hire loadout and gives a sole healer sustain.
+- **Left over:**
+  - Fresh level-0 second-string parties clear the Sótanos 70% of the time (band 85–90).
+  - Why Derrape was strong from position 3 is not understood; the position-2 limit fixes it.
+- **Next step:** confirm Bosque Veterano lands at 70–80% with a full 10-seed soak, the commands in the report's "Commands" section. If it overshoots, raise the factor toward 0.9.
+
 ## 2026-12-21 (96) — P6-52: balance pass #1
 - **Agent / branch:** Claude Code (orchestrated subagent) / `betomm/blissful-dijkstra-f06pdx`
 - **Status after session:** P6-52 review. The rest goes to P7-07.
