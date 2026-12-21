@@ -52,6 +52,12 @@ var enemy_spawner: Callable
 var instant: bool = false
 ## P9-70: draws the effects (scripts/combat/combat_fx.gd), set by the screen; null in sims.
 var fx = null
+## P9-71: zooms on the big moments (scripts/combat/combat_camera.gd), set by the screen.
+var camera = null
+## Enemies that changed phase during this action, for the camera (_check_phases).
+var _phase_changes: Array = []
+## Heroes an enemy crit just hit, for the camera.
+var _crit_heroes: Array = []
 
 ## Forced moves from this action's hits ({unit, skill}), applied after the animations.
 var _queued_moves: Array = []
@@ -884,6 +890,7 @@ func _check_phases(enemy: Dictionary) -> void:
 			continue
 		done.append(k)
 		enemy["_phases_done"] = done
+		_phase_changes.append(enemy)
 		if str(ph.get("text", "")) != "":
 			_log(str(ph["text"]), "dd8844")
 		for ap in _applies_list(ph.get("self_applies", null)):
@@ -1132,6 +1139,8 @@ func _enemy_turn(enemy: Dictionary) -> void:
 			_fx("prime", [_unit_for_hero(t), skill, enemy, crit])
 			_log(tr("  %s recibe %d.") % [t.get("name", "?"), dmg], "cc6655")
 			_apply_damage_to_hero(t, dmg, physical)
+			if crit:
+				_crit_heroes.append(t)
 		# Murciélago de bodega (P2-04): every hit drains the Luz.
 		var hit_light: int = int(enemy.get("on_hit_light", 0))
 		if hit_light != 0:
@@ -1683,6 +1692,10 @@ func _animate_party_changes(before: Array) -> void:
 		if bool(h.get("al_borde", false)) and not bool(b["borde"]) and not bool(h.get("dead", false)):
 			_sfx("al_borde")
 			_hint("al_borde")
+			_fx("moment", ["al_borde", hero_units[k]])
+			await _moment("al_borde", hero_units[k])
+		elif lost > 0 and _crit_heroes.any(func(x): return is_same(x, h)):
+			await _moment("crit", hero_units[k])
 		_fx("impact", [hero_units[k], lost, false, bool(h.get("dead", false)) and not bool(b["dead"])])
 		if bool(h.get("dead", false)) and not bool(b["dead"]):
 			await hero_units[k].play_death(maxi(lost, 0))
@@ -1692,6 +1705,7 @@ func _animate_party_changes(before: Array) -> void:
 			await hero_units[k].play_heal(maxi(-lost, 0), maxi(-stress_up, 0))
 		else:
 			hero_units[k].refresh()
+	_crit_heroes.clear()
 
 
 func _enemy_snapshot() -> Array:
@@ -1707,10 +1721,16 @@ func _animate_enemy_changes(before: Array) -> void:
 		var crit: bool = bool(e.get("_crit_hit", false))
 		e.erase("_crit_hit")
 		_fx("impact", [enemy_units[k], lost, crit, bool(e.get("dead", false)) and was > 0])
+		if crit and lost > 0:
+			await _moment("crit", enemy_units[k])
 		if bool(e.get("dead", false)) and was > 0:
 			await enemy_units[k].play_death(lost, crit)
 		elif lost > 0:
 			await enemy_units[k].play_hurt(lost, crit)
+		if _phase_changes.any(func(x): return is_same(x, e)) and not bool(e.get("dead", false)):
+			_fx("moment", ["phase", enemy_units[k]])
+			await _moment("phase", enemy_units[k])
+	_phase_changes.clear()
 	_refresh_markers()
 	enemy_changed.emit()
 
@@ -1725,6 +1745,12 @@ func _sfx(id: String) -> void:
 func _fx(what: String, args: Array) -> void:
 	if fx != null and not instant:
 		fx.callv(what, args)
+
+
+## The camera's beat on a big moment (P9-71); returns at once without a camera.
+func _moment(id: String, unit) -> void:
+	if camera != null and not instant:
+		await camera.moment(id, unit)
 
 
 ## A tutorial hint card (P7-02); none in `instant` mode.

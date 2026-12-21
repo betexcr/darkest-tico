@@ -33,6 +33,7 @@ const ItemHoverScript := preload("res://scripts/ui/item_hover.gd")
 const ModifiersScript := preload("res://scripts/domain/modifiers.gd")
 const ContrastScript := preload("res://scripts/ui/contrast.gd")
 const CombatFxScript := preload("res://scripts/combat/combat_fx.gd")
+const CombatCameraScript := preload("res://scripts/combat/combat_camera.gd")
 
 const BG_EXPLORE := "res://assets/ui_bg/expedition_bg.png"
 const BG_COMBAT := "res://assets/ui_bg/combat_bg.png"
@@ -342,6 +343,11 @@ func _build_effects() -> void:
 	_combat.fx.name = "CombatFx"
 	$Stage.add_child(_combat.fx)
 	$Stage.move_child(_combat.fx, _enemy_row.get_index() + 1)
+	# P9-71: the camera on crits, Al Borde and phase changes.
+	_combat.camera = CombatCameraScript.new()
+	add_child(_combat.camera)
+	_combat.camera.setup(self, [_bg], func(): return _hero_units + _enemy_units,
+		func(): return Rect2(0, 0, size.x, $Stage.size.y))
 
 
 func _build_party() -> void:

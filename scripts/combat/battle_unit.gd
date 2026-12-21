@@ -673,6 +673,13 @@ func play_action(state: String) -> void:
 	rest()
 
 
+## P9-71: frozen in the blow while the camera holds; play_hurt / play_death go on from here.
+func hold_hit() -> void:
+	_stop_idle()
+	_show_state("hurt")
+	_sprite.modulate = Color(1.6, 1.5, 1.35)
+
+
 func play_hurt(amount: int = 0, crit: bool = false) -> void:
 	_stop_idle()
 	_show_state("hurt")

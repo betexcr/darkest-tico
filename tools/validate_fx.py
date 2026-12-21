@@ -109,6 +109,14 @@ def check_combat_fx(errors: list, root: Path) -> None:
         errors.append(f"{name}: moment '{m}' has no effect")
     for m, eid in d.get("moments", {}).items():
         known(eid, f"moments.{m}")
+    cam = d.get("camera", {})
+    for m in sorted({"crit", "al_borde", "phase"} ^ set(cam)):
+        errors.append(f"{name}: camera needs exactly crit, al_borde and phase ('{m}')")
+    for m, row in cam.items():
+        color(row.get("veil"), f"camera.{m}.veil")
+        for key, lo, hi in (("scene", 1, 1.2), ("fighter", 1, 1.3), ("in", 0.02, 0.4), ("hold", 0, 0.8), ("out", 0.05, 1), ("dim", 0, 0.7)):
+            if not (_num(row.get(key)) and lo <= row[key] <= hi):
+                errors.append(f"{name}: camera.{m}.{key} must be a number in {lo}-{hi}")
     for eid, eff in effects.items():
         color(eff.get("color"), f"effects.{eid}.color")
         layers = eff.get("layers", [])
