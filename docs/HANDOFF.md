@@ -17,6 +17,21 @@ Newest entry first. Every agent session ends by adding an entry here (rules: [..
 
 ---
 
+## 2026-12-21 (98) — P1-24: a time limit per test
+- **Agent / branch:** Claude Code (orchestrator) / `betomm/blissful-dijkstra-f06pdx`
+- **Status after session:** P1-24 done.
+- **Changed:**
+  - `tests/proc_runner.gd`: runs one child with non-blocking `OS.execute_with_pipe`, drains stdout and stderr while polling, kills it at the limit, and writes its output to `user://qa/run_tests/<test>.log`.
+  - `tests/run_tests.gd -- --timeout N`: each test gets 300 s by default and the `--long` jobs 1200 s. A hung test is reported as `TIMED OUT after N s` with its last 20 lines and a replay line.
+  - `tests/test_run_timeout.gd` with the fixtures `hang_forever.gd` (killed at 4 s) and `quit_with_code.gd` (exit 3 comes back).
+  - Doc 10 "QA", AGENTS §3.
+- **Verified:**
+  - Validator 0 errors.
+  - Full `run_tests` 48/48 (with the soak and SD running alongside).
+  - `--only smoke_expedition --timeout 3` fails with `TIMED OUT` and exit 1.
+  - Children's output no longer leaks onto the runner's console.
+- **Next step:** none for P1-24. Remaining agent work is art (P6-22/23 sprites, P6-25 faces, P8-08 armor icons, P8-04 key art) and the confirming P7-07 soak.
+
 ## 2026-12-21 (97) — P7-07: balance pass #2
 - **Agent / branch:** Claude Code (orchestrated subagent) / `betomm/blissful-dijkstra-f06pdx`
 - **Status after session:** P7-07 review (the owner plays the new Aprendiz feel in the Pueblo / Portón and the Pistero / Artesano / Médica changes).
