@@ -32,6 +32,7 @@ const CombatControllerScript := preload("res://scripts/combat/combat_controller.
 const ItemHoverScript := preload("res://scripts/ui/item_hover.gd")
 const ModifiersScript := preload("res://scripts/domain/modifiers.gd")
 const ContrastScript := preload("res://scripts/ui/contrast.gd")
+const BarkLayerScript := preload("res://scripts/ui/bark_layer.gd")
 
 const BG_EXPLORE := "res://assets/ui_bg/expedition_bg.png"
 const BG_COMBAT := "res://assets/ui_bg/combat_bg.png"
@@ -78,6 +79,8 @@ var _battle_start: Dictionary = {}
 @onready var _enemy_info_body: RichTextLabel = $Stage/EnemyInfo/VBox/Body
 
 var _mode: int = Mode.EXPLORE
+## P9-11: what the heroes say, in bubbles over them.
+var _barks
 var _hero_units: Array = []
 var _enemy_units: Array = []
 var _viewed_hero: Dictionary = {}
@@ -141,6 +144,8 @@ func _ready() -> void:
 	_combat.enemy_changed.connect(_refresh_all)
 	_combat.combat_over.connect(_on_combat_over)
 	_combat.combat_fled.connect(_on_combat_fled)
+	_barks = BarkLayerScript.attach($Stage, func(): return _hero_units, _combat, _log, [_event_panel, _enemy_info])
+	_combat.barked.connect(_barks.say)
 	_build_equip_row()
 	_build_formation_row()
 	$Stage/EnemyInfo/VBox/Head/Close.pressed.connect(_hide_enemy_info)
@@ -446,6 +451,7 @@ func _refresh_all() -> void:
 	_light_label.mouse_filter = Control.MOUSE_FILTER_PASS
 	_light_bar.tooltip_text = light_tip
 	_state_hints()
+	_barks.watch(_mode == Mode.COMBAT)
 	_view_hero(_viewed_hero)
 	_refresh_inventory()
 	_map_view.refresh()
@@ -1106,6 +1112,7 @@ func _on_flee_pressed() -> void:
 ## DD hunger check: time to eat, one gallo pinto per living hero; then the room resolves.
 func _open_hunger() -> void:
 	HintCardScript.fire(self, "hunger")  # P7-02
+	_barks.say("hunger")
 	var need: int = CampingSystemScript.travel_meal_cost(GameState.party)
 	var food: int = GameState.item_count("gallo_pinto")
 	_open_event(tr("Hambre"), tr("La cuadrilla tiene hambre. Comer cuesta %d gallo pinto (uno por héroe); llevan %d. Quien no come lo va a sentir.") % [need, food])
@@ -1449,6 +1456,7 @@ func _camp_begin() -> void:
 	for h in CampingSystemScript.living(GameState.party):
 		_camp_hands[int(h.get("uid", 0))] = CampingSystemScript.deal_hand(h, GameState.camp_extra_class_skills())
 	_log_line(tr("Encienden la fogata (-1 leña)."), "ffd27a")
+	_barks.say("camp")
 	_camp_meal()
 
 

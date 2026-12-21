@@ -1330,6 +1330,7 @@ def main() -> int:
     check_story(errors)
     glossary_ids = check_glossary(errors)
     check_hints(errors, glossary_ids)
+    check_barks(errors, set(classes_of_heroes()))
     check_modifiers(errors)
     check_item_sets(errors, items_raw, statuses_raw)
     check_i18n(errors, warnings)
@@ -1684,6 +1685,105 @@ def check_glossary(errors: list) -> set:
 HINT_KEYS = {"id", "trigger", "title", "text", "glossary"}
 HINT_MIN = 15
 HINT_FIRE = re.compile(r'(?:HintCardScript\.(?:fire|inline)\([^,()]+,\s*|_hint\()"([a-z_]+)"\s*[,)]')
+
+
+# P9-11: what the heroes say (data/barks.json, scripts/domain/barks.gd): known triggers that
+# the game fires, known classes / Quebrantos / Virtudes, both sexes for a line that has one,
+# short enough for the bubble, and pools big enough that no line repeats back to back.
+BARK_KEYS = {"id", "trigger", "class", "sex", "affliction", "virtud", "text"}
+BARK_TRIGGER_KEYS = {"priority", "chance", "who", "mood", "where"}
+BARK_SETTINGS = {"cooldown_s", "gather_s", "urgent_priority", "recent", "class_weight", "mood_chance",
+                 "read_base_s", "read_per_char_s", "read_floor_base_s", "read_floor_per_char_s"}
+BARK_MAX = 60  # characters: one line across the heroes' half at the largest text size
+BARK_NAMED = {"ally_dead"}  # triggers whose lines may use {name}
+BARK_BY = {"quebranto": "affliction", "quebrado": "affliction"}  # lines only for one of these
+# "estoy cansado / cansada": a line for both sexes can't give the speaker's away.
+BARK_GENDERED = re.compile(r"\b(?:estoy|ando|qued[oé]|soy|sigo|me siento|voy)\s+(?:muy |tan |medio |bien |ya )?"
+                           r"\w+(?:ad|id|os|ert|unt|nt|iv|ol|uert)[oa]\b", re.I)
+
+
+def classes_of_heroes() -> list:
+    raw = load(DATA / "heroes.json") or {}
+    return [h.get("id") for h in (raw.get("heroes", []) if isinstance(raw, dict) else raw)]
+
+
+def check_barks(errors: list, classes: set) -> None:
+    bd = load(DATA / "barks.json")
+    if not isinstance(bd, dict):
+        errors.append("barks.json: missing or invalid")
+        return
+    st = bd.get("settings")
+    if not isinstance(st, dict) or set(st) != BARK_SETTINGS or any(not isinstance(v, (int, float)) or v < 0 for v in st.values()):
+        errors.append(f"barks.json: settings must be numbers >= 0 for exactly {sorted(BARK_SETTINGS)}")
+    trig = bd.get("triggers") if isinstance(bd.get("triggers"), dict) else {}
+    lines = bd.get("lines") if isinstance(bd.get("lines"), list) else []
+    if not trig or not lines:
+        errors.append("barks.json: needs triggers {id: …} and lines [...]")
+        return
+    for tid, t in trig.items():
+        if not isinstance(t, dict) or set(t) != BARK_TRIGGER_KEYS or not isinstance(t["priority"], int) \
+                or not 0 < t["chance"] <= 1 or t["who"] not in ("self", "other", "any") or not isinstance(t["mood"], bool):
+            errors.append(f"barks.json: trigger '{tid}' needs priority (int), chance (0-1], who (self|other|any), mood (bool) and where")
+    src = (ROOT / "scripts" / "domain" / "stress_system.gd").read_text(encoding="utf-8")
+    known = {}
+    for key, const in (("affliction", "AFFLICTIONS"), ("virtud", "VIRTUDES")):
+        m = re.search(rf"const {const} := (\[[^\]]*\])", src)
+        known[key] = set(json.loads(m.group(1))) if m else set()
+    known["class"], known["sex"] = classes, {"m", "f"}
+    ids, texts, ok = set(), {}, []
+    for l in lines:
+        if not isinstance(l, dict) or not l.get("id") or not isinstance(l.get("text"), str) or not l["text"].strip():
+            errors.append(f"barks.json: every line needs an id and a text: {l!r}"[:160])
+            continue
+        lid, text = l["id"], l["text"]
+        if lid in ids:
+            errors.append(f"barks.json: duplicate id '{lid}'")
+        ids.add(lid)
+        if text in texts:
+            errors.append(f"barks.json: '{lid}' says the same as '{texts[text]}'")
+        texts[text] = lid
+        if set(l) - BARK_KEYS:
+            errors.append(f"barks.json: '{lid}' has unknown keys {sorted(set(l) - BARK_KEYS)}")
+        if l.get("trigger") not in trig:
+            errors.append(f"barks.json: '{lid}' trigger '{l.get('trigger')}' is not in triggers")
+            continue
+        for key, options in known.items():
+            if key in l and l[key] not in options:
+                errors.append(f"barks.json: '{lid}' has unknown {key} '{l[key]}'")
+        need = BARK_BY.get(l["trigger"])
+        if need and need not in l:
+            errors.append(f"barks.json: '{lid}' ({l['trigger']}) must say which {need}")
+        if len(text) > BARK_MAX:
+            errors.append(f"barks.json: '{lid}' has {len(text)} characters (max {BARK_MAX})")
+        rest = text.replace("{name}", "") if l["trigger"] in BARK_NAMED else text
+        if "{" in rest or "}" in rest:
+            errors.append(f"barks.json: '{lid}': only {{name}}, and only in {sorted(BARK_NAMED)}")
+        if "sex" not in l and BARK_GENDERED.search(text):
+            errors.append(f"barks.json: '{lid}' gives the speaker's sex away ('{BARK_GENDERED.search(text).group(0)}'): reword it or write an m and an f line")
+        ok.append(l)
+    # Every hero always has something else to say: at least 2 lines per trigger they can say
+    # (per Quebranto / Virtud too), the same number of lines for men and women.
+    def pool(tid, cls, sex, **mind):
+        return [l for l in ok if l["trigger"] == tid and l.get("class", cls) == cls and l.get("sex", sex) == sex
+                and all(l.get(k, mind.get(k)) == mind.get(k) for k in ("affliction", "virtud"))]
+    for tid in trig:
+        minds = [{BARK_BY[tid]: v} for v in sorted(known[BARK_BY[tid]])] if tid in BARK_BY else \
+            ([{"virtud": v} for v in sorted(known["virtud"])] if tid == "virtud" else [{}])
+        for mind in minds:
+            for cls in sorted(classes):
+                m, f = len(pool(tid, cls, "m", **mind)), len(pool(tid, cls, "f", **mind))
+                if min(m, f) < 2:
+                    errors.append(f"barks.json: '{cls}' has fewer than 2 lines for {tid} {mind or ''}: they would repeat")
+                if m != f:
+                    errors.append(f"barks.json: '{cls}' {tid}: {m} lines for men, {f} for women (write both)")
+    # Every trigger is fired by the game, and the game fires only known triggers.
+    fired = {"quebrado"} if any(t.get("mood") for t in trig.values() if isinstance(t, dict)) else set()
+    for gd in (ROOT / "scripts").rglob("*.gd"):
+        fired |= set(re.findall(r'\b(?:_bark|_barks\.say|say)\("([a-z_]+)"', gd.read_text(encoding="utf-8")))
+    for t in sorted(set(trig) - fired):
+        errors.append(f"barks.json: nothing fires trigger '{t}' (_bark / say in scripts/)")
+    for t in sorted(fired - set(trig)):
+        errors.append(f"barks.json: scripts fire unknown trigger '{t}'")
 
 
 def check_hints(errors: list, glossary_ids: set) -> None:
