@@ -340,8 +340,8 @@ Implemented (P3-04, XP part). Data: `data/progression.json`; rules: `scripts/dom
 - Why Aprendiz is below ×1 (P5-08): the careful player leaves an expedition after any death in a fight, so about 8 fights each have to be won nearly every time for 85–90% of expeditions to be cleared.
 
 - **Regions have their own level** (owner 2026-11-08: "dungeons should have scaling difficulty, Sótanos the easiest"). Each region JSON has a `region_level` following the doc 05 §4 order: Sótanos 0, Cañaverales/Bosque 1, Pueblo Fantasma 2, Ruinas Volcánicas 3, Portal 4. It **adds to the picked difficulty**:
-  - The expedition level and the hero range both move up by the region level, capped at 6. For example, Aprendiz in Bosque is level 2 for heroes 1–3.
-  - Per region level, enemies get +11% PV, +6% damage, +1 accuracy and +5% ailment resist, pay grows 15%, and survivors earn +1 XP (`progression.json` `region_scaling`).
+  - The expedition level and the hero range both move up by the region level, capped at 6. For example, Aprendiz in Bosque is level 2 for heroes 1–3. Two more caps: `min_level_cap` (P6-52, Veterano 5) and `max_level_cap` (P7-07, Aprendiz 4, Veterano 5), so in the Pueblo Fantasma, the Ruinas and the Portón a hero of level ≤ 4 plays Aprendiz, level 5 Veterano and level 6 Campeón. A hero who outgrows a tier refuses it in every region, as in the Sótanos.
+  - Per region level, enemies get +15% PV, +9% damage, +10% stress, +1 accuracy and +5% ailment resist, pay grows 15%, and survivors earn +1 XP (`progression.json` `region_scaling`, P6-52). A region file may tune one tier on top with `difficulty_mods` (P7-07: Pueblo Fantasma Aprendiz ×1.2 PV / ×1.1 damage and stress, Portón Aprendiz ×1.1, Portón Campeón ×0.85 / ×0.85 / ×0.9).
   - The hub shows the combined level on each difficulty and the region's offset in the region list. The validator requires Sótanos to have the lowest `region_level`.
 
 - A hero **above** the difficulty's range refuses to go, and the expedition can't start with them in the party (same rule as Darkest Dungeon). Two exceptions, also from DD:

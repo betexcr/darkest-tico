@@ -146,6 +146,13 @@ Balance pass #1 (P6-52, 2026-12-19, [docs/playtests/2026-12-19-p6-52.md](playtes
 - Campeón bosses: the Campanera and the Segua summon on Campeón, the Mayordomo gets +25 protection and a second phase.
 - A week at home (a hero not sent out) brings back half the PV as well as the stress (`balance.json hub.idle_hp_relief_pct` 50): a broke hacienda that can't pay the EBAIS no longer sends heroes out at 1 PV and spirals.
 
+Balance pass #2 (P7-07, 2026-12-21, [docs/playtests/2026-12-21-p7-07.md](playtests/2026-12-21-p7-07.md)) re-measured P6-52 on 10 seeds. Six seeds of P6-52's own data and bot gave Aprendiz 75% and Veterano 38%, not 96% and 100%: three seeds were too few. Changes:
+- `max_level_cap` (Aprendiz 4, Veterano 5): in the Pueblo Fantasma, the Ruinas and the Portón a level-5 hero plays Veterano and a level-6 hero Campeón. The step up is forced in every region, so Campeón is reached everywhere.
+- A region file may carry `difficulty_mods` (per-tier enemy PV / damage / stress factors for that region only): Pueblo Fantasma Aprendiz ×1.2 / ×1.1 / ×1.1 and Portón Aprendiz ×1.1, the two Aprendiz rows above the band; Portón Campeón ×0.85 / ×0.85 / ×0.9, where Campeón and region level 4 stacked to 27–33% in the chain sim (now 59–67%).
+- Veterano stays ×1.2 / ×1.12: on 10 seeds the bot clears it below its band, never above it.
+- Class parity: every class within ±8 points of the median in the chain sim except the Médica Josefina as the only healer in Campeón (an owner decision, see the report). Derrape from position 2 at 4–8, Llave de Cruz 4–7, the Artesano's Mazazo 4–7 / 25% stun and Brochazo 2–4, the Médica's Triage 10–14, Desfibrilar 5–8 / 12 relief, Antibiótico 3–5, Suero oral 2–4 / 4.
+- The campaign bot plays more like a player with a full cuadrilla: it keeps 8 heroes (§4), rotates them (§8), hires the class it has fewest of, upgrades worn gear and keeps 2 000 ₡.
+
 ## 4) Attrition and Recovery Targets
 
 - On average successful mission should produce:
@@ -217,7 +224,7 @@ Balancing policy:
 
 ## 9) Live-ops levers (P8-06)
 
-Two data-only levers for the post-launch cadence (doc 06 §5). Both are in place as of 2026-12-19; P7-07 (final balance) may retune the example numbers.
+Two data-only levers for the post-launch cadence (doc 06 §5). Both are in place as of 2026-12-19. P7-07 (2026-12-21) checked the example numbers against a whole campaign and left them as they are (the report, "Economy"): the Difuntos Reliquia adds about 3–4% of all upgrade costs over its 4 weeks, and the set bonus is about one ordinary accessory.
 
 - **Seasons (event modifiers)**, `data/modifiers.json`, rules in `scripts/domain/modifiers.gd`. A season holds for whole campaign weeks and can move the economy: shop prices by category (`price_pct`, the town-event categories), colones found (`loot_pct`), enemy drop chance (`drop_pct`), town-event gold (`event_gold_pct`), Reliquias per grant (`reliquias_bonus`), and the risk side: Luz drain (`light_decay_pct`), stress (`stress_pct`), enemy PV by family (`enemy_hp_pct`). It stacks with the week's town event (a price change adds to the event's %; multipliers multiply). All three shipped examples are **off**, so the baseline numbers in this doc and in `docs/playtests/` are unchanged. A season that is turned on in a patch needs a `tools/sim_combat.gd` / `tools/playtest_campaign.gd` before/after (doc 14 §6.6).
   - *Temporada de lluvias*: Luz drain +20%, drops +15% (more risk, more loot).
