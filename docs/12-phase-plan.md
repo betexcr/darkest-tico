@@ -1199,9 +1199,11 @@ Order: P7-01 → P7-02 / P7-03 / P7-04 → P7-05 → P7-06 → P7-07 → P7-08 /
 - Done when: [x] budget in doc 13; [x] probe passes; [x] no leak over 10 expeditions; [x] before/after numbers in the handoff
 
 ### P7-07 · L · Balance pass #2 (final balancing)
-- Status: `in-progress (Claude Code, betomm/blissful-dijkstra-f06pdx, 2026-12-21)` · Depends: P6-52 · Spec: `04`, `06` §4
+- Status: `review` (Claude Code, `betomm/blissful-dijkstra-f06pdx`, 2026-12-21: the owner plays; decide the Médica Josefina's kit as the only healer in Campeón, see the report "For the owner") · Depends: P6-52 · Spec: `04`, `06` §4
 - Class parity across 16 classes (sim, every class within a band of the median), boss difficulty ramps across regions and tiers, economy faucet/sink equilibrium over a whole campaign (bank slope, Reliquias and Fragmentos spent), class diversity in the bot's winning parties. Reports in `docs/playtests/`.
-- Done when: [ ] class band; [ ] boss ramp table; [ ] economy slope chart; [ ] report
+- Built (2026-12-21): `progression.json` `max_level_cap` (Aprendiz 4, Veterano 5: level 6 moves up to Campeón in every region); region `difficulty_mods` (Pueblo Aprendiz ×1.2 / ×1.1, Portón Aprendiz ×1.1, Portón Campeón ×0.85); skill numbers for the Pistero, Artesano and Médica; the campaign bot keeps 8 heroes, rotates them, hires for class mix, upgrades gear and keeps 2 000 ₡. 10-seed soak: Aprendiz 83%, Veterano 76%, Campeón 57%, 9 of 10 campaigns to the finale, every `--targets` band passes. Doc 01 §6, doc 04 §3.6 / §9.
+- Done when: [x] class band (15 of 16 within ±8 of the median; the Médica as the only healer in Campeón is an owner decision); [x] boss ramp table; [x] economy slope chart (bank by week, +284 ₡/week); [x] report (`docs/playtests/2026-12-21-p7-07.md`)
+- Left over: fresh level-0 B-teams flee the Sótanos for weeks (Sótanos Aprendiz 70%); Bosque Veterano 67% from whole-route stress (a `difficulty_mods.veterano.enemy_stress` ≈ 0.85 is the next lever).
 
 ### P7-08 · M · QA regression suite
 - Status: `review` (Claude Code, `betomm/blissful-dijkstra-f06pdx`, 2026-12-19: the owner runs the screenshot diff once against a real release baseline, doc 14 §2 step 4) · Depends: P7-01–P7-04 · Spec: `06` §4
