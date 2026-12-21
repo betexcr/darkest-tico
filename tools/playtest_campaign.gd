@@ -35,7 +35,7 @@ extends SceneTree
 ##   --reserve C       colones the bot never spends below (default 2000; P6-52's bot: 1000)
 ##   --roster N        living heroes the bot keeps hired (default 8; P6-52's bot: 6)
 ##   --rotate N        a hero who went on N expeditions in a row rests unless needed
-##                     (default 1; 0 = off, P6-52's bot). The P6-52 bot: --reserve 1000 --roster 6 --rotate 0
+##                     (default 2; 0 = off, P6-52's bot; 1 sent fresh B-teams into the Sótanos for weeks). The P6-52 bot: --reserve 1000 --roster 6 --rotate 0
 ##
 ## The whole campaign (P6-51): every week the bot picks the region and the difficulty
 ## together (_plan_party over every unlocked region × difficulty): the fullest party, the
@@ -101,7 +101,7 @@ var SPARE_ROSTER: int = 8
 ## the stressed ones (goes only when the others can't fill the party), so the bot rotates its
 ## cuadrilla like a player with a full roster (doc 04 §8, "hero downtime constraints prevent
 ## one-core-team steamroll") instead of sending the starting four every week.
-var ROTATE_AFTER: int = 1
+var ROTATE_AFTER: int = 2
 ## Hero uid -> expeditions in a row (P7-07 rotation).
 var _streak: Dictionary = {}
 ## A hero at or above this stress stays home when a calmer one can go.
@@ -990,7 +990,7 @@ func _pick_recruit() -> int:
 		# P7-07: then a class the roster has the fewest of (a player hires for a full
 		# cuadrilla, not a third Montador; `--roster` and the class mix in winning parties).
 		var same: int = living.filter(func(h): return str(h.get("hero_id", "")) == str(r.get("hero_id", ""))).size()
-		var key: Array = [0 if _is_healer(r) == want_healer else 1, c, same]
+		var key: Array = [0 if _is_healer(r) == want_healer else 1, same, c]
 		if best < 0 or key < best_key:
 			best = k
 			best_key = key
