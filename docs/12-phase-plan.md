@@ -488,9 +488,10 @@ Goal: roadmap Phase 2 scope. 1 region, 8 classes, 1 apex boss + 1 mini-boss, 30�
 - Done when: [x] cause found; [x] 60 runs in a row pass
 
 ### P1-24 · S · run_tests.gd: a time limit per test
-- Status: `todo` · Depends: P1-01
+- Status: `done` (Claude Code, betomm/blissful-dijkstra-f06pdx, 2026-12-21) · Depends: P1-01
 - Seen 2026-11-26 (P6-01): a parse error in `expedition_screen.gd` made `smoke_expedition` fail to load its scene and then wait forever; `tests/run_tests.gd` hung with it for 10+ minutes instead of reporting the failure.
-- Done when: [ ] each test process is killed after a limit (e.g. 300 s, `-- --timeout N`) and reported as failed with its last output; [ ] a test that hangs on purpose proves it
+- Done when: [x] each test process is killed after a limit (e.g. 300 s, `-- --timeout N`) and reported as failed with its last output; [x] a test that hangs on purpose proves it
+- Built: `tests/proc_runner.gd` (non-blocking `OS.execute_with_pipe`, drains stdout/stderr while polling, kills at the limit, keeps the output in `user://qa/run_tests/<test>.log`); `run_tests.gd -- --timeout N` (default 300 s, `--long` jobs 1200 s), a hung test shows `TIMED OUT after N s` and its last 20 lines; `tests/test_run_timeout.gd` with `tests/fixtures/hang_forever.gd` (killed at 4 s) and `quit_with_code.gd` (exit code 3 comes back). Doc 10 "QA".
 
 ### P1-15 · M · Expedition sim: camp, items and room events in the chain mode
 - Status: `done` (Claude Code, `betomm/upbeat-einstein-xoe2dl`, 2026-11-23) · Depends: P1-07, P2-01 (data-driven traps/curios/camp)

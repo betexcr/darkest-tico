@@ -17,10 +17,19 @@ extends SceneTree
 ##                   2 bot campaigns of 3 weeks) and the performance probe (tools/perf_probe.gd,
 ##                   data/perf_budget.json); about 3 more minutes. `--only` / `--skip` take
 ##                   their names too ("soak", "perf_probe"); `--only soak` runs just that one.
+## P1-24:
+##   --timeout N     each test process is killed after N seconds (default 300; long jobs get
+##                   LONG_JOB_TIMEOUT_S) and reported as failed with its last output lines.
+##                   The child's output goes through a log file (tests/proc_runner.gd).
 
 const TEST_DIR := "res://tests"
 ## The global RNG seed each test gets when --seed is not given.
 const DEFAULT_SEED := 1
+## Seconds a test may run before it is killed and counted as failed (--timeout overrides).
+const DEFAULT_TIMEOUT_S := 300.0
+## The --long jobs run longer (the soak has its own 15-minute limit inside).
+const LONG_JOB_TIMEOUT_S := 1200.0
+const LOG_DIR := "user://qa/run_tests"
 ## --long: the extra jobs, each a tool run in its own process. Its output and exit code are
 ## judged like a test's.
 const LONG_JOBS := [
@@ -64,6 +73,9 @@ func _run() -> void:
 	var verbose: bool = args.has("--verbose")
 	var long: bool = args.has("--long")
 	var seed_arg: Array = _list_arg(args, "--seed")
+	var timeout_arg: Array = _list_arg(args, "--timeout")
+	var timeout_s: float = float(timeout_arg[0]) if not timeout_arg.is_empty() else DEFAULT_TIMEOUT_S
+	var runner = load("res://tests/proc_runner.gd")
 	var run_seed: int = DEFAULT_SEED
 	if not seed_arg.is_empty():
 		randomize()
@@ -87,20 +99,24 @@ func _run() -> void:
 	for r in runs:
 		var n: String = str(r["name"])
 		var t0: int = Time.get_ticks_msec()
-		var output: Array = []
 		if r.has("fresh") and FileAccess.file_exists(str(r["fresh"])):
 			DirAccess.remove_absolute(ProjectSettings.globalize_path(str(r["fresh"])))
 		var cmd: Array = ["--headless", "--path", project, "-s", str(r["script"]), "--"]
 		cmd.append_array(r["args"])
-		var code: int = OS.execute(exe, cmd, output, true)
-		var text: String = "\n".join(output.map(func(x): return str(x)))
+		var is_test: bool = str(r["script"]).begins_with(TEST_DIR)
+		var limit: float = timeout_s if is_test else maxf(timeout_s, LONG_JOB_TIMEOUT_S)
+		var res: Dictionary = runner.run(exe, cmd, limit, "%s/%s.log" % [LOG_DIR, n])
+		var code: int = int(res["code"])
+		var timed_out: bool = bool(res["timed_out"])
+		var text: String = str(res["text"])
 		var errors: int = text.count("SCRIPT ERROR")
 		var m := RegEx.create_from_string("(\\d+) failure\\(s\\)").search(text)
 		var summary: String = ("%s failure(s)" % m.get_string(1)) if m != null else ("exit %d" % code)
-		var ok: bool = code == 0 and errors == 0
+		if timed_out:
+			summary = "TIMED OUT after %.0f s (--timeout)" % limit
+		var ok: bool = code == 0 and errors == 0 and not timed_out
 		print("%s  %-26s %6.1f s  %s%s" % ["ok  " if ok else "FAIL", n, (Time.get_ticks_msec() - t0) / 1000.0, summary,
 			("  %d SCRIPT ERROR" % errors) if errors > 0 else ""])
-		var is_test: bool = str(r["script"]).begins_with(TEST_DIR)
 		if verbose or not ok:
 			var lines: PackedStringArray = text.split("\n")
 			for i in lines.size():
