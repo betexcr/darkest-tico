@@ -10,7 +10,7 @@ Written 2026-11-12 (P1-08), against save version 9.
 |---|---|---|
 | Data | `data/*.json`, `data/regions/*.json` | All content and balance numbers. Checked by `tools/validate_data.py`. |
 | Domain rules | `scripts/domain/*.gd` | Pure static functions on plain dictionaries. No nodes, no autoloads, no numeric literals (balance comes from `Balance.num("section.key")`). |
-| State | `scripts/autoload/game_state.gd` (`GameState`) | Owns the campaign (roster, colones, week, inventory) and the current expedition. Calls domain rules, holds the results. |
+| State | `scripts/autoload/game_state.gd` (`GameState`) and the scripts it extends in `scripts/state/` (§1.1) | Owns the campaign (roster, colones, week, inventory) and the current expedition. Calls domain rules, holds the results. |
 | Save | `scripts/autoload/save_service.gd` (`SaveService`) | Reads and writes `user://save.json` (§2). |
 | Telemetry | `scripts/autoload/telemetry.gd` (`Telemetry`) | Appends JSON lines to `user://telemetry.jsonl` (P5-01): `session`, `mission_end` (the screen's `_end_expedition` → `GameState.log_mission_end`), `stress_spike` (StressSystem's `spike_hook`), `week` (`end_of_expedition_week`; money in/out via the `colones` setter). Off in `-s` runs; rotates to `.1` past 2 MB. |
 | Screens | `scripts/bootstrap/`, `scripts/hacienda/`, `scripts/expedition/`, `scripts/combat/`, `scripts/ui/` | UI and flow. `CombatController` runs a fight; the screens own the nodes. |
@@ -19,6 +19,18 @@ Written 2026-11-12 (P1-08), against save version 9.
 Autoloads, in order: `TooltipStyler`, `GameState`, `SaveService`, `Telemetry` (draws every `tooltip_text` as the shared card).
 
 Units are plain dictionaries everywhere. A hero is one dictionary that lives in `GameState.roster`. The same dictionary sits in `GameState.party` and is what combat changes, so PV, stress and statuses carry over between fights without copying. An enemy is a deep copy of its `data/enemies.json` entry, scaled for the fight.
+
+### 1.1 GameState's layers (P9-02)
+
+`GameState` is one node and one API: every caller writes `GameState.buy_item(...)`, whatever file that is in. The code is split into a chain of scripts, each extending the one below:
+
+| Layer (bottom first) | Holds |
+|---|---|
+| `scripts/state/state_core.gd` | The state variables and the rules on them |
+| `scripts/state/campaign_save.gd` | `SAVE_VERSION`, `to_save_dict`, `apply_save_data` and its migrations, `_sanitize_runtime_hero` |
+| `scripts/autoload/game_state.gd` | The autoload: boot and catalogs, hero creation and art, item cards, equipping, story and diary, hints, the dev menu |
+
+- **Calls only go down.** A layer can use anything below it and nothing above; Godot refuses to compile the other way round. If a lower layer needs a helper from above, move the helper down.
 
 ## 2. Save system
 
@@ -34,11 +46,11 @@ Units are plain dictionaries everywhere. A hero is one dictionary that lives in 
 - **Writes:** `save_to()` writes `save.json.tmp` and reads it back. The previous good save becomes `save.json.bak`, then the temp file is renamed into place. A crash mid-write leaves the old save.
 - **Bad loads:** `load_from()` copies an unreadable save to `save.broken-<unix time>.json` and loads the `.bak` instead. A broken file never becomes the backup.
 
-**Schema** (`GameState.to_save_dict()`):
+**Schema** (`GameState.to_save_dict()`, in `scripts/state/campaign_save.gd`):
 
 | Key | Contents |
 |---|---|
-| `version` | `GameState.SAVE_VERSION` (14) |
+| `version` | `GameState.SAVE_VERSION` (24) |
 | `colones`, `week` | Campaign money and week |
 | `roster` | Every hired hero dictionary (stats, PV, stress, equipment, skill ranks, Quebranto/Virtud, Resolve XP, `uid`; `busy` = Iglesia/Cantina booking, `town_buffs` = side-effect buffs waiting for the next expedition, `quirks` = quirks and diseases) |
 | `party_uids` | The expedition party in formation order (position 1 first) |
@@ -69,7 +81,7 @@ Units are plain dictionaries everywhere. A hero is one dictionary that lives in 
 
 `_sanitize_runtime_hero()` fills hero fields added after a save was written, so new hero keys don't need a version bump on their own. Change the version when a key is renamed or its meaning changes:
 1. Bump `SAVE_VERSION`.
-2. Add a migration step in `apply_save_data()`.
+2. Add a migration step in `apply_save_data()` (`scripts/state/campaign_save.gd`).
 3. Add a case to `tests/test_hub.gd` or `tests/test_progression.gd` (both load old-shape saves).
 
 JSON numbers load as floats: compare uids and counts with `int()`.

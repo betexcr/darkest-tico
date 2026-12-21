@@ -11,7 +11,8 @@ extends Node
 ## Scripts and the constants that name the non-resource files they read (the export's
 ## include_filter must cover each one), so this list follows the code.
 const FILE_CONSTS := {
-	"res://scripts/autoload/game_state.gd": ["HEROES_PATH", "SKILLS_PATH", "ENEMIES_PATH", "ITEMS_PATH", "CURIOS_PATH", "DEFAULT_REGION_PATH"],
+	"res://scripts/autoload/game_state.gd": ["HEROES_PATH", "SKILLS_PATH", "ENEMIES_PATH", "ITEMS_PATH", "CURIOS_PATH"],
+	"res://scripts/state/state_core.gd": ["DEFAULT_REGION_PATH"],
 	"res://scripts/autoload/sfx.gd": ["DATA_PATH"],
 	"res://scripts/domain/balance.gd": ["DATA_PATH"],
 	"res://scripts/domain/region_progress.gd": ["DATA_PATH"],
