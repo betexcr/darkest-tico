@@ -50,6 +50,9 @@ func _run() -> void:
 	_check(not Barks.fits({"sex": "f"}, _hero("abuela", "m")) and Barks.fits({"sex": "f"}, _hero("abuela", "f")), "a line can be for one sex")
 	_check(not Barks.fits({"class": "abuela"}, _hero("campesino")), "a class's line is only for that class")
 
+	var few: Array = classes.filter(func(c): return Barks.lines().filter(func(l): return str(l.get("class", "")) == c).size() < 12)
+	_check(few.is_empty(), "12 lines or more of its own per class %s" % [few])
+
 	print("Choosing")
 	var b = Barks.new()
 	b.rng.seed = 7
@@ -65,6 +68,12 @@ func _run() -> void:
 		said[last] = true
 		b.remember(last)
 	_check(twice == 0, "no line twice in a row in 300 picks")
+	var own: int = 0
+	var pk = Barks.new()
+	pk.rng.seed = 3
+	for i in 300:
+		own += 1 if pk.pick("camp", h).has("class") else 0
+	_check(own > 120 and own < 210, "a class's own lines come up more than the shared ones (%d/300, 2 of 7)" % own)
 	_check(said.size() == Barks.pool("crit_dealt", h).size(), "every line comes up (%d)" % said.size())
 	var fresh = Barks.new()
 	var seen: Array = []

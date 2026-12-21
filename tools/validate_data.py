@@ -1695,6 +1695,7 @@ BARK_TRIGGER_KEYS = {"priority", "chance", "who", "mood", "where"}
 BARK_SETTINGS = {"cooldown_s", "gather_s", "urgent_priority", "recent", "class_weight", "mood_chance",
                  "read_base_s", "read_per_char_s", "read_floor_base_s", "read_floor_per_char_s"}
 BARK_MAX = 60  # characters: one line across the heroes' half at the largest text size
+BARK_CLASS_MIN = 12  # lines of its own per class, for a man and for a woman (P9-11b)
 BARK_NAMED = {"ally_dead"}  # triggers whose lines may use {name}
 BARK_BY = {"quebranto": "affliction", "quebrado": "affliction"}  # lines only for one of these
 # "estoy cansado / cansada": a line for both sexes can't give the speaker's away.
@@ -1776,6 +1777,11 @@ def check_barks(errors: list, classes: set) -> None:
                     errors.append(f"barks.json: '{cls}' has fewer than 2 lines for {tid} {mind or ''}: they would repeat")
                 if m != f:
                     errors.append(f"barks.json: '{cls}' {tid}: {m} lines for men, {f} for women (write both)")
+    for cls in sorted(classes):
+        for sex in ("m", "f"):
+            own = [l for l in ok if l.get("class") == cls and l.get("sex", sex) == sex]
+            if len(own) < BARK_CLASS_MIN:
+                errors.append(f"barks.json: '{cls}' ({sex}) has {len(own)} lines of its own (needs {BARK_CLASS_MIN})")
     # Every trigger is fired by the game, and the game fires only known triggers.
     fired = {"quebrado"} if any(t.get("mood") for t in trig.values() if isinstance(t, dict)) else set()
     for gd in (ROOT / "scripts").rglob("*.gd"):
