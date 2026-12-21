@@ -5,6 +5,7 @@ extends RefCounted
 ## Camp buffs live on hero["camp_buffs"] = [{source, name, mods, fights}] and are read by
 ## StatusEffects.stat(); they count down once per fight (tick_fight) and end with the mission.
 
+const CurseRulesScript := preload("res://scripts/domain/curse_rules.gd")
 const StressSystemScript := preload("res://scripts/domain/stress_system.gd")
 const StatusEffectsScript := preload("res://scripts/domain/status_effects.gd")
 
@@ -50,7 +51,7 @@ static func living(party: Array) -> Array:
 
 ## Food listed is for 4 heroes; it shrinks with fewer living heroes (rounded up).
 static func meal_cost(meal: Dictionary, party: Array) -> int:
-	return int(ceil(float(meal.get("food", 0)) * float(living(party).size()) / 4.0))  # structural: meal food is written for a party of 4
+	return int(ceil(float(meal.get("food", 0)) * float(travel_meal_cost(party)) / 4.0))  # structural: meal food is written for a party of 4
 
 
 static func meal_summary(meal: Dictionary) -> String:
@@ -80,7 +81,7 @@ static func heal_pct(hero: Dictionary, pct: int) -> int:
 	var hm: int = int(hero.get("hp_max", 1))
 	var before: int = int(hero.get("hp", 0))
 	if pct > 0:
-		hero["hp"] = mini(before + maxi(int(round(hm * pct / 100.0)), 1), hm)
+		hero["hp"] = mini(before + CurseRulesScript.healed(hero, maxi(int(round(hm * pct / 100.0)), 1)), hm)
 		if bool(hero.get("al_borde", false)):
 			hero["al_borde"] = false
 			hero["convaleciente"] = true
@@ -91,21 +92,40 @@ static func heal_pct(hero: Dictionary, pct: int) -> int:
 
 # --- Travel hunger (P1-18) -------------------------------------------------------------
 
-## Food a travel meal needs: one gallo pinto per living hero.
+## Food a travel meal needs: one gallo pinto per living hero (more for a cursed eater, P9-51).
 static func travel_meal_cost(party: Array) -> int:
-	return living(party).size()
+	var n: int = 0
+	for h in living(party):
+		n += CurseRulesScript.rations(h)
+	return n
 
 
-## A hunger stop: the `fed` living heroes with the lowest share of PV eat; everyone else
+## Who eats when `fed` gallo pinto are shared: the lowest share of PV first; a hero whose
+## portion no longer fits goes hungry and the food passes to the next one.
+static func _hunger_order(party: Array, fed: int) -> Dictionary:
+	var alive: Array = living(party)
+	alive.sort_custom(func(a, b): return float(a["hp"]) / maxf(float(a["hp_max"]), 1.0) < float(b["hp"]) / maxf(float(b["hp_max"]), 1.0))
+	var hungry: Array = []
+	var left: int = fed
+	for h in alive:
+		var need: int = CurseRulesScript.rations(h)
+		if need <= left:
+			left -= need
+		else:
+			hungry.append(h)
+	return {"hungry": hungry, "used": fed - left}
+
+
+## Gallo pinto really eaten out of `fed`.
+static func travel_rations_eaten(party: Array, fed: int) -> int:
+	return int(_hunger_order(party, fed)["used"])
+
+
+## A hunger stop: `fed` gallo pinto go to the heroes with the lowest share of PV; everyone else
 ## goes hungry (balance.json "hunger": −hp_pct of max PV, never below 1, and +stress).
 static func travel_meal(party: Array, fed: int) -> PackedStringArray:
 	var logs: PackedStringArray = PackedStringArray()
-	var alive: Array = living(party)
-	alive.sort_custom(func(a, b): return float(a["hp"]) / maxf(float(a["hp_max"]), 1.0) < float(b["hp"]) / maxf(float(b["hp_max"]), 1.0))
-	for k in alive.size():
-		if k < fed:
-			continue
-		var h: Dictionary = alive[k]
+	for h in _hunger_order(party, fed)["hungry"]:
 		var lost: int = -heal_pct(h, -BalanceScript.int_of("hunger.hp_pct"))
 		logs.append(I18n.t("%s pasa hambre: -%d PV.") % [h.get("name", "?"), lost])
 		logs.append_array(StressSystemScript.add_stress(h, BalanceScript.int_of("hunger.stress")))

@@ -243,6 +243,21 @@ Each branch has 3 activities with independent slots and upgrade levels.
 - Its page carries the same equipment fold as the Taller, so a hero can put on an accessory where it was bought. Town events close it (owner 2026-11-21): *Aguacero de octubre* (buying and selling), *Huelga de transportistas* (buying); *La de la feria anda de buenas* (was *El herrero…*) gives the first accessory −80%.
 - **Upgrades (P3-05b):** *Tamaño de Puestos* +1/+2/+3 accessories on the stall (the new places fill at once when bought; 1 R + 500 ₡, 2 R + 1000 ₡, 3 R + 1600 ₡); *Cadena de Comerciantes* −10/−20/−30% on Feria prices (1 R + 400 ₡, 2 R + 800 ₡, 3 R + 1400 ₡; selling back still pays half the list price). `data/upgrades.json` `feria`.
 - **Cursed trinkets (P3-05b):** five accessories (`cursed: true` in `data/items.json`), each a strong bonus with a real cost, from Costa Rican legends: *Diente de la Segua* (+4 daño, +3 crítico, −15 resist. estrés), *Rosario del Padre sin Cabeza* (+30 resist. estrés, +30 susto, −3 velocidad), *Espuela del Mandador* (+4 velocidad, +3 precisión, −6 PV máx.), *Cascabel de la Tulevieja* (+6 esquiva, weak to oscuridad ×1.5), *Peseta del Diablo* (+8 PV máx., +4 protección, −15 resist. golpe de gracia). 900–1100 ₡. Each week, at `feria.cursed_chance` (0.25), one is added on top of the stall. Never dropped, found in curios or given by events. Icons generated from `item_<id>` in the art manifest (P3-05c; the Diente's is a bone pendant, the model kept drawing horses for "horse tooth").
+- **Cursed trinkets with rules (P9-51, 2026-12-21):** ten more, 15 in all. Their drawback is a rule, not a number (`curse` in `data/items.json`, rules in `scripts/domain/curse_rules.gd`, one small hook per rule in the system that owns it):
+
+  | Trinket | Bonus | Curse |
+  |---|---|---|
+  | *Herradura al revés* | +2 Daño, +2 Precisión | can't use Guardia (nor be put on guard by a skill) |
+  | *Cencerro de la Carreta* | +4 Esquiva, +2 Velocidad, +3 PV | starts every fight in position 1 |
+  | *Cuchara del Duende* | +5 PV, +10% Resist. estrés | eats for two (hunger stops and camp meals) |
+  | *As del tahúr* | +4 Crítico, +2 Precisión | the party can't retreat from a fight while the wearer lives |
+  | *Linterna tragaluz* | +3 Esquiva, +2 Crítico | each fight starts with Luz −6 |
+  | *Pagaré del prestamista* | +4% Protección, +3 PV | each fight costs 60 ₡ |
+  | *Trapo de torear* | +7% Protección, +4 PV | starts every fight Fichado for 3 turns |
+  | *Rencor embotellado* | +3 Daño, +2 Crítico | in a fight, only attack skills |
+  | *Muñeca de la Llorona* | +25% Resist. estrés, +2 Esquiva | at the start of each fight, the others gain 3 stress |
+  | *Clavo de ataúd* | +7 PV, +3% Protección | heals on an expedition give half (skills, items, camp, curios) |
+  The item card says each curse in red ("Maldición: …"); in a fight the buttons it blocks are off and their tooltip says why.
 - Art (P3-05c, 2026-11-21): the town wagon and the five icons were generated on CPU in a cloud container (dreamshaper-8, as the manifest says).
 
 ## 9) Guardabosques del Arenal (Camp Skills)

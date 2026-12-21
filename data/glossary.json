@@ -298,7 +298,7 @@
       "id": "malditos",
       "category": "hacienda",
       "title": "Amuletos malditos",
-      "text": "Accesorios con un bono fuerte y un defecto de verdad. Solo los trae la Feria Nocturna, encima del puesto de la semana ({feria.cursed_chance%} de las semanas); nunca los suelta un enemigo ni salen de una curiosidad.",
+      "text": "Accesorios con un bono fuerte y un defecto de verdad. Solo los trae la Feria Nocturna, encima del puesto de la semana ({feria.cursed_chance%} de las semanas); nunca los suelta un enemigo ni salen de una curiosidad. Algunos cobran con un número y otros con una maldición que cambia una regla: no poder ponerse en guardia, comer por dos, empezar cada pelea de primero. La tarjeta lo dice en rojo, y dura mientras lo lleve puesto.",
       "see": ["tiendas", "building_feria"]
     },
     {

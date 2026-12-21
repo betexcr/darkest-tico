@@ -107,7 +107,7 @@ static func is_bad_line(s: String) -> bool:
 	if t.begins_with(I18n.t("no ")):
 		return true
 	# A curse, a weakness or a lower resistance ("Resist. estrés % -15") is bad news too.
-	if t.begins_with(I18n.t("Maldito")) or t.begins_with(I18n.t("Débil a")):
+	if t.begins_with(I18n.t("Maldito")) or t.begins_with(I18n.t("Maldición")) or t.begins_with(I18n.t("Débil a")):
 		return true
 	var negative: bool = t.begins_with("-") or t.contains(" -")
 	if negative and t.begins_with(I18n.t("Resist.")):

@@ -35,6 +35,7 @@ const FeriaScript := preload("res://scripts/domain/feria.gd")
 const GearRanksScript := preload("res://scripts/domain/gear_ranks.gd")
 const ModifiersScript := preload("res://scripts/domain/modifiers.gd")
 const ItemSetsScript := preload("res://scripts/domain/item_sets.gd")
+const CurseRulesScript := preload("res://scripts/domain/curse_rules.gd")
 
 
 const HEROES_PATH := "res://data/heroes.json"
@@ -446,7 +447,7 @@ func apply_event_outcome(outcome: Dictionary) -> PackedStringArray:
 	var victim: Dictionary = living[randi() % living.size()] if not living.is_empty() else {}
 	if outcome.has("heal_party"):
 		for h in living:
-			h["hp"] = mini(int(h["hp"]) + int(outcome["heal_party"]), int(h["hp_max"]))
+			h["hp"] = mini(int(h["hp"]) + CurseRulesScript.healed(h, int(outcome["heal_party"])), int(h["hp_max"]))
 			if bool(h.get("al_borde", false)):
 				h["al_borde"] = false
 				h["convaleciente"] = true
@@ -1373,6 +1374,8 @@ func item_tooltip_parts(item_id: String) -> Dictionary:
 	var parts: PackedStringArray = PackedStringArray()
 	if bool(it.get("cursed", false)):
 		parts.append(tr("Maldito: mucho poder, con su precio"))
+	if it.get("curse", null) is Dictionary:  # P9-51: drawbacks that change a rule
+		parts.append_array(CurseRulesScript.lines(it["curse"]))
 	if is_infernal(item_id):
 		parts.append(tr_n("Infernal: cuesta también %d Fragmento Infernal", "Infernal: cuesta también %d Fragmentos Infernales", item_fragmentos(item_id)) % item_fragmentos(item_id))
 	var slot_names := {"weapon": tr("Arma"), "armor": tr("Armadura"), "accessory": tr("Accesorio")}
@@ -1654,7 +1657,8 @@ func recompute_stats(hero: Dictionary) -> void:
 		sres[k] = clampi(int(sres[k]), 0, BalanceScript.int_of("stress.status_resist_cap"))
 	hero["status_resist"] = sres
 	hero["on_hit"] = on_hit
-	hero["start_status"] = start_status
+	hero["curse"] = CurseRulesScript.merge(worn_items(hero))
+	hero["start_status"] = start_status + CurseRulesScript.start_statuses(hero["curse"])
 	hero["scout"] = scout
 
 
@@ -2755,10 +2759,11 @@ func hunger_due() -> bool:
 	return moves_since_meal >= BalanceScript.int_of("hunger.every_moves")
 
 
-## A hunger stop: `fed` heroes eat one gallo pinto each (capped by what the party carries),
+## A hunger stop: `fed` gallo pinto are shared, one per hero (capped by what the party carries),
 ## the rest go hungry. Resets the count. Returns log lines.
 func travel_meal(fed: int) -> PackedStringArray:
 	var n: int = clampi(fed, 0, mini(item_count("gallo_pinto"), CampingSystemScript.travel_meal_cost(party)))
+	n = CampingSystemScript.travel_rations_eaten(party, n)
 	if n > 0:
 		remove_item("gallo_pinto", n)
 	moves_since_meal = 0

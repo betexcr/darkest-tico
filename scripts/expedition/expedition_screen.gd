@@ -32,6 +32,7 @@ const CombatControllerScript := preload("res://scripts/combat/combat_controller.
 const ItemHoverScript := preload("res://scripts/ui/item_hover.gd")
 const ModifiersScript := preload("res://scripts/domain/modifiers.gd")
 const ContrastScript := preload("res://scripts/ui/contrast.gd")
+const CurseRulesScript := preload("res://scripts/domain/curse_rules.gd")
 
 const BG_EXPLORE := "res://assets/ui_bg/expedition_bg.png"
 const BG_COMBAT := "res://assets/ui_bg/combat_bg.png"
@@ -1108,11 +1109,14 @@ func _open_hunger() -> void:
 	HintCardScript.fire(self, "hunger")  # P7-02
 	var need: int = CampingSystemScript.travel_meal_cost(GameState.party)
 	var food: int = GameState.item_count("gallo_pinto")
-	_open_event(tr("Hambre"), tr("La cuadrilla tiene hambre. Comer cuesta %d gallo pinto (uno por héroe); llevan %d. Quien no come lo va a sentir.") % [need, food])
+	var hungry_text: String = tr("La cuadrilla tiene hambre. Comer cuesta %d gallo pinto (uno por héroe); llevan %d. Quien no come lo va a sentir.")
+	if need > CampingSystemScript.living(GameState.party).size():  # P9-51: a cursed eater
+		hungry_text = tr("La cuadrilla tiene hambre. Comer cuesta %d gallo pinto (hay quien come por varios); llevan %d. Quien no come lo va a sentir.")
+	_open_event(tr("Hambre"), hungry_text % [need, food])
 	if food >= need:
 		_event_button(tr("Comer (%d gallo pinto)") % need, _hunger_meal.bind(need))
 	elif food > 0:
-		_event_button(tr("Repartir lo que hay (%d de %d comen)") % [food, need], _hunger_meal.bind(food))
+		_event_button(tr("Repartir lo que hay (%d de %d gallo pinto)") % [food, need], _hunger_meal.bind(food))
 	_event_button(tr("Aguantar el hambre"), _hunger_meal.bind(0))
 
 
@@ -1749,9 +1753,11 @@ func _on_hero_turn(hero: Dictionary) -> void:
 		var rank: int = int(sk.get("rank", 1))
 		var side: String = {"enemy": "enemy", "ally": "ally"}.get(str(sk.get("target", "enemy" if str(sk.get("kind", "")) == "attack" else "self")), "")
 		var usable: bool = _combat.skill_usable(hero, sk)
-		_bar_button(str(sid), str(sk.get("kind", "attack")), tr("%s (rango %d)") % [sk.get("name", sid), rank], _skill_tooltip(sk),
+		var cursed: bool = CurseRulesScript.blocks_skill(hero, sk)  # P9-51
+		_bar_button(str(sid), str(sk.get("kind", "attack")), tr("%s (rango %d)") % [sk.get("name", sid), rank],
+			(tr("Maldición: en pelea solo puede usar habilidades de ataque") + "\n" if cursed else "") + _skill_tooltip(sk),
 			func(): _begin_pending({"side": side, "skill": sk}), usable, rank, SkillRanksScript.max_rank(), str(_bar_slot + 1))
-		if not usable:
+		if not usable and not cursed:
 			blocked += 1
 	_bar_button("_items", "item", tr("Alforja"), tr("Usar un artículo (agua de pipa, venda, café...). Usarlo gasta el turno."),
 		_show_combat_items.bind(hero))
@@ -1762,11 +1768,12 @@ func _on_hero_turn(hero: Dictionary) -> void:
 			GameState.equip_turn_hero = {}
 			_lock_skills()
 			what.call()
-	_bar_button("_guard", "guard", tr("Guardia"), tr("Se cubre: recibe la mitad del daño físico hasta su próximo turno."),
-		act.call(_combat.guard))
+	_bar_button("_guard", "guard", tr("Guardia"), tr("Se cubre: recibe la mitad del daño físico hasta su próximo turno.") if CurseRulesScript.can_guard(hero)
+			else tr("Maldición: no puede ponerse en guardia"),
+		act.call(_combat.guard), CurseRulesScript.can_guard(hero))
 	_bar_button("_retreat", "pass", tr("Retirada"), tr("Sacar a la cuadrilla de la pelea: %d%% de salir (si falla, se pierde el turno). Todos ganan %d de estrés y vuelven a la sala anterior; los enemigos se quedan esperando.%s") % [
 		int(round(BalanceScript.num("combat.retreat_chance") * 100.0)), BalanceScript.int_of("combat.retreat_stress"),
-		"" if _combat.can_retreat() else tr(" De una emboscada no hay retirada.")],
+		_no_retreat_text()],
 		act.call(_combat.retreat), _combat.can_retreat())
 	_bar_button("_pass", "pass", tr("Pasar"), tr("No hace nada este turno."), act.call(_combat.pass_turn))
 	_bar_end()
@@ -1774,6 +1781,14 @@ func _on_hero_turn(hero: Dictionary) -> void:
 		_turn_label.text += tr(" Desde la posición %d, %s.") % [_combat.position_of(hero),
 			tr("una habilidad no alcanza") if blocked == 1 else tr("%d habilidades no alcanzan") % blocked]
 	_refresh_all()
+
+
+## Why the Retirada button is off ("" when it works).
+func _no_retreat_text() -> String:
+	var h: Dictionary = CurseRulesScript.retreat_blocker(GameState.party)
+	if not h.is_empty():
+		return tr(" La maldición de %s no los deja salir.") % h.get("name", "?")
+	return "" if _combat.can_retreat() else tr(" De una emboscada no hay retirada.")
 
 
 ## The combat action bar (P4-16) keeps its SkillButtons between turns so that the tooltip
