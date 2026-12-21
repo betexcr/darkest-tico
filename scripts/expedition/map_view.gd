@@ -34,7 +34,7 @@ const TYPE_COLORS := {
 const TYPE_NAMES := {"combat": "Pelea", "trap": "Trampa", "curio": "Curiosidad", "camp": "Fogata", "boss": "Jefe"}  # i18n
 ## P7-10 (colour-blind safe): each room type also has a letter, drawn in its legend chip and in
 ## the corner of its rooms (translated where drawn, like TYPE_NAMES).
-const TYPE_LETTERS := {"combat": "P", "trap": "T", "curio": "C", "camp": "F", "boss": "J"}  # i18n
+const TYPE_LETTERS := {"combat": "P", "trap": "T", "curio": "C", "camp": "F", "boss": "J"}  # translated in type_letter()
 const LEGEND_TEXT := Color(0.85, 0.8, 0.7)
 const LETTER_FONT := 12
 const LETTER_BOX := 15.0
@@ -154,7 +154,13 @@ func _letter_in(type: String, box: Rect2, ink: Color) -> void:
 
 ## The letter of a room type ("P" for Pelea), in the shown language.
 static func type_letter(type: String) -> String:
-	return I18n.t(str(TYPE_LETTERS.get(type, "")))
+	match type:  # one context each: a language needs five different letters
+		"combat": return I18n.tc("P", "map_letter:combat")
+		"trap": return I18n.tc("T", "map_letter:trap")
+		"curio": return I18n.tc("C", "map_letter:curio")
+		"camp": return I18n.tc("F", "map_letter:camp")
+		"boss": return I18n.tc("J", "map_letter:boss")
+	return str(TYPE_LETTERS.get(type, ""))
 
 
 ## Black or white, whichever reads on that room colour.
