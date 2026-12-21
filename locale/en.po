@@ -713,12 +713,12 @@ msgstr ""
 msgid "%s (%s) se baja del bus y se une a la hacienda%s."
 msgstr ""
 
-#: scripts/autoload/game_state.gd:3763
+#: scripts/autoload/game_state.gd:3773
 #, c-format
 msgid "%s (%s) se une a la hacienda."
 msgstr ""
 
-#: scripts/autoload/game_state.gd:3755
+#: scripts/autoload/game_state.gd:3765
 #, c-format
 msgid "%s (%s, Resolución %d) espera en la terminal."
 msgstr ""
@@ -1100,7 +1100,7 @@ msgstr ""
 msgid "%s sale de su escondite."
 msgstr ""
 
-#: scripts/autoload/game_state.gd:3723 scripts/autoload/game_state.gd:3728
+#: scripts/autoload/game_state.gd:3733 scripts/autoload/game_state.gd:3738
 #, c-format
 msgid "%s sale de su quebranto."
 msgstr ""
@@ -1157,7 +1157,7 @@ msgstr ""
 msgid "%s sube a nivel %d: %s (-%d Reliquias%s, -%d ₡).%s"
 msgstr ""
 
-#: scripts/autoload/game_state.gd:3736
+#: scripts/autoload/game_state.gd:3746
 #, c-format
 msgid "%s sube a Resolución %d."
 msgstr ""
@@ -1212,7 +1212,7 @@ msgstr ""
 msgid "%s vuelve antes de tiempo: la hacienda lo necesita."
 msgstr ""
 
-#: scripts/autoload/game_state.gd:3813
+#: scripts/autoload/game_state.gd:3823
 #, c-format
 msgid "%s vuelve del más allá (Resolución %d, sin equipo)."
 msgstr ""
@@ -1324,7 +1324,7 @@ msgid ""
 "PV %d/%d · Estrés %d · Res. %d%s"
 msgstr ""
 
-#: scripts/autoload/game_state.gd:3079
+#: scripts/autoload/game_state.gd:3089
 #, c-format
 msgid "%s, nivel %d"
 msgstr ""
@@ -1467,7 +1467,7 @@ msgstr ""
 msgid "+%d candidatos en la terminal"
 msgstr ""
 
-#: scripts/autoload/game_state.gd:3747
+#: scripts/autoload/game_state.gd:3757
 #, c-format
 msgid "+%d candidatos en la terminal."
 msgstr ""
@@ -1571,7 +1571,7 @@ msgstr ""
 msgid "+%d ₡ para la hacienda"
 msgstr ""
 
-#: scripts/autoload/game_state.gd:3706
+#: scripts/autoload/game_state.gd:3716
 #, c-format
 msgid "+%d ₡ para la hacienda."
 msgstr ""
@@ -2367,7 +2367,7 @@ msgstr ""
 msgid "Combate"
 msgstr "Combat"
 
-#: scripts/autoload/game_state.gd:2755
+#: scripts/autoload/game_state.gd:2765
 #, c-format
 msgid "Comen %d gallo pinto."
 msgstr ""
@@ -2406,12 +2406,12 @@ msgstr ""
 msgid "comprar %s"
 msgstr ""
 
-#: scripts/autoload/game_state.gd:2804
+#: scripts/autoload/game_state.gd:2814
 #, c-format
 msgid "Compraste %d provisiones para el camino."
 msgstr ""
 
-#: scripts/autoload/game_state.gd:2802
+#: scripts/autoload/game_state.gd:2812
 #, c-format
 msgid "Compraste %d provisiones. %s"
 msgstr ""
@@ -2720,7 +2720,7 @@ msgstr ""
 msgid "Desde ahora puede salirle en las fogatas."
 msgstr ""
 
-#: scripts/autoload/game_state.gd:2571
+#: scripts/autoload/game_state.gd:2581
 msgid "Desde aquí se ve más allá: se revelan las salas cercanas."
 msgstr ""
 
@@ -3129,11 +3129,11 @@ msgstr ""
 msgid "Esa mejora no existe."
 msgstr ""
 
-#: scripts/autoload/game_state.gd:3826
+#: scripts/autoload/game_state.gd:3836
 msgid "Esa oferta ya no está."
 msgstr ""
 
-#: scripts/autoload/game_state.gd:3165
+#: scripts/autoload/game_state.gd:3175
 msgid "Esa región no existe."
 msgstr ""
 
@@ -3161,7 +3161,7 @@ msgstr ""
 msgid "Eso no se trata aquí."
 msgstr ""
 
-#: scripts/autoload/game_state.gd:2990
+#: scripts/autoload/game_state.gd:3000
 msgid "Espanto del Sótano"
 msgstr ""
 
@@ -3272,7 +3272,7 @@ msgstr ""
 msgid "Examinar"
 msgstr ""
 
-#: scripts/autoload/game_state.gd:3078
+#: scripts/autoload/game_state.gd:3088
 msgid "Expedición"
 msgstr ""
 
@@ -3525,7 +3525,7 @@ msgstr ""
 msgid "Hasta %d rasgos malos y %d buenos por semana (Sala de Pacientes)"
 msgstr ""
 
-#: scripts/autoload/game_state.gd:3840
+#: scripts/autoload/game_state.gd:3850
 msgid "Hecho"
 msgstr ""
 
@@ -3578,7 +3578,7 @@ msgstr ""
 msgid "Héroes que se quedaron: %+d estrés"
 msgstr ""
 
-#: scripts/autoload/game_state.gd:3719
+#: scripts/autoload/game_state.gd:3729
 #, c-format
 msgid "Héroes que se quedaron: %+d estrés."
 msgstr ""
@@ -3955,7 +3955,7 @@ msgstr "Done"
 msgid "llama refuerzos"
 msgstr ""
 
-#: scripts/autoload/game_state.gd:3172
+#: scripts/autoload/game_state.gd:3182
 msgid "llave"
 msgstr ""
 
@@ -4141,7 +4141,7 @@ msgid ""
 "Plata infinita, pasar la semana, subir resolución."
 msgstr ""
 
-#: scripts/autoload/game_state.gd:2712
+#: scripts/autoload/game_state.gd:2722
 msgid "mini-jefe"
 msgstr ""
 
@@ -4315,7 +4315,7 @@ msgstr ""
 msgid "No alcanza: contratar a %s cuesta %d ₡."
 msgstr ""
 
-#: scripts/autoload/game_state.gd:2029 scripts/autoload/game_state.gd:3829 scripts/domain/building_upgrades.gd:102 scripts/domain/gear_ranks.gd:80
+#: scripts/autoload/game_state.gd:2029 scripts/autoload/game_state.gd:3839 scripts/domain/building_upgrades.gd:102 scripts/domain/gear_ranks.gd:80
 #, c-format
 msgid "No alcanza: cuesta %d ₡."
 msgstr ""
@@ -4357,11 +4357,11 @@ msgstr ""
 msgid "No hace nada este turno."
 msgstr "Does nothing this turn."
 
-#: scripts/autoload/game_state.gd:3798
+#: scripts/autoload/game_state.gd:3808
 msgid "No hay camas libres en la hacienda."
 msgstr ""
 
-#: scripts/autoload/game_state.gd:3758
+#: scripts/autoload/game_state.gd:3768
 msgid "No hay camas libres para el forastero."
 msgstr ""
 
@@ -4416,7 +4416,7 @@ msgstr ""
 msgid "No sale de expedición esta semana"
 msgstr ""
 
-#: scripts/autoload/game_state.gd:3814
+#: scripts/autoload/game_state.gd:3824
 msgid "No se encontró."
 msgstr ""
 
@@ -4471,7 +4471,7 @@ msgstr ""
 msgid "Nuevo recuerdo en el Diario del abuelo: «%s»."
 msgstr ""
 
-#: scripts/autoload/game_state.gd:3743
+#: scripts/autoload/game_state.gd:3753
 msgid "Nuevos candidatos en la terminal."
 msgstr ""
 
@@ -4991,12 +4991,12 @@ msgstr ""
 msgid "refuerzan"
 msgstr ""
 
-#: scripts/autoload/game_state.gd:3715
+#: scripts/autoload/game_state.gd:3725
 #, c-format
 msgid "Regalaban %s, pero no cabía en la alforja."
 msgstr ""
 
-#: scripts/autoload/game_state.gd:3713
+#: scripts/autoload/game_state.gd:3723
 #, c-format
 msgid "Regalo: %s (en la alforja)."
 msgstr ""
@@ -5240,7 +5240,7 @@ msgstr ""
 msgid "Se abre al %s."
 msgstr ""
 
-#: scripts/autoload/game_state.gd:3172
+#: scripts/autoload/game_state.gd:3182
 #, c-format
 msgid "Se abre con la %s completa y %d jefes vencidos."
 msgstr ""
@@ -5284,7 +5284,7 @@ msgstr ""
 msgid "se enfermó de"
 msgstr ""
 
-#: scripts/autoload/game_state.gd:2707
+#: scripts/autoload/game_state.gd:2717
 msgid "Se escapó: esta vez no hay recompensa."
 msgstr ""
 
@@ -5317,7 +5317,7 @@ msgstr ""
 msgid "Se revelan las salas cercanas."
 msgstr ""
 
-#: scripts/autoload/game_state.gd:3772
+#: scripts/autoload/game_state.gd:3782
 #, c-format
 msgid "Se robaron: %s."
 msgstr ""
@@ -5511,7 +5511,7 @@ msgstr ""
 msgid "Su equipo regresa a la alforja."
 msgstr ""
 
-#: scripts/autoload/game_state.gd:3153 scripts/autoload/game_state.gd:3153
+#: scripts/autoload/game_state.gd:3163 scripts/autoload/game_state.gd:3163
 msgid "su jefe"
 msgstr ""
 
@@ -5952,7 +5952,7 @@ msgstr ""
 msgid "Ya no está entre los vivos."
 msgstr ""
 
-#: scripts/autoload/game_state.gd:3796
+#: scripts/autoload/game_state.gd:3806
 msgid "Ya no se puede."
 msgstr ""
 
@@ -6002,7 +6002,7 @@ msgstr ""
 msgid "¡Avanza!"
 msgstr ""
 
-#: scripts/autoload/game_state.gd:2712
+#: scripts/autoload/game_state.gd:2722
 #, c-format
 msgid "¡Cazaron al %s!"
 msgstr ""

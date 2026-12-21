@@ -481,8 +481,8 @@
         3,
         4
       ],
-      "heal_min": 8,
-      "heal_max": 12,
+      "heal_min": 10,
+      "heal_max": 14,
       "description": "Atención de emergencia: cura mucho al aliado elegido."
     },
     {
@@ -513,8 +513,8 @@
         3,
         4
       ],
-      "heal_min": 4,
-      "heal_max": 6,
+      "heal_min": 5,
+      "heal_max": 8,
       "stress_relief": 12,
       "description": "Devuelve a la vida al que está Al Borde: cura y le quita el susto. Le quita lo atarantado y el susto.",
       "cure": [
@@ -1546,7 +1546,7 @@
         2
       ],
       "damage_min": 4,
-      "damage_max": 8,
+      "damage_max": 7,
       "skill_accuracy": 1,
       "stress_on_hit_target": 2,
       "description": "Un golpe con la llave de cruz que siempre anda en la mochila, por si se pincha una llanta."
