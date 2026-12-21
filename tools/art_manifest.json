@@ -5938,6 +5938,66 @@
       "negative_extra": "close-up, extreme close-up, face only, cropped head, candle, signature, text, watermark, frame, border, mountain, volcano, landscape, tower, small figure, wide shot"
     },
     {
+      "id": "enemy_fogon_endemoniado",
+      "out": "assets/enemies/fogon_endemoniado.png",
+      "size": [
+        512,
+        512
+      ],
+      "seed": 9601,
+      "subject": "a demonic clay wood stove come alive, glowing fire mouth like a grin, ember eyes, burning logs for arms, smoky old farmhouse kitchen, whole figure",
+      "style": "dark gothic oil painting, folk horror, ember glow, volcanic ash, deep black shadows, muted colors, painterly brushstrokes, game art",
+      "negative_extra": "close-up, extreme close-up, face only, cropped head, candle, signature, text, watermark, frame, border, person, human, pizza oven"
+    },
+    {
+      "id": "enemy_bailarin_de_cascos",
+      "out": "assets/enemies/bailarin_de_cascos.png",
+      "size": [
+        512,
+        512
+      ],
+      "seed": 9602,
+      "subject": "three-quarter length elegant pale man in an old black dance suit and hat, small horns, goat hooves for feet, inviting hand held out, smoky dance hall",
+      "style": "dark gothic oil painting, folk horror, ember glow, volcanic ash, deep black shadows, muted colors, painterly brushstrokes, game art",
+      "negative_extra": "close-up, extreme close-up, face only, cropped head, candle, signature, text, watermark, frame, border, woman, two people"
+    },
+    {
+      "id": "enemy_cachudo_de_la_reja",
+      "out": "assets/enemies/cachudo_de_la_reja.png",
+      "size": [
+        512,
+        512
+      ],
+      "seed": 9603,
+      "subject": "three-quarter length burly horned devil doorman in a worn dark coat, arms crossed, standing before a heavy rusty iron gate, ember glow behind",
+      "style": "dark gothic oil painting, folk horror, ember glow, volcanic ash, deep black shadows, muted colors, painterly brushstrokes, game art",
+      "negative_extra": "close-up, extreme close-up, face only, cropped head, candle, signature, text, watermark, frame, border, sword, armor"
+    },
+    {
+      "id": "enemy_testaferro_del_pacto",
+      "out": "assets/enemies/testaferro_del_pacto.png",
+      "size": [
+        512,
+        512
+      ],
+      "seed": 9604,
+      "subject": "half-length portrait of a thin grey-faced clerk devil in an oversized borrowed suit, tiny horns, papers and seals in both hands, shadowy archive",
+      "style": "dark gothic oil painting, folk horror, ember glow, volcanic ash, deep black shadows, muted colors, painterly brushstrokes, game art",
+      "negative_extra": "close-up, extreme close-up, face only, cropped head, candle, signature, text, watermark, frame, border, readable text, armor"
+    },
+    {
+      "id": "enemy_mico_malo",
+      "out": "assets/enemies/mico_malo.png",
+      "size": [
+        512,
+        512
+      ],
+      "seed": 9605,
+      "subject": "three-quarter length huge demonic black monkey crouching on a wooden roof beam, very long whip tail, ember eyes, bared teeth, old house interior",
+      "style": "dark gothic oil painting, folk horror, ember glow, volcanic ash, deep black shadows, muted colors, painterly brushstrokes, game art",
+      "negative_extra": "close-up, extreme close-up, face only, cropped head, candle, signature, text, watermark, frame, border, gorilla, cute, human"
+    },
+    {
       "id": "enemy_herrero_del_crater",
       "out": "assets/enemies/herrero_del_crater.png",
       "size": [
