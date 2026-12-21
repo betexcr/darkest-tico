@@ -1310,13 +1310,19 @@ Every P9 task follows AGENTS §2 and §4, and also:
 ### P9-02 · L→ split · Split `game_state.gd`
 - Status: split into P9-02a–c · Spec: `13`
 - `scripts/autoload/game_state.gd` has 3,851 lines and owns everything. Missions, mid-run saves and save slots all touch it. No behaviour change: `GameState` keeps its public functions as a facade and the callers don't change.
-- **P9-02a · M · Save and migrations** out to their own script (`to_save_dict`, `apply_save_data`, sanitizers). Status: `todo` · Depends: —
-- **P9-02b · M · Expedition state** (mission fields, nodes, Luz, hunger, ledger) out to its own script. Status: `todo` · Depends: P9-02a
-- **P9-02c · M · Hacienda** (shops, stock, recruits, upgrades, bookings) out to its own script. Status: `todo` · Depends: P9-02a
+- **P9-02a · M · Save and migrations** out to their own script (`to_save_dict`, `apply_save_data`, sanitizers). Status: `done` (Claude Code, `betomm/kind-shannon-q7eqk0`, 2026-12-21: suite passes unchanged, every save fixture loads the same, doc 13 updated (all three boxes met)) · Depends: —
+  - Built:
+    - `scripts/state/campaign_save.gd` (321 lines): `SAVE_VERSION`, `to_save_dict`, `apply_save_data` with every migration, `_sanitize_runtime_hero`. `scripts/state/state_core.gd` starts the chain that `game_state.gd` extends, so callers did not change.
+- **P9-02b · M · Expedition state** (mission fields, nodes, Luz, hunger, ledger) out to its own script. Status: `done` (Claude Code, `betomm/kind-shannon-q7eqk0`, 2026-12-21: suite passes unchanged, every save fixture loads the same, doc 13 updated (all three boxes met)) · Depends: P9-02a
+  - Built:
+    - `scripts/state/expedition_state.gd` (1,238 lines): the mission variables and everything from `start_mission` to `complete_mission` (moving, Luz, hunger, curios and outcomes, hazards, roaming mini-boss, fight set-up, rewards).
+- **P9-02c · M · Hacienda** (shops, stock, recruits, upgrades, bookings) out to its own script. Status: `done` (Claude Code, `betomm/kind-shannon-q7eqk0`, 2026-12-21: suite passes unchanged, every save fixture loads the same, doc 13 updated (all three boxes met)) · Depends: P9-02a
+  - Built:
+    - `scripts/state/hacienda_state.gd` (1,254 lines): shops and stock, ranks, recruits, EBAIS and Clínica, bookings, upgrades, the week, town events. `state_core.gd` is down to 538 lines and `game_state.gd` to 630 (it was 3,853). Doc 13 §1.1 has the layer table and where new mission, save and town code goes.
 - Done when (each): [ ] full test suite passes unchanged; [ ] every save fixture loads the same; [ ] doc 13 updated
 
 ### P9-03 · S · Turn the seasons on
-- Status: `todo` · Depends: P8-06 · Spec: `04` §9, `14`
+- Status: `in-progress (Claude Code, betomm/kind-shannon-q7eqk0, 2026-12-21)` · Depends: P8-06 · Spec: `04` §9, `14`
 - Three seasons are built in `data/modifiers.json`, all `enabled: false`. Turn them on in `rotation`. Default: leave normal weeks between seasons, and none in the first weeks while the player learns. `rotation` has no pause today, so it needs one.
 - Done when: [ ] the seasons rotate with normal weeks between them; [ ] AGENTS §4's "all `enabled: false`" line updated; [ ] a bot soak shows the difficulty bands hold; [ ] owner reads the Spanish texts
 
@@ -1327,10 +1333,10 @@ Every P9 task follows AGENTS §2 and §4, and also:
 - Today every expedition ends by killing the region's boss. Doc 01 §5 specifies six objectives and three lengths; only the boss hunt exists.
 - Rules that must hold: only the boss hunt counts as a region clear and gives memories, the portal key and Fragmentos; a region whose boss hasn't fallen always offers the boss hunt; the Portón (`final: true`) offers only its acts.
 - Decisions needed (defaults): how much resolve XP a non-boss mission gives (default: XP by length, with medium equal to today's amount); how many missions are on offer (default: 3 a week across the open regions, plus the boss hunts).
-- **P9-10a · M · Mission framework, exploring and lengths.** `data/missions.json` plus rules in `scripts/domain/missions.gd`; the hub picker shows objective, length and reward; the generator takes a length (short 8–12, medium 13–18, long 19–26 rooms); an objective tracker on the expedition screen; once the objective is met, the party chooses to go home or keep exploring. First type: *Reconocer el terreno* (explore X% of the rooms). Provision kits scale with length. Status: `todo` · Depends: P9-02b
-- **P9-10b · M · Purge the altar and recover relics.** *Limpiar el altar* (altars that need a consumable or a fight) and *Recoger las reliquias* (objects in several rooms that take up alforja space). Status: `todo` · Depends: P9-10a
-- **P9-10c · S · Hunt an elite.** *Espanto suelto*: a named elite somewhere in the region, with clues to its room. Uses the roaming mini-bosses' placement (`_place_roaming`). Status: `todo` · Depends: P9-10a
-- **P9-10d · M · Escort a survivor.** *Sacar a un vecino*: found in a far room, brought back to the entrance; has PV, can be hit in fights and doesn't fight. Failing costs stress. Status: `todo` · Depends: P9-10a
+- **P9-10a · M · Mission framework, exploring and lengths.** `data/missions.json` plus rules in `scripts/domain/missions.gd`; the hub picker shows objective, length and reward; the generator takes a length (short 8–12, medium 13–18, long 19–26 rooms); an objective tracker on the expedition screen; once the objective is met, the party chooses to go home or keep exploring. First type: *Reconocer el terreno* (explore X% of the rooms). Provision kits scale with length. Status: `in-progress (Claude Code, betomm/kind-shannon-q7eqk0, 2026-12-21)` · Depends: P9-02b
+- **P9-10b · M · Purge the altar and recover relics.** *Limpiar el altar* (altars that need a consumable or a fight) and *Recoger las reliquias* (objects in several rooms that take up alforja space). Status: `in-progress (Claude Code, betomm/kind-shannon-q7eqk0, 2026-12-21)` · Depends: P9-10a
+- **P9-10c · S · Hunt an elite.** *Espanto suelto*: a named elite somewhere in the region, with clues to its room. Uses the roaming mini-bosses' placement (`_place_roaming`). Status: `in-progress (Claude Code, betomm/kind-shannon-q7eqk0, 2026-12-21)` · Depends: P9-10a
+- **P9-10d · M · Escort a survivor.** *Sacar a un vecino*: found in a far room, brought back to the entrance; has PV, can be hit in fights and doesn't fight. Failing costs stress. Status: `in-progress (Claude Code, betomm/kind-shannon-q7eqk0, 2026-12-21)` · Depends: P9-10a
 - **P9-10e · M · Balance and the bot.** `tools/playtest_campaign.gd` picks and plays every type; rewards per length (doc 04 §2.1); a 10-seed soak. Status: `todo` · Depends: P9-10b, P9-10c, P9-10d
 - Done when (a–d): [ ] the type can be won, abandoned and lost; [ ] it generates in all 5 regular regions (test over many seeds: the objective is always reachable); [ ] tests; [ ] docs 01 §5 and 07 updated
 - Done when (e): [ ] each type and length is in its tier band; [ ] economy slope in band; [ ] report in `docs/playtests/`
@@ -1338,9 +1344,9 @@ Every P9 task follows AGENTS §2 and §4, and also:
 ### P9-11 · L→ split · Hero voices and bonds
 - Status: split into P9-11a–c · Spec: `08` (read first), `03`, `01` §3
 - Heroes never speak. Written lines only, no recorded voice (P4-04c).
-- **P9-11a · M · Line engine.** `data/barks.json` ({trigger, class, sex, affliction, text}), a speech bubble over the fighter or on the party card, a cooldown and priority so it never spams, a setting to turn it off, readable with "Reducir movimiento". Triggers: crit given or taken, Al Borde, a companion's death, Quebranto or Virtud, low Luz, hunger, camp, victory, retreat. Shared lines for everyone. Status: `todo` · Depends: —
-- **P9-11b · M · Lines for the 16 classes**, at least 12 each, in each class's voice, correct for both sexes, plus lines per Quebranto. Status: `todo` · Depends: P9-11a
-- **P9-11c · M · Bonds.** *Compadres* and *Pleitos* between pairs, formed at camp and after shared fights, with small effects in combat and on stress; shown on the hero sheet; eased at the Cantina or Iglesia. Saved per pair by hero uid. Status: `todo` · Depends: P9-11a
+- **P9-11a · M · Line engine.** `data/barks.json` ({trigger, class, sex, affliction, text}), a speech bubble over the fighter or on the party card, a cooldown and priority so it never spams, a setting to turn it off, readable with "Reducir movimiento". Triggers: crit given or taken, Al Borde, a companion's death, Quebranto or Virtud, low Luz, hunger, camp, victory, retreat. Shared lines for everyone. Status: `in-progress (Claude Code, betomm/kind-shannon-q7eqk0, 2026-12-21)` · Depends: —
+- **P9-11b · M · Lines for the 16 classes**, at least 12 each, in each class's voice, correct for both sexes, plus lines per Quebranto. Status: `in-progress (Claude Code, betomm/kind-shannon-q7eqk0, 2026-12-21)` · Depends: P9-11a
+- **P9-11c · M · Bonds.** *Compadres* and *Pleitos* between pairs, formed at camp and after shared fights, with small effects in combat and on stress; shown on the hero sheet; eased at the Cantina or Iglesia. Saved per pair by hero uid. Status: `in-progress (Claude Code, betomm/kind-shannon-q7eqk0, 2026-12-21)` · Depends: P9-11a
 - Done when: [ ] the validator checks triggers, classes and both sexes; [ ] no line repeats back to back; [ ] bond effects stay inside the difficulty bands (sim); [ ] owner reads the lines
 
 ### P9-12 · L→ split · After the ending
@@ -1359,17 +1365,17 @@ Every P9 task follows AGENTS §2 and §4, and also:
 ### Combat
 
 ### P9-20 · M · Class combos
-- Status: `todo` · Depends: — · Spec: `01` §2, `03`
+- Status: `in-progress (Claude Code, betomm/kind-shannon-q7eqk0, 2026-12-21)` · Depends: — · Spec: `01` §2, `03`
 - A skill leaves an opening that a companion's skill can use, building on the statuses that exist (Fichado, Amarrado, Atarantado, Quemado…). At least 12 pairs with their own names, so that no class is without one. The skill button shows when a combo is ready.
 - Done when: [ ] 12+ combos in data; [ ] shown on the skill button, its tooltip and the log; [ ] class parity stays within ±8 (P7-07's sim frame); [ ] tests
 
 ### P9-21 · M · Enemies announce their big attacks
-- Status: `todo` · Depends: — · Spec: `01` §2, `05` §2.7
+- Status: `in-progress (Claude Code, betomm/kind-shannon-q7eqk0, 2026-12-21)` · Depends: — · Spec: `01` §2, `05` §2.7
 - Bosses and elites prepare their strongest skill one turn ahead, with an icon and a tooltip on the unit. Guarding, stunning, moving out of reach or killing the enemy answers it. Ordinary enemies stay unannounced.
 - Done when: [ ] `telegraph` in enemy data, checked by the validator; [ ] every apex boss has one; [ ] stunning cancels it; [ ] the icon doesn't rely on colour alone; [ ] boss sims back in band
 
 ### P9-22 · M · Fights where the place matters
-- Status: `todo` · Depends: — · Spec: `05` §1, §3
+- Status: `in-progress (Claude Code, betomm/kind-shannon-q7eqk0, 2026-12-21)` · Depends: — · Spec: `05` §1, §3
 - Only a few bosses change the arena today. Add fight conditions per region (*Neblina*, *Cañal en llamas*, *Piso podrido*, *Campanadas*, *Lava cerca*) that affect both sides and that the player can use, on a share of regular fights.
 - Done when: [ ] 2 per regular region in data; [ ] shown before the first turn and in a tooltip; [ ] sims in band; [ ] tests
 
@@ -1386,19 +1392,19 @@ Every P9 task follows AGENTS §2 and §4, and also:
 ### P9-31 · L→ split · Specializations
 - Status: split into P9-31a–b · Spec: `03`, `01` §6.3
 - At high resolve (default: level 4) each hero chooses one of two paths at the Casa Comunal, for good. A path changes one or two known skills and a stat; it adds no eighth skill, so the 7-per-class rule holds.
-- **P9-31a · M · Engine, screen and 4 classes.** Status: `todo` · Depends: —
-- **P9-31b · M · The other 12 classes and balance.** Status: `todo` · Depends: P9-31a
+- **P9-31a · M · Engine, screen and 4 classes.** Status: `in-progress (Claude Code, betomm/kind-shannon-q7eqk0, 2026-12-21)` · Depends: —
+- **P9-31b · M · The other 12 classes and balance.** Status: `in-progress (Claude Code, betomm/kind-shannon-q7eqk0, 2026-12-21)` · Depends: P9-31a
 - Done when: [ ] 2 paths per class in data; [ ] both paths of a class within ±8 of the median in the sim; [ ] save bump, tests
 
 ### P9-32 · S · Rename heroes
-- Status: `todo` · Depends: — · Spec: `02`
+- Status: `in-progress (Claude Code, betomm/kind-shannon-q7eqk0, 2026-12-21)` · Depends: — · Spec: `02`
 - A pencil on the hero sheet in town. A length limit that fits every card at "Muy grande", no empty names, and recruits still skip names in use.
 - Done when: [ ] the name shows everywhere, including logs and old bookings; [ ] saved; [ ] tests
 
 ### Hacienda
 
 ### P9-40 · M · Cemetery
-- Status: `todo` · Depends: — · Spec: `02`, `08`
+- Status: `in-progress (Claude Code, betomm/kind-shannon-q7eqk0, 2026-12-21)` · Depends: — · Spec: `02`, `08`
 - The fallen are saved, but they only show as a count on the ending screen and as candidates for the resurrection event. Add a *Cementerio* to the town with a grave per hero: name, class, week, region, what killed them, and an epitaph. Once a week, leaving flowers calms stress a little.
 - `limits.graveyard_cap` keeps only 12, so keep a short record of every fallen hero apart from the full hero data. The cause, region and week of death aren't kept today; older graves show what is known.
 - Done when: [ ] building with town art (repaint, P4-19); [ ] every death listed; [ ] older saves keep their dead; [ ] tests
@@ -1418,47 +1424,47 @@ Every P9 task follows AGENTS §2 and §4, and also:
 ### Items and enemies
 
 ### P9-50 · M · More trinket sets
-- Status: `todo` · Depends: P8-06 · Spec: `04` §9
+- Status: `in-progress (Claude Code, betomm/kind-shannon-q7eqk0, 2026-12-21)` · Depends: P8-06 · Spec: `04` §9
 - One set exists (*Atuendo de sabanero*). Bring it to 8, mixing existing accessories with new ones and aimed at different roles. Both pieces fill both accessory slots, so a set must beat two good single trinkets for some builds, but not for all.
 - Done when: [ ] 8 sets; [ ] new icons with metadata; [ ] sim: no set moves a class out of the ±8 band
 
 ### P9-51 · S · More cursed trinkets
-- Status: `todo` · Depends: P3-05b · Spec: `02` §8
+- Status: `in-progress (Claude Code, betomm/kind-shannon-q7eqk0, 2026-12-21)` · Depends: P3-05b · Spec: `02` §8
 - From 5 to 15, still sold only at the Feria. Favour drawbacks that change how you play (no Guard, always drawn to position 1, eats double) over plain stat losses.
 - Done when: [ ] 15 cursed accessories; [ ] at least 5 with a rule-changing drawback; [ ] icons with metadata; [ ] validator clean
 
 ### P9-60 · M · Bestiary
-- Status: `todo` · Depends: — · Spec: `05` §2, `08`
+- Status: `in-progress (Claude Code, betomm/kind-shannon-q7eqk0, 2026-12-21)` · Depends: — · Spec: `05` §2, `08`
 - *Bestiario*: a page per enemy that fills in as you fight it: portrait on sight, skills once used, elements and resistances after a few kills, lore and drops later. Kill counts are saved. Bosses hide their phases until seen. Opened from the hub and from an enemy in a fight.
 - Decision needed (default): enemy tooltips keep showing what they show now; the Bestiario adds to them and hides nothing.
 - Done when: [ ] all 64 enemies; [ ] a short lore text for each; [ ] keyboard use; [ ] older saves start empty; [ ] tests
 
 ### P9-61 · M · More infernales
-- Status: `todo` · Depends: — · Spec: `05` §2.5, §2.7
+- Status: `in-progress (Claude Code, betomm/kind-shannon-q7eqk0, 2026-12-21)` · Depends: — · Spec: `05` §2.5, §2.7
 - 9 infernales against 11 to 15 in the other families. Add 5 ordinary or elite ones for the Ruinas and the Portón: one basic attack + 1–3 specials, elements, 3 drops, Tico names, framed portraits.
 - Done when: [ ] 5 enemies with portraits and metadata; [ ] in the pools and at least 2 authored squads; [ ] Ruinas and Portón sims in band
 
 ### Visuals
 
 ### P9-70 · M · Combat effects
-- Status: `todo` · Depends: — · Spec: `10`, `13`
+- Status: `in-progress (Claude Code, betomm/kind-shannon-q7eqk0, 2026-12-21)` · Depends: — · Spec: `10`, `13`
 - Attacks are pose swaps and tweens. Add particles for each element, for hits, crits, healing and statuses, chosen from data by skill type and element.
 - Done when: [ ] every element and skill kind has one; [ ] off or softer with "Reducir movimiento"; [ ] skipped in `instant` sims; [ ] frame budget holds
 
 ### P9-71 · S · Camera on the big moments
-- Status: `todo` · Depends: P9-70 · Spec: `10`
+- Status: `in-progress (Claude Code, betomm/kind-shannon-q7eqk0, 2026-12-21)` · Depends: P9-70 · Spec: `10`
 - A short zoom and pause on crits, Al Borde and boss phase changes, following the combat speed setting. Off with "Reducir movimiento".
 - Done when: [ ] all three moments; [ ] click targets stay right during and after the zoom; [ ] nothing leaves the screen at text size "Muy grande"
 
 ### P9-72 · M · Weather and candlelight
-- Status: `todo` · Depends: — · Spec: `01` §4.5, `10`
+- Status: `in-progress (Claude Code, betomm/kind-shannon-q7eqk0, 2026-12-21)` · Depends: — · Spec: `01` §4.5, `10`
 - Visual only (no ambient sound). Candlelight that flickers and closes in as Luz drops, rain, mist, ash and sparks by region, and rain in town during *Temporada de lluvias*.
 - Done when: [ ] each Luz tier and each region looks different; [ ] text contrast still passes in the darkest tier; [ ] off with "Reducir movimiento"; [ ] frame budget holds
 
 ### Usability
 
 ### P9-80 · M · Save slots
-- Status: `todo` · Depends: P9-02a · Spec: `10`, `14`
+- Status: `in-progress (Claude Code, betomm/kind-shannon-q7eqk0, 2026-12-21)` · Depends: P9-02a · Spec: `10`, `14`
 - One `user://save.json` today. Three slots on the title screen, each showing week, colones, regions cleared and date. The existing save becomes slot 1; each slot keeps its own `.bak`, and the broken-save and newer-save handling work per slot.
 - Done when: [ ] create, load and delete (with confirmation); [ ] the old save is moved, never lost; [ ] the report zip includes every slot; [ ] tests
 
@@ -1468,12 +1474,12 @@ Every P9 task follows AGENTS §2 and §4, and also:
 - Done when: [ ] an expedition and a week in town with only a gamepad; [ ] prompts switch by themselves; [ ] keyboard play unchanged (`test_keyboard`); [ ] tried on a real gamepad by the owner
 
 ### P9-82 · M · Achievements
-- Status: `todo` · Depends: — · Spec: `08`
+- Status: `in-progress (Claude Code, betomm/kind-shannon-q7eqk0, 2026-12-21)` · Depends: — · Spec: `08`
 - About 30 *Logros* in `data/achievements.json`, kept outside the campaign save so they last across campaigns, with a page and a small notice. Written so a store's achievements can be connected later.
 - Done when: [ ] 30 achievements, each with a test that unlocks it; [ ] secret ones hide their text; [ ] off in `-s` runs
 
 ### P9-83 · S · Expedition history
-- Status: `todo` · Depends: — · Spec: `02`
+- Status: `in-progress (Claude Code, betomm/kind-shannon-q7eqk0, 2026-12-21)` · Depends: — · Spec: `02`
 - *Bitácora*: past expeditions with week, region, difficulty, party, result, loot and deaths, plus campaign totals. Keep the last 100. Telemetry isn't the source: the player can delete it.
 - Done when: [ ] a page in the hub; [ ] saved with migration; [ ] shown in brief on the ending screen; [ ] tests
 
@@ -1482,7 +1488,7 @@ Every P9 task follows AGENTS §2 and §4, and also:
 ### P9-90 · L→ split · English translation
 - Status: split into P9-90a–d · Depends: P7-05 · Spec: `08`, `10` "Localization"
 - `locale/en.po` has about 74 of 4,100 texts. Tico names and folklore stay in Spanish with a short gloss where needed. New P9 text adds to the total, so finish this late.
-- **P9-90a · M · Glossary of terms, then every UI string.** Status: `todo`
+- **P9-90a · M · Glossary of terms, then every UI string.** Status: `in-progress (Claude Code, betomm/kind-shannon-q7eqk0, 2026-12-21)`
 - **P9-90b · M · Items, skills, statuses, enemies, quirks, upgrades.** Status: `todo` · Depends: P9-90a
 - **P9-90c · M · Events, story, hints, Glosario.** Status: `todo` · Depends: P9-90a
 - **P9-90d · S · A fluent reader plays it in English** and corrects jokes and tone. Status: `todo` (human) · Depends: P9-90b, P9-90c

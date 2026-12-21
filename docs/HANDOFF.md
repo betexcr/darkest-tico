@@ -17,6 +17,26 @@ Newest entry first. Every agent session ends by adding an entry here (rules: [..
 
 ---
 
+## 2026-12-21 (99) — P9-02a, P9-02b, P9-02c — game_state.gd split into layers
+- **Agent / branch:** Claude Code (orchestrator + task agent) / `betomm/kind-shannon-q7eqk0`
+- **Status after session:** P9-02a done; P9-02b done; P9-02c done.
+- **P9-02a:**
+  - Changed: Save code out of `game_state.gd` into `scripts/state/campaign_save.gd`; doc 13 §1.1 and §2, doc 14 §1. No behaviour change; functions moved whole, with their comments.
+  - Verified: every function signature, variable and constant of `GameState` is the same as before (dumped and diffed at each of the three commits). All 20 save fixtures (v3–v23) load and save again to the same bytes with a fixed seed, and so do 12 seeded expeditions per fixture (fights, drops, rewards, weeks, town events). `validate_data.py` 0 errors; the extracted strings are the same set (4,124); `-- --smoke` passes; full suite: 48/48 pass (run once, on the last of the three commits).
+  - Not verified: an exported build (only the boot check from the project).
+  - Decided for the owner: a chain of scripts that extend each other, not separate helper objects. It keeps static typing and every call as it was, with no delegating functions. Godot refuses calls from a lower layer to a higher one.
+- **P9-02b:**
+  - Changed: Expedition code out to `scripts/state/expedition_state.gd`; `smoke_check.gd` looks for `DEFAULT_REGION_PATH` there. No behaviour change; functions moved whole, with their comments.
+  - Verified: every function signature, variable and constant of `GameState` is the same as before (dumped and diffed at each of the three commits). All 20 save fixtures (v3–v23) load and save again to the same bytes with a fixed seed, and so do 12 seeded expeditions per fixture (fights, drops, rewards, weeks, town events). `validate_data.py` 0 errors; the extracted strings are the same set (4,124); `-- --smoke` passes; full suite: 48/48 pass (run once, on the last of the three commits).
+  - Not verified: an exported build (only the boot check from the project).
+  - Decided for the owner: a chain of scripts that extend each other, not separate helper objects. It keeps static typing and every call as it was, with no delegating functions. Godot refuses calls from a lower layer to a higher one.
+- **P9-02c:**
+  - Changed: Hacienda code out to `scripts/state/hacienda_state.gd`; doc 13 §1.1 finished. No behaviour change; functions moved whole, with their comments.
+  - Verified: every function signature, variable and constant of `GameState` is the same as before (dumped and diffed at each of the three commits). All 20 save fixtures (v3–v23) load and save again to the same bytes with a fixed seed, and so do 12 seeded expeditions per fixture (fights, drops, rewards, weeks, town events). `validate_data.py` 0 errors; the extracted strings are the same set (4,124); `-- --smoke` passes; full suite: 48/48 pass (run once, on the last of the three commits).
+  - Not verified: an exported build (only the boot check from the project).
+  - Decided for the owner: a chain of scripts that extend each other, not separate helper objects. It keeps static typing and every call as it was, with no delegating functions. Godot refuses calls from a lower layer to a higher one.
+- **Next step:** the P9 tasks that depended on the split: P9-10a (missions), P9-80 (save slots), P9-40/60/82/83 (records); new code goes where doc 13 §1.1 says.
+
 ## 2026-12-21 (98) — P1-24: a time limit per test
 - **Agent / branch:** Claude Code (orchestrator) / `betomm/blissful-dijkstra-f06pdx`
 - **Status after session:** P1-24 done.
