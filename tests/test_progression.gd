@@ -224,6 +224,29 @@ func _run() -> void:
 	_check(floor_rl >= 1 and is_equal_approx(float(base_c["enemy_hp"]), float(rs.expedition("campeon", floor_rl)["enemy_hp"]))
 		and int(base_c["level"]) == 5 and is_equal_approx(float(base_c["reward"]), float(rs.difficulty("campeon")["reward"])),
 		"P6-52: Campeón enemies in the Sótanos scale as a deeper region; level and pay keep region level 0")
+	# P7-07: max_level_cap tops a tier's range in the late regions (a level-6 hero refuses
+	# Veterano in the Pueblo and the Ruinas and moves up to Campeón).
+	var v_cap: int = int(rs.difficulty("veterano").get("max_level_cap", 6))
+	_check(v_cap < 6 and int(rs.expedition("veterano", 2)["max_level"]) == v_cap and int(rs.expedition("veterano", 3)["max_level"]) == v_cap
+		and int(rs.expedition("veterano", 0)["max_level"]) == 4, "P7-07: Veterano's max_level_cap holds in the late regions only")
+	_check(rs.refuses({"resolve_level": 6}, rs.expedition("veterano", 2)) and not rs.refuses({"resolve_level": 6}, rs.expedition("campeon", 2)),
+		"P7-07: level 6 refuses Veterano in the Pueblo and goes Campeón")
+	for d in rs.difficulties():
+		for rl in range(5):
+			var ex: Dictionary = rs.expedition(str(d["id"]), rl)
+			_check(int(ex["min_level"]) <= int(ex["max_level"]), "%s in region level %d: min_level <= max_level" % [d["id"], rl])
+	# A region's difficulty_mods multiply that tier's enemies there only.
+	var mods := {"aprendiz": {"enemy_hp": 1.5, "enemy_dmg": 1.25}}
+	var plain: Dictionary = rs.expedition("aprendiz", 1)
+	var modded: Dictionary = rs.expedition("aprendiz", 1, mods)
+	_check(is_equal_approx(float(modded["enemy_hp"]), float(plain["enemy_hp"]) * 1.5) and is_equal_approx(float(modded["enemy_dmg"]), float(plain["enemy_dmg"]) * 1.25)
+		and is_equal_approx(float(modded["enemy_stress"]), float(plain["enemy_stress"])) and int(modded["level"]) == int(plain["level"]),
+		"P7-07: a region's difficulty_mods scale that tier's enemies, nothing else")
+	_check(is_equal_approx(float(rs.expedition("veterano", 1, mods)["enemy_hp"]), float(rs.expedition("veterano", 1)["enemy_hp"])), "P7-07: other tiers keep their numbers")
+	var bp: String = "res://data/regions/bosque.json"
+	var bm: Dictionary = gs.region_difficulty_mods(bp)
+	_check(is_equal_approx(float(gs.selected_expedition("aprendiz", bp)["enemy_hp"]), float(rs.expedition("aprendiz", 1, bm)["enemy_hp"])),
+		"P7-07: the hub's expedition reads the region file's difficulty_mods")
 	_check(gs.region_level(gs.DEFAULT_REGION_PATH) == 0 and gs.region_level("res://data/regions/bosque.json") == 1, "Sótanos is region level 0, Bosque 1")
 	gs.selected_difficulty_id = "aprendiz"
 	hero["resolve_level"] = 3

@@ -98,8 +98,10 @@ static func difficulty(id: String) -> Dictionary:
 ## The picked difficulty applied to a region (region_level from the region JSON, doc 05 §4).
 ## Same keys as a difficulty, plus "region_level"; level, min_level and max_level move up by
 ## the region level (capped at MAX_LEVEL; min_level also at the difficulty's min_level_cap) and
-## enemies (PV, damage, stress), pay and XP grow per region level.
-static func expedition(diff_id: String, region_level: int) -> Dictionary:
+## enemies (PV, damage, stress), pay and XP grow per region level. region_mods (P7-07) is the
+## region file's difficulty_mods: {difficulty id: {enemy_hp | enemy_dmg | enemy_stress: factor}},
+## applied on top, so one region's tier can be tuned without moving every other region.
+static func expedition(diff_id: String, region_level: int, region_mods: Dictionary = {}) -> Dictionary:
 	var d: Dictionary = difficulty(diff_id).duplicate()
 	var rl: int = maxi(region_level, 0)
 	# P6-52: a difficulty may override region_scaling keys (Aprendiz grows faster with the
@@ -114,6 +116,10 @@ static func expedition(diff_id: String, region_level: int) -> Dictionary:
 	# in the Ruinas asks for level 5, not the level-6 maximum).
 	if d.has("min_level_cap"):
 		d["min_level"] = mini(int(d["min_level"]), int(d["min_level_cap"]))
+	# P7-07: max_level_cap does the same for the top, so heroes who outgrow a tier refuse it
+	# in every region (level 6 refuses Veterano in the Pueblo and the Ruinas and moves up).
+	if d.has("max_level_cap"):
+		d["max_level"] = mini(int(d["max_level"]), int(d["max_level_cap"]))
 	if radiant:
 		d["max_level"] = mini(int(d["max_level"]) + int(BalanceScript.req(cfg(), "radiant_extra_levels", "progression.json")), MAX_LEVEL)
 	# P6-52: min_enemy_region_level scales a high difficulty's enemies as if the region were at
@@ -124,6 +130,10 @@ static func expedition(diff_id: String, region_level: int) -> Dictionary:
 	d["enemy_stress"] = float(d.get("enemy_stress", 1.0)) * (1.0 + float(rs.get("enemy_stress", 0.0)) * erl)
 	d["enemy_accuracy"] = int(d.get("enemy_accuracy", 0)) + int(rs.get("enemy_accuracy", 0)) * erl
 	d["enemy_resist"] = int(d.get("enemy_resist", 0)) + int(rs.get("enemy_resist", 0)) * erl
+	var rm = region_mods.get(str(d.get("id", diff_id)), null)
+	if rm is Dictionary:
+		for k in ["enemy_hp", "enemy_dmg", "enemy_stress"]:
+			d[k] = float(d[k]) * float(rm.get(k, 1.0))
 	d["reward"] = float(d.get("reward", 1.0)) * (1.0 + float(rs.get("reward", 0.0)) * rl)
 	d["xp"] = int(BalanceScript.req(d, "xp", "progression.json difficulty")) + int(rs.get("xp", 0)) * rl
 	return d

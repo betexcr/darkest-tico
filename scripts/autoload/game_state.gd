@@ -2363,7 +2363,7 @@ func start_mission(region_path: String = "") -> bool:
 	previous_node_id = ""
 	cleared_node_ids = []
 	mission_active = true
-	mission_difficulty = ResolveSystemScript.expedition(selected_difficulty_id, int(r.get("region_level", 0)))
+	mission_difficulty = ResolveSystemScript.expedition(selected_difficulty_id, int(r.get("region_level", 0)), r.get("difficulty_mods", {}))
 	mission_event = TownEventsScript.mission_mods(active_event(), current_region_id)
 	_apply_mission_event_to_difficulty()
 	_place_roaming()
@@ -2438,18 +2438,28 @@ func _apply_mission_event_to_difficulty() -> void:
 
 ## Level of a region (doc 05 §4 order; Sótanos = 0), from its JSON. Cached per path.
 var _region_levels: Dictionary = {}
+var _region_mods: Dictionary = {}
 
 
 func region_level(path: String = "") -> int:
 	var p: String = path if path != "" else selected_mission_region_path
 	if not _region_levels.has(p):
-		_region_levels[p] = int(ExpeditionLoaderScript.load_region(p).get("region_level", 0))
+		var r: Dictionary = ExpeditionLoaderScript.load_region(p)
+		_region_levels[p] = int(r.get("region_level", 0))
+		_region_mods[p] = r.get("difficulty_mods", {})
 	return int(_region_levels[p])
+
+
+## P7-07: the region file's difficulty_mods (per-tier enemy factors for that region).
+func region_difficulty_mods(path: String = "") -> Dictionary:
+	var p: String = path if path != "" else selected_mission_region_path
+	region_level(p)
+	return _region_mods.get(p, {})
 
 
 ## The expedition the hub would start: picked difficulty + selected region's level.
 func selected_expedition(diff_id: String = "", region_path: String = "") -> Dictionary:
-	return ResolveSystemScript.expedition(diff_id if diff_id != "" else selected_difficulty_id, region_level(region_path))
+	return ResolveSystemScript.expedition(diff_id if diff_id != "" else selected_difficulty_id, region_level(region_path), region_difficulty_mods(region_path))
 
 
 ## Heroes in the party who refuse the selected expedition (too seasoned for it).

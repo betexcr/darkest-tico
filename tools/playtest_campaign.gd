@@ -32,6 +32,10 @@ extends SceneTree
 ##   --telemetry PATH  write the game's telemetry (campaign_start, mission_end, week, stress_spike) and one
 ##                     campaign_end line per campaign (P6-51) to PATH; tools/telemetry_report.py
 ##   --quiet           print only one progress line per campaign (tools/soak_campaigns.gd)
+##   --reserve C       colones the bot never spends below (default 2000; P6-52's bot: 1000)
+##   --roster N        living heroes the bot keeps hired (default 8; P6-52's bot: 6)
+##   --rotate N        a hero who went on N expeditions in a row rests unless needed
+##                     (default 1; 0 = off, P6-52's bot). The P6-52 bot: --reserve 1000 --roster 6 --rotate 0
 ##
 ## The whole campaign (P6-51): every week the bot picks the region and the difficulty
 ## together (_plan_party over every unlocked region × difficulty): the fullest party, the
@@ -46,7 +50,8 @@ extends SceneTree
 ## The player bot (P5-02a: it spends like a player):
 ##   Hub: hires up to SPARE_ROSTER living heroes (recruits are free), preferring
 ##        a dedicated healer while the roster has fewer than one per 4 heroes, else a
-##        recruit who isn't one (P6-52); picks the difficulty for which it can send the
+##        recruit who isn't one (P6-52), then the class the roster has fewest of (P7-07);
+##        heroes who went on ROTATE_AFTER expeditions in a row rest (P7-07); picks the difficulty for which it can send the
 ##        fullest party with the fewest under-leveled heroes (_plan_party): heroes of that
 ##        range, the most seasoned first (those at REST_AT stress or more go last; those at
 ##        sim_policy RETREAT_STRESS stay home to rest when 4 calmer heroes, free recruits
@@ -85,9 +90,20 @@ const SkillLoadoutScript := preload("res://scripts/domain/skill_loadout.gd")
 const ExpeditionLoaderScript := preload("res://scripts/domain/expedition_loader.gd")
 
 const MAX_STEPS := 60000
-const RESERVE := 1000
-## Recruits are free (owner 2026-11-15): the bot keeps this many living heroes, two of them spares.
-const SPARE_ROSTER := 6
+## P7-07: 2 000 (was 1 000, `--reserve`): with 1 000 one empty expedition after a big week of
+## spending ended the week under 500 ₡ (telemetry `broke`); a careful player keeps a week's
+## provisions and an EBAIS visit in hand.
+var RESERVE: int = 2000
+## Recruits are free (owner 2026-11-15): the bot keeps this many living heroes. P7-07: 8 (was 6,
+## `--roster`), doc 04 §4's "at least 8 mission-ready heroes by midgame".
+var SPARE_ROSTER: int = 8
+## P7-07 (`--rotate`, 0 = off): a hero who went on this many expeditions in a row sorts with
+## the stressed ones (goes only when the others can't fill the party), so the bot rotates its
+## cuadrilla like a player with a full roster (doc 04 §8, "hero downtime constraints prevent
+## one-core-team steamroll") instead of sending the starting four every week.
+var ROTATE_AFTER: int = 1
+## Hero uid -> expeditions in a row (P7-07 rotation).
+var _streak: Dictionary = {}
 ## A hero at or above this stress stays home when a calmer one can go.
 const REST_AT := 60
 const IGLESIA_AT := 30
@@ -222,6 +238,15 @@ func _parse_args() -> void:
 			"--campaigns", "--weeks", "--seed", "--start-level", "--start-ranks", "--start-gear", "--start-colones":
 				_opts[flag.trim_prefix("--")] = int(val)
 				k += 1
+			"--reserve":
+				RESERVE = int(val)
+				k += 1
+			"--roster":
+				SPARE_ROSTER = int(val)
+				k += 1
+			"--rotate":
+				ROTATE_AFTER = int(val)
+				k += 1
 			"--route", "--difficulty", "--region":
 				_opts[flag.trim_prefix("--")] = val
 				k += 1
@@ -252,6 +277,7 @@ func _new_campaign() -> void:
 	# P6-51: every campaign starts from a fresh GameState (region clears, story flags, the
 	# diary, quirks and flags of the campaign before would otherwise carry over).
 	_gs.dev_reset_campaign()
+	_streak.clear()
 	_gs.reset_party_from_catalog()
 	_gs.reset_inventory_to_starter()
 	_gs.colones = BalanceScript.int_of("hub.start_colones")
@@ -319,6 +345,11 @@ func _play_week() -> Dictionary:
 	row["levels"] = "/".join(PackedStringArray(lvl.map(func(x): return str(x)))) + ", " + str(row.get("region", "?")) + " " + str(_gs.selected_difficulty_id)
 	row["difficulty"] = str(_gs.selected_difficulty_id)
 	await _expedition(row)
+	# P7-07 rotation: who went out this week, in a row.
+	var went: Array = _gs.party.map(func(h): return int(h.get("uid", -1)))
+	for h in _gs.roster:
+		var u: int = int(h.get("uid", -1))
+		_streak[u] = int(_streak.get(u, 0)) + 1 if went.has(u) else 0
 	# What main.gd does when the party is back.
 	_gs.last_expedition_summary = {}
 	_gs.end_of_expedition_week()
@@ -409,8 +440,8 @@ func _hub(row: Dictionary) -> void:
 	# A core team: the most seasoned heroes go, unless they are badly stressed (REST_AT); then
 	# the calmer ones first. Spares are free, but ranks bought for six heroes are thinner.
 	pool.sort_custom(func(a, b):
-		var ra: bool = int(a.get("stress", 0)) >= REST_AT
-		var rb: bool = int(b.get("stress", 0)) >= REST_AT
+		var ra: bool = int(a.get("stress", 0)) >= REST_AT or _tired(a)
+		var rb: bool = int(b.get("stress", 0)) >= REST_AT or _tired(b)
 		if ra != rb:
 			return rb
 		if int(a.get("resolve_level", 0)) != int(b.get("resolve_level", 0)):
@@ -956,11 +987,19 @@ func _pick_recruit() -> int:
 		var c: int = _gs.hire_cost(r)
 		if c > _gs.colones:
 			continue
-		var key: Array = [0 if _is_healer(r) == want_healer else 1, c]
+		# P7-07: then a class the roster has the fewest of (a player hires for a full
+		# cuadrilla, not a third Montador; `--roster` and the class mix in winning parties).
+		var same: int = living.filter(func(h): return str(h.get("hero_id", "")) == str(r.get("hero_id", ""))).size()
+		var key: Array = [0 if _is_healer(r) == want_healer else 1, c, same]
 		if best < 0 or key < best_key:
 			best = k
 			best_key = key
 	return best
+
+
+## P7-07: went on ROTATE_AFTER expeditions in a row (rests this week if others can go).
+func _tired(h: Dictionary) -> bool:
+	return ROTATE_AFTER > 0 and int(_streak.get(int(h.get("uid", -1)), 0)) >= ROTATE_AFTER
 
 
 func _living_roster() -> Array:

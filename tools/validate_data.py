@@ -168,6 +168,9 @@ def main() -> int:
         for k, v in (d.get("region_scaling") or {}).items():
             if k not in ("enemy_hp", "enemy_dmg", "enemy_stress", "enemy_accuracy", "enemy_resist", "reward", "xp") or not isinstance(v, (int, float)) or isinstance(v, bool) or v < 0:
                 errors.append(f"progression.json: difficulty '{d.get('id')}' region_scaling '{k}' must be a known key with a number >= 0 (P6-52)")
+        if "max_level_cap" in d and not (isinstance(d["max_level_cap"], int) and not isinstance(d["max_level_cap"], bool)
+                                         and d.get("max_level", 0) <= d["max_level_cap"] <= 6 and d.get("min_level_cap", 0) <= d["max_level_cap"]):
+            errors.append(f"progression.json: difficulty '{d.get('id')}' max_level_cap must be a whole number from max_level (and min_level_cap) to 6 (P7-07)")
         if "min_enemy_region_level" in d and not (isinstance(d["min_enemy_region_level"], int) and 0 <= d["min_enemy_region_level"] <= 6):
             errors.append(f"progression.json: difficulty '{d.get('id')}' min_enemy_region_level must be a whole number from 0 to 6 (P6-52)")
         if int(d.get("xp", 0)) <= 0:
@@ -278,6 +281,24 @@ def main() -> int:
             region_levels[rp.stem] = rl
     if "sotanos" in region_levels and region_levels["sotanos"] != min(region_levels.values()):
         errors.append("regions: Sótanos must have the lowest region_level")
+    # P7-07: a region's own per-tier enemy factors (scripts/domain/resolve_system.gd expedition).
+    diff_ids = {d.get("id") for d in prog.get("difficulties", [])}
+    for rp in sorted((DATA / "regions").glob("*.json")):
+        dm = (load(rp) or {}).get("difficulty_mods")
+        if dm is None:
+            continue
+        if not isinstance(dm, dict):
+            errors.append(f"regions/{rp.name}: difficulty_mods must be an object (P7-07)")
+            continue
+        for did, mods in dm.items():
+            if did.startswith("_"):
+                continue
+            if did not in diff_ids or not isinstance(mods, dict):
+                errors.append(f"regions/{rp.name}: difficulty_mods '{did}' must be a difficulty id with an object (P7-07)")
+                continue
+            for k, v in mods.items():
+                if k not in ("enemy_hp", "enemy_dmg", "enemy_stress") or not isinstance(v, (int, float)) or isinstance(v, bool) or not (0.5 <= v <= 2.0):
+                    errors.append(f"regions/{rp.name}: difficulty_mods.{did}.{k} must be enemy_hp / enemy_dmg / enemy_stress with a factor from 0.5 to 2 (P7-07)")
 
     # Town events (docs/02 §12): known effect keys, valid references.
     te_raw = load(DATA / "town_events.json") or {}
