@@ -1381,7 +1381,7 @@ BALANCE_KEYS = {
     "camp.known_at_hire": "pos", "camp.learn_price": "int>=0", "camp.fix_price": "int>=0",
     "camp.shared_swap_price": "int>=0",
     "limits.inventory_slots": "pos", "limits.recruit_pool": "pos",
-    "limits.graveyard_cap": "pos", "light.max": "pos", "light.snuff": "int>=0",
+    "limits.graveyard_cap": "pos", "limits.hero_name_max": "pos", "light.max": "pos", "light.snuff": "int>=0",
     "hunger.every_moves": "pos", "hunger.hp_pct": "pct", "hunger.stress": "int>=0",
     "quirks.positive_chance": "chance", "quirks.negative_chance": "chance", "quirks.disease_chance": "chance",
     "quirks.max_positive": "pos", "quirks.max_negative": "pos",

@@ -74,6 +74,13 @@ The EBAIS stays a button on each roster row. Mejoras de Hacienda has no picture 
 - Ensure steady hero replacement due to death, stress lockout, and diseases.
 - Encourage bench depth and role redundancy.
 
+### Renaming heroes (P9-32, 2026-12-21)
+
+- The hero sheet (a click on a roster row) has a pencil next to the name. Free, in town only.
+- Up to 16 characters (`limits.hero_name_max`: the longest class name, and it fits every card at "Muy grande"): letters, digits, spaces, `'`, `.` and `-`. Refused: empty, no letters, or the name of another hero of the hacienda or of a candidate at the terminal.
+- The name lives only in the hero, so fights, bookings, the diary cards and the graveyard follow. The reports of the current week are rewritten. Recruits still skip names in use (`GameState._names_in_use`).
+- Rules `scripts/domain/hero_names.gd`, field `scripts/ui/hero_name_row.gd`, `GameState.rename_hero`.
+
 ## 4) Casa Comunal de Oficios (Skill Training)
 
 ### Upgrade Tracks

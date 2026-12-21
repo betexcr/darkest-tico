@@ -44,6 +44,7 @@ const STAT_TIPS := {  # i18n
 const RegionProgressScript := preload("res://scripts/domain/region_progress.gd")
 const StoryScript := preload("res://scripts/domain/story.gd")
 const HeroCardScript := preload("res://scripts/ui/hero_card.gd")
+const HeroNameRowScript := preload("res://scripts/ui/hero_name_row.gd")
 const CardButtonScript := preload("res://scripts/ui/card_button.gd")
 const VolumeButtonScript := preload("res://scripts/ui/volume_button.gd")
 const GlossaryButtonScript := preload("res://scripts/ui/glossary_button.gd")
@@ -1337,7 +1338,13 @@ func _show_hero_sheet(h: Dictionary) -> void:
 	var titles := VBoxContainer.new()
 	titles.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	titles.add_theme_constant_override("separation", 4)
-	titles.add_child(CardScript.title_label(str(h.get("name", "?")), 22, 0.0))
+	var nm = HeroNameRowScript.new()  # P9-32: the name, with a pencil to change it
+	nm.setup(h, 22)
+	nm.name_changed.connect(func(msg: String):
+		dlg.title = tr("Ficha de %s") % h.get("name", "?")
+		_say(msg)
+	)
+	titles.add_child(nm)
 	titles.add_child(CardScript.label(str(h.get("class_name", "")), 15, CardScript.MUTED, false))
 	var lvl: int = int(h.get("resolve_level", 0))
 	var pr: Dictionary = ResolveSystemScript.progress(h)
@@ -1571,7 +1578,10 @@ func _roster_row(h: Dictionary) -> Control:
 	# Long lines clip instead of pushing the buttons off-screen; the tooltip has everything.
 	info.clip_text = true
 	# P7-04: at a large text size the lines shrink a little to fit the column first.
-	info.resized.connect(func(): CardScript.fit_font_size(info, 13, 11))
+	# P9-32: down to 9 for the longest name next to the longest class, which only "Muy grande"
+	# needs; a line with a Quebranto or a booking clips instead of getting tiny.
+	var smallest: int = 9 if extra == "" else 11  # structural: font sizes
+	info.resized.connect(func(): CardScript.fit_font_size(info, 13, smallest))
 	var ranks: PackedStringArray = PackedStringArray()
 	for sid in h.get("skill_ids", []):
 		ranks.append("%s %d" % [GameState.get_skill(str(sid)).get("name", sid), SkillRanksScript.rank(h, str(sid))])

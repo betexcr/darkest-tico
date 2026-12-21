@@ -121,7 +121,8 @@
     "_doc": "Owner 2026-11-12: tunable limits. The roster cap is the Terminal's Dormitorios de Cuadrilla (data/upgrades.json, P6-50); inventory_slots is the base the Pulpería's Despensa Central adds to. The party size (4) stays in code: the stage, positions 1-4 and the hub are built around it.",
     "inventory_slots": 24,
     "recruit_pool": 3,
-    "graveyard_cap": 12
+    "graveyard_cap": 12,
+    "hero_name_max": 16
   },
   "hunger": {
     "_doc": "Travel hunger (P1-18, DD hunger checks). Every every_moves moves the party stops to eat: 1 gallo pinto per living hero. A hero who doesn't eat loses hp_pct of max PV (never below 1) and gains stress. A camp meal resets the count.",

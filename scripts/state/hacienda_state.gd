@@ -11,6 +11,7 @@ const SkillLoadoutScript := preload("res://scripts/domain/skill_loadout.gd")
 const HubActivitiesScript := preload("res://scripts/domain/hub_activities.gd")
 const QuirksScript := preload("res://scripts/domain/quirks.gd")
 const FeriaScript := preload("res://scripts/domain/feria.gd")
+const HeroNamesScript := preload("res://scripts/domain/hero_names.gd")
 
 
 # --- Balance limits and prices (data/balance.json, P1-06) ---------------------------
@@ -547,6 +548,33 @@ func hire_recruit(index: int) -> String:
 	if party.size() < PARTY_SIZE:
 		party.append(h)
 	return tr("%s (%s) se baja del bus y se une a la hacienda%s.") % [h.get("name", "?"), h.get("class_name", ""), (" (-%d ₡)" % cost) if cost > 0 else ""]
+
+
+# --- Renaming heroes (P9-32) --------------------------------------------------------------
+
+## "" when `hero` can take this name now; otherwise the reason (Spanish). Only in town.
+func rename_block_reason(hero: Dictionary, raw: String) -> String:
+	if mission_active:
+		return tr("En plena expedición no se cambian los nombres.")
+	return HeroNamesScript.block_reason(HeroNamesScript.clean(raw),
+		(roster + recruit_pool).filter(func(h): return not is_same(h, hero)))
+
+
+## Gives the hero another name. Everything reads it from the hero, so bookings follow by
+## themselves; the reports of the week already written change with it.
+func rename_hero(hero: Dictionary, raw: String) -> String:
+	var why: String = rename_block_reason(hero, raw)
+	var old: String = str(hero.get("name", "?"))
+	if why != "":
+		return "%s: %s" % [old, why]
+	var fresh: String = HeroNamesScript.clean(raw)
+	if fresh == old:
+		return ""
+	hero["name"] = fresh
+	last_week_report = HeroNamesScript.replaced(last_week_report, old, fresh)
+	for k in event_report.size():
+		event_report[k] = HeroNamesScript.replaced(event_report[k], old, fresh)
+	return tr("%s ahora se llama %s.") % [old, fresh]
 
 
 ## Dismiss a hero for good: equipment goes back to the inventory first (refused if it
