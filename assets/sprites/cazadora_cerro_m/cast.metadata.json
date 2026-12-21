@@ -1,6 +1,6 @@
 {
   "id": "sprite_cazadora_cerro_m_cast",
-  "prompt": "character sheet, weathered man hunter, thick grey mustache, wide straw hat, green plaid shirt, brown leather straps and cartridge belt, dark trousers, six poses, same clothes and an old double-barrel hunting shotgun in each, full body, plain flat grey background, dark gothic oil painting, folk horror, rim lighting, muted earthy colors, painterly",
+  "prompt": "character sheet, weathered man hunter, thick black mustache, wide straw hat, dark green work shirt, brown leather straps and cartridge belt, dark trousers, six poses, same clothes and an old double-barrel hunting shotgun in each, full body, plain flat grey background, dark gothic oil painting, folk horror, rim lighting, muted earthy colors, painterly",
   "negative_prompt": "woman, bow, sword, empty hands, dancing, jungle, plants, foliage, trees, building, scenery, room, multiple characters, duplicate, candle, fire, cropped, close-up, sketch, signature, text, watermark, photo, 3d render, anime, blurry, lowres, deformed face, extra limbs, extra fingers",
   "seed": 5370,
   "steps": 20,
@@ -17,5 +17,24 @@
   "cutout": "isnet-general-use",
   "model": "Lykon/dreamshaper-8",
   "generator": "tools/sd_sprites.py (diffusers)",
-  "timestamp": "2026-12-05T13:36:42+00:00"
+  "timestamp": "2026-12-21T01:33:21+00:00",
+  "face_pass": {
+    "tool": "tools/sd_faces.py",
+    "detector": "opencv/face_detection_yunet/face_detection_yunet_2023mar.onnx",
+    "face_box": [
+      146,
+      48,
+      36,
+      45
+    ],
+    "prompt": "close-up of the face of weathered man hunter, thick black mustache, wide straw hat, dark green work shirt, brown leather straps and cartridge belt, dark trousers, detailed face, clear eyes, dark gothic oil painting, folk horror, rim lighting, muted earthy colors, painterly",
+    "negative_prompt": "deformed face, asymmetric eyes, extra eyes, melted face, blurry, lowres, bad anatomy, text, watermark, signature, photo, 3d render, anime, mask",
+    "seed": 7102,
+    "strength": 0.5,
+    "steps": 30,
+    "cfg_scale": 6.0,
+    "reference": "assets/portraits/cazadora_cerro_m.png (face crop)",
+    "ref_scale": 0.5,
+    "model": "Lykon/dreamshaper-8"
+  }
 }

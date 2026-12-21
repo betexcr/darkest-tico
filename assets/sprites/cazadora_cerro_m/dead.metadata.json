@@ -1,6 +1,6 @@
 {
   "id": "sprite_cazadora_cerro_m_dead",
-  "prompt": "character sheet, weathered man hunter, thick grey mustache, wide straw hat, green plaid shirt, brown leather straps and cartridge belt, dark trousers, six poses, same clothes and an old double-barrel hunting shotgun in each, full body, plain flat grey background, dark gothic oil painting, folk horror, rim lighting, muted earthy colors, painterly",
+  "prompt": "character sheet, weathered man hunter, thick black mustache, wide straw hat, dark green work shirt, brown leather straps and cartridge belt, dark trousers, six poses, same clothes and an old double-barrel hunting shotgun in each, full body, plain flat grey background, dark gothic oil painting, folk horror, rim lighting, muted earthy colors, painterly",
   "negative_prompt": "woman, bow, sword, empty hands, dancing, jungle, plants, foliage, trees, building, scenery, room, multiple characters, duplicate, candle, fire, cropped, close-up, sketch, signature, text, watermark, photo, 3d render, anime, blurry, lowres, deformed face, extra limbs, extra fingers",
   "seed": 5370,
   "steps": 20,
@@ -17,5 +17,5 @@
   "cutout": "isnet-general-use",
   "model": "Lykon/dreamshaper-8",
   "generator": "tools/sd_sprites.py (diffusers)",
-  "timestamp": "2026-12-05T13:36:45+00:00"
+  "timestamp": "2026-12-21T01:33:27+00:00"
 }
