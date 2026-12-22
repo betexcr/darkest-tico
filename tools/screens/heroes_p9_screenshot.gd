@@ -62,4 +62,25 @@ func _run() -> void:
 	f.text_changed.emit(f.text)
 	await _shot("rename_taken")
 	await _close_windows()
+	hub._selected = h
+	hub.open_building("casa_comunal")
+	hub._refresh()
+	await _shot("paths")
+	var box = root.find_child("SpecBox", true, false)
+	for b in box.find_children("*", "Button", true, false):
+		if b.has_meta("path"):
+			b.pressed.emit()
+			break
+	await _shot("paths_confirm")
+	await _close_windows()
+	gs.choose_spec(h, str(gs.SpecializationsScript.paths_for(h["hero_id"])[0]["id"]))
+	hub._refresh()
+	await _shot("paths_taken")
+	hub.close_building()
+	hub._show_hero_sheet(h)
+	for i in 6:
+		await process_frame
+	var sc = root.find_child("SheetScroll", true, false)
+	sc.scroll_vertical = 640
+	await _shot("sheet_path")
 	quit()

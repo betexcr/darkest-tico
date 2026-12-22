@@ -156,6 +156,8 @@ var _all_rows: Array = []
 var _all_fights: Array = []
 ## P6-51: loadout swaps and skills learned, all campaigns.
 var _swaps: int = 0
+## P9-31: paths the bot chose, all campaigns.
+var _paths_taken: int = 0
 ## P6-51: how far each campaign got (_progress), and whether --telemetry is on.
 var _campaigns: Array = []
 var _telemetry_on: bool = false
@@ -502,7 +504,10 @@ func _hub(row: Dictionary) -> void:
 	row["region"] = RegionProgressScript.entry_by_path(_gs.selected_mission_region_path).get("id", "?")
 	row["goal"] = _goal(_gs.selected_mission_region_path, _gs.selected_difficulty_id)
 	# P6-51: the 4 skills each hero brings (free in town); learning comes with the ranks below.
+	# P9-31: and the path of anyone seasoned enough (free, for good).
 	for h in _living_roster():
+		if _gs.SpecializationsScript.can_choose(h) and _gs.choose_spec(h, SimPolicyScript.best_path(_gs, h, _living_roster())).contains("camino:"):
+			_paths_taken += 1
 		_set_loadout(h)
 	var mark: int = _gs.colones
 	for h in chosen:
@@ -763,7 +768,7 @@ func _plan_key(plan: Dictionary) -> Array:
 ## A skill's worth to this hero, at rank 1 plus a little per rank bought (so ranks already
 ## paid for keep a skill in, but a better skill learned later still wins).
 func _skill_value(h: Dictionary, sid: String) -> float:
-	var v: float = SimPolicyScript.loadout_value(_gs.get_skill(sid), _gs.hero_template(h))
+	var v: float = SimPolicyScript.loadout_value(_gs.base_skill(h, sid), _gs.hero_template(h))
 	return v + 0.3 * float(SkillRanksScript.rank(h, sid) - 1)
 
 
@@ -812,11 +817,11 @@ func _skill_to_learn(h: Dictionary) -> Array:
 	var ids: Array = h.get("skill_ids", [])
 	var worst: float = INF
 	for k in range(1, ids.size()):
-		worst = minf(worst, SimPolicyScript.loadout_value(_gs.get_skill(str(ids[k])), tmpl))
+		worst = minf(worst, SimPolicyScript.loadout_value(_gs.base_skill(h, str(ids[k])), tmpl))
 	var best: String = ""
 	var best_v: float = worst
 	for sid in SkillLoadoutScript.learnable(h, tmpl):
-		var v: float = SimPolicyScript.loadout_value(_gs.get_skill(str(sid)), tmpl)
+		var v: float = SimPolicyScript.loadout_value(_gs.base_skill(h, str(sid)), tmpl)
 		if v > best_v:
 			best_v = v
 			best = str(sid)
@@ -1544,7 +1549,7 @@ func _print_region_table() -> void:
 	var learned: int = 0
 	for r in _all_rows:
 		learned += int(r.get("learned_n", 0))
-	print("\n- Skills (P6-51): %d class skills learned at the Casa Comunal, %d loadout swaps." % [learned, _swaps])
+	print("\n- Skills (P6-51): %d class skills learned at the Casa Comunal, %d loadout swaps; %d paths chosen (P9-31)." % [learned, _swaps, _paths_taken])
 
 
 ## P1-15: the share of expeditions that reach and clear the objective, with a 95% Wilson

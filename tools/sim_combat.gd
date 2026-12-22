@@ -36,6 +36,9 @@ extends SceneTree
 ##   --no-retreat        the smart policy fights to the end (it retreats by default, P5-05)
 ##   --bring a,b,...     skill ids (P3-17): each hero learns and brings the listed skills of its
 ##                       own class, filling its loadout from the last slot (the basic stays)
+##   --spec a,b,...      path ids (P9-31, data/specializations.json): each hero whose class has one
+##                       of them takes it, at any --level
+##   --spec auto         every hero takes the path the campaign bot would (sim_policy best_path)
 ##
 ## Without --chain, every fight starts from the fresh starting party (full PV, 0 stress, no
 ## items used, no camp buffs), as at the first room of a new game. Squads are drawn the way
@@ -63,7 +66,7 @@ var _light0: int = 0
 var _rng := RandomNumberGenerator.new()
 var _opts := {"runs": 10000, "node": "all", "policy": "smart", "seed": 1, "chain": 0,
 	"region": "res://data/regions/sotanos.json", "difficulty": "aprendiz", "light": -1, "set": [], "log": false, "log-long": 0, "party": [],
-	"level": 0, "ranks": 1, "gear": false, "no-retreat": false, "bring": [], "act": 1}
+	"level": 0, "ranks": 1, "gear": false, "no-retreat": false, "bring": [], "act": 1, "spec": []}
 var _log_on: bool = false
 ## --log-long: the current fight's log, printed once if the fight runs long.
 var _buffer: PackedStringArray = PackedStringArray()
@@ -168,6 +171,11 @@ func _run() -> void:
 						best = str(id)
 				if best != "" and _gs.add_item(best, 1) > 0:
 					_gs.equip(h, best, slot)
+		for p in _gs.SpecializationsScript.paths_for(str(h.get("hero_id", ""))):
+			if _opts["spec"].has(str(p["id"])):
+				h["spec"] = str(p["id"])
+		if _opts["spec"] == ["auto"]:
+			h["spec"] = SimPolicyScript.best_path(_gs, h, _gs.party)
 		_gs.recompute_stats(h)
 		h["hp"] = int(h["hp_max"])
 	_gs.selected_difficulty_id = str(_opts["difficulty"])
@@ -293,6 +301,9 @@ func _parse_args() -> void:
 				k += 1
 			"--bring":
 				_opts["bring"] = Array(val.split(",", false)).map(func(x): return str(x).strip_edges())
+				k += 1
+			"--spec":
+				_opts["spec"] = Array(val.split(",", false)).map(func(x): return str(x).strip_edges())
 				k += 1
 			"--gear":
 				_opts["gear"] = true

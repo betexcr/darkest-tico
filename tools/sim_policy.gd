@@ -181,6 +181,8 @@ func _smart_support(hero: Dictionary, usable: Array) -> bool:
 		for sk in usable:
 			if str(sk.get("kind", "")) == "buff" and str(sk.get("target", "self")) in ["self", "party"]:
 				var ap = sk.get("self_applies", sk.get("applies", null))
+				if ap is Array and not ap.is_empty():
+					ap = ap[0]
 				if ap is Dictionary and not StatusEffectsScript.has(hero, str(ap.get("status", ""))):
 					_count(hero, str(sk.get("name", "?")))
 					cc.use_skill(sk, hero)
@@ -376,4 +378,50 @@ static func loadout_value(sk: Dictionary, template: Dictionary) -> float:
 			v += 3.0 * (1.5 if target == "party" else 1.0)  # a buff (chiva, respondón, santiguado…)
 	if sk.get("expedition_buff", null) is Dictionary or int(sk.get("trinket_boost_pct", 0)) > 0:
 		v += 2.0
+	return v
+
+
+# --- Paths (P9-31) ------------------------------------------------------------------------
+
+## What a point of each path stat is worth next to loadout_value's scale (rough).
+const PATH_STAT_VALUE := {"damage": 1.5, "crit": 0.3, "accuracy": 0.3, "speed": 0.4, "dodge": 0.3, "hp_max": 0.35, "prot": 0.25, "stress_resist": 0.12}
+## A path another hero of the class already took: the cuadrilla would rather have both.
+const PATH_TAKEN := 6.0
+
+
+## The path the campaign bot takes for this hero ("" when their class has none): the one that
+## improves most the skills they bring and their stats, unless a companion already has it.
+static func best_path(game, hero: Dictionary, roster: Array) -> String:
+	var best: String = ""
+	var best_v: float = -INF
+	for p in game.SpecializationsScript.paths_for(str(hero.get("hero_id", ""))):
+		var v: float = 0.0
+		for sid in game.SpecializationsScript.skill_ids(p):
+			if (hero.get("skill_ids", []) as Array).has(str(sid)):
+				var raw: Dictionary = game.get_skill(str(sid))
+				var tmpl: Dictionary = game.get_hero_template(str(hero.get("hero_id", "")))
+				v += _value_with_statuses(game.SpecializationsScript.changed(raw, p), tmpl) - _value_with_statuses(raw, tmpl)
+		for k in p.get("bonus", {}):
+			v += float(PATH_STAT_VALUE.get(str(k), 0.0)) * int(p["bonus"][k])
+		if roster.any(func(h): return not is_same(h, hero) and not h.get("dead", false) and str(h.get("spec", "")) == str(p["id"])):
+			v -= PATH_TAKEN
+		if v > best_v:
+			best_v = v
+			best = str(p["id"])
+	return best
+
+
+## loadout_value counting every status of a skill that leaves more than one.
+static func _value_with_statuses(sk: Dictionary, template: Dictionary) -> float:
+	var bare: Dictionary = sk.duplicate(true)
+	bare.erase("applies")
+	bare.erase("self_applies")
+	var v0: float = loadout_value(bare, template)
+	var v: float = v0
+	for key in ["applies", "self_applies"]:
+		var raw = sk.get(key, [])
+		for ap in (raw if raw is Array else [raw]):
+			var one: Dictionary = bare.duplicate(true)
+			one[key] = ap
+			v += loadout_value(one, template) - v0
 	return v

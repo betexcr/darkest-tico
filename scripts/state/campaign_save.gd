@@ -230,6 +230,9 @@ func _sanitize_runtime_hero(e: Dictionary) -> Dictionary:
 					moved[str(sid)] = old_ranks[sid]
 			out["skill_ranks"] = moved
 		out["skill_ids"] = class_skills.duplicate()
+	# v24 (P9-31): the path chosen at the Casa Comunal (older saves, or a path that is not of
+	# the class: none yet).
+	out["spec"] = str(out.get("spec", "")) if not SpecializationsScript.of(out).is_empty() else ""
 	if not out.has("affliction_id"):
 		out["affliction_id"] = ""
 	if not out.has("virtud_id"):

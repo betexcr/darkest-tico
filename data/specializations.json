@@ -1,0 +1,653 @@
+{
+  "_doc": "P9-31 (doc 03 'Los caminos'): the two paths of each class. A hero picks one for good at the Casa Comunal from balance.json specializations.min_level on. `class` = hero id in heroes.json. `bonus` / `status_resist` are added in GameState.recompute_stats (same keys as an item's). `skills` = {skill id of the class: fields written over data/skills.json before the rank bonus}; null takes a field out; write a new `description` when the old one no longer tells the truth. One or two skills per path, at least one of them known at hire; never an eighth skill. Balance: docs/playtests/2026-12-21-p9-31.md.",
+  "paths": [
+    {
+      "id": "filo_de_jornal",
+      "class": "campesino",
+      "name": "Filo de jornal",
+      "desc": "Machete bien afilado y surco parejo: tumba lo que tenga adelante, de dos en dos.",
+      "bonus": {"crit": 4, "accuracy": 1},
+      "skills": {
+        "machetazo": {
+          "target": "enemies",
+          "damage_min": 3,
+          "damage_max": 7,
+          "description": "De lado a lado, como chapeando parejo: golpea a las posiciones 1 y 2."
+        },
+        "golpe_de_faena": {
+          "applies": {"status": "sangrado", "chance": 0.75, "turns": 3, "value": 3},
+          "description": "Golpe pesado de jornada larga. Más daño, menos precisión. Casi siempre lo deja sangrando feo."
+        }
+      }
+    },
+    {
+      "id": "lomo_de_peon",
+      "class": "campesino",
+      "name": "Lomo de peón",
+      "desc": "El que aguanta el sol aguanta los golpes: se pone delante de los compañeros y los levanta.",
+      "bonus": {"hp_max": 6, "prot": 6},
+      "skills": {
+        "aguante_de_campo": {
+          "heal_min": 4,
+          "heal_max": 7,
+          "stress_relief": 5,
+          "guard_ally": true,
+          "guard_turns": 2,
+          "description": "Se planta delante de un compañero: lo cura, le da ánimo y recibe sus golpes por 2 turnos."
+        },
+        "trabajo_duro": {
+          "self_applies": {"status": "chiva", "turns": 3, "mods": {"dmg_pct": 15, "prot": 15}},
+          "description": "Se aguanta el cansancio: alivia su propio estrés. Queda chiva: +15% de daño y +15 protección por 3 turnos."
+        }
+      }
+    },
+    {
+      "id": "ocho_segundos",
+      "class": "montador",
+      "name": "Ocho segundos",
+      "desc": "Aguantar arriba, pase lo que pase: que le peguen, que igual devuelve.",
+      "bonus": {"hp_max": 6, "prot": 5},
+      "skills": {
+        "no_me_tumban": {
+          "stress_relief": 4,
+          "self_applies": [{"status": "respondon", "turns": 3}, {"status": "chiva", "turns": 3, "mods": {"prot": 15}}],
+          "description": "Grito de toro que levanta a todos: alivia estrés a toda la cuadrilla. El montador queda respondón y chiva, +15 protección por 3 turnos."
+        }
+      }
+    },
+    {
+      "id": "toro_suelto",
+      "class": "montador",
+      "name": "Toro suelto",
+      "desc": "Puerta abierta y a embestir: entra de frente y no pregunta.",
+      "bonus": {"speed": 2, "crit": 4},
+      "skills": {
+        "entrada_brava": {
+          "damage_min": 6,
+          "damage_max": 12,
+          "skill_accuracy": 1,
+          "skill_crit": 5,
+          "description": "Embestida de montador con todo el peso: fuerte y a donde duele."
+        },
+        "patada_de_corral": {
+          "damage_min": 5,
+          "damage_max": 9,
+          "target_ranks": [1, 2],
+          "applies": {"status": "aturdido", "chance": 0.5, "turns": 1},
+          "description": "Patada de corral a cualquiera de los dos de adelante: lo manda una posición para atrás y lo puede dejar atarantado."
+        }
+      }
+    },
+    {
+      "id": "porton_cerrado",
+      "class": "guachiman",
+      "name": "Portón cerrado",
+      "desc": "Por aquí no pasa nadie sin cédula: escudo primero, preguntas después.",
+      "bonus": {"hp_max": 5, "prot": 6},
+      "skills": {
+        "escudo_de_barrio": {
+          "guard_turns": 3,
+          "applies": {"status": "santiguado", "value": 1},
+          "self_applies": {"status": "chiva", "turns": 3, "mods": {"prot": 30}},
+          "description": "Se planta delante de un compañero por 3 turnos: recibe los golpes dirigidos a él y queda chiva, con mucha más protección. El aliado queda santiguado: bloquea el próximo golpe."
+        }
+      }
+    },
+    {
+      "id": "ronda_de_madrugada",
+      "class": "guachiman",
+      "name": "Ronda de madrugada",
+      "desc": "Ya apuntó la placa. A las tres de la mañana sale a cobrar.",
+      "bonus": {"accuracy": 2, "crit": 4},
+      "skills": {
+        "ronda_nocturna": {
+          "damage_min": 4,
+          "damage_max": 7,
+          "vs_marked_pct": 40,
+          "applies": {"status": "aturdido", "chance": 0.35, "turns": 1},
+          "description": "Linterna a la cara y golpe certero: +40% de daño a fichados y puede aturdir."
+        },
+        "silbatazo": {
+          "damage_min": 3,
+          "damage_max": 6,
+          "description": "Pitazo y bastonazo con ganas: casi nunca falla. El pitazo deja al enemigo fichado."
+        }
+      }
+    },
+    {
+      "id": "la_olla_grande",
+      "class": "abuela",
+      "name": "La olla grande",
+      "desc": "Donde comen cuatro comen ocho: más sopa, más hojas y nadie se levanta de la mesa sin repetir.",
+      "bonus": {"hp_max": 3, "stress_resist": 10},
+      "skills": {
+        "sopa_milagrosa": {
+          "heal_min": 2,
+          "heal_max": 4,
+          "stress_relief": 2,
+          "description": "Una olla para todos, y con culantro: cura y calma a toda la cuadrilla. Deja a todos sobados: +2 PV por turno durante 3 turnos."
+        },
+        "cataplasma_casero": {
+          "heal_min": 6,
+          "heal_max": 10,
+          "cure": ["salado", "veneno"],
+          "description": "Hojas machacadas y mucha fe: cura muy bien al aliado elegido. Le quita lo salado y el veneno."
+        }
+      }
+    },
+    {
+      "id": "la_chancleta",
+      "class": "abuela",
+      "name": "La chancleta",
+      "desc": "Se acabó la paciencia: a los espantos los deja atarantados y a los nietos, derechitos.",
+      "bonus": {"accuracy": 2, "damage": 1},
+      "skills": {
+        "cucharonazo": {
+          "damage_min": 4,
+          "damage_max": 8,
+          "applies": [
+            {"status": "aturdido", "chance": 0.35, "turns": 1},
+            {"status": "salado", "chance": 0.7, "turns": 3, "mods": {"dmg_pct": -15}}
+          ],
+          "description": "Un cucharonazo con toda la autoridad: casi nunca falla, puede dejarlo atarantado y le quita las ganas de pegar (salado, -15% de daño)."
+        },
+        "regano_santo": {
+          "applies": {"status": "chiva", "turns": 3, "mods": {"dmg_pct": 20}},
+          "description": "Un regaño de abuela que endereza a cualquiera: alivia mucho estrés al aliado elegido y le quita el susto. Lo deja chiva: +20% de daño por 3 turnos."
+        }
+      }
+    },
+    {
+      "id": "sala_de_emergencias",
+      "class": "medica_josefina",
+      "name": "Sala de emergencias",
+      "desc": "Uno a la vez, el más grave primero: nadie se le muere en el turno.",
+      "bonus": {"speed": 2, "hp_max": 2},
+      "skills": {
+        "triage_urbano": {
+          "heal_min": 13,
+          "heal_max": 18,
+          "applies": {"status": "sobado", "turns": 3, "value": 3},
+          "description": "Atención de emergencia: cura muchísimo al aliado elegido y lo deja sobado, +3 PV por turno durante 3 turnos."
+        },
+        "desfibrilar": {
+          "heal_min": 7,
+          "heal_max": 11,
+          "stress_relief": 14,
+          "description": "Devuelve a la vida al que está Al Borde: lo cura bien y lo calma. Le quita lo atarantado y el susto."
+        }
+      }
+    },
+    {
+      "id": "brigada_de_salud",
+      "class": "medica_josefina",
+      "name": "Brigada de salud",
+      "desc": "Con la hielera al hombro y casa por casa: prevenir a todos sale mejor que remendar a uno.",
+      "bonus": {"hp_max": 4, "stress_resist": 10},
+      "skills": {
+        "triage_urbano": {
+          "target": "party",
+          "heal_min": 4,
+          "heal_max": 6,
+          "applies": {"status": "sobado", "turns": 3, "value": 2},
+          "description": "Atención para toda la fila: cura a toda la cuadrilla y la deja sobada, +2 PV por turno durante 3 turnos."
+        },
+        "antibiotico_de_guardia": {
+          "target": "party",
+          "heal_min": 1,
+          "heal_max": 3,
+          "stress_relief": 3,
+          "description": "Una pastilla para cada uno: quita sangrado y veneno a toda la cuadrilla, la cura un poco y la calma."
+        }
+      }
+    },
+    {
+      "id": "rezo_de_novena",
+      "class": "curandero",
+      "name": "Rezo de novena",
+      "desc": "Nueve noches de rezo, y a la novena todos amanecen mejor.",
+      "bonus": {"hp_max": 3, "stress_resist": 10},
+      "skills": {
+        "rezo_de_nicoya": {
+          "heal_min": 3,
+          "heal_max": 7,
+          "stress_relief": 4,
+          "applies": {"status": "sobado", "turns": 3, "value": 2},
+          "description": "Un rezo largo y sin apuro: cura y calma a toda la cuadrilla. Deja a todos sobados: +2 PV por turno durante 3 turnos."
+        }
+      }
+    },
+    {
+      "id": "cobros_del_mas_alla",
+      "class": "curandero",
+      "name": "Cobros del más allá",
+      "desc": "Lo que se debe se paga: aprieta a los espantos hasta el último cinco.",
+      "bonus": {"accuracy": 2, "crit": 5},
+      "skills": {
+        "deuda_espiritual": {
+          "damage_min": 8,
+          "damage_max": 13,
+          "self_stress": 2,
+          "applies": [
+            {"status": "salado", "chance": 0.8, "turns": 3, "mods": {"accuracy": -6, "dmg_pct": -25}},
+            {"status": "veneno", "chance": 0.6, "turns": 3, "value": 2}
+          ],
+          "description": "Cobra la deuda con intereses. Al curandero le cuesta un poco de estrés. Lo puede dejar envenenado y salado (menos precisión y daño)."
+        },
+        "humo_de_hierbas": {
+          "applies": {"status": "chiva", "turns": 3, "mods": {"dodge": 10}},
+          "description": "Humo espeso de copal y hierbas: alivia el estrés de todos y los tapa. Todos quedan chivas: +10 esquiva por 3 turnos."
+        }
+      }
+    },
+    {
+      "id": "voz_de_la_montana",
+      "class": "chaman_bribri",
+      "name": "La voz de la montaña",
+      "desc": "Escucha al monte y el monte contesta: raíces, lluvia y nadie da un paso de más.",
+      "bonus": {"accuracy": 2, "crit": 3},
+      "skills": {
+        "raices_vivas": {
+          "damage_min": 4,
+          "damage_max": 7,
+          "applies": [
+            {"status": "amarrado", "chance": 0.8, "turns": 2},
+            {"status": "veneno", "chance": 0.6, "turns": 3, "value": 2}
+          ],
+          "description": "Las raíces del monte salen del suelo, lo jalan hacia adelante y lo pueden dejar amarrado y envenenado."
+        },
+        "marca_del_bosque": {
+          "damage_min": 4,
+          "damage_max": 7,
+          "applies": [
+            {"status": "fichado", "chance": 1.0, "turns": 3},
+            {"status": "salado", "chance": 0.9, "turns": 3, "mods": {"dodge": -12}}
+          ],
+          "description": "Un golpe con el bastón de madera de pejibaye que deja honda la marca del bosque: queda fichado y esquiva mucho menos."
+        }
+      }
+    },
+    {
+      "id": "palabra_de_los_mayores",
+      "class": "chaman_bribri",
+      "name": "La palabra de los mayores",
+      "desc": "Lo que enseñaron los mayores es para cuidar a la gente, y así lo usa.",
+      "bonus": {"hp_max": 4, "stress_resist": 10},
+      "skills": {
+        "llamado_ancestral": {
+          "heal_min": 1,
+          "heal_max": 3,
+          "stress_relief": 4,
+          "applies": {"status": "chiva", "turns": 3, "mods": {"prot": 12}},
+          "description": "Llama a los que cuidaron estas montañas antes: la cuadrilla se cura un poco, pierde el susto y queda chiva, +12 protección por 3 turnos."
+        }
+      }
+    },
+    {
+      "id": "lapicero_rojo",
+      "class": "maestra_rural",
+      "name": "El lapicero rojo",
+      "desc": "Lo que está malo se marca, se repite y se manda a firmar.",
+      "bonus": {"accuracy": 2, "damage": 1},
+      "skills": {
+        "tarea_pendiente": {
+          "damage_min": 5,
+          "damage_max": 8,
+          "applies": {"status": "salado", "chance": 0.9, "turns": 3, "mods": {"accuracy": -10, "dmg_pct": -15}},
+          "description": "Tarea larguísima y para mañana temprano: queda salado, -10 precisión y -15% de daño por 3 turnos."
+        },
+        "regla_en_mano": {
+          "applies": {"status": "aturdido", "chance": 0.4, "turns": 1},
+          "description": "Un reglazo de madera en la mano, como en los tiempos de antes: puede dejarlo atarantado, y seguido."
+        }
+      }
+    },
+    {
+      "id": "cuadro_de_honor",
+      "class": "maestra_rural",
+      "name": "El cuadro de honor",
+      "desc": "Una estrella en la frente vale más que veinte regaños: saca lo mejor de cada quien.",
+      "bonus": {"speed": 2, "stress_resist": 10},
+      "skills": {
+        "clase_de_repaso": {
+          "stress_relief": 4,
+          "applies": {"status": "chiva", "turns": 3, "mods": {"accuracy": 6, "dmg_pct": 10, "crit": 3}},
+          "description": "Repasan juntos lo que ya saben hacer bien: la cuadrilla se calma y queda chiva, +6 precisión, +10% de daño y +3% de crítico por 3 turnos."
+        },
+        "lista_de_asistencia": {
+          "stress_relief": 4,
+          "applies": {"status": "chiva", "turns": 3, "mods": {"speed": 3, "dodge": 4}},
+          "description": "¡Presente! Pasa lista y nadie se queda atrás: toda la cuadrilla se calma y queda chiva, +3 velocidad y +4 esquiva por 3 turnos."
+        }
+      }
+    },
+    {
+      "id": "exorcismo_mayor",
+      "class": "exorcista",
+      "name": "Exorcismo mayor",
+      "desc": "A los infernales no se les reza bajito: se les echa.",
+      "bonus": {"crit": 4, "damage": 1},
+      "skills": {
+        "expulsion": {
+          "element": "sagrado",
+          "damage_min": 6,
+          "damage_max": 11,
+          "applies": {"status": "aturdido", "chance": 0.35, "turns": 1},
+          "description": "¡Fuera de aquí! Golpe santo, con daño sagrado, que puede aturdir."
+        },
+        "liturgia_de_hierro": {
+          "element": "sagrado",
+          "description": "Rosario de hierro en la mano, rezo en la boca: daño sagrado. +40% de daño a fichados."
+        }
+      }
+    },
+    {
+      "id": "rosario_en_familia",
+      "class": "exorcista",
+      "name": "Rosario en familia",
+      "desc": "Todos de la mano y contestando: mientras se reza juntos, no entra nada.",
+      "bonus": {"hp_max": 4, "stress_resist": 10},
+      "skills": {
+        "circulo_de_tiza": {
+          "stress_relief": 5,
+          "applies": {"status": "chiva", "turns": 3, "mods": {"prot": 12}},
+          "description": "Tiza bendita en el piso y todos adentro: alivia el estrés de la cuadrilla, le quita el susto y la deja chiva, +12 protección por 3 turnos."
+        },
+        "sal_de_proteccion": {
+          "heal_min": 3,
+          "heal_max": 5,
+          "stress_relief": 5,
+          "description": "Un círculo de sal alrededor del aliado elegido: lo cura un poco, queda en guardia y más tranquilo. Además lo deja santiguado: bloquea el próximo golpe."
+        }
+      }
+    },
+    {
+      "id": "dron_con_colmillos",
+      "class": "tecnologo",
+      "name": "Dron con colmillos",
+      "desc": "Le quitó la cámara al dron y le puso hojillas: marca, busca la falla y no perdona.",
+      "bonus": {"crit": 4, "accuracy": 1},
+      "skills": {
+        "exploit_zero_day": {
+          "use_ranks": [2, 3, 4],
+          "vs_marked_pct": 75,
+          "pierce_pct": 40,
+          "description": "Una falla que nadie parchó, explotada con saña. Ignora el 40% de la protección y le hace +75% de daño a fichados; puede dejarlo salado (menos esquiva y protección)."
+        }
+      }
+    },
+    {
+      "id": "soporte_tecnico",
+      "class": "tecnologo",
+      "name": "Soporte técnico",
+      "desc": "¿Ya probó apagarlo y volverlo a encender? Cuida a la cuadrilla como si fueran servidores.",
+      "bonus": {"speed": 2, "dodge": 4},
+      "skills": {
+        "firewall_humano": {
+          "heal_min": 4,
+          "heal_max": 7,
+          "stress_relief": 10,
+          "cure": ["aturdido"],
+          "use_ranks": [1, 2, 3, 4],
+          "description": "Se pone en medio y calma al aliado elegido: alivia estrés, lo cura y le quita lo atarantado. Lo deja santiguado: bloquea el próximo golpe."
+        },
+        "dron_casero": {
+          "damage_min": 4,
+          "damage_max": 8,
+          "applies": [
+            {"status": "fichado", "chance": 1.0, "turns": 3},
+            {"status": "salado", "chance": 0.6, "turns": 3, "mods": {"accuracy": -8}}
+          ],
+          "description": "El dron le zumba en la cara al enemigo. Preciso. Lo deja fichado y lo puede dejar salado: -8 precisión."
+        }
+      }
+    },
+    {
+      "id": "curva_cerrada",
+      "class": "pistero_motocross",
+      "name": "Curva cerrada",
+      "desc": "Entrar y salir antes de que lo vean: el golpe va en la curva.",
+      "bonus": {"crit": 4, "speed": 1},
+      "skills": {
+        "derrape": {
+          "skill_crit": 12,
+          "applies": {"status": "sangrado", "chance": 0.4, "turns": 3, "value": 1},
+          "description": "Mete el derrape bien cerrado y entra de frente: golpea donde duele, puede dejarlo sangrando y avanza una posición."
+        }
+      }
+    },
+    {
+      "id": "nube_de_polvo",
+      "class": "pistero_motocross",
+      "name": "Nube de polvo",
+      "desc": "Barro para adelante y polvo para atrás: que nadie sepa a quién pegarle.",
+      "bonus": {"dodge": 4, "stress_resist": 10},
+      "skills": {
+        "patinazo": {
+          "target": "enemies",
+          "target_ranks": [1, 2],
+          "damage_min": 2,
+          "damage_max": 4,
+          "applies": {"status": "salado", "chance": 0.7, "turns": 2, "mods": {"accuracy": -8}},
+          "description": "Pega y se tira para atrás en un patinazo que embarra a los dos de adelante: retrocede una posición y pueden quedar salados, -8 precisión."
+        },
+        "pita_de_aviso": {
+          "stress_relief": 3,
+          "applies": {"status": "chiva", "turns": 3, "mods": {"speed": 2, "dodge": 7}},
+          "description": "Pita dos veces y levanta el polvo: la cuadrilla queda chiva, +2 velocidad y +7 esquiva por 3 turnos."
+        }
+      }
+    },
+    {
+      "id": "ojo_de_tigrillo",
+      "class": "cazadora_cerro",
+      "name": "Ojo de tigrillo",
+      "desc": "Un tiro, una presa. Lo demás es bulla.",
+      "bonus": {"crit": 4, "accuracy": 2},
+      "skills": {
+        "disparo_de_sendero": {
+          "skill_crit": 6,
+          "vs_marked_pct": 25,
+          "description": "Un tiro limpio con la escopeta vieja, sin apuro: muy preciso, y +25% de daño a fichados."
+        },
+        "marca_de_presa": {
+          "damage_min": 3,
+          "damage_max": 6,
+          "self_applies": {"status": "chiva", "turns": 3, "mods": {"crit": 12, "dmg_pct": 10}},
+          "description": "Le apunta a la presa y ya no le quita el ojo: queda fichado, y quien apunta queda chiva, +12% crítico y +10% de daño por 3 turnos."
+        }
+      }
+    },
+    {
+      "id": "monte_cerrado",
+      "class": "cazadora_cerro",
+      "name": "Monte cerrado",
+      "desc": "En el monte cerrado manda quien puso las trampas.",
+      "bonus": {"dodge": 4, "speed": 1},
+      "skills": {
+        "trampa_de_lazo": {
+          "damage_min": 4,
+          "damage_max": 6,
+          "applies": [
+            {"status": "amarrado", "chance": 0.85, "turns": 2},
+            {"status": "sangrado", "chance": 0.9, "turns": 3, "value": 3}
+          ],
+          "description": "Lazo de alambre y estacas debajo de la hojarasca: casi siempre queda amarrado y sangrando feo."
+        },
+        "vista_de_aguila": {
+          "stress_relief": 2,
+          "applies": {"status": "chiva", "turns": 3, "mods": {"accuracy": 5, "dodge": 5}},
+          "description": "Se sube a una piedra y dice por dónde pisar: la cuadrilla queda chiva, +5 precisión y +5 esquiva por 3 turnos, y por 3 peleas tiene 40% de ver las salas de más allá al entrar a una nueva."
+        }
+      }
+    },
+    {
+      "id": "taller_de_carretas",
+      "class": "artesano_sarchi",
+      "name": "El taller de carretas",
+      "desc": "Cuero, cedro y buena pintura: la cuadrilla sale a pelear bien armada.",
+      "bonus": {"hp_max": 4, "stress_resist": 10},
+      "skills": {
+        "herramienta_fina": {
+          "stress_relief": 3,
+          "applies": {"status": "chiva", "turns": 3, "mods": {"accuracy": 4, "prot": 10}},
+          "description": "Reparte las gubias finas y remienda los cueros: la cuadrilla queda chiva, +4 precisión y +10 protección por 3 turnos, y por 3 peleas desarma trampas con +25%."
+        },
+        "pulido_de_reliquia": {
+          "trinket_boost_pct": 100,
+          "stress_relief": 4,
+          "description": "Le saca brillo a los chunches del compañero con cera y un trapito: lo calma y sus accesorios rinden el doble por 3 turnos."
+        }
+      }
+    },
+    {
+      "id": "mazo_pesado",
+      "class": "artesano_sarchi",
+      "name": "El mazo pesado",
+      "desc": "La madera dura no se convence hablando.",
+      "bonus": {"damage": 1, "crit": 4},
+      "skills": {
+        "mazazo_de_taller": {
+          "damage_min": 6,
+          "damage_max": 9,
+          "pierce_pct": 30,
+          "use_ranks": [1, 2, 3, 4],
+          "applies": {"status": "aturdido", "chance": 0.35, "turns": 1},
+          "description": "El mazo grande, el de las ruedas, a dos manos o por el aire: ignora parte de la protección y lo puede dejar atarantado."
+        },
+        "brochazo_de_carreta": {
+          "damage_min": 3,
+          "damage_max": 6,
+          "description": "Le tira el tarro entero, rojo y amarillo con flores: queda fichado y salado, -8 esquiva. Así no hay quien lo pierda de vista."
+        }
+      }
+    },
+    {
+      "id": "cafe_de_altura",
+      "class": "cafetalera",
+      "name": "Café de altura",
+      "desc": "Del que se guarda para las visitas: un sorbo y se le quita a uno el miedo.",
+      "bonus": {"speed": 1, "stress_resist": 10},
+      "skills": {
+        "cafecito_chorreado": {
+          "stress_relief": 4,
+          "heal_min": 1,
+          "heal_max": 3,
+          "applies": {"status": "chiva", "turns": 3, "mods": {"speed": 3, "stress_pct": -25, "dmg_pct": 10}},
+          "description": "Café de altura chorreado ahí mismo: la cuadrilla se cura un poco y queda chiva, +3 velocidad, +10% de daño y -25% estrés recibido por 3 turnos."
+        },
+        "mano_firme": {
+          "heal_min": 5,
+          "heal_max": 8,
+          "stress_relief": 4,
+          "description": "Con la misma mano que escoge el grano bueno: cura y calma al aliado elegido y le quita sangrado, veneno, quemaduras, lo salado, el amarre y el susto."
+        }
+      }
+    },
+    {
+      "id": "cosecha_grande",
+      "class": "cafetalera",
+      "name": "La cosecha grande",
+      "desc": "Diciembre, el cafetal rojo y nadie descansa: podadera en mano hasta la última mata.",
+      "bonus": {"crit": 4, "damage": 2},
+      "skills": {
+        "tajo_de_podadera": {
+          "damage_min": 5,
+          "damage_max": 9,
+          "use_ranks": [1, 2, 3, 4],
+          "applies": {"status": "sangrado", "chance": 0.7, "turns": 3, "value": 2},
+          "description": "La podadera de los cafetos, afilada para la temporada y amarrada a una vara: casi siempre lo deja sangrando."
+        },
+        "cajuelazo": {
+          "damage_min": 4,
+          "damage_max": 8,
+          "description": "Le tira una cajuela llena de café maduro, bien colmada: lo puede dejar atarantado."
+        }
+      }
+    },
+    {
+      "id": "marea_roja",
+      "class": "pescador_pacifico",
+      "name": "Marea roja",
+      "desc": "Cuando el agua se pone roja, ya es tarde para salirse.",
+      "bonus": {"crit": 3, "accuracy": 2},
+      "skills": {
+        "corte_de_escama": {
+          "damage_min": 4,
+          "damage_max": 7,
+          "applies": {"status": "sangrado", "chance": 0.95, "turns": 3, "value": 3},
+          "description": "El corte rápido del muelle, pero hondo: casi siempre lo deja sangrando feo."
+        },
+        "garfiazo": {
+          "applies": {"status": "sangrado", "chance": 0.5, "turns": 3, "value": 2},
+          "description": "El garfio con que sube los pargos a la lancha, y al sacarlo es peor: puede dejarlo sangrando."
+        }
+      }
+    },
+    {
+      "id": "nudo_marinero",
+      "class": "pescador_pacifico",
+      "name": "Nudo marinero",
+      "desc": "Lo que se amarra en Puntarenas no se suelta ni con temporal.",
+      "bonus": {"hp_max": 4, "prot": 5},
+      "skills": {
+        "anzuelo_profundo": {
+          "damage_min": 4,
+          "damage_max": 7,
+          "move_target": -2,
+          "applies": [
+            {"status": "fichado", "chance": 1.0, "turns": 3},
+            {"status": "amarrado", "chance": 0.7, "turns": 2},
+            {"status": "salado", "chance": 0.7, "turns": 3, "mods": {"accuracy": -8}}
+          ],
+          "description": "Tira la cuerda con el anzuelo grande y la asegura: lo jala dos posiciones hacia adelante, queda fichado y puede quedar amarrado y salado, -8 precisión."
+        },
+        "churchill_del_paseo": {
+          "stress_relief": 6,
+          "applies": {"status": "chiva", "turns": 3, "mods": {"speed": 2, "prot": 8}},
+          "description": "Churchills del Paseo para todos, con doble leche en polvo: alivia el estrés de la cuadrilla y la deja chiva, +2 velocidad y +8 protección por 3 turnos."
+        }
+      }
+    },
+    {
+      "id": "doma_brava",
+      "class": "sabanero_guanacaste",
+      "name": "Doma brava",
+      "desc": "Entre más grande el animal, más duro cae.",
+      "bonus": {"crit": 4, "accuracy": 1},
+      "skills": {
+        "espuela_corta": {
+          "damage_min": 5,
+          "damage_max": 9,
+          "pierce_pct": 80,
+          "vs_large_pct": 30,
+          "description": "Una patada con la espuela por donde no hay cuero: ignora el 80% de la protección, y +30% de daño a enemigos grandes."
+        },
+        "garrochazo": {
+          "vs_large_pct": 25,
+          "description": "La garrocha de arrear ganado, punta de hierro por delante: +25% de daño a las bestias y a los enemigos grandes."
+        }
+      }
+    },
+    {
+      "id": "canto_de_la_bajura",
+      "class": "sabanero_guanacaste",
+      "name": "El canto de la bajura",
+      "desc": "El ganado y la gente siguen al que canta: toda la cuadrilla empuja pareja.",
+      "bonus": {"speed": 1, "hp_max": 3},
+      "skills": {
+        "canto_de_arreo": {
+          "stress_relief": 4,
+          "applies": {"status": "chiva", "turns": 4, "mods": {"dmg_pct": 15, "accuracy": 3}},
+          "description": "El canto largo con que se arrea el ganado al corral, y todos lo siguen: la cuadrilla se calma y queda chiva, +15% de daño y +3 precisión por 4 turnos."
+        },
+        "lazo_de_sabana": {
+          "damage_min": 3,
+          "damage_max": 6,
+          "applies": {"status": "amarrado", "chance": 0.85, "turns": 2},
+          "description": "Lo enlaza como a novillo en la bajura: lo jala una posición hacia adelante y casi siempre lo deja amarrado."
+        }
+      }
+    }
+  ]
+}

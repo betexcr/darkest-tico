@@ -297,7 +297,8 @@ func learn_skill(hero: Dictionary, skill_id: String) -> String:
 
 ## "" when `skill_id` can go in loadout slot `slot` now (free, in town only).
 func skill_slot_block_reason(hero: Dictionary, slot: int, skill_id: String) -> String:
-	return SkillLoadoutScript.swap_block_reason(hero, hero_template(hero), slot, skill_id, mission_active, get_skill)
+	return SkillLoadoutScript.swap_block_reason(hero, hero_template(hero), slot, skill_id, mission_active,
+		func(sid): return base_skill(hero, str(sid)))
 
 
 ## Puts a known skill in slot 1–3 of the 4 brought; one already brought swaps places with it.
@@ -311,6 +312,30 @@ func set_skill_slot(hero: Dictionary, slot: int, skill_id: String) -> String:
 	if not (hero["skill_ids"] as Array).has(old):
 		return tr("%s lleva %s en vez de %s.") % [hero.get("name", "?"), sk_name, get_skill(old).get("name", old)]
 	return tr("%s cambia de lugar %s y %s.") % [hero.get("name", "?"), sk_name, get_skill(old).get("name", old)]
+
+
+# --- Casa Comunal: the two paths of each class (P9-31, doc 03) ---------------------------
+
+## "" when the hero can take path `path_id` this week; otherwise the reason (Spanish).
+func spec_block_reason(hero: Dictionary, path_id: String) -> String:
+	if mission_active:
+		return tr("En plena expedición no se escoge camino.")
+	if TownEventsScript.is_closed(active_event(), "casa_comunal"):
+		return tr("La Casa Comunal está cerrada esta semana (%s).") % active_event().get("name", "")
+	return SpecializationsScript.block_reason(hero, path_id)
+
+
+## The hero takes one of their class's two paths, for good and for free: getting to that
+## resolve is the price.
+func choose_spec(hero: Dictionary, path_id: String) -> String:
+	var why: String = spec_block_reason(hero, path_id)
+	if why != "":
+		return "%s: %s" % [hero.get("name", "?"), why]
+	var before: int = int(hero.get("hp_max", 0))
+	hero["spec"] = path_id
+	recompute_stats(hero)
+	hero["hp"] = clampi(int(hero.get("hp", 0)) + int(hero["hp_max"]) - before, 1, int(hero["hp_max"]))
+	return tr("%s escoge su camino: %s.") % [hero.get("name", "?"), SpecializationsScript.path(path_id).get("name", path_id)]
 
 
 # --- Taller: weapon and armor ranks (P3-05d, doc 04 §3.4) ---------------------------------
