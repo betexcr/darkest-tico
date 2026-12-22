@@ -42,8 +42,14 @@ Add your lines under `## [Sin publicar]` in the same commit as the change.
 - **Nuevo: la candela alumbra de verdad.** La luz titila y se va cerrando sobre la cuadrilla conforme baja la Luz: cada nivel se ve distinto.
 - **Nuevo: clima en cada región.** Polvo en los Sótanos, neblina y garúa en el Bosque, ceniza en los Cañaverales, aguacero en el Pueblo Fantasma, chispas en las Ruinas y bruma roja en el Portón. En la *Temporada de lluvias* también llueve en el pueblo. *Reducir movimiento* lo deja todo quieto.
 - **Mejorado:** los nombres y los textos sobre el fondo de la expedición se leen bien aunque el dibujo sea claro.
+- Los héroes hablan: comentan los críticos, las muertes, el hambre, la fogata y sus propios Quebrantos en un globo sobre la cabeza y en el registro. Se apaga en Ajustes, *Frases de los héroes*.
+- Cada oficio habla a su manera: 15 frases propias para cada una de las 16 clases.
+- **Compadres y pleitos**: los héroes que pelean y acampan juntos pueden volverse compadres (se ayudan en la pelea y duermen mejor) o agarrarse en un pleito (se estorban). Si un compadre muere, el otro lo sufre. Los pleitos se arreglan en la Iglesia, en la Cantina o cuidándose en la fogata. Los vínculos se ven en la ficha de cada héroe.
 
 ### Dev notes
+- Written hero lines (P9-11a): `data/barks.json`, `scripts/domain/barks.gd`, `scripts/ui/bark_layer.gd`, setting `hero_barks`, validator `check_barks`.
+- 240 class lines in `data/barks.json` (P9-11b); the validator requires 12 per class and sex.
+- Bonds between heroes (P9-11c): `scripts/domain/bonds.gd`, `balance.json bonds.*`, `GameState.bonds` (saved in v24), `sim_combat.gd --bonds`.
 - P9-70: data-driven combat effects (`data/combat_fx.json`, `scripts/combat/combat_fx.gd`, code-painted textures in `scripts/ui/fx_textures.gd`), checked by `tools/validate_fx.py`.
 - P9-71: combat camera (`scripts/combat/combat_camera.gd`, numbers in `data/combat_fx.json` `camera`).
 - P9-72: candlelight and weather (`data/atmosphere.json`, `scripts/ui/atmosphere.gd`, `scripts/ui/weather_layer.gd`, `scripts/hacienda/town_weather.gd`), contrast over the scenery tested in `tests/test_atmosphere.gd`; `tools/screens.gd` runs with reduced motion.

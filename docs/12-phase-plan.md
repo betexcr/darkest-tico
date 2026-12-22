@@ -1344,9 +1344,21 @@ Every P9 task follows AGENTS §2 and §4, and also:
 ### P9-11 · L→ split · Hero voices and bonds
 - Status: split into P9-11a–c · Spec: `08` (read first), `03`, `01` §3
 - Heroes never speak. Written lines only, no recorded voice (P4-04c).
-- **P9-11a · M · Line engine.** `data/barks.json` ({trigger, class, sex, affliction, text}), a speech bubble over the fighter or on the party card, a cooldown and priority so it never spams, a setting to turn it off, readable with "Reducir movimiento". Triggers: crit given or taken, Al Borde, a companion's death, Quebranto or Virtud, low Luz, hunger, camp, victory, retreat. Shared lines for everyone. Status: `in-progress (Claude Code, betomm/kind-shannon-q7eqk0, 2026-12-21)` · Depends: —
-- **P9-11b · M · Lines for the 16 classes**, at least 12 each, in each class's voice, correct for both sexes, plus lines per Quebranto. Status: `in-progress (Claude Code, betomm/kind-shannon-q7eqk0, 2026-12-21)` · Depends: P9-11a
-- **P9-11c · M · Bonds.** *Compadres* and *Pleitos* between pairs, formed at camp and after shared fights, with small effects in combat and on stress; shown on the hero sheet; eased at the Cantina or Iglesia. Saved per pair by hero uid. Status: `in-progress (Claude Code, betomm/kind-shannon-q7eqk0, 2026-12-21)` · Depends: P9-11a
+- **P9-11a · M · Line engine.** `data/barks.json` ({trigger, class, sex, affliction, text}), a speech bubble over the fighter or on the party card, a cooldown and priority so it never spams, a setting to turn it off, readable with "Reducir movimiento". Triggers: crit given or taken, Al Borde, a companion's death, Quebranto or Virtud, low Luz, hunger, camp, victory, retreat. Shared lines for everyone. Status: `done` (Claude Code, `betomm/kind-shannon-q7eqk0`, 2026-12-22: Met: the validator checks triggers, classes and both sexes; no line repeats back to back (test_barks). The "owner reads the lines" box is tracked on P9-11b.) · Depends: —
+  - Built:
+    - Heroes comment in a speech bubble over their head and in the log: 13 situations (crits, Al Borde, a death, Quebranto / Virtud, camp, hunger, bonds…), text only.
+    - `scripts/domain/barks.gd` picks the line (own RNG, 5 s cooldown, priorities, last 40 lines not repeated); `scripts/ui/bark_layer.gd` draws it.
+    - Shared lines, including lines per Quebranto and Virtud, in `data/barks.json`.
+    - Setting "Frases de los héroes" in Ajustes.
+- **P9-11b · M · Lines for the 16 classes**, at least 12 each, in each class's voice, correct for both sexes, plus lines per Quebranto. Status: `review` (Claude Code, `betomm/kind-shannon-q7eqk0`, 2026-12-22: the owner has to read the lines. Met: at least 12 lines per class (15 each), checked per class and sex by the validator. Not met: "owner reads the lines".) · Depends: P9-11a
+  - Built:
+    - 240 class lines, 15 for each of the 16 classes, each class with its own way of talking (voseo or ustedeo, trade, humour). Longest: 57 characters.
+    - "Voices" table in docs/03 describing each class's voice.
+- **P9-11c · M · Bonds.** *Compadres* and *Pleitos* between pairs, formed at camp and after shared fights, with small effects in combat and on stress; shown on the hero sheet; eased at the Cantina or Iglesia. Saved per pair by hero uid. Status: `done` (Claude Code, `betomm/kind-shannon-q7eqk0`, 2026-12-22: Met: bond effects stay inside the difficulty bands (sim, Campeón, pooled over 900 chains per cell; see the limits below).) · Depends: P9-11a
+  - Built:
+    - Two heroes may become compadres / comadres or start a pleito after a won fight (8%) or a quiet night at the fogata (25%); at most 2 bonds per hero.
+    - In a fight, while both stand: compadres +1 accuracy, +1 dodge, -5% stress; pleito -1 accuracy, +5% stress; each kind counts once. A compadre's death costs 12 stress.
+    - Camp nights, camp care, the Iglesia and the Cantina change bonds. Shown on the hero sheet, hero card, expedition info, result cards and week report; Glosario entry, hint and bond lines.
 - Done when: [ ] the validator checks triggers, classes and both sexes; [ ] no line repeats back to back; [ ] bond effects stay inside the difficulty bands (sim); [ ] owner reads the lines
 
 ### P9-12 · L→ split · After the ending

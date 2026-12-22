@@ -17,6 +17,26 @@ Newest entry first. Every agent session ends by adding an entry here (rules: [..
 
 ---
 
+## 2026-12-22 (105) — P9-11a, P9-11b, P9-11c — heroes talk; compadres and pleitos
+- **Agent / branch:** Claude Code (orchestrator + task agent) / `betomm/kind-shannon-q7eqk0`
+- **Status after session:** P9-11a done; P9-11b review; P9-11c done.
+- **P9-11a:**
+  Changed: data/barks.json, scripts/domain/barks.gd, scripts/ui/bark_layer.gd, small hooks in combat_controller.gd and expedition_screen.gd, settings.gd / settings_card.gd, validator `check_barks`, tests/test_barks.gd, test_contrast.gd, tools/screens/barks_screenshot.gd, docs 08 §2.1 and 10.
+  Verified: full suite 51 of 51 on the branch merged with betomm/kind-shannon-q7eqk0; validator 0 errors; bubbles looked at in screenshots at text sizes 1.0 and 1.3. Silent in `instant` sims.
+  Not verified: a real playthrough by a person (how often heroes talk, reading time). At text size 1.3 with the large fogata card open there is no room for the bubble, so the line shows only in the log.
+  Decided for the owner: lines are at most 60 characters; the option is on by default.
+- **P9-11b:**
+  Changed: data/barks.json, validator BARK_CLASS_MIN, docs/03.
+  Verified: validator 0 errors (length, sexes, gendered words, pool sizes); test_barks passes; full suite 51 of 51 on the merged branch.
+  Not verified: no Costa Rican reader has checked the lines, and nobody from or close to the Bribri community has checked the Chamán's. Not translated to English.
+  Decided for the owner: the voice of each class (docs/03 "Voices").
+- **P9-11c:**
+  Changed: scripts/domain/bonds.gd, status_effects.gd (`bond_mods`), scripts/state/*.gd (key `bonds`, v24, empty when missing), combat_controller.gd, expedition_screen.gd, hero_card.gd, hacienda_hub.gd, balance.json `bonds.*`, glossary, hints, validator, tests/test_bonds.gd, sim_combat.gd `--bonds`, hero_sheet_screenshot.gd, docs 01 §3.5, 02 §7, 10, 13.
+  Verified: full suite 51 of 51 on the merged branch; validator 0 errors. Campeón boss clears (band 55–70%): no bonds 64.9%, compadres pairs 68.3%, pleito pairs 61.0%; every hero with two bonds 66.8% / 61.2%. The first numbers (±2, ±10% stress) fell outside the band, so they were cut and same-kind bonds stopped stacking. Sheet, Cantina note, hero info and result card looked at in screenshots at 1.0 and 1.3.
+  Not verified: 300-chain runs are noisy (the no-bond baseline alone ran 60.0–68.0% by seed). On Aprendiz and Veterano the sim sits above the bands even without bonds, so it only shows that bonds move them little (one seed). The sim doesn't cover camp, town or the grief stress over a campaign; no campaign playtest was run. The screenshots were taken before the last number change (same layout, "+2 / -10 %" in the text).
+  Decided for the owner: all the chances and effects above; the effects are small, so bonds are mostly flavour.
+- **Next step:** Owner: read the class lines (data/barks.json), above all the Chamán bribri's, with a Bribri reader before release. Agents: watch bond effects in the final campaign soak.
+
 ## 2026-12-22 (104) — P9-70, P9-71, P9-72 — combat effects, camera, candlelight and weather
 - **Agent / branch:** Claude Code (orchestrator + task agent) / `betomm/kind-shannon-q7eqk0`
 - **Status after session:** P9-70 review; P9-71 review; P9-72 review.
