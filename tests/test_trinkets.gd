@@ -170,19 +170,21 @@ func _curse_meals(gs) -> void:
 
 
 func _curse_heals(gs) -> void:
-	print("Clavo de ataúd: heals give half")
+	print("Clavo de ataúd: heals give less")
 	_reset(gs)
 	var h: Dictionary = gs.party[0]
 	_wear(gs, h, "clavo_de_ataud")
+	var left: float = 1.0 + int(gs.get_item("clavo_de_ataud")["curse"]["heal_pct"]) / 100.0
+	_check(left > 0.0 and left < 1.0, "heals are cut to %d%%" % int(round(left * 100.0)))
 	h["hp"] = 1
 	ItemEffectsScript.apply_to_hero({"effects": {"heal": 10}}, h)
-	_check(int(h["hp"]) == 6, "a 10 PV item heals 5")
+	_check(int(h["hp"]) == 1 + int(round(10 * left)), "a 10 PV item heals less (%d)" % (int(h["hp"]) - 1))
 	h["hp"] = 1
 	CampingScript.heal_pct(h, 50)
-	_check(int(h["hp"]) == 1 + int(round(round(int(h["hp_max"]) * 0.5) * 0.5)), "a camp meal heals half (%d)" % int(h["hp"]))
+	_check(int(h["hp"]) == 1 + int(round(round(int(h["hp_max"]) * 0.5) * left)), "so does a camp meal (%d)" % int(h["hp"]))
 	h["hp"] = 1
 	gs.apply_event_outcome({"heal_party": 4})
-	_check(int(h["hp"]) == 3, "a curio's +4 heals 2")
+	_check(int(h["hp"]) == 1 + int(round(4 * left)), "and a curio's +4 (%d)" % (int(h["hp"]) - 1))
 	CampingScript.heal_pct(h, -10)
 	_check(int(h["hp"]) >= 1, "hunger is not changed by it")
 	_reset(gs)
