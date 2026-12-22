@@ -7,7 +7,6 @@ extends RefCounted
 
 const C := preload("res://scripts/ui/tooltip_card.gd")
 const EpitaphsScript := preload("res://scripts/domain/epitaphs.gd")
-const RecordsScript := preload("res://scripts/domain/records.gd")
 
 const FACE := 200.0
 ## The words scroll past this height (720 px screens, text size 1.3).
@@ -99,7 +98,7 @@ static func _fit(scroll: ScrollContainer, col: Control) -> void:
 
 ## "{fallen}" is the last one of the cuadrilla who died; "{m|f}" the word for a man or a woman.
 static func with_fallen(s: String) -> String:
-	var fallen: Array = GameState.records["fallen"]
+	var fallen: Array = GameState.records["fallen"].filter(func(g): return int(g.get("back", 0)) == 0)
 	if s.contains("{") and not fallen.is_empty():
 		s = EpitaphsScript.gendered(s, str(fallen[-1].get("sex", "m"))).replace("{fallen}", str(fallen[-1].get("name", "?")))
 	return s

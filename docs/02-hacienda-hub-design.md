@@ -372,6 +372,18 @@ Each region boss opens one more town event, with `requires: {"cleared": "<region
 
 The validator wants one such event for every region.
 
+### 12.3 Town residents (P9-41)
+
+The person who runs each building, with a portrait, a voice and a small story told over the campaign. Data `data/residents.json`; rules `scripts/domain/residents.gd` (pure, on the dictionary `GameState.residents`); state and effects `GameState.resident_*` (`scripts/state/hacienda_state.gd`); card `scripts/hacienda/resident_card.gd`; checks `tools/validate_residents.py`.
+
+- **Where:** a speech bubble with "!" over the building when its resident has something new (its name plate says so too), and a button with their portrait in the head of the building's window. It opens a card: portrait, words, one button per answer with what it does written on it. With nothing new, the same button gives a line about how the campaign goes.
+- **How often:** at most `residents.new_per_week` (2) of them have something new each week, drawn the first time the hub asks. Whoever wasn't heard goes on waiting; then come the ones silent for longest. The same one waits `residents.wait_weeks` (2) weeks, or the step's own `wait`. So an older save meets them two a week too.
+- **Steps** go in order and wait for the campaign week, region clears, story flags, or something heard or answered before (their own or another resident's). `optional` steps wait for things that may never happen (a death) and hold nobody up; a step that hangs on an answer that wasn't given is skipped. Single lines inside a step have their own `when`, so a story mentions deaths, clears and earlier answers.
+- **Answers:** closing the card without answering loses nothing. One answer is always free. Effects are favours, not income: up to 400 ₡ either way, 1 Reliquia, a consumable of up to 450 ₡, 5 stress for every hero, or a discount of up to 20% at one building for that week only (it doesn't add up with an event's or a season's discount: the better one counts).
+- **A closed building** (town event) has nobody to talk to that week.
+- **Portraits:** `portrait_<id>` in the art manifest, `assets/portraits/<id>.png`. Until one exists the card shows the building (`art_fallback`).
+- **Writing:** `voice` in the data says how each one speaks (usted or vos, length, tics) and `summary` tells the story in a line. The heir's sex is never given away. Nobody contradicts the Diario (doc 05 §5): what a resident knows about the abuelo is what they saw.
+
 ## 13) Archivo Familiar (P9)
 
 One dialog holds the hacienda's books, so the hub needs only one more button: *Archivo* in the banner, or F2. Each book is a tab (`scripts/ui/archive_card.gd` `TABS`, digits switch them) with a list on the left and the picked row on the right; the arrows walk the list and show each row. What is remembered is one plain dictionary, `GameState.records`, with its rules in `scripts/domain/records.gd`.
