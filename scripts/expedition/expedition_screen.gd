@@ -175,7 +175,7 @@ func _ready() -> void:
 	_show_page(false)
 	_view_hero(_first_living_hero())
 	_start_light_min = int(LightSystemScript.tier(mini(int(GameState.mission_region_data.get("initial_light", GameState.light_max())), GameState.light_max())).get("min", 0))
-	if not GameState.run_point.is_empty():
+	if GameState.run_resumed:
 		_log_line(tr("La cuadrilla sigue donde quedó: %s (%s).") % [GameState.mission_region_data.get("name", tr("la oscuridad")),
 			GameState.mission_difficulty.get("name", "")], "dddddd")
 		_run.resume.call_deferred()

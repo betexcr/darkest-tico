@@ -35,6 +35,8 @@ const RUN_POINTS := ["enter", "entered", "idle", "result", "fight", "battle", "c
 
 ## Where the expedition screen is: {at: one of RUN_POINTS, …what that place needs}.
 var run_point: Dictionary = {}
+## This expedition was loaded from a save (the screen goes back to `run_point`), not just started.
+var run_resumed: bool = false
 ## True from the first round of a fight to its end: the save on disk is the fight's start, and nothing
 ## writes over it (SaveService.save_game).
 var saves_held: bool = false
@@ -46,7 +48,8 @@ var run_lost: bool = false
 
 func _start_with(region_path: String, offer: Dictionary) -> bool:
 	Dice.start(randi())
-	run_point = {}
+	run_point = {"at": "enter"}
+	run_resumed = false
 	saves_held = false
 	var ok: bool = super._start_with(region_path, offer)
 	if not ok:
@@ -158,6 +161,7 @@ func _load_run(raw: Variant) -> bool:
 	run_point = state["point"]
 	Dice.restore(state["dice"])
 	mission_active = true
+	run_resumed = true
 	_arm_stress_rules()
 	return true
 

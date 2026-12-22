@@ -257,7 +257,9 @@ func _run() -> void:
 	gs.send_to_activity(r1, "cantina", str(acts[0]["id"]))
 	gs.send_to_activity(r2, "cantina", str(acts[1]["id"]))
 	_check(gs.hero_busy(r1) and gs.hero_busy(r2), "both booked")
+	Bal.override("bonds.cantina_chance", 0.0)  # or they may come back compadres
 	gs.end_of_expedition_week(false)
+	Bal.reset()
 	_check(gs.bond_between(r1, r2) == "" and str(gs.last_week_report).contains("hicieron las paces"), "the week's report says they made peace")
 	hub.queue_free()
 	await process_frame
