@@ -244,4 +244,4 @@ Two data-only levers for the post-launch cadence (doc 06 §5). Both are in place
     | Cogida de café | Chonete + *Canasto de coger café* | +3 PV, +3% Protección | front line |
     | Turno de la noche | Silbato de guachimán + *Llavero de guachimán* | +4% Protección, +5% Resist. estrés, +10% Resist. Atarantado | tank |
 
-    The five pieces in italics are new (450–550 ₡). The sets measured within a point or two of two good ordinary trinkets on the same hero, so buying the second piece is a choice, not an upgrade everyone needs.
+    The five pieces in italics are new (450–550 ₡). Next to the better of two ordinary pairs on the same hero, a set measured from 5 points worse to 4 better (1 worse on average), so buying the second piece is a choice, not an upgrade everyone needs.

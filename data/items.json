@@ -2639,7 +2639,7 @@
       "slot": "accessory",
       "cursed": true,
       "curse": {
-        "marked_turns": 3
+        "marked_turns": 2
       },
       "effects": {},
       "bonus": {

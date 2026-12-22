@@ -253,7 +253,7 @@ Each branch has 3 activities with independent slots and upgrade levels.
   | *As del tahúr* | +4 Crítico, +2 Precisión | the party can't retreat from a fight while the wearer lives |
   | *Linterna tragaluz* | +3 Esquiva, +2 Crítico | each fight starts with Luz −6 |
   | *Pagaré del prestamista* | +6% Protección, +4 PV | each fight costs 60 ₡ |
-  | *Trapo de torear* | +10% Protección, +6 PV | starts every fight Fichado for 3 turns |
+  | *Trapo de torear* | +10% Protección, +6 PV | starts every fight Fichado for 2 turns |
   | *Rencor embotellado* | +3 Daño, +2 Crítico | in a fight, only attack skills |
   | *Muñeca de la Llorona* | +25% Resist. estrés, +2 Esquiva | at the start of each fight, the others gain 3 stress |
   | *Clavo de ataúd* | +9 PV, +3% Protección | heals on an expedition give 35% less (skills, items, camp, curios) |
