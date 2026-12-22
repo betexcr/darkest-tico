@@ -34,7 +34,13 @@ func _on_continue(slot: int) -> void:
 		await open_title()
 		return
 	SaveService.save_game()
-	await _open_hub()
+	# P9-13: back to the expedition, or to the victory screen of the one just finished.
+	if GameState.mission_active:
+		await _open_expedition()
+	elif not GameState.last_expedition_summary.is_empty():
+		await _open_victory()
+	else:
+		await _open_hub()
 
 
 func _on_new_campaign(slot: int) -> void:
@@ -81,21 +87,40 @@ func _on_start_expedition() -> void:
 	if not GameState.start_mission():
 		push_error("Main: no se pudo iniciar la misión (JSON región).")
 		return
+	await _open_expedition()
+
+
+func _open_expedition() -> void:
 	await _clear()
+	SaveService.campaign_started = true
 	var screen := ExpeditionScreenScene.instantiate() as Control
 	screen.expedition_finished.connect(_on_expedition_finished, CONNECT_ONE_SHOT)
+	screen.title_requested.connect(_leave_expedition, CONNECT_ONE_SHOT)
 	add_child(screen)
+
+
+## P9-13: to the title with the expedition saved where it is. The campaign in memory goes back to what
+## is on disk: in the middle of a fight that is the fight's start.
+func _leave_expedition() -> void:
+	await _clear()
+	if SaveService.active_slot > 0:
+		SaveService.open_slot(SaveService.active_slot)
+	await open_title()
 
 
 func _on_expedition_finished(reason: String) -> void:
 	# Completed expeditions show the victory screen (loot + Resolve XP) before the hub.
 	if reason == "objective" and not GameState.last_expedition_summary.is_empty():
-		await _clear()
-		var victory := VictoryScreenScript.new()
-		victory.continue_pressed.connect(_back_to_hub, CONNECT_ONE_SHOT)
-		add_child(victory)
+		await _open_victory()
 		return
 	await _back_to_hub()
+
+
+func _open_victory() -> void:
+	await _clear()
+	var victory := VictoryScreenScript.new()
+	victory.continue_pressed.connect(_back_to_hub, CONNECT_ONE_SHOT)
+	add_child(victory)
 
 
 func _back_to_hub() -> void:

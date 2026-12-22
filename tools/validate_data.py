@@ -1351,6 +1351,7 @@ def main() -> int:
 
     check_balance(errors)
     check_domain_magic_numbers(errors)
+    check_dice(errors)
     check_sfx(errors)
     check_region_list(errors)
     check_story(errors)
@@ -2762,6 +2763,24 @@ def check_domain_magic_numbers(errors: list) -> None:
             for g in get_re.finditer(line):
                 if g.group(1) not in ("0", "1", "0.0", "1.0", "-1"):
                     errors.append(f"{gd.relative_to(ROOT)}:{n}: numeric fallback {g.group(0)} duplicates data (use Balance.req or mark '# structural')")
+
+
+# P9-13: everything that rolls during an expedition uses its own dice (scripts/domain/dice.gd), or a fight
+# would not start over the same after loading. "# look only" excuses a roll that decides nothing.
+DICE_FILES = ["scripts/combat/combat_controller.gd", "scripts/state/expedition_state.gd", "scripts/state/mission_state.gd",
+              "scripts/expedition/expedition_screen.gd", "scripts/expedition/mission_flow.gd", "scripts/expedition/run_keeper.gd"]
+
+
+def check_dice(errors: list) -> None:
+    roll = re.compile(r"(?<![.\w])(randi|randf|randi_range|randf_range|randfn|randomize)\(|\.(shuffle|pick_random)\(")
+    files = [f for f in sorted((ROOT / "scripts" / "domain").glob("*.gd")) if f.name != "dice.gd"] + [ROOT / f for f in DICE_FILES]
+    for gd in files:
+        for n, line in enumerate(gd.read_text(encoding="utf-8").splitlines(), 1):
+            code = line.replace("Dice.shuffle(", "")
+            if line.lstrip().startswith("#") or "# look only" in line:
+                continue
+            if roll.search(code):
+                errors.append(f"{gd.relative_to(ROOT)}:{n}: roll through Dice (Dice.randi(), Dice.shuffle(list)…; scripts/domain/dice.gd)")
 
 
 if __name__ == "__main__":

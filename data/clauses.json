@@ -9,18 +9,18 @@
       "effects": { "light_decay_pct": 25 }
     },
     {
-      "id": "viatico_recortado",
-      "name": "Viático recortado",
-      "desc": "El gallo pinto ahora es porción ejecutiva: se ve bonito y no llena.",
-      "level": 1,
-      "effects": { "hunger_moves": 1 }
-    },
-    {
       "id": "cuartos_clausurados",
       "name": "Cuartos clausurados",
       "desc": "Un inspector selló medio dormitorio por falta de un papel que ya no se emite.",
       "level": 1,
       "effects": { "beds": 6 }
+    },
+    {
+      "id": "viatico_recortado",
+      "name": "Viático recortado",
+      "desc": "El gallo pinto ahora es porción ejecutiva: se ve bonito y no llena.",
+      "level": 2,
+      "effects": { "hunger_moves": 1 }
     },
     {
       "id": "precio_de_turista",
@@ -34,7 +34,7 @@
       "name": "Doble diezmo",
       "desc": "Se llama diezmo, pero son dos: uno para el Portón y otro por el trámite.",
       "level": 2,
-      "effects": { "pay_pct": 20 }
+      "effects": { "pay_pct": 15 }
     },
     {
       "id": "reliquias_en_custodia",
@@ -48,7 +48,7 @@
       "name": "Notificación nocturna",
       "desc": "Los avisos del caso llegan a las tres de la mañana, a golpes en la puerta. Cuando abren no hay nadie.",
       "level": 2,
-      "effects": { "stress_pct": 20 }
+      "effects": { "stress_pct": 15 }
     },
     {
       "id": "vigencia_prolongada",
@@ -69,7 +69,7 @@
       "name": "Sin apelación",
       "desc": "La muerte deja de recibir recursos, permisos y «cinco minuticos más».",
       "level": 3,
-      "effects": { "death_pct": 10 }
+      "effects": { "death_pct": 15 }
     }
   ]
 }

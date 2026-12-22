@@ -71,7 +71,10 @@ static func lines(info: Dictionary) -> Array:
 			return [I18n.t("El archivo y su respaldo están dañados: no se puede abrir.")]
 		"newer":
 			return [I18n.t("Está a salvo, pero esta versión del juego no la puede abrir."), last_played(info)]
-	var out: Array = [summary(info), last_played(info)]
+	var out: Array = [summary(info)]
+	if expedition(info) != "":
+		out.append(expedition(info))
+	out.append(last_played(info))
 	if bool(info.get("from_backup", false)):
 		out.append(I18n.t("El archivo principal está dañado: se abre su respaldo."))
 	return out
@@ -81,6 +84,13 @@ static func lines(info: Dictionary) -> Array:
 static func summary(info: Dictionary) -> String:
 	return I18n.t("Semana %d · %d ₡ · %d de %d regiones limpiadas") % [info.get("week", 1), info.get("colones", 0),
 		info.get("regions_cleared", 0), info.get("regions_total", 0)]
+
+
+## "En expedición: Bosque de los Espantos", or "" in the hacienda (P9-13).
+static func expedition(info: Dictionary) -> String:
+	if str(info.get("expedition", "")) == "":
+		return ""
+	return I18n.t("En expedición: %s") % GameState.expedition_place(info)
 
 
 static func last_played(info: Dictionary) -> String:

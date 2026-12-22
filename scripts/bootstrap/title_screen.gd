@@ -88,7 +88,7 @@ func _ready() -> void:
 func show_start_card() -> Window:
 	if BugReport.crash_detected:
 		BugReport.crash_detected = false
-		return ReportCardScript.crash_prompt(self)
+		return ReportCardScript.crash_prompt(self, _infos[_last - 1] if _last > 0 else {})
 	var newest: int = SaveService.last_slot(_infos, true)
 	if newest > 0 and _infos[newest - 1]["state"] == "newer" and not _newer_told:
 		_newer_told = true
@@ -230,7 +230,7 @@ func _menu_button(id: String) -> Button:
 	match id:
 		"continue":
 			b.text = tr("Continuar")
-			b.tooltip_text = tr("Continuar la partida %d\n%s") % [_last, SlotCardScript.summary(_infos[_last - 1])]
+			b.tooltip_text = tr("Continuar la partida %d\n%s") % [_last, "\n".join([SlotCardScript.summary(_infos[_last - 1]), SlotCardScript.expedition(_infos[_last - 1])]).strip_edges()]
 			b.pressed.connect(func(): continue_requested.emit(_last))
 		"new":
 			b.text = tr("Nueva campaña")
@@ -299,7 +299,7 @@ func confirm_delete(slot: int) -> ConfirmationDialog:
 	var text: String = tr("No se puede abrir, pero los archivos dañados se guardan aparte en la carpeta del juego, por si se pueden rescatar.")
 	match str(info["state"]):
 		"ok":
-			col.add_child(CardScript.label(SlotCardScript.summary(info), 15, CardScript.GOLD, true, 420.0))
+			col.add_child(CardScript.label("\n".join([SlotCardScript.summary(info), SlotCardScript.expedition(info)]).strip_edges(), 15, CardScript.GOLD, true, 420.0))
 			text = tr("Se borran la campaña y su respaldo. No se puede deshacer. Las otras partidas no se tocan.")
 		"newer":
 			text = tr("Deja libre este espacio. La partida se guarda aparte (save_%d.newer-v%d.json), por si instala la versión más nueva.") % [slot, info.get("version", 0)]

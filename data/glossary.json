@@ -319,7 +319,14 @@
       "category": "expedicion",
       "title": "Abandonar la expedición",
       "text": "Desde el mapa, la cuadrilla puede volverse a la hacienda cuando quiera. Se lleva la plata y los objetos que encontró, pero no la paga del encargo ni la experiencia de resolución.",
-      "see": ["retirada", "resolucion"]
+      "see": ["retirada", "resolucion", "guardar_expedicion"]
+    },
+    {
+      "id": "guardar_expedicion",
+      "category": "expedicion",
+      "title": "Dejarla para después",
+      "text": "La expedición se guarda sola en cada cuarto y con cada resultado. Pueden volver al título desde el Menú o cerrar el juego donde sea: con Continuar, la cuadrilla sigue ahí mismo, con lo que traía y lo que ya le pasó. Una pelea a medias vuelve a empezar desde la primera ronda, con la misma suerte.",
+      "see": ["abandonar", "retirada"]
     },
     {
       "id": "dificultad",

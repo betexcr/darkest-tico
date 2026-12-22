@@ -65,6 +65,7 @@ func _run() -> void:
 	_floors()
 	_money()
 	await _screen()
+	await _quitting()
 	print("\n%s" % ("ALL PASSED" if _fail == 0 else "%d FAILED" % _fail))
 	print("%d failure(s)" % _fail)
 	quit(1 if _fail > 0 else 0)
@@ -293,3 +294,136 @@ func _screen() -> void:
 	victory.queue_free()
 	st.set_value("text_scale", 1.0)
 	await ui.settle()
+
+
+# --- Closing the game down there (P9-13, doc 13 §2.2) ---------------------------------------
+
+const DIR := "user://test_descent"
+var svc
+var ui
+var ex
+
+
+func _bytes() -> PackedByteArray:
+	return var_to_bytes([gs.RUN_VARS.map(func(v): return gs.get(v)), gs.party, Dice.save(), gs.run_point, gs.colones, gs.reliquias])
+
+
+## The game closes and opens again: only the file is left.
+func _reopen() -> bool:
+	gs.clear_campaign()
+	return svc.open_slot(1) and gs.mission_active
+
+
+func _open() -> void:
+	ex = load("res://scenes/expedition/expedition_screen.tscn").instantiate()
+	ex.results_modal = true
+	root.add_child(ex)
+	await ui.settle(3)
+
+
+func _sight() -> Array:
+	var panel: Array = [ex._event_title.text, ex._event_text.text] + ex._event_actions.get_children().filter(func(b): return not b.is_queued_for_deletion()).map(func(b): return b.text) if ex._event_panel.visible else []
+	return [ex._room_label.text, ex._mode, ex._light_label.text, panel, _card(), gs.mission_tracker(), gs.run_point]
+
+
+func _card() -> String:
+	var d = ex._result_dialog
+	return str(d.title) if d != null and is_instance_valid(d) and d.visible else ""
+
+
+## Closes the screen and the game where they are; "" when everything is the same after opening them again.
+func _close_and_compare() -> String:
+	var seen: String = var_to_str(_sight())
+	var was: PackedByteArray = _bytes()
+	if ex._result_dialog != null and is_instance_valid(ex._result_dialog):
+		ex._result_dialog.set_block_signals(true)
+		ex._result_dialog.hide()
+	ex.queue_free()
+	await process_frame
+	if not _reopen():
+		return "not resumed"
+	if _bytes() != was:
+		return "the run changed"
+	await _open()
+	var now: String = var_to_str(_sight())
+	return "" if now == seen else "%s\n   -> %s" % [seen, now]
+
+
+func _quitting() -> void:
+	print("Closing the game down there")
+	svc = root.get_node("SaveService")
+	ui = load("res://tests/screens_lib.gd").new(self)
+	DirAccess.make_dir_recursive_absolute(DIR)
+	svc.base_dir = DIR
+	svc.enabled = true
+	svc.start()
+	for i in 3:
+		svc.delete_slot(i + 1)
+	svc.start_slot(1)
+	_won()
+	gs.clauses = ["sin_apelacion", "notificacion_nocturna"]
+	gs.select_mission("pozo")
+	gs.start_mission()
+	var bad: String = ""
+	for n in range(1, 13):
+		for landing in 2:
+			var was: PackedByteArray = _bytes()
+			svc.save_game()
+			if bad == "" and (not _reopen() or _bytes() != was or gs.descent_floor() != n or gs.on_landing() != (landing == 1)):
+				bad = "floor %d, landing %d" % [n, landing]
+			if landing == 0:
+				_reach_stairs()
+				gs.finish_floor()
+		gs.descend()
+	_check(bad == "", "twelve floors, saved at each entrance and each landing, come back byte for byte %s" % bad)
+	_check(gs.CombatResolverScript.death_penalty == 15 and gs.StressSystemScript.season_mult > 1.0, "with the clauses in force")
+	gs.end_mission_abandon()
+	_heal()
+	gs.select_mission("pozo")
+	gs.start_mission()
+	await _open()
+	for n in range(1, 6):
+		var why: Array = [await _close_and_compare()]
+		_reach_stairs()
+		if n < 5:
+			ex._enter_room()
+		else:
+			ex._show_room()  # as when the guardian has just fallen
+			ex._mission.descent.open_landing("La Segua")
+		await ui.settle(3)
+		var bank: Dictionary = gs.mission["bank"].duplicate()
+		why.append(await _close_and_compare())
+		var paid_once: bool = gs.mission["bank"] == bank and gs.on_landing()
+		if n % 2 == 0:
+			ex._mission.descent._stay()
+			await ui.settle(3)
+			why.append(await _close_and_compare())
+		var food: int = gs.item_count("gallo_pinto")
+		ex._mission.descent.go_down()
+		await ui.settle(3)
+		var card: String = _card()
+		why.append(await _close_and_compare())
+		_check(why.all(func(w): return w == "") and paid_once and card == "Piso %d" % (n + 1) and gs.descent_floor() == n + 1 and gs.item_count("gallo_pinto") == food + int(DescentScript.supplies()["gallo_pinto"]),
+			"floor %d: closed on the map, the landing%s and the next floor's card, all as it was %s" % [n, ", after staying" if n % 2 == 0 else "", "".join(why)])
+		ex._result_dialog.hide()
+		await ui.settle(3)
+		_check(gs.run_point["at"] in ["idle", "entered"], "…and then the way in goes on (%s)" % gs.run_point["at"])
+	ex.queue_free()
+	await ui.settle(3)
+	# Otra vuelta from the title, with that descent still open in slot 1.
+	var main = load("res://scenes/bootstrap/main.tscn").instantiate()
+	root.add_child(main)
+	await ui.settle(3)
+	await main._on_another_round(2, ["doble_diezmo"])
+	var file: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(svc.slot_path(2)))
+	_check(svc.active_slot == 2 and not gs.mission_active and gs.mission.is_empty() and gs.run_point.is_empty() and not gs.run_resumed and not file.has("run") and not file.has("run_over"),
+		"an Otra vuelta starts in the hacienda, with no expedition left over")
+	main.queue_free()
+	await ui.settle(3)
+	_check(svc.open_slot(1) and gs.in_descent() and gs.descent_floor() == 6, "and the descent of the other slot is still on floor 6")
+	_check(gs.expedition_place(svc.slot_info(1)) == "El Pozo sin Fondo", "and the slot's card says where they are")
+	gs.end_mission_abandon()
+	svc.enabled = false
+	for f in DirAccess.get_files_at(DIR):
+		DirAccess.remove_absolute(DIR.path_join(f))
+	DirAccess.remove_absolute(DIR)

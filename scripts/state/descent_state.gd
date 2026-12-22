@@ -1,6 +1,6 @@
 extends "res://scripts/state/mission_state.gd"
 
-## GameState, layer 5 of 7 (P9-12b, doc 05 §6): the descent, El Pozo sin Fondo. A mission made of floors: each
+## GameState, layer 5 of 8 (P9-12b, doc 05 §6): the descent, El Pozo sin Fondo. A mission made of floors: each
 ## one is a small map of its own (`_lay_out_map`), harder than the last. What finished floors are worth waits in
 ## `mission.bank` until the party leaves by the stairs; a fall or giving up loses it. All of it is in `mission`,
 ## plain data: {floor, route: [region ids], bank: {colones, xp, reliquias}, landed (the stairs of this floor are
@@ -42,6 +42,11 @@ func _is_descent(offer: Dictionary) -> bool:
 ## The hub has the descent picked for the next expedition.
 func descent_picked() -> bool:
 	return _is_descent(selected_offer())
+
+
+## Where the expedition of a slot's summary (SaveService.summary_of) is: its region, or the descent's name.
+func expedition_place(info: Dictionary) -> String:
+	return str(MissionsScript.type_of(DescentScript.TYPE)["name"]) if str(info.get("mission", "")) == DescentScript.TYPE else region_name(str(info["expedition"]))
 
 
 ## The deepest floor anybody finished: {floor, week, condena, heroes}, {} if nobody has.
@@ -113,7 +118,7 @@ func _floor_region(r: Dictionary) -> Dictionary:
 	var n: int = descent_floor()
 	var others: Array = mission_regions().filter(func(id): return str(id) != str(r.get("region_id", "")))
 	var rng := RandomNumberGenerator.new()
-	rng.seed = randi()
+	rng.seed = Dice.randi()
 	r["generator"] = DescentScript.generator(r["generator"], others.map(_region_generator), _region_generator(StoryScript.finale_region()), n, rng)
 	r["firewood"] = 1 if DescentScript.has_camp(n) else 0
 	r["objective_reward_colones"] = 0

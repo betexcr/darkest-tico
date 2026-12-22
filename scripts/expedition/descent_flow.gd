@@ -19,6 +19,7 @@ func open_landing(guardian: String = "") -> void:
 		screen._log_line(l, "66aa66")
 	if not lines.is_empty():
 		Sfx.play("loot")
+	screen._run.mark("landing", {"guardian": guardian})
 	var n: int = GameState.descent_floor()
 	var next: PackedStringArray = PackedStringArray()
 	if GameState.DescentScript.has_camp(n + 1):
@@ -39,6 +40,7 @@ func open_landing(guardian: String = "") -> void:
 
 
 func _stay() -> void:
+	screen._run.mark("idle")
 	screen._close_event()
 	screen._leave_fight()
 	screen._narrate(screen.tr("La escalera no se va a ningún lado."))
@@ -56,9 +58,10 @@ func go_down() -> void:
 	screen.log_region_dangers()
 	for l in lines:
 		screen._log_line(l, "e8d7a8")
-	screen._enter_room()
-	screen._show_result(screen.tr("Piso %d") % GameState.descent_floor(),
-		screen.tr("La escalera da a un lugar conocido: %s. O a uno que se le parece demasiado.") % GameState.mission_region_data.get("name", ""), lines)
+	# The floor is on the map while its card is read; the way in starts after it.
+	screen._show_room()
+	screen._run.show_result(screen.tr("Piso %d") % GameState.descent_floor(),
+		screen.tr("La escalera da a un lugar conocido: %s. O a uno que se le parece demasiado.") % GameState.mission_region_data.get("name", ""), lines, "floor")
 
 
 ## On the landing, the action bar offers both ways out of the floor instead of giving up. True if it did.

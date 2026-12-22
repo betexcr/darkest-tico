@@ -18,20 +18,20 @@ msgid ""
 "Por ejemplo: %s."
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:1106
+#: scripts/hacienda/hacienda_hub.gd:1109
 msgid ""
 "\n"
 "(básico, siempre va)"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:1654
+#: scripts/hacienda/hacienda_hub.gd:1657
 #, c-format
 msgid ""
 "\n"
 "Precio ×%s por la Resolución %d: los héroes curtidos pagan más."
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:1641
+#: scripts/hacienda/hacienda_hub.gd:1644
 #, c-format
 msgid ""
 "\n"
@@ -55,12 +55,12 @@ msgstr ""
 msgid "  %s %+d PV."
 msgstr ""
 
-#: scripts/combat/combat_controller.gd:954
+#: scripts/combat/combat_controller.gd:957
 #, c-format
 msgid "  %s %s a la posición %d."
 msgstr ""
 
-#: scripts/state/hacienda_state.gd:1098
+#: scripts/state/hacienda_state.gd:1105
 #, c-format
 msgid "  %s %s: %s por %d peleas."
 msgstr ""
@@ -70,72 +70,72 @@ msgstr ""
 msgid "  %s (paranoia) no se deja ayudar."
 msgstr ""
 
-#: scripts/combat/combat_controller.gd:701 scripts/combat/combat_controller.gd:874
+#: scripts/combat/combat_controller.gd:704 scripts/combat/combat_controller.gd:877
 #, c-format
 msgid "  %s +%d PV"
 msgstr ""
 
-#: scripts/combat/combat_controller.gd:1747
+#: scripts/combat/combat_controller.gd:1750
 #, c-format
 msgid "  %s aguanta el empujón y no se mueve."
 msgstr ""
 
-#: scripts/combat/combat_controller.gd:713
+#: scripts/combat/combat_controller.gd:716
 #, c-format
 msgid "  %s cuida a %s (recibe sus golpes)."
 msgstr ""
 
-#: scripts/combat/combat_controller.gd:1126
+#: scripts/combat/combat_controller.gd:1129
 #, c-format
 msgid "  %s es inmune a %s."
 msgstr ""
 
-#: scripts/combat/combat_controller.gd:1292
+#: scripts/combat/combat_controller.gd:1295
 #, c-format
 msgid "  %s esquiva."
 msgstr ""
 
-#: scripts/combat/combat_controller.gd:717 scripts/combat/combat_controller.gd:934
+#: scripts/combat/combat_controller.gd:720 scripts/combat/combat_controller.gd:937
 #, c-format
 msgid "  %s estrés -%d"
 msgstr ""
 
-#: scripts/combat/combat_controller.gd:949 scripts/combat/combat_controller.gd:1743
+#: scripts/combat/combat_controller.gd:952 scripts/combat/combat_controller.gd:1746
 #, c-format
 msgid "  %s está amarrado: no se mueve."
 msgstr ""
 
-#: scripts/combat/combat_controller.gd:1444
+#: scripts/combat/combat_controller.gd:1447
 #, c-format
 msgid "  %s está embargado: no se cura."
 msgstr ""
 
-#: scripts/combat/combat_controller.gd:733
+#: scripts/combat/combat_controller.gd:736
 #, c-format
 msgid "  %s no lleva accesorios que pulir."
 msgstr ""
 
-#: scripts/combat/combat_controller.gd:1755
+#: scripts/combat/combat_controller.gd:1758
 #, c-format
 msgid "  %s pasa a la posición %d (%s)."
 msgstr ""
 
-#: scripts/combat/combat_controller.gd:1042
+#: scripts/combat/combat_controller.gd:1045
 #, c-format
 msgid "  %s pierde %d%% de protección."
 msgstr ""
 
-#: scripts/combat/combat_controller.gd:1218
+#: scripts/combat/combat_controller.gd:1221
 #, c-format
 msgid "  %s pierde el hilo: no hay %s."
 msgstr ""
 
-#: scripts/combat/combat_controller.gd:728
+#: scripts/combat/combat_controller.gd:731
 #, c-format
 msgid "  %s queda en guardia"
 msgstr ""
 
-#: scripts/combat/combat_controller.gd:725
+#: scripts/combat/combat_controller.gd:728
 #, c-format
 msgid "  %s queda limpio: %s"
 msgstr ""
@@ -145,37 +145,37 @@ msgstr ""
 msgid "  %s queda limpio: %s."
 msgstr ""
 
-#: scripts/combat/combat_controller.gd:1322
+#: scripts/combat/combat_controller.gd:1325
 #, c-format
 msgid "  %s recibe %d."
 msgstr ""
 
-#: scripts/combat/combat_controller.gd:1130
+#: scripts/combat/combat_controller.gd:1133
 #, c-format
 msgid "  %s resiste %s."
 msgstr ""
 
-#: scripts/combat/combat_controller.gd:476
+#: scripts/combat/combat_controller.gd:478
 #, c-format
 msgid "  %s se cubre y no le pasa nada."
 msgstr ""
 
-#: scripts/combat/combat_controller.gd:1040
+#: scripts/combat/combat_controller.gd:1043
 #, c-format
 msgid "  %s se endurece: +%d%% protección."
 msgstr ""
 
-#: scripts/combat/combat_controller.gd:930
+#: scripts/combat/combat_controller.gd:933
 #, c-format
 msgid "  %s se repone: +%d PV"
 msgstr ""
 
-#: scripts/combat/combat_controller.gd:773
+#: scripts/combat/combat_controller.gd:776
 #, c-format
 msgid "  %s viene en movimiento: %s."
 msgstr ""
 
-#: scripts/combat/combat_controller.gd:721
+#: scripts/combat/combat_controller.gd:724
 #, c-format
 msgid "  %s ya no está %s"
 msgstr ""
@@ -190,57 +190,57 @@ msgstr ""
 msgid "  %s: %s por %d peleas."
 msgstr ""
 
-#: scripts/combat/combat_controller.gd:497
+#: scripts/combat/combat_controller.gd:499
 #, c-format
 msgid "  %s: -%d PV"
 msgstr ""
 
-#: scripts/combat/combat_controller.gd:736
+#: scripts/combat/combat_controller.gd:739
 #, c-format
 msgid "  %s: accesorios pulidos (%s)"
 msgstr ""
 
-#: scripts/combat/combat_controller.gd:349 scripts/combat/combat_controller.gd:461 scripts/combat/combat_controller.gd:1340
+#: scripts/combat/combat_controller.gd:351 scripts/combat/combat_controller.gd:463 scripts/combat/combat_controller.gd:1343
 #, c-format
 msgid "  %s: estrés +%d"
 msgstr ""
 
-#: scripts/combat/combat_controller.gd:782
+#: scripts/combat/combat_controller.gd:785
 #, c-format
 msgid "  %s: estrés +%d (costo)"
 msgstr ""
 
-#: scripts/combat/combat_controller.gd:1080
+#: scripts/combat/combat_controller.gd:1083
 #, c-format
 msgid "  Aparece %s."
 msgstr ""
 
-#: scripts/combat/combat_controller.gd:1484
+#: scripts/combat/combat_controller.gd:1487
 #, c-format
 msgid "  El crítico anima a la cuadrilla: estrés -%d a todos."
 msgstr ""
 
-#: scripts/combat/combat_controller.gd:1330
+#: scripts/combat/combat_controller.gd:1333
 #, c-format
 msgid "  Las alas apagan un poco la luz (%d)."
 msgstr ""
 
-#: scripts/combat/combat_controller.gd:1059
+#: scripts/combat/combat_controller.gd:1062
 #, c-format
 msgid "  Llega %s."
 msgstr ""
 
-#: scripts/combat/combat_controller.gd:1128
+#: scripts/combat/combat_controller.gd:1131
 #, c-format
 msgid "  ¡%s es débil a %s!"
 msgstr ""
 
-#: scripts/combat/combat_controller.gd:1315
+#: scripts/combat/combat_controller.gd:1318
 #, c-format
 msgid "  ¡CRÍTICO de %s!"
 msgstr ""
 
-#: scripts/combat/combat_controller.gd:844
+#: scripts/combat/combat_controller.gd:847
 #, c-format
 msgid "  ¡Era un reflejo! %s se asusta."
 msgstr ""
@@ -257,7 +257,7 @@ msgid_plural " (%d golpes)"
 msgstr[0] ""
 msgstr[1] ""
 
-#: scripts/hacienda/hacienda_hub.gd:2347
+#: scripts/hacienda/hacienda_hub.gd:2350
 #, c-format
 msgid " (%d nuevo)"
 msgid_plural " (%d nuevos)"
@@ -269,7 +269,7 @@ msgstr[1] ""
 msgid " (%d PV por turno)"
 msgstr ""
 
-#: scripts/autoload/game_state.gd:309
+#: scripts/autoload/game_state.gd:310
 #, c-format
 msgid " (%d turno)"
 msgid_plural " (%d turnos)"
@@ -286,7 +286,7 @@ msgstr ""
 msgid " (+%d PV por turno)"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:2120
+#: scripts/hacienda/hacienda_hub.gd:2123
 #, c-format
 msgid " (cuenta cuando lleve %s)"
 msgstr ""
@@ -295,12 +295,12 @@ msgstr ""
 msgid " (despejado)"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:615
+#: scripts/hacienda/hacienda_hub.gd:618
 #, c-format
 msgid " (en vez de %s)"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:1639
+#: scripts/hacienda/hacienda_hub.gd:1642
 msgid " (fijado)"
 msgstr ""
 
@@ -309,12 +309,12 @@ msgstr ""
 msgid " (gasta %s)"
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:973
+#: scripts/expedition/expedition_screen.gd:998
 #, c-format
 msgid " (ideal %s)"
 msgstr ""
 
-#: scripts/combat/combat_controller.gd:1284
+#: scripts/combat/combat_controller.gd:1287
 msgid " (mágico)"
 msgstr ""
 
@@ -327,58 +327,58 @@ msgstr ""
 msgid " (ya está en el mapa)"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:741 scripts/hacienda/hacienda_hub.gd:2131
+#: scripts/hacienda/hacienda_hub.gd:744 scripts/hacienda/hacienda_hub.gd:2134
 #, c-format
 msgid " + %d Frag."
 msgstr ""
 
-#: scripts/autoload/game_state.gd:283
+#: scripts/autoload/game_state.gd:284
 #, c-format
 msgid " a %s"
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:1600
+#: scripts/expedition/expedition_screen.gd:1653
 msgid " Alguien hace guardia: no habrá emboscada."
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:2108
+#: scripts/expedition/expedition_screen.gd:2164
 msgid " Amanece."
 msgstr ""
 
-#: scripts/autoload/game_state.gd:290 scripts/expedition/expedition_screen.gd:795
+#: scripts/autoload/game_state.gd:291 scripts/expedition/expedition_screen.gd:818
 #, c-format
 msgid " de %s"
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:1935
+#: scripts/expedition/expedition_screen.gd:1990
 msgid " De una emboscada no hay retirada."
 msgstr ""
 
-#: scripts/state/hacienda_state.gd:758
+#: scripts/state/hacienda_state.gd:765
 #, c-format
 msgid " Descansen en paz: %s."
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:1925
+#: scripts/expedition/expedition_screen.gd:1980
 #, c-format
 msgid " Desde la posición %d, %s."
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:1934
+#: scripts/expedition/expedition_screen.gd:1989
 #, c-format
 msgid " La maldición de %s no los deja salir."
 msgstr ""
 
-#: scripts/state/hacienda_state.gd:927
+#: scripts/state/hacienda_state.gd:934
 #, c-format
 msgid " Llega a la Terminal de Buses: %s."
 msgstr ""
 
-#: scripts/state/hacienda_state.gd:759
+#: scripts/state/hacienda_state.gd:766
 msgid " Llegaron candidatos nuevos a la terminal, la Feria Nocturna trae otros accesorios y el taller otras armas y armaduras."
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:2422
+#: scripts/hacienda/hacienda_hub.gd:2425
 msgid " o "
 msgstr ""
 
@@ -386,12 +386,12 @@ msgstr ""
 msgid " o de "
 msgstr ""
 
-#: scripts/state/hacienda_state.gd:1069
+#: scripts/state/hacienda_state.gd:1076
 #, c-format
 msgid " Se le quitó el %s."
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:731
+#: scripts/hacienda/hacienda_hub.gd:734
 #, c-format
 msgid " Siguiente: %s."
 msgstr ""
@@ -404,42 +404,42 @@ msgstr ""
 msgid " y "
 msgstr ""
 
-#: scripts/autoload/game_state.gd:327
+#: scripts/autoload/game_state.gd:328
 #, c-format
 msgid " · %d uso(s) por héroe en cada lugar"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:1602
+#: scripts/hacienda/hacienda_hub.gd:1605
 #, c-format
 msgid " · En %s (%s)"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:1600
+#: scripts/hacienda/hacienda_hub.gd:1603
 msgid " · En la Clínica esta semana"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:779
+#: scripts/hacienda/hacienda_hub.gd:782
 msgid " · en la Clínica esta semana"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:1542
+#: scripts/hacienda/hacienda_hub.gd:1545
 msgid " · fija"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:1514 scripts/ui/hero_card.gd:79
+#: scripts/hacienda/hacienda_hub.gd:1517 scripts/ui/hero_card.gd:79
 msgid " · fijado"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:1542
+#: scripts/hacienda/hacienda_hub.gd:1545
 msgid " · no la conoce (Guardabosques)"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:1596
+#: scripts/hacienda/hacienda_hub.gd:1599
 #, c-format
 msgid " · Quebranto: %s"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:1598
+#: scripts/hacienda/hacienda_hub.gd:1601
 #, c-format
 msgid " · Virtud: %s"
 msgstr ""
@@ -451,16 +451,16 @@ msgid_plural " — %d turnos"
 msgstr[0] ""
 msgstr[1] ""
 
-#: scripts/hacienda/hacienda_hub.gd:1621
+#: scripts/hacienda/hacienda_hub.gd:1624
 #, c-format
 msgid " ⚠ fuera de posición (ideal %s)"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:1616
+#: scripts/hacienda/hacienda_hub.gd:1619
 msgid " ⚠ le falta resolución"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:1614
+#: scripts/hacienda/hacienda_hub.gd:1617
 #, c-format
 msgid " ⚠ no va a %s"
 msgstr ""
@@ -530,7 +530,7 @@ msgstr ""
 msgid "%+d de crítico de los enemigos"
 msgstr ""
 
-#: scripts/state/hacienda_state.gd:1338
+#: scripts/state/hacienda_state.gd:1345
 #, c-format
 msgid "%+d de estrés a cada héroe"
 msgstr ""
@@ -550,7 +550,7 @@ msgstr ""
 msgid "%+d para desarmar trampas"
 msgstr ""
 
-#: scripts/state/hacienda_state.gd:1330
+#: scripts/state/hacienda_state.gd:1337
 #, c-format
 msgid "%+d ₡"
 msgstr ""
@@ -616,19 +616,19 @@ msgid_plural "%d Fragmentos Infernales"
 msgstr[0] ""
 msgstr[1] ""
 
-#: scripts/expedition/expedition_screen.gd:745
+#: scripts/expedition/expedition_screen.gd:768
 #, c-format
 msgid "%d golpe"
 msgid_plural "%d golpes"
 msgstr[0] ""
 msgstr[1] ""
 
-#: scripts/expedition/expedition_screen.gd:1926
+#: scripts/expedition/expedition_screen.gd:1981
 #, c-format
 msgid "%d habilidades no alcanzan"
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:727
+#: scripts/expedition/expedition_screen.gd:750
 #, c-format
 msgid "%d pelea"
 msgid_plural "%d peleas"
@@ -649,7 +649,7 @@ msgid_plural "%d piezas infernales por semana"
 msgstr[0] ""
 msgstr[1] ""
 
-#: scripts/expedition/expedition_screen.gd:739
+#: scripts/expedition/expedition_screen.gd:762
 #, c-format
 msgid "%d PV/turno"
 msgstr ""
@@ -668,7 +668,7 @@ msgid_plural "%d resultados"
 msgstr[0] ""
 msgstr[1] ""
 
-#: scripts/expedition/expedition_screen.gd:749
+#: scripts/expedition/expedition_screen.gd:772
 #, c-format
 msgid "%d turno"
 msgid_plural "%d turnos"
@@ -680,17 +680,17 @@ msgstr[1] ""
 msgid "%d XP"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:345 scripts/hacienda/hacienda_hub.gd:393
+#: scripts/hacienda/hacienda_hub.gd:348 scripts/hacienda/hacienda_hub.gd:396
 #, c-format
 msgid "%d ₡ · %d R · %d F"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:345 scripts/hacienda/hacienda_hub.gd:393
+#: scripts/hacienda/hacienda_hub.gd:348 scripts/hacienda/hacienda_hub.gd:396
 #, c-format
 msgid "%d ₡ · %d Reliq. · %d Frag."
 msgstr ""
 
-#: scripts/autoload/game_state.gd:307
+#: scripts/autoload/game_state.gd:308
 #, c-format
 msgid "%d%% de %s"
 msgstr ""
@@ -705,7 +705,7 @@ msgstr ""
 msgid "%d%% de la paga"
 msgstr ""
 
-#: scripts/autoload/game_state.gd:295
+#: scripts/autoload/game_state.gd:296
 #, c-format
 msgid "%d%% de que le dé la goma: −%d PV"
 msgstr ""
@@ -735,12 +735,12 @@ msgstr ""
 msgid "%d%% más"
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:714 scripts/expedition/victory_screen.gd:329 scripts/hacienda/hacienda_hub.gd:1610
+#: scripts/expedition/expedition_screen.gd:737 scripts/expedition/victory_screen.gd:329 scripts/hacienda/hacienda_hub.gd:1613
 #, c-format
 msgid "%d/%d XP"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:1383
+#: scripts/hacienda/hacienda_hub.gd:1386
 #, c-format
 msgid "%d/%d XP para la siguiente"
 msgstr ""
@@ -750,12 +750,12 @@ msgstr ""
 msgid "%d–%d cuartos · nivel %d · %s"
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:799
+#: scripts/expedition/expedition_screen.gd:822
 #, c-format
 msgid "%d–%d daño"
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:1447
+#: scripts/expedition/expedition_screen.gd:1482
 #, c-format
 msgid ""
 "%s\n"
@@ -784,7 +784,7 @@ msgid ""
 "Recomendado: %d. En la alforja: %d."
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:1637
+#: scripts/hacienda/hacienda_hub.gd:1640
 #, c-format
 msgid ""
 "%s\n"
@@ -801,27 +801,27 @@ msgid ""
 "Vacío. Arrastra aquí un artículo de la alforja."
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:1543
+#: scripts/hacienda/hacienda_hub.gd:1546
 #, c-format
 msgid "%s %s (%d pts.)%s — %s"
 msgstr ""
 
-#: scripts/combat/combat_controller.gd:1651
+#: scripts/combat/combat_controller.gd:1654
 #, c-format
 msgid "%s %s: llega %s."
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:1577
+#: scripts/expedition/expedition_screen.gd:1629
 #, c-format
 msgid "%s (%d gallo pinto): %s"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:643
+#: scripts/hacienda/hacienda_hub.gd:646
 #, c-format
 msgid "%s (%d pts.)"
 msgstr ""
 
-#: scripts/state/hacienda_state.gd:1012
+#: scripts/state/hacienda_state.gd:1019
 #, c-format
 msgid "%s (%s) no pone un pie en %s."
 msgstr ""
@@ -831,27 +831,27 @@ msgstr ""
 msgid "%s (%s) se baja del bus y se une a la hacienda%s."
 msgstr ""
 
-#: scripts/state/hacienda_state.gd:1236
+#: scripts/state/hacienda_state.gd:1243
 #, c-format
 msgid "%s (%s) se une a la hacienda."
 msgstr ""
 
-#: scripts/state/hacienda_state.gd:1228
+#: scripts/state/hacienda_state.gd:1235
 #, c-format
 msgid "%s (%s, Resolución %d) espera en la terminal."
 msgstr ""
 
-#: scripts/combat/combat_controller.gd:1259
+#: scripts/combat/combat_controller.gd:1262
 #, c-format
 msgid "%s (abnegación) se interpone por %s."
 msgstr ""
 
-#: scripts/combat/combat_controller.gd:768
+#: scripts/combat/combat_controller.gd:771
 #, c-format
 msgid "%s (bravata) agita la candela para lucirse: Luz -%d."
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:957
+#: scripts/hacienda/hacienda_hub.gd:960
 #, c-format
 msgid "%s (bueno)"
 msgstr ""
@@ -861,7 +861,7 @@ msgstr ""
 msgid "%s (desesperanza): «¡Aquí nos morimos todos!»"
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:1140
+#: scripts/expedition/expedition_screen.gd:1173
 #, c-format
 msgid "%s (despejado)."
 msgstr ""
@@ -871,38 +871,38 @@ msgstr ""
 msgid "%s (esperanza) anima a la cuadrilla: -%d estrés."
 msgstr ""
 
-#: scripts/combat/combat_controller.gd:762
+#: scripts/combat/combat_controller.gd:765
 #, c-format
 msgid "%s (ira ciega) hiere a %s por %d"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:959
+#: scripts/hacienda/hacienda_hub.gd:962
 #, c-format
 msgid "%s (malo)"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:288
+#: scripts/hacienda/hacienda_hub.gd:291
 #, c-format
 msgid "%s (nivel %d)"
 msgstr ""
 
-#: scripts/combat/combat_controller.gd:235
+#: scripts/combat/combat_controller.gd:237
 #, c-format
 msgid "%s (paranoia) desconfía y no usa %s."
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:1643
+#: scripts/expedition/expedition_screen.gd:1696
 #, c-format
 msgid "%s (PV %d/%d, estrés %d)"
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:1900 scripts/hacienda/hacienda_hub.gd:1099 scripts/hacienda/hacienda_hub.gd:1260 scripts/hacienda/hacienda_hub.gd:1479
+#: scripts/expedition/expedition_screen.gd:1955 scripts/hacienda/hacienda_hub.gd:1102 scripts/hacienda/hacienda_hub.gd:1263 scripts/hacienda/hacienda_hub.gd:1482
 #: scripts/ui/spec_box.gd:76
 #, c-format
 msgid "%s (rango %d)"
 msgstr ""
 
-#: scripts/combat/combat_controller.gd:1077
+#: scripts/combat/combat_controller.gd:1080
 #, c-format
 msgid "%s (reflejo)"
 msgstr ""
@@ -917,17 +917,17 @@ msgstr ""
 msgid "%s ahora se llama %s."
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:729
+#: scripts/hacienda/hacienda_hub.gd:732
 #, c-format
 msgid "%s Ahora: %s."
 msgstr ""
 
-#: scripts/combat/combat_controller.gd:1432
+#: scripts/combat/combat_controller.gd:1435
 #, c-format
 msgid "%s bloquea con su guardia: daño reducido a %d."
 msgstr ""
 
-#: scripts/combat/combat_controller.gd:337
+#: scripts/combat/combat_controller.gd:339
 #, c-format
 msgid "%s busca por dónde salir, pero les cierran el paso: no hay retirada este turno."
 msgstr ""
@@ -937,7 +937,7 @@ msgstr ""
 msgid "%s cae a Al Borde por el colapso."
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:1405
+#: scripts/expedition/expedition_screen.gd:1440
 #, c-format
 msgid "%s cae en la pelea"
 msgstr ""
@@ -962,12 +962,12 @@ msgstr ""
 msgid "%s compra %s al %d%% del precio"
 msgstr ""
 
-#: scripts/combat/combat_controller.gd:1269
+#: scripts/combat/combat_controller.gd:1272
 #, c-format
 msgid "%s cubre a %s."
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:2117
+#: scripts/hacienda/hacienda_hub.gd:2120
 #, c-format
 msgid "%s de %s: rango %d %s — %s"
 msgstr ""
@@ -982,7 +982,7 @@ msgstr ""
 msgid "%s de daño (%s)"
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:1458
+#: scripts/expedition/expedition_screen.gd:1493
 #, c-format
 msgid "%s desarma la trampa. ¡Qué nivel!"
 msgstr ""
@@ -1007,7 +1007,7 @@ msgstr ""
 msgid "%s escoge su camino: %s."
 msgstr ""
 
-#: scripts/combat/combat_controller.gd:364
+#: scripts/combat/combat_controller.gd:366
 #, c-format
 msgid "%s espera."
 msgstr ""
@@ -1022,7 +1022,7 @@ msgstr ""
 msgid "%s está atarantado y pierde el turno."
 msgstr ""
 
-#: scripts/state/hacienda_state.gd:72 scripts/state/hacienda_state.gd:1002
+#: scripts/state/hacienda_state.gd:72 scripts/state/hacienda_state.gd:1009
 #, c-format
 msgid "%s está cerrada esta semana (%s)."
 msgstr ""
@@ -1042,7 +1042,7 @@ msgstr ""
 msgid "%s está ocupado en %s esta semana."
 msgstr ""
 
-#: scripts/combat/combat_controller.gd:794
+#: scripts/combat/combat_controller.gd:797
 #, c-format
 msgid "%s falla %s."
 msgstr ""
@@ -1052,12 +1052,12 @@ msgstr ""
 msgid "%s ha caído."
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:2134
+#: scripts/expedition/expedition_screen.gd:2190
 #, c-format
 msgid "%s ha caído. La corrupción del sótano retrocede… por ahora."
 msgstr ""
 
-#: scripts/combat/combat_controller.gd:1596
+#: scripts/combat/combat_controller.gd:1599
 #, c-format
 msgid "%s le guarda rencor a %s por curar (+%d%% de daño contra él)."
 msgstr ""
@@ -1072,14 +1072,14 @@ msgstr ""
 msgid "%s lleva %s en vez de %s."
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:690
+#: scripts/hacienda/hacienda_hub.gd:693
 #, c-format
 msgid "%s Mejoras del edificio (%d/%d) — %d Reliquia del Abuelo"
 msgid_plural "%s Mejoras del edificio (%d/%d) — %d Reliquias del Abuelo"
 msgstr[0] ""
 msgstr[1] ""
 
-#: scripts/combat/combat_controller.gd:595
+#: scripts/combat/combat_controller.gd:597
 #, c-format
 msgid "%s no actúa (cobardía)."
 msgstr ""
@@ -1089,17 +1089,17 @@ msgstr ""
 msgid "%s no aguantó. El encargo se perdió."
 msgstr ""
 
-#: scripts/combat/combat_controller.gd:1174
+#: scripts/combat/combat_controller.gd:1177
 #, c-format
 msgid "%s no alcanza a nadie y espera."
 msgstr ""
 
-#: scripts/combat/combat_controller.gd:1177
+#: scripts/combat/combat_controller.gd:1180
 #, c-format
 msgid "%s no alcanza a nadie y se reacomoda (posición %d)."
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:2131
+#: scripts/expedition/expedition_screen.gd:2187
 #, c-format
 msgid "%s no cabe en la alforja."
 msgstr ""
@@ -1114,12 +1114,12 @@ msgstr ""
 msgid "%s no necesita el EBAIS."
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:373
+#: scripts/hacienda/hacienda_hub.gd:376
 #, c-format
 msgid "%s no quiere ir a una expedición tan fácil: suba la dificultad o cambie la cuadrilla."
 msgstr ""
 
-#: scripts/combat/combat_controller.gd:261 scripts/expedition/expedition_screen.gd:1051
+#: scripts/combat/combat_controller.gd:263 scripts/expedition/expedition_screen.gd:1076
 #, c-format
 msgid "%s no se usa en combate."
 msgstr ""
@@ -1129,7 +1129,7 @@ msgstr ""
 msgid "%s no sobrevive el colapso."
 msgstr ""
 
-#: scripts/state/hacienda_state.gd:1008
+#: scripts/state/hacienda_state.gd:1015
 #, c-format
 msgid "%s no tiene estrés que quitarse."
 msgstr ""
@@ -1139,37 +1139,37 @@ msgstr ""
 msgid "%s no tiene la resolución para una expedición %s: +%d estrés y %+d%% de estrés recibido."
 msgstr ""
 
-#: scripts/state/hacienda_state.gd:1041
+#: scripts/state/hacienda_state.gd:1048
 #, c-format
 msgid "%s no tiene nada que cancelar."
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:813
+#: scripts/hacienda/hacienda_hub.gd:816
 #, c-format
 msgid "%s no tiene rasgos ni enfermedades."
 msgstr ""
 
-#: scripts/expedition/mission_flow.gd:162
+#: scripts/expedition/mission_flow.gd:166
 #, c-format
 msgid "%s no va a volver a la hacienda. Ya no hay paga que cobrar, pero lo que encuentren sigue siendo de ustedes."
 msgstr ""
 
-#: scripts/autoload/game_state.gd:383
+#: scripts/autoload/game_state.gd:384
 #, c-format
 msgid "%s no va en ese espacio."
 msgstr ""
 
-#: scripts/combat/combat_controller.gd:386
+#: scripts/combat/combat_controller.gd:388
 #, c-format
 msgid "%s pasa a la posición %d (%s, a la %d)."
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:910
+#: scripts/expedition/expedition_screen.gd:933
 #, c-format
 msgid "%s pasa a la posición %d."
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:806
+#: scripts/hacienda/hacienda_hub.gd:809
 #, c-format
 msgid "%s pasa esta semana en la Clínica."
 msgstr ""
@@ -1179,17 +1179,17 @@ msgstr ""
 msgid "%s pasa hambre: -%d PV."
 msgstr ""
 
-#: scripts/state/hacienda_state.gd:822
+#: scripts/state/hacienda_state.gd:829
 #, c-format
 msgid "%s pasa la semana en %s."
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:532
+#: scripts/hacienda/hacienda_hub.gd:535
 #, c-format
 msgid "%s pasa la semana en %s: %s. No sale de expedición."
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:526
+#: scripts/hacienda/hacienda_hub.gd:529
 #, c-format
 msgid "%s pasa la semana en la Clínica de Espantos. No sale de expedición."
 msgstr ""
@@ -1209,7 +1209,7 @@ msgstr ""
 msgid "%s pierde a %s: estrés +%d."
 msgstr ""
 
-#: scripts/combat/combat_controller.gd:1617
+#: scripts/combat/combat_controller.gd:1620
 #, c-format
 msgid "%s pita, pero no cabe nadie más."
 msgstr ""
@@ -1224,7 +1224,7 @@ msgstr ""
 msgid "%s queda limpio de todo mal%s."
 msgstr ""
 
-#: scripts/combat/combat_controller.gd:281
+#: scripts/combat/combat_controller.gd:283
 #, c-format
 msgid "%s recibe %d de daño."
 msgstr ""
@@ -1249,27 +1249,27 @@ msgstr ""
 msgid "%s resiste: no queda %s."
 msgstr ""
 
-#: scripts/combat/combat_controller.gd:1533 scripts/combat/combat_controller.gd:1550
+#: scripts/combat/combat_controller.gd:1536 scripts/combat/combat_controller.gd:1553
 #, c-format
 msgid "%s responde el golpe: %d a %s."
 msgstr ""
 
-#: scripts/combat/combat_controller.gd:1450
+#: scripts/combat/combat_controller.gd:1453
 #, c-format
 msgid "%s sale de Al Borde, pero queda convaleciente."
 msgstr ""
 
-#: scripts/combat/combat_controller.gd:1276
+#: scripts/combat/combat_controller.gd:1279
 #, c-format
 msgid "%s sale de las sombras."
 msgstr ""
 
-#: scripts/combat/combat_controller.gd:756
+#: scripts/combat/combat_controller.gd:759
 #, c-format
 msgid "%s sale de su escondite."
 msgstr ""
 
-#: scripts/state/hacienda_state.gd:1196 scripts/state/hacienda_state.gd:1201
+#: scripts/state/hacienda_state.gd:1203 scripts/state/hacienda_state.gd:1208
 #, c-format
 msgid "%s sale de su quebranto."
 msgstr ""
@@ -1279,7 +1279,7 @@ msgstr ""
 msgid "%s se aferra a la vida tras el colapso (%d%%)."
 msgstr ""
 
-#: scripts/combat/combat_controller.gd:403
+#: scripts/combat/combat_controller.gd:405
 #, c-format
 msgid "%s se cambia el equipo y pierde el turno."
 msgstr ""
@@ -1294,12 +1294,12 @@ msgstr ""
 msgid "%s se escapó, pero va dejando rastro: quedó marcado en el mapa."
 msgstr ""
 
-#: scripts/combat/combat_controller.gd:1253
+#: scripts/combat/combat_controller.gd:1256
 #, c-format
 msgid "%s se interpone y recibe el golpe dirigido a %s."
 msgstr ""
 
-#: scripts/combat/combat_controller.gd:314
+#: scripts/combat/combat_controller.gd:316
 #, c-format
 msgid "%s se pone en guardia (mitad de daño físico hasta su próximo turno)."
 msgstr ""
@@ -1311,12 +1311,12 @@ msgid_plural "%s se santigua: bloquea %d golpes."
 msgstr[0] ""
 msgstr[1] ""
 
-#: scripts/state/hacienda_state.gd:1034
+#: scripts/state/hacienda_state.gd:1041
 #, c-format
 msgid "%s se va a %s (%s) esta semana (-%d ₡). No sale de expedición."
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:539
+#: scripts/hacienda/hacienda_hub.gd:542
 #, c-format
 msgid "%s sigue en %s una semana más (%s)."
 msgstr ""
@@ -1326,27 +1326,27 @@ msgstr ""
 msgid "%s solo compra %s; esto se vende en %s."
 msgstr ""
 
-#: scripts/state/hacienda_state.gd:928
+#: scripts/state/hacienda_state.gd:935
 #, c-format
 msgid "%s sube a nivel %d: %s (-%d Reliquias%s, -%d ₡).%s"
 msgstr ""
 
-#: scripts/state/hacienda_state.gd:1209
+#: scripts/state/hacienda_state.gd:1216
 #, c-format
 msgid "%s sube a Resolución %d."
 msgstr ""
 
-#: scripts/autoload/game_state.gd:491
+#: scripts/autoload/game_state.gd:493
 #, c-format
 msgid "%s sube a resolución %d."
 msgstr ""
 
-#: scripts/combat/combat_controller.gd:1413
+#: scripts/combat/combat_controller.gd:1416
 #, c-format
 msgid "%s suelta %s, pero %s ya no está ahí."
 msgstr ""
 
-#: scripts/combat/combat_controller.gd:983
+#: scripts/combat/combat_controller.gd:986
 #, c-format
 msgid "%s suelta los %d colones que se había robado."
 msgstr ""
@@ -1366,27 +1366,27 @@ msgstr ""
 msgid "%s tiene susto: estrés +%d."
 msgstr ""
 
-#: scripts/combat/combat_controller.gd:1191
+#: scripts/combat/combat_controller.gd:1194
 #, c-format
 msgid "%s usa %s contra %s: -%d PV."
 msgstr ""
 
-#: scripts/combat/combat_controller.gd:695
+#: scripts/combat/combat_controller.gd:698
 #, c-format
 msgid "%s usa %s → %s"
 msgstr ""
 
-#: scripts/combat/combat_controller.gd:1579
+#: scripts/combat/combat_controller.gd:1582
 #, c-format
 msgid "%s usa %s → %s."
 msgstr ""
 
-#: scripts/combat/combat_controller.gd:1284
+#: scripts/combat/combat_controller.gd:1287
 #, c-format
 msgid "%s usa %s%s."
 msgstr ""
 
-#: scripts/combat/combat_controller.gd:269 scripts/domain/camping_system.gd:249
+#: scripts/combat/combat_controller.gd:271 scripts/domain/camping_system.gd:249
 #, c-format
 msgid "%s usa %s."
 msgstr ""
@@ -1401,12 +1401,12 @@ msgstr ""
 msgid "%s va con la cuadrilla. Ahora, a la entrada."
 msgstr ""
 
-#: scripts/state/hacienda_state.gd:1083
+#: scripts/state/hacienda_state.gd:1090
 #, c-format
 msgid "%s vuelve antes de tiempo: la hacienda lo necesita."
 msgstr ""
 
-#: scripts/state/hacienda_state.gd:1393
+#: scripts/state/hacienda_state.gd:1400
 #, c-format
 msgid "%s vuelve del más allá (Resolución %d, sin equipo)."
 msgstr ""
@@ -1441,17 +1441,17 @@ msgstr ""
 msgid "%s y %s se hicieron compadres."
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:1128
+#: scripts/hacienda/hacienda_hub.gd:1131
 #, c-format
 msgid "%s ya está en el rango más alto."
 msgstr ""
 
-#: scripts/autoload/game_state.gd:488
+#: scripts/autoload/game_state.gd:490
 #, c-format
 msgid "%s ya está en la resolución máxima."
 msgstr ""
 
-#: scripts/state/hacienda_state.gd:1006
+#: scripts/state/hacienda_state.gd:1013
 #, c-format
 msgid "%s ya está ocupado esta semana (%s)."
 msgstr ""
@@ -1461,7 +1461,7 @@ msgstr ""
 msgid "%s ya no está %s."
 msgstr ""
 
-#: scripts/state/hacienda_state.gd:1004
+#: scripts/state/hacienda_state.gd:1011
 #, c-format
 msgid "%s ya no está con nosotros."
 msgstr ""
@@ -1471,7 +1471,7 @@ msgstr ""
 msgid "%s ya no lleva %s fija."
 msgstr ""
 
-#: scripts/autoload/game_state.gd:372
+#: scripts/autoload/game_state.gd:373
 #, c-format
 msgid "%s ya no puede equiparse."
 msgstr ""
@@ -1481,12 +1481,12 @@ msgstr ""
 msgid "%s ya no puede salir."
 msgstr ""
 
-#: scripts/state/hacienda_state.gd:1046
+#: scripts/state/hacienda_state.gd:1053
 #, c-format
 msgid "%s ya no va a %s (+%d ₡ de vuelta)."
 msgstr ""
 
-#: scripts/state/hacienda_state.gd:828
+#: scripts/state/hacienda_state.gd:835
 #, c-format
 msgid "%s ya tuvo su tratamiento %s esta semana."
 msgstr ""
@@ -1496,7 +1496,7 @@ msgstr ""
 msgid "%s ya usó %s en este lugar."
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:1485
+#: scripts/hacienda/hacienda_hub.gd:1488
 #, c-format
 msgid "%s · rango %d/%d"
 msgstr ""
@@ -1506,7 +1506,7 @@ msgstr ""
 msgid "%s — %s (%s, OpenGameArt)"
 msgstr ""
 
-#: scripts/combat/combat_controller.gd:847
+#: scripts/combat/combat_controller.gd:850
 #, c-format
 msgid "%s — %s a %s ¡CRÍTICO! %d"
 msgstr ""
@@ -1516,7 +1516,7 @@ msgstr ""
 msgid "%s — %s contra un %s: %s"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:562
+#: scripts/hacienda/hacienda_hub.gd:565
 #, c-format
 msgid "%s — %s · quita %d–%d de estrés · cupos %d/%d"
 msgstr ""
@@ -1531,22 +1531,22 @@ msgstr ""
 msgid "%s — clic para ver"
 msgstr ""
 
-#: scripts/combat/combat_controller.gd:173
+#: scripts/combat/combat_controller.gd:175
 #, c-format
 msgid "%s%s bloquea el paso."
 msgstr ""
 
-#: scripts/combat/combat_controller.gd:173
+#: scripts/combat/combat_controller.gd:175
 #, c-format
 msgid "%s%s bloquean el paso."
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:1760
+#: scripts/expedition/expedition_screen.gd:1815
 #, c-format
 msgid "%s%s no está: se perdió en la niebla."
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:1622
+#: scripts/hacienda/hacienda_hub.gd:1625
 #, c-format
 msgid ""
 "%s%s — %s%s\n"
@@ -1563,29 +1563,29 @@ msgstr ""
 msgid "%s, desde la ronda %d y cada %d rondas: %s. La Guardia libra al héroe."
 msgstr ""
 
-#: scripts/state/expedition_state.gd:1256 scripts/ui/archive_log_page.gd:71
+#: scripts/state/expedition_state.gd:1261 scripts/ui/archive_log_page.gd:71
 #, c-format
 msgid "%s, nivel %d"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:744
+#: scripts/hacienda/hacienda_hub.gd:747
 #, c-format
 msgid ""
 "%s, nivel %d\n"
 "%s"
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:1487
+#: scripts/expedition/expedition_screen.gd:1522
 #, c-format
 msgid "%s. Algo te llama."
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:1157
+#: scripts/expedition/expedition_screen.gd:1190
 #, c-format
 msgid "%s. Por ahora, silencio."
 msgstr ""
 
-#: scripts/state/hacienda_state.gd:1340
+#: scripts/state/hacienda_state.gd:1347
 #, c-format
 msgid "%s: %d%% esta semana"
 msgstr ""
@@ -1605,27 +1605,27 @@ msgstr ""
 msgid "%s: %s (%s) por %d peleas."
 msgstr ""
 
-#: scripts/state/hacienda_state.gd:1067
+#: scripts/state/hacienda_state.gd:1074
 #, c-format
 msgid "%s: %s (-%d estrés)."
 msgstr ""
 
-#: scripts/expedition/mission_flow.gd:201
+#: scripts/expedition/mission_flow.gd:206
 #, c-format
 msgid "%s: +%d PV."
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:1422
+#: scripts/expedition/expedition_screen.gd:1457
 #, c-format
 msgid "%s: +Virtud — %s"
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:1453
+#: scripts/expedition/expedition_screen.gd:1488
 #, c-format
 msgid "%s: -%d estrés"
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:1828
+#: scripts/expedition/expedition_screen.gd:1883
 #, c-format
 msgid "%s: elige a quién %s (clic en %s, o flechas y Enter; Esc o Cancelar para volver)."
 msgstr ""
@@ -1640,17 +1640,17 @@ msgstr ""
 msgid "%s: estrés +%d (hambre)."
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:1393
+#: scripts/expedition/expedition_screen.gd:1428
 #, c-format
 msgid "%s: no cabe en la alforja"
 msgstr ""
 
-#: scripts/state/hacienda_state.gd:1014
+#: scripts/state/hacienda_state.gd:1021
 #, c-format
 msgid "%s: no quedan cupos esta semana."
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:1419
+#: scripts/expedition/expedition_screen.gd:1454
 #, c-format
 msgid "%s: Quebranto — %s"
 msgstr ""
@@ -1680,7 +1680,7 @@ msgstr ""
 msgid "%s: «%s»"
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:1639
+#: scripts/expedition/expedition_screen.gd:1692
 #, c-format
 msgid "%s: ¿a quién? %s"
 msgstr ""
@@ -1736,12 +1736,12 @@ msgstr ""
 msgid "+%d candidatos en la terminal"
 msgstr ""
 
-#: scripts/state/hacienda_state.gd:1220
+#: scripts/state/hacienda_state.gd:1227
 #, c-format
 msgid "+%d candidatos en la terminal."
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:1370
+#: scripts/expedition/expedition_screen.gd:1405
 #, c-format
 msgid "+%d colones"
 msgstr ""
@@ -1775,17 +1775,17 @@ msgid_plural "+%d espacios en la alforja"
 msgstr[0] ""
 msgstr[1] ""
 
-#: scripts/combat/combat_controller.gd:463 scripts/combat/combat_controller.gd:1942 scripts/expedition/expedition_screen.gd:803
+#: scripts/combat/combat_controller.gd:465 scripts/combat/combat_controller.gd:1945 scripts/expedition/expedition_screen.gd:826
 #, c-format
 msgid "+%d estrés"
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:743
+#: scripts/expedition/expedition_screen.gd:766
 #, c-format
 msgid "+%d estrés/turno"
 msgstr ""
 
-#: scripts/state/hacienda_state.gd:950
+#: scripts/state/hacienda_state.gd:957
 #, c-format
 msgid "+%d Fragmento Infernal."
 msgid_plural "+%d Fragmentos Infernales."
@@ -1804,19 +1804,19 @@ msgstr[1] ""
 msgid "+%d PV a la cuadrilla."
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:741
+#: scripts/expedition/expedition_screen.gd:764
 #, c-format
 msgid "+%d PV/turno"
 msgstr ""
 
-#: scripts/state/hacienda_state.gd:1332
+#: scripts/state/hacienda_state.gd:1339
 #, c-format
 msgid "+%d Reliquia"
 msgid_plural "+%d Reliquias"
 msgstr[0] ""
 msgstr[1] ""
 
-#: scripts/expedition/expedition_screen.gd:1374
+#: scripts/expedition/expedition_screen.gd:1409
 #, c-format
 msgid "+%d Reliquia del Abuelo"
 msgstr ""
@@ -1828,7 +1828,7 @@ msgid_plural "+%d Reliquias del Abuelo cada vez que se gana alguna"
 msgstr[0] ""
 msgstr[1] ""
 
-#: scripts/state/hacienda_state.gd:941
+#: scripts/state/hacienda_state.gd:948
 #, c-format
 msgid "+%d Reliquia del Abuelo."
 msgid_plural "+%d Reliquias del Abuelo."
@@ -1852,12 +1852,12 @@ msgstr ""
 msgid "+%d ₡ para la hacienda"
 msgstr ""
 
-#: scripts/state/hacienda_state.gd:1179
+#: scripts/state/hacienda_state.gd:1186
 #, c-format
 msgid "+%d ₡ para la hacienda."
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:810
+#: scripts/expedition/expedition_screen.gd:833
 #, c-format
 msgid "+%d%% a fichados"
 msgstr ""
@@ -1892,11 +1892,11 @@ msgstr ""
 msgid "+%d%% de probabilidad de %s"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:2259
+#: scripts/hacienda/hacienda_hub.gd:2262
 msgid "+1 Resolución"
 msgstr ""
 
-#: scripts/state/hacienda_state.gd:378 scripts/state/hacienda_state.gd:930
+#: scripts/state/hacienda_state.gd:378 scripts/state/hacienda_state.gd:937
 #, c-format
 msgid ", -%d Fragmento Infernal"
 msgid_plural ", -%d Fragmentos Infernales"
@@ -1928,58 +1928,58 @@ msgstr ""
 msgid "-%d%% en el EBAIS"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:757
+#: scripts/hacienda/hacienda_hub.gd:760
 msgid "; las enfermedades, cuando sea. Cada tratamiento deja al héroe aquí el resto de la semana."
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:856
+#: scripts/expedition/expedition_screen.gd:879
 #, c-format
 msgid "[color=#88aaff]Inmune:[/color] %s"
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:604
+#: scripts/expedition/expedition_screen.gd:627
 msgid "[color=#999999]Con los Lentes del abuelo verías su vida exacta, sus ataques y sus debilidades.[/color]"
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:724
+#: scripts/expedition/expedition_screen.gd:747
 msgid "[color=#999999]Ninguno.[/color]"
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:854
+#: scripts/expedition/expedition_screen.gd:877
 #, c-format
 msgid "[color=#aaaaaa]Resiste:[/color] %s"
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:651
+#: scripts/expedition/expedition_screen.gd:674
 #, c-format
 msgid "[color=#dd8844]Al Borde: sobrevive al próximo golpe con [b]%d%%[/b].[/color]"
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:611
+#: scripts/expedition/expedition_screen.gd:634
 msgid "[color=#e8d7a8]Afinidades[/color]"
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:608
+#: scripts/expedition/expedition_screen.gd:631
 msgid "[color=#e8d7a8]Ataques[/color]"
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:720
+#: scripts/expedition/expedition_screen.gd:743
 msgid "[color=#e8d7a8]Efectos[/color]"
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:618
+#: scripts/expedition/expedition_screen.gd:641
 msgid ""
 "[color=#e8d7a8]Resistencias[/color]\n"
 "[color=#999999]Con los Lentes del abuelo verías sus resistencias.[/color]"
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:779
+#: scripts/expedition/expedition_screen.gd:802
 msgid ""
 "[color=#e8d7a8]Resistencias[/color]\n"
 "[table=6]"
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:852
+#: scripts/expedition/expedition_screen.gd:875
 #, c-format
 msgid "[color=#ffcc55]Débil:[/color] %s"
 msgstr ""
@@ -2011,7 +2011,7 @@ msgstr ""
 msgid "a sí mismo"
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:801 scripts/ui/archive_bestiary_page.gd:113 scripts/ui/glossary_card.gd:324 scripts/ui/skill_button.gd:171
+#: scripts/expedition/expedition_screen.gd:824 scripts/ui/archive_bestiary_page.gd:113 scripts/ui/glossary_card.gd:324 scripts/ui/skill_button.gd:171
 msgid "a toda la cuadrilla"
 msgstr ""
 
@@ -2027,7 +2027,7 @@ msgstr ""
 msgid "Abandonadas"
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:1173
+#: scripts/expedition/expedition_screen.gd:1206
 msgid "Abandonar expedición"
 msgstr ""
 
@@ -2035,29 +2035,29 @@ msgstr ""
 msgid "Abnegación"
 msgstr ""
 
-#: scripts/ui/report_card.gd:69
+#: scripts/ui/report_card.gd:75
 msgid "Abra la página de reportes, cuente qué pasó y adjunte este archivo. Lleva la partida, el registro del juego, la versión y el sistema; nada se envía solo."
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:692
+#: scripts/hacienda/hacienda_hub.gd:695
 msgid "abrir"
 msgstr ""
 
-#: scripts/ui/report_card.gd:74
+#: scripts/ui/report_card.gd:80
 msgid "Abrir carpeta"
 msgstr ""
 
-#: scripts/ui/report_card.gd:75
+#: scripts/ui/report_card.gd:81
 msgid ""
 "Abrir carpeta\n"
 "Muestra el archivo del reporte."
 msgstr ""
 
-#: scripts/ui/report_card.gd:81
+#: scripts/ui/report_card.gd:87
 msgid "Abrir página de reportes"
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:1546
+#: scripts/expedition/expedition_screen.gd:1581
 msgid "Acampar"
 msgstr ""
 
@@ -2065,7 +2065,7 @@ msgstr ""
 msgid "Acces."
 msgstr ""
 
-#: scripts/autoload/game_state.gd:250 scripts/hacienda/hacienda_hub.gd:1448 scripts/hacienda/hacienda_hub.gd:1448 scripts/ui/equip_slot.gd:8
+#: scripts/autoload/game_state.gd:251 scripts/hacienda/hacienda_hub.gd:1451 scripts/hacienda/hacienda_hub.gd:1451 scripts/ui/equip_slot.gd:8
 #: scripts/ui/equip_slot.gd:8
 msgid "Accesorio"
 msgstr ""
@@ -2074,15 +2074,15 @@ msgstr ""
 msgid "accesorios"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:1416
+#: scripts/hacienda/hacienda_hub.gd:1419
 msgid "accuracy"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:2196
+#: scripts/hacienda/hacienda_hub.gd:2199
 msgid "activada"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:275
+#: scripts/hacienda/hacienda_hub.gd:278
 msgid "activado"
 msgstr ""
 
@@ -2094,15 +2094,15 @@ msgstr ""
 msgid "afilan"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:2131
+#: scripts/hacienda/hacienda_hub.gd:2134
 msgid "Afilar"
 msgstr ""
 
-#: scripts/autoload/game_state.gd:20
+#: scripts/autoload/game_state.gd:21
 msgid "Agua"
 msgstr ""
 
-#: scripts/combat/combat_controller.gd:1749
+#: scripts/combat/combat_controller.gd:1752
 msgid "Aguanta"
 msgstr ""
 
@@ -2111,24 +2111,24 @@ msgstr ""
 msgid "Aguanta: %s"
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:1227
+#: scripts/expedition/expedition_screen.gd:1261
 msgid "Aguantar el hambre"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:2220
+#: scripts/hacienda/hacienda_hub.gd:2223
 #, c-format
 msgid "Ahora hay %d ₡ en la bolsa."
 msgstr ""
 
-#: scripts/ui/report_card.gd:35
+#: scripts/ui/report_card.gd:36
 msgid "Ahora no"
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:1064
+#: scripts/expedition/expedition_screen.gd:1090
 msgid "Ahora no."
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:1041
+#: scripts/expedition/expedition_screen.gd:1066
 msgid "Ahora no: espera el turno del héroe que se va a cambiar."
 msgstr ""
 
@@ -2142,11 +2142,11 @@ msgstr ""
 msgid "Ahí está: %s. Y ya los vio."
 msgstr ""
 
-#: scripts/bootstrap/title_screen.gd:233 scripts/bootstrap/title_screen.gd:326 scripts/hacienda/hacienda_hub.gd:1806 scripts/hacienda/hacienda_hub.gd:1832
+#: scripts/bootstrap/title_screen.gd:233 scripts/bootstrap/title_screen.gd:326 scripts/hacienda/hacienda_hub.gd:1809 scripts/hacienda/hacienda_hub.gd:1835
 msgid "Ajustes"
 msgstr ""
 
-#: scripts/bootstrap/title_screen.gd:234 scripts/hacienda/hacienda_hub.gd:1806
+#: scripts/bootstrap/title_screen.gd:234 scripts/hacienda/hacienda_hub.gd:1809
 msgid ""
 "Ajustes\n"
 "Sonido, pantalla, tamaño del texto, velocidad de combate y consejos."
@@ -2161,7 +2161,7 @@ msgstr ""
 msgid "al aliado elegido"
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:979
+#: scripts/expedition/expedition_screen.gd:1004
 msgid "Al Borde"
 msgstr ""
 
@@ -2170,34 +2170,34 @@ msgstr ""
 msgid "Al completar la próxima expedición: %d–%d ₡ extra"
 msgstr ""
 
-#: scripts/autoload/game_state.gd:314
+#: scripts/autoload/game_state.gd:315
 msgid "Al enemigo: "
 msgstr ""
 
-#: scripts/autoload/game_state.gd:273
+#: scripts/autoload/game_state.gd:274
 #, c-format
 msgid "Al golpear: %d%% %s"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:738
+#: scripts/hacienda/hacienda_hub.gd:741
 msgid "Al máximo"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:1143
+#: scripts/hacienda/hacienda_hub.gd:1146
 #, c-format
 msgid "Al subir: %s"
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:815
+#: scripts/expedition/expedition_screen.gd:838
 #, c-format
 msgid "alcanza %s"
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:1906 scenes/expedition/expedition_screen.tscn:353 scenes/hacienda/hacienda_hub.tscn:147
+#: scripts/expedition/expedition_screen.gd:1961 scenes/expedition/expedition_screen.tscn:353 scenes/hacienda/hacienda_hub.tscn:147
 msgid "Alforja"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:983
+#: scripts/hacienda/hacienda_hub.gd:986
 #, c-format
 msgid "Alforja (%d/%d espacios)"
 msgstr ""
@@ -2206,16 +2206,16 @@ msgstr ""
 msgid "Alforja (I)"
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:2021
+#: scripts/expedition/expedition_screen.gd:2076
 #, c-format
 msgid "Alforja de %s: elige un artículo (gasta el turno)."
 msgstr ""
 
-#: scripts/state/expedition_state.gd:809
+#: scripts/state/expedition_state.gd:814
 msgid "Algo les cierra el paso."
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:1449 scripts/expedition/expedition_screen.gd:1453 scripts/expedition/expedition_screen.gd:1458
+#: scripts/expedition/expedition_screen.gd:1484 scripts/expedition/expedition_screen.gd:1488 scripts/expedition/expedition_screen.gd:1493
 msgid "Alguien"
 msgstr ""
 
@@ -2223,7 +2223,7 @@ msgstr ""
 msgid "alguien"
 msgstr ""
 
-#: scripts/state/hacienda_state.gd:824 scripts/state/hacienda_state.gd:1017
+#: scripts/state/hacienda_state.gd:831 scripts/state/hacienda_state.gd:1024
 #, c-format
 msgid "Alguien tiene que salir de expedición: %s es el único libre."
 msgstr ""
@@ -2254,26 +2254,26 @@ msgid_plural "Anda hacia el %s, a %d cuartos de aquí."
 msgstr[0] ""
 msgstr[1] ""
 
-#: scripts/expedition/expedition_screen.gd:1185
+#: scripts/expedition/expedition_screen.gd:1218
 #, c-format
 msgid "Apagar la candela (-%d Luz)"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:605
+#: scripts/hacienda/hacienda_hub.gd:608
 #, c-format
 msgid ""
 "Aprender %s\n"
 "%s"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:1162
+#: scripts/hacienda/hacienda_hub.gd:1165
 #, c-format
 msgid ""
 "Aprender %s\n"
 "%s%s"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:602 scripts/hacienda/hacienda_hub.gd:1160
+#: scripts/hacienda/hacienda_hub.gd:605 scripts/hacienda/hacienda_hub.gd:1163
 #, c-format
 msgid "Aprender — %d ₡"
 msgstr ""
@@ -2282,7 +2282,7 @@ msgstr ""
 msgid "Aprendiz"
 msgstr ""
 
-#: scripts/state/hacienda_state.gd:1271
+#: scripts/state/hacienda_state.gd:1278
 msgid "Aquí no hay nadie enterrado."
 msgstr ""
 
@@ -2300,16 +2300,16 @@ msgid ""
 "La Bitácora de las expediciones, el Bestiario de lo que se han topado y los Logros."
 msgstr ""
 
-#: scripts/autoload/game_state.gd:250 scripts/hacienda/hacienda_hub.gd:1448 scripts/hacienda/hacienda_hub.gd:2117 scripts/ui/equip_slot.gd:8
+#: scripts/autoload/game_state.gd:251 scripts/hacienda/hacienda_hub.gd:1451 scripts/hacienda/hacienda_hub.gd:2120 scripts/ui/equip_slot.gd:8
 #: scripts/ui/equip_slot.gd:10
 msgid "Arma"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:1424
+#: scripts/hacienda/hacienda_hub.gd:1427
 msgid "Arma de"
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:975
+#: scripts/expedition/expedition_screen.gd:1000
 #, c-format
 msgid "Arma de %s"
 msgstr ""
@@ -2318,7 +2318,7 @@ msgstr ""
 msgid "Armad."
 msgstr ""
 
-#: scripts/autoload/game_state.gd:250 scripts/hacienda/hacienda_hub.gd:1448 scripts/hacienda/hacienda_hub.gd:2117 scripts/ui/equip_slot.gd:8
+#: scripts/autoload/game_state.gd:251 scripts/hacienda/hacienda_hub.gd:1451 scripts/hacienda/hacienda_hub.gd:2120 scripts/ui/equip_slot.gd:8
 msgid "Armadura"
 msgstr ""
 
@@ -2360,7 +2360,7 @@ msgstr ""
 msgid "Arrastra"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:977
+#: scripts/hacienda/hacienda_hub.gd:980
 msgid "Arrastre armas, armaduras y accesorios desde la alforja (a la derecha) hasta un espacio, o haga clic en la pieza en la alforja. Clic en un espacio para quitarla. En expedición no se cambia el equipo en plena pelea."
 msgstr ""
 
@@ -2368,7 +2368,7 @@ msgstr ""
 msgid "Arrástra"
 msgstr ""
 
-#: scripts/autoload/game_state.gd:324
+#: scripts/autoload/game_state.gd:325
 msgid "Arrástralo a un héroe para equiparlo"
 msgstr ""
 
@@ -2385,11 +2385,11 @@ msgstr ""
 msgid "Así no tendría con qué pegarle al enemigo de adelante."
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:1829
+#: scripts/expedition/expedition_screen.gd:1884
 msgid "atacar"
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:826
+#: scripts/expedition/expedition_screen.gd:849
 msgid "ataque básico"
 msgstr ""
 
@@ -2406,16 +2406,16 @@ msgstr ""
 msgid "Atarantarlo o tumbarlo lo cancela."
 msgstr ""
 
-#: scripts/expedition/mission_flow.gd:180
+#: scripts/expedition/mission_flow.gd:185
 #, c-format
 msgid "Atender a %s"
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:880
+#: scripts/expedition/expedition_screen.gd:903
 msgid "Atrás →"
 msgstr ""
 
-#: scripts/combat/combat_controller.gd:954
+#: scripts/combat/combat_controller.gd:957
 msgid "avanza"
 msgstr ""
 
@@ -2446,20 +2446,20 @@ msgstr ""
 msgid "Ayuda"
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:1829
+#: scripts/expedition/expedition_screen.gd:1884
 msgid "ayudar"
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:1198
+#: scripts/expedition/expedition_screen.gd:1231
 #, c-format
 msgid "Bajan la mecha de la candela (-%d Luz). Ahora: %s."
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:1669
+#: scripts/hacienda/hacienda_hub.gd:1672
 msgid "Bajar de rango (más atrás)"
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:1186
+#: scripts/expedition/expedition_screen.gd:1219
 msgid "Bajar la Luz a propósito: más botín, pero más peligro y más estrés."
 msgstr ""
 
@@ -2475,11 +2475,11 @@ msgstr ""
 msgid "bestiario"
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:177
+#: scripts/expedition/expedition_screen.gd:191
 msgid "Bestiario (B)"
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:178
+#: scripts/expedition/expedition_screen.gd:192
 msgid ""
 "Bestiario (B)\n"
 "Lo que la hacienda sabe de este enemigo hasta hoy."
@@ -2505,7 +2505,7 @@ msgstr ""
 msgid "Bloqueada"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:2271
+#: scripts/hacienda/hacienda_hub.gd:2274
 msgid "Borra la partida guardada y empieza como la primera vez: semana 1, los cuatro héroes iniciales, la alforja y la plata de inicio."
 msgstr ""
 
@@ -2528,7 +2528,7 @@ msgstr ""
 msgid "Botija desenterrada"
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:1367
+#: scripts/expedition/expedition_screen.gd:1402
 msgid "Botín"
 msgstr ""
 
@@ -2541,12 +2541,12 @@ msgstr ""
 msgid "Botín: %+d%% colones."
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:2129
+#: scripts/expedition/expedition_screen.gd:2185
 #, c-format
 msgid "Botín: %s."
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:2118
+#: scripts/expedition/expedition_screen.gd:2174
 #, c-format
 msgid "Botín: +%d colones."
 msgstr ""
@@ -2572,17 +2572,17 @@ msgctxt "map_letter:curio"
 msgid "C"
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:1599
+#: scripts/expedition/expedition_screen.gd:1652
 #, c-format
 msgid "Cada héroe puede usar cada una de sus habilidades una vez. Las de su oficio cambian en cada fogata.%s Pasa el mouse por una habilidad para ver qué hace."
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:807
+#: scripts/hacienda/hacienda_hub.gd:810
 #, c-format
 msgid "Cada tratamiento deja a %s en la Clínica el resto de la semana (no sale de expedición)."
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:1539
+#: scripts/expedition/expedition_screen.gd:1574
 msgid "Calentarse"
 msgstr ""
 
@@ -2590,7 +2590,7 @@ msgstr ""
 msgid "cambia"
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:1908
+#: scripts/expedition/expedition_screen.gd:1963
 msgid "Cambia de lugar con el héroe de al lado (adelante o atrás). Gasta el turno."
 msgstr ""
 
@@ -2601,7 +2601,7 @@ msgid ""
 "Máximo %d letras. Se ve en todas partes: la cuadrilla, las peleas y los avisos."
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:626
+#: scripts/hacienda/hacienda_hub.gd:629
 #, c-format
 msgid "Cambiar por %s — %d ₡"
 msgstr ""
@@ -2615,7 +2615,7 @@ msgstr ""
 msgid "Caminar a oscuras: +%d estrés a %s por sala."
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:1502 scripts/ui/spec_box.gd:27
+#: scripts/hacienda/hacienda_hub.gd:1505 scripts/ui/spec_box.gd:27
 msgid "Camino del oficio"
 msgstr ""
 
@@ -2635,7 +2635,7 @@ msgstr ""
 msgid "Caminos del oficio — con Resolución %d escoge uno, para siempre"
 msgstr ""
 
-#: scripts/ui/slot_card.gd:110
+#: scripts/ui/slot_card.gd:120
 msgid "Campaña ganada"
 msgstr ""
 
@@ -2643,18 +2643,18 @@ msgstr ""
 msgid "Campeón"
 msgstr ""
 
-#: scripts/bootstrap/title_screen.gd:291 scripts/expedition/expedition_screen.gd:1645 scripts/expedition/expedition_screen.gd:1838 scripts/hacienda/hacienda_hub.gd:1066
-#: scripts/hacienda/hacienda_hub.gd:1711 scripts/hacienda/hacienda_hub.gd:2289 scripts/ui/hero_name_row.gd:60
+#: scripts/bootstrap/title_screen.gd:291 scripts/expedition/expedition_screen.gd:1698 scripts/expedition/expedition_screen.gd:1893 scripts/hacienda/hacienda_hub.gd:1069
+#: scripts/hacienda/hacienda_hub.gd:1714 scripts/hacienda/hacienda_hub.gd:2292 scripts/ui/hero_name_row.gd:60
 msgid "Cancelar"
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:1839
+#: scripts/expedition/expedition_screen.gd:1894
 msgid ""
 "Cancelar\n"
 "Vuelve a elegir acción. Tecla: Esc"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:535
+#: scripts/hacienda/hacienda_hub.gd:538
 #, c-format
 msgid "Cancelar %s (+%d ₡ de vuelta)"
 msgstr ""
@@ -2676,11 +2676,11 @@ msgstr ""
 msgid "Casa Comunal"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:1020
+#: scripts/hacienda/hacienda_hub.gd:1023
 msgid "Casa Comunal de Oficios"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:1022
+#: scripts/hacienda/hacienda_hub.gd:1025
 #, c-format
 msgid "Casa Comunal de Oficios — habilidades de %s (Resolución %d)"
 msgstr ""
@@ -2693,11 +2693,11 @@ msgstr ""
 msgid "Cayó en la expedición. Descanse en paz."
 msgstr ""
 
-#: scripts/combat/battle_unit.gd:471 scripts/expedition/expedition_screen.gd:977
+#: scripts/combat/battle_unit.gd:471 scripts/expedition/expedition_screen.gd:1002
 msgid "Caído"
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:647
+#: scripts/expedition/expedition_screen.gd:670
 msgid "Caído."
 msgstr ""
 
@@ -2706,15 +2706,15 @@ msgstr ""
 msgid "Caídos: %d"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:1986
+#: scripts/hacienda/hacienda_hub.gd:1989
 msgid "Cerrada esta semana"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:754
+#: scripts/hacienda/hacienda_hub.gd:757
 msgid "Cerrada esta semana."
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:552
+#: scripts/hacienda/hacienda_hub.gd:555
 msgid "Cerrada esta semana: no recibe a nadie."
 msgstr ""
 
@@ -2727,16 +2727,16 @@ msgstr ""
 msgid "Cerrado: %s"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:804 scripts/hacienda/hacienda_hub.gd:1353 scripts/hacienda/hacienda_hub.gd:2187 scripts/ui/archive_card.gd:33
+#: scripts/hacienda/hacienda_hub.gd:807 scripts/hacienda/hacienda_hub.gd:1356 scripts/hacienda/hacienda_hub.gd:2190 scripts/ui/archive_card.gd:33
 #: scripts/ui/glossary_card.gd:365
 msgid "Cerrar"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:692
+#: scripts/hacienda/hacienda_hub.gd:695
 msgid "cerrar"
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:678
+#: scripts/expedition/expedition_screen.gd:701
 msgid ""
 "Cerrar\n"
 "Cierra esta ficha."
@@ -2750,7 +2750,7 @@ msgstr ""
 msgid "Clic "
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:2085
+#: scripts/hacienda/hacienda_hub.gd:2088
 msgid "Clic en otro héroe a la derecha para cambiar."
 msgstr ""
 
@@ -2762,11 +2762,11 @@ msgstr ""
 msgid "Clic para comprar."
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:1308
+#: scripts/hacienda/hacienda_hub.gd:1311
 msgid "Clic para elegirlo en este edificio."
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:950
+#: scripts/hacienda/hacienda_hub.gd:953
 msgid "Clic para mandarlo esta semana."
 msgstr ""
 
@@ -2778,7 +2778,7 @@ msgstr ""
 msgid "Clic para ver los encargos de la semana."
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:1308
+#: scripts/hacienda/hacienda_hub.gd:1311
 msgid "Clic para ver su ficha completa."
 msgstr ""
 
@@ -2786,19 +2786,19 @@ msgstr ""
 msgid "Clínica de Espantos"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:791
+#: scripts/hacienda/hacienda_hub.gd:794
 #, c-format
 msgid ""
 "Clínica de Espantos\n"
 "Quitar rasgos malos, fijar o quitar los buenos y curar enfermedades de %s."
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:801
+#: scripts/hacienda/hacienda_hub.gd:804
 #, c-format
 msgid "Clínica de Espantos — %s"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:791
+#: scripts/hacienda/hacienda_hub.gd:794
 msgid "Clínica de Espantos — cerrada esta semana"
 msgstr ""
 
@@ -2810,7 +2810,7 @@ msgstr ""
 msgid "Colones de peleas y curiosidades"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:2202
+#: scripts/hacienda/hacienda_hub.gd:2205
 msgid "Colones en la bolsa:"
 msgstr ""
 
@@ -2823,7 +2823,7 @@ msgstr ""
 msgid "Colones traídos"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:346
+#: scripts/hacienda/hacienda_hub.gd:349
 msgid ""
 "Colones, Reliquias del Abuelo y Fragmentos Infernales\n"
 "Las Reliquias salen de los objetivos cumplidos, de las peleas de élite y de algunas curiosidades. Con colones, pagan las mejoras de los edificios.\n"
@@ -2844,12 +2844,12 @@ msgstr ""
 msgid "Combo «%s», si otro héroe lo dejó %s: %s"
 msgstr ""
 
-#: scripts/state/expedition_state.gd:916
+#: scripts/state/expedition_state.gd:921
 #, c-format
 msgid "Comen %d gallo pinto."
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:1224
+#: scripts/expedition/expedition_screen.gd:1258
 #, c-format
 msgid "Comer (%d gallo pinto)"
 msgstr ""
@@ -2859,7 +2859,7 @@ msgstr ""
 msgid "Compadres con %s"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:620
+#: scripts/hacienda/hacienda_hub.gd:623
 msgid "Compartidas — lleva 2 de 3"
 msgstr ""
 
@@ -2873,7 +2873,7 @@ msgstr ""
 msgid "Compra %d ₡"
 msgstr ""
 
-#: scripts/autoload/game_state.gd:227
+#: scripts/autoload/game_state.gd:228
 #, c-format
 msgid "Compra %d ₡ · Venta %d ₡"
 msgstr ""
@@ -2888,12 +2888,12 @@ msgstr ""
 msgid "comprar %s"
 msgstr ""
 
-#: scripts/state/expedition_state.gd:972
+#: scripts/state/expedition_state.gd:977
 #, c-format
 msgid "Compraste %d provisiones para el camino."
 msgstr ""
 
-#: scripts/state/expedition_state.gd:970
+#: scripts/state/expedition_state.gd:975
 #, c-format
 msgid "Compraste %d provisiones. %s"
 msgstr ""
@@ -2908,7 +2908,7 @@ msgstr ""
 msgid "Con %d piezas: "
 msgstr ""
 
-#: scripts/autoload/game_state.gd:270
+#: scripts/autoload/game_state.gd:271
 #, c-format
 msgid "Con %d piezas: %s"
 msgstr ""
@@ -2959,7 +2959,7 @@ msgstr ""
 msgid "Consejos reiniciados"
 msgstr ""
 
-#: scripts/autoload/game_state.gd:331
+#: scripts/autoload/game_state.gd:332
 msgid "Consumible"
 msgstr ""
 
@@ -2967,7 +2967,7 @@ msgstr ""
 msgid "consumibles"
 msgstr ""
 
-#: scripts/bootstrap/title_screen.gd:225 scripts/expedition/expedition_screen.gd:1335 scripts/ui/slot_card.gd:52
+#: scripts/bootstrap/title_screen.gd:225 scripts/expedition/expedition_screen.gd:1370 scripts/ui/slot_card.gd:52
 msgid "Continuar"
 msgstr ""
 
@@ -2978,7 +2978,7 @@ msgid ""
 "%s"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:1273
+#: scripts/hacienda/hacienda_hub.gd:1276
 #, c-format
 msgid ""
 "Contratar\n"
@@ -2990,7 +2990,7 @@ msgstr ""
 msgid "Conversó con %s."
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:1418
+#: scripts/hacienda/hacienda_hub.gd:1421
 msgid "crit"
 msgstr ""
 
@@ -3004,16 +3004,16 @@ msgid ""
 "Quién y qué hizo este juego."
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:768
+#: scripts/expedition/expedition_screen.gd:791
 msgid "Crít"
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:965
+#: scripts/expedition/expedition_screen.gd:990
 #, c-format
 msgid "Crít %d%%"
 msgstr ""
 
-#: scripts/autoload/game_state.gd:234 scripts/hacienda/hacienda_hub.gd:1418
+#: scripts/autoload/game_state.gd:235 scripts/hacienda/hacienda_hub.gd:1421
 msgid "Crítico"
 msgstr ""
 
@@ -3026,15 +3026,15 @@ msgstr ""
 msgid "Crítico +%d%%"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:1683
+#: scripts/hacienda/hacienda_hub.gd:1686
 msgid "Cuadrilla"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:1292
+#: scripts/hacienda/hacienda_hub.gd:1295
 msgid "Cuadrilla en orden de posición: 1 = adelante. Use ↑ ↓ para cambiar el orden."
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:1394
+#: scripts/hacienda/hacienda_hub.gd:1397
 #, c-format
 msgid "Cuadrilla · posición %d"
 msgstr ""
@@ -3056,7 +3056,7 @@ msgstr ""
 msgid "Cuenta como poca luz para la emboscada de la fogata"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:946
+#: scripts/hacienda/hacienda_hub.gd:949
 #, c-format
 msgid "Cuesta %s"
 msgstr ""
@@ -3073,12 +3073,12 @@ msgstr ""
 msgid "Cumplido"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:567
+#: scripts/hacienda/hacienda_hub.gd:570
 #, c-format
 msgid "Cupos ocupados: %d de %d. Puede tener efectos secundarios."
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:936
+#: scripts/hacienda/hacienda_hub.gd:939
 #, c-format
 msgid "Cupos: %d de %d ocupados"
 msgstr ""
@@ -3087,7 +3087,7 @@ msgstr ""
 msgid "Cura "
 msgstr ""
 
-#: scripts/autoload/game_state.gd:283
+#: scripts/autoload/game_state.gd:284
 #, c-format
 msgid "Cura %d PV%s"
 msgstr ""
@@ -3107,20 +3107,20 @@ msgstr ""
 msgid "cura %d–%d PV al más golpeado"
 msgstr ""
 
-#: scripts/state/hacienda_state.gd:814
+#: scripts/state/hacienda_state.gd:821
 msgid "Curar"
 msgstr ""
 
-#: scripts/expedition/mission_flow.gd:200
+#: scripts/expedition/mission_flow.gd:205
 #, c-format
 msgid "Curar (gasta %s)"
 msgstr ""
 
-#: scripts/expedition/mission_flow.gd:181
+#: scripts/expedition/mission_flow.gd:186
 msgid "Curar con una venda o cambiar quién carga."
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:1653
+#: scripts/hacienda/hacienda_hub.gd:1656
 #, c-format
 msgid "Curar todos los PV en el EBAIS del pueblo.%s"
 msgstr ""
@@ -3150,7 +3150,7 @@ msgstr ""
 msgid "Darkest Tico — reporte de problema"
 msgstr ""
 
-#: scripts/ui/slot_card.gd:105
+#: scripts/ui/slot_card.gd:115
 msgid "Dañada"
 msgstr ""
 
@@ -3158,7 +3158,7 @@ msgstr ""
 msgid "dañada"
 msgstr ""
 
-#: scripts/autoload/game_state.gd:234 scripts/expedition/expedition_screen.gd:768
+#: scripts/autoload/game_state.gd:235 scripts/expedition/expedition_screen.gd:791
 msgid "Daño"
 msgstr ""
 
@@ -3166,17 +3166,17 @@ msgstr ""
 msgid "daño"
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:968
+#: scripts/expedition/expedition_screen.gd:993
 #, c-format
 msgid "Daño %+d"
 msgstr ""
 
-#: scripts/autoload/game_state.gd:290
+#: scripts/autoload/game_state.gd:291
 #, c-format
 msgid "Daño %d–%d%s a %s"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:1420
+#: scripts/hacienda/hacienda_hub.gd:1423
 msgid "Daño extra"
 msgstr ""
 
@@ -3216,20 +3216,20 @@ msgstr ""
 msgid "de protección"
 msgstr ""
 
-#: scripts/state/hacienda_state.gd:828
+#: scripts/state/hacienda_state.gd:835
 msgid "de rasgos buenos"
 msgstr ""
 
-#: scripts/state/hacienda_state.gd:828
+#: scripts/state/hacienda_state.gd:835
 msgid "de rasgos malos"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:1538
+#: scripts/hacienda/hacienda_hub.gd:1541
 #, c-format
 msgid "De su oficio (en cada fogata le salen %d de las que conoce, al azar):"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:594
+#: scripts/hacienda/hacienda_hub.gd:597
 #, c-format
 msgid "De su oficio — conoce %d de %d"
 msgstr ""
@@ -3242,11 +3242,11 @@ msgstr ""
 msgid "de velocidad"
 msgstr ""
 
-#: scripts/autoload/game_state.gd:314
+#: scripts/autoload/game_state.gd:315
 msgid "Deja "
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:2215
+#: scripts/hacienda/hacienda_hub.gd:2218
 msgid "Deja exactamente esa cantidad de colones (apaga la plata infinita)."
 msgstr ""
 
@@ -3255,7 +3255,7 @@ msgstr ""
 msgid "Deja libre este espacio. La partida se guarda aparte (save_%d.newer-v%d.json), por si instala la versión más nueva."
 msgstr ""
 
-#: scripts/expedition/mission_flow.gd:68
+#: scripts/expedition/mission_flow.gd:69
 #, c-format
 msgid "Dejar %d × %s"
 msgstr ""
@@ -3277,27 +3277,27 @@ msgstr ""
 msgid "Dejar flores (estrés -%d a todos)"
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:1488 scripts/expedition/expedition_screen.gd:1504
+#: scripts/expedition/expedition_screen.gd:1523 scripts/expedition/expedition_screen.gd:1539
 msgid "Dejarlo"
 msgstr ""
 
-#: scripts/expedition/mission_flow.gd:51
+#: scripts/expedition/mission_flow.gd:52
 msgid "Dejarlo para después"
 msgstr ""
 
-#: scripts/autoload/game_state.gd:323
+#: scripts/autoload/game_state.gd:324
 msgid "Dentro y fuera de combate (en combate gasta el turno)"
 msgstr ""
 
-#: scripts/combat/combat_controller.gd:635 scripts/domain/records.gd:111
+#: scripts/combat/combat_controller.gd:638 scripts/domain/records.gd:111
 msgid "Derrota"
 msgstr ""
 
-#: scripts/combat/combat_controller.gd:641
+#: scripts/combat/combat_controller.gd:644
 msgid "Derrota. La hacienda guarda silencio."
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:601
+#: scripts/expedition/expedition_screen.gd:624
 msgid "Derrotado."
 msgstr ""
 
@@ -3305,15 +3305,15 @@ msgstr ""
 msgid "Derrotas"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:2196
+#: scripts/hacienda/hacienda_hub.gd:2199
 msgid "desactivada"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:275
+#: scripts/hacienda/hacienda_hub.gd:278
 msgid "desactivado"
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:1450
+#: scripts/expedition/expedition_screen.gd:1485
 msgid "Desarmar"
 msgstr ""
 
@@ -3329,16 +3329,16 @@ msgid_plural "Descansan aquí %d de la cuadrilla."
 msgstr[0] ""
 msgstr[1] ""
 
-#: scripts/state/hacienda_state.gd:747
+#: scripts/state/hacienda_state.gd:754
 #, c-format
 msgid "Descansaron en la hacienda (-%d estrés, +%d%% PV): %s."
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:605
+#: scripts/hacienda/hacienda_hub.gd:608
 msgid "Desde ahora puede salirle en las fogatas."
 msgstr ""
 
-#: scripts/state/expedition_state.gd:718
+#: scripts/state/expedition_state.gd:723
 msgid "Desde aquí se ve más allá: se revelan las salas cercanas."
 msgstr ""
 
@@ -3355,28 +3355,28 @@ msgstr ""
 msgid "Desesperanza"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:1676 scripts/hacienda/hacienda_hub.gd:1710
+#: scripts/hacienda/hacienda_hub.gd:1679 scripts/hacienda/hacienda_hub.gd:1713
 msgid "Despedir"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:1703
+#: scripts/hacienda/hacienda_hub.gd:1706
 #, c-format
 msgid "Despedir a %s"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:1677
+#: scripts/hacienda/hacienda_hub.gd:1680
 msgid "Despedir a este héroe para siempre. Su equipo vuelve a la alforja."
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:2347
+#: scripts/hacienda/hacienda_hub.gd:2350
 msgid "Diario"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:2355
+#: scripts/hacienda/hacienda_hub.gd:2358
 msgid "Diario del abuelo"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:2349
+#: scripts/hacienda/hacienda_hub.gd:2352
 #, c-format
 msgid ""
 "Diario del abuelo\n"
@@ -3387,33 +3387,33 @@ msgstr ""
 msgid "Dificultad"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:256
+#: scripts/hacienda/hacienda_hub.gd:259
 msgid ""
 "Dificultad\n"
 "La de la próxima expedición: enemigos más duros, mejor paga."
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:252
+#: scripts/hacienda/hacienda_hub.gd:255
 msgid "Dificultad:"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:1420
+#: scripts/hacienda/hacienda_hub.gd:1423
 msgid "dmg_bonus"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:1417
+#: scripts/hacienda/hacienda_hub.gd:1420
 msgid "dodge"
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:1602
+#: scripts/expedition/expedition_screen.gd:1655
 msgid "Dormir"
 msgstr ""
 
-#: scripts/autoload/game_state.gd:257 scripts/ui/tooltip_card.gd:110
+#: scripts/autoload/game_state.gd:258 scripts/ui/tooltip_card.gd:110
 msgid "Débil a"
 msgstr ""
 
-#: scripts/autoload/game_state.gd:427
+#: scripts/autoload/game_state.gd:428
 msgid "débil a"
 msgstr ""
 
@@ -3431,16 +3431,16 @@ msgstr ""
 msgid "EBAIS"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:1652
+#: scripts/hacienda/hacienda_hub.gd:1655
 #, c-format
 msgid "EBAIS %d ₡"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:1652
+#: scripts/hacienda/hacienda_hub.gd:1655
 msgid "EBAIS cerrado"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:1652
+#: scripts/hacienda/hacienda_hub.gd:1655
 msgid "EBAIS gratis"
 msgstr ""
 
@@ -3472,7 +3472,7 @@ msgstr ""
 msgid "Efectos de sonido de paquetes CC0 (dominio público) de OpenGameArt."
 msgstr ""
 
-#: scripts/ui/slot_card.gd:75
+#: scripts/ui/slot_card.gd:78
 msgid "El archivo principal está dañado: se abre su respaldo."
 msgstr ""
 
@@ -3488,7 +3488,7 @@ msgstr ""
 msgid "El ataque básico del oficio siempre va primero."
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:1061
+#: scripts/hacienda/hacienda_hub.gd:1064
 #, c-format
 msgid "El camino de %s"
 msgstr ""
@@ -3519,15 +3519,15 @@ msgstr ""
 msgid "El encargo de la próxima expedición"
 msgstr ""
 
-#: scripts/expedition/mission_flow.gd:223
+#: scripts/expedition/mission_flow.gd:231
 msgid "El encargo está cumplido. Se quedan un rato más."
 msgstr ""
 
-#: scripts/expedition/mission_flow.gd:242
+#: scripts/expedition/mission_flow.gd:251
 msgid "El encargo está cumplido: vuelven con la paga, la experiencia y todo lo que llevan."
 msgstr ""
 
-#: scripts/expedition/mission_flow.gd:162
+#: scripts/expedition/mission_flow.gd:166
 msgid "El encargo se perdió"
 msgstr ""
 
@@ -3546,11 +3546,11 @@ msgstr ""
 msgid "El guardabosques le enseña a %s: %s (-%d ₡)."
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:2134
+#: scripts/expedition/expedition_screen.gd:2190
 msgid "El jefe"
 msgstr ""
 
-#: scripts/ui/report_card.gd:35
+#: scripts/ui/report_card.gd:36
 msgid "El juego se cerró de golpe"
 msgstr ""
 
@@ -3571,7 +3571,7 @@ msgstr ""
 msgid "El rango %d necesita Resolución %d."
 msgstr ""
 
-#: scripts/ui/report_card.gd:38
+#: scripts/ui/report_card.gd:44
 msgid "El reporte es un .zip con la partida, el registro del juego y la versión. No se envía nada solo: usted decide si lo adjunta en la página de reportes."
 msgstr ""
 
@@ -3615,12 +3615,12 @@ msgstr ""
 msgid "Elegido"
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:372
+#: scripts/expedition/expedition_screen.gd:395
 #, c-format
 msgid "Elegido: %s (Enter para confirmar)"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:1424 scripts/hacienda/hacienda_hub.gd:1424
+#: scripts/hacienda/hacienda_hub.gd:1427 scripts/hacienda/hacienda_hub.gd:1427
 msgid "element"
 msgstr ""
 
@@ -3632,7 +3632,7 @@ msgstr ""
 msgid "Elemento de su arma."
 msgstr ""
 
-#: scripts/autoload/game_state.gd:254
+#: scripts/autoload/game_state.gd:255
 #, c-format
 msgid "Elemento: %s"
 msgstr ""
@@ -3641,12 +3641,12 @@ msgstr ""
 msgid "Elementos y resistencias"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:1441
+#: scripts/hacienda/hacienda_hub.gd:1444
 #, c-format
 msgid "Elementos: %s"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:1723
+#: scripts/hacienda/hacienda_hub.gd:1726
 msgid "Elige al menos un héroe para la cuadrilla."
 msgstr ""
 
@@ -3654,7 +3654,7 @@ msgstr ""
 msgid "Elige un héroe vivo."
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:523
+#: scripts/hacienda/hacienda_hub.gd:526
 msgid "Elija un héroe a la derecha."
 msgstr ""
 
@@ -3663,11 +3663,11 @@ msgstr ""
 msgid "emboscadas: %d"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:965
+#: scripts/hacienda/hacienda_hub.gd:968
 msgid "empeña algo"
 msgstr ""
 
-#: scripts/autoload/game_state.gd:276
+#: scripts/autoload/game_state.gd:277
 #, c-format
 msgid "Empieza cada pelea: %s"
 msgstr ""
@@ -3677,17 +3677,17 @@ msgstr ""
 msgid "Empieza de cero en la partida %d."
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:818
+#: scripts/expedition/expedition_screen.gd:841
 #, c-format
 msgid "empuja %d atrás"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:592
+#: scripts/hacienda/hacienda_hub.gd:595
 #, c-format
 msgid "En cada fogata, %s lleva sus 2 habilidades compartidas y %d de las de su oficio que conozca, al azar. Una fija sale siempre."
 msgstr ""
 
-#: scripts/autoload/game_state.gd:365 scripts/autoload/game_state.gd:396
+#: scripts/autoload/game_state.gd:366 scripts/autoload/game_state.gd:397
 msgid "En combate solo el héroe en turno cambia su equipo (le cuesta el turno)."
 msgstr ""
 
@@ -3700,7 +3700,7 @@ msgstr ""
 msgid "En el EBAIS atienden a %s: PV al máximo (-%d ₡)."
 msgstr ""
 
-#: scripts/ui/report_card.gd:68
+#: scripts/ui/report_card.gd:74
 #, c-format
 msgid ""
 "En el escritorio. Otra copia queda en la carpeta del juego:\n"
@@ -3710,6 +3710,11 @@ msgstr ""
 #: scripts/state/hacienda_state.gd:377
 #, c-format
 msgid "En el taller %s %s de %s: rango %d, %s (-%d ₡%s)."
+msgstr ""
+
+#: scripts/ui/slot_card.gd:92
+#, c-format
+msgid "En expedición: %s"
 msgstr ""
 
 #: scripts/state/hacienda_state.gd:295
@@ -3722,17 +3727,17 @@ msgstr ""
 msgid "En la Casa Comunal, %s practica %s: ahora es rango %d (-%d ₡)."
 msgstr ""
 
-#: scripts/state/hacienda_state.gd:859
+#: scripts/state/hacienda_state.gd:866
 #, c-format
 msgid "En la Clínica curan a %s del %s (-%d ₡). Se queda la semana en la Clínica."
 msgstr ""
 
-#: scripts/state/hacienda_state.gd:856
+#: scripts/state/hacienda_state.gd:863
 #, c-format
 msgid "En la Clínica le fijan a %s lo de %s: ya no se le quita (-%d ₡). Se queda la semana en la Clínica."
 msgstr ""
 
-#: scripts/state/hacienda_state.gd:860
+#: scripts/state/hacienda_state.gd:867
 #, c-format
 msgid "En la Clínica le quitan a %s lo de %s (-%d ₡). Se queda la semana en la Clínica."
 msgstr ""
@@ -3754,7 +3759,7 @@ msgstr ""
 msgid "En plena expedición no se escoge camino."
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:1180
+#: scripts/hacienda/hacienda_hub.gd:1183
 #, c-format
 msgid "En vez de %s"
 msgstr ""
@@ -3763,7 +3768,7 @@ msgstr ""
 msgid "Encargo"
 msgstr ""
 
-#: scripts/expedition/mission_flow.gd:151
+#: scripts/expedition/mission_flow.gd:154
 msgid "Encargo cumplido"
 msgstr ""
 
@@ -3779,7 +3784,7 @@ msgstr ""
 msgid "Encargos de esta semana"
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:1567
+#: scripts/expedition/expedition_screen.gd:1603
 msgid "Encienden la fogata (-1 leña)."
 msgstr ""
 
@@ -3788,7 +3793,7 @@ msgstr ""
 msgid "Encuentran: %s."
 msgstr ""
 
-#: scripts/combat/combat_controller.gd:168
+#: scripts/combat/combat_controller.gd:170
 msgid "Enemigo de élite. "
 msgstr ""
 
@@ -3806,11 +3811,11 @@ msgstr ""
 msgid "Enfermedad"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:832
+#: scripts/hacienda/hacienda_hub.gd:835
 msgid "Enfermedades"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:2459 scripts/ui/hint_card.gd:206 scripts/ui/report_card.gd:93
+#: scripts/hacienda/hacienda_hub.gd:2462 scripts/ui/hint_card.gd:206 scripts/ui/report_card.gd:99
 msgid "Entendido"
 msgstr ""
 
@@ -3822,21 +3827,21 @@ msgstr ""
 msgid "entes infernales"
 msgstr ""
 
-#: scripts/state/hacienda_state.gd:1334
+#: scripts/state/hacienda_state.gd:1341
 #, c-format
 msgid "Entrega: %s"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:1141
+#: scripts/hacienda/hacienda_hub.gd:1144
 #, c-format
 msgid "Entrenar %s al rango %d"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:1444 scenes/hacienda/hacienda_hub.tscn:381
+#: scripts/hacienda/hacienda_hub.gd:1447 scenes/hacienda/hacienda_hub.tscn:381
 msgid "Equipo"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:2161
+#: scripts/hacienda/hacienda_hub.gd:2164
 msgid ""
 "Equipo del héroe\n"
 "Clic aquí o en un héroe a la derecha para abrirlo; clic en el mismo héroe para cerrarlo."
@@ -3851,7 +3856,7 @@ msgstr ""
 msgid "Es para siempre: %s no podrá cambiar de camino."
 msgstr ""
 
-#: scripts/state/hacienda_state.gd:999
+#: scripts/state/hacienda_state.gd:1006
 msgid "Esa actividad no existe."
 msgstr ""
 
@@ -3859,11 +3864,11 @@ msgstr ""
 msgid "Esa mejora no existe."
 msgstr ""
 
-#: scripts/state/hacienda_state.gd:1406
+#: scripts/state/hacienda_state.gd:1413
 msgid "Esa oferta ya no está."
 msgstr ""
 
-#: scripts/autoload/game_state.gd:523
+#: scripts/autoload/game_state.gd:525
 msgid "Esa región no existe."
 msgstr ""
 
@@ -3895,15 +3900,15 @@ msgstr ""
 msgid "Ese candidato ya se fue en el bus."
 msgstr ""
 
-#: scripts/autoload/game_state.gd:368
+#: scripts/autoload/game_state.gd:369
 msgid "Eso no se puede equipar."
 msgstr ""
 
-#: scripts/state/hacienda_state.gd:861
+#: scripts/state/hacienda_state.gd:868
 msgid "Eso no se trata aquí."
 msgstr ""
 
-#: scripts/state/expedition_state.gd:1158
+#: scripts/state/expedition_state.gd:1163
 msgid "Espanto del Sótano"
 msgstr ""
 
@@ -3915,16 +3920,16 @@ msgstr ""
 msgid "Esperanza"
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:768
+#: scripts/expedition/expedition_screen.gd:791
 msgid "Esq"
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:966
+#: scripts/expedition/expedition_screen.gd:991
 #, c-format
 msgid "Esq %d"
 msgstr ""
 
-#: scripts/autoload/game_state.gd:234 scripts/combat/combat_controller.gd:1295 scripts/hacienda/hacienda_hub.gd:1417
+#: scripts/autoload/game_state.gd:235 scripts/combat/combat_controller.gd:1298 scripts/hacienda/hacienda_hub.gd:1420
 msgid "Esquiva"
 msgstr ""
 
@@ -3936,12 +3941,12 @@ msgstr ""
 msgid "Esta región está cerrada."
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:1399
+#: scripts/hacienda/hacienda_hub.gd:1402
 #, c-format
 msgid "Esta semana en %s"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:1644
+#: scripts/hacienda/hacienda_hub.gd:1647
 #, c-format
 msgid "Esta semana en %s."
 msgstr ""
@@ -3955,7 +3960,7 @@ msgstr ""
 msgid "Esta semana no se vende %s (%s)."
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:1407
+#: scripts/hacienda/hacienda_hub.gd:1410
 msgid "Estadísticas"
 msgstr ""
 
@@ -3971,7 +3976,7 @@ msgstr ""
 msgid "Este no se cuenta. Se sabrá cuando pase."
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:768 scripts/hacienda/hacienda_hub.gd:1414
+#: scripts/expedition/expedition_screen.gd:791 scripts/hacienda/hacienda_hub.gd:1417
 msgid "Estrés"
 msgstr ""
 
@@ -3979,7 +3984,7 @@ msgstr ""
 msgid "estrés"
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:1413
+#: scripts/expedition/expedition_screen.gd:1448
 #, c-format
 msgid "estrés %+d"
 msgstr ""
@@ -3989,7 +3994,7 @@ msgstr ""
 msgid "Estrés %+d a la cuadrilla."
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:964 scripts/ui/hero_card.gd:137
+#: scripts/expedition/expedition_screen.gd:989 scripts/ui/hero_card.gd:137
 #, c-format
 msgid "Estrés %d"
 msgstr ""
@@ -4007,12 +4012,12 @@ msgstr ""
 msgid "Está a salvo, pero esta versión del juego no la puede abrir."
 msgstr ""
 
-#: scripts/state/hacienda_state.gd:887
+#: scripts/state/hacienda_state.gd:894
 #, c-format
 msgid "Está cerrado esta semana (%s)."
 msgstr ""
 
-#: scripts/state/hacienda_state.gd:826
+#: scripts/state/hacienda_state.gd:833
 msgid "Está fijado: ya no se quita."
 msgstr ""
 
@@ -4024,7 +4029,7 @@ msgstr ""
 msgid "Están en el Archivo Familiar."
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:2440
+#: scripts/hacienda/hacienda_hub.gd:2443
 #, c-format
 msgid "Evento: %s"
 msgstr ""
@@ -4042,19 +4047,19 @@ msgstr ""
 msgid "Expediciones: %d, cumplidas: %d"
 msgstr ""
 
-#: scripts/state/expedition_state.gd:1255
+#: scripts/state/expedition_state.gd:1260
 msgid "Expedición"
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:1168
+#: scripts/expedition/expedition_screen.gd:1201
 msgid "Explorando: flechas o clic en una sala vecina. Clic en un héroe para verlo."
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:1750
+#: scripts/hacienda/hacienda_hub.gd:1753
 msgid "Explorar todo"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:1781
+#: scripts/hacienda/hacienda_hub.gd:1784
 #, c-format
 msgid "Explorar todo (%d ₡)"
 msgstr ""
@@ -4073,7 +4078,7 @@ msgstr ""
 msgid "F2 abre y cierra · 1–%d cambian de libro · flechas, la lista"
 msgstr ""
 
-#: scripts/combat/combat_controller.gd:797 scripts/combat/combat_controller.gd:1415
+#: scripts/combat/combat_controller.gd:800 scripts/combat/combat_controller.gd:1418
 msgid "Falla"
 msgstr ""
 
@@ -4131,16 +4136,16 @@ msgstr ""
 msgid "Feria Nocturna (vender)"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:1350 scripts/hacienda/hacienda_hub.gd:1376
+#: scripts/hacienda/hacienda_hub.gd:1353 scripts/hacienda/hacienda_hub.gd:1379
 #, c-format
 msgid "Ficha de %s"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:617
+#: scripts/hacienda/hacienda_hub.gd:620
 msgid "Fija"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:860
+#: scripts/hacienda/hacienda_hub.gd:863
 msgid "Fijado"
 msgstr ""
 
@@ -4148,23 +4153,23 @@ msgstr ""
 msgid "Fijado: no se pierde con rasgos nuevos."
 msgstr ""
 
-#: scripts/state/hacienda_state.gd:816
+#: scripts/state/hacienda_state.gd:823
 msgid "Fijar"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:615
+#: scripts/hacienda/hacienda_hub.gd:618
 #, c-format
 msgid ""
 "Fijar %s\n"
 "%s"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:612
+#: scripts/hacienda/hacienda_hub.gd:615
 #, c-format
 msgid "Fijar — %d ₡"
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:2166
+#: scripts/expedition/expedition_screen.gd:2221
 msgid "Fin de la expedición"
 msgstr ""
 
@@ -4172,7 +4177,7 @@ msgstr ""
 msgid "Firmeza"
 msgstr ""
 
-#: scripts/state/hacienda_state.gd:1278
+#: scripts/state/hacienda_state.gd:1285
 #, c-format
 msgid "Flores para %s. En la hacienda se habla más bajito esa tarde: estrés -%d a cada héroe."
 msgstr ""
@@ -4185,20 +4190,20 @@ msgstr ""
 msgid "Fogata"
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:1537 scripts/expedition/expedition_screen.gd:1544
+#: scripts/expedition/expedition_screen.gd:1572 scripts/expedition/expedition_screen.gd:1579
 msgid "Fogata de trocha"
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:1639
+#: scripts/expedition/expedition_screen.gd:1692
 #, c-format
 msgid "Fogata — %s"
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:1574
+#: scripts/expedition/expedition_screen.gd:1626
 msgid "Fogata — la comida"
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:1598
+#: scripts/expedition/expedition_screen.gd:1651
 #, c-format
 msgid "Fogata — respiro: %d puntos"
 msgstr ""
@@ -4236,11 +4241,11 @@ msgid ""
 "Lo que dicen en la expedición, en globos sobre su cabeza y en el registro. Nunca detienen la pelea."
 msgstr ""
 
-#: scripts/autoload/game_state.gd:20
+#: scripts/autoload/game_state.gd:21
 msgid "Fuego"
 msgstr ""
 
-#: scripts/autoload/game_state.gd:323
+#: scripts/autoload/game_state.gd:324
 msgid "Fuera de combate"
 msgstr ""
 
@@ -4253,15 +4258,15 @@ msgstr ""
 msgid "física de %s"
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:792
+#: scripts/expedition/expedition_screen.gd:815
 msgid "físico"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:963
+#: scripts/hacienda/hacienda_hub.gd:966
 msgid "gana plata"
 msgstr ""
 
-#: scripts/state/hacienda_state.gd:776 scripts/state/hacienda_state.gd:776
+#: scripts/state/hacienda_state.gd:783 scripts/state/hacienda_state.gd:783
 msgid "ganó"
 msgstr ""
 
@@ -4299,12 +4304,12 @@ msgstr ""
 msgid "Grande"
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:586
+#: scripts/expedition/expedition_screen.gd:609
 msgid "grande: ocupa dos posiciones"
 msgstr ""
 
-#: scripts/domain/hub_activities.gd:119 scripts/domain/town_events.gd:195 scripts/hacienda/hacienda_hub.gd:563 scripts/hacienda/hacienda_hub.gd:946
-#: scripts/hacienda/hacienda_hub.gd:1138 scripts/hacienda/hacienda_hub.gd:1273 scripts/ui/item_tooltip.gd:104 scripts/ui/shop_slot.gd:35
+#: scripts/domain/hub_activities.gd:119 scripts/domain/town_events.gd:195 scripts/hacienda/hacienda_hub.gd:566 scripts/hacienda/hacienda_hub.gd:949
+#: scripts/hacienda/hacienda_hub.gd:1141 scripts/hacienda/hacienda_hub.gd:1276 scripts/ui/item_tooltip.gd:104 scripts/ui/shop_slot.gd:35
 msgid "gratis"
 msgstr ""
 
@@ -4316,7 +4321,7 @@ msgstr ""
 msgid "Guardabosques"
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:1551
+#: scripts/expedition/expedition_screen.gd:1586
 msgid "Guardan la leña para más adelante."
 msgstr ""
 
@@ -4324,11 +4329,11 @@ msgstr ""
 msgid "Guardar"
 msgstr ""
 
-#: scripts/ui/report_card.gd:35
+#: scripts/ui/report_card.gd:36
 msgid "Guardar reporte"
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:1915
+#: scripts/expedition/expedition_screen.gd:1970
 msgid "Guardia"
 msgstr ""
 
@@ -4336,11 +4341,11 @@ msgstr ""
 msgid "Guardia: mitad de daño y de estrés, aunque sea magia."
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:1470 scripts/ui/archive_bestiary_page.gd:91 scripts/ui/hero_card.gd:148
+#: scripts/hacienda/hacienda_hub.gd:1473 scripts/ui/archive_bestiary_page.gd:91 scripts/ui/hero_card.gd:148
 msgid "Habilidades"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:1535
+#: scripts/hacienda/hacienda_hub.gd:1538
 msgid "Habilidades de fogata"
 msgstr ""
 
@@ -4349,12 +4354,12 @@ msgstr ""
 msgid "Había %s, pero no cabe en la alforja."
 msgstr ""
 
-#: scripts/state/hacienda_state.gd:1319
+#: scripts/state/hacienda_state.gd:1326
 #, c-format
 msgid "Hace falta llevar: %s."
 msgstr ""
 
-#: scripts/expedition/mission_flow.gd:50 scripts/expedition/mission_flow.gd:65
+#: scripts/expedition/mission_flow.gd:51 scripts/expedition/mission_flow.gd:66
 msgid "Hacer campo en la alforja"
 msgstr ""
 
@@ -4362,11 +4367,11 @@ msgstr ""
 msgid "Hacienda del Abuelo"
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:1222
+#: scripts/expedition/expedition_screen.gd:1256
 msgid "Hambre"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:756
+#: scripts/hacienda/hacienda_hub.gd:759
 #, c-format
 msgid "Hasta %d rasgos malos y %d buenos por semana (Sala de Pacientes)"
 msgstr ""
@@ -4375,7 +4380,7 @@ msgstr ""
 msgid "Hay otra partida en save.json, de una versión anterior. Al liberar un espacio, entra ahí la próxima vez que se abra el juego."
 msgstr ""
 
-#: scripts/state/hacienda_state.gd:1420
+#: scripts/state/hacienda_state.gd:1427
 msgid "Hecho"
 msgstr ""
 
@@ -4383,15 +4388,15 @@ msgstr ""
 msgid "Herramientas"
 msgstr ""
 
-#: scripts/autoload/game_state.gd:20
+#: scripts/autoload/game_state.gd:21
 msgid "Hielo"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:1413
+#: scripts/hacienda/hacienda_hub.gd:1416
 msgid "hp"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:1413
+#: scripts/hacienda/hacienda_hub.gd:1416
 msgid "hp_max"
 msgstr ""
 
@@ -4399,7 +4404,7 @@ msgstr ""
 msgid "Héroes"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:1290
+#: scripts/hacienda/hacienda_hub.gd:1293
 #, c-format
 msgid "Héroes %d/%d · cuadrilla %d/%d"
 msgstr ""
@@ -4408,11 +4413,11 @@ msgstr ""
 msgid "Héroes caídos"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:1726
+#: scripts/hacienda/hacienda_hub.gd:1729
 msgid "Héroes de mucha resolución no salen a expediciones fáciles: sube la dificultad o cambia la cuadrilla."
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:289
+#: scripts/hacienda/hacienda_hub.gd:292
 #, c-format
 msgid "Héroes de resolución %d–%d. Sobrevivientes ganan %d XP de resolución. Enemigos x%.2f PV, x%.2f daño, x%.2f estrés; paga x%.2f."
 msgstr ""
@@ -4432,7 +4437,7 @@ msgstr ""
 msgid "Héroes que se quedaron: %+d estrés"
 msgstr ""
 
-#: scripts/state/hacienda_state.gd:1192
+#: scripts/state/hacienda_state.gd:1199
 #, c-format
 msgid "Héroes que se quedaron: %+d estrés."
 msgstr ""
@@ -4471,7 +4476,7 @@ msgstr ""
 msgid "Ignora %d%% de protección"
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:812
+#: scripts/expedition/expedition_screen.gd:835
 msgid "ignora la guardia"
 msgstr ""
 
@@ -4479,22 +4484,22 @@ msgstr ""
 msgid "Ilustraciones, retratos, poses y el pueblo generados en una computadora local con Stable Diffusion 1.5 (modelo DreamShaper 8, de Lykon), ControlNet e IP-Adapter, con las herramientas del proyecto (tools/)."
 msgstr ""
 
-#: scripts/autoload/game_state.gd:249
+#: scripts/autoload/game_state.gd:250
 #, c-format
 msgid "Infernal: cuesta también %d Fragmento Infernal"
 msgid_plural "Infernal: cuesta también %d Fragmentos Infernales"
 msgstr[0] ""
 msgstr[1] ""
 
-#: scripts/expedition/expedition_screen.gd:784 scripts/hacienda/hacienda_hub.gd:1324 scripts/hacienda/hacienda_hub.gd:1340
+#: scripts/expedition/expedition_screen.gd:807 scripts/hacienda/hacienda_hub.gd:1327 scripts/hacienda/hacienda_hub.gd:1343
 msgid "Inmune"
 msgstr ""
 
-#: scripts/autoload/game_state.gd:257
+#: scripts/autoload/game_state.gd:258
 msgid "Inmune a"
 msgstr ""
 
-#: scripts/autoload/game_state.gd:427
+#: scripts/autoload/game_state.gd:428
 msgid "inmune a"
 msgstr ""
 
@@ -4503,7 +4508,7 @@ msgstr ""
 msgid "Inmune a: %s"
 msgstr ""
 
-#: scripts/autoload/game_state.gd:260
+#: scripts/autoload/game_state.gd:261
 #, c-format
 msgid "Inmune: %s"
 msgstr ""
@@ -4517,7 +4522,7 @@ msgctxt "map_letter:boss"
 msgid "J"
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:818
+#: scripts/expedition/expedition_screen.gd:841
 #, c-format
 msgid "jala %d adelante"
 msgstr ""
@@ -4544,20 +4549,20 @@ msgstr ""
 msgid "Juego: %s (%d/%d)"
 msgstr ""
 
-#: scripts/autoload/game_state.gd:269
+#: scripts/autoload/game_state.gd:270
 #, c-format
 msgid "Juego: %s (%s)"
 msgstr ""
 
-#: scripts/ui/slot_card.gd:88
+#: scripts/ui/slot_card.gd:98
 msgid "Jugada en esta sesión"
 msgstr ""
 
-#: scripts/autoload/game_state.gd:402
+#: scripts/autoload/game_state.gd:403
 msgid "La alforja está llena."
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:2015
+#: scripts/expedition/expedition_screen.gd:2070
 msgid "La alforja no tiene nada que sirva en combate."
 msgstr ""
 
@@ -4589,11 +4594,11 @@ msgstr ""
 msgid "La Casa Comunal está cerrada esta semana (%s)."
 msgstr ""
 
-#: scripts/state/hacienda_state.gd:796
+#: scripts/state/hacienda_state.gd:803
 msgid "la Clínica de Espantos"
 msgstr ""
 
-#: scripts/state/hacienda_state.gd:820
+#: scripts/state/hacienda_state.gd:827
 msgid "La Clínica está cerrada esta semana."
 msgstr ""
 
@@ -4601,20 +4606,20 @@ msgstr ""
 msgid "La Clínica y el EBAIS"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:617
+#: scripts/hacienda/hacienda_hub.gd:620
 msgid "La conoce"
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:1398 scripts/ui/archive_log_page.gd:77
+#: scripts/expedition/expedition_screen.gd:1433 scripts/ui/archive_log_page.gd:77
 msgid "La cuadrilla"
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:187
+#: scripts/expedition/expedition_screen.gd:207
 #, c-format
 msgid "La cuadrilla entra a %s (%s)."
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:1432 scripts/expedition/expedition_screen.gd:2089
+#: scripts/expedition/expedition_screen.gd:181 scripts/expedition/expedition_screen.gd:1467 scripts/expedition/expedition_screen.gd:2145
 msgid "La cuadrilla ha caído. La hacienda guarda silencio."
 msgstr ""
 
@@ -4627,22 +4632,27 @@ msgstr ""
 msgid "La cuadrilla recibe %+d%% de estrés en combate."
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:2073
+#: scripts/expedition/expedition_screen.gd:2128
 #, c-format
 msgid "La cuadrilla retrocede a %s. Lo que dejaron atrás sigue ahí."
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:1221
+#: scripts/expedition/expedition_screen.gd:203
+#, c-format
+msgid "La cuadrilla sigue donde quedó: %s (%s)."
+msgstr ""
+
+#: scripts/expedition/expedition_screen.gd:1255
 #, c-format
 msgid "La cuadrilla tiene hambre. Comer cuesta %d gallo pinto (hay quien come por varios); llevan %d. Quien no come lo va a sentir."
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:1219
+#: scripts/expedition/expedition_screen.gd:1253
 #, c-format
 msgid "La cuadrilla tiene hambre. Comer cuesta %d gallo pinto (uno por héroe); llevan %d. Quien no come lo va a sentir."
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:1208
+#: scripts/expedition/expedition_screen.gd:1242
 msgid "La cuadrilla vuelve a la hacienda sin terminar el trabajo. Se llevan lo que ya habían encontrado; la paga del objetivo y la experiencia se quedan en el sótano."
 msgstr ""
 
@@ -4663,6 +4673,19 @@ msgstr ""
 
 #: scripts/expedition/victory_screen.gd:177
 msgid "La expedición"
+msgstr ""
+
+#: scripts/ui/report_card.gd:40
+#, c-format
+msgid "La expedición (%s) quedó guardada: con Continuar, la cuadrilla sigue donde estaba."
+msgstr ""
+
+#: scripts/hacienda/hacienda_hub.gd:226
+msgid "La expedición guardada no se pudo recuperar. La cuadrilla está de vuelta en la hacienda."
+msgstr ""
+
+#: scripts/ui/expedition_menu.gd:31
+msgid "La expedición se guarda sola. Al continuar la partida, la cuadrilla sigue donde quedó."
 msgstr ""
 
 #: scripts/domain/residents.gd:18 scripts/domain/town_events.gd:180 scripts/state/hacienda_state.gd:62
@@ -4722,16 +4745,16 @@ msgstr ""
 msgid "La ira ciega de un compañero"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:2397
+#: scripts/hacienda/hacienda_hub.gd:2400
 #, c-format
 msgid "La llave está completa. Falta vencer a %d jefes de región (van %d)."
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:632
+#: scripts/hacienda/hacienda_hub.gd:635
 msgid "La lleva"
 msgstr ""
 
-#: scripts/combat/combat_controller.gd:1355
+#: scripts/combat/combat_controller.gd:1358
 #, c-format
 msgid "La luz baja a %d."
 msgstr ""
@@ -4780,12 +4803,12 @@ msgstr ""
 msgid "La niebla se lleva a %s: se pierde de la cuadrilla y no estará en la próxima pelea."
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:1686
+#: scripts/expedition/expedition_screen.gd:1740
 #, c-format
 msgid "La noche pasa tranquila. Amanece y la Luz vuelve a %d."
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:187
+#: scripts/expedition/expedition_screen.gd:203 scripts/expedition/expedition_screen.gd:207
 msgid "la oscuridad"
 msgstr ""
 
@@ -4799,24 +4822,28 @@ msgstr ""
 msgid "La paga del encargo: %+d%%."
 msgstr ""
 
-#: scripts/expedition/mission_flow.gd:151
+#: scripts/expedition/mission_flow.gd:154
 msgid "La paga, la experiencia y lo ganado se cobran al volver a la hacienda. Pueden seguir explorando, pero si la cuadrilla cae, se pierde el encargo."
 msgstr ""
 
-#: scripts/ui/report_card.gd:96
+#: scripts/ui/report_card.gd:102
 #, c-format
 msgid "La partida %d es de una versión más nueva del juego (partida v%d; esta versión lee hasta la v%d). Si se abriera aquí, se podría dañar."
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:1804
+#: scripts/hacienda/hacienda_hub.gd:1807
 msgid "La partida se guarda sola."
 msgstr ""
 
-#: scripts/combat/combat_controller.gd:452
+#: scripts/ui/report_card.gd:41
+msgid "La pelea empieza de nuevo desde la primera ronda."
+msgstr ""
+
+#: scripts/combat/combat_controller.gd:454
 msgid "La pelea se alarga y los nervios no dan más."
 msgstr ""
 
-#: scripts/combat/combat_controller.gd:450
+#: scripts/combat/combat_controller.gd:452
 msgid "La pelea se está alargando: la cuadrilla empieza a desesperarse."
 msgstr ""
 
@@ -4833,11 +4860,11 @@ msgstr ""
 msgid "La pulpería no compra equipo; %s se venden en %s."
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:2073
+#: scripts/expedition/expedition_screen.gd:2128
 msgid "la sala anterior"
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:2157
+#: scripts/expedition/expedition_screen.gd:2207
 msgid "La sala queda en silencio."
 msgstr ""
 
@@ -4851,11 +4878,11 @@ msgstr ""
 msgid "La terminal está cerrada esta semana (%s)."
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:1277
+#: scripts/hacienda/hacienda_hub.gd:1280
 msgid "La terminal está cerrada esta semana."
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:2422
+#: scripts/hacienda/hacienda_hub.gd:2425
 #, c-format
 msgid "la tiene %s; sale al vencer a ese jefe en %s o más difícil."
 msgstr ""
@@ -4865,11 +4892,11 @@ msgstr ""
 msgid "La tumba está vacía: volvió del más allá en la semana %d. La lápida se queda, para que no se confíe."
 msgstr ""
 
-#: scripts/ui/slot_card.gd:102
+#: scripts/ui/slot_card.gd:112
 msgid "La última"
 msgstr ""
 
-#: scripts/ui/report_card.gd:37
+#: scripts/ui/report_card.gd:38
 msgid "La última vez el juego se cerró de golpe. ¿Quiere guardar un reporte?"
 msgstr ""
 
@@ -4877,7 +4904,7 @@ msgstr ""
 msgid "las armas y armaduras"
 msgstr ""
 
-#: scripts/state/hacienda_state.gd:1273
+#: scripts/state/hacienda_state.gd:1280
 msgid "Las flores de esta semana ya están puestas."
 msgstr ""
 
@@ -4898,33 +4925,33 @@ msgstr ""
 msgid "Le cae a toda la cuadrilla en su próximo turno (+%d%% de daño)."
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:934
+#: scripts/hacienda/hacienda_hub.gd:937
 msgid "Le quita el Quebranto"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:615
+#: scripts/hacienda/hacienda_hub.gd:618
 #, c-format
 msgid "Le sale en cada fogata%s."
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:1544
+#: scripts/expedition/expedition_screen.gd:1579
 #, c-format
 msgid "Leña: %d. Acampar gasta una: comen, usan habilidades de campamento (%d puntos de respiro) y duermen. La Luz vuelve a %d, pero la noche puede traer una emboscada."
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:1833 scripts/ui/settings_card.gd:20
+#: scripts/hacienda/hacienda_hub.gd:1836 scripts/ui/settings_card.gd:20
 msgid "Listo"
 msgstr ""
 
-#: scripts/combat/combat_controller.gd:1651
+#: scripts/combat/combat_controller.gd:1654
 msgid "llama refuerzos"
 msgstr ""
 
-#: scripts/autoload/game_state.gd:530
+#: scripts/autoload/game_state.gd:532
 msgid "llave"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:2388
+#: scripts/hacienda/hacienda_hub.gd:2391
 msgid "Llave del Portón"
 msgstr ""
 
@@ -4938,16 +4965,16 @@ msgstr ""
 msgid "Llega al %s."
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:1175
+#: scripts/hacienda/hacienda_hub.gd:1178
 #, c-format
 msgid "Llevar %s en vez de otra habilidad (gratis, solo en el pueblo)."
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:1173
+#: scripts/hacienda/hacienda_hub.gd:1176
 msgid "Llevar…"
 msgstr ""
 
-#: scripts/expedition/mission_flow.gd:93
+#: scripts/expedition/mission_flow.gd:95
 msgid "Lo dejan como está. Ya saben dónde queda."
 msgstr ""
 
@@ -4969,16 +4996,16 @@ msgid_plural "Lo jala %d posiciones hacia adelante"
 msgstr[0] ""
 msgstr[1] ""
 
-#: scripts/hacienda/hacienda_hub.gd:1780
+#: scripts/hacienda/hacienda_hub.gd:1783
 #, c-format
 msgid "Lo justo (%d ₡)"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:1745
+#: scripts/hacienda/hacienda_hub.gd:1748
 msgid "Lo justo para el encargo"
 msgstr ""
 
-#: scripts/expedition/mission_flow.gd:65
+#: scripts/expedition/mission_flow.gd:66
 #, c-format
 msgid "Lo que dejen aquí, aquí se queda. Hace falta liberar %d."
 msgstr ""
@@ -5048,7 +5075,7 @@ msgstr ""
 msgid "Los logros quedan guardados aparte: valen para todas las campañas."
 msgstr ""
 
-#: scripts/combat/combat_controller.gd:1114
+#: scripts/combat/combat_controller.gd:1117
 msgid "Los reflejos se deshacen en la niebla."
 msgstr ""
 
@@ -5057,7 +5084,7 @@ msgstr ""
 msgid "Los santos ocupan %d espacios de la alforja."
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:1487 scripts/expedition/expedition_screen.gd:1490
+#: scripts/expedition/expedition_screen.gd:1522 scripts/expedition/expedition_screen.gd:1525
 msgid "Lugar extraño"
 msgstr ""
 
@@ -5065,12 +5092,12 @@ msgstr ""
 msgid "lugar extraño"
 msgstr ""
 
-#: scripts/autoload/game_state.gd:292
+#: scripts/autoload/game_state.gd:293
 #, c-format
 msgid "Luz %+d"
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:822
+#: scripts/expedition/expedition_screen.gd:845
 #, c-format
 msgid "luz %+d"
 msgstr ""
@@ -5090,19 +5117,19 @@ msgstr ""
 msgid "Luz %d a %d"
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:507
+#: scripts/expedition/expedition_screen.gd:530
 #, c-format
 msgid "Luz %d · %s"
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:508
+#: scripts/expedition/expedition_screen.gd:531
 #, c-format
 msgid ""
 "Luz %d · %s\n"
 "%s"
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:1467 scripts/state/mission_state.gd:747
+#: scripts/expedition/expedition_screen.gd:1502 scripts/state/mission_state.gd:747
 #, c-format
 msgid "Luz -%d"
 msgstr ""
@@ -5159,7 +5186,7 @@ msgstr ""
 msgid "Maldición: en expedición, lo que lo cura le da %d%% menos PV"
 msgstr ""
 
-#: scripts/domain/curse_rules.gd:110 scripts/expedition/expedition_screen.gd:1901
+#: scripts/domain/curse_rules.gd:110 scripts/expedition/expedition_screen.gd:1956
 msgid "Maldición: en pelea solo puede usar habilidades de ataque"
 msgstr ""
 
@@ -5167,7 +5194,7 @@ msgstr ""
 msgid "Maldición: mientras viva, la cuadrilla no puede retirarse de una pelea"
 msgstr ""
 
-#: scripts/domain/curse_rules.gd:108 scripts/expedition/expedition_screen.gd:1916
+#: scripts/domain/curse_rules.gd:108 scripts/expedition/expedition_screen.gd:1971
 msgid "Maldición: no puede ponerse en guardia"
 msgstr ""
 
@@ -5175,7 +5202,7 @@ msgstr ""
 msgid "Maldito"
 msgstr ""
 
-#: scripts/autoload/game_state.gd:245
+#: scripts/autoload/game_state.gd:246
 msgid "Maldito: mucho poder, con su precio"
 msgstr ""
 
@@ -5183,7 +5210,7 @@ msgstr ""
 msgid "Malo"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:541
+#: scripts/hacienda/hacienda_hub.gd:544
 #, c-format
 msgid "Mandar a %s (estrés %d) una semana — no sale de expedición:"
 msgstr ""
@@ -5200,7 +5227,7 @@ msgstr ""
 msgid "Mañas a media pelea"
 msgstr ""
 
-#: scripts/expedition/mission_flow.gd:75
+#: scripts/expedition/mission_flow.gd:77
 msgid "Mejor no"
 msgstr ""
 
@@ -5209,19 +5236,19 @@ msgstr ""
 msgid "Mejora · %s: %s"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:741
+#: scripts/hacienda/hacienda_hub.gd:744
 #, c-format
 msgid "Mejorar — %d Reliq.%s + %d ₡"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:692
+#: scripts/hacienda/hacienda_hub.gd:695
 #, c-format
 msgid ""
 "Mejoras del edificio\n"
 "Clic para %s la lista."
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:1799 scenes/hacienda/hacienda_hub.tscn:207
+#: scripts/hacienda/hacienda_hub.gd:1802 scripts/ui/expedition_menu.gd:18 scripts/ui/expedition_menu.gd:26 scenes/hacienda/hacienda_hub.tscn:207
 msgid "Menú"
 msgstr ""
 
@@ -5231,7 +5258,13 @@ msgid ""
 "Ajustes, volver al título o salir del juego."
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:2184
+#: scripts/ui/expedition_menu.gd:21
+msgid ""
+"Menú (Esc)\n"
+"Volver al título o salir. La expedición queda guardada donde está."
+msgstr ""
+
+#: scripts/hacienda/hacienda_hub.gd:2187
 msgid "Menú de desarrollo"
 msgstr ""
 
@@ -5241,7 +5274,7 @@ msgid ""
 "Plata infinita, pasar la semana, subir resolución."
 msgstr ""
 
-#: scripts/state/expedition_state.gd:870
+#: scripts/state/expedition_state.gd:875
 msgid "mini-jefe"
 msgstr ""
 
@@ -5250,12 +5283,12 @@ msgstr ""
 msgid "misión %s"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:275
+#: scripts/hacienda/hacienda_hub.gd:278
 #, c-format
 msgid "Modo Pura Vida %s."
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:270
+#: scripts/hacienda/hacienda_hub.gd:273
 msgid "Modo Pura Vida (como el modo Radiante): suben de resolución más rápido y aceptan expediciones de hasta 2 niveles menos."
 msgstr ""
 
@@ -5279,11 +5312,11 @@ msgstr ""
 msgid "Motor"
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:1908
+#: scripts/expedition/expedition_screen.gd:1963
 msgid "Moverse"
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:1825
+#: scripts/expedition/expedition_screen.gd:1880
 msgid "Moverse: elige con quién cambiar de lugar (clic en un héroe al lado, o flechas y Enter; Esc o Cancelar para volver)."
 msgstr ""
 
@@ -5292,11 +5325,11 @@ msgstr ""
 msgid "Moverse: solo alcanza la posición %s; si %s sale de ahí, falla."
 msgstr ""
 
-#: scripts/autoload/game_state.gd:319
+#: scripts/autoload/game_state.gd:320
 msgid "Muestra la vida exacta, los ataques y las debilidades de los enemigos"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:2406
+#: scripts/hacienda/hacienda_hub.gd:2409
 msgid "Mutaciones en las regiones ya limpiadas"
 msgstr ""
 
@@ -5305,7 +5338,7 @@ msgstr ""
 msgid "Mutación en las regiones ya limpiadas: %s. %s"
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:593
+#: scripts/expedition/expedition_screen.gd:616
 #, c-format
 msgid "mutación: %s"
 msgstr ""
@@ -5332,23 +5365,23 @@ msgstr ""
 msgid "mágica de %s"
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:792
+#: scripts/expedition/expedition_screen.gd:815
 msgid "mágico"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:969
+#: scripts/hacienda/hacienda_hub.gd:972
 msgid "más estrés"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:1610
+#: scripts/hacienda/hacienda_hub.gd:1613
 msgid "máx."
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:1383
+#: scripts/hacienda/hacienda_hub.gd:1386
 msgid "máxima"
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:714 scripts/expedition/victory_screen.gd:329
+#: scripts/expedition/expedition_screen.gd:737 scripts/expedition/victory_screen.gd:329
 msgid "máximo"
 msgstr ""
 
@@ -5361,7 +5394,7 @@ msgstr ""
 msgid "Nada con «%s»."
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:1396
+#: scripts/expedition/expedition_screen.gd:1431
 msgid "Nada esta vez."
 msgstr ""
 
@@ -5369,7 +5402,7 @@ msgstr ""
 msgid "Nadie de la cuadrilla descansa aquí todavía. El zacate está recién cortado, por si acaso."
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:1812
+#: scripts/expedition/expedition_screen.gd:1867
 msgid "Nadie se puede curar: los heridos están embargados."
 msgstr ""
 
@@ -5389,15 +5422,15 @@ msgstr ""
 msgid "Nervios"
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:857
+#: scripts/expedition/expedition_screen.gd:880
 msgid "Ninguna"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:1527
+#: scripts/hacienda/hacienda_hub.gd:1530
 msgid "Ninguno todavía: nacen peleando y acampando juntos."
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:1509
+#: scripts/hacienda/hacienda_hub.gd:1512
 msgid "Ninguno."
 msgstr ""
 
@@ -5427,12 +5460,12 @@ msgstr ""
 msgid "No alcanza la plata (%d ₡)."
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:1278 scripts/state/hacienda_state.gd:416 scripts/state/hacienda_state.gd:440 scripts/state/hacienda_state.gd:473
+#: scripts/hacienda/hacienda_hub.gd:1281 scripts/state/hacienda_state.gd:416 scripts/state/hacienda_state.gd:440 scripts/state/hacienda_state.gd:473
 #: scripts/ui/shop_slot.gd:63
 msgid "No alcanza la plata."
 msgstr ""
 
-#: scripts/state/hacienda_state.gd:92 scripts/state/hacienda_state.gd:1020
+#: scripts/state/hacienda_state.gd:92 scripts/state/hacienda_state.gd:1027
 #, c-format
 msgid "No alcanza: %s cuesta %d ₡."
 msgstr ""
@@ -5447,8 +5480,8 @@ msgstr ""
 msgid "No alcanza: contratar a %s cuesta %d ₡."
 msgstr ""
 
-#: scripts/domain/building_upgrades.gd:102 scripts/domain/gear_ranks.gd:80 scripts/state/hacienda_state.gd:830 scripts/state/hacienda_state.gd:1317
-#: scripts/state/hacienda_state.gd:1409
+#: scripts/domain/building_upgrades.gd:102 scripts/domain/gear_ranks.gd:80 scripts/state/hacienda_state.gd:837 scripts/state/hacienda_state.gd:1324
+#: scripts/state/hacienda_state.gd:1416
 #, c-format
 msgid "No alcanza: cuesta %d ₡."
 msgstr ""
@@ -5463,14 +5496,14 @@ msgstr ""
 msgid "No alcanza: el rango %d cuesta %d ₡."
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:1771
+#: scripts/hacienda/hacienda_hub.gd:1774
 #, c-format
 msgid "No cabe en la alforja: falta %d espacio. Vende botín en las tiendas antes de salir."
 msgid_plural "No cabe en la alforja: faltan %d espacios. Vende botín en las tiendas antes de salir."
 msgstr[0] ""
 msgstr[1] ""
 
-#: scripts/state/hacienda_state.gd:1321
+#: scripts/state/hacienda_state.gd:1328
 msgid "No cabe en la alforja: haga campo primero."
 msgstr ""
 
@@ -5495,15 +5528,15 @@ msgstr ""
 msgid "No es una habilidad de su oficio."
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:1922
+#: scripts/expedition/expedition_screen.gd:1977
 msgid "No hace nada este turno."
 msgstr ""
 
-#: scripts/state/hacienda_state.gd:1375
+#: scripts/state/hacienda_state.gd:1382
 msgid "No hay camas libres en la hacienda."
 msgstr ""
 
-#: scripts/state/hacienda_state.gd:1231
+#: scripts/state/hacienda_state.gd:1238
 msgid "No hay camas libres para el forastero."
 msgstr ""
 
@@ -5511,7 +5544,7 @@ msgstr ""
 msgid "No hay ese espacio."
 msgstr ""
 
-#: scripts/autoload/game_state.gd:388
+#: scripts/autoload/game_state.gd:389
 #, c-format
 msgid "No hay espacio en la alforja para guardar %s."
 msgstr ""
@@ -5521,15 +5554,15 @@ msgstr ""
 msgid "No hay espacio en la alforja para guardar el equipo de %s."
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:1278
+#: scripts/hacienda/hacienda_hub.gd:1281
 msgid "No hay más camas en la hacienda."
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:1208
+#: scripts/hacienda/hacienda_hub.gd:1211
 msgid "No hay más candidatos esta semana."
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:617
+#: scripts/hacienda/hacienda_hub.gd:620
 msgid "No la conoce"
 msgstr ""
 
@@ -5537,32 +5570,32 @@ msgstr ""
 msgid "No les alcanza la Luz."
 msgstr ""
 
-#: scripts/expedition/mission_flow.gd:202 scripts/state/expedition_state.gd:169 scripts/state/mission_state.gd:728
+#: scripts/expedition/mission_flow.gd:208 scripts/state/expedition_state.gd:169 scripts/state/mission_state.gd:728
 #, c-format
 msgid "No llevan %s."
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:1495 scripts/state/expedition_state.gd:240
+#: scripts/expedition/expedition_screen.gd:1530 scripts/state/expedition_state.gd:240
 msgid "No pasa nada."
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:1537
+#: scripts/expedition/expedition_screen.gd:1572
 msgid "No queda leña para acampar. Solo pueden calentarse las manos."
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:460
+#: scripts/hacienda/hacienda_hub.gd:463
 msgid "No queda nada de esto en el taller esta semana. La otra semana el herrero trae otras armas y armaduras."
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:372
+#: scripts/hacienda/hacienda_hub.gd:375
 msgid "No quieren ir"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:935
+#: scripts/hacienda/hacienda_hub.gd:938
 msgid "No sale de expedición esta semana"
 msgstr ""
 
-#: scripts/state/hacienda_state.gd:1394
+#: scripts/state/hacienda_state.gd:1401
 msgid "No se encontró."
 msgstr ""
 
@@ -5570,7 +5603,7 @@ msgstr ""
 msgid "No se pudo borrar"
 msgstr ""
 
-#: scripts/ui/report_card.gd:58
+#: scripts/ui/report_card.gd:64
 msgid "No se pudo guardar el reporte. Revise que haya espacio en el disco e inténtelo de nuevo."
 msgstr ""
 
@@ -5586,7 +5619,7 @@ msgstr ""
 msgid "No se puede resistir."
 msgstr ""
 
-#: scripts/autoload/game_state.gd:370 scripts/state/expedition_state.gd:410 scripts/state/hacienda_state.gd:218
+#: scripts/autoload/game_state.gd:371 scripts/state/expedition_state.gd:410 scripts/state/hacienda_state.gd:218
 msgid "No tienes ese artículo."
 msgstr ""
 
@@ -5636,7 +5669,7 @@ msgid ""
 "La hacienda del abuelo espera a su heredero."
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:2380
+#: scripts/hacienda/hacienda_hub.gd:2383
 msgid "NUEVO"
 msgstr ""
 
@@ -5649,7 +5682,7 @@ msgstr ""
 msgid "Nuevo recuerdo en el Diario del abuelo: «%s»."
 msgstr ""
 
-#: scripts/state/hacienda_state.gd:1216
+#: scripts/state/hacienda_state.gd:1223
 msgid "Nuevos candidatos en la terminal."
 msgstr ""
 
@@ -5657,7 +5690,7 @@ msgstr ""
 msgid "Objetivo:"
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:341 scripts/ui/skill_button.gd:174
+#: scripts/expedition/expedition_screen.gd:364 scripts/ui/skill_button.gd:174
 #, c-format
 msgid "Objetivo: %s"
 msgstr ""
@@ -5671,11 +5704,11 @@ msgstr ""
 msgid "Oferta: %s (%d ₡)"
 msgstr ""
 
-#: scripts/autoload/game_state.gd:21
+#: scripts/autoload/game_state.gd:22
 msgid "Oscuridad"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:1037
+#: scripts/hacienda/hacienda_hub.gd:1040
 msgid "Otras habilidades del oficio — lleva 4; cambiarlas es gratis en el pueblo"
 msgstr ""
 
@@ -5725,7 +5758,7 @@ msgstr ""
 msgid "para los suyos"
 msgstr ""
 
-#: scripts/ui/report_card.gd:97
+#: scripts/ui/report_card.gd:103
 msgid "Para seguir con ella, instale la versión más nueva. Mientras tanto no se toca, y puede jugar en otra partida."
 msgstr ""
 
@@ -5761,7 +5794,7 @@ msgstr ""
 msgid "Partida abierta: %d"
 msgstr ""
 
-#: scripts/ui/report_card.gd:93
+#: scripts/ui/report_card.gd:99
 msgid "Partida de una versión más nueva"
 msgstr ""
 
@@ -5771,33 +5804,33 @@ msgid ""
 "Cómo volver a jugarla."
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:744
+#: scripts/hacienda/hacienda_hub.gd:747
 #, c-format
 msgid "Pasa a: %s."
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:1467
+#: scripts/expedition/expedition_screen.gd:1502
 msgid "Pasan despacio, tanteando cada paso. La trampa no salta."
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:1922
+#: scripts/expedition/expedition_screen.gd:1977
 msgid "Pasar"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:2227
+#: scripts/hacienda/hacienda_hub.gd:2230
 #, c-format
 msgid "Pasar a la semana %d ya (sin expedición)"
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:1462
+#: scripts/expedition/expedition_screen.gd:1497
 msgid "Pasar con cuidado"
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:879
+#: scripts/expedition/expedition_screen.gd:902
 msgid "Pasar una posición hacia adelante (más cerca de los enemigos)."
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:880
+#: scripts/expedition/expedition_screen.gd:903
 msgid "Pasar una posición hacia atrás."
 msgstr ""
 
@@ -5824,7 +5857,7 @@ msgstr ""
 msgid "Peleas ganadas: %d"
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:191
+#: scripts/expedition/expedition_screen.gd:211
 #, c-format
 msgid "Peligro de la región — %s"
 msgstr ""
@@ -5850,7 +5883,7 @@ msgstr ""
 msgid "Perdido"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:961
+#: scripts/hacienda/hacienda_hub.gd:964
 msgid "pierde plata"
 msgstr ""
 
@@ -5859,12 +5892,12 @@ msgstr ""
 msgid "Plata de los sucesos del pueblo: %s"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:2196
+#: scripts/hacienda/hacienda_hub.gd:2199
 #, c-format
 msgid "Plata infinita %s."
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:2192
+#: scripts/hacienda/hacienda_hub.gd:2195
 #, c-format
 msgid "Plata infinita (%d ₡ siempre)"
 msgstr ""
@@ -5874,12 +5907,12 @@ msgstr ""
 msgid "Pleito con %s"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:548
+#: scripts/hacienda/hacienda_hub.gd:551
 #, c-format
 msgid "Pleito con %s: aquí se puede arreglar (%d%%; seguro si van los dos a la Iglesia o la Cantina)."
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:2214
+#: scripts/hacienda/hacienda_hub.gd:2217
 msgid "Poner"
 msgstr ""
 
@@ -5894,25 +5927,25 @@ msgstr[1] ""
 msgid "Por conseguir"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:809
+#: scripts/hacienda/hacienda_hub.gd:812
 msgid "Por semana: un tratamiento de rasgos malos y uno de rasgos buenos; las enfermedades, cuando sea. Precios según la resolución."
 msgstr ""
 
-#: scripts/ui/slot_card.gd:112
+#: scripts/ui/slot_card.gd:122
 msgid "Portón abierto"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:1402
+#: scripts/hacienda/hacienda_hub.gd:1405
 #, c-format
 msgid "Posiciones ideales en combate: %s"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:1642
+#: scripts/hacienda/hacienda_hub.gd:1645
 #, c-format
 msgid "Posiciones ideales: %s"
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:973
+#: scripts/expedition/expedition_screen.gd:998
 #, c-format
 msgid "Posición %d%s"
 msgstr ""
@@ -5929,26 +5962,26 @@ msgstr[1] ""
 msgid "Potencia los accesorios un %d%% (%d turnos)"
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:768
+#: scripts/expedition/expedition_screen.gd:791
 msgid "Prec"
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:965
+#: scripts/expedition/expedition_screen.gd:990
 #, c-format
 msgid "Prec %d"
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:642
+#: scripts/expedition/expedition_screen.gd:665
 #, c-format
 msgid "Prec %d · Esq %d · Vel %d · Crít %d%% · Prot %d%%"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:544
+#: scripts/hacienda/hacienda_hub.gd:547
 #, c-format
 msgid "Precio para Resolución %d: ×%s (los héroes curtidos pagan más; las mejoras del edificio lo bajan)."
 msgstr ""
 
-#: scripts/autoload/game_state.gd:234 scripts/hacienda/hacienda_hub.gd:1416
+#: scripts/autoload/game_state.gd:235 scripts/hacienda/hacienda_hub.gd:1419
 msgid "Precisión"
 msgstr ""
 
@@ -5982,32 +6015,32 @@ msgstr ""
 msgid "Programado con ayuda de Claude Code (Anthropic)."
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:768
+#: scripts/expedition/expedition_screen.gd:791
 msgid "Prot"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:1419
+#: scripts/hacienda/hacienda_hub.gd:1422
 msgid "prot"
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:967 scripts/ui/hero_card.gd:139
+#: scripts/expedition/expedition_screen.gd:992 scripts/ui/hero_card.gd:139
 #, c-format
 msgid "Prot %d%%"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:1419
+#: scripts/hacienda/hacienda_hub.gd:1422
 msgid "Protección"
 msgstr ""
 
-#: scripts/autoload/game_state.gd:235
+#: scripts/autoload/game_state.gd:236
 msgid "Protección %"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:1739
+#: scripts/hacienda/hacienda_hub.gd:1742
 msgid "Provisiones"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:1742
+#: scripts/hacienda/hacienda_hub.gd:1745
 msgid "Provisiones recomendadas para esta expedición:"
 msgstr ""
 
@@ -6064,7 +6097,7 @@ msgstr ""
 msgid "Puede escoger camino"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:940
+#: scripts/hacienda/hacienda_hub.gd:943
 #, c-format
 msgid "Puede pasar (%d%%)"
 msgstr ""
@@ -6089,30 +6122,30 @@ msgstr ""
 msgid "Puntos de vida. Quien llega a 0 queda Al Borde."
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:269
+#: scripts/hacienda/hacienda_hub.gd:272
 msgid "Pura Vida"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:1413
+#: scripts/hacienda/hacienda_hub.gd:1416
 msgid "PV"
 msgstr ""
 
-#: scripts/expedition/mission_flow.gd:191
+#: scripts/expedition/mission_flow.gd:196
 #, c-format
 msgid "PV %d de %d. No pelea, y los espantos le tiran igual. A cuestas recibe la mitad de cada golpe, pero quien carga anda más lento y esquiva menos. Un héroe en Guardia le tapa los golpes."
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:1250
+#: scripts/hacienda/hacienda_hub.gd:1253
 #, c-format
 msgid "PV %d · Vel %d · Prot %d%% · Posiciones %s"
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:1411
+#: scripts/expedition/expedition_screen.gd:1446
 #, c-format
 msgid "PV %d → %d"
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:963 scripts/expedition/mission_tracker.gd:104 scripts/ui/hero_card.gd:136
+#: scripts/expedition/expedition_screen.gd:988 scripts/expedition/mission_tracker.gd:104 scripts/ui/hero_card.gd:136
 #, c-format
 msgid "PV %d/%d"
 msgstr ""
@@ -6122,17 +6155,17 @@ msgstr ""
 msgid "PV %d/%d · Estrés %d"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:780
+#: scripts/hacienda/hacienda_hub.gd:783
 #, c-format
 msgid "PV %d/%d · Estrés %d%s"
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:606
+#: scripts/expedition/expedition_screen.gd:629
 #, c-format
 msgid "PV [b]%d/%d[/b] (%d%%) · Vel %d · Esq %d · Prec %d"
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:639
+#: scripts/expedition/expedition_screen.gd:662
 #, c-format
 msgid "PV [b]%d/%d[/b] · Estrés [b]%d[/b]/200"
 msgstr ""
@@ -6142,26 +6175,26 @@ msgstr ""
 msgid "PV de %s: %s"
 msgstr ""
 
-#: scripts/autoload/game_state.gd:235 scripts/domain/gear_ranks.gd:57
+#: scripts/autoload/game_state.gd:236 scripts/domain/gear_ranks.gd:57
 msgid "PV máx."
 msgstr ""
 
-#: scripts/ui/report_card.gd:82
+#: scripts/ui/report_card.gd:88
 msgid ""
 "Página de reportes\n"
 "Abre el navegador en el formulario para reportar un problema."
 msgstr ""
 
-#: scripts/expedition/mission_flow.gd:197
+#: scripts/expedition/mission_flow.gd:202
 msgid "Que camine por su cuenta"
 msgstr ""
 
-#: scripts/expedition/mission_flow.gd:195
+#: scripts/expedition/mission_flow.gd:200
 #, c-format
 msgid "Que cargue %s"
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:982 scripts/hacienda/hacienda_hub.gd:1390 scripts/ui/hero_card.gd:53
+#: scripts/expedition/expedition_screen.gd:1007 scripts/hacienda/hacienda_hub.gd:1393 scripts/ui/hero_card.gd:53
 #, c-format
 msgid "Quebranto: %s"
 msgstr ""
@@ -6171,31 +6204,31 @@ msgstr ""
 msgid "Quedan %d semanas"
 msgstr ""
 
-#: scripts/autoload/game_state.gd:286
+#: scripts/autoload/game_state.gd:287
 #, c-format
 msgid "Quita %d de estrés"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:933
+#: scripts/hacienda/hacienda_hub.gd:936
 #, c-format
 msgid "Quita %d–%d de estrés al terminar la semana"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:566
+#: scripts/hacienda/hacienda_hub.gd:569
 #, c-format
 msgid "Quita %d–%d de estrés y el Quebranto al terminar la semana."
 msgstr ""
 
-#: scripts/autoload/game_state.gd:297
+#: scripts/autoload/game_state.gd:298
 msgid "Quita TODOS los males"
 msgstr ""
 
-#: scripts/autoload/game_state.gd:302
+#: scripts/autoload/game_state.gd:303
 #, c-format
 msgid "Quita: %s"
 msgstr ""
 
-#: scripts/state/hacienda_state.gd:814
+#: scripts/state/hacienda_state.gd:821
 msgid "Quitar"
 msgstr ""
 
@@ -6208,31 +6241,31 @@ msgstr ""
 msgid "Qué {lo|la} mató: %s"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:1138
+#: scripts/hacienda/hacienda_hub.gd:1141
 #, c-format
 msgid "Rango %d — %s"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:2133
+#: scripts/hacienda/hacienda_hub.gd:2136
 #, c-format
 msgid "Rango %d: %s%s"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:1136
+#: scripts/hacienda/hacienda_hub.gd:1139
 #, c-format
 msgid "Rango %d: Maestría"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:1134
+#: scripts/hacienda/hacienda_hub.gd:1137
 #, c-format
 msgid "Rango %d: Resolución %d"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:1126
+#: scripts/hacienda/hacienda_hub.gd:1129
 msgid "Rango máx."
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:2127
+#: scripts/hacienda/hacienda_hub.gd:2130
 msgid "Rango máximo"
 msgstr ""
 
@@ -6257,15 +6290,15 @@ msgstr ""
 msgid "Rasgos"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:832
+#: scripts/hacienda/hacienda_hub.gd:835
 msgid "Rasgos buenos"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:832
+#: scripts/hacienda/hacienda_hub.gd:835
 msgid "Rasgos malos"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:1506
+#: scripts/hacienda/hacienda_hub.gd:1509
 msgid "Rasgos y enfermedades"
 msgstr ""
 
@@ -6274,16 +6307,16 @@ msgstr ""
 msgid "Rastros: %d de %d"
 msgstr ""
 
-#: scripts/autoload/game_state.gd:20
+#: scripts/autoload/game_state.gd:21
 msgid "Rayo"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:1993
+#: scripts/hacienda/hacienda_hub.gd:1996
 #, c-format
 msgid "Rebaja esta semana: %d%%"
 msgstr ""
 
-#: scripts/state/hacienda_state.gd:1336
+#: scripts/state/hacienda_state.gd:1343
 #, c-format
 msgid "Recibe: %s"
 msgstr ""
@@ -6302,11 +6335,11 @@ msgid ""
 "Sin sacudidas ni respiración de los personajes; los destellos y los movimientos de la pelea son más cortos."
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:588
+#: scripts/expedition/expedition_screen.gd:611
 msgid "reflejo: si lo golpean, asusta"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:2131
+#: scripts/hacienda/hacienda_hub.gd:2134
 msgid "Reforzar"
 msgstr ""
 
@@ -6314,12 +6347,12 @@ msgstr ""
 msgid "refuerzan"
 msgstr ""
 
-#: scripts/state/hacienda_state.gd:1188
+#: scripts/state/hacienda_state.gd:1195
 #, c-format
 msgid "Regalaban %s, pero no cabía en la alforja."
 msgstr ""
 
-#: scripts/state/hacienda_state.gd:1186
+#: scripts/state/hacienda_state.gd:1193
 #, c-format
 msgid "Regalo: %s (en la alforja)."
 msgstr ""
@@ -6334,7 +6367,7 @@ msgstr ""
 msgid "Regiones limpiadas: %d"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:2288
+#: scripts/hacienda/hacienda_hub.gd:2291
 msgid "Reiniciar"
 msgstr ""
 
@@ -6348,7 +6381,7 @@ msgid ""
 "Las tarjetas de ayuda vuelven a salir, una vez cada una, como en la primera semana."
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:2270
+#: scripts/hacienda/hacienda_hub.gd:2273
 msgid "Reiniciar el juego desde cero…"
 msgstr ""
 
@@ -6374,17 +6407,17 @@ msgstr ""
 msgid "remedios y vendas"
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:1226
+#: scripts/expedition/expedition_screen.gd:1260
 #, c-format
 msgid "Repartir lo que hay (%d de %d gallo pinto)"
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:2108
+#: scripts/expedition/expedition_screen.gd:2164
 #, c-format
 msgid "Repelieron la emboscada.%s"
 msgstr ""
 
-#: scripts/ui/report_card.gd:52 scripts/ui/settings_card.gd:109
+#: scripts/ui/report_card.gd:58 scripts/ui/settings_card.gd:109
 msgid "Reportar problema"
 msgstr ""
 
@@ -6394,7 +6427,7 @@ msgid ""
 "Guarda un .zip con la partida, el registro del juego y la versión, para adjuntarlo en la página de reportes. No se envía nada solo."
 msgstr ""
 
-#: scripts/ui/report_card.gd:63
+#: scripts/ui/report_card.gd:69
 msgid "Reporte guardado"
 msgstr ""
 
@@ -6407,24 +6440,24 @@ msgstr ""
 msgid "Resist."
 msgstr ""
 
-#: scripts/autoload/game_state.gd:265 scripts/autoload/game_state.gd:432
+#: scripts/autoload/game_state.gd:266 scripts/autoload/game_state.gd:433
 #, c-format
 msgid "Resist. %s %+d%%"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:1421
+#: scripts/hacienda/hacienda_hub.gd:1424
 msgid "Resist. estrés"
 msgstr ""
 
-#: scripts/autoload/game_state.gd:235
+#: scripts/autoload/game_state.gd:236
 msgid "Resist. estrés %"
 msgstr ""
 
-#: scripts/autoload/game_state.gd:257
+#: scripts/autoload/game_state.gd:258
 msgid "Resiste"
 msgstr ""
 
-#: scripts/autoload/game_state.gd:427
+#: scripts/autoload/game_state.gd:428
 msgid "resiste"
 msgstr ""
 
@@ -6433,20 +6466,20 @@ msgstr ""
 msgid "Resiste: %s"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:1433
+#: scripts/hacienda/hacienda_hub.gd:1436
 msgid "Resistencias"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:2241
+#: scripts/hacienda/hacienda_hub.gd:2244
 msgid "Resolución"
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:964 scripts/hacienda/cemetery_page.gd:164 scripts/ui/archive_log_page.gd:112
+#: scripts/expedition/expedition_screen.gd:989 scripts/hacienda/cemetery_page.gd:164 scripts/ui/archive_log_page.gd:112
 #, c-format
 msgid "Resolución %d"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:1384
+#: scripts/hacienda/hacienda_hub.gd:1387
 #, c-format
 msgid "Resolución %d · %s (%s)"
 msgstr ""
@@ -6458,20 +6491,20 @@ msgid ""
 "Sube con la XP de resolución de cada expedición cumplida."
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:715
+#: scripts/expedition/expedition_screen.gd:738
 #, c-format
 msgid "Resolución [b]%d[/b] · %s (%s)"
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:1309 scripts/expedition/expedition_screen.gd:1313
+#: scripts/expedition/expedition_screen.gd:1344 scripts/expedition/expedition_screen.gd:1348
 msgid "Resultado"
 msgstr ""
 
-#: scripts/combat/combat_controller.gd:354 scripts/expedition/expedition_screen.gd:1918
+#: scripts/combat/combat_controller.gd:356 scripts/expedition/expedition_screen.gd:1973
 msgid "Retirada"
 msgstr ""
 
-#: scripts/combat/combat_controller.gd:954
+#: scripts/combat/combat_controller.gd:957
 msgid "retrocede"
 msgstr ""
 
@@ -6482,11 +6515,11 @@ msgid_plural "Retrocede %d posiciones"
 msgstr[0] ""
 msgstr[1] ""
 
-#: scripts/expedition/expedition_screen.gd:820
+#: scripts/expedition/expedition_screen.gd:843
 msgid "revuelve la posición"
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:824
+#: scripts/expedition/expedition_screen.gd:847
 msgid "roba colones"
 msgstr ""
 
@@ -6494,7 +6527,7 @@ msgstr ""
 msgid "Rápida (×1.5)"
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:1918
+#: scripts/expedition/expedition_screen.gd:1973
 #, c-format
 msgid "Sacar a la cuadrilla de la pelea: %d%% de salir (si falla, se pierde el turno). Todos ganan %d de estrés y vuelven a la sala anterior; los enemigos se quedan esperando.%s"
 msgstr ""
@@ -6509,7 +6542,7 @@ msgstr ""
 msgid "Sacudir al recibir golpes"
 msgstr ""
 
-#: scripts/autoload/game_state.gd:21
+#: scripts/autoload/game_state.gd:22
 msgid "Sagrado"
 msgstr ""
 
@@ -6523,30 +6556,36 @@ msgid ""
 "Cierra el juego."
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:1777
+#: scripts/hacienda/hacienda_hub.gd:1780
 msgid "Salir así"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:370
+#: scripts/hacienda/hacienda_hub.gd:373
 #, c-format
 msgid "Salir con la cuadrilla (%d héroes)."
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:369 scenes/hacienda/hacienda_hub.tscn:200
+#: scripts/hacienda/hacienda_hub.gd:372 scenes/hacienda/hacienda_hub.tscn:200
 msgid "Salir de expedición"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:1815 scripts/ui/report_card.gd:93
+#: scripts/hacienda/hacienda_hub.gd:1818 scripts/ui/expedition_menu.gd:38 scripts/ui/report_card.gd:99
 msgid "Salir del juego"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:1815
+#: scripts/hacienda/hacienda_hub.gd:1818
 msgid ""
 "Salir del juego\n"
 "Guarda la partida y cierra el juego."
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:603
+#: scripts/ui/expedition_menu.gd:38
+msgid ""
+"Salir del juego\n"
+"La expedición queda guardada."
+msgstr ""
+
+#: scripts/expedition/expedition_screen.gd:626
 #, c-format
 msgid "Salud: [b]%d%%[/b]"
 msgstr ""
@@ -6555,7 +6594,7 @@ msgstr ""
 msgid "Sangrado, Luz, Reliquias…"
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:1027
+#: scripts/expedition/expedition_screen.gd:1052
 msgid ""
 "Santo de madera\n"
 "Cada uno ocupa 2 espacios. Se entrega al volver a la hacienda."
@@ -6566,7 +6605,7 @@ msgstr ""
 msgid "Se abre al %s."
 msgstr ""
 
-#: scripts/autoload/game_state.gd:530
+#: scripts/autoload/game_state.gd:532
 #, c-format
 msgid "Se abre con la %s completa y %d jefes vencidos."
 msgstr ""
@@ -6584,12 +6623,12 @@ msgstr ""
 msgid "Se acumula: cada aplicación nueva se suma a la anterior."
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:1498
+#: scripts/hacienda/hacienda_hub.gd:1501
 #, c-format
 msgid "Se aprende en la Casa Comunal: %s"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:2287
+#: scripts/hacienda/hacienda_hub.gd:2290
 msgid "Se borra la partida guardada (y su respaldo) y el juego empieza como la primera vez. No se puede deshacer."
 msgstr ""
 
@@ -6597,7 +6636,7 @@ msgstr ""
 msgid "Se borran la campaña y su respaldo. No se puede deshacer. Las otras partidas no se tocan."
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:1915
+#: scripts/expedition/expedition_screen.gd:1970
 msgid "Se cubre: recibe la mitad del daño físico hasta su próximo turno."
 msgstr ""
 
@@ -6605,11 +6644,11 @@ msgstr ""
 msgid "Se cura en la Clínica de Espantos."
 msgstr ""
 
-#: scripts/state/hacienda_state.gd:776
+#: scripts/state/hacienda_state.gd:783
 msgid "se enfermó de"
 msgstr ""
 
-#: scripts/state/expedition_state.gd:865
+#: scripts/state/expedition_state.gd:870
 msgid "Se escapó: esta vez no hay recompensa."
 msgstr ""
 
@@ -6620,16 +6659,16 @@ msgid_plural "Se guarda %d que la cuadrilla no ha visto."
 msgstr[0] ""
 msgstr[1] ""
 
-#: scripts/state/hacienda_state.gd:776
+#: scripts/state/hacienda_state.gd:783
 msgid "se le pegó"
 msgstr ""
 
-#: scripts/combat/combat_controller.gd:1361
+#: scripts/combat/combat_controller.gd:1364
 #, c-format
 msgid "Se llevó %d colones."
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:873
+#: scripts/hacienda/hacienda_hub.gd:876
 msgid "Se queda la semana en la Clínica."
 msgstr ""
 
@@ -6649,7 +6688,7 @@ msgstr ""
 msgid "Se revelan las salas cercanas."
 msgstr ""
 
-#: scripts/state/hacienda_state.gd:1245
+#: scripts/state/hacienda_state.gd:1252
 #, c-format
 msgid "Se robaron: %s."
 msgstr ""
@@ -6667,12 +6706,12 @@ msgstr ""
 msgid "Se suma al daño de sus ataques."
 msgstr ""
 
-#: scripts/autoload/game_state.gd:321
+#: scripts/autoload/game_state.gd:322
 #, c-format
 msgid "Se usa en %s"
 msgstr ""
 
-#: scripts/autoload/game_state.gd:324
+#: scripts/autoload/game_state.gd:325
 msgid "Se usa en lugares extraños"
 msgstr ""
 
@@ -6680,11 +6719,11 @@ msgstr ""
 msgid "Se usa en un lugar extraño."
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:1708
+#: scripts/hacienda/hacienda_hub.gd:1711
 msgid "Se va de la hacienda y no vuelve."
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:808
+#: scripts/expedition/expedition_screen.gd:831
 #, c-format
 msgid "se vuelve %s"
 msgstr ""
@@ -6693,19 +6732,19 @@ msgstr ""
 msgid "Secreto"
 msgstr ""
 
-#: scripts/expedition/mission_flow.gd:204
+#: scripts/expedition/mission_flow.gd:210
 msgid "Seguir"
 msgstr ""
 
-#: scripts/expedition/mission_flow.gd:155 scripts/expedition/mission_flow.gd:168
+#: scripts/expedition/mission_flow.gd:158 scripts/expedition/mission_flow.gd:172
 msgid "Seguir explorando"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:1803
+#: scripts/hacienda/hacienda_hub.gd:1806 scripts/ui/expedition_menu.gd:30
 msgid "Seguir jugando"
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:1547
+#: scripts/expedition/expedition_screen.gd:1582
 msgid "Seguir sin acampar"
 msgstr ""
 
@@ -6714,12 +6753,12 @@ msgstr ""
 msgid "Sem. %d"
 msgstr ""
 
-#: scripts/hacienda/cemetery_page.gd:204 scripts/hacienda/hacienda_hub.gd:347 scripts/ui/archive_log_page.gd:69
+#: scripts/hacienda/cemetery_page.gd:204 scripts/hacienda/hacienda_hub.gd:350 scripts/ui/archive_log_page.gd:69
 #, c-format
 msgid "Semana %d"
 msgstr ""
 
-#: scripts/ui/slot_card.gd:81
+#: scripts/ui/slot_card.gd:84
 #, c-format
 msgid "Semana %d · %d ₡ · %d de %d regiones limpiadas"
 msgstr ""
@@ -6729,7 +6768,7 @@ msgstr ""
 msgid "Semana %d, %s (%s)"
 msgstr ""
 
-#: scripts/state/hacienda_state.gd:756
+#: scripts/state/hacienda_state.gd:763
 #, c-format
 msgid "Semana %d."
 msgstr ""
@@ -6760,12 +6799,16 @@ msgstr ""
 msgid "Si mata a un fichado"
 msgstr ""
 
+#: scripts/ui/expedition_menu.gd:33
+msgid "Si salen en media pelea, la pelea vuelve a empezar desde la primera ronda, con la misma suerte."
+msgstr ""
+
 #: scripts/ui/skill_button.gd:192
 #, c-format
 msgid "Si se movió: %s"
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:1488 scripts/expedition/expedition_screen.gd:1504
+#: scripts/expedition/expedition_screen.gd:1523 scripts/expedition/expedition_screen.gd:1539
 msgid "Siguen adelante sin mirar atrás."
 msgstr ""
 
@@ -6777,12 +6820,12 @@ msgstr ""
 msgid "Silenciar"
 msgstr ""
 
-#: scripts/combat/combat_controller.gd:1096
+#: scripts/combat/combat_controller.gd:1099
 #, c-format
 msgid "Sin %s, los demás se deshacen en ceniza."
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:1776
+#: scripts/hacienda/hacienda_hub.gd:1779
 msgid "Sin comida, la cuadrilla pasa hambre; sin candelas, camina a oscuras."
 msgstr ""
 
@@ -6790,19 +6833,19 @@ msgstr ""
 msgid "sin efecto"
 msgstr ""
 
-#: scripts/domain/gear_ranks.gd:56 scripts/hacienda/hacienda_hub.gd:728
+#: scripts/domain/gear_ranks.gd:56 scripts/hacienda/hacienda_hub.gd:731
 msgid "sin mejora"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:2440
+#: scripts/hacienda/hacienda_hub.gd:2443
 msgid "Sin novedades esta semana"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:782
+#: scripts/hacienda/hacienda_hub.gd:785
 msgid "Sin rasgos ni enfermedades."
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:1414
+#: scripts/expedition/expedition_screen.gd:1449
 msgid "sin un rasguño"
 msgstr ""
 
@@ -6810,7 +6853,7 @@ msgstr ""
 msgid "Sin XP"
 msgstr ""
 
-#: scripts/autoload/game_state.gd:317
+#: scripts/autoload/game_state.gd:318
 #, c-format
 msgid "Sirve en: %s"
 msgstr ""
@@ -6824,7 +6867,7 @@ msgstr ""
 msgid "Solo al vencer a su jefe se limpia una región, se abren las que siguen y aparecen los recuerdos del abuelo."
 msgstr ""
 
-#: scripts/autoload/game_state.gd:323
+#: scripts/autoload/game_state.gd:324
 msgid "Solo en combate (gasta el turno)"
 msgstr ""
 
@@ -6832,14 +6875,14 @@ msgstr ""
 msgid "Solo se usa en combate."
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:609
+#: scripts/hacienda/hacienda_hub.gd:612
 #, c-format
 msgid ""
 "Soltar %s\n"
 "Vuelve a salir al azar, como las demás."
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:608
+#: scripts/hacienda/hacienda_hub.gd:611
 msgid "Soltar (gratis)"
 msgstr ""
 
@@ -6858,19 +6901,19 @@ msgstr ""
 msgid "Sorpresa: %d%% que los sorprendan, %d%% de sorprenderlos."
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:1415
+#: scripts/hacienda/hacienda_hub.gd:1418
 msgid "speed"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:1414
+#: scripts/hacienda/hacienda_hub.gd:1417
 msgid "stress"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:1421
+#: scripts/hacienda/hacienda_hub.gd:1424
 msgid "stress_resist"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:1709
+#: scripts/hacienda/hacienda_hub.gd:1712
 msgid "Su equipo regresa a la alforja."
 msgstr ""
 
@@ -6883,7 +6926,7 @@ msgstr ""
 msgid "subir %s a nivel %d"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:1661
+#: scripts/hacienda/hacienda_hub.gd:1664
 msgid "Subir de rango (más adelante)"
 msgstr ""
 
@@ -6891,7 +6934,7 @@ msgstr ""
 msgid "Suceso"
 msgstr ""
 
-#: scripts/autoload/game_state.gd:286
+#: scripts/autoload/game_state.gd:287
 #, c-format
 msgid "Suma %d de estrés"
 msgstr ""
@@ -6927,7 +6970,7 @@ msgid ""
 "Letra más grande o más pequeña en los menús y las tarjetas. Lo que ya está abierto cambia al volver a abrirlo."
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:1496
+#: scripts/hacienda/hacienda_hub.gd:1499
 #, c-format
 msgid "También sabe (no la lleva): %s"
 msgstr ""
@@ -6946,11 +6989,11 @@ msgstr ""
 msgid "Terminal de Buses"
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:1603
+#: scripts/expedition/expedition_screen.gd:1656
 msgid "Terminar el campamento (los puntos que sobren se pierden)."
 msgstr ""
 
-#: scripts/autoload/game_state.gd:21
+#: scripts/autoload/game_state.gd:22
 msgid "Tierra"
 msgstr ""
 
@@ -6958,11 +7001,11 @@ msgstr ""
 msgid "Toda la campaña"
 msgstr ""
 
-#: scripts/autoload/game_state.gd:281
+#: scripts/autoload/game_state.gd:282
 msgid "toda la cuadrilla"
 msgstr ""
 
-#: scripts/combat/battle_unit.gd:339 scripts/expedition/expedition_screen.gd:727
+#: scripts/combat/battle_unit.gd:339 scripts/expedition/expedition_screen.gd:750
 msgid "toda la expedición"
 msgstr ""
 
@@ -6974,7 +7017,7 @@ msgstr ""
 msgid "Todavía no la sabe: se aprende en la Casa Comunal."
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:1225
+#: scripts/hacienda/hacienda_hub.gd:1228
 #, c-format
 msgid "Todavía no llegan en el bus (%d)"
 msgstr ""
@@ -6995,7 +7038,7 @@ msgstr ""
 msgid "todo"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:2228
+#: scripts/hacienda/hacienda_hub.gd:2231
 msgid "Todo lo de un cambio de semana: descanso en la hacienda, fin de la Iglesia/Cantina y la Clínica, candidatos nuevos y el evento del pueblo."
 msgstr ""
 
@@ -7023,7 +7066,7 @@ msgid ""
 "%s"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:1065 scripts/ui/spec_box.gd:50
+#: scripts/hacienda/hacienda_hub.gd:1068 scripts/ui/spec_box.gd:50
 msgid "Tomar este camino"
 msgstr ""
 
@@ -7036,41 +7079,41 @@ msgstr ""
 msgid "Totales de la campaña"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:2493
+#: scripts/hacienda/hacienda_hub.gd:2496
 #, c-format
 msgid "Traer de vuelta a %s — %s, Resolución %d"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:2490
+#: scripts/hacienda/hacienda_hub.gd:2493
 msgid "Traer de vuelta a uno"
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:1447 scripts/expedition/map_view.gd:35
+#: scripts/expedition/expedition_screen.gd:1482 scripts/expedition/map_view.gd:35
 msgid "Trampa"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:787
+#: scripts/hacienda/hacienda_hub.gd:790
 #, c-format
 msgid ""
 "Tratar\n"
 "(%d)"
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:1771
+#: scripts/expedition/expedition_screen.gd:1826
 #, c-format
 msgid "Turno de %s — habilidad, artículo de la alforja, o cambiar equipo (pierde el turno)."
 msgstr ""
 
-#: scripts/combat/combat_controller.gd:557 scripts/combat/combat_controller.gd:601
+#: scripts/combat/combat_controller.gd:559 scripts/combat/combat_controller.gd:603
 #, c-format
 msgid "Turno: %s"
 msgstr ""
 
-#: scripts/autoload/game_state.gd:281
+#: scripts/autoload/game_state.gd:282
 msgid "un aliado"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:2120
+#: scripts/hacienda/hacienda_hub.gd:2123
 msgid "un arma"
 msgstr ""
 
@@ -7083,11 +7126,11 @@ msgstr ""
 msgid "Un colapso mental, frente a: %s"
 msgstr ""
 
-#: scripts/autoload/game_state.gd:281 scripts/autoload/game_state.gd:290 scripts/expedition/expedition_screen.gd:1829
+#: scripts/autoload/game_state.gd:282 scripts/autoload/game_state.gd:291 scripts/expedition/expedition_screen.gd:1884
 msgid "un enemigo"
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:1829
+#: scripts/expedition/expedition_screen.gd:1884
 msgid "un héroe"
 msgstr ""
 
@@ -7095,11 +7138,11 @@ msgstr ""
 msgid "Un héroe se une gratis a la hacienda"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:755
+#: scripts/hacienda/hacienda_hub.gd:758
 msgid "Un rasgo malo y uno bueno por semana"
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:1541
+#: scripts/expedition/expedition_screen.gd:1576
 #, c-format
 msgid "Un respiro corto. -%d estrés."
 msgstr ""
@@ -7108,24 +7151,24 @@ msgstr ""
 msgid "Un roguelike de horror gótico tico: la hacienda del abuelo, los espantos de los cuentos y una deuda que no se paga sola."
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:2120
+#: scripts/hacienda/hacienda_hub.gd:2123
 msgid "una armadura"
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:1926
+#: scripts/expedition/expedition_screen.gd:1981
 msgid "una habilidad no alcanza"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:2426
+#: scripts/hacienda/hacienda_hub.gd:2429
 #, c-format
 msgid "una libreta que guarda %s (%s)"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:967
+#: scripts/hacienda/hacienda_hub.gd:970
 msgid "una semana más"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:1162
+#: scripts/hacienda/hacienda_hub.gd:1165
 msgid "Una sola vez: después la puede llevar en vez de otra, gratis."
 msgstr ""
 
@@ -7138,15 +7181,15 @@ msgstr ""
 msgid "Usar %s"
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:1906
+#: scripts/expedition/expedition_screen.gd:1961
 msgid "Usar un artículo (agua de pipa, venda, café...). Usarlo gasta el turno."
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:2010
+#: scripts/expedition/expedition_screen.gd:2065
 msgid "Usarlo gasta el turno."
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:2010
+#: scripts/expedition/expedition_screen.gd:2065
 #, c-format
 msgid "Usarlo gasta el turno. Tecla: %d"
 msgstr ""
@@ -7173,21 +7216,21 @@ msgstr ""
 msgid "Valentía"
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:590
+#: scripts/expedition/expedition_screen.gd:613
 #, c-format
 msgid "variante %s"
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:768
+#: scripts/expedition/expedition_screen.gd:791
 msgid "Vel"
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:967 scripts/ui/hero_card.gd:138
+#: scripts/expedition/expedition_screen.gd:992 scripts/ui/hero_card.gd:138
 #, c-format
 msgid "Vel %d"
 msgstr ""
 
-#: scripts/autoload/game_state.gd:235 scripts/hacienda/hacienda_hub.gd:1415 scripts/ui/settings_card.gd:66
+#: scripts/autoload/game_state.gd:236 scripts/hacienda/hacienda_hub.gd:1418 scripts/ui/settings_card.gd:66
 msgid "Velocidad"
 msgstr ""
 
@@ -7225,7 +7268,7 @@ msgstr ""
 msgid "Vender"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:980
+#: scripts/hacienda/hacienda_hub.gd:983
 msgid "Vendiendo: clic en un artículo (mitad de precio)"
 msgstr ""
 
@@ -7273,7 +7316,7 @@ msgstr ""
 msgid "Versión del juego: %s"
 msgstr ""
 
-#: scripts/ui/slot_card.gd:107
+#: scripts/ui/slot_card.gd:117
 msgid "Versión más nueva"
 msgstr ""
 
@@ -7281,11 +7324,11 @@ msgstr ""
 msgid "Veterano"
 msgstr ""
 
-#: scripts/combat/combat_controller.gd:635
+#: scripts/combat/combat_controller.gd:638
 msgid "Victoria"
 msgstr ""
 
-#: scripts/combat/combat_controller.gd:639
+#: scripts/combat/combat_controller.gd:642
 msgid "Victoria. Cae el último enemigo."
 msgstr ""
 
@@ -7299,7 +7342,7 @@ msgstr ""
 msgid "Viene: %s"
 msgstr ""
 
-#: scripts/autoload/game_state.gd:21
+#: scripts/autoload/game_state.gd:22
 msgid "Viento"
 msgstr ""
 
@@ -7307,7 +7350,7 @@ msgstr ""
 msgid "Vigor"
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:985 scripts/hacienda/hacienda_hub.gd:1392 scripts/ui/hero_card.gd:55
+#: scripts/expedition/expedition_screen.gd:1010 scripts/hacienda/hacienda_hub.gd:1395 scripts/ui/hero_card.gd:55
 #, c-format
 msgid "Virtud: %s"
 msgstr ""
@@ -7327,23 +7370,23 @@ msgstr ""
 msgid "Vistos: %d · Vencidos: %d"
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:2017 scripts/hacienda/hacienda_hub.gd:1778 scripts/hacienda/mission_board.gd:80 scripts/hacienda/resident_card.gd:37
+#: scripts/expedition/expedition_screen.gd:2072 scripts/hacienda/hacienda_hub.gd:1781 scripts/hacienda/mission_board.gd:80 scripts/hacienda/resident_card.gd:37
 #: scripts/hacienda/resident_card.gd:133
 msgid "Volver"
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:2018
+#: scripts/expedition/expedition_screen.gd:2073
 msgid ""
 "Volver\n"
 "A las habilidades. Tecla: Esc"
 msgstr ""
 
-#: scripts/expedition/ending_screen.gd:135 scripts/expedition/expedition_screen.gd:2168 scripts/expedition/mission_flow.gd:153 scripts/expedition/mission_flow.gd:164
-#: scripts/expedition/mission_flow.gd:241 scripts/expedition/victory_screen.gd:141
+#: scripts/expedition/ending_screen.gd:135 scripts/expedition/expedition_screen.gd:2223 scripts/expedition/mission_flow.gd:156 scripts/expedition/mission_flow.gd:168
+#: scripts/expedition/mission_flow.gd:250 scripts/expedition/victory_screen.gd:141
 msgid "Volver a la hacienda"
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:1174
+#: scripts/expedition/expedition_screen.gd:1207
 msgid "Volver a la hacienda sin completar el objetivo. La cuadrilla se lleva los colones y artículos que ya encontró; no hay paga del objetivo ni experiencia de resolución."
 msgstr ""
 
@@ -7355,34 +7398,40 @@ msgstr ""
 msgid "Volver al pueblo (Esc)"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:1809
+#: scripts/hacienda/hacienda_hub.gd:1812 scripts/ui/expedition_menu.gd:34
 msgid "Volver al título"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:1809
+#: scripts/hacienda/hacienda_hub.gd:1812
 msgid ""
 "Volver al título\n"
 "Guarda la partida y vuelve a la pantalla de inicio."
+msgstr ""
+
+#: scripts/ui/expedition_menu.gd:34
+msgid ""
+"Volver al título\n"
+"La expedición queda guardada."
 msgstr ""
 
 #: scripts/ui/archive_log_page.gd:86
 msgid "Volvieron todos."
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:1780
+#: scripts/hacienda/hacienda_hub.gd:1783
 #, c-format
 msgid "Vuelta corta (%d ₡)"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:1745
+#: scripts/hacienda/hacienda_hub.gd:1748
 msgid "Vuelta corta (directo al jefe)"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:2495
+#: scripts/hacienda/hacienda_hub.gd:2498
 msgid "Vuelve con su resolución, pero sin equipo."
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:1524 scripts/ui/hero_card.gd:154
+#: scripts/hacienda/hacienda_hub.gd:1527 scripts/ui/hero_card.gd:154
 msgid "Vínculos"
 msgstr ""
 
@@ -7415,7 +7464,7 @@ msgstr ""
 msgid "Ya está al rango máximo."
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:1752
+#: scripts/hacienda/hacienda_hub.gd:1755
 msgid "Ya está completa."
 msgstr ""
 
@@ -7448,63 +7497,63 @@ msgstr ""
 msgid "Ya no está entre los vivos."
 msgstr ""
 
-#: scripts/state/hacienda_state.gd:1368 scripts/state/hacienda_state.gd:1373
+#: scripts/state/hacienda_state.gd:1375 scripts/state/hacienda_state.gd:1380
 msgid "Ya no se puede."
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:485
+#: scripts/hacienda/hacienda_hub.gd:488
 msgid "Ya se vendió todo lo del puesto. La otra semana la Feria trae otros accesorios."
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:1545
+#: scripts/hacienda/hacienda_hub.gd:1548
 #, c-format
 msgid "Ya sobrevivió %d golpe(s) de gracia en esta expedición."
 msgstr ""
 
-#: scripts/combat/combat_controller.gd:1144
+#: scripts/combat/combat_controller.gd:1147
 msgid "Zarpazo"
 msgstr ""
 
-#: scripts/combat/combat_controller.gd:1425
+#: scripts/combat/combat_controller.gd:1428
 #, c-format
 msgid "¡%s estaba santiguado: el golpe no le hace nada!"
 msgstr ""
 
-#: scripts/combat/combat_controller.gd:1619
+#: scripts/combat/combat_controller.gd:1622
 #, c-format
 msgid "¡%s pitó: llegan refuerzos! %s."
 msgstr ""
 
-#: scripts/combat/combat_controller.gd:1399
+#: scripts/combat/combat_controller.gd:1402
 #, c-format
 msgid "¡%s prepara %s! %s"
 msgstr ""
 
-#: scripts/combat/combat_controller.gd:1633
+#: scripts/combat/combat_controller.gd:1636
 #, c-format
 msgid "¡%s se escapa! Ya no lo van a alcanzar."
 msgstr ""
 
-#: scripts/combat/combat_controller.gd:824
+#: scripts/combat/combat_controller.gd:827
 #, c-format
 msgid "¡%s se santiguó: el golpe no le hace nada!"
 msgstr ""
 
-#: scripts/combat/combat_controller.gd:276
+#: scripts/combat/combat_controller.gd:278
 #, c-format
 msgid "¡%s se santiguó: no le hace nada!"
 msgstr ""
 
-#: scripts/combat/combat_controller.gd:1193
+#: scripts/combat/combat_controller.gd:1196
 #, c-format
 msgid "¡A %s!"
 msgstr ""
 
-#: scripts/combat/combat_controller.gd:957
+#: scripts/combat/combat_controller.gd:960
 msgid "¡Atrás!"
 msgstr ""
 
-#: scripts/combat/combat_controller.gd:957
+#: scripts/combat/combat_controller.gd:960
 msgid "¡Avanza!"
 msgstr ""
 
@@ -7513,7 +7562,7 @@ msgstr ""
 msgid "¡Cayó %s!"
 msgstr ""
 
-#: scripts/state/expedition_state.gd:870
+#: scripts/state/expedition_state.gd:875
 #, c-format
 msgid "¡Cazaron al %s!"
 msgstr ""
@@ -7523,70 +7572,70 @@ msgstr ""
 msgid "¡Combo listo! «%s» contra %s."
 msgstr ""
 
-#: scripts/combat/combat_controller.gd:866
+#: scripts/combat/combat_controller.gd:869
 #, c-format
 msgid "¡Combo! %s"
 msgstr ""
 
-#: scripts/combat/combat_controller.gd:863
+#: scripts/combat/combat_controller.gd:866
 #, c-format
 msgid "¡Combo! %s: %s."
 msgstr ""
 
-#: scripts/combat/combat_controller.gd:1319
+#: scripts/combat/combat_controller.gd:1322
 msgid "¡Crítico!"
 msgstr ""
 
-#: scripts/combat/combat_controller.gd:164
+#: scripts/combat/combat_controller.gd:166
 msgid "¡Emboscada nocturna! "
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:1674
+#: scripts/expedition/expedition_screen.gd:1728
 msgid "¡Emboscada nocturna! Algo sale de la oscuridad."
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:1526
+#: scripts/expedition/expedition_screen.gd:1561
 msgid "¡Emboscada!"
 msgstr ""
 
-#: scripts/combat/combat_controller.gd:1754
+#: scripts/combat/combat_controller.gd:1757
 msgid "¡Empujado!"
 msgstr ""
 
-#: scripts/combat/combat_controller.gd:1754
+#: scripts/combat/combat_controller.gd:1757
 msgid "¡Jalado!"
 msgstr ""
 
-#: scripts/combat/combat_controller.gd:166
+#: scripts/combat/combat_controller.gd:168
 msgid "¡Jefe! "
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:1746
+#: scripts/expedition/expedition_screen.gd:1801
 msgid "¡La cuadrilla los agarra desprevenidos!"
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:1474
+#: scripts/expedition/expedition_screen.gd:1509
 msgid "¡La trampa salta!"
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:1744
+#: scripts/expedition/expedition_screen.gd:1799
 #, c-format
 msgid "¡Los agarraron desprevenidos en la %s!"
 msgstr ""
 
-#: scripts/combat/combat_controller.gd:1404
+#: scripts/combat/combat_controller.gd:1407
 msgid "¡Prepara algo!"
 msgstr ""
 
-#: scripts/combat/combat_controller.gd:341
+#: scripts/combat/combat_controller.gd:343
 msgid "¡Retirada! La cuadrilla sale de la pelea como puede."
 msgstr ""
 
-#: scripts/combat/combat_controller.gd:1754
+#: scripts/combat/combat_controller.gd:1757
 msgid "¡Revuelto!"
 msgstr ""
 
-#: scripts/combat/combat_controller.gd:1636
+#: scripts/combat/combat_controller.gd:1639
 msgid "¡Se escapó!"
 msgstr ""
 
@@ -7595,7 +7644,7 @@ msgstr ""
 msgid "¡Sube a Resolución %d: %s!"
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:2145 scripts/expedition/victory_screen.gd:59
+#: scripts/expedition/run_keeper.gd:56 scripts/expedition/victory_screen.gd:59
 msgid "¡Victoria!"
 msgstr ""
 
@@ -7604,7 +7653,7 @@ msgstr ""
 msgid "¿Borrar la partida %d?"
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:1574
+#: scripts/expedition/expedition_screen.gd:1626
 #, c-format
 msgid "¿Cuánto comen? Tienen %d gallo pinto. La cuenta es para 4 héroes; baja si son menos."
 msgstr ""
@@ -7617,7 +7666,7 @@ msgstr ""
 msgid "¿Qué hace con el contrato del abuelo?"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:2284
+#: scripts/hacienda/hacienda_hub.gd:2287
 msgid "¿Reiniciar todo?"
 msgstr ""
 
@@ -7634,7 +7683,7 @@ msgstr ""
 msgid "Última semana"
 msgstr ""
 
-#: scripts/ui/slot_card.gd:89
+#: scripts/ui/slot_card.gd:99
 #, c-format
 msgid "Última vez: %s"
 msgstr ""
@@ -7644,30 +7693,30 @@ msgstr ""
 msgid "Últimas flores: semana %d."
 msgstr ""
 
-#: scripts/combat/combat_controller.gd:530
+#: scripts/combat/combat_controller.gd:532
 #, c-format
 msgid "— Ronda %d —"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:1456
+#: scripts/hacienda/hacienda_hub.gd:1459
 msgid "— vacío —"
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:879
+#: scripts/expedition/expedition_screen.gd:902
 msgid "← Adelante"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:2171
+#: scripts/hacienda/hacienda_hub.gd:2174
 #, c-format
 msgid "▸ Equipo de %s (clic en un héroe para ponerle o quitarle equipo)"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:2171
+#: scripts/hacienda/hacienda_hub.gd:2174
 #, c-format
 msgid "▾ Equipo de %s  ✕"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:1537
+#: scripts/hacienda/hacienda_hub.gd:1540
 #, c-format
 msgid "◆ %s (%d pts.) — %s"
 msgstr ""
@@ -18473,6 +18522,16 @@ msgid "Desde el mapa, la cuadrilla puede volverse a la hacienda cuando quiera. S
 msgstr ""
 
 #: data/glossary.json
+msgctxt "data:glossary:entries.guardar_expedicion:title"
+msgid "Dejarla para después"
+msgstr ""
+
+#: data/glossary.json
+msgctxt "data:glossary:entries.guardar_expedicion:text"
+msgid "La expedición se guarda sola en cada cuarto y con cada resultado. Pueden volver al título desde el Menú o cerrar el juego donde sea: con Continuar, la cuadrilla sigue ahí mismo, con lo que traía y lo que ya le pasó. Una pelea a medias vuelve a empezar desde la primera ronda, con la misma suerte."
+msgstr ""
+
+#: data/glossary.json
 msgctxt "data:glossary:entries.dificultad:title"
 msgid "Dificultad"
 msgstr ""
@@ -19014,7 +19073,7 @@ msgstr ""
 
 #: data/hints.json
 msgctxt "data:hints:hints.mapa:text"
-msgid "Cada cuadro es un cuarto. Clic en uno de al lado, o las flechas, para avanzar; cada paso gasta Luz. El encargo y cuánto falta están arriba a la derecha. Si la cosa se pone fea, «Abandonar expedición» los trae de vuelta con lo que llevan."
+msgid "Cada cuadro es un cuarto. Clic en uno de al lado, o las flechas, para avanzar; cada paso gasta Luz. El encargo y cuánto falta están arriba a la derecha. Si la cosa se pone fea, «Abandonar expedición» los trae de vuelta con lo que llevan. Y si toca cerrar el juego, tranquilos: la expedición se guarda sola."
 msgstr ""
 
 #: data/hints.json

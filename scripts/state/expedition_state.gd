@@ -1,6 +1,6 @@
 extends "res://scripts/state/hacienda_state.gd"
 
-## GameState, layer 3 of 7 (P9-02, doc 13 §1): one expedition from start_mission to complete_mission.
+## GameState, layer 3 of 8 (P9-02, doc 13 §1): one expedition from start_mission to complete_mission.
 ## Rooms, Luz, hunger, curios, hazards, the roaming mini-boss, fight set-up, rewards. New mission rules are
 ## pure functions in scripts/domain/; this file holds the running mission and applies them.
 
@@ -237,7 +237,7 @@ func pick_curio_option(option: Dictionary) -> Dictionary:
 	var total: float = 0.0
 	for o in table:
 		total += float(o.get("weight", 1))
-	var roll: float = randf() * total
+	var roll: float = Dice.randf() * total
 	for o in table:
 		roll -= float(o.get("weight", 1))
 		if roll <= 0.0:
@@ -255,7 +255,7 @@ func apply_event_outcome(outcome: Dictionary) -> PackedStringArray:
 		if h is Dictionary and not h.get("dead", false):
 			living.append(h)
 	# The hero a single-target effect lands on (the same one for damage and its status).
-	var victim: Dictionary = living[randi() % living.size()] if not living.is_empty() else {}
+	var victim: Dictionary = living[Dice.randi() % living.size()] if not living.is_empty() else {}
 	if outcome.has("heal_party"):
 		for h in living:
 			h["hp"] = mini(int(h["hp"]) + CurseRulesScript.healed(h, int(outcome["heal_party"])), int(h["hp_max"]))
@@ -301,7 +301,7 @@ func apply_event_outcome(outcome: Dictionary) -> PackedStringArray:
 				logs.append(tr("%s: %s (%s) por %d peleas.") % [h.get("name", "?"), b.get("name", ""), CampingSystemScript.mods_text(b.get("mods", {})), fights])
 	if outcome.has("colones"):
 		var c = outcome["colones"]
-		var amt_c: int = randi_range(int(c[0]), int(c[1])) if c is Array and c.size() >= 2 else int(c)
+		var amt_c: int = Dice.randi_range(int(c[0]), int(c[1])) if c is Array and c.size() >= 2 else int(c)
 		amt_c = int(round(amt_c * loot_mult()))
 		colones += amt_c
 		ledger_add("loot_colones", amt_c)
@@ -314,7 +314,7 @@ func apply_event_outcome(outcome: Dictionary) -> PackedStringArray:
 		# Cursed trinkets only at the Feria (P3-05b), infernal gear only for Fragmentos (P6-50).
 		var gear: Array = _item_order.filter(func(id): return is_equipment(str(id)) and not is_cursed(str(id)) and not is_infernal(str(id)))
 		if not gear.is_empty():
-			var pick: String = str(gear[randi() % gear.size()])
+			var pick: String = str(gear[Dice.randi() % gear.size()])
 			var got_eq: int = add_item(pick, items_mult())
 			if got_eq > 0:
 				ledger_item(pick, got_eq)
@@ -332,7 +332,7 @@ func apply_event_outcome(outcome: Dictionary) -> PackedStringArray:
 		logs.append(tr("Se revelan las salas cercanas."))
 	# P6-02: forced-movement terrain shuffles the formation; a false exit leads back.
 	if bool(outcome.get("shuffle_party", false)) and party.size() > 1:
-		party.shuffle()
+		Dice.shuffle(party)
 		logs.append(tr("La cuadrilla queda revuelta: cambian de posición."))
 	if bool(outcome.get("send_back", false)) and previous_node_id != "" and mission_active:
 		var back: String = previous_node_id
@@ -360,7 +360,7 @@ func _lose_a_hero(spec) -> PackedStringArray:
 	var living: Array = party.filter(func(h): return not bool(h.get("dead", false)) and int(h.get("lost_fights", 0)) == 0)
 	if living.size() < 2 or party.any(func(h): return int(h.get("lost_fights", 0)) > 0):  # structural: keep one
 		return logs
-	var h: Dictionary = living[randi() % living.size()]
+	var h: Dictionary = living[Dice.randi() % living.size()]
 	h["lost_fights"] = 1
 	h["lost_stress"] = int(spec.get("stress", 0)) if spec is Dictionary else 0
 	logs.append(ResultTone.bad(tr("La niebla se lleva a %s: se pierde de la cuadrilla y no estará en la próxima pelea.") % h.get("name", "?")))
@@ -484,7 +484,6 @@ func start_mission(region_path: String = "") -> bool:
 	mission_active = true
 	mission_difficulty = _expedition_difficulty(r)
 	mission_event = TownEventsScript.mission_mods(active_event(), current_region_id)
-	_apply_campaign_rules()
 	_apply_mission_event_to_difficulty()
 	_place_roaming()
 	mission_firewood = int(r.get("firewood", CampingSystemScript.data().get("firewood_per_expedition", 1))) + int(mission_event.get("firewood", 0))
@@ -506,7 +505,7 @@ func start_mission(region_path: String = "") -> bool:
 ## named, nothing seen or cleared yet. The Luz, the hunger and the expedition's count go on as they were.
 func _lay_out_map(r: Dictionary) -> void:
 	if r.has("generator"):
-		var g: Dictionary = MapGeneratorScript.generate(r, randi())
+		var g: Dictionary = MapGeneratorScript.generate(r, Dice.randi())
 		for k in ["nodes", "edges", "start_node", "objective_node", "undirected", "seed"]:
 			r[k] = g[k]
 	mission_region_data = r
@@ -597,10 +596,9 @@ func _prepare_party_for_mission() -> void:
 			h["underlevel_stress_pct"] = ResolveSystemScript.underlevel_stress_pct(short)
 
 
-## What the event, the season (P8-06) and the clauses (P9-12a) change in the pure rules while an
-## expedition runs. It lives in static variables, so a loaded expedition calls this again;
-## end_mission_abandon() puts them back.
-func _apply_campaign_rules() -> void:
+## What the event, the season (P8-06) and the clauses (P9-12a) change in the pure rules, for the whole
+## expedition (P9-13: set again when one is resumed). end_mission_abandon() puts them back.
+func _arm_stress_rules() -> void:
 	StressSystemScript.virtue_bonus = float(mission_event.get("virtue_pct", 0)) / 100.0
 	StressSystemScript.season_mult = ModifiersScript.mult(active_modifier(), "stress_pct") * ClausesScript.up(clauses, "stress_pct")
 	CombatResolverScript.death_penalty = ClausesScript.total(clauses, "death_pct")
@@ -608,6 +606,7 @@ func _apply_campaign_rules() -> void:
 
 ## Folds the event's XP / tough-mission modifiers into this mission.
 func _apply_mission_event_to_difficulty() -> void:
+	_arm_stress_rules()
 	var xp: float = float(mission_difficulty.get("xp", 2)) * (1.0 + float(mission_event.get("xp_pct", 0)) / 100.0)
 	var tough = mission_event.get("tough", null)
 	if tough is Dictionary:
@@ -670,7 +669,7 @@ func roll_drops(enemies: Array) -> Dictionary:
 		if not (e is Dictionary) or not bool(e.get("dead", false)) or bool(e.get("fled", false)) or bool(e.get("illusion", false)):
 			continue
 		var drops: Array = _enemies_by_id.get(str(e.get("id", "")), {}).get("drops", [])
-		var id: String = LootDropsScript.roll(drops, mult, randf())
+		var id: String = LootDropsScript.roll(drops, mult, Dice.randf())
 		if id == "":
 			continue
 		if add_item(id, 1) > 0:
@@ -752,7 +751,7 @@ func move_to_node(target_id: String) -> bool:
 	if not visited_node_ids.has(target_id):
 		visited_node_ids.append(target_id)
 		# P6-04: Vista de Águila-style buffs (scout_pct) may reveal the rooms beyond this one.
-		if randi() % 100 < scout_chance():
+		if Dice.randi() % 100 < scout_chance():
 			if scout_from(target_id) > 0:
 				pending_scout_note = tr("Desde aquí se ve más allá: se revelan las salas cercanas.")
 	_apply_low_light_stress_on_travel()
@@ -784,7 +783,7 @@ func scout_chance() -> int:
 ## Rolls the region's "move" hazards after a room move; what fired goes to pending_hazards.
 func _roll_move_hazards() -> void:
 	for h in RegionHazardsScript.for_trigger(mission_region_data, "move", mission_light):
-		if RegionHazardsScript.fires(h, randf()):
+		if RegionHazardsScript.fires(h, Dice.randf()):
 			RecordsScript.blame("hazard", str(h.get("id", "")))
 			pending_hazards.append({"name": str(h.get("name", "")), "text": str(h.get("text", "")),
 				"lines": apply_event_outcome(h.get("outcome", {}))})
@@ -793,7 +792,7 @@ func _roll_move_hazards() -> void:
 ## The region's "fight_start" hazards that fire now (the combat controller applies them).
 func roll_fight_hazards() -> Array:
 	return RegionHazardsScript.for_trigger(mission_region_data, "fight_start", mission_light).filter(
-		func(h): return RegionHazardsScript.fires(h, randf()))
+		func(h): return RegionHazardsScript.fires(h, Dice.randf()))
 
 
 ## Extra night-ambush chance from the region's camp hazards at the current Luz.
@@ -838,9 +837,9 @@ func _place_roaming() -> void:
 		return
 	var pct: int = int(rc.get("chance_pct", {}).get(str(mission_difficulty.get("id", "")), 0))
 	var rooms: Array = _roaming_rooms()
-	if rooms.is_empty() or randi() % 100 >= pct:
+	if rooms.is_empty() or Dice.randi() % 100 >= pct:
 		return
-	mission_roaming = {"node": str(rooms[randi() % rooms.size()]), "moves": 0}
+	mission_roaming = {"node": str(rooms[Dice.randi() % rooms.size()]), "moves": 0}
 
 
 ## What the party sees when it walks into it.
@@ -873,7 +872,7 @@ func roaming_tick() -> void:
 	var next: Array = ExpeditionLoaderScript.neighbors(mission_region_data, roaming_node()).filter(func(id):
 		return ok.has(str(id)) and str(id) != current_node_id)
 	if not next.is_empty():
-		mission_roaming["node"] = str(next[randi() % next.size()])
+		mission_roaming["node"] = str(next[Dice.randi() % next.size()])
 
 
 ## The mini-boss fight in the current room (like an ambush: no room reward; the bounty is
@@ -904,7 +903,7 @@ func finish_roaming(killed: bool) -> PackedStringArray:
 		out.append(tr("Se escapó: esta vez no hay recompensa."))
 		return out
 	var b: Array = BalanceScript.req(rc, "bounty_colones", "region roaming")
-	var pay: int = int(round(randi_range(int(b[0]), int(b[1])) * float(mission_difficulty.get("reward", 1.0))))
+	var pay: int = int(round(Dice.randi_range(int(b[0]), int(b[1])) * float(mission_difficulty.get("reward", 1.0))))
 	ledger_add("elites")
 	out.append(tr("¡Cazaron al %s!") % str(_enemies_by_id.get(str(rc.get("enemy_id", "")), {}).get("name", tr("mini-jefe"))))
 	var rel_line: String = roll_elite_reliquia()
@@ -931,7 +930,7 @@ func _apply_low_light_stress_on_travel() -> void:
 			living.append(h)
 	if living.is_empty():
 		return
-	var victims: Array = living if bool(ms["all"]) else [living[randi() % living.size()]]
+	var victims: Array = living if bool(ms["all"]) else [living[Dice.randi() % living.size()]]
 	for v in victims:
 		for _x in StressSystemScript.add_stress(v, int(ms["amount"])):
 			pass
@@ -1277,7 +1276,7 @@ func complete_mission() -> Dictionary:
 	# Rumor de botija: the treasure is dug up at the end.
 	var tr = mission_event.get("treasure", null)
 	if tr is Array and tr.size() >= 2:
-		var gold: int = randi_range(int(tr[0]), int(tr[1]))
+		var gold: int = Dice.randi_range(int(tr[0]), int(tr[1]))
 		colones += gold
 		ledger_add("treasure_colones", gold)
 	# Ladrón de gallinas: the stolen items turn up in the dungeon.
@@ -1345,10 +1344,10 @@ func build_ambush_context(node_id: String, count: Array = []) -> void:
 	var gen: Dictionary = mission_region_data.get("generator", {})
 	var pool: Array = gen.get("enemy_pool", ["espanto"])
 	var cnt: Array = count if count.size() == 2 else CampingSystemScript.data().get("ambush", {}).get("enemy_count", [2, 3])
-	var n: int = randi_range(int(cnt[0]), int(cnt[1]))
+	var n: int = Dice.randi_range(int(cnt[0]), int(cnt[1]))
 	var ids: Array = []
 	for _k in n:
-		ids.append(str(pool[randi() % pool.size()]))
+		ids.append(str(pool[Dice.randi() % pool.size()]))
 	var nd: Dictionary = mission_nodes_index.get(node_id, {})
 	var saved: Dictionary = nd.duplicate()
 	nd["enemy_ids"] = ids

@@ -250,7 +250,7 @@ Two data-only levers for the post-launch cadence (doc 06 §5). Both are in place
 
 ## 10) Otra vuelta: new game+ (P9-12a)
 
-Once any campaign has been won, the title screen and the ending page offer **Otra vuelta…**: a new campaign in an empty slot, with **cláusulas** the notaries add to the abuelo's contract. The player signs them one by one, from none to all; each has a level, and the sum is that campaign's **Condena** (19 at most). They hold until the campaign ends and cannot be changed.
+Once any campaign has been won, the title screen and the ending page offer **Otra vuelta…**: a new campaign in an empty slot, with **cláusulas** the notaries add to the abuelo's contract. The player signs them one by one, from none to all; each has a level, and the sum is that campaign's **Condena** (20 at most). They hold until the campaign ends and cannot be changed.
 
 - **Nothing comes along but the records.** No hero, colón, item or upgrade; the reward is the Condena itself, kept with the ending in `Records` (`wins`) and shown on the card ("best so far"), the slot card, the hub and the ending page.
 - **Signing none is allowed**: a plain new campaign. The difficulty is the player's to compose, and nothing else in the game asks for a Condena.
@@ -260,15 +260,15 @@ Once any campaign has been won, the title screen and the ending page offer **Otr
 | Cláusula | Level | Effect |
 |---|---|---|
 | Candelas racionadas | 1 | Luz spent +25% |
-| Viático recortado | 1 | hunger 1 move earlier |
 | Cuartos clausurados | 1 | 6 beds fewer |
+| Viático recortado | 2 | hunger 1 move earlier |
 | Precio de turista | 2 | every shop and service +25% |
-| Doble diezmo | 2 | colones found and mission pay −20% |
+| Doble diezmo | 2 | colones found and mission pay −15% |
 | Reliquias en custodia | 2 | Reliquias −35% |
-| Notificación nocturna | 2 | expedition stress +20% |
+| Notificación nocturna | 2 | expedition stress +15% |
 | Vigencia prolongada | 2 | every enemy +15% PV |
 | Cobro por la fuerza | 3 | every enemy +15% damage |
-| Sin apelación | 3 | Golpe de gracia −10% |
+| Sin apelación | 3 | Golpe de gracia −15% |
 
 Data: `data/clauses.json`; rules: `scripts/domain/clauses.gd`. The effects multiply with the season (§9) and the town event, and are read where those already are. The advised provisions grow with *Candelas racionadas* and *Viático recortado*, so the advice stays right. El Pozo sin Fondo (doc 05 §6) feels them too, and its mark notes the Condena it was made with.
 
