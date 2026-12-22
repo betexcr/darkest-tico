@@ -28,6 +28,7 @@ const DEFAULTS := {
 	"screen_shake": true,
 	"reduced_motion": false,
 	"show_hints": true,
+	"hero_barks": true,
 	"language": SOURCE_LOCALE,
 }
 

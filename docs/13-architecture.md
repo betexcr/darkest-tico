@@ -83,6 +83,7 @@ Units are plain dictionaries everywhere. A hero is one dictionary that lives in 
 | `mission_offers`, `selected_mission_id` | The week's missions and the one picked ("" = the boss hunt of the selected region); a save without them gets new offers |
 | `active_event_id`, `event_seen`, `event_deck`, `events_done_once`, `event_flags` | Town events (doc 02 §12) |
 | `graveyard`, `stolen_items` | The fallen (for resurrection) and items a town event took |
+| `bonds` | `{"<uid>:<uid>": "compadres" \| "pleito"}`, lower uid first (P9-11c, doc 01 §3.5). Empty when missing; pairs with an unknown hero or kind are dropped on load |
 | `inventory` | `[{id, qty}]`, the shared alforja |
 | `week_colones` | `{in, out}`: colones gained and spent since the last week ended (telemetry) |
 

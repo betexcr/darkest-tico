@@ -107,6 +107,7 @@ func hero_skill(hero: Dictionary, skill_id: String) -> Dictionary:
 func reset_party_from_catalog(random_classes: bool = false) -> void:
 	roster.clear()
 	party.clear()
+	bonds.clear()
 	# Formation order (P1-03a): each starting hero stands in one of their class's positions.
 	for id in (starter_class_ids_random() if random_classes else _starter_party.get("fixed", [])):
 		var t: Dictionary = _heroes_by_id.get(id, {})

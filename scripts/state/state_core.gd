@@ -16,6 +16,7 @@ const BuildingUpgradesScript := preload("res://scripts/domain/building_upgrades.
 const GearRanksScript := preload("res://scripts/domain/gear_ranks.gd")
 const ModifiersScript := preload("res://scripts/domain/modifiers.gd")
 const ItemSetsScript := preload("res://scripts/domain/item_sets.gd")
+const BondsScript := preload("res://scripts/domain/bonds.gd")
 
 
 const EQUIP_SLOTS := ["weapon", "armor", "accessory1", "accessory2"]
@@ -72,6 +73,8 @@ var party: Array = []
 ## Candidates at the Terminal de Buses, refreshed every week.
 var recruit_pool: Array = []
 var _next_uid: int = 1
+## P9-11c: compadres and pleitos, "uidA:uidB" -> kind (scripts/domain/bonds.gd; saved).
+var bonds: Dictionary = {}
 ## True while a fight is on: only `equip_turn_hero` may change equipment, and it costs
 ## their turn (owner 2026-11-08; before that gear was fully locked in combat).
 var equip_locked: bool = false
@@ -536,3 +539,15 @@ func active_event() -> Dictionary:
 ## follows `week` only, so it needs nothing in the save.
 func active_modifier() -> Dictionary:
 	return ModifiersScript.active(week)
+
+
+# --- Bonds between heroes (P9-11c, scripts/domain/bonds.gd) ------------------------------
+
+## The bond between two heroes: "compadres", "pleito" or "".
+func bond_between(a: Dictionary, b: Dictionary) -> String:
+	return BondsScript.between(bonds, a, b)
+
+
+## Every bond of `hero` with somebody in the hacienda: [{hero, kind}].
+func bonds_of(hero: Dictionary) -> Array:
+	return BondsScript.of(bonds, hero, roster)

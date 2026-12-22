@@ -152,6 +152,20 @@ With hero accuracy in the dark (owner 2026-11-12: Penumbra −3, Oscuro −6, Ne
 - **Why fights stalled.** The log of a 41-round boss fight showed the same loop every round: a hero collapses at 200 stress and drops to Al Borde, a companion heals them back up, and the next stress collapses them again. Nobody died and nobody attacked. A second Colapso in the same fight is now a death roll (doc 01 §3.4).
 - **The smart policy changed too.** Once a fight is about to drag it stops calming, heals only a hero Al Borde or under 25% PV, and attacks. Before that it spent every turn healing and calming while one self-healing enemy was left, which is what a player would not do. With the rule off the policy plays as before.
 
+### Bonds between heroes (2026-12-22, P9-11c)
+
+`--bonds compadres|pleito` bonds positions 1–2 and 3–4; `compadres2|pleito2` is the extreme, a ring where every hero has two. Smart policy, chains of 3 fights + elite + boss. Campeón (level 4, rank 4, gear) is 900 chains per cell, 300 on each of seeds 5, 6 and 7:
+
+| Bond effect | No bonds | Compadres | Pleitos | Ring of compadres | Ring of pleitos |
+|---|---:|---:|---:|---:|---:|
+| ±2 accuracy (and dodge), ±5% stress, stacking | 64.9% | 70.6% | 60.4% | 76.7% (300) | 47.7% (300) |
+| ±1, ±5%, stacking | | 68.3% | 61.0% | 73.9% | 51.9% |
+| **±1, ±5%, each kind once (shipped)** | | same rule as above | same | **66.8%** | **61.2%** |
+
+- The first try (±2, ±10% stress) gave 76.3% / 54.3% for pairs on one seed, outside the 55–70% Campeón band, so the numbers came down and bonds of one kind stopped stacking.
+- 300 chains are noisy: the no-bond party alone cleared 66.7%, 68.0% and 60.0% on the three seeds.
+- Aprendiz and Veterano (300 chains, seed 7, shipped numbers): 96.0% / 91.3% without bonds, 96.0% / 96.3% with compadres, 96.7% / 91.7% with pleitos. The sim sits above those two bands with or without bonds, so there it only shows the difference.
+
 ### Rerun on the P5-02c/f numbers (2026-11-15)
 
 `--level N --ranks R --gear` plays a seasoned party: every hero at that resolve level, every skill at that rank, the dearest weapon and armor. Chains of 3 fights + elite + boss, 10,000 per row, smart policy:
@@ -219,6 +233,18 @@ python3 tools/telemetry_report.py <log>
 - Hooks (one line each): hub `_ready` (town, week, reliquias), `open_building` (`building_<id>`), `_confirm_provisions` (inline); expedition `_ready` (map), `_open_trap` / `_open_curio` / `_open_hunger` / `_open_camp`, `_state_hints` from `_refresh_all` (light_drop below the starting tier, al_borde / quebranto from a trap or curio); combat controller `_hint()` (silent when `instant`): fight_start, boss, hero_turn, stress, al_borde, quebranto, virtud.
 - "Reiniciar consejos" (Ajustes, `settings_card.gd`): clears the list and saves. Validator `check_hints`: shape, unique ids, ≥ 15 hints, known triggers each fired in `scripts/` (or `building_<town id>` through `open_building`), placeholders, glossary links. Tests: `tests/test_hints.gd`.
 
+## Hero lines (P9-11, 2026-12-21)
+
+What the heroes say, in text (owner: no audio). Data: `data/barks.json`; rules: `scripts/domain/barks.gd` (pure); bubble: `scripts/ui/bark_layer.gd`, one layer on the expedition's `Stage`.
+
+- **Triggers** have a `priority`, a `chance` and who speaks (`self`, `other` = a companion, `any`). The combat controller calls `_bark("<trigger>", hero)` (signal `barked`; nothing in `instant` fights); the screen calls `_barks.say("<trigger>")` for hunger and the fogata, and `_barks.watch(fighting)` on every refresh for the Luz and for what traps and curios do. To add one: a row in `triggers`, its lines, and the call (the validator checks all three).
+- **Never spam:** what happens within `gather_s` competes and the highest priority speaks; a bubble on screen gives way only to a higher priority; then `cooldown_s` of silence, which priorities from `urgent_priority` up skip.
+- **No repeats:** the last `recent` lines don't come back while another fits. Class lines weigh `class_weight` times a shared one. A hero with a Quebranto answers a `mood` trigger with a `quebrado` line `mood_chance` of the time.
+- **Dice:** the lines have their own random generator, so they never change a fight's rolls.
+- **Place:** over the speaker, between the top bar and the fighters, inside the heroes' half; it steps aside for the event and info cards (then the name goes in front of the text). With large text and no room it covers the status icons for a moment, and out of a fight it may hang over the heroes. No clicks, no waiting. If there is no room at all, the line is only in the log.
+- **Time on screen** follows the text's length and the combat speed, never under the reading floor (`read_floor_*`). "Reducir movimiento": no fade. Off with "Frases de los héroes" in Ajustes (`hero_barks`).
+- `tools/screens/barks_screenshot.gd` draws it at text sizes 1.0 and 1.3; `tests/test_barks.gd` checks the place at every size.
+
 ## Localization (P7-05a/b, 2026-12-19)
 
 - **Model:** gettext style. The Spanish (es_CR) text in the code is the source and the key; a string with no translation shows as it is. `locale/es_CR.po` is the identity catalog (every `msgstr` empty); `locale/en.po` is the English translation (every UI string since P9-90a, data texts in P9-90b/c; terms and voice in [16-english-glossary.md](16-english-glossary.md)). Both are registered in `project.godot` (`internationalization/locale/translations`, fallback `es_CR`) and exported with `locale/*.po` in the include filter.
@@ -277,6 +303,30 @@ python3 tools/telemetry_report.py <log>
 - **Portraits:** `data/perf_budget.json` imports `assets/portraits/*` with mipmaps (+0.3 MB imported), and `TooltipCard.small_picture(c)` (`TEXTURE_FILTER_LINEAR_WITH_MIPMAPS`) draws them at 44–69 px without shimmer: `TooltipCard.picture`, the hub roster, the expedition hero card, the enemy info portrait, the victory screen. Enemy portraits (drawn at 118–180 px on the stage) are left without mipmaps.
 - **Expedition stats:** "PV" on its own line, then "Estrés · Resolución"; `expedition_screen.stat_line` glues each stat to its number with no-break spaces, so a narrow column wraps between stats, never inside one.
 - Screenshots: `tools/screens/a11y_screenshot.gd -- <out_dir>` (town and building focus, map letters, fight focus and target cursor, Ajustes).
+
+## Combat effects (P9-70)
+
+`scripts/combat/combat_fx.gd` is a `Node2D` that the expedition screen puts between the fighters and the stage's text. It draws what the combat controller reports; it never waits, takes the mouse or changes a rule.
+
+- **Data:** `data/combat_fx.json` (its `_doc` explains every key), checked by `tools/validate_fx.py`. Tables choose the effect: `elements`, `kinds` (hero attack / heal / buff, enemy physical / magical / allies), `hits` (a physical blow by skill, then hero class, then enemy family), `statuses` (with `_good` / `_bad` for new ones), `ticks`, `moments`. An effect is a colour and layers: `particles`, `glow`, `slash`, `bolt`.
+- **Art:** none. `scripts/ui/fx_textures.gd` paints 12 small white textures the first time each is needed (1–35 ms each) and shares them.
+- **Hooks:** one line each in `combat_controller.gd`, through `_fx(what, args)`: `cast`, `prime` (what the next impact is made of), `impact` (with the hurt motion), `support`, `status`, `prime_statuses`, `moment`. `_fx` does nothing in `instant` fights or without a layer, so the sims create no nodes.
+- **Settings:** "Velocidad de combate" speeds effects up. "Reducir movimiento" replaces each one with a single dim glow that stands still and fades.
+- **Cost:** at most 24 effects alive (the oldest goes first) and 80 particles each; each frees itself.
+- **Camera (P9-71):** `scripts/combat/combat_camera.gd` zooms on a crit (either side), a hero falling to Al Borde and a phase change. The scenery grows toward the fighter, the fighter steps closer, the rest dims, and the fight waits for `in` + `hold` seconds (`camera` in `data/combat_fx.json`, 0.27–0.66 s at normal speed, divided by the combat speed). Then it eases back while the hurt motion plays. The fighter moves with a Control offset transform (not a zoom of the whole stage), so the top bar and the narration stay put, clicks follow the picture, and a fighter near an edge slides inward instead of leaving the screen. The controller asks for it with `await _moment(id, unit)`; "Reducir movimiento" and `instant` fights skip it. Screenshots: `tools/screens/camera_screenshot.gd`.
+- **Looking at them:** `tools/screens/fx_screenshot.gd -- --out <dir> [--effects fuego,hielo] [--reduced]` writes contact sheets with three moments of each effect.
+
+## Candlelight and weather (P9-72)
+
+Look only: no rule, no sound, nothing saved. Data in `data/atmosphere.json`, checked by `tools/validate_fx.py` (every Luz tier, every region of `regions.json`, darker tiers must be darker). A new region needs its row.
+
+- **Scenery** (`scripts/ui/atmosphere.gd`): one shader on `BgTexture` does the region's colour, two layers of drifting mist, light from the ground (Ruinas, Cañaverales, Portón) and the candle: a warm pool that flickers and closes in as the Luz drops, 5 looks plus a small shrink inside each tier, eased over 0.9 s. The candle stands with the party on the map and between both sides in a fight.
+- **Fighters:** their pictures darken with the distance to the candle (`self_modulate`, never below `min_fighters`); names, bars, badges and panels don't.
+- **Text:** behind the top bar and behind the names and the narration the shader caps how bright the scenery gets, so text there keeps 4.5:1 in every region at every tier. `tests/test_atmosphere.gd` checks it on the real pictures with a script copy of the formula (`shade()`): change both together.
+- **Weather** (`scripts/ui/weather_layer.gd`): Sótanos dust and drips, Bosque drizzle and leaves, Cañaverales ash and a few embers, Pueblo rain and ripples, Ruinas embers and ash, Portón dark flakes and red sparks. One layer behind the fighters, a sparse one in front (`front`), under the hit effects.
+- **Town** (`scripts/hacienda/town_weather.gd`): rain, ripples, mist and a cold tint while the *Temporada de lluvias* is the active season (`town.seasons`); nothing any other week.
+- **"Reducir movimiento":** no particles, no flicker, still mist, light changes at once. The tiers and regions still look different. `tools/screens.gd` turns it on so its pictures can be compared.
+- **Particles** come from `scripts/ui/fx_particles.gd`, shared with the combat effects. Screenshots: `tools/screens/atmosphere_screenshot.gd`.
 
 ## Builds (P8-01, 2026-12-19)
 
