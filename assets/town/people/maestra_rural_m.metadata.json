@@ -1,0 +1,6 @@
+{
+  "id": "town_people_maestra_rural_m",
+  "derived_from": "assets/sprites/maestra_rural_m/idle.png",
+  "generator": "tools/town_states.py person() (darkened, warm rim)",
+  "timestamp": "2026-12-22T22:35:19+00:00"
+}

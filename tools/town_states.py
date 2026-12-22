@@ -9,9 +9,7 @@ put and a building fits its neighbours whatever state they are in:
      lamps, walls and roof are): in ruin the lamps go out, walls stain and peel, openings are
      boarded up, tiles are missing and weeds grow; thriving, every window is lit, the paint is
      fresh and there are flowers.
-  2. town_paint.py repaints that whole picture with a light img2img pass so the changes take the
-     brushwork of the painting (optional).
-  3. `crop()` cuts each building out with its own soft edge; behind a nearer building nothing
+  2. `crop()` cuts each building out with its own soft edge; behind a nearer building nothing
      changes, so one building's state never shows on another.
 """
 
@@ -78,7 +76,7 @@ def over(a, layer: Image.Image):
     return a * (1 - al) + small[..., :3] * al
 
 
-def visible(placed: dict, order: list, size) -> dict:
+def visible(order: list, size) -> dict:
     """How much of each building is seen: its cut-out minus what stands in front of it.
     `order` lists (id or None, x, y, alpha image) back to front."""
     W, H = size
@@ -327,3 +325,26 @@ def crop(whole: Image.Image, rect, base_alpha: Image.Image, vis_b) -> Image.Imag
     out = whole.crop((x, y, x + w, y + h)).convert("RGBA")
     out.putalpha(Image.fromarray((np.clip(al, 0, 1) * 255 + 0.5).astype("uint8")))
     return out
+
+
+# --- neighbours ---------------------------------------------------------------------------------
+
+## The people of data/town_growth.json: hero sprites small and in the dark, lit from the houses.
+PEOPLE = ["abuela", "campesino", "maestra_rural", "maestra_rural_m", "cafetalera", "montador"]
+PEOPLE_H = 156  # twice the size they are drawn at, for larger windows
+
+
+def person(sprite: str) -> Image.Image:
+    im = Image.open(ROOT / "assets" / "sprites" / sprite / "idle.png").convert("RGBA")
+    im = im.crop(im.getchannel("A").point(lambda v: 255 if v > 40 else 0).getbbox())
+    w = max(1, round(im.width * PEOPLE_H / im.height))
+    im = im.resize((w, PEOPLE_H), Image.LANCZOS)
+    a = np.asarray(im, np.float32) / 255.0
+    rgb, al = a[..., :3], a[..., 3:4]
+    g = lumi(rgb)[..., None]
+    rgb = (g + (rgb - g) * 0.7) * np.array([0.62, 0.50, 0.38]) + np.array([0.012, 0.010, 0.012])
+    # A thin warm rim on the shoulders and the hat, from the lamps behind.
+    inner = np.asarray(im.getchannel("A").filter(ImageFilter.GaussianBlur(2.2)), np.float32)[..., None] / 255.0
+    rgb = rgb + np.clip(1 - inner, 0, 1) * al * np.array([0.42, 0.27, 0.11]) * np.linspace(1.0, 0.25, PEOPLE_H)[:, None, None]
+    out = np.concatenate([np.clip(rgb, 0, 1), al], axis=-1)
+    return Image.fromarray((out * 255 + 0.5).astype("uint8"), "RGBA")

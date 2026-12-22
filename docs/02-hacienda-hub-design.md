@@ -14,7 +14,7 @@ This spec mirrors core Darkest Dungeon town systems with Costa Rican theming and
 
 ### Town view (P4-17, owner 2026-11-17)
 
-The hub is drawn as a painted town, like the Darkest Dungeon hamlet: one painting of the whole village at night (`assets/town/town_painted.png`, P4-19), made by laying out the buildings from `data/town.json` (cut-outs from `tools/sd_cutout.py`, plus unclickable `filler` houses) and repainting the layout as one scene with `tools/town_paint.py`. Each building is its own crop of that painting, so it can light up on hover.
+The hub is drawn as a painted town, like the Darkest Dungeon hamlet: one painting of the whole village at night (`assets/town/town_painted.png`, P4-19), made by laying out the buildings from `data/town.json` (cut-outs from `tools/sd_cutout.py`, plus unclickable `filler` houses) and repainting the layout as one scene with `tools/town_paint.py`. Each building is its own crop of that painting, so it can light up on hover. Since P9-42 there are three crops per building (§1.1).
 
 - **Hover:** the building gets a warm outline and its name plate.
 - **Click:** opens that building's window (Esc or "Volver al pueblo" closes it).
@@ -33,8 +33,25 @@ The hub is drawn as a painted town, like the Darkest Dungeon hamlet: one paintin
 | Taller de Herrería y Carretas | the selected hero's equipment slots (drag from the alforja) and the weapon and armor shop, with a filter; buys used weapons and armor back (P4-18; accessories moved to the Feria in P3-05a) |
 | Feria Nocturna | this week's accessories (one of each, rerolled weekly), the same equipment slots, and buys used accessories back (P3-05a) |
 | Guardabosques del Arenal | the selected hero's camp skills: learn, fix one, swap a shared one (§9) |
+| Cementerio de la Hacienda | the graves and the week's flowers (§14) |
 
 The EBAIS stays a button on each roster row. Mejoras de Hacienda has no picture (its rows are on each building's page). The Feria Nocturna (P3-05a) is the red-canopied wagon left of the church, above the bus: its own art (`town_feria`, P3-05c) painted into the town with the 2026-11-21 repaint (same seed and strength as before, so the rest of the town barely changed). The Guardabosques is the shed by the Cantina, cut from the painted town; `tools/art_manifest.json` `town_guardabosques` is its own art for the next repaint.
+
+### 1.1) The town changes as you improve it (P9-42)
+
+Looks only: no price, service or rule depends on it, and nothing new is saved.
+
+| State | When | What is seen |
+|---|---|---|
+| Venido a menos | fewer than 25% of the building's upgrade levels | lamps out, boarded windows with a weak light behind one of them (somebody is in: every service is open from week 1), stained and peeling walls, moss, missing tiles, weeds |
+| En pie | from 25% (`balance.json` `town.repaired_share`, rounded up) | today's painting |
+| En su mejor momento | from 75% (`town.thriving_share`, rounded up) | every window lit, fresh paint, flowers, more light on the ground |
+
+- A building without upgrades (the Cementerio) follows the campaign: the same shares of the regular regions cleared (2 of 5, then 4 of 5).
+- **Region clears** add to the plaza, one lot per regular region (`data/town_growth.json` `decor`): strings of bulbs, papel picado, neighbours out again. Quiet on purpose; it doesn't cover a building's name or take a click.
+- **The moment:** what was bought in a building's window shows when the window closes. The picture turns into the new one in 1.6 s, a few motes of light rise and a line over the building says it ("Ya no se cae a pedazos: está otra vez en pie."), no sound. What an expedition changed fades in on the way back. With "Reducir movimiento" the picture changes at once, lights and paper stay still, and the line still shows.
+- The tooltip of each building's "Mejoras" bar says its state and how many upgrades are missing for the next one.
+- **Pictures:** `tools/town_paint.py --states` makes them by editing the painting in place (`tools/town_states.py`, positions in `tools/town_states.json`), so any state fits beside any other. A missing picture shows the painting's own.
 
 ## 2) Building Mapping
 
@@ -432,5 +449,5 @@ A building of the town (`cementerio` in `data/town.json`) with a gravestone per 
 - **Flowers:** once a week, on one grave, free: every hero in the hacienda loses `cemetery.flowers_stress` (4) stress. A week resting at home takes off 20, so it's a gesture, not a strategy.
 - **Who comes back:** the grave stays, marked empty. Dying again gives that hero one new grave.
 - **Older saves:** the heroes in the graveyard get a grave with what is known (no week, region or cause).
-- **Art:** `town_cementerio` in the art manifest. Until it's painted, `art_fallback` draws a stand-in on the empty slope between the Clínica and the Cantina; the town must be repainted (P4-19) once the picture exists.
+- **Art:** on the slope between the Clínica and the Cantina, drawn by hand and painted over with img2img into today's town (`tools/town_cementerio.py`, `tools/town_paint.py --cementerio`, P9-42). It has the three states of §1.1.
 

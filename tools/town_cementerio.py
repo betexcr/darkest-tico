@@ -24,7 +24,7 @@ PROMPT = (
     "painterly brushstrokes, game art"
 )
 NEGATIVE = "people, house, church, trees, moon, sky, "
-STRENGTH = 0.42
+STRENGTH = 0.45
 SEED = 5210
 SS = 3
 
@@ -50,18 +50,18 @@ def sketch(painted: Image.Image):
     base_y = 172  # (the Cantina's roof covers the foot)
     # Mound: dark grass, a little lighter toward the lantern.
     xs = [4 + i * 2 for i in range(85)]
-    d.polygon(p(*[(x, _hill(x)) for x in xs], (176, base_y), (0, base_y)), fill=(19, 19, 18, 255))
+    d.polygon(p(*[(x, _hill(x)) for x in xs], (176, base_y), (0, base_y)), fill=(29, 25, 17, 255))
     for _ in range(2600):
         x = rnd.uniform(4, 172)
         y = rnd.uniform(_hill(x), base_y)
         near = math.exp(-(((x - 75) / 32) ** 2 + ((y - 112) / 24) ** 2))
         k = rnd.uniform(0.6, 1.25)
-        c = (int((20 + 66 * near) * k), int((22 + 46 * near) * k), int((18 + 12 * near) * k), 255)
+        c = (int((37 + 70 * near) * k), int((34 + 48 * near) * k), int((20 + 14 * near) * k), 255)
         h = rnd.uniform(1, 3.4)
         d.line(p((x, y), (x + rnd.uniform(-1, 1), y - h)), fill=c, width=f // 3)
 
     def light(x, y):
-        return 0.20 + 0.72 * math.exp(-(((x - 75) / 34) ** 2 + ((y - 102) / 30) ** 2))
+        return 0.27 + 0.62 * math.exp(-(((x - 75) / 34) ** 2 + ((y - 102) / 30) ** 2))
 
     def col(rgb, l):
         # Lantern gold near it, night blue away from it.
@@ -71,17 +71,28 @@ def sketch(painted: Image.Image):
 
     def cross(x, y, h, l):
         t = h * 0.17
-        d.rectangle([(x - t / 2) * f, (y - h) * f, (x + t / 2) * f, y * f], fill=col((205, 196, 176), l))
-        d.rectangle([(x - h * 0.31) * f, (y - h * 0.76) * f, (x + h * 0.31) * f, (y - h * 0.76 + t) * f], fill=col((205, 196, 176), l))
+        lean = rnd.uniform(-0.09, 0.09) * h
+        up = (x + lean, y - h)
+        arm = (x + lean * 0.76, y - h * 0.76)
+        for o, c in ((0.55, (96, 92, 88)), (0.0, (205, 196, 176))):  # a dark side, then the face
+            d.line(p((x + o, y), (up[0] + o, up[1])), fill=col(c, l), width=max(1, int(t * f)))
+            d.line(p((arm[0] - h * 0.31 + o, arm[1] + lean * 0.12), (arm[0] + h * 0.31 + o, arm[1] - lean * 0.12)), fill=col(c, l), width=max(1, int(t * f)))
 
     def vault(x, y, w, h):
-        """A whitewashed box tomb seen slightly from above, with a cross on its head."""
+        """A whitewashed box tomb seen slightly from above, on a plinth, with a cross at its head."""
         l = light(x, y)
-        d.polygon(p((x - w / 2, y), (x + w / 2, y), (x + w / 2, y - h), (x - w / 2, y - h)), fill=col((188, 176, 152), l))
-        d.polygon(p((x - w / 2 - 0.6, y - h), (x + w / 2 + 0.6, y - h), (x + w / 2 - 1.4, y - h - 2.6), (x - w / 2 + 2.6, y - h - 2.6)), fill=col((226, 214, 190), l))
-        d.polygon(p((x + w / 2, y), (x + w / 2 + 2.4, y - 2), (x + w / 2 + 2.4, y - h - 1.4), (x + w / 2, y - h)), fill=col((104, 98, 92), l))
-        d.rectangle([(x - w * 0.2) * f, (y - h * 0.8) * f, (x + w * 0.2) * f, (y - h * 0.18) * f], fill=col((92, 84, 74), l))
-        cross(x, y - h - 2, h * rnd.uniform(1.0, 1.3), l)
+        d.ellipse([(x - w * 0.8) * f, (y - 1.6) * f, (x + w * 0.95) * f, (y + 2.4) * f], fill=(8, 8, 9, 255))
+        for ww, y0, y1 in ((w / 2 + 1.3, y + 1.0, y - 1.2), (w / 2, y - 1.2, y - h)):
+            d.polygon(p((x - ww, y0), (x + ww, y0), (x + ww, y1), (x - ww, y1)), fill=col((184, 172, 148), l))
+            d.polygon(p((x + ww, y0), (x + ww + 2.4, y0 - 1.6), (x + ww + 2.4, y1 - 1.6), (x + ww, y1)), fill=col((92, 87, 82), l))
+        top = y - h
+        d.polygon(p((x - w / 2 - 0.8, top), (x + w / 2 + 0.8, top), (x + w / 2 + 3.0, top - 2.2), (x - w / 2 + 2.0, top - 2.2)), fill=col((222, 210, 186), l))
+        d.rounded_rectangle([(x - w * 0.24) * f, (top + h * 0.2) * f, (x + w * 0.24) * f, (y - h * 0.2) * f], radius=f, fill=col((84, 76, 68), l))
+        for _ in range(9):  # damp running down the whitewash
+            sx = rnd.uniform(x - w / 2, x + w / 2)
+            sy = rnd.uniform(top, y - h * 0.4)
+            d.line(p((sx, sy), (sx + rnd.uniform(-0.3, 0.3), min(y + 0.8, sy + rnd.uniform(1.5, h * 0.7)))), fill=(*col((120, 112, 96), l)[:3], 150), width=f // 2)
+        cross(x + 0.6, top - 1.6, h * rnd.uniform(0.95, 1.35), l)
 
     for x, y, w, h in [(92, 80, 12, 8), (117, 82, 11, 7.5), (64, 85, 11, 7.5), (140, 90, 11, 7), (39, 95, 11, 7),
                        (104, 99, 15, 10), (52, 106, 14, 9.5), (131, 107, 14, 9), (26, 113, 13, 8.5), (154, 114, 12, 8)]:
@@ -104,22 +115,25 @@ def sketch(painted: Image.Image):
             d.rectangle([(a + i) * f, (121.8 + up) * f, (a + i + 1.05) * f, 125.4 * f], fill=col((176, 162, 136), light(a + i, 118) * rnd.uniform(0.85, 1.0)))
     for x in (65, 85):
         l = light(x, 112)
-        d.rectangle([(x - 3.8) * f, 106 * f, (x + 3.8) * f, 148 * f], fill=col((196, 182, 152), l))
-        d.rectangle([(x + 1.8) * f, 106 * f, (x + 3.8) * f, 148 * f], fill=col((118, 108, 92), l * 0.8))
-        d.polygon(p((x - 5.2, 106), (x + 5.2, 106), (x, 100.5)), fill=col((214, 200, 170), l))
-        cross(x, 101, 9, l)
+        d.rectangle([(x - 3.8) * f, 110 * f, (x + 3.8) * f, 148 * f], fill=col((168, 154, 128), l))
+        d.rectangle([(x + 1.8) * f, 110 * f, (x + 3.8) * f, 148 * f], fill=col((118, 108, 92), l * 0.8))
+        d.polygon(p((x - 5.2, 110), (x + 5.2, 110), (x, 105)), fill=col((206, 192, 162), l))
+        for _ in range(26):
+            sx, sy = rnd.uniform(x - 3.6, x + 3.6), rnd.uniform(111, 144)
+            d.line(p((sx, sy), (sx, sy + rnd.uniform(1, 6))), fill=(*col((112, 100, 82), l)[:3], 130), width=f // 2)
+        cross(x, 105.5, 8, l)
     # Path up the middle and the iron arch.
     d.polygon(p((68, 150), (82, 150), (81, 112), (77, 104), (74, 104), (74, 112)), fill=(96, 74, 46, 255))
-    d.arc([65 * f, 91 * f, 85 * f, 115 * f], 180, 360, fill=(22, 20, 22, 255), width=int(f * 1.2))
+    d.arc([65 * f, 94 * f, 85 * f, 120 * f], 180, 360, fill=(22, 20, 22, 255), width=int(f * 1.2))
     for i in range(4):
-        d.line(p((69.5 + i * 1.7, 113 - i * 1.0), (69.5 + i * 1.7, 146)), fill=(20, 19, 22, 255), width=f // 2)
+        d.line(p((69.5 + i * 1.7, 117 - i * 1.0), (69.5 + i * 1.7, 146)), fill=(20, 19, 22, 255), width=f // 2)
     # Lantern under the arch.
-    d.rectangle([73.2 * f, 93.5 * f, 76.8 * f, 98.5 * f], fill=(255, 214, 120, 255))
+    d.rectangle([73.4 * f, 95.5 * f, 76.6 * f, 100 * f], fill=(255, 214, 120, 255))
     lay = lay.resize((n * K, n * K), Image.LANCZOS)
     big.alpha_composite(lay)
     arr = np.asarray(big.convert("RGB"), np.float32) / 255.0
     yy, xx = np.mgrid[0:n * K, 0:n * K] / float(K)
-    d2 = (xx - 75) ** 2 + (yy - 96) ** 2
+    d2 = (xx - 75) ** 2 + (yy - 98) ** 2
     halo = 0.62 * np.exp(-d2 / (2 * 2.2 ** 2)) + 0.26 * np.exp(-d2 / (2 * 8 ** 2)) + 0.09 * np.exp(-d2 / (2 * 24 ** 2))
     arr = 1 - (1 - arr) * (1 - halo[..., None] * np.array([1.0, 0.72, 0.34]))
     img = Image.fromarray((np.clip(arr, 0, 1) * 255).astype("uint8"))

@@ -715,7 +715,7 @@
     },
     {
       "id": "don_delfin", "building": "cementerio", "name": "Don Delfín", "sex": "m", "label": "Sepulturero del Cementerio de la Hacienda",
-      "art_fallback": "res://assets/town/fallback/cementerio.svg", "closed_by": [],
+      "art_fallback": "res://assets/town/cementerio.png", "closed_by": [],
       "voice": "Usted. Whispers, diminutives, talks of the dead as tenants who sleep badly; a gardener first.",
       "summary": "He looks after the dead as if they were neighbours. The abuelo is buried standing up, facing the hacienda, and bought the plot beside his in 1962 «for the first one who comes back».",
       "steps": [

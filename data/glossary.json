@@ -437,6 +437,14 @@
       "see": ["cementerio", "building_cantina"]
     },
     {
+      "id": "aspecto_pueblo",
+      "category": "hacienda",
+      "title": "El pueblo se levanta",
+      "text": "El pueblo se ve según cómo va la campaña. Cada edificio arranca venido a menos; con el {town.repaired_share%} de sus mejoras queda en pie y con el {town.thriving_share%} está en su mejor momento. El Cementerio no tiene mejoras: lo van arreglando conforme se limpian regiones. Es solo la pinta: los servicios son los mismos desde la primera semana.",
+      "bullets": ["Cada región limpia trae algo a la plaza: bombillos, papel picado, vecinos que vuelven a salir.", "La barra de Mejoras de cada edificio dice cuánto falta para el siguiente cambio."],
+      "see": ["reliquias", "vecinos"]
+    },
+    {
       "id": "cementerio",
       "category": "hacienda",
       "title": "Lápidas y flores",
