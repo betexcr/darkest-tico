@@ -40,27 +40,42 @@ uniform float mist_low = 0.0;
 uniform vec2 mist_speed = vec2(0.0);
 uniform sampler2D mist : repeat_enable, filter_linear;
 
+// The same for the whole picture, so it is worked out once a corner.
+varying flat float gust;
+varying flat vec2 flame;
+varying flat vec2 drift;
+
+void vertex() {
+	float t = TIME * moving;
+	gust = (sin(t * 7.3) * 0.45 + sin(t * 12.1 + 1.7) * 0.3 + sin(t * 2.3 + 0.6) * 0.25) * flicker;
+	flame = candle + vec2(sin(t * 3.1), cos(t * 4.3)) * 0.006 * flicker;
+	drift = mist_speed * t;
+}
+
 void fragment() {
 	vec2 uv = vec2(SCREEN_UV.x, SCREEN_UV.y / stage);
-	float t = TIME * moving;
-	float gust = (sin(t * 7.3) * 0.45 + sin(t * 12.1 + 1.7) * 0.3 + sin(t * 2.3 + 0.6) * 0.25) * flicker;
-	vec2 from = (uv - candle - vec2(sin(t * 3.1), cos(t * 4.3)) * 0.006 * flicker) * vec2(aspect / stage, 1.0);
-	float d = length(from * vec2(0.62, 0.9)) / (reach * (1.0 + 0.045 * gust));
-	float light = 1.0 - smoothstep(0.0, 1.0, d);
-	vec3 c = COLOR.rgb * grade.rgb;
-	c *= mix(dark, 1.0, light);
-	c *= 1.0 + warm.rgb * glow * 1.6 * light * light * (1.0 + 0.16 * gust);
-	c += warm.rgb * 0.085 * glow * light * light * (1.0 + 0.16 * gust);
-	c += floor_light.rgb * floor_light.a * pow(clamp(uv.y, 0.0, 1.0), 3.0) * (0.85 + 0.15 * sin(t * 1.3)) * (0.35 + c * 3.0);
-	float fog = texture(mist, uv * vec2(1.1, 0.62) + mist_speed * t).r * 0.62
-		+ texture(mist, uv * vec2(2.3, 1.3) - mist_speed * t * 0.7 + 0.37).r * 0.38;
-	fog = smoothstep(0.28, 0.85, fog) * mix(1.0, smoothstep(0.25, 1.0, uv.y), mist_low);
-	// Mist is only seen where there is light to catch it.
-	vec3 lit = mist_color.rgb * mix(dark, 1.0, light) * mix(vec3(1.0), 0.6 + warm.rgb * 0.7, light * light * glow);
-	c = mix(c, lit, fog * mist_color.a);
-	float strip = 1.0 - smoothstep(0.09, 0.24, uv.y) * smoothstep(0.9, 0.72, uv.y);
-	float over = sqrt(dot(c * c, vec3(0.2126, 0.7152, 0.0722))) / text_cap;
-	COLOR = vec4(c * mix(1.0, 1.0 / sqrt(sqrt(1.0 + over * over * over * over)), strip), COLOR.a);
+	if (uv.y > 1.02) {
+		// Behind the bottom panel: nothing to see, nothing to work out.
+		COLOR = vec4(0.0, 0.0, 0.0, 1.0);
+	} else {
+		vec2 from = (uv - flame) * vec2(aspect / stage, 1.0);
+		float d = length(from * vec2(0.62, 0.9)) / (reach * (1.0 + 0.045 * gust));
+		float light = 1.0 - smoothstep(0.0, 1.0, d);
+		vec3 c = COLOR.rgb * grade.rgb;
+		c *= mix(dark, 1.0, light);
+		c *= 1.0 + warm.rgb * glow * 1.6 * light * light * (1.0 + 0.16 * gust);
+		c += warm.rgb * 0.085 * glow * light * light * (1.0 + 0.16 * gust);
+		c += floor_light.rgb * floor_light.a * uv.y * uv.y * uv.y * (0.35 + c * 3.0);
+		float fog = texture(mist, uv * vec2(1.1, 0.62) + drift).r * 0.62
+			+ texture(mist, uv * vec2(2.3, 1.3) - drift * 0.7 + 0.37).r * 0.38;
+		fog = smoothstep(0.28, 0.85, fog) * mix(1.0, smoothstep(0.25, 1.0, uv.y), mist_low);
+		// Mist is only seen where there is light to catch it.
+		vec3 lit = mist_color.rgb * mix(dark, 1.0, light) * mix(vec3(1.0), 0.6 + warm.rgb * 0.7, light * light * glow);
+		c = mix(c, lit, fog * mist_color.a);
+		float strip = 1.0 - smoothstep(0.09, 0.24, uv.y) * smoothstep(0.9, 0.72, uv.y);
+		float over = sqrt(dot(c * c, vec3(0.2126, 0.7152, 0.0722))) / text_cap;
+		COLOR = vec4(c * mix(1.0, 1.0 / sqrt(sqrt(1.0 + over * over * over * over)), strip), COLOR.a);
+	}
 }
 """
 
