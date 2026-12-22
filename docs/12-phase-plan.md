@@ -1457,7 +1457,11 @@ Every P9 task follows AGENTS §2 and §4, and also:
 ### Hacienda
 
 ### P9-40 · M · Cemetery
-- Status: `in-progress (Claude Code, betomm/kind-shannon-q7eqk0, 2026-12-21)` · Depends: — · Spec: `02`, `08`
+- Status: `review` (Claude Code, `betomm/kind-shannon-q7eqk0`, 2026-12-22: everything works, but the building shows a drawn placeholder until the town is repainted. Met: every death listed, older saves keep their dead, tests. Not met: "building with town art (repaint, P4-19)", which is P9-42's.) · Depends: — · Spec: `02`, `08`
+- Built:
+  - *Cementerio de la Hacienda*, a tenth building: a grave per dead hero (name, class, level, weeks, region, what killed them) with an epitaph by class, cause and region, right for men and women.
+  - Once a week, flowers on one grave: every living hero loses `cemetery.flowers_stress` (4) stress.
+  - The game now records how each hero died: which enemy and skill, a trap, a curio, a choice in a mission room, bleeding or poison, a Colapso.
 - The fallen are saved, but they only show as a count on the ending screen and as candidates for the resurrection event. Add a *Cementerio* to the town with a grave per hero: name, class, week, region, what killed them, and an epitaph. Once a week, leaving flowers calms stress a little.
 - `limits.graveyard_cap` keeps only 12, so keep a short record of every fallen hero apart from the full hero data. The cause, region and week of death aren't kept today; older graves show what is known.
 - Done when: [ ] building with town art (repaint, P4-19); [ ] every death listed; [ ] older saves keep their dead; [ ] tests
@@ -1493,7 +1497,11 @@ Every P9 task follows AGENTS §2 and §4, and also:
 - Done when: [ ] 15 cursed accessories; [ ] at least 5 with a rule-changing drawback; [ ] icons with metadata; [ ] validator clean
 
 ### P9-60 · M · Bestiary
-- Status: `in-progress (Claude Code, betomm/kind-shannon-q7eqk0, 2026-12-21)` · Depends: — · Spec: `05` §2, `08`
+- Status: `done` (Claude Code, `betomm/kind-shannon-q7eqk0`, 2026-12-22: All boxes met: all 69 enemies, a short lore each, keyboard use, older saves start empty, tests.) · Depends: — · Spec: `05` §2, `08`
+- Built:
+  - *Bestiario*, the Archivo's second book: a page per enemy, by family, "???" until met. Portrait and family on sight, each skill once it is used, each boss phase once it happens (before that, only how many are missing), then elements and resistances, lore and drops after 3 / 5 / 8 kills (bosses and roaming mini-bosses 1 / 1 / 2).
+  - In a fight: B, or the "Bestiario (B)" button on an enemy's panel, opens it at that enemy. That panel shows what it showed before.
+  - The enemy panel now stays inside the stage at text size 1.3 (it ran under the lower panel).
 - *Bestiario*: a page per enemy that fills in as you fight it: portrait on sight, skills once used, elements and resistances after a few kills, lore and drops later. Kill counts are saved. Bosses hide their phases until seen. Opened from the hub and from an enemy in a fight.
 - Decision needed (default): enemy tooltips keep showing what they show now; the Bestiario adds to them and hides nothing.
 - Done when: [ ] all 64 enemies; [ ] a short lore text for each; [ ] keyboard use; [ ] older saves start empty; [ ] tests
@@ -1555,12 +1563,19 @@ Every P9 task follows AGENTS §2 and §4, and also:
 - Done when: [ ] an expedition and a week in town with only a gamepad; [ ] prompts switch by themselves; [ ] keyboard play unchanged (`test_keyboard`); [ ] tried on a real gamepad by the owner
 
 ### P9-82 · M · Achievements
-- Status: `in-progress (Claude Code, betomm/kind-shannon-q7eqk0, 2026-12-21)` · Depends: — · Spec: `08`
+- Status: `done` (Claude Code, `betomm/kind-shannon-q7eqk0`, 2026-12-22: All boxes met: 37 achievements, each unlocked by a test (the validator checks it); the 7 secret ones hide name and text; off in `-s` runs.) · Depends: — · Spec: `08`
+- Built:
+  - *Logros*, the Archivo's third book, and a small notice at the top of the screen (6 seconds, no clicks, no sound; several at once share it).
+  - Kept in `user://records.json` through P9-80's `Records`: they last across campaigns and slots.
+  - The signal `Achievements.unlocked(id, store_id)` and `sync()` are there for a store; every achievement has a `store_id`. No store is connected.
 - About 30 *Logros* in `data/achievements.json`, kept outside the campaign save so they last across campaigns, with a page and a small notice. Written so a store's achievements can be connected later.
 - Done when: [ ] 30 achievements, each with a test that unlocks it; [ ] secret ones hide their text; [ ] off in `-s` runs
 
 ### P9-83 · S · Expedition history
-- Status: `in-progress (Claude Code, betomm/kind-shannon-q7eqk0, 2026-12-21)` · Depends: — · Spec: `02`
+- Status: `done` (Claude Code, `betomm/kind-shannon-q7eqk0`, 2026-12-22: All boxes met: a page in the hub, saved with migration, shown in brief on the ending screen, tests.) · Depends: — · Spec: `02`
+- Built:
+  - *Archivo Familiar*: one "Archivo" button in the town banner (or F2), a dialog with a tab per book (keys 1–3, arrows for the list). First book: *Bitácora*, a row per expedition (week, region, difficulty, result, who went, who died, what it brought) plus campaign totals.
+  - `GameState.records` (rules in `scripts/domain/records.gd`), saved whole under `records`; the log keeps the last `limits.expedition_log`, the totals never stop. The ending screen shows a short version.
 - *Bitácora*: past expeditions with week, region, difficulty, party, result, loot and deaths, plus campaign totals. Keep the last 100. Telemetry isn't the source: the player can delete it.
 - Done when: [ ] a page in the hub; [ ] saved with migration; [ ] shown in brief on the ending screen; [ ] tests
 

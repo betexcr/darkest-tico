@@ -16,6 +16,7 @@ const StatusEffectsScript := preload("res://scripts/domain/status_effects.gd")
 const TrapRulesScript := preload("res://scripts/domain/trap_rules.gd")
 const CombatResolverScript := preload("res://scripts/domain/combat_resolver.gd")
 const LightSystemScript := preload("res://scripts/domain/light_system.gd")
+const BestiaryScript := preload("res://scripts/domain/bestiary.gd")
 
 
 ## Regions, their order and unlocks are data (P6-01): data/regions.json, rules in
@@ -99,8 +100,18 @@ var mission_event: Dictionary = {}
 
 # --- Telemetry (P5-01; scripts/autoload/telemetry.gd) ----------------------------------------
 
+## The fight tells the Bestiario (P9-60) what the party saw: seen | killed | skill | phase.
+func bestiary_note(what: String, enemy: Dictionary, detail: Variant = null) -> void:
+	BestiaryScript.note(records, what, enemy, detail, current_region_id)
+
+
 ## The expedition is over (the screen calls this once): result objective | defeat | flee.
 func log_mission_end(result: String) -> void:
+	# P9-83: its row in the Bitácora (saved with the campaign; telemetry is only for balance work).
+	RecordsScript.log_expedition(records, RecordsScript.expedition_row({"week": week, "region": current_region_id,
+		"difficulty": str(mission_difficulty.get("id", "")), "level": int(mission_difficulty.get("level", 1)), "result": result,
+		"mission": str(mission.get("type", "")), "length": str(mission.get("length", "")),
+		"rooms": visited_node_ids.size(), "rooms_total": mission_nodes_index.size()}, mission_ledger, party))
 	Telemetry.log_event("mission_end", {
 		"result": result,
 		"region": current_region_id,
@@ -120,6 +131,7 @@ func log_mission_end(result: String) -> void:
 			"hp": int(h.get("hp", 0)), "hp_max": int(h.get("hp_max", 1)), "stress": int(h.get("stress", 0)),
 			"affliction": str(h.get("affliction_id", "")), "virtud": str(h.get("virtud_id", "")), "dead": bool(h.get("dead", false))}),
 	})
+	Achievements.check("expedition", Achievements.expedition_facts(result))  # P9-82
 
 
 # --- Curios and event outcomes (doc 01 §4) ----------------------------------------------
@@ -212,6 +224,7 @@ func pick_curio_option(option: Dictionary) -> Dictionary:
 	if not bool(option.get("enabled", false)):
 		return {}
 	ledger_add("curios")
+	RecordsScript.blame("curio", str(current_node().get("curio_id", "")))
 	var item: String = str(option.get("item", ""))
 	if item != "":
 		remove_item(item, 1)
@@ -747,6 +760,7 @@ func scout_chance() -> int:
 func _roll_move_hazards() -> void:
 	for h in RegionHazardsScript.for_trigger(mission_region_data, "move", mission_light):
 		if RegionHazardsScript.fires(h, randf()):
+			RecordsScript.blame("hazard", str(h.get("id", "")))
 			pending_hazards.append({"name": str(h.get("name", "")), "text": str(h.get("text", "")),
 				"lines": apply_event_outcome(h.get("outcome", {}))})
 

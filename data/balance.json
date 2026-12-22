@@ -96,6 +96,10 @@
     "tier_price_mult": [1.0, 1.4, 1.8],
     "skill_learn_cost": 1000
   },
+  "cemetery": {
+    "_doc": "Cementerio (P9-40, doc 02 §14). Once a week, flowers on a grave take flowers_stress stress off every hero in the hacienda. Free.",
+    "flowers_stress": 4
+  },
   "camp": {
     "_doc": "Guardabosques del Arenal (P3-13, doc 02 §9, owner 2026-11-19). A new hero knows known_at_hire of their class's 6 camp skills (at random); learn_price teaches one more. fix_price makes one known class skill come up at every fogata (letting it go is free). shared_swap_price swaps one of the hero's 2 shared camp skills for the third. Each fogata draws camp_skills.json class_skills_per_camp of the known class skills.",
     "known_at_hire": 3,
@@ -121,7 +125,8 @@
     "_doc": "Owner 2026-11-12: tunable limits. The roster cap is the Terminal's Dormitorios de Cuadrilla (data/upgrades.json, P6-50); inventory_slots is the base the Pulpería's Despensa Central adds to. The party size (4) stays in code: the stage, positions 1-4 and the hub are built around it.",
     "inventory_slots": 24,
     "recruit_pool": 3,
-    "graveyard_cap": 12
+    "graveyard_cap": 12,
+    "expedition_log": 100
   },
   "hunger": {
     "_doc": "Travel hunger (P1-18, DD hunger checks). Every every_moves moves the party stops to eat: 1 gallo pinto per living hero. A hero who doesn't eat loses hp_pct of max PV (never below 1) and gains stress. A camp meal resets the count.",

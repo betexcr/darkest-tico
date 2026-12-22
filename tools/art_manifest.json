@@ -108,7 +108,7 @@
         512
       ],
       "seed": 1291,
-      "subject": "portrait of a tired Costa Rican village man, waist up, plain cotton shirt, torn blanket on his shoulders, rope marks on his wrists, relieved face, dark background"
+      "subject": "portrait of a humble Costa Rican farmer, waist up, buttoned white cotton shirt, wool blanket on his shoulders, straw hat in his hands, kind tired brown eyes, faint relieved smile, warm lantern light, wooden wall behind"
     },
     {
       "id": "portrait_vecino_f",
@@ -118,7 +118,7 @@
         512
       ],
       "seed": 1292,
-      "subject": "portrait of a tired older Costa Rican village woman, waist up, simple dress, torn blanket on her shoulders, gray braid, relieved face, dark background"
+      "subject": "portrait of a humble old Costa Rican village woman, waist up, plain blue cotton dress, wool blanket on her shoulders, gray braid, kind tired brown eyes, faint relieved smile, warm lantern light, wooden wall behind"
     },
     {
       "id": "portrait_montador_f",
@@ -4424,6 +4424,18 @@
       "subject": "exterior of a covered wooden market wagon at night, red cloth canopy, hanging lanterns, amulets and trinkets on a table, big wooden cart wheels, isolated on black background",
       "cutout": true,
       "negative_extra": "people, crowd, other buildings, background buildings, street, town, village, landscape, sky, moon"
+    },
+    {
+      "id": "town_cementerio",
+      "out": "assets/town/cementerio.png",
+      "size": [
+        512,
+        512
+      ],
+      "seed": 5210,
+      "subject": "small old village graveyard on a low hill at night, whitewashed stone tombs and simple crosses, low mossy stone wall, open iron gate, one hanging lantern on the gate, dry flowers, isolated on black background",
+      "cutout": true,
+      "negative_extra": "people, church, chapel, house, other buildings, background buildings, candles, street, town, village, landscape, sky, moon"
     },
     {
       "id": "town_cantina",

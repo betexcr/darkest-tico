@@ -37,6 +37,8 @@ from collections import Counter
 from collections import deque
 from pathlib import Path
 
+import validate_records  # tools/validate_records.py (P9)
+
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
 
@@ -370,12 +372,14 @@ def main() -> int:
             if f not in b:
                 errors.append(f"{where} missing '{f}'")
         if not (ROOT / str(b.get("art", "")).replace("res://", "")).exists():
-            errors.append(f"{where} art file missing ({b.get('art')})")
+            fallback = b.get("art_fallback")
+            if not fallback or not (ROOT / str(fallback).replace("res://", "")).exists():
+                errors.append(f"{where} art file missing ({b.get('art')})")
         for c in list(b.get("closed_by", [])) + list(b.get("note_by", {}).keys()):
             if c not in services:
                 errors.append(f"{where} unknown service '{c}'")
-    if town_ids != {"iglesia", "casa_comunal", "clinica", "terminal", "taller", "pulperia", "cantina", "guardabosques", "feria"}:
-        errors.append("town.json: needs exactly the 9 hub buildings (iglesia, casa_comunal, clinica, terminal, taller, pulperia, cantina, guardabosques, feria)")
+    if town_ids != {"iglesia", "casa_comunal", "clinica", "terminal", "taller", "pulperia", "cantina", "guardabosques", "feria", "cementerio"}:
+        errors.append("town.json: needs exactly the 10 hub buildings (iglesia, casa_comunal, clinica, terminal, taller, pulperia, cantina, guardabosques, feria, cementerio)")
     for ev in te_raw.get("events", []):
         eid = ev.get("id")
         where = f"town_events.json: '{eid}'"
@@ -1348,6 +1352,7 @@ def main() -> int:
     check_sfx(errors)
     check_region_list(errors)
     check_story(errors)
+    validate_records.check(errors)
     glossary_ids = check_glossary(errors)
     check_hints(errors, glossary_ids)
     check_barks(errors, set(classes_of_heroes()))
@@ -1571,7 +1576,7 @@ BALANCE_KEYS = {
     "camp.known_at_hire": "pos", "camp.learn_price": "int>=0", "camp.fix_price": "int>=0",
     "camp.shared_swap_price": "int>=0",
     "limits.inventory_slots": "pos", "limits.recruit_pool": "pos",
-    "limits.graveyard_cap": "pos", "light.max": "pos", "light.snuff": "int>=0",
+    "limits.graveyard_cap": "pos", "limits.expedition_log": "pos", "cemetery.flowers_stress": "pos", "light.max": "pos", "light.snuff": "int>=0",
     "hunger.every_moves": "pos", "hunger.hp_pct": "pct", "hunger.stress": "int>=0",
     "quirks.positive_chance": "chance", "quirks.negative_chance": "chance", "quirks.disease_chance": "chance",
     "quirks.max_positive": "pos", "quirks.max_negative": "pos",

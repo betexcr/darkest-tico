@@ -15,6 +15,7 @@ const StoryScript := preload("res://scripts/domain/story.gd")
 const RegionProgressScript := preload("res://scripts/domain/region_progress.gd")
 const ClausesScript := preload("res://scripts/domain/clauses.gd")
 const RoundCardScript := preload("res://scripts/ui/round_card.gd")
+const RecordsScript := preload("res://scripts/domain/records.gd")
 
 const GOLD := Color(0.95, 0.82, 0.55)
 const DIM := Color(0.62, 0.58, 0.52)
@@ -111,6 +112,7 @@ func _choose(ending_id: String) -> void:
 	if e.is_empty():
 		return
 	SaveService.save_game()
+	Achievements.check("ending")
 	_show_ending(e)
 
 
@@ -178,9 +180,13 @@ func _fit_picture() -> void:
 static func stats_lines() -> PackedStringArray:
 	var out: PackedStringArray = PackedStringArray()
 	out.append(I18n.t("Semanas: %d") % GameState.week)
+	# P9-83: the Bitácora in brief.
+	var rec: Dictionary = GameState.records
+	out.append(I18n.t("Expediciones: %d, cumplidas: %d") % [RecordsScript.total(rec, "expeditions"), RecordsScript.total(rec, "objective")])
+	out.append(I18n.t("Peleas ganadas: %d") % RecordsScript.total(rec, "fights"))
 	out.append(I18n.t("Regiones limpiadas: %d") % RegionProgressScript.cleared_count(GameState.regions_cleared))
 	out.append(I18n.t("Héroes en la hacienda: %d") % GameState.roster.filter(func(h): return not bool(h.get("dead", false))).size())
-	out.append(I18n.t("Caídos: %d") % GameState.graveyard.size())
+	out.append(I18n.t("Caídos: %d") % RecordsScript.dead_count(rec))
 	if not GameState.clauses.is_empty():
 		var wins: Array = Records.get_record("wins", [])
 		var now: int = ClausesScript.condena(GameState.clauses)
