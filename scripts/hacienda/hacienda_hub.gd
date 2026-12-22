@@ -345,7 +345,7 @@ func _say(msg: String) -> void:
 
 
 func _refresh() -> void:
-	_gold.text = ("%d ₡ · %d R · %d F" if _gold_compact else tr("%d ₡ · %d Reliq. · %d Frag.")) % [GameState.colones, GameState.reliquias, GameState.fragmentos]
+	_gold.text = (tr("%d ₡ · %d R · %d F") if _gold_compact else tr("%d ₡ · %d Reliq. · %d Frag.")) % [GameState.colones, GameState.reliquias, GameState.fragmentos]
 	_gold.tooltip_text = tr("Colones, Reliquias del Abuelo y Fragmentos Infernales\nLas Reliquias salen de los objetivos cumplidos, de las peleas de élite y de algunas curiosidades. Con colones, pagan las mejoras de los edificios.\nLos Fragmentos Infernales salen de los jefes vencidos en Veterano (1) y Campeón (2) y del mini-jefe errante cazado. Pagan el último rango del Taller, el último nivel de varias mejoras y el equipo infernal de la Fragua Infernal y el Puesto de Medianoche.")
 	_week.text = tr("Semana %d") % GameState.week
 	_refresh_equipment()
@@ -391,7 +391,7 @@ func _fit_bars() -> void:
 		_difficulty_label.visible = st[0]
 		if _gold_compact != st[1]:
 			_gold_compact = st[1]
-			_gold.text = ("%d ₡ · %d R · %d F" if _gold_compact else tr("%d ₡ · %d Reliq. · %d Frag.")) % [GameState.colones, GameState.reliquias, GameState.fragmentos]
+			_gold.text = (tr("%d ₡ · %d R · %d F") if _gold_compact else tr("%d ₡ · %d Reliq. · %d Frag.")) % [GameState.colones, GameState.reliquias, GameState.fragmentos]
 		if row.get_combined_minimum_size().x <= room:
 			break
 	var banner: Control = $Banner
