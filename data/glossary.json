@@ -109,7 +109,7 @@
       "category": "mente",
       "title": "Resolución",
       "text": "La experiencia del héroe, de Novato a Leyenda. Solo sube al completar una expedición, es decir, al vencer al jefe; si la cuadrilla huye o cae, no gana nada. Cada nivel le da más resistencia a estados y trampas y abre rangos más altos en la Casa Comunal y en el Taller.",
-      "see": ["dificultad", "rango"]
+      "see": ["dificultad", "rango", "caminos"]
     },
     {
       "id": "status_al_borde",
@@ -293,6 +293,13 @@
       "title": "Dificultad",
       "text": "Se escoge en la hacienda antes de salir, y cada región suma su propio nivel. Un héroe con demasiada resolución para la expedición no quiere ir; uno con poca va, pero entra estresado y se estresa más. El Modo Pura Vida afloja esa regla y hace que la resolución suba más rápido.",
       "see": ["resolucion", "botin", "reliquias", "fragmentos"]
+    },
+    {
+      "id": "caminos",
+      "category": "hacienda",
+      "title": "Caminos del oficio",
+      "text": "Con Resolución {specializations.min_level}, cada héroe escoge en la Casa Comunal uno de los dos caminos de su oficio. Es gratis y para siempre: el otro camino se cierra. Un camino cambia una o dos de sus habilidades y le suma un poco a sus números; no le da habilidades nuevas.",
+      "see": ["resolucion", "building_casa_comunal"]
     },
     {
       "id": "reliquias",

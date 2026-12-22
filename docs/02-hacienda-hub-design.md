@@ -74,6 +74,13 @@ The EBAIS stays a button on each roster row. Mejoras de Hacienda has no picture 
 - Ensure steady hero replacement due to death, stress lockout, and diseases.
 - Encourage bench depth and role redundancy.
 
+### Renaming heroes (P9-32, 2026-12-21)
+
+- The hero sheet (a click on a roster row) has a pencil next to the name. Free, in town only.
+- Up to 16 characters (`limits.hero_name_max`: the longest class name, and it fits every card at "Muy grande"): letters, digits, spaces, `'`, `.` and `-`. Refused: empty, no letters, or the name of another hero of the hacienda or of a candidate at the terminal.
+- The name lives only in the hero, so fights, bookings, the diary cards and the graveyard follow. The reports of the current week are rewritten. Recruits still skip names in use (`GameState._names_in_use`).
+- Rules `scripts/domain/hero_names.gd`, field `scripts/ui/hero_name_row.gd`, `GameState.rename_hero`.
+
 ## 4) Casa Comunal de Oficios (Skill Training)
 
 ### Upgrade Tracks
@@ -92,6 +99,12 @@ The EBAIS stays a button on each roster row. Mejoras de Hacienda has no picture 
 
 - Rank purchase is in the hub: a row for the selected hero, with ranks 1–5 gated by resolve level and doc 04 §3.3 prices. Rules are in doc 01 §6.3.
 - Skill unlocks built (P3-17, 2026-11-24): under the 4 skills the hero brings, the class's other 3 with "Aprender — N ₡" (once per hero) or, once learned, "Llevar…" (a menu of the 3 skills it can replace; free, in town only) and their own rank button. The hero sheet lists what the hero knows but left at home and what is still to learn. Rules in doc 01 §6.3.
+
+### Paths of the trade (P9-31, 2026-12-21)
+
+- Between the skills and "Otras habilidades" the page shows the class's two paths (`scripts/ui/spec_box.gd`): name, stat bonus, the skills it changes (the changed card on hover) and "Tomar este camino". Below Resolución 4 the buttons are off and say what is missing. A click asks first, with the full text and "Es para siempre"; after that only the chosen path shows.
+- It is free: reaching that resolve is the price. Closed with the Casa Comunal and on an expedition.
+- The hero card and sheet carry a chip: "Puede escoger camino", then "Camino: …". Rules in doc 01 §6.4.
 
 ### Upgrades built (P3-16, 2026-11-20)
 

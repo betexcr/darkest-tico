@@ -1437,7 +1437,7 @@ Every P9 task follows AGENTS §2 and §4, and also:
 ### P9-30 · L→ split · A personal quest per class
 - Status: split into P9-30a–c · Depends: P9-10b · Spec: `03`, `08`, `05` §5
 - A hero at high resolve gets a short story of their class: a card in town, one special mission, a choice, and a lasting reward (default: a unique accessory for that class).
-- **P9-30a · M · Framework and 4 classes** (Campesino, Abuela, Tecnólogo, Montador). Status: `todo`
+- **P9-30a · M · Framework and 4 classes** (Campesino, Abuela, Tecnólogo, Montador). Status: `in-progress (Claude Code, betomm/kind-shannon-q7eqk0, 2026-12-22)`
 - **P9-30b · M · 6 more classes.** Status: `todo` · Depends: P9-30a
 - **P9-30c · M · The last 6**, with the Chamán Bribri written respectfully (owner 2026-11-26). Status: `todo` · Depends: P9-30a
 - Done when: [ ] each quest can be finished and failed; [ ] a hero's death ends it cleanly; [ ] owner reads the texts
@@ -1445,12 +1445,21 @@ Every P9 task follows AGENTS §2 and §4, and also:
 ### P9-31 · L→ split · Specializations
 - Status: split into P9-31a–b · Spec: `03`, `01` §6.3
 - At high resolve (default: level 4) each hero chooses one of two paths at the Casa Comunal, for good. A path changes one or two known skills and a stat; it adds no eighth skill, so the 7-per-class rule holds.
-- **P9-31a · M · Engine, screen and 4 classes.** Status: `in-progress (Claude Code, betomm/kind-shannon-q7eqk0, 2026-12-21)` · Depends: —
-- **P9-31b · M · The other 12 classes and balance.** Status: `in-progress (Claude Code, betomm/kind-shannon-q7eqk0, 2026-12-21)` · Depends: P9-31a
+- **P9-31a · M · Engine, screen and 4 classes.** Status: `done` (Claude Code, `betomm/kind-shannon-q7eqk0`, 2026-12-22: engine, screen, save key and tests; balance is under P9-31b) · Depends: —
+  - Built:
+    - `data/specializations.json` + `scripts/domain/specializations.gd`: a path writes fields over one or two of the class's skills (before the rank bonus, `GameState.base_skill`) and adds a stat bonus in `recompute_stats`. No eighth skill, skill ids unchanged. Hero key `spec`.
+    - Casa Comunal: both paths under the skills (`scripts/ui/spec_box.gd`), a confirmation, then only the chosen one. Chip on the hero card; a section on the sheet. `GameState.choose_spec` / `spec_block_reason`.
+    - Validator (merged skills pass every skill check), glossary entry "Caminos del oficio", `sim_combat.gd --spec <ids|auto>`, and the campaign bot picks paths (`sim_policy.gd best_path`).
+- **P9-31b · M · The other 12 classes and balance.** Status: `review` (Claude Code, `betomm/kind-shannon-q7eqk0`, 2026-12-22: both boxes met (2 paths per class; each within ±8 of the median), but a party where everybody has a path clears Campeón about 96% of the time in the sim (band 55–70%). That needs a decision.) · Depends: P9-31a
+  - Built:
+    - The 32 paths' final numbers and texts, tuned in five rounds; doc 03 "Los caminos" (table); `docs/playtests/2026-12-21-p9-31.md`.
 - Done when: [ ] 2 paths per class in data; [ ] both paths of a class within ±8 of the median in the sim; [ ] save bump, tests
 
 ### P9-32 · S · Rename heroes
-- Status: `in-progress (Claude Code, betomm/kind-shannon-q7eqk0, 2026-12-21)` · Depends: — · Spec: `02`
+- Status: `done` (Claude Code, `betomm/kind-shannon-q7eqk0`, 2026-12-22: both Done-when boxes met (the name shows everywhere, logs and old bookings included; saved; tests)) · Depends: — · Spec: `02`
+- Built:
+  - `scripts/domain/hero_names.gd` (rules: up to `limits.hero_name_max` = 16 characters, letters and simple marks, no name in use), `scripts/ui/hero_name_row.gd` (the pencil on the hero sheet), `GameState.rename_hero` / `rename_block_reason` (town only). Last week's report, the event report, and the hero's rows in the Bitácora (now with `uid`) take the new name (`Records.rename`).
+  - The roster row's text may shrink to 9 when it has no warning, Quebranto or booking, so the longest name fits.
 - A pencil on the hero sheet in town. A length limit that fits every card at "Muy grande", no empty names, and recruits still skip names in use.
 - Done when: [ ] the name shows everywhere, including logs and old bookings; [ ] saved; [ ] tests
 
@@ -1469,8 +1478,8 @@ Every P9 task follows AGENTS §2 and §4, and also:
 ### P9-41 · L→ split · Town residents
 - Status: split into P9-41a–b · Spec: `02` §12, `08`
 - The people who run the buildings, each with a portrait and a small story told over several weeks (the padre, the cantinera, the herrero, the pulpero, the doctora del EBAIS…).
-- **P9-41a · M · Engine and 3 residents.** Conversations gated by week, region clears and earlier choices; a mark on the building when there is something new. Status: `todo` · Depends: —
-- **P9-41b · M · The other residents.** Status: `todo` · Depends: P9-41a
+- **P9-41a · M · Engine and 3 residents.** Conversations gated by week, region clears and earlier choices; a mark on the building when there is something new. Status: `in-progress (Claude Code, betomm/kind-shannon-q7eqk0, 2026-12-22)` · Depends: —
+- **P9-41b · M · The other residents.** Status: `in-progress (Claude Code, betomm/kind-shannon-q7eqk0, 2026-12-22)` · Depends: P9-41a
 - Done when: [ ] each story has at least 4 steps and one choice with an effect; [ ] portraits with metadata; [ ] owner reads the texts
 
 ### P9-42 · M · The town changes as you improve it
@@ -1607,6 +1616,11 @@ Every P9 task follows AGENTS §2 and §4, and also:
 - Status: `todo` · Depends: P9-81 · Spec: `06` §4
 - 1280×800, readable text at arm's length, gamepad only, suspend and resume, and the Linux build. Whatever can be checked without the device goes first; the rest needs a real Deck.
 - Done when: [ ] UI audit at 1280×800; [ ] text on screen meets the Deck's minimum size; [ ] owner's or a tester's run on a real Deck
+
+### P9-98 · M · Balance pass over all of P9
+- Status: `todo` · Depends: P9-10e, P9-12, P9-20, P9-22, P9-30, P9-31b · Spec: `01` §6, `04`, `09` §5–6
+- Each P9 task was measured alone. Together they change the campaign: two paths per class (a party where all four have one clears Campeón about 96% of the time, P9-31b), class combos, trinket sets, bonds, special arenas, seasons, mission types and residents. Bring every tier back to its band, by raising the enemy side (`progression.json`) rather than by weakening the paths.
+- Done when: [ ] Aprendiz, Veterano and Campeón in band in every region with what a party of that level really has; [ ] campaign soak over 10 seeds with missions, seasons and bonds (weeks to the ending, deaths, colones); [ ] report in `docs/playtests/`
 
 ### P9-99 · S · P9 sign-off (owner)
 - Status: `todo` · Depends: all P9

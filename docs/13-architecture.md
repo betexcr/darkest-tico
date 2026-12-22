@@ -76,7 +76,7 @@ Units are plain dictionaries everywhere. A hero is one dictionary that lives in 
 |---|---|
 | `version` | `GameState.SAVE_VERSION` (24) |
 | `colones`, `week` | Campaign money and week |
-| `roster` | Every hired hero dictionary (stats, PV, stress, equipment, skill ranks, Quebranto/Virtud, Resolve XP, `uid`; `busy` = Iglesia/Cantina booking, `town_buffs` = side-effect buffs waiting for the next expedition, `quirks` = quirks and diseases) |
+| `roster` | Every hired hero dictionary (stats, PV, stress, equipment, skill ranks, `spec` = the path chosen (P9-31), Quebranto/Virtud, Resolve XP, `uid`; `busy` = Iglesia/Cantina booking, `town_buffs` = side-effect buffs waiting for the next expedition, `quirks` = quirks and diseases) |
 | `party_uids` | The expedition party in formation order (position 1 first) |
 | `recruit_pool`, `next_uid` | Candidates at the terminal; next hero uid |
 | `selected_mission_region_path`, `selected_difficulty_id` | The last expedition choice in the hub |

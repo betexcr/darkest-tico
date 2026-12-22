@@ -63,7 +63,7 @@ static func expedition_row(m: Dictionary, ledger: Dictionary, party: Array) -> D
 		row[k] = int(ledger.get(k, 0))
 	row["items"] = (ledger.get("items", {}) as Dictionary).duplicate()
 	row["party"] = party.filter(func(h): return h is Dictionary).map(func(h): return {
-		"name": str(h.get("name", "?")), "hero_id": str(h.get("hero_id", "")), "sex": str(h.get("sex", "")),
+		"uid": int(h.get("uid", 0)), "name": str(h.get("name", "?")), "hero_id": str(h.get("hero_id", "")), "sex": str(h.get("sex", "")),
 		"level": int(h.get("resolve_level", 0)), "dead": bool(h.get("dead", false))})
 	return row
 
@@ -83,6 +83,16 @@ static func log_expedition(rec: Dictionary, row: Dictionary) -> void:
 	_add(rec, "deaths", deaths(row))
 	for k in ROW_SUMS:
 		_add(rec, k, int(row.get(k, 0)))
+
+
+## A hero has a new name (P9-32): their rows in the log and their old grave, if they came back.
+static func rename(rec: Dictionary, uid: int, fresh_name: String) -> void:
+	var rows: Array = (rec["fallen"] as Array).duplicate()
+	for row in rec["log"]:
+		rows.append_array(row.get("party", []))
+	for r in rows:
+		if uid > 0 and int(r.get("uid", 0)) == uid:
+			r["name"] = fresh_name
 
 
 static func total(rec: Dictionary, key: String) -> int:

@@ -131,7 +131,12 @@
     "inventory_slots": 24,
     "recruit_pool": 3,
     "graveyard_cap": 12,
+    "hero_name_max": 16,
     "expedition_log": 100
+  },
+  "specializations": {
+    "_doc": "P9-31: the resolve level at which a hero picks one of the two paths of their class at the Casa Comunal (data/specializations.json).",
+    "min_level": 4
   },
   "hunger": {
     "_doc": "Travel hunger (P1-18, DD hunger checks). Every every_moves moves the party stops to eat: 1 gallo pinto per living hero. A hero who doesn't eat loses hp_pct of max PV (never below 1) and gains stress. A camp meal resets the count.",
