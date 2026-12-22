@@ -97,7 +97,7 @@ func _effects() -> void:
 			elif key != "reliquias_pct":
 				_check(is_equal_approx(float(got[key]), float(base[key])), "%s leaves %s alone" % [c["name"], key])
 		if c["effects"].has("pay_pct"):
-			_check(int(got["paid"]) == int(round(int(base["paid"]) * 0.8)), "and the objective pays a fifth less (%d -> %d)" % [base["paid"], got["paid"]])
+			_check(int(got["paid"]) == int(round(int(base["paid"]) * (1.0 - int(c["effects"]["pay_pct"]) / 100.0))), "and the objective pays that much less (%d -> %d)" % [base["paid"], got["paid"]])
 			_check(int(gs.mission_info({}, SOTANOS)["colones"]) == int(got["paid"]), "as the hub's card says")
 		if c["effects"].has("hunger_moves"):
 			_check(int(got["kit"]["gallo_pinto"]) > int(base["kit"]["gallo_pinto"]), "the advised kit has more food (%d -> %d)" % [base["kit"]["gallo_pinto"], got["kit"]["gallo_pinto"]])
