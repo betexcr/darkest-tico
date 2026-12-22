@@ -15,6 +15,7 @@ extends Node2D
 ## soft, still glow in the effect's colour.
 
 const FxTextures := preload("res://scripts/ui/fx_textures.gd")
+const FxParticles := preload("res://scripts/ui/fx_particles.gd")
 const StatusEffectsScript := preload("res://scripts/domain/status_effects.gd")
 const DATA_PATH := "res://data/combat_fx.json"
 
@@ -24,12 +25,9 @@ const REF_HEIGHT := 250.0
 const MAX_ALIVE := 24
 
 static var _data: Dictionary = {}
-static var _ramps: Dictionary = {}
-static var _curves: Dictionary = {}
 
 ## unit instance id -> what the next impact on it is made of ({hit, element}).
 var _primed: Dictionary = {}
-var _add_mat: CanvasItemMaterial
 ## Its own dice for angles, bolts and particle seeds: they don't disturb a seeded run.
 var _rng := RandomNumberGenerator.new()
 
@@ -227,37 +225,9 @@ func _sprite(tex: String, parent: Node2D, add: bool) -> Sprite2D:
 	var s := Sprite2D.new()
 	s.texture = FxTextures.get_tex(tex)
 	if add:
-		s.material = _additive()
+		s.material = FxParticles.additive()
 	parent.add_child(s)
 	return s
-
-
-func _additive() -> CanvasItemMaterial:
-	if _add_mat == null:
-		_add_mat = CanvasItemMaterial.new()
-		_add_mat.blend_mode = CanvasItemMaterial.BLEND_MODE_ADD
-	return _add_mat
-
-
-## A colour from the data: html with optional alpha, or "@" (the tint), "@light", "@dark",
-## each with an optional alpha ("@light:0.5").
-static func paint(spec: String, tint: Color) -> Color:
-	if not spec.begins_with("@"):
-		return Color.html(spec)
-	var parts: PackedStringArray = spec.split(":")
-	var c: Color = tint
-	match parts[0]:
-		"@light":
-			c = tint.lerp(Color.WHITE, 0.55)
-		"@dark":
-			c = tint.darkened(0.55)
-	if parts.size() > 1:
-		c.a = float(parts[1])
-	return c
-
-
-static func _v(value: Variant, fallback: Vector2 = Vector2.ZERO) -> Vector2:
-	return Vector2(float(value[0]), float(value[1])) if value is Array and value.size() == 2 else fallback
 
 
 ## Adds one layer; returns when it is over (seconds at normal speed).
@@ -266,17 +236,28 @@ func _layer(holder: Node2D, l: Dictionary, key: String, tint: Color, speed: floa
 	var life: float = float(l.get("life", 0.5))
 	match str(l.get("type", "")):
 		"particles":
-			_particles(holder, l, key, tint, speed, delay, life)
+			var p: CPUParticles2D = FxParticles.make(l, tint, key)
+			p.one_shot = true
+			p.speed_scale = speed
+			p.seed = _rng.randi()
+			p.emitting = false
+			holder.add_child(p)
+			if delay <= 0.0:
+				p.emitting = true
+			else:
+				var pt := p.create_tween()
+				pt.tween_interval(delay / speed)
+				pt.tween_callback(func(): p.emitting = true)
 			return delay + life * 2.0
 		"glow":
 			_glow(holder, l, tint, speed, delay, life)
 		"slash", "bolt":
 			var d := Stroke.new()
-			d.setup(l, paint(str(l.get("color", "@")), tint), paint(str(l.get("core", "@light")), tint), _rng)
-			d.position = _v(l.get("at"))
+			d.setup(l, FxParticles.paint(str(l.get("color", "@")), tint), FxParticles.paint(str(l.get("core", "@light")), tint), _rng)
+			d.position = FxParticles.pair(l.get("at"))
 			d.modulate.a = 0.0 if delay > 0.0 else 1.0
 			if bool(l.get("add", true)):
-				d.material = _additive()
+				d.material = FxParticles.additive()
 			holder.add_child(d)
 			var t := d.create_tween().set_speed_scale(speed)
 			if delay > 0.0:
@@ -286,69 +267,13 @@ func _layer(holder: Node2D, l: Dictionary, key: String, tint: Color, speed: floa
 	return delay + life
 
 
-func _particles(holder: Node2D, l: Dictionary, key: String, tint: Color, speed: float, delay: float, life: float) -> void:
-	var p := CPUParticles2D.new()
-	p.texture = FxTextures.get_tex(str(l.get("tex", "soft")))
-	p.position = _v(l.get("at"))
-	p.amount = int(l.get("n", 8))
-	p.lifetime = life
-	p.lifetime_randomness = float(l.get("vary", 0.35))
-	p.one_shot = true
-	p.explosiveness = float(l.get("burst", 0.9))
-	p.speed_scale = speed
-	p.use_fixed_seed = true
-	p.seed = _rng.randi()
-	var area: Vector2 = _v(l.get("area"))
-	if float(l.get("ring", 0.0)) > 0.0:
-		p.emission_shape = CPUParticles2D.EMISSION_SHAPE_SPHERE_SURFACE
-		p.emission_sphere_radius = float(l["ring"])
-	elif area != Vector2.ZERO:
-		p.emission_shape = CPUParticles2D.EMISSION_SHAPE_RECTANGLE
-		p.emission_rect_extents = area / 2.0
-	p.direction = Vector2.from_angle(deg_to_rad(float(l.get("dir", -90))))
-	p.spread = float(l.get("spread", 180))
-	var sp: Vector2 = _v(l.get("speed"))
-	p.initial_velocity_min = sp.x
-	p.initial_velocity_max = sp.y
-	p.gravity = _v(l.get("grav"))
-	p.damping_min = float(l.get("damp", 0.0))
-	p.damping_max = p.damping_min * 1.4
-	p.radial_accel_min = float(l.get("pull", 0.0))
-	p.radial_accel_max = p.radial_accel_min
-	p.tangential_accel_min = float(l.get("swirl", 0.0))
-	p.tangential_accel_max = p.tangential_accel_min
-	var spin: float = float(l.get("spin", 0.0))
-	p.angular_velocity_min = -spin
-	p.angular_velocity_max = spin
-	if bool(l.get("align", false)):
-		p.particle_flag_align_y = true
-	elif spin > 0.0 or bool(l.get("turn", false)):
-		p.angle_min = 0.0
-		p.angle_max = 360.0
-	var px: Vector2 = _v(l.get("size"), Vector2(8, 16)) / float(p.texture.get_height())
-	p.scale_amount_min = px.x
-	p.scale_amount_max = px.y
-	p.scale_amount_curve = _curve(str(l.get("grow", "shrink")))
-	p.color_ramp = _ramp(l.get("colors", ["@"]), key, tint)
-	if bool(l.get("add", false)):
-		p.material = _additive()
-	p.emitting = false
-	holder.add_child(p)
-	if delay <= 0.0:
-		p.emitting = true
-	else:
-		var t := p.create_tween()
-		t.tween_interval(delay / speed)
-		t.tween_callback(func(): p.emitting = true)
-
-
 func _glow(holder: Node2D, l: Dictionary, tint: Color, speed: float, delay: float, life: float) -> void:
 	var s := _sprite(str(l.get("tex", "soft")), holder, bool(l.get("add", true)))
-	s.position = _v(l.get("at"))
+	s.position = FxParticles.pair(l.get("at"))
 	s.rotation_degrees = float(l.get("rot", 0.0))
-	var stretch: Vector2 = _v(l.get("stretch"), Vector2.ONE)
-	var px: Vector2 = _v(l.get("size"), Vector2(60, 180)) / float(s.texture.get_width())
-	var col: Color = paint(str(l.get("color", "@")), tint)
+	var stretch: Vector2 = FxParticles.pair(l.get("stretch"), Vector2.ONE)
+	var px: Vector2 = FxParticles.pair(l.get("size"), Vector2(60, 180)) / float(s.texture.get_width())
+	var col: Color = FxParticles.paint(str(l.get("color", "@")), tint)
 	s.scale = stretch * px.x
 	s.modulate = Color(col, 0.0)
 	var t := s.create_tween().set_speed_scale(speed)
@@ -358,47 +283,10 @@ func _glow(holder: Node2D, l: Dictionary, tint: Color, speed: float, delay: floa
 	t.tween_property(s, "modulate:a", col.a, maxf(rise, 0.01))
 	t.parallel().tween_property(s, "scale", stretch * px.y, life).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 	if l.has("move"):
-		t.parallel().tween_property(s, "position", s.position + _v(l["move"]), life)
+		t.parallel().tween_property(s, "position", s.position + FxParticles.pair(l["move"]), life)
 	if l.has("spin"):
 		t.parallel().tween_property(s, "rotation_degrees", s.rotation_degrees + float(l["spin"]), life)
 	t.parallel().tween_property(s, "modulate:a", 0.0, life - rise).set_delay(rise).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN)
-
-
-static func _ramp(colors: Array, key: String, tint: Color) -> Gradient:
-	var id: String = "%s %s" % [key, tint.to_html()]
-	if _ramps.has(id):
-		return _ramps[id]
-	# Evenly spaced, then gone: the last colour always fades out.
-	var cs: Array = colors.map(func(c): return paint(str(c), tint))
-	var g := Gradient.new()
-	var offs := PackedFloat32Array()
-	var cols := PackedColorArray()
-	for k in cs.size():
-		offs.append(0.75 * k / maxf(1.0, cs.size() - 1.0))
-		cols.append(cs[k])
-	offs.append(1.0)
-	cols.append(Color(cs[-1], 0.0))
-	g.offsets = offs
-	g.colors = cols
-	_ramps[id] = g
-	return g
-
-
-## How a particle's size changes over its life.
-static func _curve(id: String) -> Curve:
-	if _curves.has(id):
-		return _curves[id]
-	var pts: Array = {
-		"shrink": [[0, 1], [0.6, 0.8], [1, 0.1]],
-		"grow": [[0, 0.35], [0.4, 0.8], [1, 1]],
-		"pop": [[0, 0], [0.18, 1], [0.7, 0.85], [1, 0]],
-		"flat": [[0, 1], [1, 1]],
-	}.get(id, [[0, 1], [1, 1]])
-	var c := Curve.new()
-	for p in pts:
-		c.add_point(Vector2(p[0], p[1]))
-	_curves[id] = c
-	return c
 
 
 ## A drawn stroke: a crescent slash (or several, a claw), or a jagged bolt.

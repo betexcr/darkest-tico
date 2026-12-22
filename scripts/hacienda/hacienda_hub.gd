@@ -50,6 +50,7 @@ const GlossaryButtonScript := preload("res://scripts/ui/glossary_button.gd")
 const HintCardScript := preload("res://scripts/ui/hint_card.gd")
 const SettingsCardScript := preload("res://scripts/ui/settings_card.gd")
 const TownBuildingScript := preload("res://scripts/hacienda/town_building.gd")
+const TownWeatherScript := preload("res://scripts/hacienda/town_weather.gd")
 const ItemHoverScript := preload("res://scripts/ui/item_hover.gd")
 const StatusEffectsScript := preload("res://scripts/domain/status_effects.gd")
 const CampingSystemScript := preload("res://scripts/domain/camping_system.gd")
@@ -158,6 +159,12 @@ func _ready() -> void:
 	_sync_region_option_from_state()
 	_try_load_hub_background()
 	_build_town()
+	# P9-72: rain in town while the Temporada de lluvias is on.
+	var weather := TownWeatherScript.new()
+	weather.name = "TownWeather"
+	add_child(weather)
+	move_child(weather, _town.get_index() + 1)
+	weather.show_season(GameState.active_modifier())
 	_build_shop_filters()
 	_build_shop()
 	for b in [_btn_sell, _btn_sell_taller, _btn_sell_feria]:

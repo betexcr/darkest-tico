@@ -4,9 +4,9 @@ extends RefCounted
 ## each one is asked for and shared from then on: no art files, no imports. Every shape is
 ## white, so the colour comes from the particle or node that uses it.
 ##   FxTextures.get_tex("puff")
-## Ids: soft, spark, ring, beam, puff, shard, drop, rock, star, leaf, flake, mist (tiles).
+## Ids: soft, spark, ring, beam, puff, shard, drop, rock, star, leaf, flake, rain, ripple, mist (tiles).
 
-const IDS := ["soft", "spark", "ring", "beam", "puff", "shard", "drop", "rock", "star", "leaf", "flake", "mist"]
+const IDS := ["soft", "spark", "ring", "beam", "puff", "shard", "drop", "rock", "star", "leaf", "flake", "rain", "ripple", "mist"]
 
 static var _cache: Dictionary = {}
 
@@ -42,6 +42,10 @@ static func _make(id: String) -> Texture2D:
 			return _painted(18, 32, _leaf)
 		"flake":
 			return _painted(14, 14, _flake)
+		"rain":
+			return _painted(5, 72, _rain)
+		"ripple":
+			return _painted(72, 24, _ripple)
 		"mist":
 			return _mist(256)
 	push_error("FxTextures: unknown texture '%s'" % id)
@@ -143,6 +147,16 @@ static func _leaf(p: Vector2) -> float:
 static func _flake(p: Vector2) -> float:
 	# An uneven chip of ash.
 	return smoothstep(1.0, 0.55, Vector2(p.x * 1.25 + p.y * 0.35, p.y * 1.7 - p.x * 0.2).length())
+
+
+static func _rain(p: Vector2) -> float:
+	# A thin streak, brighter toward the end it falls to.
+	return smoothstep(1.0, 0.1, absf(p.x)) * smoothstep(-1.0, 0.7, p.y) * smoothstep(1.0, 0.85, p.y)
+
+
+static func _ripple(p: Vector2) -> float:
+	# A ring on wet ground, seen from the side (the texture is flat), nearer edge brighter.
+	return exp(-pow((p.length() - 0.8) / 0.13, 2.0)) * lerpf(0.35, 1.0, smoothstep(-0.8, 0.8, p.y))
 
 
 ## A torn puff of smoke: noise eaten away toward the edge.

@@ -277,6 +277,11 @@ func art_rect() -> Rect2:
 	return _holder.get_global_rect()
 
 
+## The candle's light on the picture (P9-72); self_modulate, so the flashes keep their own.
+func set_ambient(c: Color) -> void:
+	_sprite.self_modulate = c
+
+
 func is_dead() -> bool:
 	return bool(data.get("dead", false))
 

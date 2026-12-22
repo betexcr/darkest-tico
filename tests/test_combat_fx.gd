@@ -78,8 +78,8 @@ func _tables() -> void:
 	_check(Fx.hit_id({}, {"hero_id": "campesino"}) == "corte" and Fx.hit_id({"id": "polvazo"}, {"hero_id": "campesino"}) == "polvo"
 		and Fx.hit_id({}, {"family": "bestias"}) == "garra" and Fx.hit_id({}, {}) == "golpe", "a blow looks like the skill, then the weapon, then the family")
 	_check(Fx.element_of({"element": "agua"}, {"element": "fuego"}) == "agua" and Fx.element_of({}, {"element": "fuego"}) == "fuego", "a skill's own element beats the weapon's")
-	var c: Color = Fx.paint("@light:0.5", Color.RED)
-	_check(is_equal_approx(c.a, 0.5) and c.g > 0.3 and Fx.paint("@", Color.RED) == Color.RED, "tint colours")
+	var c: Color = load("res://scripts/ui/fx_particles.gd").paint("@light:0.5", Color.RED)
+	_check(is_equal_approx(c.a, 0.5) and c.g > 0.3 and load("res://scripts/ui/fx_particles.gd").paint("@", Color.RED) == Color.RED, "tint colours")
 
 
 func _stage():
