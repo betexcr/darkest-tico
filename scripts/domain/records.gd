@@ -5,6 +5,8 @@ extends RefCounted
 ##   since_week  the week these records start (1, or the week an older save was loaded)
 ##   log         Bitácora (P9-83): one row per expedition, newest last, the last limits.expedition_log
 ##   totals      campaign counters since since_week; they keep counting after the log is trimmed
+##   fallen      Cementerio (P9-40): one short row per dead hero, oldest first, never trimmed
+##   flowers     {week, uid}: the last flowers left on a grave
 ## Older saves: sanitize() fills whatever is missing.
 
 const BalanceScript := preload("res://scripts/domain/balance.gd")
@@ -16,7 +18,7 @@ const ROW_SUMS := ["fights", "elites", "bosses", "colones", "reliquias", "fragme
 
 
 static func fresh() -> Dictionary:
-	return {"since_week": 1, "log": [], "totals": {}}
+	return {"since_week": 1, "log": [], "totals": {}, "fallen": [], "flowers": {}}
 
 
 ## The saved records with today's shape: whole numbers as ints (JSON gives floats), wrong or
@@ -31,7 +33,8 @@ static func sanitize(raw: Variant, week: int) -> Dictionary:
 	for k in out:
 		if k != "since_week" and typeof(clean.get(k)) == typeof(out[k]):
 			out[k] = clean[k]
-	out["log"] = (out["log"] as Array).filter(func(r): return r is Dictionary)
+	for k in ["log", "fallen"]:
+		out[k] = (out[k] as Array).filter(func(r): return r is Dictionary)
 	return out
 
 
@@ -98,3 +101,87 @@ static func result_name(result: String) -> String:
 		"flee":
 			return I18n.t("Abandonada")
 	return result
+
+
+# --- Cementerio (P9-40) -------------------------------------------------------------------
+
+## What is hurting the heroes right now: {kind, id, skill}. kind: enemy | status | trap | curio |
+## hazard | ally ("" = nothing in particular). Whoever hurts them says so just before (one
+## line, blame()), and a death copies it.
+static var _harm: Dictionary = {}
+
+
+static func blame(kind: String = "", id: String = "", skill: String = "") -> void:
+	_harm = {} if kind == "" or (id == "" and kind != "ally") else {"kind": kind, "id": id, "skill": skill}
+
+
+## A hero just died: `hero.death` says of what. `collapse`: of stress (its `by` is the enemy that
+## was at them, if any).
+static func stamp_death(hero: Dictionary, collapse: bool = false) -> void:
+	var cause: Dictionary = _harm.duplicate()
+	if collapse:
+		cause = {"kind": "colapso", "id": "", "skill": "", "by": str(_harm.get("id", "")) if str(_harm.get("kind", "")) == "enemy" else ""}
+	hero["death"] = cause if not cause.is_empty() else {"kind": "", "id": "", "skill": ""}
+
+
+## A grave for `hero`. The place is the last row of the Bitácora when it is this week's (every
+## expedition writes one before the fallen are buried). A hero who came back and died again
+## keeps one grave, the new one.
+static func bury(rec: Dictionary, hero: Dictionary, week: int) -> void:
+	var log: Array = rec["log"]
+	var row: Dictionary = log[-1] if not log.is_empty() and int(log[-1].get("week", -1)) == week else {}
+	rec["fallen"] = (rec["fallen"] as Array).filter(func(f): return int(f.get("uid", 0)) != int(hero.get("uid", 0)))
+	var g: Dictionary = _grave(hero)
+	g["week"] = week
+	g["region"] = str(row.get("region", ""))
+	g["difficulty"] = str(row.get("difficulty", ""))
+	var death = hero.get("death", {})
+	g["cause"] = (death as Dictionary).duplicate() if death is Dictionary else {}
+	rec["fallen"].append(g)
+
+
+## Older saves: the heroes in the graveyard who have no grave yet get one with what is known.
+static func adopt_graveyard(rec: Dictionary, graveyard: Array) -> void:
+	var known: Dictionary = {}
+	for f in rec["fallen"]:
+		known[int(f.get("uid", 0))] = true
+	for h in graveyard:
+		if h is Dictionary and not known.has(int(h.get("uid", 0))):
+			rec["fallen"].append(_grave(h))
+
+
+static func _grave(hero: Dictionary) -> Dictionary:
+	return {"uid": int(hero.get("uid", 0)), "name": str(hero.get("name", "?")), "hero_id": str(hero.get("hero_id", "")),
+		"sex": str(hero.get("sex", "")), "level": int(hero.get("resolve_level", 0)), "week": 0, "region": "", "difficulty": "", "cause": {}}
+
+
+## The heroes who are still dead (a town event may bring one back; their grave stays, empty).
+static func dead_count(rec: Dictionary) -> int:
+	return (rec["fallen"] as Array).filter(func(f): return int(f.get("back", 0)) <= 0).size()
+
+
+static func grave(rec: Dictionary, uid: int) -> Dictionary:
+	for f in rec["fallen"]:
+		if int(f.get("uid", 0)) == uid:
+			return f
+	return {}
+
+
+static func came_back(rec: Dictionary, uid: int, week: int) -> void:
+	var g: Dictionary = grave(rec, uid)
+	if not g.is_empty():
+		g["back"] = week
+
+
+## Flowers: once a week, on one grave.
+static func can_flower(rec: Dictionary, week: int) -> bool:
+	return not (rec["fallen"] as Array).is_empty() and int((rec["flowers"] as Dictionary).get("week", 0)) != week
+
+
+static func flower(rec: Dictionary, uid: int, week: int) -> bool:
+	var g: Dictionary = grave(rec, uid)
+	if g.is_empty() or not can_flower(rec, week):
+		return false
+	g["flowers"] = week
+	rec["flowers"] = {"week": week, "uid": uid}
+	return true

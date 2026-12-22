@@ -25,6 +25,9 @@ const DATA_PATH := "res://data/statuses.json"
 const BalanceScript := preload("res://scripts/domain/balance.gd")
 const QuirksScript := preload("res://scripts/domain/quirks.gd")
 
+## The statuses whose value is damage at the start of the unit's turn.
+const TICK_DAMAGE := ["sangrado", "veneno", "quemado"]
+
 static var _data: Dictionary = {}
 
 
@@ -276,6 +279,15 @@ static func mental_mod(unit: Dictionary, key: String) -> int:
 	return n
 
 
+## The status that hurts the unit most at the start of its turn ("" = none); P9-40.
+static func worst_tick(unit: Dictionary) -> String:
+	var worst: String = ""
+	for id in TICK_DAMAGE:
+		if total_value(unit, id) > (total_value(unit, worst) if worst != "" else 0):
+			worst = id
+	return worst
+
+
 ## Start of the unit's turn. Returns {"damage", "heal", "stress", "skip", "logs"}.
 ## Values are returned, not applied, so the caller can run Al Borde / death / stress rules.
 ## Timed stacks lose a turn here; Espabilado drops at the start of a normal (not stunned) turn.
@@ -292,7 +304,7 @@ static func tick(unit: Dictionary) -> Dictionary:
 	if heal > 0:
 		res["heal"] = heal
 		res["logs"].append(I18n.t("%s recupera %d PV (sobado).") % [who, heal])
-	for id in ["sangrado", "veneno", "quemado"]:
+	for id in TICK_DAMAGE:
 		var v: int = total_value(unit, id)
 		if v > 0:
 			res["damage"] = int(res["damage"]) + v

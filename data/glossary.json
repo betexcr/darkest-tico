@@ -337,6 +337,13 @@
       "see": ["dificultad", "reclutas"]
     },
     {
+      "id": "cementerio",
+      "category": "hacienda",
+      "title": "Lápidas y flores",
+      "text": "Cada héroe que muere tiene su lápida en el Cementerio: semana, región, qué lo mató y un epitafio. Una vez por semana se dejan flores en una, gratis, y cada héroe de la hacienda pierde {cemetery.flowers_stress} de estrés. Si un evento trae a alguien de vuelta, su tumba queda vacía.",
+      "see": ["building_cementerio", "al_borde", "estres"]
+    },
+    {
       "id": "teclado",
       "category": "combate",
       "title": "Jugar con el teclado",

@@ -368,12 +368,14 @@ def main() -> int:
             if f not in b:
                 errors.append(f"{where} missing '{f}'")
         if not (ROOT / str(b.get("art", "")).replace("res://", "")).exists():
-            errors.append(f"{where} art file missing ({b.get('art')})")
+            fallback = b.get("art_fallback")
+            if not fallback or not (ROOT / str(fallback).replace("res://", "")).exists():
+                errors.append(f"{where} art file missing ({b.get('art')})")
         for c in list(b.get("closed_by", [])) + list(b.get("note_by", {}).keys()):
             if c not in services:
                 errors.append(f"{where} unknown service '{c}'")
-    if town_ids != {"iglesia", "casa_comunal", "clinica", "terminal", "taller", "pulperia", "cantina", "guardabosques", "feria"}:
-        errors.append("town.json: needs exactly the 9 hub buildings (iglesia, casa_comunal, clinica, terminal, taller, pulperia, cantina, guardabosques, feria)")
+    if town_ids != {"iglesia", "casa_comunal", "clinica", "terminal", "taller", "pulperia", "cantina", "guardabosques", "feria", "cementerio"}:
+        errors.append("town.json: needs exactly the 10 hub buildings (iglesia, casa_comunal, clinica, terminal, taller, pulperia, cantina, guardabosques, feria, cementerio)")
     for ev in te_raw.get("events", []):
         eid = ev.get("id")
         where = f"town_events.json: '{eid}'"
@@ -1381,7 +1383,7 @@ BALANCE_KEYS = {
     "camp.known_at_hire": "pos", "camp.learn_price": "int>=0", "camp.fix_price": "int>=0",
     "camp.shared_swap_price": "int>=0",
     "limits.inventory_slots": "pos", "limits.recruit_pool": "pos",
-    "limits.graveyard_cap": "pos", "limits.expedition_log": "pos", "light.max": "pos", "light.snuff": "int>=0",
+    "limits.graveyard_cap": "pos", "limits.expedition_log": "pos", "cemetery.flowers_stress": "pos", "light.max": "pos", "light.snuff": "int>=0",
     "hunger.every_moves": "pos", "hunger.hp_pct": "pct", "hunger.stress": "int>=0",
     "quirks.positive_chance": "chance", "quirks.negative_chance": "chance", "quirks.disease_chance": "chance",
     "quirks.max_positive": "pos", "quirks.max_negative": "pos",

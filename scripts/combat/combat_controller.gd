@@ -17,6 +17,7 @@ const FormationScript := preload("res://scripts/domain/formation.gd")
 const BalanceScript := preload("res://scripts/domain/balance.gd")
 const HeroDamageScript := preload("res://scripts/domain/hero_damage.gd")
 const LightSystemScript := preload("res://scripts/domain/light_system.gd")
+const RecordsScript := preload("res://scripts/domain/records.gd")
 const HintCardScript := preload("res://scripts/ui/hint_card.gd")
 
 ## A hero is waiting for the player's choice.
@@ -156,6 +157,7 @@ func start(p_party: Array, p_enemies: Array, p_hero_units: Array, p_enemy_units:
 	for hz in GameState.roll_fight_hazards():
 		_log("%s: %s" % [hz.get("name", "?"), hz.get("text", "")], "dd8844")
 		if hz.get("outcome", null) is Dictionary:
+			RecordsScript.blame("hazard", str(hz.get("id", "")))  # P9-40
 			_log_all(GameState.apply_event_outcome(hz["outcome"]))
 			_resync_hero_units()
 		for e in enemies:
@@ -470,6 +472,7 @@ func _process_turn() -> void:
 			continue
 		_set_active(hero)
 		hero["guarding"] = false
+		RecordsScript.blame("status", StatusEffectsScript.worst_tick(hero))
 		var tk: Dictionary = StatusEffectsScript.tick(hero)
 		_log_all(tk["logs"])
 		if int(tk["damage"]) > 0 or int(tk["heal"]) > 0 or int(tk["stress"]) > 0:
@@ -541,6 +544,7 @@ func _finish(victory: bool) -> void:
 func _close_fight() -> void:
 	_ended = true
 	_awaiting_hero = false
+	RecordsScript.blame()
 	for h in party:
 		if h is Dictionary:
 			h["guarding"] = false
@@ -644,6 +648,7 @@ func _resolve_hero_attack(hero: Dictionary, skill: Dictionary, foes: Array, move
 	var ff: Dictionary = StressSystemScript.ira_ciega_friendly_fire_target(hero, party)
 	if not ff.is_empty():
 		var fdmg: int = StressSystemScript.friendly_fire_damage()
+		RecordsScript.blame("ally", str(hero.get("hero_id", "")))
 		_apply_damage_to_hero(ff, fdmg)
 		_log(tr("%s (ira ciega) hiere a %s por %d") % [hero.get("name", "?"), ff.get("name", "?"), fdmg], "cc7744")
 		_log_all(StressSystemScript.add_stress(hero, BalanceScript.int_of("afflictions.ira_ciega_self_stress")))
@@ -1086,6 +1091,7 @@ func _enemy_turn(enemy: Dictionary) -> void:
 	var eu = _unit_for_enemy(enemy)
 	if eu != null:
 		await eu.play_action("cast" if magical else "attack")
+	RecordsScript.blame("enemy", str(enemy.get("id", "")), str(skill.get("id", "")))
 	_log(tr("%s usa %s%s.") % [enemy.get("name", "?"), skill.get("name", "?"), tr(" (mágico)") if magical else ""], "cc6655")
 	var dmg_range: Array = skill.get("damage", [4, 9])
 	var physical: bool = not magical and not bool(skill.get("ignores_guard", false))
@@ -1266,6 +1272,7 @@ func _enemy_riposte(enemy: Dictionary, hero: Dictionary) -> void:
 			basic = s
 	var dr: Array = basic.get("damage", [3, 6])
 	var dmg: int = _scaled_damage(randi_range(int(dr[0]), int(dr[1])), enemy, hero, basic)
+	RecordsScript.blame("enemy", str(enemy.get("id", "")), str(basic.get("id", "")))
 	_log(tr("%s responde el golpe: %d a %s.") % [enemy.get("name", "?"), dmg, hero.get("name", "?")], "cc6655")
 	_apply_damage_to_hero(hero, dmg, true)
 

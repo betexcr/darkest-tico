@@ -48,6 +48,7 @@ const CardButtonScript := preload("res://scripts/ui/card_button.gd")
 const VolumeButtonScript := preload("res://scripts/ui/volume_button.gd")
 const GlossaryButtonScript := preload("res://scripts/ui/glossary_button.gd")
 const ArchiveButtonScript := preload("res://scripts/ui/archive_button.gd")
+const CemeteryPageScript := preload("res://scripts/hacienda/cemetery_page.gd")
 const HintCardScript := preload("res://scripts/ui/hint_card.gd")
 const SettingsCardScript := preload("res://scripts/ui/settings_card.gd")
 const TownBuildingScript := preload("res://scripts/hacienda/town_building.gd")
@@ -156,6 +157,9 @@ func _ready() -> void:
 	for bid in ["iglesia", "cantina"]:
 		_relief_boxes[bid] = _pages.get_node("%s/Box" % bid)
 	$Building/VBox/Head/Close.pressed.connect(close_building)
+	var cemetery := CemeteryPageScript.new()  # P9-40
+	cemetery.flowers.connect(func(uid: int): _act("stress_relief", GameState.leave_flowers.bind(uid)))
+	_pages.add_child(cemetery)
 	_sync_region_option_from_state()
 	_try_load_hub_background()
 	_build_town()
@@ -1853,7 +1857,9 @@ func _build_town() -> void:
 		if _painted_rects.has(bid):
 			tex = _load_texture("%s/%s.png" % [PAINTED_PATH.get_base_dir().path_join("painted"), bid])
 		if tex == null:
-			tex = _load_texture(art)
+			# P9-40: a building whose picture isn't painted yet shows its drawn stand-in.
+			var drawn: String = str(row.get("art_fallback", ""))
+			tex = _load_texture(drawn if drawn != "" and not (ResourceLoader.exists(art) or FileAccess.file_exists(art)) else art)
 		if tex == null:
 			continue
 		var b = TownBuildingScript.new()

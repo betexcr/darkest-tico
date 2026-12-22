@@ -161,7 +161,7 @@ static func stats_lines() -> PackedStringArray:
 	out.append(I18n.t("Peleas ganadas: %d") % RecordsScript.total(rec, "fights"))
 	out.append(I18n.t("Regiones limpiadas: %d") % RegionProgressScript.cleared_count(GameState.regions_cleared))
 	out.append(I18n.t("Héroes en la hacienda: %d") % GameState.roster.filter(func(h): return not bool(h.get("dead", false))).size())
-	out.append(I18n.t("Caídos: %d") % GameState.graveyard.size())
+	out.append(I18n.t("Caídos: %d") % RecordsScript.dead_count(rec))
 	return out
 
 

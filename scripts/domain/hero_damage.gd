@@ -6,6 +6,7 @@ extends RefCounted
 ## Owner 2026-11-12: traps and curios follow the same rule; hunger and fasting never kill.
 
 const CombatResolverScript := preload("res://scripts/domain/combat_resolver.gd")
+const RecordsScript := preload("res://scripts/domain/records.gd")
 
 
 ## Applies `dmg` to `hero`. `can_kill` false: the hero never drops below 1 PV (hunger,
@@ -36,6 +37,7 @@ static func take(hero: Dictionary, dmg: int, can_kill: bool = true) -> PackedStr
 		hero["hp"] = 0
 	else:
 		hero["dead"] = true
+		RecordsScript.stamp_death(hero)
 		hero["hp"] = 0
 		logs.append(ResultTone.bad(I18n.t("%s ha caído.") % hero.get("name", "?")))
 	return logs

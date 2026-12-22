@@ -472,6 +472,12 @@ func region_name(id: String) -> String:
 	return str(ExpeditionLoaderScript.load_region(str(e.get("path", ""))).get("name", id)) if not e.is_empty() else id
 
 
+## The catalog row of an enemy ({} if unknown): name, family, skills… as in data/enemies.json.
+func enemy_data(id: String) -> Dictionary:
+	var e = _enemies_by_id.get(id, {})
+	return e if e is Dictionary else {}
+
+
 func region_boss_name(id: String) -> String:
 	var e: Dictionary = RegionProgressScript.entry_by_id(id)
 	return str(ExpeditionLoaderScript.load_region(str(e.get("path", ""))).get("boss_name", tr("su jefe"))) if not e.is_empty() else tr("su jefe")

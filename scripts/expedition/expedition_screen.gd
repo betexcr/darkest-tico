@@ -25,6 +25,7 @@ const SkillRanksScript := preload("res://scripts/domain/skill_ranks.gd")
 const FormationScript := preload("res://scripts/domain/formation.gd")
 const LightSystemScript := preload("res://scripts/domain/light_system.gd")
 const HintCardScript := preload("res://scripts/ui/hint_card.gd")
+const RecordsScript := preload("res://scripts/domain/records.gd")
 const BalanceScript := preload("res://scripts/domain/balance.gd")
 const TrapRulesScript := preload("res://scripts/domain/trap_rules.gd")
 const CardScript := preload("res://scripts/ui/tooltip_card.gd")
@@ -1357,6 +1358,7 @@ func _open_trap() -> void:
 
 func _spring_trap(trap: Dictionary) -> void:
 	Sfx.play("trap")
+	RecordsScript.blame("trap", str(trap.get("id", "")))
 	_apply_outcome(str(trap.get("fail_text", tr("¡La trampa salta!"))), trap.get("effects", {}))
 
 

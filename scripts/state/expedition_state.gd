@@ -208,6 +208,7 @@ func pick_curio_option(option: Dictionary) -> Dictionary:
 	if not bool(option.get("enabled", false)):
 		return {}
 	ledger_add("curios")
+	RecordsScript.blame("curio", str(current_node().get("curio_id", "")))
 	var item: String = str(option.get("item", ""))
 	if item != "":
 		remove_item(item, 1)
@@ -712,6 +713,7 @@ func scout_chance() -> int:
 func _roll_move_hazards() -> void:
 	for h in RegionHazardsScript.for_trigger(mission_region_data, "move", mission_light):
 		if RegionHazardsScript.fires(h, randf()):
+			RecordsScript.blame("hazard", str(h.get("id", "")))
 			pending_hazards.append({"name": str(h.get("name", "")), "text": str(h.get("text", "")),
 				"lines": apply_event_outcome(h.get("outcome", {}))})
 

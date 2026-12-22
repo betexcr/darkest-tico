@@ -140,6 +140,7 @@ static func _apply_colapso(hero: Dictionary) -> PackedStringArray:
 		_spike(hero, "colapso_sobrevive")
 	else:
 		hero["dead"] = true
+		RecordsScript.stamp_death(hero, true)
 		hero["hp"] = 0
 		logs.append(ResultTone.bad(I18n.t("%s no sobrevive el colapso.") % hero.get("name", "?")))
 		_spike(hero, "colapso_muere")

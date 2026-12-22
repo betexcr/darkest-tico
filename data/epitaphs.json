@@ -1,0 +1,176 @@
+{
+  "_doc": "Epitaphs of the Cementerio (P9-40, scripts/domain/epitaphs.gd). Two lines per grave: one for the class, then one for the cause or the region (whichever the hero's uid picks; the cause always if the region is unknown). `{m|f}` is the word for a man or a woman. `cause` keys: family_<enemy family>, enemy_<enemy id> (instead of its family, for the ones with a story), status_<id>, trap, curio, hazard, ally, colapso, unknown. Tone: doc 08, dark and tender; the joke is never on who the hero was.",
+  "class": {
+    "campesino": [
+      {"text": "Machete al cinto y la frente en alto. El surco que abrió sigue derecho."},
+      {"text": "Decía que la tierra no traiciona a quien la trabaja. Aquí la tierra {lo|la} cuida."}
+    ],
+    "abuela": [
+      {"text": "Repartió consejos hasta el final. Casi todos servían."},
+      {"text": "Dejó la olla puesta y el rezo a medias. Alguien terminó las dos cosas."}
+    ],
+    "tecnologo": [
+      {"text": "Siempre le quedaba una rayita de batería. Hasta ese día."},
+      {"text": "El dron volvió {solo|sola}. Todavía da vueltas por aquí, buscándo{lo|la}."}
+    ],
+    "montador": [
+      {"text": "Aguantó más de ocho segundos en todo lo que hizo."},
+      {"text": "Nunca le corrió a un toro. Tampoco a esto."}
+    ],
+    "guachiman": [
+      {"text": "Veló el sueño de todos. Ahora le toca dormir."},
+      {"text": "Apuntó la hora, cerró el portón y entregó el turno."}
+    ],
+    "medica_josefina": [
+      {"text": "Atendió a todos sin preguntar por la cita. Se fue de {último|última}, como siempre."},
+      {"text": "Dejó la letra ilegible y a mucha gente viva."}
+    ],
+    "curandero": [
+      {"text": "Conocía la mata para cada mal. Para el suyo no hubo tiempo."},
+      {"text": "La albahaca que sembró junto al portón sigue creciendo."}
+    ],
+    "exorcista": [
+      {"text": "Le habló de vos al diablo y nunca le quedó debiendo nada."},
+      {"text": "No le temía a la noche. La noche sí le tenía respeto."}
+    ],
+    "chaman_bribri": [
+      {"text": "Caminó con respeto entre lo que se ve y lo que no. Así se fue."},
+      {"text": "Cantó para sanar a los demás. En la montaña aún se acuerdan del canto."}
+    ],
+    "maestra_rural": [
+      {"text": "Enseñó a leer a medio pueblo. Por eso esta lápida tiene quien la lea."},
+      {"text": "Pasó lista todos los días. Hoy todos contestaron por {él|ella}."}
+    ],
+    "pistero_motocross": [
+      {"text": "Vivió en tercera y a fondo. La moto quedó a la sombra, por si acaso."},
+      {"text": "Llegaba tarde a todo, menos a ayudar."}
+    ],
+    "cazadora_cerro": [
+      {"text": "Nunca perdió un rastro. Que nadie pierda el suyo."},
+      {"text": "Conocía el cerro como el patio de su casa. El cerro {lo|la} conocía también."}
+    ],
+    "artesano_sarchi": [
+      {"text": "Pintó ruedas para que otros llegaran lejos."},
+      {"text": "Ninguna carreta le quedó igual a otra. La gente que quiso, tampoco."}
+    ],
+    "cafetalera": [
+      {"text": "Cogió café desde {niño|niña} y nunca dejó un grano verde en el canasto."},
+      {"text": "Aquí el chorreador se pone a las tres, y se sirve una taza de más."}
+    ],
+    "pescador_pacifico": [
+      {"text": "Sabía esperar. Que la marea {lo|la} espere a {él|ella}."},
+      {"text": "Tiró la red en aguas que nadie más quiso tocar."}
+    ],
+    "sabanero_guanacaste": [
+      {"text": "Su caballo todavía voltea a ver el camino."},
+      {"text": "Cantó bombas hasta en los velorios. En el suyo le devolvimos una."}
+    ]
+  },
+  "cause": {
+    "family_espantos": [
+      {"text": "{Lo|La} llamaron de donde no se vuelve, y fue a ver quién lloraba."},
+      {"text": "Se {lo|la} llevó un espanto. A nosotros nos quedó el susto y el cariño."}
+    ],
+    "family_culto": [
+      {"text": "No firmó. No se arrodilló. No les dio ese gusto."},
+      {"text": "Los del Portón apuntaron su nombre. Nosotros también, y mejor."}
+    ],
+    "family_bestias": [
+      {"text": "Le salió al paso el monte con dientes, y no dio la espalda."},
+      {"text": "Peleó como fiera contra una fiera."}
+    ],
+    "family_penados": [
+      {"text": "Cayó ante quienes ya no podían descansar. Que {él|ella} sí descanse."},
+      {"text": "No le debía nada a nadie, por más que se lo quisieran cobrar."}
+    ],
+    "family_infernales": [
+      {"text": "El fuego se lo pensó dos veces antes de tocar{lo|la}."},
+      {"text": "Le vio la cara al infierno y le sostuvo la mirada."}
+    ],
+    "enemy_mayordomo_hundido": [
+      {"text": "El Mayordomo le pasó la cuenta. La pagamos entre todos."}
+    ],
+    "enemy_segua_boss": [
+      {"text": "No fue por {vanidoso|vanidosa}: se devolvió por un compañero."}
+    ],
+    "enemy_cadejo_negro": [
+      {"text": "Oyó las cadenas y se puso de {primero|primera}."}
+    ],
+    "enemy_llorona_del_rio": [
+      {"text": "Quiso consolar a la que llora. Eso dice todo de {él|ella}."}
+    ],
+    "enemy_capataz_de_ceniza": [
+      {"text": "El Capataz le ordenó hacer fila. Fue lo último que {lo|la} hizo reír."}
+    ],
+    "enemy_campanera_sin_rostro": [
+      {"text": "Las campanas doblaron una vez de más, y esa era la suya."}
+    ],
+    "enemy_herrero_del_crater": [
+      {"text": "El Herrero golpeó hasta cansarse, y {él|ella} no se dobló."}
+    ],
+    "enemy_corazon_del_porton": [
+      {"text": "El Portón tenía corazón. No tanto como {él|ella}."}
+    ],
+    "enemy_pacto_del_abuelo": [
+      {"text": "Se paró entre el Pacto y la hacienda. Ahí sigue, para nosotros."}
+    ],
+    "status_sangrado": [
+      {"text": "Dijo que era un rasguño. Siempre decía eso."}
+    ],
+    "status_veneno": [
+      {"text": "Le ganó el veneno, despacio y a la mala. A la buena nadie podía."}
+    ],
+    "status_quemado": [
+      {"text": "Se fue como los rezos: en humo y para arriba."}
+    ],
+    "trap": [
+      {"text": "Pisó donde otro iba a pisar."},
+      {"text": "La trampa era vieja y el paso, de {él|ella}. Nadie más la pisó."}
+    ],
+    "curio": [
+      {"text": "Quiso saber. Alguien tenía que querer saber."},
+      {"text": "Metió la mano donde le dijimos que no. Queríamos saber también."}
+    ],
+    "hazard": [
+      {"text": "No {lo|la} mató nadie: fue el lugar, que estaba de malas."},
+      {"text": "El camino se {lo|la} quedó. Le pusimos nombre al recodo."}
+    ],
+    "ally": [
+      {"text": "Fue sin querer. Quien lo hizo viene todas las semanas y no dice nada."}
+    ],
+    "colapso": [
+      {"text": "Cargó con el miedo de todos hasta que pesó demasiado."},
+      {"text": "No fue cobardía. A cualquiera se le acaba la noche."}
+    ],
+    "unknown": [
+      {"text": "Nadie apuntó cómo fue. Sí apuntamos quién era."},
+      {"text": "De su muerte no quedó papel. De su vida, bastante."}
+    ]
+  },
+  "region": {
+    "sotanos": [
+      {"text": "Cayó en los Sótanos de la Hacienda, bajo la casa que quiso salvar."},
+      {"text": "Los Sótanos quedaron más oscuros. Aquí arriba le dejamos luz."}
+    ],
+    "bosque": [
+      {"text": "El Bosque Nuboso {lo|la} envolvió en niebla, como a los suyos."},
+      {"text": "Allá donde cayó, los quetzales no se han ido."}
+    ],
+    "canaverales": [
+      {"text": "Entre las cañas sopla el viento, y a veces parece que se ríe."},
+      {"text": "La zafra terminó sin {él|ella}. El dulce salió amargo."}
+    ],
+    "pueblo_fantasma": [
+      {"text": "En Cartago Viejo hay una sombra más, y es de las buenas."},
+      {"text": "Se quedó en un pueblo que no existe. Por eso le hicimos lugar en este."}
+    ],
+    "ruinas_volcanicas": [
+      {"text": "El volcán echó ceniza tres días. Nosotros le decimos luto."},
+      {"text": "La lava pasó de largo donde cayó."}
+    ],
+    "porton": [
+      {"text": "Llegó hasta el Portón, y de ahí no pasó nadie más."},
+      {"text": "Le puso la mano al Portón para que no se abriera."}
+    ]
+  }
+}

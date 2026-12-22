@@ -1,5 +1,5 @@
 {
-  "_doc": "Town view of the Hacienda (P4-17): one painted building per hub service. Positions are in a 1280x720 design space (the right 380 px hold the roster): x = centre, bottom = where it stands, height = drawn height (width follows the picture). Buildings are drawn back to front by `bottom`. `ground_top` is where the dirt of the plaza starts fading in over the backdrop. `closed_by` lists the town-event closures (data/town_events.json `closed`) that grey the building out; `note_by` adds a line to its name plate. `filler` houses are only in the painted town (tools/town_paint.py), not clickable.",
+  "_doc": "Town view of the Hacienda (P4-17): one painted building per hub service. Positions are in a 1280x720 design space (the right 380 px hold the roster): x = centre, bottom = where it stands, height = drawn height (width follows the picture). Buildings are drawn back to front by `bottom`. `ground_top` is where the dirt of the plaza starts fading in over the backdrop. `closed_by` lists the town-event closures (data/town_events.json `closed`) that grey the building out; `note_by` adds a line to its name plate. `art_fallback` is drawn until the picture in `art` exists. `filler` houses are only in the painted town (tools/town_paint.py), not clickable.",
   "background": "res://assets/town/town_bg.png",
   "design_size": [
     1280,
@@ -110,6 +110,16 @@
       "closed_by": [
         "guardabosques"
       ]
+    },
+    {
+      "id": "cementerio",
+      "name": "Cementerio de la Hacienda",
+      "art": "res://assets/town/cementerio.png",
+      "art_fallback": "res://assets/town/fallback/cementerio.svg",
+      "text": "Una lápida por cada uno que no volvió: quién fue, dónde cayó y qué lo mató. Una vez por semana se le dejan flores a alguien, y eso le hace bien a todos.",
+      "x": 778,
+      "bottom": 514,
+      "height": 82
     }
   ],
   "ground_top": 330,

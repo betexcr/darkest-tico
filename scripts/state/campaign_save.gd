@@ -119,6 +119,7 @@ func apply_save_data(data: Dictionary) -> void:
 		for e in raw_grave:
 			if e is Dictionary:
 				graveyard.append(_sanitize_runtime_hero(e))
+	RecordsScript.adopt_graveyard(records, graveyard)
 	recruit_pool.clear()
 	var raw_pool = data.get("recruit_pool", null)
 	if raw_pool is Array and not raw_pool.is_empty():
