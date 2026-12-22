@@ -1354,7 +1354,7 @@ Every P9 task follows AGENTS §2 and §4, and also:
     - *Sacar a un vecino*: ten named neighbours, two per region, held in a far room. Fight the guards, sneak, or sign a voucher (−35% pay).
     - On the way back they walk or a hero carries them (half the damage; that hero is slower). 22% of single-target attacks go to them unless a hero is on Guard. Guards give chase in cleared rooms.
     - PV bar on the tracker; bandages, a night at the fogata, +15% pay for arriving with 75% of their PV. If they die, the mission is lost and the party is told.
-- **P9-10e · M · Balance and the bot.** `tools/playtest_campaign.gd` picks and plays every type; rewards per length (doc 04 §2.1); a 10-seed soak. Status: `todo` · Depends: P9-10b, P9-10c, P9-10d
+- **P9-10e · M · Balance and the bot.** `tools/playtest_campaign.gd` picks and plays every type; rewards per length (doc 04 §2.1); a 10-seed soak. Status: `in-progress (Claude Code, betomm/kind-shannon-q7eqk0, 2026-12-22)` · Depends: P9-10b, P9-10c, P9-10d
 - Done when (a–d): [x] the type can be won, abandoned and lost; [x] it generates in all 5 regular regions (test over many seeds: the objective is always reachable); [x] tests; [x] docs 01 §5 and 07 updated
 - Done when (e): [ ] each type and length is in its tier band; [ ] economy slope in band; [ ] report in `docs/playtests/`
 
@@ -1381,12 +1381,12 @@ Every P9 task follows AGENTS §2 and §4, and also:
 ### P9-12 · L→ split · After the ending
 - Status: split into P9-12a–b · Spec: `05` §3.3, `04` §8
 - Winning closes the Portón and opens nothing new.
-- **P9-12a · M · New game+.** *Otra vuelta*: a new campaign from the ending or title screen with *Maldiciones* chosen one by one (stronger enemies, dearer shops, less Luz, fewer beds…), each adding to a level that is recorded with the ending. Default: only records carry over, not heroes or colones. Status: `todo` · Depends: P9-80
-- **P9-12b · M · Endless descent.** *El Pozo sin Fondo*: opens after the ending; floors get harder, there is a camp every few floors, the party can leave with its loot between floors, and the best depth is recorded. Enemies from every region. Status: `todo` · Depends: P9-10a
+- **P9-12a · M · New game+.** *Otra vuelta*: a new campaign from the ending or title screen with *Maldiciones* chosen one by one (stronger enemies, dearer shops, less Luz, fewer beds…), each adding to a level that is recorded with the ending. Default: only records carry over, not heroes or colones. Status: `in-progress (Claude Code, betomm/kind-shannon-q7eqk0, 2026-12-22)` · Depends: P9-80
+- **P9-12b · M · Endless descent.** *El Pozo sin Fondo*: opens after the ending; floors get harder, there is a camp every few floors, the party can leave with its loot between floors, and the best depth is recorded. Enemies from every region. Status: `in-progress (Claude Code, betomm/kind-shannon-q7eqk0, 2026-12-22)` · Depends: P9-10a
 - Done when: [ ] each is reachable from a won campaign (including older won saves); [ ] tests; [ ] a sim shows how far typical parties get
 
 ### P9-13 · M · Resume an expedition
-- Status: `todo` · Depends: P9-02a, P9-02b · Spec: `01` §4, `10`
+- Status: `in-progress (Claude Code, betomm/kind-shannon-q7eqk0, 2026-12-22)` · Depends: P9-02a, P9-02b · Spec: `01` §4, `10`
 - `apply_save_data` always abandons the mission ("Never resume mid-expedition in this slice"), so closing the game mid-run loses it.
 - Save on entering a room and when its result is settled. Default for fights: loading starts that fight again from its first round with the same seed, so quitting is no way out of a bad roll. Event results are saved before they are shown, for the same reason.
 - Done when: [ ] quitting in any room, at camp or in a fight comes back to the same place; [ ] party, map, alforja, Luz, hunger, buffs and ledger match; [ ] reloading can't change a result already rolled; [ ] the crash card (P8-02) mentions the saved expedition; [ ] save bump, migration, tests
