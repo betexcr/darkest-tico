@@ -161,9 +161,11 @@ func _shapes() -> void:
 				for x in range(0, im.get_width(), 3):
 					if im.get_pixel(x, y).a > 0.5 and a.get_pixel(x, y).a < 0.1:
 						var near: bool = false
-						for d in [Vector2i(5, 0), Vector2i(-5, 0), Vector2i(0, 5), Vector2i(0, -5), Vector2i(4, 4), Vector2i(-4, 4), Vector2i(4, -4), Vector2i(-4, -4)]:
-							var p: Vector2i = (Vector2i(x, y) + d).clamp(Vector2i.ZERO, im.get_size() - Vector2i.ONE)
-							near = near or a.get_pixelv(p).a >= 0.1
+						# (anywhere within 6 px, the reach of town_states.py plus its soft edge)
+						for dy in range(-6, 7, 2):
+							for dx in range(-6, 7, 2):
+								var p: Vector2i = (Vector2i(x + dx, y + dy)).clamp(Vector2i.ZERO, im.get_size() - Vector2i.ONE)
+								near = near or a.get_pixelv(p).a >= 0.1
 						far += 0 if near else 1
 			if far > 0:
 				_check(false, "%s %s: %d pixels far outside its outline" % [bid, state, far])

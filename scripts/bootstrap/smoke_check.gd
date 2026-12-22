@@ -21,6 +21,7 @@ const FILE_CONSTS := {
 	"res://scripts/domain/class_unlocks.gd": ["TOWN_PATH"],
 	"res://scripts/domain/resolve_system.gd": ["DATA_PATH"],
 	"res://scripts/domain/building_upgrades.gd": ["PATH"],
+	"res://scripts/domain/town_growth.gd": ["PATH"],
 	"res://scripts/domain/story.gd": ["DATA_PATH"],
 	"res://scripts/domain/camping_system.gd": ["DATA_PATH"],
 	"res://scripts/domain/hub_activities.gd": ["PATH"],
