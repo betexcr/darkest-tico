@@ -166,14 +166,14 @@ static func preview_lines(skill: Dictionary, from_rank: int) -> PackedStringArra
 			var va: int = int(la[k].get("value", 0))
 			var vz: int = int(lz[k].get("value", 0))
 			if vz > va:
-				lines.append("+%d a %s" % [vz - va, nm])
+				lines.append(I18n.t("+%d a %s") % [vz - va, nm])
 			var ma = la[k].get("mods", {})
 			var mz = lz[k].get("mods", {})
 			if ma is Dictionary and mz is Dictionary:
 				for m in mz:
 					var d: int = int(mz[m]) - int(ma.get(m, 0))
 					if d > 0:
-						lines.append(I18n.t("+%d %s con %s") % [d, I18n.t(str(MOD_NAMES.get(str(m), str(m)))), nm])
+						lines.append(I18n.percents(I18n.t("+%d %s con %s") % [d, I18n.t(str(MOD_NAMES.get(str(m), str(m)))), nm]))
 	return lines
 
 
@@ -187,7 +187,7 @@ const MOD_NAMES := {  # i18n
 
 static func _diff_line(lines: PackedStringArray, before: int, after: int, what: String) -> void:
 	if after > before:
-		lines.append(("+%d " + what) % (after - before))
+		lines.append(I18n.percents(("+%d " + what) % (after - before)))
 
 
 static func as_list(v) -> Array:

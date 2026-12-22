@@ -58,7 +58,7 @@ static func bonus_text(kind: String, r: int) -> String:
 	var parts: PackedStringArray = PackedStringArray()
 	for k in b:
 		parts.append("+%d %s" % [int(b[k]), names.get(k, k)])
-	return ", ".join(parts)
+	return I18n.percents(", ".join(parts))
 
 
 ## "" when the next rank can be bought; otherwise why not (Spanish). `cap` = the Taller's
