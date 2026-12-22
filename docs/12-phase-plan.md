@@ -1488,11 +1488,20 @@ Every P9 task follows AGENTS §2 and §4, and also:
 ### P9-90 · L→ split · English translation
 - Status: split into P9-90a–d · Depends: P7-05 · Spec: `08`, `10` "Localization"
 - `locale/en.po` has about 74 of 4,100 texts. Tico names and folklore stay in Spanish with a short gloss where needed. New P9 text adds to the total, so finish this late.
-- **P9-90a · M · Glossary of terms, then every UI string.** Status: `in-progress (Claude Code, betomm/kind-shannon-q7eqk0, 2026-12-21)`
-- **P9-90b · M · Items, skills, statuses, enemies, quirks, upgrades.** Status: `todo` · Depends: P9-90a
-- **P9-90c · M · Events, story, hints, Glosario.** Status: `todo` · Depends: P9-90a
+- **P9-90a · M · Glossary of terms, then every UI string.** Status: `done` (Claude Code, `betomm/kind-shannon-q7eqk0`, 2026-12-21: . Glossary written, checker in place, all 1,329 code and scene strings in English. Of P9-90's four boxes: "placeholders and plurals checked by a script" is met. "UI audit passes in English at 1.0 and 1.3" holds today (0 findings) and must be rerun once the data texts are in. "No Spanish left on an English screen" waits for P9-90b/c. "(prueba)": there is no such label in the code; `Settings.LANGUAGES` already says plain "English" (nothing to remove).)
+  - Built:
+    - `docs/16-english-glossary.md`: voice, what stays in Spanish, core terms, statuses, levels / Light / elements / families, places, classes (m / f), recurring questions.
+    - `tools/check_translation.py`: progress per data file; `--todo` / `--merge` numbered batches (or a JSON of key → translation); refuses broken placeholders, `{numbers}`, BBCode, title lines, plurals. `validate_data.py` runs it: broken = error, unfinished = one warning.
+    - `locale/en.po`: all code and scene strings, plus the small term files (town, heroes, progression, balance, item_sets).
+    - Text that could not be translated now can: resolve level names, the map's room letters (F T C R B), " a toda la cuadrilla" in item cards, class names in town events, the compact "R · F" counter, "+5% damage" without the Spanish space (`I18n.percents`).
+    - `tools/ui_audit.gd -- --lang en --leftovers <file>`: the audit in English plus a list of texts that still read as Spanish.
+- **P9-90b · M · Items, skills, camp skills, statuses, enemies, quirks, upgrades, hub activities, modifiers.** Status: `done` (Claude Code, `betomm/kind-shannon-q7eqk0`, 2026-12-22: . All 1,427 texts of items, skills, camp_skills, statuses, enemies, quirks, upgrades, hub_activities and modifiers are in English (including the few already filled by P9-90a). Of P9-90's boxes: "placeholders and plurals checked by a script" is met; "UI audit passes in English at 1.0 and 1.3" is met today and must be rerun after P9-90c; "no Spanish left on an English screen" waits for P9-90c and the top-up pass over data texts other agents are still adding.) · Depends: P9-90a
+  - Built:
+    - `locale/en.po`: the nine data files translated in numbered batches with `tools/check_translation.py`; 0 refused, 0 broken.
+    - `docs/16-english-glossary.md` §10: 18 rows of recurring terms (overseer / foreman, Gate cultists, plural enemies as singular groups, camp-skill targets, status words inside sentences, plants, the numbers, brass band...).
+- **P9-90c · M · Curios, traps, town events, regions, story, hints, Glosario.** Status: `in-progress (Claude Code, betomm/kind-shannon-q7eqk0, 2026-12-21)` · Depends: P9-90a
 - **P9-90d · S · A fluent reader plays it in English** and corrects jokes and tone. Status: `todo` (human) · Depends: P9-90b, P9-90c
-- Done when: [ ] no Spanish left on an English screen except chosen names; [ ] placeholders and plurals checked by a script; [ ] UI audit passes in English at 1.0 and 1.3; [ ] "(prueba)" removed from the language menu
+- Done when: [ ] no Spanish left on an English screen except chosen names; [ ] placeholders and plurals checked by a script; [ ] UI audit passes in English at 1.0 and 1.3
 
 ### P9-91 · S · Steam Deck check
 - Status: `todo` · Depends: P9-81 · Spec: `06` §4

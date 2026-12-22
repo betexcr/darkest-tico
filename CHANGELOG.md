@@ -29,8 +29,13 @@ Add your lines under `## [Sin publicar]` in the same commit as the change.
 - **Balance:** un héroe que ya creció demasiado para una dificultad la rechaza en todas las regiones: en el Pueblo Fantasma, las Ruinas y el Portón, Aprendiz llega hasta resolución 4, Veterano es para resolución 5 y con resolución 6 toca Campeón.
 - **Balance:** Aprendiz en el Pueblo Fantasma y en el Portón cuesta un poco más (enemigos con más vida y daño); Campeón en el Portón es un poco más suave (15% menos vida y daño), porque ahora es el único camino para héroes de resolución 6. Veterano en el Bosque estresa un 15% menos.
 - **Balance:** el *Derrape* del Pistero se usa solo desde la posición 2 y pega 4–8 (antes desde la 2 o la 3, 5–9), y su *Llave de Cruz* pega 4–7 (antes 4–8). El *Mazazo de Taller* del Artesano pega 4–7 y ataranta más seguido (25%), y su *Brochazo de Carreta* 2–4. La Médica Josefina cura más con *Triage Urbano* (10–14, y deja al aliado sobado: +2 PV por turno durante 3 turnos), *Desfibrilar* (5–8, y calma 12), *Antibiótico de Guardia* (3–5) y *Suero oral* (2–4, y calma 4).
+- Inglés: todos los menús, botones, avisos y mensajes de pelea ya están traducidos. Los nombres y las descripciones de artículos, habilidades y enemigos vienen después.
+- Los sucesos del pueblo dicen el nombre completo de la clase ("Campesino Machetero").
+- Inglés: objetos, habilidades, estados, enemigos, rasgos, mejoras, actividades del pueblo y temporadas ya están traducidos.
 
 ### Dev notes
+- P9-90b: English for nine data files (1,427 texts) and 18 more glossary rows in doc 16.
+- P9-90a: English glossary (doc 16), every UI string in `en.po`, `tools/check_translation.py` (progress, batch translation, placeholder and plural checks in the validator), `--lang` in `tools/ui_audit.gd`.
 - P9-02a: Save code out of `game_state.gd` into `scripts/state/campaign_save.gd`; doc 13 §1.1 and §2, doc 14 §1.
 - P9-02b: Expedition code out to `scripts/state/expedition_state.gd`; `smoke_check.gd` looks for `DEFAULT_REGION_PATH` there.
 - P9-02c: Hacienda code out to `scripts/state/hacienda_state.gd`; doc 13 §1.1 finished.
