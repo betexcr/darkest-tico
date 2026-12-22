@@ -1287,9 +1287,18 @@ Broken down 2026-12-19 (same mandate). Doc 06 §5: a stable day-1 patch, a hotfi
 - Done when: [x] the workflow passes on GitHub; [x] the draft release holds both downloads; [ ] the owner opened the Windows zip (doc 14 §2.8) and published it
 
 ### P8-10 · S · Three tests fail on the owner's Windows PC
-- Status: `todo` · Depends: — · Spec: `10` "QA"
+- Status: `review` (Claude Code, `p8-10/windows-tests`, 2026-12-22: 56 of 56 on Windows; done once GitHub's checks pass on the pull request) · Depends: — · Spec: `10` "QA"
 - Found by P8-09: on Windows (Godot 4.7.2, headless) `test_sfx` ("the same id right away is throttled"), `test_ui` ("each portrait's frame hugs its picture") and `test_perf_budget` (`static_mb` grows 16–17 MB over 1 expedition, budget 12) fail every time, also on `main` b4108b3. The same commit passes on GitHub (Linux). Find out whether each is the test or the game on Windows; the memory growth matters most, because players are on Windows.
-- Done when: [ ] each cause is known; [ ] the suite passes on Windows and on GitHub
+- Causes (2026-12-22); none is a fault in the game:
+  - `test_sfx`, `test_ui`: `tests/proc_runner.gd` read the child's output every 50 ms, and on Windows a print waits for that read, so each printed line cost 50 ms (40 lines: 1,978 ms, 167 ms when run directly). That is longer than the 45 ms sound cooldown, and it let the portraits' breathing (a scale) move the frame out of an exact comparison. It reads every 2 ms now, and neither test depends on timing.
+  - `test_perf_budget`, memory: not a leak. Our font lacks ⚠ and ✕, so Windows loads Segoe UI Emoji (14.0 MB) and Segoe UI Symbol (2.7 MB) the first time one shows, once. Over 10 expeditions the town stays at 114–119 MB. The probe loads them before it counts; growth over the second expedition went from 17.4 to 2.5 MB (budget unchanged, 12).
+  - `test_perf_budget`, title load: 2.4–4.0 s on the owner's PC, idle, around the 3 s limit, so it failed now and then. It is loading the scripts from source; packed, the whole start is about 2.7 s. `load_ms_windows` gives Windows 8 s; Linux keeps 3 s.
+- Done when: [x] each cause is known; [ ] the suite passes on Windows and on GitHub
+
+### P8-11 · S · The game brings its own symbols
+- Status: `todo` · Depends: P8-10 · Spec: `10` "Accessibility"
+- Found by P8-10: the game has no font of its own (Godot's Open Sans), and it lacks ₡ ⚠ ✔ ✕ ✗ ▲ ▼ ▸ ▾ ◆ ◇ ○ ● and the arrows. Each system lends its own font, so they look different per machine (⚠ and ✔ come from the emoji font on Windows), cost 17 MB there, and may be missing on a Linux without such fonts. Bundle a small font with only these symbols as a fallback, with its licence in the credits.
+- Done when: [ ] every symbol the game shows comes from a bundled font (a test checks it); [ ] the licence is credited; [ ] looked at on Windows and Linux
 
 ---
 
