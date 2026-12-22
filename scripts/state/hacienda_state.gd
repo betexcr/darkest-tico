@@ -597,6 +597,7 @@ func rename_hero(hero: Dictionary, raw: String) -> String:
 		return ""
 	hero["name"] = fresh
 	last_week_report = HeroNamesScript.replaced(last_week_report, old, fresh)
+	RecordsScript.rename(records, int(hero.get("uid", 0)), fresh)
 	for k in event_report.size():
 		event_report[k] = HeroNamesScript.replaced(event_report[k], old, fresh)
 	return tr("%s ahora se llama %s.") % [old, fresh]
@@ -710,6 +711,7 @@ func end_of_expedition_week(went_out: bool = true) -> void:
 		if bool(h.get("dead", false)):
 			fallen.append(str(h.get("name", "?")))
 			graveyard.append(h)
+			RecordsScript.bury(records, h, week - 1)
 			if graveyard.size() > graveyard_cap():
 				graveyard.remove_at(0)
 			roster.remove_at(k)
@@ -1262,6 +1264,20 @@ func resurrect_candidates() -> Array:
 	return out
 
 
+## Cementerio (P9-40): flowers on a grave, once a week, calm everyone at home a little.
+func leave_flowers(uid: int) -> String:
+	var g: Dictionary = RecordsScript.grave(records, uid)
+	if g.is_empty():
+		return tr("Aquí no hay nadie enterrado.")
+	if not RecordsScript.flower(records, uid, week):
+		return tr("Las flores de esta semana ya están puestas.")
+	var calm: int = BalanceScript.int_of("cemetery.flowers_stress")
+	for h in roster:
+		if h is Dictionary and not bool(h.get("dead", false)):
+			StressSystemScript.add_stress(h, -calm)
+	return tr("Flores para %s. En la hacienda se habla más bajito esa tarde: estrés -%d a cada héroe.") % [g.get("name", "?"), calm]
+
+
 func resurrect(uid: int) -> String:
 	if resurrect_candidates().filter(func(h): return int(h.get("uid", 0)) == uid).is_empty():
 		return tr("Ya no se puede.")
@@ -1272,6 +1288,8 @@ func resurrect(uid: int) -> String:
 		if int(h.get("uid", 0)) == uid:
 			graveyard.remove_at(k)
 			h["dead"] = false
+			h.erase("death")
+			RecordsScript.came_back(records, uid, week)
 			h.erase("mourned")
 			h["al_borde"] = false
 			h.erase("convaleciente")

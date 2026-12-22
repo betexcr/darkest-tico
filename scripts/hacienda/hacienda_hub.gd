@@ -51,6 +51,8 @@ const BalanceScript := preload("res://scripts/domain/balance.gd")
 const CardButtonScript := preload("res://scripts/ui/card_button.gd")
 const VolumeButtonScript := preload("res://scripts/ui/volume_button.gd")
 const GlossaryButtonScript := preload("res://scripts/ui/glossary_button.gd")
+const ArchiveButtonScript := preload("res://scripts/ui/archive_button.gd")
+const CemeteryPageScript := preload("res://scripts/hacienda/cemetery_page.gd")
 const HintCardScript := preload("res://scripts/ui/hint_card.gd")
 const SettingsCardScript := preload("res://scripts/ui/settings_card.gd")
 const MissionBoardScript := preload("res://scripts/hacienda/mission_board.gd")
@@ -158,6 +160,9 @@ func _ready() -> void:
 	for bid in ["iglesia", "cantina"]:
 		_relief_boxes[bid] = _pages.get_node("%s/Box" % bid)
 	$Building/VBox/Head/Close.pressed.connect(close_building)
+	var cemetery := CemeteryPageScript.new()  # P9-40
+	cemetery.flowers.connect(func(uid: int): _act("stress_relief", GameState.leave_flowers.bind(uid)))
+	_pages.add_child(cemetery)
 	_try_load_hub_background()
 	_build_town()
 	# P9-72: rain in town while the Temporada de lluvias is on.
@@ -188,6 +193,10 @@ func _ready() -> void:
 		Sfx.play("week")
 	_build_event_button()
 	_build_journal_button()
+	# P9: the Archivo Familiar (Bitácora…).
+	var archive := ArchiveButtonScript.new()
+	archive.host = self
+	$Banner/Row.add_child(archive)
 	_build_season_chip()
 	# P7-03: the Glosario ("?" button, F1).
 	var glossary := GlossaryButtonScript.new()
@@ -321,6 +330,7 @@ func _say(msg: String) -> void:
 
 
 func _refresh() -> void:
+	Achievements.check_soon()  # P9-82: what the town just changed may unlock one
 	_gold.text = (tr("%d ₡ · %d R · %d F") if _gold_compact else tr("%d ₡ · %d Reliq. · %d Frag.")) % [GameState.colones, GameState.reliquias, GameState.fragmentos]
 	_gold.tooltip_text = tr("Colones, Reliquias del Abuelo y Fragmentos Infernales\nLas Reliquias salen de los objetivos cumplidos, de las peleas de élite y de algunas curiosidades. Con colones, pagan las mejoras de los edificios.\nLos Fragmentos Infernales salen de los jefes vencidos en Veterano (1) y Campeón (2) y del mini-jefe errante cazado. Pagan el último rango del Taller, el último nivel de varias mejoras y el equipo infernal de la Fragua Infernal y el Puesto de Medianoche.")
 	_week.text = tr("Semana %d") % GameState.week
@@ -382,6 +392,10 @@ func _fit_bars() -> void:
 	var banner_room: float = $Right.get_global_rect().position.x - 8.0 - banner.position.x
 	if banner.get_combined_minimum_size().x > banner_room:
 		title.visible = false
+	# Still too wide (big text): the event button clips its text, so it gives up the rest.
+	var over: float = banner.get_combined_minimum_size().x - banner_room
+	if over > 0.0 and _event_btn != null:
+		_event_btn.custom_minimum_size.x = maxf(_event_btn.custom_minimum_size.x - over, CardScript.scaled(120))
 	banner.size = banner.get_combined_minimum_size()
 
 
@@ -1884,7 +1898,9 @@ func _build_town() -> void:
 		if _painted_rects.has(bid):
 			tex = _load_texture("%s/%s.png" % [PAINTED_PATH.get_base_dir().path_join("painted"), bid])
 		if tex == null:
-			tex = _load_texture(art)
+			# P9-40: a building whose picture isn't painted yet shows its drawn stand-in.
+			var drawn: String = str(row.get("art_fallback", ""))
+			tex = _load_texture(drawn if drawn != "" and not (ResourceLoader.exists(art) or FileAccess.file_exists(art)) else art)
 		if tex == null:
 			continue
 		var b = TownBuildingScript.new()

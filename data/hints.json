@@ -9,6 +9,7 @@
     "building_pulperia": "the Pulpería opens (open_building)",
     "building_casa_comunal": "the Casa Comunal opens (open_building)",
     "building_taller": "the Taller opens (open_building)",
+    "building_cementerio": "the Cementerio opens (open_building)",
     "building_feria": "the Feria Nocturna opens (open_building)",
     "provisions": "the provisions prompt before leaving (inline in that card)",
     "missions": "the mission board opens (inline, scripts/hacienda/mission_board.gd)",
@@ -210,6 +211,13 @@
       "title": "La Feria Nocturna",
       "text": "Unos pocos accesorios por semana, uno de cada uno. A veces aparece un amuleto maldito: bono fuerte, defecto de verdad. Lo que no compre esta semana tal vez no vuelva.",
       "glossary": "malditos"
+    },
+    {
+      "id": "cementerio",
+      "trigger": "building_cementerio",
+      "title": "El Cementerio",
+      "text": "Aquí queda una lápida por cada uno que no vuelva. Una vez por semana, dejarle flores a alguien no cuesta nada y le quita {cemetery.flowers_stress} de estrés a cada héroe de la hacienda.",
+      "glossary": "cementerio"
     }
   ]
 }

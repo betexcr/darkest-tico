@@ -17,6 +17,34 @@ Newest entry first. Every agent session ends by adding an entry here (rules: [..
 
 ---
 
+## 2026-12-22 (110) — P9-83, P9-40, P9-60, P9-82 — Archivo Familiar: Bitácora, Bestiario, Logros; Cementerio
+- **Agent / branch:** Claude Code (orchestrator + task agent) / `betomm/kind-shannon-q7eqk0`
+- **Status after session:** P9-83 done; P9-40 review; P9-60 done; P9-82 done.
+- **P9-83:**
+  **Changed:** new `scripts/domain/records.gd`, `scripts/ui/archive_card.gd` (`TABS`: a new book is one row), `archive_page.gd`, `archive_button.gd`, `archive_log_page.gd`, `tests/test_records.gd`, `tools/screens/archive_screenshot.gd`; hooks of a line or two in `log_mission_end`, `campaign_save.gd`, `ending_screen.gd`, the hub; Glosario entry; docs 02 §13, 13.
+  **Verified:** full suite 60 of 60 on the merge with `41fd277` (head `3cb4d4b`); `ui_audit` (76 screens at 1.0 and 1.3) 0 findings on the merge with `8ae991b`, just before the last one; validator 0 errors; screenshots at 1.0 and 1.3 looked at.
+  **Not verified:** a real long campaign; keyboard was tested with simulated keys.
+  **Decided for the owner:** older saves start their Bitácora the week they are loaded, and the page says so. The keys are part of v25 (a v24 save starts them empty); no bump. A row names the mission and its length (P9-10).
+  **Pending for the orchestrator:** `locale/` is not regenerated. Run `extract_strings.py`; the new texts of these four tasks have no English yet.
+- **P9-40:**
+  **Changed:** new `scripts/domain/epitaphs.gd`, `data/epitaphs.json`, `scripts/hacienda/cemetery_page.gd`, `assets/town/fallback/cementerio.svg`, `tools/validate_records.py`; `data/town.json` building `cementerio` (x 760, bottom 514, height 82) with a new optional `art_fallback`; `RecordsScript.blame()` calls where damage is dealt; a hint, a Glosario entry, docs 02 §14 and 13.
+  **Art needed:** `town_cementerio` (entry in `tools/art_manifest.json`, cutout, seed 5210), then the town repaint. The validator warns that it isn't generated yet; that is expected.
+  **Verified:** full suite 60 of 60 on the merge with `41fd277` (head `3cb4d4b`); `ui_audit` (76 screens at 1.0 and 1.3) 0 findings on the merge with `8ae991b`, just before the last one; validator 0 errors; town and page looked at in screenshots at 1.0 and 1.3, name plate clear of the roster.
+  **Not verified:** whether 4 stress a week is worth the click; it was not simulated.
+  **Decided for the owner:** flowers cost nothing and once a week in all, so they are a gesture, not a second Iglesia. A hero brought back by an event keeps their row marked as returned. Dead from older saves have a grave without a cause.
+- **P9-60:**
+  **Changed:** new `data/bestiary.json`, `scripts/domain/bestiary.gd`, `scripts/ui/archive_bestiary_page.gd`, `tests/test_bestiary.gd`; one-line hooks in `combat_controller.gd`; button and key in `expedition_screen.gd`; `tier_id` on merged bosses (`boss_tiers.gd`); Glosario entries; docs 02 §13.2, 05 §2.8, 13.
+  **Verified:** full suite 60 of 60 on the merge with `41fd277` (head `3cb4d4b`); `ui_audit` (76 screens at 1.0 and 1.3) 0 findings on the merge with `8ae991b`, just before the last one; every one of the 69 pages opened and read in a test; validator 0 errors; screenshots at 1.0 and 1.3 looked at.
+  **Not verified:** the pace of 3 / 5 / 8 kills in a real campaign (numbers in `data/bestiary.json`).
+  **Decided for the owner:** mirror images don't count; an enemy that runs away was seen, not killed; a boss's page follows the hardest variant met.
+  **For whoever adds enemies:** the 5 new infernales (P9-61) have their lore. The validator fails for any later enemy until it has a `lore` text in `data/bestiary.json` (and bosses or roaming ones a place in `rare`).
+- **P9-82:**
+  **Changed:** new `data/achievements.json`, `scripts/domain/achievements.gd`, autoload `Achievements`, `scripts/ui/achievement_toast.gd`, `scripts/ui/archive_achievements_page.gd`, `tests/test_achievements.gd`; one-line checks in the hub's `_refresh`, `expedition_screen.gd` (fight), `GameState.log_mission_end` (every way a mission ends) and `ending_screen.gd`; Glosario entry; docs 02 §13.3, 13.
+  **Verified:** full suite 60 of 60 on the merge with `41fd277` (head `3cb4d4b`); `ui_audit` (76 screens at 1.0 and 1.3) 0 findings on the merge with `8ae991b`, just before the last one; a real boss fight through the expedition screen unlocks its Logros; saving and reading them back on a scratch records file; screenshots at 1.0 and 1.3 looked at; a check in the town takes about 1.5 ms, once per frame at most.
+  **Not verified:** how long the hard ones take (all regions on Campeón, every building upgrade).
+  **Decided for the owner:** a campaign from before P9 gets at once what it already earned (one notice for all). Nothing unlocks while the dev menu's endless money is on. Totals like "ten expeditions" count one campaign, not all of them.
+- **Next step:** P9-42 paints town_cementerio and the town. P9-41 (town residents) can start.
+
 ## 2026-12-22 (109) — P9-50, P9-51, P9-61, P9-03 — eight trinket sets, ten cursed trinkets, five infernales, seasons on
 - **Agent / branch:** Claude Code (orchestrator + task agent) / `betomm/kind-shannon-q7eqk0`
 - **Status after session:** P9-50 review; P9-51 review; P9-61 review; P9-03 review.

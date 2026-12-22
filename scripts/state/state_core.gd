@@ -17,6 +17,7 @@ const GearRanksScript := preload("res://scripts/domain/gear_ranks.gd")
 const ModifiersScript := preload("res://scripts/domain/modifiers.gd")
 const ItemSetsScript := preload("res://scripts/domain/item_sets.gd")
 const SpecializationsScript := preload("res://scripts/domain/specializations.gd")
+const RecordsScript := preload("res://scripts/domain/records.gd")
 const CurseRulesScript := preload("res://scripts/domain/curse_rules.gd")
 const BondsScript := preload("res://scripts/domain/bonds.gd")
 
@@ -102,6 +103,8 @@ var story_flags: Dictionary = {}
 var journal_read: Dictionary = {}
 ## P7-02: tutorial hints already shown (ids from data/hints.json), so each shows once.
 var hints_seen: Array = []
+## P9: what the hacienda remembers (Bitácora, Cementerio, Bestiario); scripts/domain/records.gd.
+var records: Dictionary = RecordsScript.fresh()
 
 
 # --- Catalogs and inventory -------------------------------------------------------------
@@ -485,6 +488,17 @@ func _region_is_cleared(region_id: String) -> bool:
 func region_name(id: String) -> String:
 	var e: Dictionary = RegionProgressScript.entry_by_id(id)
 	return str(ExpeditionLoaderScript.load_region(str(e.get("path", ""))).get("name", id)) if not e.is_empty() else id
+
+
+## The catalog row of an enemy ({} if unknown): name, family, skills… as in data/enemies.json.
+func enemy_data(id: String) -> Dictionary:
+	var e = _enemies_by_id.get(id, {})
+	return e if e is Dictionary else {}
+
+
+## Every enemy, in the catalog's order (don't write to it).
+func enemy_catalog() -> Dictionary:
+	return _enemies_by_id
 
 
 func region_boss_name(id: String) -> String:

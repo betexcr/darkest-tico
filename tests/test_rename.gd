@@ -75,11 +75,16 @@ func _run() -> void:
 
 	print("Everywhere")
 	gs.last_week_report = "Semana 3. Chepe descansó."
+	h["uid"] = maxi(int(h["uid"]), 9001)
+	gs.records["log"] = [{"party": [{"uid": h["uid"], "name": "Chepe"}, {"uid": 9002, "name": "Chepe"}]}]
 	gs.event_report = PackedStringArray(["Chepe gana 5 de estrés."])
 	h["busy"] = {"building": "iglesia", "activity": "rezar", "cost": 0, "weeks_left": 1, "resolved": false}
 	var msg: String = gs.rename_hero(h, " Güicho ")
 	_check(str(h["name"]) == "Güicho" and msg.contains("Güicho") and msg.contains("Chepe"), "renamed (%s)" % msg)
 	_check(gs.last_week_report == "Semana 3. Güicho descansó." and gs.event_report[0].begins_with("Güicho"), "the week's reports follow")
+	var logged: Array = gs.records["log"][0]["party"].map(func(r): return r["name"])
+	_check(logged == ["Güicho", "Chepe"], "so does the Bitácora, only for this hero")
+	gs.records = gs.RecordsScript.fresh()
 	_check(str(gs.party[0]["name"]) == "Güicho" and str(gs.party[0]["busy"]["building"]) == "iglesia", "the party and the booking show it")
 	h.erase("busy")
 

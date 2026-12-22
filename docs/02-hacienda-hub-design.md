@@ -385,3 +385,40 @@ Each region boss opens one more town event, with `requires: {"cleared": "<region
 
 The validator wants one such event for every region.
 
+## 13) Archivo Familiar (P9)
+
+One dialog holds the hacienda's books, so the hub needs only one more button: *Archivo* in the banner, or F2. Each book is a tab (`scripts/ui/archive_card.gd` `TABS`, digits switch them) with a list on the left and the picked row on the right; the arrows walk the list and show each row. What is remembered is one plain dictionary, `GameState.records`, with its rules in `scripts/domain/records.gd`.
+
+### 13.1 Bitácora (P9-83)
+
+- One row per expedition, however it ends: week, region, difficulty, party (with who fell), result, rooms, fights, elites, bosses, colones, Reliquias, Fragmentos and items. Written by `GameState.log_mission_end`, not from telemetry.
+- It keeps the last `limits.expedition_log` (100). The campaign totals are counted apart, so they include the rows already dropped.
+- Older saves start an empty Bitácora in the week they are loaded, and the page says so.
+- The ending screen shows the expeditions and the fights won among its totals.
+
+### 13.2 Bestiario (P9-60)
+
+A page per enemy that fills in as the party fights it: doc 05 §2.8.
+
+### 13.3 Logros (P9-82)
+
+37 achievements (30 or more, the validator checks) in `data/achievements.json`, 7 of them secret: the page shows neither their name nor their text until they are unlocked. They belong to the player: kept in `user://records.json`, shared by the save slots, never lost with a campaign.
+
+- `when` lists facts that must all hold. Campaign facts are looked at whenever the town changes, so a save from before P9 gets what it already earned; a won fight, the end of an expedition and the ending bring their own.
+- "All of them" goals count what is missing (`classes_left`, `champion_left`…), so new content raises the bar by itself.
+- A notice at the top of the screen (6 seconds, no clicks, no sound; several at once share it) says which one.
+- Nothing unlocks while the dev menu's endless money is on.
+- A store's achievements connect to the signal `Achievements.unlocked(id, store_id)`; `Achievements.sync()` repeats it for the ones already unlocked. Never rename an id.
+
+## 14) Cementerio de la Hacienda (P9-40)
+
+A building of the town (`cementerio` in `data/town.json`) with a gravestone per hero who died. It has no upgrades and no prices.
+
+- **Graves:** `GameState.records.fallen` keeps a short row per dead hero (name, class, sex, resolve, week, region, difficulty, cause) and is never trimmed. `GameState.graveyard` still keeps only the last 12 whole heroes, for Día de los Difuntos.
+- **Cause:** whatever is about to hurt a hero says so with one line, `RecordsScript.blame(kind, id, skill)` (enemy and skill, status, trap, curio, a choice in a mission room, region hazard, a companion in ira ciega). A death copies it to `hero.death`; a Colapso is its own cause and remembers which enemy was at them.
+- **Epitaphs:** two lines from `data/epitaphs.json`, always the same for a hero: one for the class, one for the cause or the region. `{m|f}` is the word for a man or a woman. Tone: doc 08, dark and tender. The Chamán Bribri lines go in the cultural review with the class.
+- **Flowers:** once a week, on one grave, free: every hero in the hacienda loses `cemetery.flowers_stress` (4) stress. A week resting at home takes off 20, so it's a gesture, not a strategy.
+- **Who comes back:** the grave stays, marked empty. Dying again gives that hero one new grave.
+- **Older saves:** the heroes in the graveyard get a grave with what is known (no week, region or cause).
+- **Art:** `town_cementerio` in the art manifest. Until it's painted, `art_fallback` draws a stand-in on the empty slope between the Clínica and the Cantina; the town must be repainted (P4-19) once the picture exists.
+
