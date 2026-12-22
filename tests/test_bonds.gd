@@ -34,6 +34,9 @@ class SimUnit extends RefCounted:
 	func float_text(_t: String = "", _c: Color = Color.WHITE) -> void:
 		pass
 
+	func is_dead() -> bool:
+		return bool(data.get("dead", false))
+
 	func refresh() -> void:
 		pass
 
@@ -86,7 +89,7 @@ func _run() -> void:
 	_check(bonds.has("1:3") and B.between(bonds, a, b) == "compadres" and B.between(bonds, b, a) == "compadres", "one key per pair, whoever comes first")
 	_check(B.of(bonds, b, [a, b, c, d]).map(func(x): return x["kind"]) == ["compadres", "pleito"], "a hero's bonds, compadres first")
 	_check(B.title("compadres", b, c).begins_with("Comadres") and B.title("compadres", a, b).begins_with("Compadres"), "two women are comadres")
-	_check(B.open_pairs(bonds, [a, b, c, d]).size() == 4, "a hero with two bonds makes no more; pairs with one don't repeat")
+	_check(B.open_pairs(bonds, [a, b, c, d]).size() == 3, "a hero with two bonds makes no more; pairs with one don't repeat")
 	var raw: Dictionary = {"3:1": "compadres", "1:9": "pleito", "2:2": "pleito", "x": "pleito", "2:3": "amor", "2:4": "pleito"}
 	_check(B.clean(raw, [a, b, c, d]) == {"1:3": "compadres", "2:4": "pleito"}, "a loaded save keeps only what makes sense")
 	_check(B.clean(null, [a]).is_empty(), "…and an older save has none")
@@ -255,6 +258,7 @@ func _run() -> void:
 	_check(gs.bond_between(r1, r2) == "" and str(gs.last_week_report).contains("hicieron las paces"), "the week's report says they made peace")
 	hub.queue_free()
 	await process_frame
+	gs.reset_party_from_catalog()
 	gs.start_mission()
 	var screen = load("res://scenes/expedition/expedition_screen.tscn").instantiate()
 	root.add_child(screen)

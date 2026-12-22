@@ -537,10 +537,10 @@ func _fill_relief(box: VBoxContainer, b: Dictionary) -> void:
 	if tm > 1.0:
 		box.add_child(CardScript.label(tr("Precio para Resolución %d: ×%s (los héroes curtidos pagan más; las mejoras del edificio lo bajan).") % [int(h.get("resolve_level", 0)), str(snappedf(tm, 0.01))], 12, CardScript.MUTED, true, 0.0))
 	# P9-11c: a week here can end a pleito.
-	for b in GameState.bonds_of(h):
-		if str(b["kind"]) == "pleito":
+	for bond in GameState.bonds_of(h):
+		if str(bond["kind"]) == "pleito":
 			box.add_child(CardScript.label("▼ " + tr("Pleito con %s: aquí se puede arreglar (%d%%; seguro si van los dos a la Iglesia o la Cantina).") % [
-				b["hero"].get("name", "?"), roundi(BalanceScript.num("bonds.ease_one_chance") * 100.0)], 14, CardScript.HINT))
+				bond["hero"].get("name", "?"), roundi(BalanceScript.num("bonds.ease_one_chance") * 100.0)], 14, CardScript.HINT))
 	var closed: bool = TownEventsScript.is_closed(GameState.active_event(), bid)
 	if closed:
 		box.add_child(CardScript.label(tr("Cerrada esta semana: no recibe a nadie."), 14, CardScript.BAD, false))
