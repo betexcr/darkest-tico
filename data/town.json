@@ -1,5 +1,5 @@
 {
-  "_doc": "Town view of the Hacienda (P4-17): one painted building per hub service. Positions are in a 1280x720 design space (the right 380 px hold the roster): x = centre, bottom = where it stands, height = drawn height (width follows the picture). Buildings are drawn back to front by `bottom`. `ground_top` is where the dirt of the plaza starts fading in over the backdrop. `closed_by` lists the town-event closures (data/town_events.json `closed`) that grey the building out; `note_by` adds a line to its name plate. `art_fallback` is drawn until the picture in `art` exists. `filler` houses are only in the painted town (tools/town_paint.py), not clickable.",
+  "_doc": "Town view of the Hacienda (P4-17): one painted building per hub service. Positions are in a 1280x720 design space (the right 380 px hold the roster): x = centre, bottom = where it stands, height = drawn height (width follows the picture). Buildings are drawn back to front by `bottom`. `ground_top` is where the dirt of the plaza starts fading in over the backdrop. `closed_by` lists the town-event closures (data/town_events.json `closed`) that grey the building out; `note_by` adds a line to its name plate. `art_fallback` (optional) is drawn until the picture in `art` exists. `clip_right` (tools only) ends a building's crop at that x: what its picture shows beyond is another building's. `filler` houses are only in the painted town (tools/town_paint.py), not clickable.",
   "background": "res://assets/town/town_bg.png",
   "design_size": [
     1280,
@@ -55,7 +55,7 @@
       "text": "Armas y armaduras: se compran aquí y aquí se le ponen o quitan a cada héroe. También compra armas y armaduras usadas a la mitad del precio.",
       "x": 575,
       "bottom": 525,
-      "height": 165,
+      "clip_right": 664, "height": 165,
       "note_by": {
         "taller_compra": "No vende esta semana",
         "taller_venta": "No compra esta semana"
@@ -81,7 +81,7 @@
       "text": "Guaro, cartas y conversa: el otro camino para bajar el estrés, con sus riesgos.",
       "x": 762,
       "bottom": 660,
-      "height": 155,
+      "clip_right": 814, "height": 155,
       "closed_by": [
         "cantina"
       ]
@@ -115,11 +115,10 @@
       "id": "cementerio",
       "name": "Cementerio de la Hacienda",
       "art": "res://assets/town/cementerio.png",
-      "art_fallback": "res://assets/town/fallback/cementerio.svg",
       "text": "Una lápida por cada uno que no volvió: quién fue, dónde cayó y qué lo mató. Una vez por semana se le dejan flores a alguien, y eso le hace bien a todos.",
       "x": 760,
-      "bottom": 514,
-      "height": 82
+      "bottom": 540,
+      "height": 118
     }
   ],
   "ground_top": 330,

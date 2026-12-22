@@ -58,6 +58,8 @@ const HintCardScript := preload("res://scripts/ui/hint_card.gd")
 const SettingsCardScript := preload("res://scripts/ui/settings_card.gd")
 const MissionBoardScript := preload("res://scripts/hacienda/mission_board.gd")
 const TownBuildingScript := preload("res://scripts/hacienda/town_building.gd")
+const TownLookScript := preload("res://scripts/hacienda/town_look.gd")
+const TownGrowthScript := preload("res://scripts/domain/town_growth.gd")
 const TownWeatherScript := preload("res://scripts/hacienda/town_weather.gd")
 const ItemHoverScript := preload("res://scripts/ui/item_hover.gd")
 const StatusEffectsScript := preload("res://scripts/domain/status_effects.gd")
@@ -693,7 +695,8 @@ func _refresh_upgrades() -> void:
 		bar.set_meta("mejoras_bar", true)
 		bar.text = tr_n("%s Mejoras del edificio (%d/%d) — %d Reliquia del Abuelo", "%s Mejoras del edificio (%d/%d) — %d Reliquias del Abuelo",
 			GameState.reliquias) % ["▾" if open else "▸", lv_sum, lv_top, GameState.reliquias]
-		bar.tooltip_text = tr("Mejoras del edificio\nClic para %s la lista.") % (tr("cerrar") if open else tr("abrir"))
+		bar.tooltip_text = tr("Mejoras del edificio\nClic para %s la lista.") % (tr("cerrar") if open else tr("abrir")) \
+			+ "\n" + TownGrowthScript.progress_line(bid, GameState.building_levels, GameState.regions_cleared)
 		bar.pressed.connect(func():
 			_mejoras_open[bid] = not bool(_mejoras_open.get(bid, false))
 			_refresh_upgrades()
@@ -1927,6 +1930,9 @@ func _build_town() -> void:
 		_town.add_child(b)
 		_buildings[str(row.get("id", ""))] = b
 	_chain_building_focus()
+	# P9-42: run-down, repaired or thriving; lights and people as regions are cleared.
+	_look = TownLookScript.new()
+	_look.setup(_town, _buildings, _painted_rects, _load_texture)
 	_town.resized.connect(_layout_town)
 	_layout_town()
 
@@ -1944,6 +1950,8 @@ func _chain_building_focus() -> void:
 			b.focus_previous = b.get_path_to(order[i - 1])
 
 
+var _look: Control = null
+
 ## The building to come back to when its window closes (P7-10: it was opened with the keyboard).
 var _focus_return: Control = null
 
@@ -1958,6 +1966,8 @@ func _layout_town() -> void:
 	if pic != null:
 		pic.position = Vector2.ZERO
 		pic.size = Vector2(float(design[0]), float(design[1])) * k
+	if _look != null:
+		_look.layout(k)
 	var ground: Control = _town.get_node_or_null("Ground")
 	if ground != null:
 		var top: float = float(_town_data.get("ground_top", 360)) * k
@@ -2000,6 +2010,7 @@ func _refresh_town() -> void:
 		b.set_closed(closed, " · ".join(notes))
 		b.set_news(ResidentButtonScript.news_at(bid))
 	_resident_btn.show_for(_open_building)
+	_look.refresh(_window.visible)
 
 
 ## Opens a building's window (its page of the hub). Clicking the same one again closes it.
@@ -2056,6 +2067,7 @@ func close_building() -> void:
 		Sfx.play("ui_close")
 	_open_building = ""
 	_window.visible = false
+	_look.refresh()  # P9-42: what was bought in there shows now
 	if _focus_return != null and is_instance_valid(_focus_return):
 		_focus_return.grab_focus()
 	_focus_return = null

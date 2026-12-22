@@ -1,5 +1,5 @@
 {
-  "_doc": "Where each crop sits in town_painted.png (design pixels), written by tools/town_paint.py.",
+  "_doc": "Where each crop sits in town_painted.png (design pixels), written by tools/town_paint.py. The run-down and thriving crops (<id>_rundown.png, <id>_thriving.png) use the same rects.",
   "rects": {
     "casa_comunal": [
       93,
@@ -30,6 +30,12 @@
       360,
       239,
       165
+    ],
+    "cementerio": [
+      676,
+      422,
+      168,
+      118
     ],
     "guardabosques": [
       814,

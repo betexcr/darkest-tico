@@ -17,8 +17,14 @@ uniform vec4 glow : source_color = vec4(1.0, 0.78, 0.38, 1.0);
 uniform float width = 3.0;
 uniform float hover = 0.0;
 uniform float grey = 0.0;
+uniform sampler2D before : filter_linear;
+uniform float fade = 1.0;
 void fragment() {
 	vec4 c = texture(TEXTURE, UV);
+	if (fade < 1.0) {
+		c = mix(texture(before, UV), c, fade);
+		c.rgb *= 1.0 + 0.45 * sin(3.1415926 * fade);
+	}
 	float a = 0.0;
 	for (int i = 0; i < 16; i++) {
 		float ang = 6.2831853 * float(i) / 16.0;
@@ -77,6 +83,24 @@ func setup(data: Dictionary, tex: Texture2D) -> void:
 	focus_exited.connect(func(): _set_focus(false))
 	Gamepad.device_changed.connect(func(_on): _update_plate())
 	_build_plate()
+
+
+## P9-42: the picture for the building's state. The clickable shape stays the first picture's,
+## so every state has the same edges for the mouse. `fade`: it turns into the new one.
+func set_look(tex: Texture2D, fade: bool = false) -> void:
+	if tex == null or tex == texture:
+		return
+	var mat := material as ShaderMaterial
+	var old: Texture2D = texture
+	texture = tex
+	if not fade or not is_inside_tree():
+		mat.set_shader_parameter("fade", 1.0)
+		return
+	mat.set_shader_parameter("before", old)
+	mat.set_shader_parameter("fade", 0.0)
+	var tw: Tween = create_tween()
+	tw.tween_method(func(v: float): mat.set_shader_parameter("fade", v), 0.0, 1.0, 1.6).set_trans(Tween.TRANS_SINE)
+	tw.tween_callback(func(): mat.set_shader_parameter("before", null))
 
 
 func set_closed(on: bool, p_note: String = "") -> void:

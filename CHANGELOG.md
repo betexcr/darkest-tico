@@ -29,8 +29,13 @@ Add your lines under `## [Sin publicar]` in the same commit as the change.
 - **Nuevo:** la expedición se guarda sola. Pueden cerrar el juego en cualquier cuarto, en la fogata o en plena pelea, y con *Continuar* la cuadrilla sigue donde quedó, con lo que traía y lo que ya le pasó. Una pelea a medias empieza de nuevo desde la primera ronda, con la misma suerte.
 - **Nuevo:** botón *Menú* (o Esc) en la expedición, para volver al título o salir sin perder nada. La pantalla de título dice qué partida está en expedición y en cuál región.
 - **Arreglado:** con la *Despensa Central* comprada, al cargar la partida ya no se pierde lo que iba en los campos extra de la alforja.
+- **El pueblo cambia con usted.** Cada edificio arranca venido a menos, con tablas en las ventanas y maleza; con algunas mejoras queda en pie, y con casi todas luce pintura nueva, flores y todas las luces encendidas. El cambio se ve apenas usted sale del edificio.
+- Cada región limpia trae algo a la plaza: bombillos, papel picado y vecinos que vuelven a salir.
+- El Cementerio ya tiene su lugar pintado en el pueblo, y lo van arreglando conforme se limpian regiones.
+- La barra de Mejoras de cada edificio dice cómo está y cuántas mejoras faltan para el próximo cambio.
 
 ### Dev notes
+- P9-42: three states per town building and plaza decor (`town_growth.gd`, `town_look.gd`, `town_decor.gd`, `data/town_growth.json`), made by `tools/town_paint.py --states`; Cementerio painted in; `tools/validate_town.py`, `tests/test_town_look.gd`.
 - Expedition in progress saved and resumed (P9-13): `run_state.gd`, `run_keeper.gd`, `Dice`, save keys `run` / `run_over` (v25), `combat_decided`, `tools/show_run.gd`, `tests/test_resume.gd`, validator `check_dice`.
 - P9-41a: town residents (`data/residents.json`, `scripts/domain/residents.gd`, `GameState.residents`), `tools/validate_residents.py`.
 - P9-41b: the other seven residents; `portrait_*` entries for all ten in the art manifest.
