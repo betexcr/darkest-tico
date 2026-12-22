@@ -33,8 +33,12 @@ Add your lines under `## [Sin publicar]` in the same commit as the change.
 - Cada región limpia trae algo a la plaza: bombillos, papel picado y vecinos que vuelven a salir.
 - El Cementerio ya tiene su lugar pintado en el pueblo, y lo van arreglando conforme se limpian regiones.
 - La barra de Mejoras de cada edificio dice cómo está y cuántas mejoras faltan para el próximo cambio.
+- Los héroes tienen algo que contar: con Resolución 4, cada quien pide un encargo propio, con la historia de su oficio. El héroe tiene que ir en la cuadrilla y al final hay que escoger. Cada final deja un recuerdo que solo ese oficio puede llevar. Las primeras cuatro historias: Campesino, Abuela, Tecnólogo y Montador.
+- Seis historias más de los héroes: Guachimán, Médica Josefina, Curandero, Exorcista, Maestra Rural y Pistero de Motocross, cada una con su encargo, su decisión y su recuerdo.
 
 ### Dev notes
+- P9-30a: personal quests (`data/class_quests.json`, `scripts/domain/class_quests.gd`, `scripts/state/quest_state.gd`), `class_only` accessories, `check_class_quests` in the validator, `tests/test_class_quests.gd`.
+- P9-30b: six more personal quests and 12 `class_only` accessories; `tests/test_quest_resume.gd`.
 - P9-42: three states per town building and plaza decor (`town_growth.gd`, `town_look.gd`, `town_decor.gd`, `data/town_growth.json`), made by `tools/town_paint.py --states`; Cementerio painted in; `tools/validate_town.py`, `tests/test_town_look.gd`.
 - Expedition in progress saved and resumed (P9-13): `run_state.gd`, `run_keeper.gd`, `Dice`, save keys `run` / `run_over` (v25), `combat_decided`, `tools/show_run.gd`, `tests/test_resume.gd`, validator `check_dice`.
 - P9-41a: town residents (`data/residents.json`, `scripts/domain/residents.gd`, `GameState.residents`), `tools/validate_residents.py`.
