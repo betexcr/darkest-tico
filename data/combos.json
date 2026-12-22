@@ -13,7 +13,7 @@
     {"id": "la_montana_responde", "name": "La Montaña Responde", "opening": "sangrado", "skill": "susurro_de_sibu", "text": "El monte reconoce al herido, y la cuadrilla se siente acompañada.", "effect": {"dmg_pct": 20, "party_relief": 2}},
     {"id": "no_puso_atencion", "name": "No Puso Atención", "opening": "aturdido", "skill": "tarea_pendiente", "text": "Se quedó viendo para el ventanal y le cayó la tarea completa.", "effect": {"dmg_pct": 50}},
     {"id": "a_la_direccion", "name": "A la Dirección", "opening": "fichado", "skill": "regla_en_mano", "text": "Con nombre y apellido, directo a la dirección.", "effect": {"dmg_pct": 25}},
-    {"id": "pieza_marcada", "name": "Pieza Marcada", "opening": "fichado", "skill": "llave_de_cruz", "text": "Con la pieza marcada se sabe dónde apretar.", "effect": {"crit": 12}},
+    {"id": "pieza_marcada", "name": "Pieza Marcada", "opening": "fichado", "skill": "llave_de_cruz", "text": "Con la pieza marcada se sabe dónde apretar.", "effect": {"crit": 8}},
     {"id": "blanco_quieto", "name": "Blanco Quieto", "opening": "aturdido", "skill": "disparo_de_sendero", "text": "No se mueve ni la hoja: tiro limpio.", "effect": {"dmg_pct": 10, "crit": 20}},
     {"id": "madera_curada", "name": "Madera Curada", "opening": "salado", "skill": "mazazo_de_taller", "text": "La madera con sal se raja por la veta.", "effect": {"dmg_pct": 35}},
     {"id": "poda_de_raiz", "name": "Poda de Raíz", "opening": "sangrado", "skill": "tajo_de_podadera", "text": "Donde ya hay corte, la podadera termina el trabajo.", "effect": {"dmg_pct": 35}},

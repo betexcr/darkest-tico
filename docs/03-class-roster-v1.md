@@ -288,7 +288,7 @@ A companion leaves the status, this skill finishes the combo (rules in doc 01 §
 | *La Montaña Responde* | Sangrado | Chamán Bribri: Susurro de Sibú | +20% damage, −2 stress for the party |
 | *No Puso Atención* | Atarantado | Maestro de Escuela Rural: Tarea Pendiente | +50% damage |
 | *A la Dirección* | Fichado | Maestro de Escuela Rural: Regla en Mano | +25% damage |
-| *Pieza Marcada* | Fichado | Pistero de Motocross: Llave de Cruz | +12% crit |
+| *Pieza Marcada* | Fichado | Pistero de Motocross: Llave de Cruz | +8% crit |
 | *Blanco Quieto* | Atarantado | Cazador de Cerro: Disparo de Sendero | +10% damage, +20% crit |
 | *Madera Curada* | Salado | Artesano de Sarchí: Mazazo de Taller | +35% damage |
 | *Poda de Raíz* | Sangrado | Cafetalero: Tajo de Podadera | +35% damage |
