@@ -410,6 +410,10 @@ func _fit_bars() -> void:
 	var banner_room: float = $Right.get_global_rect().position.x - 8.0 - banner.position.x
 	if banner.get_combined_minimum_size().x > banner_room:
 		title.visible = false
+	# Still too wide (big text): the event button clips its text, so it gives up the rest.
+	var over: float = banner.get_combined_minimum_size().x - banner_room
+	if over > 0.0 and _event_btn != null:
+		_event_btn.custom_minimum_size.x = maxf(_event_btn.custom_minimum_size.x - over, CardScript.scaled(120))
 	banner.size = banner.get_combined_minimum_size()
 
 
