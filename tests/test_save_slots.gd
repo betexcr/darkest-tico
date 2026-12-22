@@ -197,6 +197,21 @@ func _move_edge_cases() -> void:
 	_check(svc.delete_slot(2), "one is deleted…")
 	svc.start()
 	_check(not svc.legacy_waiting and _text("save_2.json") == _save_text(400) and not _has("save.json"), "…and the next start moves it in")
+	# A save that can't be moved (Windows: another program has it open). A folder in the way of
+	# the rename does the same here.
+	_wipe()
+	var block: String = ProjectSettings.globalize_path(dir.path_join("save_1.json"))
+	DirAccess.make_dir_absolute(block)
+	_write("save.json", _save_text(600))
+	_write("save.json.bak", _save_text(590))
+	svc.start()
+	_check(svc.active_slot == 1 and gs.colones == 600 and _files() == ["save.json", "save.json.bak"], "a locked save.json is played where it is, as slot 1")
+	gs.colones = 601
+	svc.save_game()
+	_check(_text("save.json").contains("601") and _text("save.json.bak") == _save_text(600), "…and saved there")
+	DirAccess.remove_absolute(block)
+	svc.start()
+	_check(gs.colones == 601 and _text("save_1.json").contains("601") and not _has("save.json"), "…until a start can move it")
 	_wipe()
 	svc.start()
 	_check(_files().is_empty() and svc.active_slot == 0 and gs.roster.size() == 4, "a first run writes nothing and has a fresh campaign waiting")
