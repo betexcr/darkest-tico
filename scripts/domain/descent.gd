@@ -101,9 +101,9 @@ static func region_at(way: Array, n: int) -> String:
 
 
 ## The generator block of floor n: its region's, at the descent's size, with `strangers` from the pools of
-## `others` (the generator blocks of the other regions) and the stairs in the farthest dead end, or the
+## `others` (the generator blocks of the other regions) and of `final` (the last one's) and the stairs in the farthest dead end, or the
 ## region's boss there on a guardian floor.
-static func generator(gen: Dictionary, others: Array, n: int, rng: RandomNumberGenerator) -> Dictionary:
+static func generator(gen: Dictionary, others: Array, final: Dictionary, n: int, rng: RandomNumberGenerator) -> Dictionary:
 	var out: Dictionary = gen.duplicate(true)
 	var s: Dictionary = stage(n)
 	var size: Dictionary = data()["floor"]
@@ -117,10 +117,10 @@ static func generator(gen: Dictionary, others: Array, n: int, rng: RandomNumberG
 	if not has_guardian(n):
 		out["no_boss"] = true
 		out["mission_spots"] = [{"kind": STAIRS, "count": 1, "far": true, "labels": MissionsScript.shuffled(data()["labels"][STAIRS], rng)}]
-	if not others.is_empty():
+	for more in [[others, int(s["strangers"])], [[final] if not final.is_empty() else [], int(s["porton"])]]:
 		for pool in ["enemy_pool", "elite_pool"]:
-			for _k in int(s["strangers"]):
-				var from: Array = others[rng.randi() % others.size()].get(pool, [])
+			for _k in int(more[1]) if not more[0].is_empty() else 0:
+				var from: Array = more[0][rng.randi() % more[0].size()].get(pool, [])
 				if not from.is_empty():
 					out[pool].append(str(from[rng.randi() % from.size()]))
 	return out

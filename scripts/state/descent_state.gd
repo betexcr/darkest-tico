@@ -111,17 +111,18 @@ func _mission_region(r: Dictionary) -> Dictionary:
 ## Region `r` as the running floor needs it.
 func _floor_region(r: Dictionary) -> Dictionary:
 	var n: int = descent_floor()
-	var others: Array = mission_regions()
-	if bool(DescentScript.stage(n)["porton"]):
-		others.append(StoryScript.finale_region())
-	others.erase(str(r.get("region_id", "")))
+	var others: Array = mission_regions().filter(func(id): return str(id) != str(r.get("region_id", "")))
 	var rng := RandomNumberGenerator.new()
 	rng.seed = randi()
-	r["generator"] = DescentScript.generator(r["generator"], others.map(func(id): return ExpeditionLoaderScript.load_region(region_path_of(str(id))).get("generator", {})), n, rng)
+	r["generator"] = DescentScript.generator(r["generator"], others.map(_region_generator), _region_generator(StoryScript.finale_region()), n, rng)
 	r["firewood"] = 1 if DescentScript.has_camp(n) else 0
 	r["objective_reward_colones"] = 0
 	mission["region"] = str(r.get("region_id", ""))
 	return r
+
+
+func _region_generator(id: Variant) -> Dictionary:
+	return ExpeditionLoaderScript.load_region(region_path_of(str(id))).get("generator", {})
 
 
 func _expedition_difficulty(r: Dictionary) -> Dictionary:

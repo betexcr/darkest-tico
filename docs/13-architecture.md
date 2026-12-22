@@ -33,6 +33,7 @@ Units are plain dictionaries everywhere. A hero is one dictionary that lives in 
 | `scripts/state/hacienda_state.gd` | The town between expeditions: shops and weekly stock, skill / gear / camp ranks, recruits, the party list, EBAIS and Clínica, Iglesia/Cantina bookings, building upgrades, `end_of_expedition_week`, drawing and applying town events |
 | `scripts/state/expedition_state.gd` | One expedition: the mission variables, `start_mission` … `complete_mission`, moving, Luz, hunger, curios and event outcomes, hazards, the roaming mini-boss, `build_combat_context_for_node`, rewards |
 | `scripts/state/mission_state.gd` | What the party is sent to do (P9-10, §3.9): the week's offers and the pick, the running `mission`, its rooms and choices, its pay. A mission type hooks in by overriding a function of the layer below |
+| `scripts/state/descent_state.gd` | El Pozo sin Fondo (P9-12b, §3.10): when it is open, its floors, bank and mark. Overrides the same functions as the layer below, for the mission type `pozo` only |
 | `scripts/state/campaign_save.gd` | `SAVE_VERSION`, `to_save_dict`, `apply_save_data` and its migrations, `_sanitize_runtime_hero` |
 | `scripts/autoload/game_state.gd` | The autoload: boot and catalogs, hero creation and art, item cards, equipping, story and diary, hints, the dev menu |
 
@@ -87,6 +88,7 @@ Units are plain dictionaries everywhere. A hero is one dictionary that lives in 
 | `bonds` | `{"<uid>:<uid>": "compadres" \| "pleito"}`, lower uid first (P9-11c, doc 01 §3.5). Empty when missing; pairs with an unknown hero or kind are dropped on load |
 | `inventory` | `[{id, qty}]`, the shared alforja |
 | `records` | What the hacienda remembers (P9, `scripts/domain/records.gd`): `log` and `totals` of the Bitácora, `since_week`, `fallen` and `flowers` of the Cementerio, `bestiary` (what is known of each enemy). Missing parts load empty |
+| `clauses` | The clauses signed for this campaign (P9-12a, doc 04 §10): ids of `data/clauses.json`. Unknown ids are dropped on load; a save without the key has none. The Condena is always recounted from them |
 | `week_colones` | `{in, out}`: colones gained and spent since the last week ended (telemetry) |
 
 Two more keys in the file belong to `SaveService`, not to `GameState`: `saved_at` (unix time) and `opened` (above).
@@ -117,7 +119,16 @@ JSON numbers load as floats: compare uids and counts with `int()`.
 
 ### 2.1 Records (P9-80)
 
-`Records` (`scripts/autoload/records.gd`) keeps `user://records.json`, `{version, records: {key: value}}`: what outlives a campaign and is shared by the three slots. The Logros write to it (P9-82, key `achievements`); New game+ (P9-12a) will. `Records.get_record(key, fallback)` returns a copy, `Records.set_record(key, value)` writes at once with the same safe writes as the saves. Off in `-s` runs: a test sets `path` and `enabled`, then calls `load_records()`.
+`Records` (`scripts/autoload/records.gd`) keeps `user://records.json`, `{version, records: {key: value}}`: what outlives a campaign and is shared by the three slots. Who writes to it:
+
+| Key | Holds |
+|---|---|
+| `achievements` | The Logros (P9-82) |
+| `wins` | Campaigns won, one row per ending seen, with its week and Condena (P9-12a) |
+| `round_open` | true once any campaign has been won: the title screen offers *Otra vuelta*. Opening a save from before it existed whose campaign is won sets it too |
+| `pozo` | The deepest floor finished in El Pozo sin Fondo (P9-12b): `{floor, week, condena, heroes: [{name, hero_id, sex, level}]}`. Only a deeper floor replaces it |
+
+ `Records.get_record(key, fallback)` returns a copy, `Records.set_record(key, value)` writes at once with the same safe writes as the saves. Off in `-s` runs: a test sets `path` and `enabled`, then calls `load_records()`.
 
 ## 3. Encounter flow (hub → map → combat → map)
 
@@ -244,7 +255,26 @@ What the party is sent to do. Four pieces:
 
 **Flow:** `mission_choose(id)` pays and resolves (or builds the fight: `combat_context["mission_option"]`, then `mission_fight_won()`); `mission_update()` recounts and returns true the one time the goal is met; `mission_goal_rooms()` lists rooms worth walking to (tests, bots). `is_boss_hunt()` guards everything only a boss gives.
 
+**Campaign rules in static variables:** what the town event, the season and the clauses (P9-12a) change in the pure rules during an expedition (stress multiplier, virtue chance, Golpe de gracia) is set by `_apply_campaign_rules()` in `expedition_state.gd` and undone by `end_mission_abandon()`. Anything that puts a running expedition back must call it again. The clauses' other effects are read where they are used, next to the seasons'.
+
 **Adding a type:** a row in `types`, its labels in every region, and, if it bends the expedition, an override in `mission_state.gd`. The validator (`check_missions`) and `tests/test_missions.gd` pick it up by themselves.
+
+### 3.10 El Pozo sin Fondo (P9-12b)
+
+The descent (doc 05 §6) is one mission whose map is replaced again and again. It is the row `pozo` of `missions.json` **`special`**: types that `Missions.type_of()` knows but the week never draws (`offer_types()` leaves them out, `clean_offer()` rejects them).
+
+| File | Holds |
+|---|---|
+| `data/descent.json` | Every number: floor size, growth per floor, stages, pay, camps, guardians, supplies, kits, landing lines |
+| `scripts/domain/descent.gd` | Pure rules, each a function of the floor `n` |
+| `scripts/state/descent_state.gd` | `descent_open()`, `descent_offer()`, `finish_floor()`, `descend()`, `descent_best()`, and the overrides |
+| `scripts/expedition/descent_flow.gd` | The landing panel and the two buttons left on the bar after *Quedarse* |
+
+- **State** is plain JSON in `GameState.mission`: the usual keys plus `floor`, `landed` (this floor's stairs are reached and paid), `route` (region ids in this descent's order), `bank` {colones, xp, reliquias} and the room counts of the floors above. `descend()` swaps `mission_region_data`, `current_region_id`, the difficulty and the map (`_lay_out_map`), and leaves party, alforja, Luz, hunger, wounds and expedition buffs as they are.
+- **A floor is a real region's data** with its `generator` block rewritten by `Descent.generator()`, so hazards, backgrounds, curios and traps need nothing special.
+- **`is_boss_hunt()` is false**, also on a guardian floor: no clear, memory, key piece or Fragmentos.
+- **`select_mission("pozo")`** is saved like any pick (`selected_mission_id`) and dropped after the week.
+- `tools/sim_descent.gd` plays it with the campaign bot on `tools/sim_screen.gd`, the real expedition screen with nothing drawn (about 3 s a descent).
 
 ## 4. Status effect engine
 
@@ -291,6 +321,8 @@ Every file has a `_doc` string that explains its fields; the validator is the st
 | `camp_skills.json` | Respite points, firewood, ambush chances, meals, 19 camp skills | `CampingSystem` |
 | `curios.json` | Curios: `text`, `blind` outcome, `key_item` + `key_outcome` | `GameState` |
 | `missions.json` | Mission types, lengths, offers a week and each region's names for their rooms (§3.9) | `Missions` |
+| `descent.json` | El Pozo sin Fondo: growth, pay, camps and guardians per floor (§3.10) | `Descent` |
+| `clauses.json` | Otra vuelta's clauses: `level` and `effects` (doc 04 §10) | `Clauses` |
 | `traps.json` | Disarm settings and traps (`difficulty`, `effects` in the outcome vocabulary) | `TrapRules` |
 | `progression.json` | Resolve levels and XP, Casa Comunal skill rank costs, region scaling, the 3 difficulties | `ResolveSystem` |
 | `town_events.json` | 58 weekly town events (`effects`, `requires`, week range, `once`) | `TownEvents` |

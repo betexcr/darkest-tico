@@ -539,6 +539,24 @@
       "subject": "game icon of a wooden cage door closed with rope and a rusty padlock, simple bold shape, dark background"
     },
     {
+      "id": "node_bajada",
+      "out": "assets/map_nodes/bajada.png",
+      "size": [
+        512,
+        512
+      ],
+      "out_size": [
+        128,
+        128
+      ],
+      "post": {
+        "brightness": 1.5,
+        "contrast": 1.2
+      },
+      "seed": 3126,
+      "subject": "game icon of a stone spiral staircase going down into a black hole, simple bold shape, dark background"
+    },
+    {
       "id": "bg_hub",
       "out": "assets/ui_bg/hub_bg.png",
       "size": [
@@ -6265,6 +6283,22 @@
       "seed": 4211,
       "subject": "vast underground chamber before a colossal iron gate, cracked stone floor, old desks and archive shelves, ember glow, environment, no people",
       "style": "dark gothic oil painting, folk horror, ember glow, deep black shadows, muted colors, painterly brushstrokes, game art",
+      "negative_extra": "candle, candles, signature, text, watermark, frame, border, person"
+    },
+    {
+      "id": "bg_pozo",
+      "out": "assets/ui_bg/pozo_bg.png",
+      "size": [
+        904,
+        512
+      ],
+      "out_size": [
+        1280,
+        720
+      ],
+      "seed": 4221,
+      "subject": "looking down an immense round stone well with a narrow spiral staircase along its wall, a rope and bucket hanging, fog far below, environment, no people",
+      "style": "dark gothic oil painting, folk horror, cold moonlight from above, deep black shadows, muted colors, painterly brushstrokes, game art",
       "negative_extra": "candle, candles, signature, text, watermark, frame, border, person"
     },
     {

@@ -1361,6 +1361,7 @@ def main() -> int:
     check_clauses(errors)
     check_item_sets(errors, items_raw, statuses_raw)
     check_missions(errors, items, set(enemies), check_outcome)
+    check_descent(errors, items)
     check_i18n(errors, warnings)
     check_fx(errors)
     fams = (load(DATA / "enemies.json") or {}).get("families", {})
@@ -2280,6 +2281,82 @@ def check_clauses(errors: list) -> None:
     for k in CLAUSE_SHARES:
         if sums.get(k, 0) >= 100:
             errors.append(f"clauses.json: all the clauses together take {sums[k]}% of {k}")
+
+
+# P9-12b, El Pozo sin Fondo: data/descent.json and its row in missions.json `special`.
+DESCENT_GROWTH = {"enemy_hp", "enemy_dmg", "enemy_stress", "enemy_accuracy", "enemy_resist", "reward"}
+DESCENT_STAGE = {"from", "difficulty", "elites", "squad_size", "min_combat", "strangers", "porton"}
+
+
+def check_descent(errors: list, items: dict) -> None:
+    missions = load(DATA / "missions.json") or {}
+    special = {t.get("id"): t for t in missions.get("special", [])}
+    weekly = {t.get("id") for t in missions.get("types", [])}
+    for tid in special:
+        if tid in weekly:
+            errors.append(f"missions.json: special type '{tid}' is also one of the week's")
+    row = special.get("pozo", {})
+    for k in ("name", "text", "objective", "tracker", "done_text"):
+        if not isinstance(row.get(k), str) or not row[k].strip():
+            errors.append(f"missions.json: special 'pozo' needs {k}")
+    d = load(DATA / "descent.json")
+    if not isinstance(d, dict):
+        errors.append("descent.json: missing or invalid")
+        return
+
+    def whole(v, low=0) -> bool:
+        return _is_int(v) and v >= low
+
+    def span(v, low, high) -> bool:
+        return isinstance(v, list) and len(v) == 2 and whole(v[0], low) and whole(v[1], v[0]) and v[1] <= high
+
+    f = d.get("floor", {})
+    # Stairs or guardian, a camp, the entrance, elites and fights all need a room of their own.
+    if not span(f.get("rooms"), 7, 14):
+        errors.append("descent.json: floor.rooms must be [min, max] from 7 to 14")
+    if not whole(f.get("min_far"), 2) or not whole(f.get("extra_links")):
+        errors.append("descent.json: floor needs min_far >= 2 and extra_links >= 0")
+    for k in ("colones", "colones_step", "xp", "reliquias", "guardian_colones", "guardian_reliquias"):
+        if not whole(d.get("pay", {}).get(k)):
+            errors.append(f"descent.json: pay.{k} must be a whole number >= 0")
+    for k in ("camp_every", "guardian_every"):
+        if not whole(d.get(k), 1):
+            errors.append(f"descent.json: {k} must be a whole number >= 1")
+    growth = d.get("growth", {})
+    if set(growth) != DESCENT_GROWTH:
+        errors.append(f"descent.json: growth needs exactly {sorted(DESCENT_GROWTH)}")
+    for k, v in growth.items():
+        if not (isinstance(v, list) and len(v) == 3 and all(isinstance(x, (int, float)) and x >= 0 for x in v) and v[1] + v[2] > 0):
+            errors.append(f"descent.json: growth.{k} needs [base, step, curve], and must grow")
+    difficulties = {x.get("id") for x in (load(DATA / "progression.json") or {}).get("difficulties", [])}
+    last = 0
+    for st in d.get("stages", []):
+        where = f"descent.json: stage from {st.get('from')}"
+        if set(st) != DESCENT_STAGE:
+            errors.append(f"{where}: needs exactly {sorted(DESCENT_STAGE)}")
+            continue
+        if not whole(st["from"], last + 1) or (last == 0 and st["from"] != 1):
+            errors.append(f"{where}: stages start at floor 1 and go up")
+        else:
+            last = st["from"]
+        if st["difficulty"] not in difficulties:
+            errors.append(f"{where}: unknown difficulty '{st['difficulty']}'")
+        if not span(st["squad_size"], 1, 4):
+            errors.append(f"{where}: squad_size must be [min, max] from 1 to 4")
+        for k in ("elites", "min_combat", "strangers", "porton"):
+            if not whole(st[k]):
+                errors.append(f"{where}: {k} must be a whole number >= 0")
+    if last == 0:
+        errors.append("descent.json: needs stages")
+    if set(d.get("provisions", {})) != {"short", "full"}:
+        errors.append("descent.json: provisions needs the kits short and full")
+    for kit in [d.get("supplies", {}), *d.get("provisions", {}).values()]:
+        for iid, n in kit.items():
+            if iid not in items or not whole(n, 1):
+                errors.append(f"descent.json: '{iid}' × {n} is not an item and a whole number >= 1")
+    texts = [*d.get("landings", []), *d.get("labels", {}).get("bajada", [])]
+    if not d.get("landings") or not d.get("labels", {}).get("bajada") or not all(isinstance(t, str) and t.strip() for t in texts):
+        errors.append("descent.json: needs landings and labels.bajada, none empty")
 
 
 def check_modifiers(errors: list) -> None:

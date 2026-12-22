@@ -55,7 +55,8 @@ func go_down() -> void:
 		return
 	screen._leave_fight()
 	screen._combat_node_id = ""
-	screen._atmosphere.set_region(str(GameState.mission_region_data.get("region_id", "")))
+	if screen._atmosphere != null:
+		screen._atmosphere.set_region(str(GameState.mission_region_data.get("region_id", "")))
 	screen.log_region_dangers()
 	for l in lines:
 		screen._log_line(l, "e8d7a8")
