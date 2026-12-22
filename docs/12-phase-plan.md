@@ -1281,6 +1281,25 @@ Broken down 2026-12-19 (same mandate). Doc 06 §5: a stable day-1 patch, a hotfi
 - Found by P8-04: 37 of 40 armor icons in `assets/items` show a person wearing the garment instead of the garment itself, so they read badly on the hero sheet and in the Taller. Their manifest subjects now ask for the empty garment hanging on an iron hook (still life), with person/face/body in the negative; regenerated on CPU with the same seeds. The three that already showed the object (delantal de herrería, coraza de comal, coraza de carreta) are kept.
 - Done when: [ ] every armor icon shows the object; [ ] metadata; [ ] validator clean
 
+### P8-09 · S · Release builds on GitHub
+- Status: `review` (Claude Code, `release/0.8.0-beta`, 2026-12-22: the owner opens the Windows zip from the draft release, merges the branch and publishes) · Depends: P8-01, P8-03 · Spec: `14` §2
+- Owner 2026-12-22: release an `.exe` so people can help test. A push to `release/**` builds Windows and Linux, starts both with `-- --smoke` (the `.exe` on Windows) and leaves a draft release with the changelog's notes. First version: 0.8.0-beta. `tools/build.sh` also works in Git Bash on Windows.
+- Done when: [x] the workflow passes on GitHub; [x] the draft release holds both downloads; [ ] the owner opened the Windows zip (doc 14 §2.8) and published it
+
+### P8-10 · S · Three tests fail on the owner's Windows PC
+- Status: `review` (Claude Code, `p8-10/windows-tests`, 2026-12-22: 56 of 56 on Windows; done once GitHub's checks pass on the pull request) · Depends: — · Spec: `10` "QA"
+- Found by P8-09: on Windows (Godot 4.7.2, headless) `test_sfx` ("the same id right away is throttled"), `test_ui` ("each portrait's frame hugs its picture") and `test_perf_budget` (`static_mb` grows 16–17 MB over 1 expedition, budget 12) fail every time, also on `main` b4108b3. The same commit passes on GitHub (Linux). Find out whether each is the test or the game on Windows; the memory growth matters most, because players are on Windows.
+- Causes (2026-12-22); none is a fault in the game:
+  - `test_sfx`, `test_ui`: `tests/proc_runner.gd` read the child's output every 50 ms, and on Windows a print waits for that read, so each printed line cost 50 ms (40 lines: 1,978 ms, 167 ms when run directly). That is longer than the 45 ms sound cooldown, and it let the portraits' breathing (a scale) move the frame out of an exact comparison. It reads every 2 ms now, and neither test depends on timing.
+  - `test_perf_budget`, memory: not a leak. Our font lacks ⚠ and ✕, so Windows loads Segoe UI Emoji (14.0 MB) and Segoe UI Symbol (2.7 MB) the first time one shows, once. Over 10 expeditions the town stays at 114–119 MB. The probe loads them before it counts; growth over the second expedition went from 17.4 to 2.5 MB (budget unchanged, 12).
+  - `test_perf_budget`, title load: 2.4–4.0 s on the owner's PC, idle, around the 3 s limit, so it failed now and then. It is loading the scripts from source; packed, the whole start is about 2.7 s. `load_ms_windows` gives Windows 8 s; Linux keeps 3 s.
+- Done when: [x] each cause is known; [ ] the suite passes on Windows and on GitHub
+
+### P8-11 · S · The game brings its own symbols
+- Status: `todo` · Depends: P8-10 · Spec: `10` "Accessibility"
+- Found by P8-10: the game has no font of its own (Godot's Open Sans), and it lacks ₡ ⚠ ✔ ✕ ✗ ▲ ▼ ▸ ▾ ◆ ◇ ○ ● and the arrows. Each system lends its own font, so they look different per machine (⚠ and ✔ come from the emoji font on Windows), cost 17 MB there, and may be missing on a Linux without such fonts. Bundle a small font with only these symbols as a fallback, with its licence in the credits.
+- Done when: [ ] every symbol the game shows comes from a bundled font (a test checks it); [ ] the licence is credited; [ ] looked at on Windows and Linux
+
 ---
 
 ## P9 — Variety, voices and replay (owner 2026-12-21)
@@ -1333,31 +1352,60 @@ Every P9 task follows AGENTS §2 and §4, and also:
 - Today every expedition ends by killing the region's boss. Doc 01 §5 specifies six objectives and three lengths; only the boss hunt exists.
 - Rules that must hold: only the boss hunt counts as a region clear and gives memories, the portal key and Fragmentos; a region whose boss hasn't fallen always offers the boss hunt; the Portón (`final: true`) offers only its acts.
 - Decisions needed (defaults): how much resolve XP a non-boss mission gives (default: XP by length, with medium equal to today's amount); how many missions are on offer (default: 3 a week across the open regions, plus the boss hunts).
-- **P9-10a · M · Mission framework, exploring and lengths.** `data/missions.json` plus rules in `scripts/domain/missions.gd`; the hub picker shows objective, length and reward; the generator takes a length (short 8–12, medium 13–18, long 19–26 rooms); an objective tracker on the expedition screen; once the objective is met, the party chooses to go home or keep exploring. First type: *Reconocer el terreno* (explore X% of the rooms). Provision kits scale with length. Status: `in-progress (Claude Code, betomm/kind-shannon-q7eqk0, 2026-12-21)` · Depends: P9-02b
-- **P9-10b · M · Purge the altar and recover relics.** *Limpiar el altar* (altars that need a consumable or a fight) and *Recoger las reliquias* (objects in several rooms that take up alforja space). Status: `in-progress (Claude Code, betomm/kind-shannon-q7eqk0, 2026-12-21)` · Depends: P9-10a
-- **P9-10c · S · Hunt an elite.** *Espanto suelto*: a named elite somewhere in the region, with clues to its room. Uses the roaming mini-bosses' placement (`_place_roaming`). Status: `in-progress (Claude Code, betomm/kind-shannon-q7eqk0, 2026-12-21)` · Depends: P9-10a
-- **P9-10d · M · Escort a survivor.** *Sacar a un vecino*: found in a far room, brought back to the entrance; has PV, can be hit in fights and doesn't fight. Failing costs stress. Status: `in-progress (Claude Code, betomm/kind-shannon-q7eqk0, 2026-12-21)` · Depends: P9-10a
-- **P9-10e · M · Balance and the bot.** `tools/playtest_campaign.gd` picks and plays every type; rewards per length (doc 04 §2.1); a 10-seed soak. Status: `todo` · Depends: P9-10b, P9-10c, P9-10d
-- Done when (a–d): [ ] the type can be won, abandoned and lost; [ ] it generates in all 5 regular regions (test over many seeds: the objective is always reachable); [ ] tests; [ ] docs 01 §5 and 07 updated
+- **P9-10a · M · Mission framework, exploring and lengths.** `data/missions.json` plus rules in `scripts/domain/missions.gd`; the hub picker shows objective, length and reward; the generator takes a length (short 8–12, medium 13–18, long 19–26 rooms); an objective tracker on the expedition screen; once the objective is met, the party chooses to go home or keep exploring. First type: *Reconocer el terreno* (explore X% of the rooms). Provision kits scale with length. Status: `done` (Claude Code, `betomm/kind-shannon-q7eqk0`, 2026-12-22: Done-when boxes met: can be won, abandoned and lost; generates in the 5 regular regions at the 3 lengths (12 seeds each, 180 maps, objective always reachable and met); tests; docs 01 §5 and 07.) · Depends: P9-02b
+  - Built:
+    - `data/missions.json` (types, lengths, offers, each region's room names), `scripts/domain/missions.gd` (pure rules), `scripts/state/mission_state.gd` (new GameState layer, now 6), `check_missions` in the validator.
+    - Hub: "Encargo:" button and board (`scripts/hacienda/mission_board.gd`): 3 offers a week with objective, rooms, pay, XP, Reliquias, extra item and provisions, plus one boss hunt per open region.
+    - Expedition: tracker under the Luz bar, mission rooms ("E" on the map) with 2–4 choices, "Encargo cumplido" (go home and get paid, or keep exploring), a mission section on the victory screen (`mission_flow.gd`, `mission_tracker.gd`).
+    - First type, *Reconocer el terreno*: map 85 / 80 / 75% of the rooms; miradores count rooms from afar for Luz or risk.
+    - Two hints, a Glosario entry (`encargos`), provision kits scaled by length.
+- **P9-10b · M · Purge the altar and recover relics.** *Limpiar el altar* (altars that need a consumable or a fight) and *Recoger las reliquias* (objects in several rooms that take up alforja space). Status: `done` (Claude Code, `betomm/kind-shannon-q7eqk0`, 2026-12-22: Done-when boxes met: can be won, abandoned and lost; generates in the 5 regular regions at the 3 lengths (12 seeds each, 180 maps, objective always reachable and met); tests; docs 01 §5 and 07.) · Depends: P9-10a
+  - Built:
+    - *Limpiar los altares* (1 / 2 / 3): marked on the map from the start; each one standing takes 3 / 2 / 1 more Luz per move. Holy water, an elite fight, or praying backwards (stress, risk of a curse).
+    - *Los santos robados* (3 / 4 / 6): each saint takes 2 alforja spaces, shown in the grid; "Hacer campo" to leave things behind; carrying them draws ambushes in cleared rooms; the fast way may chip one (−10% pay).
+- **P9-10c · S · Hunt an elite.** *Espanto suelto*: a named elite somewhere in the region, with clues to its room. Uses the roaming mini-bosses' placement (`_place_roaming`). Status: `done` (Claude Code, `betomm/kind-shannon-q7eqk0`, 2026-12-22: Done-when boxes met: can be won, abandoned and lost; generates in the 5 regular regions at the 3 lengths (12 seeds each, 180 maps, objective always reachable and met); tests; docs 01 §5 and 07.) · Depends: P9-10a
+  - Built:
+    - *Espanto suelto*: ten named elites, two per region, at 120% of an elite's PV. It walks the map unseen; trails tell the direction and the distance, and enough of them mark it on the map.
+    - Read a trail (Luz), leave bait (2 gallo pinto) or shout (it attacks at once). What the party knows decides who strikes first.
+    - After 5 rounds it runs far away, keeps its wounds and stays marked.
+- **P9-10d · M · Escort a survivor.** *Sacar a un vecino*: found in a far room, brought back to the entrance; has PV, can be hit in fights and doesn't fight. Failing costs stress. Status: `done` (Claude Code, `betomm/kind-shannon-q7eqk0`, 2026-12-22: Done-when boxes met: can be won, abandoned and lost; generates in the 5 regular regions at the 3 lengths (12 seeds each, 180 maps, objective always reachable and met); tests; docs 01 §5 and 07. Failing costs stress (15 if they die, 10 if left behind).) · Depends: P9-10a
+  - Built:
+    - *Sacar a un vecino*: ten named neighbours, two per region, held in a far room. Fight the guards, sneak, or sign a voucher (−35% pay).
+    - On the way back they walk or a hero carries them (half the damage; that hero is slower). 22% of single-target attacks go to them unless a hero is on Guard. Guards give chase in cleared rooms.
+    - PV bar on the tracker; bandages, a night at the fogata, +15% pay for arriving with 75% of their PV. If they die, the mission is lost and the party is told.
+- **P9-10e · M · Balance and the bot.** `tools/playtest_campaign.gd` picks and plays every type; rewards per length (doc 04 §2.1); a 10-seed soak. Status: `in-progress (Claude Code, betomm/kind-shannon-q7eqk0, 2026-12-22)` · Depends: P9-10b, P9-10c, P9-10d
+- Done when (a–d): [x] the type can be won, abandoned and lost; [x] it generates in all 5 regular regions (test over many seeds: the objective is always reachable); [x] tests; [x] docs 01 §5 and 07 updated
 - Done when (e): [ ] each type and length is in its tier band; [ ] economy slope in band; [ ] report in `docs/playtests/`
 
 ### P9-11 · L→ split · Hero voices and bonds
 - Status: split into P9-11a–c · Spec: `08` (read first), `03`, `01` §3
 - Heroes never speak. Written lines only, no recorded voice (P4-04c).
-- **P9-11a · M · Line engine.** `data/barks.json` ({trigger, class, sex, affliction, text}), a speech bubble over the fighter or on the party card, a cooldown and priority so it never spams, a setting to turn it off, readable with "Reducir movimiento". Triggers: crit given or taken, Al Borde, a companion's death, Quebranto or Virtud, low Luz, hunger, camp, victory, retreat. Shared lines for everyone. Status: `in-progress (Claude Code, betomm/kind-shannon-q7eqk0, 2026-12-21)` · Depends: —
-- **P9-11b · M · Lines for the 16 classes**, at least 12 each, in each class's voice, correct for both sexes, plus lines per Quebranto. Status: `in-progress (Claude Code, betomm/kind-shannon-q7eqk0, 2026-12-21)` · Depends: P9-11a
-- **P9-11c · M · Bonds.** *Compadres* and *Pleitos* between pairs, formed at camp and after shared fights, with small effects in combat and on stress; shown on the hero sheet; eased at the Cantina or Iglesia. Saved per pair by hero uid. Status: `in-progress (Claude Code, betomm/kind-shannon-q7eqk0, 2026-12-21)` · Depends: P9-11a
+- **P9-11a · M · Line engine.** `data/barks.json` ({trigger, class, sex, affliction, text}), a speech bubble over the fighter or on the party card, a cooldown and priority so it never spams, a setting to turn it off, readable with "Reducir movimiento". Triggers: crit given or taken, Al Borde, a companion's death, Quebranto or Virtud, low Luz, hunger, camp, victory, retreat. Shared lines for everyone. Status: `done` (Claude Code, `betomm/kind-shannon-q7eqk0`, 2026-12-22: Met: the validator checks triggers, classes and both sexes; no line repeats back to back (test_barks). The "owner reads the lines" box is tracked on P9-11b.) · Depends: —
+  - Built:
+    - Heroes comment in a speech bubble over their head and in the log: 13 situations (crits, Al Borde, a death, Quebranto / Virtud, camp, hunger, bonds…), text only.
+    - `scripts/domain/barks.gd` picks the line (own RNG, 5 s cooldown, priorities, last 40 lines not repeated); `scripts/ui/bark_layer.gd` draws it.
+    - Shared lines, including lines per Quebranto and Virtud, in `data/barks.json`.
+    - Setting "Frases de los héroes" in Ajustes.
+- **P9-11b · M · Lines for the 16 classes**, at least 12 each, in each class's voice, correct for both sexes, plus lines per Quebranto. Status: `review` (Claude Code, `betomm/kind-shannon-q7eqk0`, 2026-12-22: the owner has to read the lines. Met: at least 12 lines per class (15 each), checked per class and sex by the validator. Not met: "owner reads the lines".) · Depends: P9-11a
+  - Built:
+    - 240 class lines, 15 for each of the 16 classes, each class with its own way of talking (voseo or ustedeo, trade, humour). Longest: 57 characters.
+    - "Voices" table in docs/03 describing each class's voice.
+- **P9-11c · M · Bonds.** *Compadres* and *Pleitos* between pairs, formed at camp and after shared fights, with small effects in combat and on stress; shown on the hero sheet; eased at the Cantina or Iglesia. Saved per pair by hero uid. Status: `done` (Claude Code, `betomm/kind-shannon-q7eqk0`, 2026-12-22: Met: bond effects stay inside the difficulty bands (sim, Campeón, pooled over 900 chains per cell; see the limits below).) · Depends: P9-11a
+  - Built:
+    - Two heroes may become compadres / comadres or start a pleito after a won fight (8%) or a quiet night at the fogata (25%); at most 2 bonds per hero.
+    - In a fight, while both stand: compadres +1 accuracy, +1 dodge, -5% stress; pleito -1 accuracy, +5% stress; each kind counts once. A compadre's death costs 12 stress.
+    - Camp nights, camp care, the Iglesia and the Cantina change bonds. Shown on the hero sheet, hero card, expedition info, result cards and week report; Glosario entry, hint and bond lines.
 - Done when: [ ] the validator checks triggers, classes and both sexes; [ ] no line repeats back to back; [ ] bond effects stay inside the difficulty bands (sim); [ ] owner reads the lines
 
 ### P9-12 · L→ split · After the ending
 - Status: split into P9-12a–b · Spec: `05` §3.3, `04` §8
 - Winning closes the Portón and opens nothing new.
-- **P9-12a · M · New game+.** *Otra vuelta*: a new campaign from the ending or title screen with *Maldiciones* chosen one by one (stronger enemies, dearer shops, less Luz, fewer beds…), each adding to a level that is recorded with the ending. Default: only records carry over, not heroes or colones. Status: `todo` · Depends: P9-80
-- **P9-12b · M · Endless descent.** *El Pozo sin Fondo*: opens after the ending; floors get harder, there is a camp every few floors, the party can leave with its loot between floors, and the best depth is recorded. Enemies from every region. Status: `todo` · Depends: P9-10a
+- **P9-12a · M · New game+.** *Otra vuelta*: a new campaign from the ending or title screen with *Maldiciones* chosen one by one (stronger enemies, dearer shops, less Luz, fewer beds…), each adding to a level that is recorded with the ending. Default: only records carry over, not heroes or colones. Status: `in-progress (Claude Code, betomm/kind-shannon-q7eqk0, 2026-12-22)` · Depends: P9-80
+- **P9-12b · M · Endless descent.** *El Pozo sin Fondo*: opens after the ending; floors get harder, there is a camp every few floors, the party can leave with its loot between floors, and the best depth is recorded. Enemies from every region. Status: `in-progress (Claude Code, betomm/kind-shannon-q7eqk0, 2026-12-22)` · Depends: P9-10a
 - Done when: [ ] each is reachable from a won campaign (including older won saves); [ ] tests; [ ] a sim shows how far typical parties get
 
 ### P9-13 · M · Resume an expedition
-- Status: `todo` · Depends: P9-02a, P9-02b · Spec: `01` §4, `10`
+- Status: `in-progress (Claude Code, betomm/kind-shannon-q7eqk0, 2026-12-22)` · Depends: P9-02a, P9-02b · Spec: `01` §4, `10`
 - `apply_save_data` always abandons the mission ("Never resume mid-expedition in this slice"), so closing the game mid-run loses it.
 - Save on entering a room and when its result is settled. Default for fights: loading starts that fight again from its first round with the same seed, so quitting is no way out of a bad roll. Event results are saved before they are shown, for the same reason.
 - Done when: [ ] quitting in any room, at camp or in a fight comes back to the same place; [ ] party, map, alforja, Luz, hunger, buffs and ledger match; [ ] reloading can't change a result already rolled; [ ] the crash card (P8-02) mentions the saved expedition; [ ] save bump, migration, tests
@@ -1447,17 +1495,29 @@ Every P9 task follows AGENTS §2 and §4, and also:
 ### Visuals
 
 ### P9-70 · M · Combat effects
-- Status: `in-progress (Claude Code, betomm/kind-shannon-q7eqk0, 2026-12-21)` · Depends: — · Spec: `10`, `13`
+- Status: `review` (Claude Code, `betomm/kind-shannon-q7eqk0`, 2026-12-22: met: every element and skill kind has an effect; softer (one still glow) with "Reducir movimiento"; no nodes in `instant` sims; frame budget holds. Needs a human look in motion on a real GPU.) · Depends: — · Spec: `10`, `13`
+- Built:
+  - `data/combat_fx.json`: effects by element, skill kind, weapon hit (skill / class / family), status, tick and moment. `scripts/combat/combat_fx.gd` draws them; `scripts/ui/fx_textures.gd` paints the textures in code (no art files); `scripts/ui/fx_particles.gd` builds particles (shared with the weather).
+  - One-line `_fx(...)` hooks in `combat_controller.gd`; `_build_effects()` in `expedition_screen.gd`.
+  - `tools/validate_fx.py` (called by validate_data.py), `tests/test_combat_fx.gd`, `tools/screens/fx_screenshot.gd`, doc 10 "Combat effects".
 - Attacks are pose swaps and tweens. Add particles for each element, for hits, crits, healing and statuses, chosen from data by skill type and element.
 - Done when: [ ] every element and skill kind has one; [ ] off or softer with "Reducir movimiento"; [ ] skipped in `instant` sims; [ ] frame budget holds
 
 ### P9-71 · S · Camera on the big moments
-- Status: `in-progress (Claude Code, betomm/kind-shannon-q7eqk0, 2026-12-21)` · Depends: P9-70 · Spec: `10`
+- Status: `review` (Claude Code, `betomm/kind-shannon-q7eqk0`, 2026-12-22: met: zoom and pause on a crit, a hero falling to Al Borde and a phase change; click targets right during and after (tested); nothing leaves the stage at text size "Muy grande" (1.3, screenshots and test). Needs a human feel check of the pauses.) · Depends: P9-70 · Spec: `10`
+- Built:
+  - `scripts/combat/combat_camera.gd`: scenery and weather zoom toward the fighter, the fighter steps closer, the rest dims, the fight holds 0.27–0.66 s (divided by the combat speed), then eases back.
+  - Numbers in `data/combat_fx.json` `camera`; the controller awaits `_moment(id, unit)`.
+  - `tests/test_combat_camera.gd`, `tools/screens/camera_screenshot.gd`, doc 10 bullet.
 - A short zoom and pause on crits, Al Borde and boss phase changes, following the combat speed setting. Off with "Reducir movimiento".
 - Done when: [ ] all three moments; [ ] click targets stay right during and after the zoom; [ ] nothing leaves the screen at text size "Muy grande"
 
 ### P9-72 · M · Weather and candlelight
-- Status: `in-progress (Claude Code, betomm/kind-shannon-q7eqk0, 2026-12-21)` · Depends: — · Spec: `01` §4.5, `10`
+- Status: `review` (Claude Code, `betomm/kind-shannon-q7eqk0`, 2026-12-22: met: each Luz tier and each region looks different; text on the scenery is 5.8:1 or better at worst in every region at every tier (the darkest included); "Reducir movimiento" stops flicker, mist and particles (light and colours stay); frame budget holds. Needs a human look in motion on a real GPU.) · Depends: — · Spec: `01` §4.5, `10`
+- Built:
+  - `data/atmosphere.json` (5 Luz tiers, 6 regions, town seasons), `scripts/ui/atmosphere.gd` (one backdrop shader: candle, region colour, mist, ground light, brightness cap behind texts; fighters darken away from the candle), `scripts/ui/weather_layer.gd`.
+  - `scripts/hacienda/town_weather.gd`: rain, ripples, mist and a cold tint while the Temporada de lluvias is active.
+  - `check_atmosphere` in `tools/validate_fx.py`, `tests/test_atmosphere.gd`, `tools/screens/atmosphere_screenshot.gd`, docs 01 §4.5 and 10.
 - Visual only (no ambient sound). Candlelight that flickers and closes in as Luz drops, rain, mist, ash and sparks by region, and rain in town during *Temporada de lluvias*.
 - Done when: [ ] each Luz tier and each region looks different; [ ] text contrast still passes in the darkest tier; [ ] off with "Reducir movimiento"; [ ] frame budget holds
 

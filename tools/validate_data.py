@@ -16,6 +16,7 @@ Checks that JSON parses and that cross-references resolve:
   - docs/press/**/*.png have one too, with kind game_screenshot | derived (error; P8-04)
   - data/items.json: valid usable/target values, starter inventory refs
   - data/modifiers.json (P8-06 live-ops seasons) and data/item_sets.json (trinket sets)
+  - data/combat_fx.json, data/atmosphere.json: effects, weather and candlelight (tools/validate_fx.py)
   - UI text in scripts/ goes through tr()/I18n.t() and locale/messages.pot is current (P7-05a)
   - locale/<lang>.po translations keep placeholders, tags, line breaks and plurals (P9-90a)
   - tools/art_manifest.json ids are unique, write under assets/, and have been generated (warning)
@@ -1334,9 +1335,12 @@ def main() -> int:
     check_telegraphs(errors, enemies, merged_skills)
     check_combos(errors)
     check_arenas(errors)
+    check_barks(errors, set(classes_of_heroes()))
     check_modifiers(errors)
     check_item_sets(errors, items_raw, statuses_raw)
+    check_missions(errors, items, set(enemies), check_outcome)
     check_i18n(errors, warnings)
+    check_fx(errors)
     fams = (load(DATA / "enemies.json") or {}).get("families", {})
     if set(fams) != ENEMY_FAMILIES or not all(isinstance(v, str) and v for v in fams.values()):
         errors.append(f"enemies.json: families must name exactly {sorted(ENEMY_FAMILIES)} in Spanish")
@@ -1351,6 +1355,171 @@ def main() -> int:
         f"{len(errors)} error(s), {len(warnings)} warning(s)"
     )
     return 1 if errors else 0
+
+
+# --- P9-10: data/missions.json (scripts/domain/missions.gd, scripts/state/mission_state.gd) ---
+MISSION_EFFECTS = {"survey", "clue", "lure", "call", "rescue"}
+MISSION_OPTION_KEYS = {"id", "label", "text", "item", "qty", "light", "effect", "outcome", "risk", "fight", "advance",
+                       "pay_pct", "tally", "stay"}
+MISSION_RISK_KEYS = {"pct", "text", "outcome", "effect", "pay_pct", "advance", "fight"}
+
+
+def check_missions(errors: list, items: dict, enemies: set, check_outcome) -> None:
+    d = load(DATA / "missions.json")
+    if not isinstance(d, dict):
+        errors.append("missions.json: missing or invalid")
+        return
+
+    def whole(v, low=0) -> bool:
+        return isinstance(v, int) and not isinstance(v, bool) and v >= low
+
+    if not whole(d.get("offers", {}).get("per_week"), 1):
+        errors.append("missions.json: offers.per_week must be a whole number >= 1")
+    lengths = [l.get("id") for l in d.get("lengths", [])]
+    if len(set(lengths)) != len(lengths) or not lengths:
+        errors.append("missions.json: lengths need unique ids")
+    if not any(l.get("min_week") == 1 for l in d.get("lengths", [])):
+        errors.append("missions.json: one length must be on offer from week 1")
+    for l in d.get("lengths", []):
+        where = f"missions.json: length '{l.get('id')}'"
+        r = l.get("rooms")
+        if not (isinstance(r, list) and len(r) == 2 and whole(r[0], 8) and whole(r[1], r[0]) and r[1] <= 40):
+            errors.append(f"{where}: rooms must be [min, max] from 8 to 40")
+        for k in ("camps", "firewood", "elites", "min_combat", "extra_links", "reliquias", "item_pct"):
+            if not whole(l.get(k)):
+                errors.append(f"{where}: {k} must be a whole number >= 0")
+        for k in ("min_far", "weight", "min_week"):
+            if not whole(l.get(k), 1):
+                errors.append(f"{where}: {k} must be a whole number >= 1")
+        for k in ("xp_mult", "reward_mult", "provisions_mult"):
+            if not isinstance(l.get(k), (int, float)) or l[k] <= 0:
+                errors.append(f"{where}: {k} must be > 0")
+        if not l.get("name"):
+            errors.append(f"{where}: needs a name")
+
+    def per_length(where: str, v, low=1) -> None:
+        if not isinstance(v, dict) or set(v) != set(lengths) or not all(whole(x, low) for x in v.values()):
+            errors.append(f"{where}: needs a whole number >= {low} for each length {lengths}")
+
+    def fight(where: str, f) -> None:
+        if not isinstance(f, dict) or f.get("pool") not in ("enemy_pool", "elite_pool") or set(f) - {"pool", "count", "extra", "surprise", "text"}:
+            errors.append(f"{where}: fight needs pool enemy_pool / elite_pool (and only count, extra, surprise, text)")
+        elif not 1 <= f.get("count", 1) + f.get("extra", 0) <= 4 or f.get("surprise", "") not in ("", "party", "enemies"):
+            errors.append(f"{where}: fight takes 1-4 enemies and surprise party / enemies")
+
+    def effect(where: str, fx) -> None:
+        if not isinstance(fx, dict) or not fx or set(fx) - MISSION_EFFECTS:
+            errors.append(f"{where}: effect must be one of {sorted(MISSION_EFFECTS)}")
+
+    regions = {r["id"]: r for r in (load(DATA / "regions.json") or {}).get("regions", [])}
+    regular = [rid for rid, r in regions.items() if not r.get("final")]
+    flavor = d.get("regions", {})
+    if set(flavor) != set(regular):
+        errors.append(f"missions.json: regions must name exactly the regular regions {sorted(regular)}")
+    ids = [t.get("id") for t in d.get("types", [])]
+    if len(set(ids)) != len(ids) or "jefe" not in ids:
+        errors.append("missions.json: types need unique ids and the boss hunt 'jefe'")
+    if len(ids) - 1 < 1:
+        errors.append("missions.json: needs a type besides the boss hunt")
+    for t in d.get("types", []):
+        where = f"missions.json: type '{t.get('id')}'"
+        for k in ("name", "text", "objective", "tracker", "done_text"):
+            if not t.get(k):
+                errors.append(f"{where}: needs {k}")
+        for iid in t.get("provisions", {}):
+            if iid not in items:
+                errors.append(f"{where}: provisions name unknown item '{iid}'")
+        if t.get("id") == "jefe":
+            continue
+        if ("goal" in t) == ("goal_pct" in t):
+            errors.append(f"{where}: needs either goal or goal_pct")
+        per_length(f"{where} goal", t.get("goal", t.get("goal_pct")))
+        if "goal_pct" in t and not all(whole(v, 1) and v <= 90 for v in t["goal_pct"].values()):
+            errors.append(f"{where}: goal_pct may ask for at most 90% of the rooms")
+        if "light_tax" in t:
+            per_length(f"{where} light_tax", t["light_tax"])
+        if "carry_slots" in t and not (whole(t["carry_slots"], 1) and t["carry_slots"] * max(t["goal"].values()) <= 12):
+            errors.append(f"{where}: carry_slots must be >= 1 and leave half of the alforja free")
+        fk = t.get("flavor")
+        if fk:
+            for rid in regular:
+                rows = flavor.get(rid, {}).get(fk, [])
+                if not rows or not all(r.get("name") and r.get("text") for r in rows):
+                    errors.append(f"{where}: region '{rid}' needs '{fk}' rows with name and text")
+                if fk == "presa" and not all(r.get("enemy_id") in enemies for r in rows):
+                    errors.append(f"{where}: region '{rid}' hunts an unknown enemy")
+        if any("%s" in t.get(k, "") for k in ("objective", "tracker")) and not fk:
+            errors.append(f"{where}: %s in a text needs a flavor")
+        pr = t.get("prey")
+        if pr is not None:
+            per_length(f"{where} prey clues", pr.get("clues"))
+            per_length(f"{where} prey escort", pr.get("escort"), 0)
+            for k in ("hp_pct", "move_every", "flee_after", "hurt_max_pct"):
+                if not whole(pr.get(k), 1):
+                    errors.append(f"{where}: prey {k} must be a whole number >= 1")
+            trails = next((s["count"] for s in t.get("spots", []) if s.get("kind") == "rastro"), {})
+            if any(trails.get(l, 0) < pr["clues"].get(l, 0) for l in lengths):
+                errors.append(f"{where}: needs at least as many rastro rooms as clues")
+        gu = t.get("guest")
+        if gu is not None:
+            for k in ("hp", "hit_pct", "carried_dmg_pct", "camp_heal_pct", "heal_pct", "death_stress", "leave_stress", "whole_min_pct", "whole_bonus_pct"):
+                if not whole(gu.get(k), 1) or (k.endswith("_pct") and gu[k] > 100):
+                    errors.append(f"{where}: guest {k} must be a whole number >= 1 (and a % at most 100)")
+            if gu.get("heal_item") not in items or not gu.get("carry_mods") or not t.get("tracker_back"):
+                errors.append(f"{where}: guest needs a heal_item, carry_mods and the type a tracker_back")
+        ch = t.get("chase")
+        if ch is not None:
+            per_length(f"{where} chase max", ch.get("max"))
+            if not any(whole(ch.get(k), 1) for k in ("per_carried", "per_move")) or not ch.get("text") \
+                    or not (isinstance(ch.get("count"), list) and len(ch["count"]) == 2 and 1 <= ch["count"][0] <= ch["count"][1] <= 4):
+                errors.append(f"{where}: chase needs per_carried or per_move, max, count [min, max] and text")
+        kinds = {s.get("kind") for s in t.get("spots", [])}
+        if kinds != set(t.get("rooms", {})):
+            errors.append(f"{where}: every spot kind needs its rooms entry and the other way round")
+        for s in t.get("spots", []):
+            if s.get("count") != "goal":
+                per_length(f"{where} spot '{s.get('kind')}' count", s.get("count"))
+            if not 0 <= s.get("min_share", 0) <= 1:
+                errors.append(f"{where}: min_share must be 0-1")
+            for rid in regular:
+                labels = flavor.get(rid, {}).get("labels", {}).get(s.get("kind"), [])
+                if not labels or not all(isinstance(x, str) and x for x in labels):
+                    errors.append(f"{where}: region '{rid}' needs labels for '{s.get('kind')}'")
+        for kind, room in t.get("rooms", {}).items():
+            rw = f"{where} room '{kind}'"
+            if not room.get("name") or not room.get("text"):
+                errors.append(f"{rw}: needs name and text")
+            opts = room.get("options", [])
+            if len(opts) < 2 or len({o.get("id") for o in opts}) != len(opts):
+                errors.append(f"{rw}: needs at least 2 options with unique ids")
+            if not any(not o.get("item") and not o.get("light") for o in opts):
+                errors.append(f"{rw}: needs an option that costs no item and no Luz (nobody may get stuck)")
+            for o in opts:
+                ow = f"{rw} option '{o.get('id')}'"
+                if set(o) - MISSION_OPTION_KEYS:
+                    errors.append(f"{ow}: unknown keys {sorted(set(o) - MISSION_OPTION_KEYS)}")
+                if not o.get("label") or not o.get("text"):
+                    errors.append(f"{ow}: needs label and text")
+                if o.get("item") and o["item"] not in items:
+                    errors.append(f"{ow}: unknown item '{o['item']}'")
+                if o.get("tally") and o["tally"].count("%d") != 1:
+                    errors.append(f"{ow}: tally needs one %d")
+                if "effect" in o:
+                    effect(ow, o["effect"])
+                if "outcome" in o:
+                    check_outcome(ow, o["outcome"])
+                if "fight" in o:
+                    fight(ow, o["fight"])
+                r = o.get("risk")
+                if r is not None:
+                    if set(r) - MISSION_RISK_KEYS or not whole(r.get("pct"), 1) or r["pct"] > 95 or not r.get("text"):
+                        errors.append(f"{ow}: risk needs pct 1-95 and text, and only {sorted(MISSION_RISK_KEYS)}")
+                    if "effect" in r:
+                        effect(ow + " risk", r["effect"])
+                    if "outcome" in r:
+                        check_outcome(ow + " risk", r["outcome"])
+                    if "fight" in r:
+                        fight(ow + " risk", r["fight"])
 
 
 # --- P1-06: data/balance.json ------------------------------------------------------------
@@ -1401,6 +1570,12 @@ BALANCE_KEYS = {
     "taller.max_rank": "pos", "taller.top_rank_fragmentos": "int>=0", "taller.weapon_damage_per_rank": "int>=0",
     "taller.weapon_accuracy_per_rank": "int>=0", "taller.armor_prot_per_rank": "int>=0", "taller.armor_hp_per_rank": "int>=0",
     "scouting.max_pct": "pos",
+    "bonds.fight_chance": "chance", "bonds.camp_chance": "chance", "bonds.max_per_hero": "pos",
+    "bonds.pleito_chance": "chance", "bonds.pleito_chance_tense": "chance", "bonds.tense_stress": "pos",
+    "bonds.compadres_accuracy": "int>=0", "bonds.compadres_dodge": "int>=0", "bonds.compadres_stress_pct": "int",
+    "bonds.pleito_accuracy": "int", "bonds.pleito_dodge": "int", "bonds.pleito_stress_pct": "int>=0",
+    "bonds.grief_stress": "int>=0", "bonds.camp_relief": "int>=0", "bonds.camp_sting": "int>=0",
+    "bonds.care_ease_chance": "chance", "bonds.ease_one_chance": "chance", "bonds.cantina_chance": "chance",
 }
 
 # P1-17: every Luz tier needs these keys (numbers are percent points / stress; may be negative).
@@ -1462,6 +1637,12 @@ def check_balance(errors: list) -> None:
     if not isinstance(rc, list) or len(rc) != int(get("taller.max_rank") or 0) + 1 \
             or any(not isinstance(c, int) or c < 0 for c in rc) or rc[2:] != sorted(rc[2:]):
         errors.append("balance.json: taller.rank_costs needs max_rank + 1 whole numbers >= 0, rising from rank 2 (P3-05d)")
+    # P9-11c: a bond helps (compadres) or hurts (pleito), a little: at most 2 points, 10% stress (doc 10 has the sim).
+    for k, sign in (("compadres", 1), ("pleito", -1)):
+        for stat, most in (("accuracy", 2), ("dodge", 2), ("stress_pct", 10)):
+            v = (get(f"bonds.{k}_{stat}") or 0) * sign * (-1 if stat == "stress_pct" else 1)
+            if not 0 <= v <= most:
+                errors.append(f"balance.json: bonds.{k}_{stat} must {'help' if sign > 0 else 'hurt'} by at most {most}")
     tpm = get("hub.tier_price_mult")
     if not isinstance(tpm, list) or len(tpm) != 3 or tpm != sorted(tpm) or any(not isinstance(x, (int, float)) or x < 1 for x in tpm):
         errors.append("balance.json: hub.tier_price_mult must be 3 rising multipliers >= 1 (one per resolve tier)")
@@ -1690,6 +1871,111 @@ def check_glossary(errors: list) -> set:
 HINT_KEYS = {"id", "trigger", "title", "text", "glossary"}
 HINT_MIN = 15
 HINT_FIRE = re.compile(r'(?:HintCardScript\.(?:fire|inline)\([^,()]+,\s*|_hint\()"([a-z_]+)"\s*[,)]')
+
+
+# P9-11: what the heroes say (data/barks.json, scripts/domain/barks.gd): known triggers that
+# the game fires, known classes / Quebrantos / Virtudes, both sexes for a line that has one,
+# short enough for the bubble, and pools big enough that no line repeats back to back.
+BARK_KEYS = {"id", "trigger", "class", "sex", "affliction", "virtud", "bond", "text"}
+BARK_TRIGGER_KEYS = {"priority", "chance", "who", "mood", "where"}
+BARK_SETTINGS = {"cooldown_s", "gather_s", "urgent_priority", "recent", "class_weight", "mood_chance",
+                 "read_base_s", "read_per_char_s", "read_floor_base_s", "read_floor_per_char_s"}
+BARK_MAX = 60  # characters: one line across the heroes' half at the largest text size
+BARK_CLASS_MIN = 12  # lines of its own per class, for a man and for a woman (P9-11b)
+BARK_NAMED = {"ally_dead", "bond_compadres", "bond_pleito"}  # triggers whose lines may use {name}
+BARK_BY = {"quebranto": "affliction", "quebrado": "affliction"}  # lines only for one of these
+# "estoy cansado / cansada": a line for both sexes can't give the speaker's away.
+BARK_GENDERED = re.compile(r"\b(?:estoy|ando|qued[oé]|soy|sigo|me siento|voy)\s+(?:muy |tan |medio |bien |ya )?"
+                           r"\w+(?:ad|id|os|ert|unt|nt|iv|ol|uert)[oa]\b", re.I)
+
+
+def classes_of_heroes() -> list:
+    raw = load(DATA / "heroes.json") or {}
+    return [h.get("id") for h in (raw.get("heroes", []) if isinstance(raw, dict) else raw)]
+
+
+def check_barks(errors: list, classes: set) -> None:
+    bd = load(DATA / "barks.json")
+    if not isinstance(bd, dict):
+        errors.append("barks.json: missing or invalid")
+        return
+    st = bd.get("settings")
+    if not isinstance(st, dict) or set(st) != BARK_SETTINGS or any(not isinstance(v, (int, float)) or v < 0 for v in st.values()):
+        errors.append(f"barks.json: settings must be numbers >= 0 for exactly {sorted(BARK_SETTINGS)}")
+    trig = bd.get("triggers") if isinstance(bd.get("triggers"), dict) else {}
+    lines = bd.get("lines") if isinstance(bd.get("lines"), list) else []
+    if not trig or not lines:
+        errors.append("barks.json: needs triggers {id: …} and lines [...]")
+        return
+    for tid, t in trig.items():
+        if not isinstance(t, dict) or set(t) != BARK_TRIGGER_KEYS or not isinstance(t["priority"], int) \
+                or not 0 < t["chance"] <= 1 or t["who"] not in ("self", "other", "any") or not isinstance(t["mood"], bool):
+            errors.append(f"barks.json: trigger '{tid}' needs priority (int), chance (0-1], who (self|other|any), mood (bool) and where")
+    src = (ROOT / "scripts" / "domain" / "stress_system.gd").read_text(encoding="utf-8")
+    known = {}
+    for key, const in (("affliction", "AFFLICTIONS"), ("virtud", "VIRTUDES")):
+        m = re.search(rf"const {const} := (\[[^\]]*\])", src)
+        known[key] = set(json.loads(m.group(1))) if m else set()
+    known["class"], known["sex"], known["bond"] = classes, {"m", "f"}, {"compadres", "pleito"}
+    ids, texts, ok = set(), {}, []
+    for l in lines:
+        if not isinstance(l, dict) or not l.get("id") or not isinstance(l.get("text"), str) or not l["text"].strip():
+            errors.append(f"barks.json: every line needs an id and a text: {l!r}"[:160])
+            continue
+        lid, text = l["id"], l["text"]
+        if lid in ids:
+            errors.append(f"barks.json: duplicate id '{lid}'")
+        ids.add(lid)
+        if text in texts:
+            errors.append(f"barks.json: '{lid}' says the same as '{texts[text]}'")
+        texts[text] = lid
+        if set(l) - BARK_KEYS:
+            errors.append(f"barks.json: '{lid}' has unknown keys {sorted(set(l) - BARK_KEYS)}")
+        if l.get("trigger") not in trig:
+            errors.append(f"barks.json: '{lid}' trigger '{l.get('trigger')}' is not in triggers")
+            continue
+        for key, options in known.items():
+            if key in l and l[key] not in options:
+                errors.append(f"barks.json: '{lid}' has unknown {key} '{l[key]}'")
+        need = BARK_BY.get(l["trigger"])
+        if need and need not in l:
+            errors.append(f"barks.json: '{lid}' ({l['trigger']}) must say which {need}")
+        if len(text) > BARK_MAX:
+            errors.append(f"barks.json: '{lid}' has {len(text)} characters (max {BARK_MAX})")
+        rest = text.replace("{name}", "") if l["trigger"] in BARK_NAMED else text
+        if "{" in rest or "}" in rest:
+            errors.append(f"barks.json: '{lid}': only {{name}}, and only in {sorted(BARK_NAMED)}")
+        if "sex" not in l and BARK_GENDERED.search(text):
+            errors.append(f"barks.json: '{lid}' gives the speaker's sex away ('{BARK_GENDERED.search(text).group(0)}'): reword it or write an m and an f line")
+        ok.append(l)
+    # Every hero always has something else to say: at least 2 lines per trigger they can say
+    # (per Quebranto / Virtud too), the same number of lines for men and women.
+    def pool(tid, cls, sex, **mind):
+        return [l for l in ok if l["trigger"] == tid and l.get("class", cls) == cls and l.get("sex", sex) == sex
+                and all(l.get(k, mind.get(k)) == mind.get(k) for k in ("affliction", "virtud", "bond"))]
+    for tid in trig:
+        minds = [{BARK_BY[tid]: v} for v in sorted(known[BARK_BY[tid]])] if tid in BARK_BY else \
+            ([{"virtud": v} for v in sorted(known["virtud"])] if tid == "virtud" else [{}])
+        for mind in minds:
+            for cls in sorted(classes):
+                m, f = len(pool(tid, cls, "m", **mind)), len(pool(tid, cls, "f", **mind))
+                if min(m, f) < 2:
+                    errors.append(f"barks.json: '{cls}' has fewer than 2 lines for {tid} {mind or ''}: they would repeat")
+                if m != f:
+                    errors.append(f"barks.json: '{cls}' {tid}: {m} lines for men, {f} for women (write both)")
+    for cls in sorted(classes):
+        for sex in ("m", "f"):
+            own = [l for l in ok if l.get("class") == cls and l.get("sex", sex) == sex]
+            if len(own) < BARK_CLASS_MIN:
+                errors.append(f"barks.json: '{cls}' ({sex}) has {len(own)} lines of its own (needs {BARK_CLASS_MIN})")
+    # Every trigger is fired by the game, and the game fires only known triggers.
+    fired = {"quebrado"} if any(t.get("mood") for t in trig.values() if isinstance(t, dict)) else set()
+    for gd in (ROOT / "scripts").rglob("*.gd"):
+        fired |= set(re.findall(r'\b(?:_bark|_barks\.say|say)\("([a-z_]+)"', gd.read_text(encoding="utf-8")))
+    for t in sorted(set(trig) - fired):
+        errors.append(f"barks.json: nothing fires trigger '{t}' (_bark / say in scripts/)")
+    for t in sorted(fired - set(trig)):
+        errors.append(f"barks.json: scripts fire unknown trigger '{t}'")
 
 
 def check_hints(errors: list, glossary_ids: set) -> None:
@@ -2173,6 +2459,14 @@ def check_item_sets(errors: list, items_raw, statuses_raw) -> None:
             errors.append(f"items.json: '{iid}' has a set but is not an accessory (sets are trinkets)")
         if it.get("cursed") or "fragmentos" in it:
             errors.append(f"items.json: '{iid}' set pieces are ordinary Feria accessories (not cursed, not infernal)")
+
+
+def check_fx(errors: list) -> None:
+    """P9-70 / P9-72: the look-only data (combat effects, weather, candlelight)."""
+    sys.path.insert(0, str(ROOT / "tools"))
+    import validate_fx  # noqa: E402
+
+    validate_fx.check(errors, ROOT)
 
 
 def check_i18n(errors: list, warnings: list) -> None:

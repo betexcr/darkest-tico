@@ -75,6 +75,8 @@ func _run() -> void:
 	DirAccess.make_dir_recursive_absolute(_out)
 	_gs = root.get_node("GameState")
 	root.get_node("Settings").reset_to_defaults()
+	# P9-72: no rain, sparks or flicker, or no two runs would match.
+	root.get_node("Settings").set_value("reduced_motion", true)
 	# New names skip the ones in use, and the start-up party and candidates were drawn before
 	# the seed: clear them so every run draws the same heroes.
 	_gs.recruit_pool = []

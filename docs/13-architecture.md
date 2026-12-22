@@ -31,6 +31,7 @@ Units are plain dictionaries everywhere. A hero is one dictionary that lives in 
 | `scripts/state/state_core.gd` | Variables more than one layer uses (colones, roster, party, inventory, catalogs, town event, story flags) and the helpers everybody calls: `add_item`, `recompute_stats`, `_instantiate_hero`, `upgrade_effect`, `active_event`, `ledger_add`, `record_region_clear` |
 | `scripts/state/hacienda_state.gd` | The town between expeditions: shops and weekly stock, skill / gear / camp ranks, recruits, the party list, EBAIS and Clínica, Iglesia/Cantina bookings, building upgrades, `end_of_expedition_week`, drawing and applying town events |
 | `scripts/state/expedition_state.gd` | One expedition: the mission variables, `start_mission` … `complete_mission`, moving, Luz, hunger, curios and event outcomes, hazards, the roaming mini-boss, `build_combat_context_for_node`, rewards |
+| `scripts/state/mission_state.gd` | What the party is sent to do (P9-10, §3.9): the week's offers and the pick, the running `mission`, its rooms and choices, its pay. A mission type hooks in by overriding a function of the layer below |
 | `scripts/state/campaign_save.gd` | `SAVE_VERSION`, `to_save_dict`, `apply_save_data` and its migrations, `_sanitize_runtime_hero` |
 | `scripts/autoload/game_state.gd` | The autoload: boot and catalogs, hero creation and art, item cards, equipping, story and diary, hints, the dev menu |
 
@@ -79,8 +80,10 @@ Units are plain dictionaries everywhere. A hero is one dictionary that lives in 
 | `recruit_pool`, `next_uid` | Candidates at the terminal; next hero uid |
 | `selected_mission_region_path`, `selected_difficulty_id` | The last expedition choice in the hub |
 | `radiant_mode` | Modo Pura Vida |
+| `mission_offers`, `selected_mission_id` | The week's missions and the one picked ("" = the boss hunt of the selected region); a save without them gets new offers |
 | `active_event_id`, `event_seen`, `event_deck`, `events_done_once`, `event_flags` | Town events (doc 02 §12) |
 | `graveyard`, `stolen_items` | The fallen (for resurrection) and items a town event took |
+| `bonds` | `{"<uid>:<uid>": "compadres" \| "pleito"}`, lower uid first (P9-11c, doc 01 §3.5). Empty when missing; pairs with an unknown hero or kind are dropped on load |
 | `inventory` | `[{id, qty}]`, the shared alforja |
 | `week_colones` | `{in, out}`: colones gained and spent since the last week ended (telemetry) |
 
@@ -146,6 +149,7 @@ HaciendaHub ──start_mission_requested──▶ main.gd ──GameState.start
   - Curio and trap rooms get a `curio_id` / `trap_id` from the generator's `curios` / `traps` lists.
 - **Fights:**
   - A fight gets a squad from `enemy_pool` and `squad_size`. Elites (`elites`, `elite_pool`) and the boss (`boss_enemy_id` + `boss_escort`) have their own rewards.
+- **Missions (P9-10):** `no_boss` leaves the boss out (`objective_node` is ""), and `mission_spots` ([{kind, count, min_share, far, labels}]) places the mission's rooms before anything else: type `mission` + `mission_kind`. `Missions.generator()` writes both, with the length's `rooms`, `camps`, `elites`, `min_combat`, `extra_links`. A boss hunt uses the dice in the same order as before.
 - **Output:** the same shape as a hand-made region: `nodes` (with `pos: [x, y]`), `edges`, `start_node`, `objective_node`, `undirected: true`, `seed`.
 
 ### 3.3 Room loop (`scripts/expedition/expedition_screen.gd`)
@@ -215,6 +219,31 @@ CombatController.start(party, enemies, hero_units, enemy_units, elite, boss, amb
 2. `_back_to_hub` ends the week (`end_of_expedition_week`) and draws a town event.
 3. It saves, then opens the hub.
 
+### 3.9 Missions (P9-10)
+
+What the party is sent to do. Four pieces:
+
+| File | Holds |
+|---|---|
+| `data/missions.json` | Lengths, types, offers a week, and each region's names (`regions.<id>.labels.<kind>`: one per room) |
+| `scripts/domain/missions.gd` | Pure rules: rolling and cleaning offers, goal, pay, XP, provisions, the generator block, distances |
+| `scripts/state/mission_state.gd` | GameState's side: the offers, the running `mission`, its rooms, what each choice does, pay |
+| `scripts/expedition/mission_flow.gd` | The expedition screen's side (`screen._mission`): the event panel, fights started by a choice, "Encargo cumplido"; the tracker is `mission_tracker.gd`, the hub's board `scripts/hacienda/mission_board.gd` |
+
+**An offer** is `{id, type, length, region, pick, reward_item}`; `pick` chooses the region's row for types that have named things. `GameState.start_mission()` starts the picked offer or the selected region's boss hunt; `start_mission(path)` is always the boss hunt there; `start_offer(offer)` starts any offer, also one the week did not draw (class quests, the descent, tests).
+
+**The running mission** is `GameState.mission`, plain JSON data: `{id, type, length, region, pick, reward_item, reliquias, need, have, done, failed, stay, pay_pct, tally: {option: times}, seen: [room ids]}` plus the type's own keys. The rooms it uses are ordinary map nodes (`type: "mission"`, `mission_kind`), done when they are in `cleared_node_ids`; the hunted beast is in `mission_roaming`.
+
+**A type** (`types[]`): `id`, `name`, `text`, `objective` (`%d` = the goal), `tracker`, `done_text`; `goal` {length: steps} or `goal_pct` {length: % of the rooms}; `reward_mult`; `provisions` {item: per step}; `spots` [{kind, count: {length: n} or "goal", min_share, far, shown (on the map from the start)}]; `rooms` {kind: {name, text, options}}.
+
+**An option:** `id`, `label`, `text`, `tally` ("Altares: %d", for the victory screen); its cost: `item` + `qty`, `light`; what it does: `outcome` (the curios' vocabulary), `effect` (`survey: N` = map the rooms within N steps), `pay_pct`, `advance` (one step of the goal), `stay` (the room is not used up); `fight` {pool: enemy_pool / elite_pool, count, extra, surprise, text} is fought first, and the option happens once it is won; `risk` {pct, text, outcome, effect, pay_pct, fight} replaces the good ending that often.
+
+**Type keys that bend the expedition** (each one an override or a hook in `mission_state.gd`): `light_tax` {length: Luz per open step on every move, `mission_params["light_tax"]`}; `carry_slots` (alforja spaces per step done: `inventory_slots()` shrinks by `mission_carry_slots()`, `mission["carried"]`); `chase` {per_carried, per_move, max {length: times}, count, text} (`mission_chase()` when the party walks into a cleared room: a fight like an ambush, no pay); `flavor` (which rows of `regions.<id>` name who it is about, chosen by the offer's `pick`: `mission_flavor()`; `%s` in the texts is that name); `prey` {clues, escort, hp_pct, move_every, flee_after, hurt_max_pct}: the hunted one takes the place of the roaming mini-boss (`_roaming_cfg`, `_place_roaming`, `build_roaming_context`, `finish_roaming` are overridden; state in `mission["prey"]` {enemy_id, escort, clues, need, hint, tracked, alert, lured, called, hurt} and `mission_roaming`). Effects `clue: N`, `lure`, `call` belong to it. `guest` (the neighbour, P9-10d; state in `mission["guest"]` {hp, hp_max, carrier: a hero's uid, 0 = walks, -1 = undecided}; effect `rescue: % of PV lost`): `combat_controller.gd` asks `guest_draws_attack()` on every single-target attack (no dice without a guest) and calls `hit_guest()`; the signal `guest_changed` redraws the tracker. A mission that can no longer be met sets `mission["failed"]`, and the screen says so once (`told`).
+
+**Flow:** `mission_choose(id)` pays and resolves (or builds the fight: `combat_context["mission_option"]`, then `mission_fight_won()`); `mission_update()` recounts and returns true the one time the goal is met; `mission_goal_rooms()` lists rooms worth walking to (tests, bots). `is_boss_hunt()` guards everything only a boss gives.
+
+**Adding a type:** a row in `types`, its labels in every region, and, if it bends the expedition, an override in `mission_state.gd`. The validator (`check_missions`) and `tests/test_missions.gd` pick it up by themselves.
+
 ## 4. Status effect engine
 
 **Rules:** `scripts/domain/status_effects.gd`. **Definitions:** `data/statuses.json`: name, letter, colour, `kind` (positive/negative), `stacks`, `resist` category, `irresistible`. The same file holds `state_mods` (Al Borde, Convaleciente), `mental_mods` (Quebranto/Virtud stat effects), `resist_categories` and caps.
@@ -259,6 +288,7 @@ Every file has a `_doc` string that explains its fields; the validator is the st
 | `items.json` | 83 items: consumables (`effects`, `target`, `usable`, `uses_per_node`), equipment (`slot`, `bonus`, `element`, `resist`, `immune`, `status_resist`, `on_hit`, `start_status`), `curio_keys`, `price`; `starter_inventory`; the element list | `GameState` |
 | `camp_skills.json` | Respite points, firewood, ambush chances, meals, 19 camp skills | `CampingSystem` |
 | `curios.json` | Curios: `text`, `blind` outcome, `key_item` + `key_outcome` | `GameState` |
+| `missions.json` | Mission types, lengths, offers a week and each region's names for their rooms (§3.9) | `Missions` |
 | `traps.json` | Disarm settings and traps (`difficulty`, `effects` in the outcome vocabulary) | `TrapRules` |
 | `progression.json` | Resolve levels and XP, Casa Comunal skill rank costs, region scaling, the 3 difficulties | `ResolveSystem` |
 | `town_events.json` | 58 weekly town events (`effects`, `requires`, week range, `once`) | `TownEvents` |
@@ -302,7 +332,7 @@ The second form adds texture and video memory, real draws and the `.pck` check.
 
 `--textures` also samples every picture drawn on each screen (every building page, the hero sheet, the info panels, the fight). It writes the texture audit: source pixels, file size, imported size and the largest size drawn. `--orphans` and `--state-sizes` are for hunting leaks.
 
-**Timings vary from machine to machine.** The cloud machine that set these numbers has 4 shared cores, and with xvfb it renders frames in software. So the `ms` budgets have about 3× headroom and are only a guard against big regressions. The machine-independent budgets are counts, bytes and growth.
+**Timings vary from machine to machine.** The cloud machine that set these numbers has 4 shared cores, and with xvfb it renders frames in software. So the `ms` budgets have about 3× headroom and are only a guard against big regressions. Windows has its own title limit (`load_ms_windows`, P8-10): from source the title took 2.4–4.0 s there (packed, the whole start is about 2.7 s). The machine-independent budgets are counts, bytes and growth.
 
 | Budget | Value | Measured 2026-12-19 |
 |---|---|---|

@@ -57,7 +57,9 @@ func _ready() -> void:
 	col.add_theme_constant_override("separation", 10)
 	margin.add_child(col)
 	col.add_child(_label(tr("¡Victoria!"), 32, GOLD, true))
-	col.add_child(_label("%s — %s" % [summary.get("region_name", ""), summary.get("difficulty_name", "")], 15, DIM, true))
+	var len_name: String = str(summary.get("mission", {}).get("length", ""))
+	col.add_child(_label("%s — %s%s" % [summary.get("region_name", ""), summary.get("difficulty_name", ""),
+		" — " + tr("misión %s") % len_name.to_lower() if len_name != "" else ""], 15, DIM, true))
 	# P7-04: the story lines and the page scroll when they don't fit the screen (a first boss
 	# that opens regions, with four level-ups, is taller than 720 px, and large text more so).
 	_panel = panel
@@ -145,8 +147,12 @@ func _build_rewards() -> void:
 	var led: Dictionary = summary.get("ledger", {})
 	var quest: int = int(led.get("objective_colones", 0))
 	var loot: int = int(led.get("loot_colones", 0))
+	_build_mission()
 	_body.add_child(_banner(tr("Recompensa del encargo")))
-	_body.add_child(_money_row(tr("Foco de corrupción purgado"), quest))
+	var m: Dictionary = summary.get("mission", {})
+	_body.add_child(_money_row(tr("Foco de corrupción purgado") if bool(m.get("clears", true)) else str(m.get("name", "")), quest))
+	if str(m.get("reward_item", "")) != "":
+		_body.add_child(_label(tr("Con la paga venía: %s.") % GameState.get_item(str(m["reward_item"])).get("name", ""), 15, GOLD, true))
 	_body.add_child(_banner(tr("Botín recogido")))
 	_body.add_child(_money_row(tr("Colones de peleas y curiosidades"), loot))
 	var treasure: int = int(led.get("treasure_colones", 0))
@@ -182,6 +188,27 @@ func _build_rewards() -> void:
 	_body.add_child(_label(" · ".join(parts), 14, Color(0.85, 0.82, 0.76), true))
 	var total := _label(tr("Total: %d ₡") % (quest + loot + treasure), 22, GOLD, true)
 	_body.add_child(total)
+
+
+## P9-10: what the party was sent to do, and how it did it. The boss hunt says it with the lines above.
+func _build_mission() -> void:
+	var m: Dictionary = summary.get("mission", {})
+	if m.is_empty() or bool(m.get("clears", true)):
+		return
+	_body.add_child(_banner(tr("El encargo: %s") % m.get("name", "")))
+	var done := _label(str(m.get("done_text", "")), 15, Color(0.88, 0.85, 0.8), true)
+	done.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	done.custom_minimum_size = Vector2(640, 0)
+	_body.add_child(done)
+	var how: PackedStringArray = PackedStringArray([tr("Cuartos recorridos: %d de %d") % [int(m.get("rooms", 0)), int(m.get("rooms_total", 0))]])
+	for l in m.get("lines", []):
+		how.append(str(l))
+	if int(m.get("pay_pct", 0)) != 0:
+		how.append(tr("La paga cambió %+d%%") % int(m["pay_pct"]))
+	var line := _label(" · ".join(how), 14, DIM, true)
+	line.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	line.custom_minimum_size = Vector2(640, 0)
+	_body.add_child(line)
 
 
 func _money_row(text: String, amount: int) -> Control:

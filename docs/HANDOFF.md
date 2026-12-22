@@ -17,6 +17,94 @@ Newest entry first. Every agent session ends by adding an entry here (rules: [..
 
 ---
 
+## 2026-12-22 (108) — P8-10 — the three tests that failed only on Windows
+- **Agent / branch:** Claude Code / `p8-10/windows-tests` (from `release/0.8.0-beta` 37473e7)
+- **Status after session:** P8-10 review; P8-11 added as `todo` (bundle a font with the game's symbols).
+- **Changed:** `tests/proc_runner.gd` (reads the child every 2 ms), `tests/test_sfx.gd`, `tests/test_ui.gd` (no timing), `tools/perf_probe.gd` (loads the system's symbol fonts before counting; `load_ms_windows`), `data/perf_budget.json`, docs 10 and 13. No game script changed. Causes and numbers are in the plan under P8-10.
+- **Verified:** on Windows 56 of 56 pass (the performance test alone, the other 55 in four groups at once); `test_sfx` and `test_ui` still fail when the cooldown or the frame size is broken on purpose; validator 0 errors. 10 expeditions in a row: the town stays at 114–119 MB.
+- **Not verified / risks:** memory was measured headless, so not video memory in a real window.
+- **Decisions needed:** none.
+- **Next step:** merge pull request 1 (the release) first, then this one. After that P8-11, or P9-10e as entry 107 says.
+
+## 2026-12-22 (107) — P8-09 — 0.8.0-beta: release builds on GitHub
+- **Agent / branch:** Claude Code / `release/0.8.0-beta` (from `main` b4108b3)
+- **Status after session:** P8-09 review (the owner tries the build and publishes); P8-10 added as `todo`.
+- **Changed:**
+  - `.github/workflows/release.yml`: a push to `release/**` builds both platforms, starts them with `-- --smoke` (the `.exe` on Windows) and leaves a draft release.
+  - `tools/release_notes.py`: release notes from `CHANGELOG.md`. `tools/build.sh` also runs in Git Bash on Windows; `.gitattributes` keeps `*.sh` with LF.
+  - Version 0.8.0-beta (`project.godot`, `export_presets.cfg`, `CHANGELOG.md`, press texts, bug form). `test_title_settings.gd` checks the version against the changelog instead of a typed number.
+  - Save v24 is closed by this release: the next change of shape bumps to v25 (AGENTS §6, `campaign_save.gd` comment, doc 14 §2).
+- **Verified:** validator 0 errors; `--smoke` in the editor passes; suite on Windows 53 of 56, and the 3 failures (P8-10) also happen on unchanged `main`. `build.sh` run in Git Bash with a stand-in Godot and templates only. On GitHub (run 50977521494): both builds export (`.exe` 109 MB + `.pck` 42 MB; zip 78 MB, Linux tar.gz 68 MB), both end in `SMOKE PASS`, the `.exe` on Windows from the zip, and the draft release holds both files.
+- **Not verified / risks:** the `.exe` in a real window (GitHub starts it headless); the soak, `--long`, random-seed and screenshot-diff steps of doc 14 §2 were not run for this test release. `betomm/kind-shannon-q7eqk0` still adds keys to v24: after this merges it must take `main` and move them to v25.
+- **Decisions needed:** none.
+- **Next step:** the owner does doc 14 §2.8–9: try the Windows zip from the draft release `v0.8.0-beta`, merge pull request 1 with a merge commit, press Publish release. Agents: take `main` into `betomm/kind-shannon-q7eqk0`, bump `SAVE_VERSION` to 25 with the v24 fixture before adding more keys (`tests/fixtures/README.md`), then P9-10e.
+
+## 2026-12-22 (106) — P9-10a, P9-10b, P9-10c, P9-10d — five mission types (encargos)
+- **Agent / branch:** Claude Code (orchestrator + task agent) / `betomm/kind-shannon-q7eqk0`
+- **Status after session:** P9-10a done; P9-10b done; P9-10c done; P9-10d done.
+- **P9-10a:**
+  - Changed: new files above; hooks in `expedition_state.gd`, `campaign_save.gd` (`mission_offers`, `selected_mission_id`, safe defaults, SAVE_VERSION stays 24), `map_generator.gd` (`no_boss`, `mission_spots`), `expedition_screen.gd`, `map_view.gd`, `victory_screen.gd`, `hacienda_hub.gd/.tscn` (the region dropdown is gone). New tests `test_missions.gd`, `test_screens_missions.gd`; `test_screens_expedition.gd` changed because beating the boss now also opens "Encargo cumplido" with two buttons. Docs 01 §5, 04 §2.1, 07 §1–2, 13 §1.1, §2, §3.2, §3.9.
+  - Verified: full suite on the branch merged with `betomm/kind-shannon-q7eqk0`: 56 of 56 pass. Validator: 0 errors. `--smoke` boot check passes. Campaign bot (1 campaign, 4 weeks) and `sim_combat` (200 chains, 95.0% cleared) still play the boss hunt with no script error. Screenshots at text size 1.0 and 1.3 looked at (`tools/screens/missions_screenshot.gd`).
+  - Known: `tools/perf_probe.gd` in this worktree reports 2 budgets over, both picture-import settings (118.8 MB; `.import` files are generated per checkout, this branch adds no pictures); its other numbers are inside the budget. The heroes' speech bubbles may cover part of the tracker for a moment in fights.
+  - Not verified: how hard the missions are for a careful player (the bot only plays boss hunts: P9-10e), a human playtest, an exported build, the English texts (new strings are untranslated; `locale/` not committed).
+  - Decided for the owner: after a boss falls the party may also stay and explore (not in the Portón), and it is paid only on going home, so falling afterwards loses that victory. Long missions start in week 3. A reward item that does not fit the alforja is paid at the buying-back price. For P9-13: the running mission is `GameState.mission` (plain JSON) + `mission_roaming` + `mission_params`; a test sends all three through JSON and finishes the mission. For P9-30 / P9-12b: `GameState.start_offer(offer)`, doc 13 §3.9.
+- **P9-10b:**
+  - Changed: `data/missions.json`, `mission_state.gd` (`light_tax`, `carry_slots`, `chase`), `mission_flow.gd`, `inventory_slot.gd` (`setup_load`), docs 01 §5.1, 07 §2.1, 13 §3.9, tests.
+  - Verified: full suite on the branch merged with `betomm/kind-shannon-q7eqk0`: 56 of 56 pass. Validator: 0 errors. `--smoke` boot check passes. Campaign bot (1 campaign, 4 weeks) and `sim_combat` (200 chains, 95.0% cleared) still play the boss hunt with no script error. Screenshots at text size 1.0 and 1.3 looked at (`tools/screens/missions_screenshot.gd`).
+  - Not verified: how hard the missions are for a careful player (the bot only plays boss hunts: P9-10e), a human playtest, an exported build, the English texts (new strings are untranslated; `locale/` not committed).
+  - Decided for the owner: the plan's "reliquias" are wooden saints, so they are not confused with the Reliquias del Abuelo. They are handed over on going home from any room; nobody has to walk back.
+- **P9-10c:**
+  - Changed: `data/missions.json` (`presa` rows), `mission_state.gd` overrides the roaming mini-boss's functions (`_roaming_cfg`, `_place_roaming`, `build_roaming_context`, `finish_roaming`), `expedition_state.gd` (`roaming_text`, `roaming_seen_node`), `map_view.gd`; `expedition_screen.gd` no longer re-opens a result card closed in the frame it appeared. Docs 01 §5.1, 13 §3.9, tests.
+  - Verified: full suite on the branch merged with `betomm/kind-shannon-q7eqk0`: 56 of 56 pass. Validator: 0 errors. `--smoke` boot check passes. Campaign bot (1 campaign, 4 weeks) and `sim_combat` (200 chains, 95.0% cleared) still play the boss hunt with no script error. Screenshots at text size 1.0 and 1.3 looked at (`tools/screens/missions_screenshot.gd`).
+  - Not verified: how hard the missions are for a careful player (the bot only plays boss hunts: P9-10e), a human playtest, an exported build, the English texts (new strings are untranslated; `locale/` not committed).
+  - Decided for the owner: in a hunt the region's own roaming mini-boss stays away, and the prey gives elite pay but no Fragmentos and no bounty.
+- **P9-10d:**
+  - Changed: `data/missions.json` (`guest`, `vecino` rows), `mission_state.gd`, `mission_flow.gd`, `mission_tracker.gd`, a hook in `combat_controller.gd` `_enemy_turn` (`_attack_guest`; no dice are rolled without a neighbour, so sims are unchanged), `expedition_screen.gd`, docs 01 §5.1, 07 §2.1, 13 §3.9, tests.
+  - Verified: full suite on the branch merged with `betomm/kind-shannon-q7eqk0`: 56 of 56 pass. Validator: 0 errors. `--smoke` boot check passes. Campaign bot (1 campaign, 4 weeks) and `sim_combat` (200 chains, 95.0% cleared) still play the boss hunt with no script error. Screenshots at text size 1.0 and 1.3 looked at (`tools/screens/missions_screenshot.gd`).
+  - Not verified: how hard the missions are for a careful player (the bot only plays boss hunts: P9-10e), a human playtest, an exported build, the English texts (new strings are untranslated; `locale/` not committed). Art still to generate (the game falls back to the curio icon and shows no portrait): `node_mirador`, `node_altar`, `node_santo`, `node_rastro`, `node_cautivo`, `portrait_vecino_m`, `portrait_vecino_f`.
+  - Decided for the owner: the neighbour is not on the stage in fights, only on the tracker; they never dodge.
+- **Next step:** P9-10e: measure and balance the missions with the bot, then the art queue (node_mirador, node_altar, node_santo, node_rastro, node_cautivo, portrait_vecino_m, portrait_vecino_f).
+
+## 2026-12-22 (105) — P9-11a, P9-11b, P9-11c — heroes talk; compadres and pleitos
+- **Agent / branch:** Claude Code (orchestrator + task agent) / `betomm/kind-shannon-q7eqk0`
+- **Status after session:** P9-11a done; P9-11b review; P9-11c done.
+- **P9-11a:**
+  Changed: data/barks.json, scripts/domain/barks.gd, scripts/ui/bark_layer.gd, small hooks in combat_controller.gd and expedition_screen.gd, settings.gd / settings_card.gd, validator `check_barks`, tests/test_barks.gd, test_contrast.gd, tools/screens/barks_screenshot.gd, docs 08 §2.1 and 10.
+  Verified: full suite 51 of 51 on the branch merged with betomm/kind-shannon-q7eqk0; validator 0 errors; bubbles looked at in screenshots at text sizes 1.0 and 1.3. Silent in `instant` sims.
+  Not verified: a real playthrough by a person (how often heroes talk, reading time). At text size 1.3 with the large fogata card open there is no room for the bubble, so the line shows only in the log.
+  Decided for the owner: lines are at most 60 characters; the option is on by default.
+- **P9-11b:**
+  Changed: data/barks.json, validator BARK_CLASS_MIN, docs/03.
+  Verified: validator 0 errors (length, sexes, gendered words, pool sizes); test_barks passes; full suite 51 of 51 on the merged branch.
+  Not verified: no Costa Rican reader has checked the lines, and nobody from or close to the Bribri community has checked the Chamán's. Not translated to English.
+  Decided for the owner: the voice of each class (docs/03 "Voices").
+- **P9-11c:**
+  Changed: scripts/domain/bonds.gd, status_effects.gd (`bond_mods`), scripts/state/*.gd (key `bonds`, v24, empty when missing), combat_controller.gd, expedition_screen.gd, hero_card.gd, hacienda_hub.gd, balance.json `bonds.*`, glossary, hints, validator, tests/test_bonds.gd, sim_combat.gd `--bonds`, hero_sheet_screenshot.gd, docs 01 §3.5, 02 §7, 10, 13.
+  Verified: full suite 51 of 51 on the merged branch; validator 0 errors. Campeón boss clears (band 55–70%): no bonds 64.9%, compadres pairs 68.3%, pleito pairs 61.0%; every hero with two bonds 66.8% / 61.2%. The first numbers (±2, ±10% stress) fell outside the band, so they were cut and same-kind bonds stopped stacking. Sheet, Cantina note, hero info and result card looked at in screenshots at 1.0 and 1.3.
+  Not verified: 300-chain runs are noisy (the no-bond baseline alone ran 60.0–68.0% by seed). On Aprendiz and Veterano the sim sits above the bands even without bonds, so it only shows that bonds move them little (one seed). The sim doesn't cover camp, town or the grief stress over a campaign; no campaign playtest was run. The screenshots were taken before the last number change (same layout, "+2 / -10 %" in the text).
+  Decided for the owner: all the chances and effects above; the effects are small, so bonds are mostly flavour.
+- **Next step:** Owner: read the class lines (data/barks.json), above all the Chamán bribri's, with a Bribri reader before release. Agents: watch bond effects in the final campaign soak.
+
+## 2026-12-22 (104) — P9-70, P9-71, P9-72 — combat effects, camera, candlelight and weather
+- **Agent / branch:** Claude Code (orchestrator + task agent) / `betomm/kind-shannon-q7eqk0`
+- **Status after session:** P9-70 review; P9-71 review; P9-72 review.
+- **P9-70:**
+  - Changed: files above, `battle_unit.gd` (`art_rect()`, floating numbers above the effects), `tools/extract_strings.py` skips the look-only data.
+  - Verified: validator 0 errors; test_combat_fx 0 failures; mid-effect screenshots of every element, hit, status and moment reviewed. Perf and suite numbers in P9-72.
+  - Not verified: motion and frame time on a real GPU (only the llvmpipe software renderer here).
+  - Decided for the owner: particles are painted by code instead of new art; each class hits with its own weapon mark.
+- **P9-71:**
+  - Changed: `combat_controller.gd` (small hooks), `battle_unit.gd` (`hold_hit()`), `expedition_screen.gd` (setup).
+  - Verified: test_combat_camera 0 failures; screenshots at text size 1.0 and 1.3.
+  - Not verified: the feel in real play.
+  - Decided for the owner: the fighter moves with a Control offset transform instead of zooming the whole stage, so the top bar and the narration stay put. "Reducir movimiento" turns it off.
+- **P9-72:**
+  - Changed: small hooks in `expedition_screen.gd`, `hacienda_hub.gd`, `battle_unit.gd` (`set_ambient`); `tools/screens.gd` now runs with reduced motion so its pictures can be compared.
+  - Verified: validator 0 errors; test_atmosphere 0 failures; ui_audit 68 screens, 0 findings; screenshots of every region and tier and of the town, dry and raining. suite.sh on the merged branch 52/52. Fight frame time (software renderer, shared busy machine, base and branch run alternately): base p50 104 / 105 ms, p95 178 / 167; with P9-70–72 p50 112 / 75, p95 177 / 135 (budget 250). Town in the software renderer, two runs each: dry p50 127–147 / p95 160–195 ms, raining p50 165–216 / p95 199–270 (about a third slower; no budget number covers the town's frame time). At the town 674 nodes (base 677).
+  - Not verified: frame time on a real GPU.
+  - Decided for the owner: the season is still `enabled: false` in the repo, so players see rain in town only once it is turned on. A new region needs its row in `data/atmosphere.json` or the validator fails.
+- **Next step:** Owner: look at a fight in each region on a real GPU, and at the pauses on crits. Agents: the English top-up and the remaining P9 tasks in the plan.
+
 ## 2026-12-22 (103) — P9-90c — English: events, regions, story, hints, Glosario
 - **Agent / branch:** Claude Code (orchestrator + task agent) / `betomm/kind-shannon-q7eqk0`
 - **Status after session:** P9-90c done.
