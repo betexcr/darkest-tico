@@ -182,6 +182,18 @@ Two additions (P5-02b), so that a dragging fight always ends:
 - **A second Colapso in the same fight is a death roll**, even if a companion healed the hero out of Al Borde in between. Without this, two heroes could revive each other every round. The mark clears when the fight ends.
 - **Dragging stress on a hero already at 200 is a Colapso.** Other stress at 200 does nothing more, as before.
 
+### 3.5 Bonds: Compadres and Pleitos (P9-11c)
+
+Two heroes who fight and camp together may become *compadres* (two women: *comadres*) or start a *pleito*. Rules: `scripts/domain/bonds.gd`; numbers: `data/balance.json` `bonds.*`; saved in `GameState.bonds`, one entry per pair of hero uids.
+
+- **Forming:** after a won fight (8%) or a quiet night at the fogata (25%), one pair of the party with no bond gets one. It is a pleito 35% of the time, 65% when one of the two has a Quebranto or 60 stress or more. At most 2 bonds per hero.
+- **In a fight,** while both stand: compadres +2 accuracy, +2 dodge, −10% stress; a pleito −2 accuracy, +10% stress. Each bond counts.
+- **Death:** when a hero falls, each standing compadre gains 12 stress (once; also when a trap or a curio kills).
+- **At the fogata:** after a quiet night compadres lose 5 stress each and rivals gain 3. Caring for a rival with a camp skill ends the pleito 35% of the time.
+- **In town** (when the week ends): a pleito ends if both spent the week at the Iglesia or the Cantina (not necessarily the same one), 50% if only one did. Two heroes at the Cantina the same week become compadres 25% of the time.
+- A hero who dies or is dismissed takes their bonds along; coming back from the graveyard doesn't restore them.
+- Shown on the hero sheet and the hero card (▲ / ▼), in the expedition's hero info, on the result cards and in the week's report. The heroes comment on it (doc 08 §2.1).
+
 ## 4) Expedition Map Structure
 
 ### 4.1 Node Types
