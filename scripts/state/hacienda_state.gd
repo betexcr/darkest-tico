@@ -618,6 +618,7 @@ func dismiss_hero(hero: Dictionary) -> String:
 		if is_same(roster[k], hero):
 			roster.remove_at(k)
 			break
+	BondsScript.prune(bonds, roster)
 	var msg: String = tr("%s se despide de la hacienda y se va en el bus.") % hero.get("name", "?")
 	if not gear.is_empty():
 		msg += tr(" Su equipo quedó en la alforja.")
@@ -742,7 +743,10 @@ func end_of_expedition_week(went_out: bool = true) -> void:
 			rested_names.append(str(h.get("name", "?")))
 	if not rested_names.is_empty():
 		quirk_lines.append(tr("Descansaron en la hacienda (-%d estrés, +%d%% PV): %s.") % [rest, rest_hp_pct, ", ".join(rested_names)])
+	# P9-11c: before the bookings are resolved, so it knows who went to the Iglesia or the Cantina.
+	var bond_lines: PackedStringArray = BondsScript.week(bonds, roster)
 	var activity_lines: PackedStringArray = _resolve_hub_activities()
+	activity_lines.append_array(bond_lines)
 	_log_week(fallen.size(), roster.filter(func(h): return hero_busy(h)).size())
 	refresh_recruits()
 	refresh_feria()
@@ -1268,6 +1272,7 @@ func resurrect(uid: int) -> String:
 		if int(h.get("uid", 0)) == uid:
 			graveyard.remove_at(k)
 			h["dead"] = false
+			h.erase("mourned")
 			h["al_borde"] = false
 			h.erase("convaleciente")
 			h["equipment"] = {}

@@ -87,6 +87,11 @@ func _run() -> void:
 		var col: Color = Color.html(str(statuses[id].get("color", "#777777")))
 		_pair("badge %s" % id, Contrast.ink(col), col, Contrast.LARGE)
 
+	print("Speech bubbles (bark_layer.gd)")
+	var Bark: GDScript = load("res://scripts/ui/bark_layer.gd")
+	_pair("bubble text", Bark.INK, Bark.PAPER)
+	_pair("line in the log", Color.html(Bark.LOG_COLOR), LOG_BG)
+
 	print("Skill icons and the map")
 	for k in SkillIcon.BG:
 		_pair("skill icon glyph on '%s'" % k, SkillIcon.INK, SkillIcon.BG[k], Contrast.LARGE)

@@ -171,6 +171,15 @@
     "max_rank": 5, "rank_costs": [0, 0, 600, 1300, 2200, 3500], "top_rank_fragmentos": 2,
     "weapon_damage_per_rank": 1, "weapon_accuracy_per_rank": 1, "armor_prot_per_rank": 3, "armor_hp_per_rank": 2
   },
+  "bonds": {
+    "_doc": "Compadres and Pleitos (P9-11c, doc 01 §3.5, scripts/domain/bonds.gd). After a won fight (fight_chance) or a quiet night at the fogata (camp_chance) one pair of the party without a bond gets one, up to max_per_hero each; it is a pleito with pleito_chance, or pleito_chance_tense when one of the two has a Quebranto or tense_stress or more. In a fight, while both stand, each gains the compadres_* / pleito_* points (each kind once, however many bonds); a compadre's death costs grief_stress. At the fogata: compadres sleep camp_relief better, rivals camp_sting worse, and caring for a rival ends the pleito with care_ease_chance. In town: a pleito ends when both spend the week at the Iglesia or the Cantina, with ease_one_chance when one does; two heroes at the Cantina the same week become compadres with cantina_chance.",
+    "fight_chance": 0.08, "camp_chance": 0.25, "max_per_hero": 2,
+    "pleito_chance": 0.35, "pleito_chance_tense": 0.65, "tense_stress": 60,
+    "compadres_accuracy": 1, "compadres_dodge": 1, "compadres_stress_pct": -5,
+    "pleito_accuracy": -1, "pleito_dodge": 0, "pleito_stress_pct": 5,
+    "grief_stress": 12, "camp_relief": 5, "camp_sting": 3, "care_ease_chance": 0.35,
+    "ease_one_chance": 0.5, "cantina_chance": 0.25
+  },
   "scouting": {
     "_doc": "Scouting (P6-04, doc 03 Cazadora / Vista de Águila): buffs with the mod scout_pct give that % chance, on entering a room not yet visited, to reveal the rooms two steps beyond it (the party's best counts). max_pct caps it.",
     "max_pct": 75

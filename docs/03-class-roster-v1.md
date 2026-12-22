@@ -309,6 +309,29 @@ From Resolución 4 a hero takes one of the two paths of their class at the Casa 
 | Sabanero de Guanacaste | **Doma brava** | +4 crítico · +1 precisión | *Espuela Corta*: Una patada con la espuela por donde no hay cuero: ignora el 80% de la protección, y +30% de daño a enemigos grandes.<br>*Garrochazo*: La garrocha de arrear ganado, punta de hierro por delante: +25% de daño a las bestias y a los enemigos grandes. |
 |  | **El canto de la bajura** | +1 velocidad · +3 PV | *Canto de Arreo*: El canto largo con que se arrea el ganado al corral, y todos lo siguen: la cuadrilla se calma y queda chiva, +15% de daño y +3 precisión por 4 turnos.<br>*Lazo de Sabana*: Lo enlaza como a novillo en la bajura: lo jala una posición hacia adelante y casi siempre lo deja amarrado. |
 
+## Voices (P9-11b)
+
+How each class talks in `data/barks.json` (15 lines each, on top of the shared ones). Rules for the lines: doc 08 §2.1. Usted unless noted.
+
+| Class | Voice | Talks about |
+|---|---|---|
+| Campesino | Dry, slow, counts everything in day wages | Milpa, weeds, tamales, bad bosses |
+| Abuela | Tender and scolding in the same breath | Soup, manners, sweaters, the chancleta |
+| Tecnólogo | Vos and "mae"; light office English | Bugs, batteries, signal |
+| Montador | Loud, plays to the stands, laughs at his own falls | Zapote, the ring, eight seconds |
+| Guachimán | Formal, night-shift bureaucracy, "jefe" | Logbook, flashlight, parked cars |
+| Médica | Dry clinical notes on her own disaster | EBAIS, prognosis, her handwriting |
+| Curandero | Sly, half salesman | Guaro, ruda, cleansings and their price |
+| Exorcista | Solemn, then practical | Chalk, tap holy water, doors |
+| Chamán Bribri | Calm and brief; never the butt of the joke | The forest, cacao shared, what heals. No invented rituals; flag new lines for cultural review (doc 08 §6) |
+| Maestra | Talks to everyone, monsters too, as to a class | Roll call, snack time, lining up |
+| Pistero | Vos and "mae", in a hurry | Gas, curves, potholes |
+| Cazadora | Three words where others use ten | Tracks, wind, silence |
+| Artesano | Proud of the work, haggles | Cedar, the grain, wheels |
+| Cafetalera | Tired, warm, always has coffee | Cajuela, dawn, bosses |
+| Pescador | Easygoing, "primo" | Tides, the panga, churchill |
+| Sabanero | Shouts to the plain, sayings of the bajura | Cattle, the lasso, marimba |
+
 ## Team Composition Guidelines
 
 - Stable beginner teams:

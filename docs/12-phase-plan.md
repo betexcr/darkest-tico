@@ -1302,10 +1302,10 @@ Every P9 task follows AGENTS §2 and §4, and also:
 ### Groundwork
 
 ### P9-01 · S · Automatic checks on GitHub
-- Status: `todo` · Depends: — · Spec: `10` "QA", `14`
+- Status: `done` (Claude Code, `betomm/kind-shannon-q7eqk0`, 2026-12-21) · Depends: — · Spec: `10` "QA", `14`
 - There is no `.github/workflows/`. Run the validator, `tools/test_telemetry_report.py` and the headless suite on every push and pull request, with Godot 4.7.2 downloaded and cached.
 - Files: `.github/workflows/checks.yml`
-- Done when: [ ] validator and `tests/run_tests.gd` run on push and PR; [ ] a failing test fails the check and its log is kept; [ ] the Godot download is cached; [ ] doc 10 "QA" describes it
+- Done when: [x] validator and `tests/run_tests.gd` run on push and PR; [x] a failing test fails the check and its log is kept; [x] the Godot download is cached; [x] doc 10 "QA" describes it
 
 ### P9-02 · L→ split · Split `game_state.gd`
 - Status: split into P9-02a–c · Spec: `13`
@@ -1319,7 +1319,7 @@ Every P9 task follows AGENTS §2 and §4, and also:
 - **P9-02c · M · Hacienda** (shops, stock, recruits, upgrades, bookings) out to its own script. Status: `done` (Claude Code, `betomm/kind-shannon-q7eqk0`, 2026-12-21: suite passes unchanged, every save fixture loads the same, doc 13 updated (all three boxes met)) · Depends: P9-02a
   - Built:
     - `scripts/state/hacienda_state.gd` (1,254 lines): shops and stock, ranks, recruits, EBAIS and Clínica, bookings, upgrades, the week, town events. `state_core.gd` is down to 538 lines and `game_state.gd` to 630 (it was 3,853). Doc 13 §1.1 has the layer table and where new mission, save and town code goes.
-- Done when (each): [ ] full test suite passes unchanged; [ ] every save fixture loads the same; [ ] doc 13 updated
+- Done when (each): [x] full test suite passes unchanged; [x] every save fixture loads the same; [x] doc 13 updated
 
 ### P9-03 · S · Turn the seasons on
 - Status: `in-progress (Claude Code, betomm/kind-shannon-q7eqk0, 2026-12-21)` · Depends: P8-06 · Spec: `04` §9, `14`
@@ -1344,9 +1344,21 @@ Every P9 task follows AGENTS §2 and §4, and also:
 ### P9-11 · L→ split · Hero voices and bonds
 - Status: split into P9-11a–c · Spec: `08` (read first), `03`, `01` §3
 - Heroes never speak. Written lines only, no recorded voice (P4-04c).
-- **P9-11a · M · Line engine.** `data/barks.json` ({trigger, class, sex, affliction, text}), a speech bubble over the fighter or on the party card, a cooldown and priority so it never spams, a setting to turn it off, readable with "Reducir movimiento". Triggers: crit given or taken, Al Borde, a companion's death, Quebranto or Virtud, low Luz, hunger, camp, victory, retreat. Shared lines for everyone. Status: `in-progress (Claude Code, betomm/kind-shannon-q7eqk0, 2026-12-21)` · Depends: —
-- **P9-11b · M · Lines for the 16 classes**, at least 12 each, in each class's voice, correct for both sexes, plus lines per Quebranto. Status: `in-progress (Claude Code, betomm/kind-shannon-q7eqk0, 2026-12-21)` · Depends: P9-11a
-- **P9-11c · M · Bonds.** *Compadres* and *Pleitos* between pairs, formed at camp and after shared fights, with small effects in combat and on stress; shown on the hero sheet; eased at the Cantina or Iglesia. Saved per pair by hero uid. Status: `in-progress (Claude Code, betomm/kind-shannon-q7eqk0, 2026-12-21)` · Depends: P9-11a
+- **P9-11a · M · Line engine.** `data/barks.json` ({trigger, class, sex, affliction, text}), a speech bubble over the fighter or on the party card, a cooldown and priority so it never spams, a setting to turn it off, readable with "Reducir movimiento". Triggers: crit given or taken, Al Borde, a companion's death, Quebranto or Virtud, low Luz, hunger, camp, victory, retreat. Shared lines for everyone. Status: `done` (Claude Code, `betomm/kind-shannon-q7eqk0`, 2026-12-22: Met: the validator checks triggers, classes and both sexes; no line repeats back to back (test_barks). The "owner reads the lines" box is tracked on P9-11b.) · Depends: —
+  - Built:
+    - Heroes comment in a speech bubble over their head and in the log: 13 situations (crits, Al Borde, a death, Quebranto / Virtud, camp, hunger, bonds…), text only.
+    - `scripts/domain/barks.gd` picks the line (own RNG, 5 s cooldown, priorities, last 40 lines not repeated); `scripts/ui/bark_layer.gd` draws it.
+    - Shared lines, including lines per Quebranto and Virtud, in `data/barks.json`.
+    - Setting "Frases de los héroes" in Ajustes.
+- **P9-11b · M · Lines for the 16 classes**, at least 12 each, in each class's voice, correct for both sexes, plus lines per Quebranto. Status: `review` (Claude Code, `betomm/kind-shannon-q7eqk0`, 2026-12-22: the owner has to read the lines. Met: at least 12 lines per class (15 each), checked per class and sex by the validator. Not met: "owner reads the lines".) · Depends: P9-11a
+  - Built:
+    - 240 class lines, 15 for each of the 16 classes, each class with its own way of talking (voseo or ustedeo, trade, humour). Longest: 57 characters.
+    - "Voices" table in docs/03 describing each class's voice.
+- **P9-11c · M · Bonds.** *Compadres* and *Pleitos* between pairs, formed at camp and after shared fights, with small effects in combat and on stress; shown on the hero sheet; eased at the Cantina or Iglesia. Saved per pair by hero uid. Status: `done` (Claude Code, `betomm/kind-shannon-q7eqk0`, 2026-12-22: Met: bond effects stay inside the difficulty bands (sim, Campeón, pooled over 900 chains per cell; see the limits below).) · Depends: P9-11a
+  - Built:
+    - Two heroes may become compadres / comadres or start a pleito after a won fight (8%) or a quiet night at the fogata (25%); at most 2 bonds per hero.
+    - In a fight, while both stand: compadres +1 accuracy, +1 dodge, -5% stress; pleito -1 accuracy, +5% stress; each kind counts once. A compadre's death costs 12 stress.
+    - Camp nights, camp care, the Iglesia and the Cantina change bonds. Shown on the hero sheet, hero card, expedition info, result cards and week report; Glosario entry, hint and bond lines.
 - Done when: [ ] the validator checks triggers, classes and both sexes; [ ] no line repeats back to back; [ ] bond effects stay inside the difficulty bands (sim); [ ] owner reads the lines
 
 ### P9-12 · L→ split · After the ending
@@ -1447,26 +1459,44 @@ Every P9 task follows AGENTS §2 and §4, and also:
 ### Visuals
 
 ### P9-70 · M · Combat effects
-- Status: `in-progress (Claude Code, betomm/kind-shannon-q7eqk0, 2026-12-21)` · Depends: — · Spec: `10`, `13`
+- Status: `review` (Claude Code, `betomm/kind-shannon-q7eqk0`, 2026-12-22: met: every element and skill kind has an effect; softer (one still glow) with "Reducir movimiento"; no nodes in `instant` sims; frame budget holds. Needs a human look in motion on a real GPU.) · Depends: — · Spec: `10`, `13`
+- Built:
+  - `data/combat_fx.json`: effects by element, skill kind, weapon hit (skill / class / family), status, tick and moment. `scripts/combat/combat_fx.gd` draws them; `scripts/ui/fx_textures.gd` paints the textures in code (no art files); `scripts/ui/fx_particles.gd` builds particles (shared with the weather).
+  - One-line `_fx(...)` hooks in `combat_controller.gd`; `_build_effects()` in `expedition_screen.gd`.
+  - `tools/validate_fx.py` (called by validate_data.py), `tests/test_combat_fx.gd`, `tools/screens/fx_screenshot.gd`, doc 10 "Combat effects".
 - Attacks are pose swaps and tweens. Add particles for each element, for hits, crits, healing and statuses, chosen from data by skill type and element.
 - Done when: [ ] every element and skill kind has one; [ ] off or softer with "Reducir movimiento"; [ ] skipped in `instant` sims; [ ] frame budget holds
 
 ### P9-71 · S · Camera on the big moments
-- Status: `in-progress (Claude Code, betomm/kind-shannon-q7eqk0, 2026-12-21)` · Depends: P9-70 · Spec: `10`
+- Status: `review` (Claude Code, `betomm/kind-shannon-q7eqk0`, 2026-12-22: met: zoom and pause on a crit, a hero falling to Al Borde and a phase change; click targets right during and after (tested); nothing leaves the stage at text size "Muy grande" (1.3, screenshots and test). Needs a human feel check of the pauses.) · Depends: P9-70 · Spec: `10`
+- Built:
+  - `scripts/combat/combat_camera.gd`: scenery and weather zoom toward the fighter, the fighter steps closer, the rest dims, the fight holds 0.27–0.66 s (divided by the combat speed), then eases back.
+  - Numbers in `data/combat_fx.json` `camera`; the controller awaits `_moment(id, unit)`.
+  - `tests/test_combat_camera.gd`, `tools/screens/camera_screenshot.gd`, doc 10 bullet.
 - A short zoom and pause on crits, Al Borde and boss phase changes, following the combat speed setting. Off with "Reducir movimiento".
 - Done when: [ ] all three moments; [ ] click targets stay right during and after the zoom; [ ] nothing leaves the screen at text size "Muy grande"
 
 ### P9-72 · M · Weather and candlelight
-- Status: `in-progress (Claude Code, betomm/kind-shannon-q7eqk0, 2026-12-21)` · Depends: — · Spec: `01` §4.5, `10`
+- Status: `review` (Claude Code, `betomm/kind-shannon-q7eqk0`, 2026-12-22: met: each Luz tier and each region looks different; text on the scenery is 5.8:1 or better at worst in every region at every tier (the darkest included); "Reducir movimiento" stops flicker, mist and particles (light and colours stay); frame budget holds. Needs a human look in motion on a real GPU.) · Depends: — · Spec: `01` §4.5, `10`
+- Built:
+  - `data/atmosphere.json` (5 Luz tiers, 6 regions, town seasons), `scripts/ui/atmosphere.gd` (one backdrop shader: candle, region colour, mist, ground light, brightness cap behind texts; fighters darken away from the candle), `scripts/ui/weather_layer.gd`.
+  - `scripts/hacienda/town_weather.gd`: rain, ripples, mist and a cold tint while the Temporada de lluvias is active.
+  - `check_atmosphere` in `tools/validate_fx.py`, `tests/test_atmosphere.gd`, `tools/screens/atmosphere_screenshot.gd`, docs 01 §4.5 and 10.
 - Visual only (no ambient sound). Candlelight that flickers and closes in as Luz drops, rain, mist, ash and sparks by region, and rain in town during *Temporada de lluvias*.
 - Done when: [ ] each Luz tier and each region looks different; [ ] text contrast still passes in the darkest tier; [ ] off with "Reducir movimiento"; [ ] frame budget holds
 
 ### Usability
 
 ### P9-80 · M · Save slots
-- Status: `in-progress (Claude Code, betomm/kind-shannon-q7eqk0, 2026-12-21)` · Depends: P9-02a · Spec: `10`, `14`
+- Status: `done` (Claude Code, `betomm/kind-shannon-q7eqk0`, 2026-12-22: All four Done-when boxes met: create, load and delete with confirmation; the old save is moved, never lost; the report zip includes every slot; tests.) · Depends: P9-02a · Spec: `10`, `14`
+- Built:
+  - Three slots, `user://save_1.json` to `save_3.json`, each with its own `.bak`, broken-save and newer-save handling. `scripts/data/safe_file.gd` holds the crash-safe file code; `SaveService` has `slot_info`, `open_slot`, `start_slot`, `delete_slot`, `last_slot`.
+  - The old `save.json` moves, unread, to the first free slot at start. The rename is the commit point, and a cut-off move finishes at the next start.
+  - Title screen: three slot cards (`scripts/ui/slot_card.gd`) beside the menu. Continuar opens the slot played last; Nueva campaña takes the first empty slot; only Borrar removes a campaign, with Cancelar focused.
+  - `Records` autoload (`user://records.json`), shared by the slots, empty for now, for P9-12a.
+  - Report zip: every slot, its copies and the records; `info.txt` has a line per slot. Telemetry lines carry `slot` and `telemetry_report.py` keeps slots apart.
 - One `user://save.json` today. Three slots on the title screen, each showing week, colones, regions cleared and date. The existing save becomes slot 1; each slot keeps its own `.bak`, and the broken-save and newer-save handling work per slot.
-- Done when: [ ] create, load and delete (with confirmation); [ ] the old save is moved, never lost; [ ] the report zip includes every slot; [ ] tests
+- Done when: [x] create, load and delete (with confirmation); [x] the old save is moved, never lost; [x] the report zip includes every slot; [x] tests
 
 ### P9-81 · M · Gamepad
 - Status: `todo` · Depends: P7-10 · Spec: `10` "Accessibility"
@@ -1488,18 +1518,22 @@ Every P9 task follows AGENTS §2 and §4, and also:
 ### P9-90 · L→ split · English translation
 - Status: split into P9-90a–d · Depends: P7-05 · Spec: `08`, `10` "Localization"
 - `locale/en.po` has about 74 of 4,100 texts. Tico names and folklore stay in Spanish with a short gloss where needed. New P9 text adds to the total, so finish this late.
-- **P9-90a · M · Glossary of terms, then every UI string.** Status: `done` (Claude Code, `betomm/kind-shannon-q7eqk0`, 2026-12-21: . Glossary written, checker in place, all 1,329 code and scene strings in English. Of P9-90's four boxes: "placeholders and plurals checked by a script" is met. "UI audit passes in English at 1.0 and 1.3" holds today (0 findings) and must be rerun once the data texts are in. "No Spanish left on an English screen" waits for P9-90b/c. "(prueba)": there is no such label in the code; `Settings.LANGUAGES` already says plain "English" (nothing to remove).)
+- **P9-90a · M · Glossary of terms, then every UI string.** Status: `done` (Claude Code, `betomm/kind-shannon-q7eqk0`, 2026-12-21: Glossary written, checker in place, all 1,329 code and scene strings in English. Of P9-90's four boxes: "placeholders and plurals checked by a script" is met. "UI audit passes in English at 1.0 and 1.3" holds today (0 findings) and must be rerun once the data texts are in. "No Spanish left on an English screen" waits for P9-90b/c. "(prueba)": there is no such label in the code; `Settings.LANGUAGES` already says plain "English" (nothing to remove).)
   - Built:
     - `docs/16-english-glossary.md`: voice, what stays in Spanish, core terms, statuses, levels / Light / elements / families, places, classes (m / f), recurring questions.
     - `tools/check_translation.py`: progress per data file; `--todo` / `--merge` numbered batches (or a JSON of key → translation); refuses broken placeholders, `{numbers}`, BBCode, title lines, plurals. `validate_data.py` runs it: broken = error, unfinished = one warning.
     - `locale/en.po`: all code and scene strings, plus the small term files (town, heroes, progression, balance, item_sets).
     - Text that could not be translated now can: resolve level names, the map's room letters (F T C R B), " a toda la cuadrilla" in item cards, class names in town events, the compact "R · F" counter, "+5% damage" without the Spanish space (`I18n.percents`).
     - `tools/ui_audit.gd -- --lang en --leftovers <file>`: the audit in English plus a list of texts that still read as Spanish.
-- **P9-90b · M · Items, skills, camp skills, statuses, enemies, quirks, upgrades, hub activities, modifiers.** Status: `done` (Claude Code, `betomm/kind-shannon-q7eqk0`, 2026-12-22: . All 1,427 texts of items, skills, camp_skills, statuses, enemies, quirks, upgrades, hub_activities and modifiers are in English (including the few already filled by P9-90a). Of P9-90's boxes: "placeholders and plurals checked by a script" is met; "UI audit passes in English at 1.0 and 1.3" is met today and must be rerun after P9-90c; "no Spanish left on an English screen" waits for P9-90c and the top-up pass over data texts other agents are still adding.) · Depends: P9-90a
+- **P9-90b · M · Items, skills, camp skills, statuses, enemies, quirks, upgrades, hub activities, modifiers.** Status: `done` (Claude Code, `betomm/kind-shannon-q7eqk0`, 2026-12-22: All 1,427 texts of items, skills, camp_skills, statuses, enemies, quirks, upgrades, hub_activities and modifiers are in English (including the few already filled by P9-90a). Of P9-90's boxes: "placeholders and plurals checked by a script" is met; "UI audit passes in English at 1.0 and 1.3" is met today and must be rerun after P9-90c; "no Spanish left on an English screen" waits for P9-90c and the top-up pass over data texts other agents are still adding.) · Depends: P9-90a
   - Built:
     - `locale/en.po`: the nine data files translated in numbered batches with `tools/check_translation.py`; 0 refused, 0 broken.
     - `docs/16-english-glossary.md` §10: 18 rows of recurring terms (overseer / foreman, Gate cultists, plural enemies as singular groups, camp-skill targets, status words inside sentences, plants, the numbers, brass band...).
-- **P9-90c · M · Curios, traps, town events, regions, story, hints, Glosario.** Status: `in-progress (Claude Code, betomm/kind-shannon-q7eqk0, 2026-12-21)` · Depends: P9-90a
+- **P9-90c · M · Curios, traps, town events, regions, story, hints, Glosario.** Status: `done` (Claude Code, `betomm/kind-shannon-q7eqk0`, 2026-12-22: English texts for curios, traps, town events, all six regions, story, hints and the Glossary; with P9-90b merged in, `en.po` is 4140 of 4140, 0 fuzzy, 0 broken. Data texts other P9 tasks add later need a top-up pass. The human read is P9-90d.) · Depends: P9-90a
+  - Built:
+    - 1,295 entries in `locale/en.po`: curios 635, regions 181, glossary 130, town events 128, traps 106, story 71, hints 44.
+    - `docs/16-english-glossary.md` §11: terms for the story and the world, sentence case / Title Case rule, quoted button names, short building names.
+    - Terms aligned with P9-90b (raw sugar, "hit the numbers", Gate Prayer Leader / Gate Brother).
 - **P9-90d · S · A fluent reader plays it in English** and corrects jokes and tone. Status: `todo` (human) · Depends: P9-90b, P9-90c
 - Done when: [ ] no Spanish left on an English screen except chosen names; [ ] placeholders and plurals checked by a script; [ ] UI audit passes in English at 1.0 and 1.3
 
