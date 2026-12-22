@@ -8691,7 +8691,7 @@ msgstr "Offering to the Old Man"
 #: data/curios.json
 msgctxt "data:curios:curios.ofrenda_del_viejo:text"
 msgid "Una piedra plana con un poquito de tabaco, una tapa de dulce y una moneda vieja. Es para que el Viejo del Monte no los pierda."
-msgstr "A flat stone with a pinch of tobacco, a block of cane sugar and an old coin. It is so that the Old Man of the Woods won't lead them astray."
+msgstr "A flat stone with a pinch of tobacco, a block of cane sugar and an old coin. That is so the Old Man of the Woods won't lead them astray."
 
 #: data/curios.json
 msgctxt "data:curios:curios.ofrenda_del_viejo.choices.0:label"
