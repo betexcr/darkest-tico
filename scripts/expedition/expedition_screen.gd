@@ -32,6 +32,7 @@ const CombatControllerScript := preload("res://scripts/combat/combat_controller.
 const ItemHoverScript := preload("res://scripts/ui/item_hover.gd")
 const ModifiersScript := preload("res://scripts/domain/modifiers.gd")
 const ContrastScript := preload("res://scripts/ui/contrast.gd")
+const MissionFlowScript := preload("res://scripts/expedition/mission_flow.gd")
 
 const BG_EXPLORE := "res://assets/ui_bg/expedition_bg.png"
 const BG_COMBAT := "res://assets/ui_bg/combat_bg.png"
@@ -78,6 +79,8 @@ var _battle_start: Dictionary = {}
 @onready var _enemy_info_body: RichTextLabel = $Stage/EnemyInfo/VBox/Body
 
 var _mode: int = Mode.EXPLORE
+## P9-10: the mission's rooms, tracker and end (scripts/expedition/mission_flow.gd).
+var _mission: MissionFlowScript = null
 var _hero_units: Array = []
 var _enemy_units: Array = []
 var _viewed_hero: Dictionary = {}
@@ -127,6 +130,7 @@ func _ready() -> void:
 	glossary.context = func(): return "estados" if _mode == Mode.COMBAT else ""
 	$Stage/TopBar.add_child(glossary)
 	$Stage/TopBar.add_child(VolumeButtonScript.new())
+	_mission = MissionFlowScript.new(self)
 	_build_party()
 	_map_view.room_clicked.connect(_on_room_clicked)
 	_btn_map.pressed.connect(_show_page.bind(false))
@@ -449,6 +453,7 @@ func _refresh_all() -> void:
 	_view_hero(_viewed_hero)
 	_refresh_inventory()
 	_map_view.refresh()
+	_mission.refresh()
 	if _enemy_info.visible:
 		if _inspected_is_hero:
 			_show_hero_info(_inspected)
@@ -1049,6 +1054,7 @@ func _resolve_room() -> void:
 		return
 	if GameState.is_node_cleared(nid):
 		_narrate(tr("%s (despejado).") % nd.get("label", nid))
+		_mission.after_room()
 		return
 	Sfx.play("door")
 	match str(nd.get("type", "")):
@@ -1060,22 +1066,33 @@ func _resolve_room() -> void:
 			_open_curio()
 		"camp":
 			_open_camp()
+		"mission":
+			_mission.open_room()
 		"safe":
 			_narrate(tr("%s. Por ahora, silencio.") % nd.get("label", ""))
 			GameState.mark_node_cleared(nid)
+			_mission.after_room()
 		_:
 			_narrate("%s." % nd.get("label", ""))
 			GameState.mark_node_cleared(nid)
+			_mission.after_room()
 
 
 func _show_explore_actions() -> void:
 	_clear_skills()
 	_turn_label.text = tr("Explorando: flechas o clic en una sala vecina. Clic en un héroe para verlo.")
+	if _mission.add_home_button(_skills):
+		_add_snuff_button()
+		return
 	var flee := Button.new()
 	flee.text = tr("Abandonar expedición")
 	flee.tooltip_text = tr("Volver a la hacienda sin completar el objetivo. La cuadrilla se lleva los colones y artículos que ya encontró; no hay paga del objetivo ni experiencia de resolución.")
 	flee.pressed.connect(_on_flee_pressed)
 	_skills.add_child(flee)
+	_add_snuff_button()
+
+
+func _add_snuff_button() -> void:
 	var snuff := Button.new()
 	snuff.text = tr("Apagar la candela (-%d Luz)") % BalanceScript.int_of("light.snuff")
 	snuff.tooltip_text = tr("Bajar la Luz a propósito: más botín, pero más peligro y más estrés.")
@@ -1168,7 +1185,7 @@ func _resolve_event(text: String, lines: PackedStringArray = PackedStringArray()
 	_narrate(text)
 	_refresh_all()
 	if not _check_wipe():
-		_show_result(title, text, lines)
+		_show_result(title, text, lines, _mission.after_room)
 
 
 ## Good (1), bad (-1) or neutral (0) for one result line: what the code that wrote it said
@@ -1435,6 +1452,7 @@ func _open_camp() -> void:
 		_mode = Mode.EXPLORE
 		_narrate(tr("Guardan la leña para más adelante."))
 		_refresh_all()
+		_mission.after_room()
 	)
 
 
@@ -1965,10 +1983,23 @@ func _on_combat_over(victory: bool) -> void:
 	for id in drops["lost"]:
 		_log_line(tr("%s no cabe en la alforja.") % GameState.get_item(str(id)).get("name", id), "cc9944")
 	if not _combat_is_ambush and (bool(nd.get("is_boss", false)) or _combat_node_id == GameState.objective_node_id):
-		GameState.complete_mission()
-		_end_expedition("objective", tr("%s ha caído. La corrupción del sótano retrocede… por ahora.") % GameState.combat_context.get("enemies", [{}])[0].get("name", tr("El jefe")))
+		GameState.mission_boss_down()
+		_mission.open_done(tr("%s ha caído. La corrupción del sótano retrocede… por ahora.") % GameState.combat_context.get("enemies", [{}])[0].get("name", tr("El jefe")))
 		return
 	await get_tree().create_timer(0.6).timeout
+	_leave_fight()
+	# The battle card (P5-10); after a roaming mini-boss in a curio or trap room, the room's
+	# own event is still there once it is closed.
+	var after := func():
+		if roaming and not GameState.is_node_cleared(_combat_node_id):
+			_resolve_room()
+		else:
+			_mission.after_fight()
+	_show_battle_result(tr("¡Victoria!"), won_pay, drops, after)
+
+
+## The stage after a won fight: the enemies gone, the party exploring again.
+func _leave_fight() -> void:
 	_clear_enemies()
 	for u in _hero_units:
 		u.set_active(false)
@@ -1979,12 +2010,6 @@ func _on_combat_over(victory: bool) -> void:
 	_narrate(tr("La sala queda en silencio."))
 	_view_hero(_viewed_hero if not _viewed_hero.get("dead", false) else _first_living_hero())
 	_refresh_all()
-	# The battle card (P5-10); after a roaming mini-boss in a curio or trap room, the room's
-	# own event is still there once it is closed.
-	var after := func():
-		if roaming and not GameState.is_node_cleared(_combat_node_id):
-			_resolve_room()
-	_show_battle_result(tr("¡Victoria!"), won_pay, drops, after)
 
 
 func _end_expedition(reason: String, text: String) -> void:

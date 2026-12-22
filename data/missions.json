@@ -1,0 +1,200 @@
+{
+  "_doc": "Mission types and lengths (P9-10, doc 01 §5, doc 13 §3.9). Rules: scripts/domain/missions.gd (pure) and scripts/state/mission_state.gd (the running mission); screens: scripts/hacienda/mission_board.gd, scripts/expedition/mission_flow.gd, scripts/expedition/mission_tracker.gd. offers: how many a week (never for a `final` region; the boss hunt `jefe` is always on offer apart from these). lengths: rooms [min, max], camps, firewood, elites, min_combat, extra_links and min_far (least distance to the farthest dead end) replace the region generator's; xp_mult on the difficulty's XP, reward_mult on the region's objective_reward_colones, reliquias added to the difficulty's, provisions_mult on the region's kits, item_pct = chance that the pay includes a piece of equipment (picked and shown when the offer is made), weight and min_week for the weekly draw. types: name, text (the hub card), objective (with the number that has to be done), tracker (short line on the expedition screen), done_text, goal {length: N} or goal_pct {length: % of the rooms}, provisions (extra items per goal step), reward_mult, spots (rooms the map keeps for the mission: kind, count {length: N} or 'goal', min_share = least distance from the entrance as a share of the farthest room, far = the first one is the farthest dead end, shown = on the map from the start), rooms {kind: {name, text, options}}. Room options (also for class quests and the descent): id, label, text, optional item + qty and light (what it costs), effect {survey: N steps seen from here | ...}, outcome (curio vocabulary, GameState.apply_event_outcome), risk {pct, text, outcome, effect, pay_pct, fight} (what may go wrong instead of the option's own result: text and effect replace it when given, the rest is added), fight {pool: enemy_pool | elite_pool, count, extra, surprise} (won first, then the option counts), advance (a step of the objective), pay_pct (changes the objective's pay), tally (the line on the victory screen). Every room needs one option without item or Luz cost, so no mission can get stuck. regions: names per region. Player texts in Tico Spanish, doc 08 tone.",
+  "offers": {
+    "per_week": 3
+  },
+  "lengths": [
+    {
+      "id": "corta",
+      "name": "Corta",
+      "rooms": [
+        8,
+        12
+      ],
+      "camps": 0,
+      "firewood": 0,
+      "elites": 1,
+      "min_combat": 3,
+      "extra_links": 1,
+      "min_far": 4,
+      "xp_mult": 0.5,
+      "reward_mult": 0.7,
+      "reliquias": 0,
+      "provisions_mult": 0.75,
+      "item_pct": 0,
+      "weight": 40,
+      "min_week": 1
+    },
+    {
+      "id": "media",
+      "name": "Media",
+      "rooms": [
+        13,
+        18
+      ],
+      "camps": 1,
+      "firewood": 1,
+      "elites": 1,
+      "min_combat": 5,
+      "extra_links": 2,
+      "min_far": 6,
+      "xp_mult": 1.0,
+      "reward_mult": 1.2,
+      "reliquias": 1,
+      "provisions_mult": 1.2,
+      "item_pct": 40,
+      "weight": 40,
+      "min_week": 1
+    },
+    {
+      "id": "larga",
+      "name": "Larga",
+      "rooms": [
+        19,
+        26
+      ],
+      "camps": 2,
+      "firewood": 2,
+      "elites": 2,
+      "min_combat": 7,
+      "extra_links": 3,
+      "min_far": 7,
+      "xp_mult": 1.5,
+      "reward_mult": 1.8,
+      "reliquias": 2,
+      "provisions_mult": 1.8,
+      "item_pct": 100,
+      "weight": 25,
+      "min_week": 3
+    }
+  ],
+  "types": [
+    {
+      "id": "jefe",
+      "name": "Vencer al jefe",
+      "text": "El que manda aquí tiene que caer. Solo así se limpia la región y vuelve un recuerdo del abuelo.",
+      "objective": "Llegar hasta el fondo y vencer: %s.",
+      "tracker": "Busquen al jefe: %s",
+      "done_text": "El jefe ha caído. Lo que quede de la región puede esperar… o no."
+    },
+    {
+      "id": "explorar",
+      "name": "Reconocer el terreno",
+      "text": "El Guardabosques ocupa un mapa de verdad, no el que dibujó un primo de oídas. Desde un mirador se ve media región sin poner un pie en ella.",
+      "objective": "Explorar %d de los cuartos de la región. Cuenta el que quede despejado y el que se vea desde un mirador.",
+      "tracker": "Cuartos en el mapa",
+      "done_text": "El mapa está completo. El Guardabosques va a querer enmarcarlo.",
+      "goal_pct": {
+        "corta": 85,
+        "media": 80,
+        "larga": 75
+      },
+      "reward_mult": 0.9,
+      "spots": [
+        {
+          "kind": "mirador",
+          "count": {
+            "corta": 1,
+            "media": 2,
+            "larga": 3
+          },
+          "min_share": 0.4
+        }
+      ],
+      "rooms": {
+        "mirador": {
+          "name": "Mirador",
+          "text": "Desde aquí se domina el terreno. Hay papel, hay lápiz y hay quien dibuje; falta decidir cuánto se quedan mirando.",
+          "options": [
+            {
+              "id": "dibujar",
+              "label": "Dibujarlo con calma",
+              "light": 15,
+              "effect": {
+                "survey": 2
+              },
+              "text": "Una hora larga con la candela pegada al papel. Queda todo: pasillos, puertas y lo que se mueve detrás.",
+              "tally": "Miradores dibujados con calma: %d"
+            },
+            {
+              "id": "trepar",
+              "label": "Que alguien trepe más arriba",
+              "effect": {
+                "survey": 3
+              },
+              "text": "Trepa, se amarra con lo que puede y va cantando lo que ve. Abajo apuntan todo.",
+              "tally": "Miradores trepados: %d",
+              "risk": {
+                "pct": 40,
+                "text": "Trepa bien. Baja mal. Entre el golpe y el susto alcanzó a ver lo de al lado, nada más.",
+                "outcome": {
+                  "damage_random": 6,
+                  "stress_random": 8
+                },
+                "effect": {
+                  "survey": 1
+                }
+              }
+            },
+            {
+              "id": "ojear",
+              "label": "Echar un ojo y seguir",
+              "effect": {
+                "survey": 1
+              },
+              "text": "Un vistazo desde la orilla. Los cuartos de al lado, y suficiente.",
+              "tally": "Miradores de pasada: %d"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "regions": {
+    "sotanos": {
+      "labels": {
+        "mirador": [
+          "Respiradero alto",
+          "Escalera de caracol",
+          "Balcón de la cava"
+        ]
+      }
+    },
+    "bosque": {
+      "labels": {
+        "mirador": [
+          "Roble caído sobre la loma",
+          "Peña sin neblina",
+          "Copa de la ceiba"
+        ]
+      }
+    },
+    "canaverales": {
+      "labels": {
+        "mirador": [
+          "Torre del ingenio",
+          "Loma del lindero",
+          "Carreta sobre la loma"
+        ]
+      }
+    },
+    "pueblo_fantasma": {
+      "labels": {
+        "mirador": [
+          "Muro alto de la parroquia",
+          "Balcón del cabildo",
+          "Tejado sin tejas"
+        ]
+      }
+    },
+    "ruinas_volcanicas": {
+      "labels": {
+        "mirador": [
+          "Labio del cráter",
+          "Roca del vigía",
+          "Cornisa de basalto"
+        ]
+      }
+    }
+  }
+}
