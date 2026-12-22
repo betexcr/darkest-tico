@@ -21,15 +21,25 @@ func _ready() -> void:
 func open_title() -> void:
 	await _clear()
 	var title := TitleScreenScene.instantiate() as Control
-	title.continue_requested.connect(_open_hub, CONNECT_ONE_SHOT)
+	title.continue_requested.connect(_on_continue, CONNECT_ONE_SHOT)
 	title.new_campaign_requested.connect(_on_new_campaign, CONNECT_ONE_SHOT)
 	add_child(title)
 
 
-func _on_new_campaign(wipe: bool) -> void:
-	# Without a campaign to continue, the one SaveService made at start is already fresh.
-	if wipe:
-		SaveService.new_campaign()
+## Loads the slot and saves it back at once (this build's save version, last played now). A slot
+## that changed under the title screen and can't be opened shows the title again.
+func _on_continue(slot: int) -> void:
+	if not SaveService.open_slot(slot):
+		await open_title()
+		return
+	SaveService.save_game()
+	await _open_hub()
+
+
+func _on_new_campaign(slot: int) -> void:
+	if not SaveService.start_slot(slot):
+		await open_title()
+		return
 	await _open_hub()
 
 

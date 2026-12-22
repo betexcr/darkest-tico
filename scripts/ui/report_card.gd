@@ -4,7 +4,7 @@ extends RefCounted
 ## - crash_prompt: the title screen's "the game closed suddenly last time" question;
 ## - save_report: writes the zip (BugReport.make_report) and shows where it went, with
 ##   "Abrir carpeta" and "Abrir página de reportes" (BugReport.ISSUES_URL);
-## - newer_save_card: a save from a newer build (doc 14 §5.1): Salir or start another campaign.
+## - newer_save_card: a save from a newer build (doc 14 §5.1): why it doesn't open.
 ## Each returns its dialog; tests press the named buttons.
 
 const CardScript := preload("res://scripts/ui/tooltip_card.gd")
@@ -87,15 +87,14 @@ static func saved_card(host: Node, result: Dictionary) -> AcceptDialog:
 	return dlg
 
 
-## A save from a newer build: Salir (`on_quit`) or Empezar otra campaña (`on_new`; the caller
-## sets the save aside first).
-static func newer_save_card(host: Node, save_version: int, on_quit: Callable, on_new: Callable) -> ConfirmationDialog:
-	var made: Array = _dialog(host, "NewerSaveCard", I18n.t("Partida de una versión más nueva"), I18n.t("Empezar otra campaña"), I18n.t("Salir"))
+## A save from a newer build: why it doesn't open and what to do. Salir (`on_quit`) or Entendido
+## (back to the slots; the save is left alone). Freeing its slot is the slot card's Borrar.
+static func newer_save_card(host: Node, slot: int, save_version: int, on_quit: Callable) -> ConfirmationDialog:
+	var made: Array = _dialog(host, "NewerSaveCard", I18n.t("Partida de una versión más nueva"), I18n.t("Entendido"), I18n.t("Salir del juego"))
 	var dlg: ConfirmationDialog = made[0]
 	var col: VBoxContainer = made[1]
-	col.add_child(CardScript.label(I18n.t("Esta partida es de una versión más nueva del juego (partida v%d; esta versión lee hasta la v%d). Si la abre aquí, se puede dañar.") % [save_version, GameState.SAVE_VERSION], 15, CardScript.TEXT, true, WIDTH))
-	col.add_child(CardScript.label(I18n.t("Instale la versión más nueva para seguir con ella. Si empieza otra campaña, esta partida se guarda aparte (save.newer-v%d.json) y no se borra.") % save_version, 13, CardScript.MUTED, true, WIDTH))
-	dlg.confirmed.connect(on_new)
-	dlg.canceled.connect(on_quit)
+	col.add_child(CardScript.label(I18n.t("La partida %d es de una versión más nueva del juego (partida v%d; esta versión lee hasta la v%d). Si se abriera aquí, se podría dañar.") % [slot, save_version, GameState.SAVE_VERSION], 15, CardScript.TEXT, true, WIDTH))
+	col.add_child(CardScript.label(I18n.t("Para seguir con ella, instale la versión más nueva. Mientras tanto no se toca, y puede jugar en otra partida."), 13, CardScript.MUTED, true, WIDTH))
+	dlg.get_cancel_button().pressed.connect(on_quit)
 	SettingsCardScript.popup(dlg)
 	return dlg

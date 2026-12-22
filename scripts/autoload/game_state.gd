@@ -455,10 +455,19 @@ func dev_set_colones(n: int) -> void:
 	week_colones_out = w_out
 
 
-## A brand-new campaign, as on the very first run: every saved variable goes back to its
-## default (read from a fresh, unattached GameState), then the same setup as at startup
-## (catalogs, starter alforja, the four starter heroes, recruits). The caller wipes the save.
+## A brand-new campaign, as on the very first run (catalogs, starter alforja, the four starter
+## heroes, recruits). The caller takes care of the save.
 func dev_reset_campaign() -> void:
+	clear_campaign()
+	reset_party_from_catalog(true)
+	# P7-09: where a campaign starts in the log (telemetry_report.py --targets counts campaigns).
+	Telemetry.log_event("campaign_start", {"colones": colones, "roster": roster.size()})
+
+
+## GameState as it boots: every variable back to its default (read from a fresh, unattached
+## GameState), catalogs loaded, the starter alforja, nobody in the roster. SaveService calls it
+## before loading a slot, so nothing stays from another campaign (P9-80).
+func clear_campaign() -> void:
 	var fresh: Object = get_script().new()
 	for p in get_script().get_script_property_list():
 		if int(p.get("usage", 0)) & PROPERTY_USAGE_SCRIPT_VARIABLE:
@@ -466,9 +475,6 @@ func dev_reset_campaign() -> void:
 	fresh.free()
 	_load_registries()
 	reset_inventory_to_starter()
-	reset_party_from_catalog(true)
-	# P7-09: where a campaign starts in the log (telemetry_report.py --targets counts campaigns).
-	Telemetry.log_event("campaign_start", {"colones": colones, "roster": roster.size()})
 
 
 ## One more resolve level (its XP, as on the victory screen). Returns a message.
