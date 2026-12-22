@@ -26,7 +26,7 @@
       "desc": "Noviembre: el cementerio se llena de flores y de velas, y los espantos andan más tercos que nunca. Las ánimas cansan a cualquiera, pero en cada rincón aparece algo que el abuelo dejó guardado.",
       "enabled": true,
       "weeks": 4,
-      "effects": { "enemy_hp_pct": { "espantos": 15 }, "reliquias_bonus": 1, "stress_pct": 10 }
+      "effects": { "enemy_hp_pct": { "espantos": 8 }, "reliquias_bonus": 1, "stress_pct": 5 }
     }
   ]
 }

@@ -124,11 +124,11 @@ func _run() -> void:
 	print("Mes de los difuntos: tougher espantos, more Reliquias, more stress")
 	ModifiersScript.set_override(["mes_de_los_difuntos"])
 	var dif: Dictionary = _measure(gs)
-	_check(dif["espanto_hp"] > base["espanto_hp"] and dif["espanto_hp"] <= int(ceil(base["espanto_hp"] * 1.15)) + 1,
+	_check(dif["espanto_hp"] > base["espanto_hp"] and dif["espanto_hp"] <= int(ceil(base["espanto_hp"] * 1.08)) + 1,
 		"espantos have more PV (%d -> %d)" % [base["espanto_hp"], dif["espanto_hp"]])
 	_check(dif["penado_hp"] == base["penado_hp"], "other families keep their PV")
 	_check(base["reliquias"] == 1 and dif["reliquias"] == 2, "a Reliquia grant gives one more (1 -> 2)")
-	_check(base["stress"] == 20 and dif["stress"] == 22, "stress in an expedition +10%% (20 -> %d)" % dif["stress"])
+	_check(base["stress"] == 20 and dif["stress"] == 21, "stress in an expedition +5%% (20 -> %d)" % dif["stress"])
 	_check(is_equal_approx(dif["stress_mult_after"], 1.0), "…and back to normal after the expedition")
 
 	print("Selection: first enabled wins; rotation takes turns; start_week")

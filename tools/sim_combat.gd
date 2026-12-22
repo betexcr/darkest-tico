@@ -37,6 +37,7 @@ extends SceneTree
 ##                       whole party; P9-50/51: trinket sets and cursed trinkets)
 ##   --reform            chains: the party lines up again between fights, as a player does for free
 ##                       on the map (P9-61; without it, a shuffled party fights the next one as it stands)
+##   --season ID         with this season of data/modifiers.json on (P9-03; default: a normal week)
 ##   --no-retreat        the smart policy fights to the end (it retreats by default, P5-05)
 ##   --bring a,b,...     skill ids (P3-17): each hero learns and brings the listed skills of its
 ##                       own class, filling its loadout from the last slot (the basic stays)
@@ -319,6 +320,9 @@ func _parse_args() -> void:
 				k += 1
 			"--gear":
 				_opts["gear"] = true
+			"--season":
+				load("res://scripts/domain/modifiers.gd").set_override([val])
+				k += 1
 			"--no-retreat":
 				_opts["no-retreat"] = true
 			"--reform":
