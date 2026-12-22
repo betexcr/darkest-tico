@@ -17,6 +17,16 @@ Newest entry first. Every agent session ends by adding an entry here (rules: [..
 
 ---
 
+## 2026-12-22 (103) — P9-90c — English: events, regions, story, hints, Glosario
+- **Agent / branch:** Claude Code (orchestrator + task agent) / `betomm/kind-shannon-q7eqk0`
+- **Status after session:** P9-90c done.
+- **P9-90c:**
+  - Changed: `locale/en.po`, `docs/16-english-glossary.md`. No code or data. Branch already merges `betomm/kind-shannon-q7eqk0` up to P9-90b.
+  - Verified: `check_translation.py` 0 untranslated, 0 broken; `validate_data.py` 0 errors; test_i18n, test_glossary, test_hints and test_story pass after the merge. `tools/ui_audit.gd --lang en` at 1.0 and 1.3: 68 passes, 0 findings. A throwaway sweep opened every curio (87), trap (34) and town event (63) card in English at both sizes with the audit rules: 0 findings. The audit's 40 "looks Spanish" texts are names and kept words (Doña, pulpería, Sarchí), plus one placeholder inside the audit tool itself ("Clic: ver la ficha.").
+  - Not verified: the full Godot suite (not run, as the task allowed); test_town_events passed on the half-merged tree but was not rerun after the merge; hint cards were not looked at on screen; no fluent human reader yet.
+  - Decided for the owner: la Caja = "Social Security"; Mano vuelta = "A day's work for a day's work"; "patrón" and "agua de sapo" stay in Spanish; La Llorona, duendes, ánimas and the OIJ get a few words of gloss where they first matter. Two small jokes added in English (municipal funds "Yes, really."; the Tico bullring "where only the bull is safe").
+- **Next step:** English top-up once the running P9 tasks have landed (the save slots texts and later ones have no English yet).
+
 ## 2026-12-22 (102) — P9-80 — three save slots, old save moved to slot 1
 - **Agent / branch:** Claude Code (orchestrator + task agent) / `betomm/kind-shannon-q7eqk0`
 - **Status after session:** P9-80 done.

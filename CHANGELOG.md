@@ -36,8 +36,10 @@ Add your lines under `## [Sin publicar]` in the same commit as the change.
 - *Continuar* abre la última partida jugada. *Nueva campaña* ya no borra nada: usa un espacio vacío. Para liberar uno está *Borrar*, que pregunta antes.
 - Una partida dañada o de una versión más nueva se muestra como tal y no afecta a las otras.
 - El reporte de problemas incluye las tres partidas.
+- Inglés: las curiosidades, trampas, eventos del pueblo, regiones, la historia del abuelo, los consejos y el Glosario ya están traducidos.
 
 ### Dev notes
+- P9-90c: English for curios, traps, town events, regions, story, hints and glossary (1,295 entries); world and story terms in doc 16 §11.
 - P9-80: three save slots (`save_1.json` to `save_3.json`), crash-safe move of `save.json`, `SafeFile`, `Records` autoload, `slot` in telemetry. Save version 24 (unchanged by this task).
 - P9-90b: English for nine data files (1,427 texts) and 18 more glossary rows in doc 16.
 - P9-90a: English glossary (doc 16), every UI string in `en.po`, `tools/check_translation.py` (progress, batch translation, placeholder and plural checks in the validator), `--lang` in `tools/ui_audit.gd`.
