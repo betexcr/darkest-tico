@@ -301,7 +301,7 @@ static func mods_text(mods: Dictionary) -> String:
 	var parts: PackedStringArray = PackedStringArray()
 	for k in mods:
 		parts.append("%+d %s" % [int(mods[k]), I18n.t(str(MOD_LABELS.get(str(k), str(k))))])
-	return ", ".join(parts)
+	return I18n.percents(", ".join(parts))
 
 
 # --- Night ambush -------------------------------------------------------------------------

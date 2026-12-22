@@ -276,7 +276,7 @@ func item_tooltip_parts(item_id: String) -> Dictionary:
 	# described here (ITEM_EFFECT_KEYS in tools/validate_data.py).
 	var who: String = {"ally": tr("un aliado"), "party": tr("toda la cuadrilla"), "enemy": tr("un enemigo")}.get(str(it.get("target", "")), "")
 	if fx.has("heal"):
-		parts.append(tr("Cura %d PV%s") % [int(fx["heal"]), " a " + who if who != "" and str(it.get("target", "")) != "ally" else ""])
+		parts.append(tr("Cura %d PV%s") % [int(fx["heal"]), tr(" a %s") % who if who != "" and str(it.get("target", "")) != "ally" else ""])
 	if fx.has("stress"):
 		var st: int = int(fx["stress"])
 		parts.append((tr("Quita %d de estrés") % -st) if st < 0 else (tr("Suma %d de estrés") % st))
@@ -306,7 +306,7 @@ func item_tooltip_parts(item_id: String) -> Dictionary:
 		var mods: PackedStringArray = PackedStringArray()
 		if ap.get("mods") is Dictionary:
 			for m in ap["mods"]:
-				mods.append("%+d %s" % [int(ap["mods"][m]), I18n.t(str(SkillRanksScript.MOD_NAMES.get(str(m), str(m))))])
+				mods.append(I18n.percents("%+d %s" % [int(ap["mods"][m]), I18n.t(str(SkillRanksScript.MOD_NAMES.get(str(m), str(m))))]))
 		parts.append((tr("Al enemigo: ") if str(it.get("target", "")) == "enemy" else tr("Deja ")) + line + (": " + ", ".join(mods) if not mods.is_empty() else ""))
 	var keys: Array = it.get("curio_keys", [])
 	if not keys.is_empty():

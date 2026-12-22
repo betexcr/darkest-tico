@@ -63,6 +63,12 @@ static func to_name(name: String) -> String:
 	return s
 
 
+## "+5 % daño" -> "+5% damage": Spanish sets a space before the percent sign and other
+## languages don't. The sign as written after a number is a translatable rule (P9-90a).
+static func percents(s: String) -> String:
+	return s.replace(" %", I18n.tc(" %", "i18n:percent"))
+
+
 # --- Data texts (P7-05b) ----------------------------------------------------------------
 
 ## Fields whose string value is player text (tools/extract_strings.py has the same lists).
@@ -72,7 +78,7 @@ const DATA_FIELDS := ["name", "description", "desc", "text", "title", "label", "
 	"objective", "tracker", "done_text", "tally"]
 ## Keys whose value is a map or a list of texts ({m, f}, {family: name}, room labels, bullets).
 const DATA_MAPS := ["class_names", "note_by", "families", "element_text", "family_text", "labels",
-	"bullets"]
+	"bullets", "level_names"]
 
 ## "path|tag" -> [[container, key, spanish, ctx], ...] of every cached tree (keep()).
 static var _kept: Dictionary = {}

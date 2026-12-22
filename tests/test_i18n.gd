@@ -104,6 +104,7 @@ func _english(st) -> void:
 		and I18n.mid_sentence("Segua") == "Segua", "mid_sentence lower-cases a leading article")
 	_check(I18n.to_name("El Mayordomo Hundido") == "al Mayordomo Hundido" and I18n.to_name("La Segua de Niebla") == "a La Segua de Niebla",
 		"to_name contracts 'a El' to 'al' and leaves the rest")
+	_check(load("res://scripts/domain/camping_system.gd").mods_text({"dmg_pct": 5}) == "+5 % daño", "percent texts keep the Spanish space")
 	# Tones come from the code that made the line, not from its words.
 	gs.reset_party_from_catalog()
 	gs.start_mission()
@@ -133,12 +134,18 @@ func _english(st) -> void:
 	_check(opt != null and not opt.disabled and opt.get_item_text(opt.selected) == "English", "…with English picked in Idioma")
 	col.queue_free()
 	await process_frame
-	_check(str(gs.get_item("agua_bendita").get("name")) == "Holy water", "a data name with an English entry shows in English (cached data, live)")
+	_check(str(gs.get_item("agua_bendita").get("name")) == "Holy Water", "a data name with an English entry shows in English (cached data, live)")
 	_check(gs.region_name("sotanos") == "Hacienda Cellars", "…a region name too (read from its file)")
-	_check(I18n.data("items", "items.agua_bendita", "name", "Agua bendita") == "Holy water", "I18n.data finds it by its id (msgctxt)")
-	_check(str(gs.get_item("gallo_pinto").get("name")) == gallo_es, "an item with no English entry stays in Spanish")
-	_check(root.tr("Diario") == "Diario", "a UI string with no English entry stays in Spanish")
-	_check(I18n.mid_sentence("The Butler") == "the Butler", "the article rule is the catalog's")
+	_check(I18n.data("items", "items.agua_bendita", "name", "Agua bendita") == "Holy Water", "I18n.data finds it by its id (msgctxt)")
+	_check(I18n.data("items", "items.no_existe", "name", gallo_es) == gallo_es, "a data text with no English entry stays in Spanish")
+	_check(root.tr("Frase sin traducir") == "Frase sin traducir", "a UI string with no English entry stays in Spanish")
+	_check(root.tr("Diario") == "Journal", "UI strings are translated (P9-90a)")
+	_check(I18n.mid_sentence("The Butler") == "the Butler" and I18n.to_name("The Butler") == "the Butler", "the article rules are the catalog's")
+	# P9-90a: resolve level names, the map's letters and the percent sign.
+	_check(load("res://scripts/domain/resolve_system.gd").level_name(0) == "Greenhorn", "resolve levels have a name in English")
+	_check(load("res://scripts/domain/camping_system.gd").mods_text({"dmg_pct": 5}) == "+5% damage", "no space before the percent sign")
+	var letters: Array = ["combat", "trap", "curio", "camp", "boss"].map(func(t): return load("res://scripts/expedition/map_view.gd").type_letter(t))
+	_check("".join(PackedStringArray(letters)) == "FTCRB", "each room type has its own letter")
 
 	# Back to Spanish: everything as it was.
 	st.set_value("language", "es_CR")
