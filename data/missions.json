@@ -89,7 +89,7 @@
         "media": 80,
         "larga": 75
       },
-      "reward_mult": 0.9,
+      "reward_mult": 0.75,
       "spots": [
         {
           "kind": "mirador",
@@ -250,7 +250,7 @@
         "media": 4,
         "larga": 6
       },
-      "reward_mult": 1.05,
+      "reward_mult": 1.2,
       "carry_slots": 2,
       "chase": {
         "per_carried": 4,

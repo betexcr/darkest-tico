@@ -3,7 +3,7 @@ extends "res://scripts/expedition/expedition_screen.gd"
 ## The expedition screen without its picture, for bot campaigns (P9-10e). tools/playtest_campaign.gd puts
 ## this script on the real scene: every rule, room, event button and fight runs through the real screen's
 ## code; only what nobody looks at is left out (fighters, bars, skill buttons, the log, the light, the
-## camera) and fights run `instant`. About 15 times faster. `--real-ui` plays with the whole screen.
+## camera) and fights run `instant`. About 50 times faster. `--real-ui` plays with the whole screen.
 
 
 ## A fighter nobody draws (the calls combat_controller.gd and the screen make on battle_unit.gd).

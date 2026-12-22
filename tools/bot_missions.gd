@@ -37,6 +37,7 @@ const GUEST_HURT := 0.6
 const TENSE := 35
 ## Worth in colones of what an encargo gives besides colones, to compare them.
 const RELIQUIA_WORTH := 400
+const FRAGMENTO_WORTH := 800
 const XP_WORTH := 60
 ## A type not played in the last weeks is worth this much more (nobody wants four of the same).
 const VARIETY := 1.15
@@ -132,7 +133,8 @@ func _worth(offer: Dictionary, path: String, expedition: Dictionary) -> float:
 	if str(info["reward_item"]) != "":
 		v += gs.item_price(str(info["reward_item"])) * 0.5
 	if offer.is_empty():
-		v += int(ExpeditionLoaderScript.load_region(path).get("generator", {}).get("boss_reward_colones", 0)) * float(expedition.get("reward", 1.0))
+		v += int(ExpeditionLoaderScript.load_region(path).get("generator", {}).get("boss_reward_colones", 0)) * float(expedition.get("reward", 1.0)) \
+			+ FRAGMENTO_WORTH * int(expedition.get("fragmentos", 0))
 	var type: String = str(offer.get("type", MissionsScript.BOSS))
 	return v * (VARIETY if not _played.slice(-VARIETY_WEEKS).has(type) else 1.0)
 

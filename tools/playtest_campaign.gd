@@ -250,9 +250,13 @@ func _run() -> void:
 					var pick: Dictionary = open[(int(_opts["seed"]) + c) % open.size()]
 					_gs.choose_ending(str(pick.get("id", "")))
 					row["ending"] = str(pick.get("id", ""))
+			if str(_opts["rows"]) != "":
+				_append_row(row)
 			if _gs.campaign_won():
 				print("Campaign %d is won in week %d (ending: %s).\n" % [c + 1, int(row["week"]), row.get("ending", "?")])
 				break
+		if int(_opts["missions"]) > 0:
+			continue
 		var prog: Dictionary = _progress(c + 1, rows)
 		_campaigns.append(prog)
 		if _telemetry_on:
@@ -441,6 +445,12 @@ func _play_week() -> Dictionary:
 	row["party"] = "/".join(PackedStringArray(_gs.party.map(func(h): return _short(str(h.get("class_name", "?"))))))
 	row["levels"] = "/".join(PackedStringArray(lvl.map(func(x): return str(x)))) + ", " + str(row.get("region", "?")) + " " + str(_gs.selected_difficulty_id)
 	row["difficulty"] = str(_gs.selected_difficulty_id)
+	# What else is in play this week (P9-98): the season, paths taken and bonds inside the party.
+	var uids: Array = _gs.party.map(func(h): return int(h.get("uid", -1)))
+	row["season"] = str(_gs.active_modifier().get("id", ""))
+	row["paths"] = _gs.party.filter(func(h): return str(h.get("spec", "")) != "").size()
+	row["bonds"] = _gs.bonds.keys().filter(func(k): return Array(str(k).split(":")).all(func(u): return uids.has(int(u)))).size()
+	row["combos"] = 0
 	await _expedition(row)
 	# P7-07 rotation: who went out this week, in a row.
 	var went: Array = _gs.party.map(func(h): return int(h.get("uid", -1)))
@@ -1193,6 +1203,7 @@ func _expedition(row: Dictionary) -> void:
 	screen.expedition_finished.connect(func(reason: String): _finished = reason)
 	root.add_child(screen)
 	await process_frame
+	screen._combat.logged.connect(func(t, _c): row["combos"] += 1 if str(t).begins_with("¡Combo!") else 0)
 	if bool(_opts["log"]):
 		screen._combat.logged.connect(func(t, _c): print("    ", t))
 	var policy = SimPolicyScript.new(screen._combat, _gs, "smart")
@@ -1295,8 +1306,6 @@ func _expedition(row: Dictionary) -> void:
 	_note_balance(row, before, mission)
 	row["loot"] = int(_gs.mission_ledger.get("loot_colones", 0)) + int(_gs.mission_ledger.get("objective_colones", 0))
 	_bot.note_result(_gs.selected_mission_region_path, str(row["difficulty"]), _gs.party, str(row["mission"]), _finished == "objective")
-	if str(_opts["rows"]) != "":
-		_append_row(row)
 	screen.queue_free()
 	await process_frame
 
@@ -1355,7 +1364,7 @@ func _append_row(row: Dictionary) -> void:
 	var f := FileAccess.open(str(_opts["rows"]), FileAccess.READ_WRITE if FileAccess.file_exists(str(_opts["rows"])) else FileAccess.WRITE)
 	f.seek_end()
 	var out: Dictionary = {"seed": int(_opts["seed"]), "route": str(_opts["route"])}
-	for k in ["week", "region", "difficulty", "mission", "length", "levels", "result", "fled_fight", "gave_up", "deaths", "rooms_total", "rooms_seen", "moves",
+	for k in ["campaign", "week", "ending", "colones_end", "reliquias_end", "roster", "season", "paths", "bonds", "combos", "region", "difficulty", "mission", "length", "levels", "result", "fled_fight", "gave_up", "deaths", "rooms_total", "rooms_seen", "moves",
 			"max_stress", "stress_start", "stress_end", "stress_up", "breaks", "gained", "used", "bill", "xp", "reliquias", "fragmentos", "have", "need", "done", "pay_pct",
 			"tally", "guest_hp", "light_end", "unfed", "hunger", "camps"]:
 		if row.has(k):

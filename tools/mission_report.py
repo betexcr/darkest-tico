@@ -2,16 +2,16 @@
 """Tables from the campaign bot's expedition rows (P9-10e).
 
     godot --headless --path . -s tools/playtest_campaign.gd -- ... --rows rows.jsonl
-    python3 tools/mission_report.py rows.jsonl [more.jsonl ...] [--by region] [--curve]
+    python3 tools/mission_report.py rows.jsonl [more.jsonl ...] [--by-region] [--curve]
 
 One row per difficulty, mission type and length: how often it is cleared (with a 95% interval and the
 difference with the boss hunt of the same difficulty), what it costs the party, and what it brings:
   net     colones per expedition: found, paid and what the loot sells for, less the items spent and the
           EBAIS for the wounds
-  worth   net + RELIQUIA per Reliquia + XP per point of experience of each hero (the bot's own prices when
-          it compares the week's encargos), as a share of the boss hunt's
-  worth per risk   that share divided by the share of expeditions lost, both against the boss hunt
---by region: cleared % per region. --curve: colones in hand by week (whole campaigns).
+  worth   net + RELIQUIA per Reliquia + FRAGMENTO per Fragmento (bosses only) + XP per point of experience of
+          each hero (the prices the bot compares the week's encargos with), as a share of the boss hunt's
+--by-region: cleared % per region too. --curve: whole campaigns instead (weeks to the ending, deaths, colones
+and Reliquias by week), one group per file.
 """
 import json
 import math
@@ -19,6 +19,7 @@ import sys
 from collections import defaultdict
 
 RELIQUIA = 400
+FRAGMENTO = 800
 XP = 60
 TIERS = ["aprendiz", "veterano", "campeon"]
 TYPES = ["jefe", "explorar", "altares", "santos", "caza", "vecino"]
@@ -47,7 +48,7 @@ def stats(rows):
     nets = [r.get("gained", 0) - r.get("used", 0) - r.get("bill", 0) for r in rows]
     net = sum(nets) / n
     sd = math.sqrt(sum((x - net) ** 2 for x in nets) / max(n - 1, 1))
-    worth = net + RELIQUIA * mean(rows, "reliquias") + XP * mean(rows, "xp")
+    worth = net + RELIQUIA * mean(rows, "reliquias") + FRAGMENTO * mean(rows, "fragmentos") + XP * mean(rows, "xp")
     return {"n": n, "clear": 100 * w / n, "ci": wilson(w, n), "deaths": mean(rows, "deaths"), "net": net, "net_se": sd / math.sqrt(n), "worth": worth}
 
 
@@ -60,8 +61,8 @@ def table(rows):
             continue
         boss = stats(cells[(tier, "jefe", "")]) if cells.get((tier, "jefe", "")) else None
         print(f"\n### {tier}\n")
-        print("| Mission | n | Cleared (95%) | vs boss | Deaths | Rooms | Moves | Fights | Stress: + / top | Found ₡ | Spent ₡ | EBAIS ₡ | Net ₡ (± s.e.) | XP | Reliquias | Worth vs boss |")
-        print("|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|")
+        print("| Mission | n | Cleared (95%) | vs boss | Deaths | Rooms | Moves | Fights | Stress: + / top | Found ₡ | Spent ₡ | EBAIS ₡ | Net ₡ (± s.e.) | XP | Reliquias | Fragm. | Worth vs boss |")
+        print("|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|")
         for t in TYPES:
             for length in LENGTHS:
                 c = cells.get((tier, t, length))
@@ -73,7 +74,7 @@ def table(rows):
                 print(f"| {t}{' ' + length if length else ''} | {s['n']} | {s['clear']:.0f}% ({s['ci'][0]:.0f}–{s['ci'][1]:.0f}) | {vs} | {s['deaths']:.2f}"
                       f" | {mean(c, 'rooms_seen'):.0f}/{mean(c, 'rooms_total'):.0f} | {mean(c, 'moves'):.0f} | {mean(c, 'fights'):.1f}"
                       f" | {mean(c, 'stress_up'):+.0f} / {mean(c, 'max_stress'):.0f} | {mean(c, 'gained'):.0f} | {mean(c, 'used'):.0f} | {mean(c, 'bill'):.0f}"
-                      f" | {s['net']:.0f} ± {s['net_se']:.0f} | {mean(c, 'xp'):.1f} | {mean(c, 'reliquias'):.1f} | {share} |")
+                      f" | {s['net']:.0f} ± {s['net_se']:.0f} | {mean(c, 'xp'):.1f} | {mean(c, 'reliquias'):.1f} | {mean(c, 'fragmentos'):.1f} | {share} |")
         lengths(tier, cells, boss)
 
 
@@ -110,15 +111,57 @@ def by_region(rows):
                 print(f"| {tier} · {length or 'boss hunt'} | " + " | ".join(out) + " |")
 
 
+def campaigns(rows):
+    """Whole campaigns (--curve): one line each, then the colones and Reliquias in hand by week, by group.
+    Files are the groups: `--mission mix` rows in one, `--mission jefe` in the other."""
+    groups = defaultdict(lambda: defaultdict(list))
+    for r in rows:
+        groups[r["file"]][(r.get("seed"), r.get("campaign", 1))].append(r)
+    print("\n| Campaigns | Finished | Weeks to the ending: median (range) | Expeditions | Cleared | Deaths per expedition | Not a boss hunt | Paths / bonds / combos per expedition | Weeks with a season |")
+    print("|---|---:|---:|---:|---:|---:|---:|---:|---:|")
+    for name, g in groups.items():
+        all_rows = [r for c in g.values() for r in c]
+        weeks = sorted(c[-1]["week"] for c in g.values() if c[-1].get("ending"))
+        n = len(all_rows)
+        med = weeks[len(weeks) // 2] if weeks else "—"
+        print(f"| {name} | {len(weeks)} of {len(g)} | {med} ({weeks[0]}–{weeks[-1]}) " if weeks else f"| {name} | 0 of {len(g)} | — ", end="")
+        print(f"| {n} | {100 * sum(map(won, all_rows)) / n:.0f}% | {mean(all_rows, 'deaths'):.2f} | {100 * sum(1 for r in all_rows if r.get('mission', 'jefe') != 'jefe') / n:.0f}%"
+              f" | {mean(all_rows, 'paths'):.1f} / {mean(all_rows, 'bonds'):.1f} / {mean(all_rows, 'combos'):.1f} | {100 * sum(1 for r in all_rows if r.get('season')) / n:.0f}% |")
+    marks = [4, 8, 12, 16, 20, 24, 30, 36, 42, 48]
+    for key, label in (("colones_end", "Colones in hand"), ("reliquias_end", "Reliquias in hand")):
+        print(f"\n| {label}, mean (campaigns still going) | " + " | ".join(f"wk {w}" for w in marks) + " |")
+        print("|---|" + "---:|" * len(marks))
+        for name, g in groups.items():
+            out = []
+            for w in marks:
+                v = [r[key] for c in g.values() for r in c if r["week"] == w and key in r]
+                out.append(f"{sum(v) / len(v):.0f} ({len(v)})" if v else "—")
+            print(f"| {name} | " + " | ".join(out) + " |")
+    print("\n| Tier in campaigns | " + " | ".join(groups) + " |")
+    print("|---|" + "---:|" * len(groups))
+    for tier in TIERS:
+        for boss in (True, False):
+            out = []
+            for g in groups.values():
+                c = [r for x in g.values() for r in x if r.get("difficulty") == tier and (r.get("mission", "jefe") == "jefe") == boss]
+                out.append(f"{100 * sum(map(won, c)) / len(c):.0f}% of {len(c)}, {mean(c, 'deaths'):.2f} deaths" if c else "—")
+            print(f"| {tier}, {'boss hunts' if boss else 'other missions'} | " + " | ".join(out) + " |")
+
+
 def main():
     args = sys.argv[1:]
     rows = []
     for a in args:
         if not a.startswith("--"):
             with open(a, encoding="utf-8") as f:
-                rows += [json.loads(x) for x in f if x.strip()]
+                rows += [{**json.loads(x), "file": a.rsplit("/", 1)[-1].removesuffix(".jsonl")} for x in f if x.strip()]
+    if not rows:
+        sys.exit(__doc__)
+    if "--curve" in args:
+        campaigns(rows)
+        return
     table(rows)
-    if "--by-region" in args or "--by" in args:
+    if "--by-region" in args:
         by_region(rows)
 
 
