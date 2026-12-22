@@ -341,6 +341,17 @@ Look only: no rule, no sound, nothing saved. Data in `data/atmosphere.json`, che
 - **"Reducir movimiento":** no particles, no flicker, still mist, light changes at once. The tiers and regions still look different. `tools/screens.gd` turns it on so its pictures can be compared.
 - **Particles** come from `scripts/ui/fx_particles.gd`, shared with the combat effects. Screenshots: `tools/screens/atmosphere_screenshot.gd`.
 
+## The changing town (P9-42)
+
+Look only; doc 02 §1.1 has the design.
+
+- **Rules** (`scripts/domain/town_growth.gd`): `state_of(building, levels, cleared)`, `needed(state, of)`, `decor(count)`, `progress_line` (the Mejoras tooltip). Everything is worked out from `building_levels` and `regions_cleared`; nothing is saved.
+- **Drawing** (`scripts/hacienda/town_look.gd`, a child of the hub's `Town`): `setup` once the buildings exist, `layout(k)` on every resize, `refresh(window_open)` from `_refresh_town` and `close_building`. It swaps each building's texture (`TownBuilding.set_look`, a cross-fade in the building's own shader), lays shadow or light on the plaza (`GroundLight`, under the buildings; patches in `data/town_growth.json` `ground`) and owns `Decor` (`scripts/hacienda/town_decor.gd`), over the buildings and under the season's weather and tint, so rain and cold light fall on it too.
+- **Clicks:** `set_look` never changes `_mask`: the clickable shape is always the repaired crop's. All crops of a building have the rect in `painted/layout.json` (`tools/validate_town.py` checks the sizes).
+- **What was seen last** is a static in `town_look.gd` (week, slot, states, regions), so an expedition's clears fade in on the way back; loading a game shows the town as it is, without a word.
+- **Cost:** only the crop in use is loaded (a hub holds one per building); the decor redraws 15 times a second while there is any, never with "Reducir movimiento".
+- Screenshots of every state, mixed, hovered, in the rain and at the moment of buying: `tools/screens/town_states_screenshot.gd`. Tests: `tests/test_town_look.gd`.
+
 ## Builds (P8-01, 2026-12-19)
 
 - **Build:** `tools/build.sh [--templates-dir DIR] [--only linux|windows] [--godot PATH] [--no-smoke]` (Godot from `--godot`, `$GODOT` or `godot` on the PATH). It:

@@ -17,6 +17,16 @@ Newest entry first. Every agent session ends by adding an entry here (rules: [..
 
 ---
 
+## 2026-12-22 (115) — P9-42 — the town changes as you improve it
+- **Agent / branch:** Claude Code (orchestrator + task agent) / `betomm/kind-shannon-q7eqk0`
+- **Status after session:** P9-42 review.
+- **P9-42:**
+  - Changed: see BUILT. Also: the hub has four small hooks (`_look`); `town.json` `clip_right` cuts the Taller's and Cantina's crops where another building begins (the Taller's hover outline no longer has a stray blob on its right); `town_cementerio` left `tools/art_manifest.json` (its tool is `tools/town_cementerio.py`) and `assets/town/fallback/` is gone; `tools/sd_local.py --bf16`; glossary entry `aspecto_pueblo`.
+  - Verified: the suite on the merged branch: 67 of 68; the one failure was a wrong pixel probe (the check, not the picture) in the new `test_town_look`, fixed and passing since (run again alone with test_hub, test_keyboard, test_residents, test_glossary). `validate_data.py` 0 errors. Imported pictures with the export settings: 38.6 MB of 60 (the 20 new state crops are 0.9 MB). Looked at every state, mixed, hover, rain and the buying moment at 1280x720 (text 1.0) and at 1920x1080 (text 1.3).
+  - Not verified: a real GPU or Windows; English texts of the new strings (locale not regenerated here).
+  - Decided for the owner: a new campaign starts with the whole town run-down, with one weak light in every building because all services are open from week 1. Thresholds 25% / 75%. No Stable Diffusion pass over the states: the edited painting kept the composition and looked cleaner. The filler houses never change, so the lit annex beside the Clínica stays lit when the Clínica is in ruins. The title screen keeps the repaired town.
+- **Next step:** P9-12, P9-30, P9-10e and P9-81 are being finished; then P9-98 (balance) and the English of the new texts.
+
 ## 2026-12-22 (114) — P9-13 — an expedition in progress is saved and resumed
 - **Agent / branch:** Claude Code (orchestrator + task agent) / `betomm/kind-shannon-q7eqk0`
 - **Status after session:** P9-13 done.

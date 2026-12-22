@@ -1522,7 +1522,14 @@ Every P9 task follows AGENTS §2 and §4, and also:
 - Done when: [ ] each story has at least 4 steps and one choice with an effect; [ ] portraits with metadata; [ ] owner reads the texts
 
 ### P9-42 · M · The town changes as you improve it
-- Status: `todo` · Depends: — · Spec: `02` §1, `11`
+- Status: `review` (Claude Code, `betomm/kind-shannon-q7eqk0`, 2026-12-22: works and is tested; the owner has to look at it. Met: [x] 3 states per upgradable building, with metadata; [x] seams invisible next to neighbours in any state (checked at 1280x720 and 1920x1080, mixed, hovered, in the rain); [x] texture budget holds (38.6 MB imported of 60). Not met: [ ] owner look. The town art box of P9-40 (Cementerio) is met too.) · Depends: — · Spec: `02` §1, `11`
+- Built:
+  - Every building has three pictures (venido a menos, en pie, en su mejor momento), chosen by the share of its upgrade levels bought: from 25% repaired, from 75% thriving (`balance.json` `town.*`). The Cementerio has no upgrades and follows the regular regions cleared (2 of 5, 4 of 5).
+  - The states are edits of today's painting (`tools/town_states.py`, positions in `tools/town_states.json`): lamps, boards, fallen plaster, moss, weeds; or lit windows, fresh paint, flowers. `tools/town_paint.py --states` redoes all of them in under a minute without Stable Diffusion.
+  - The Cementerio is painted into the town (drawn by hand, then img2img; `tools/town_cementerio.py`).
+  - Each cleared region adds to the plaza: bulbs, papel picado, neighbours (`data/town_growth.json`, `scripts/hacienda/town_decor.gd`).
+  - Buying an upgrade: when the window closes the building turns into its new picture, with a few motes of light and one line. Still with "Reducir movimiento".
+  - Rules `scripts/domain/town_growth.gd`, drawing `scripts/hacienda/town_look.gd`, `tools/validate_town.py`, `tests/test_town_look.gd`, `tools/screens/town_states_screenshot.gd`; docs 02 §1.1, 10, 11.
 - Buildings look the same at every upgrade level. Paint three states of each (run-down, repaired, thriving) with `tools/town_paint.py`, chosen by how much of the building's upgrades are bought. Region clears also show in town (lights, people, papel picado).
 - Done when: [ ] 3 states per upgradable building, with metadata; [ ] seams invisible next to neighbours in any state; [ ] texture budget holds (`data/perf_budget.json`); [ ] owner look
 

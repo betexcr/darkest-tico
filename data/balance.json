@@ -108,6 +108,11 @@
     "_doc": "Cementerio (P9-40, doc 02 §14). Once a week, flowers on a grave take flowers_stress stress off every hero in the hacienda. Free.",
     "flowers_stress": 4
   },
+  "town": {
+    "_doc": "How the town looks (P9-42, doc 02 §1.1). The share of a building's upgrade levels that must be bought (rounded up) for its repaired and thriving pictures; a building without upgrades counts regular regions cleared instead. Looks only.",
+    "repaired_share": 0.25,
+    "thriving_share": 0.75
+  },
   "residents": {
     "_doc": "Town residents (P9-41, doc 02 §12.3, data/residents.json). new_per_week: how many of them have something new to say in one week. wait_weeks: weeks between two conversations with the same one, unless the step sets its own wait.",
     "new_per_week": 2,
