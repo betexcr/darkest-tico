@@ -1282,9 +1282,9 @@ Broken down 2026-12-19 (same mandate). Doc 06 §5: a stable day-1 patch, a hotfi
 - Done when: [ ] every armor icon shows the object; [ ] metadata; [ ] validator clean
 
 ### P8-09 · S · Release builds on GitHub
-- Status: `in-progress (Claude Code, release/0.8.0-beta, 2026-12-22)` · Depends: P8-01, P8-03 · Spec: `14` §2
+- Status: `review` (Claude Code, `release/0.8.0-beta`, 2026-12-22: the owner opens the Windows zip from the draft release, merges the branch and publishes) · Depends: P8-01, P8-03 · Spec: `14` §2
 - Owner 2026-12-22: release an `.exe` so people can help test. A push to `release/**` builds Windows and Linux, starts both with `-- --smoke` (the `.exe` on Windows) and leaves a draft release with the changelog's notes. First version: 0.8.0-beta. `tools/build.sh` also works in Git Bash on Windows.
-- Done when: [ ] the workflow passes on GitHub; [ ] the draft release holds both downloads; [ ] the owner opened the Windows zip (doc 14 §2.8) and published it
+- Done when: [x] the workflow passes on GitHub; [x] the draft release holds both downloads; [ ] the owner opened the Windows zip (doc 14 §2.8) and published it
 
 ### P8-10 · S · Three tests fail on the owner's Windows PC
 - Status: `todo` · Depends: — · Spec: `10` "QA"

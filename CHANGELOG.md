@@ -62,7 +62,7 @@ Primera versión para descargar y probar. La campaña se puede jugar de principi
 - **Sacar a un vecino**: hay gente que no volvió. Hay que encontrarla y traerla con vida hasta la entrada, a pie o a cuestas, con los guardianes detrás.
 
 ### Dev notes
-- P8-09: release builds on GitHub (`.github/workflows/release.yml`: both builds, the `.exe` smoke-tested on Windows, a draft release), `tools/release_notes.py`, `tools/build.sh` also runs in Git Bash on Windows. Save version 24.
+- P8-09: release builds on GitHub (`.github/workflows/release.yml`: both builds, the `.exe` smoke-tested on Windows, a draft release), `tools/release_notes.py`, `tools/build.sh` also runs in Git Bash on Windows. Save version 24. Sizes: Windows zip 78 MB, Linux tar.gz 68 MB.
 - P9-10a: missions framework (`data/missions.json`, `scripts/domain/missions.gd`, `scripts/state/mission_state.gd`, doc 13 §3.9), mission lengths, the hub's board, the objective tracker, *Reconocer el terreno*.
 - P9-10b: mission types `altares` and `santos` (type keys `light_tax`, `carry_slots`, `chase`).
 - P9-10c: mission type `caza` (`prey`), built on the roaming mini-boss's hooks.
