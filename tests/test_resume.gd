@@ -55,6 +55,17 @@ func _run() -> void:
 	svc.start()
 	svc.start_slot(1)
 
+	await _tests()
+
+	svc.enabled = false
+	for f in DirAccess.get_files_at(dir):
+		DirAccess.remove_absolute(ProjectSettings.globalize_path(dir.path_join(f)))
+	DirAccess.remove_absolute(ProjectSettings.globalize_path(dir))
+	print("%d failure(s)" % _fail)
+	quit(1 if _fail > 0 else 0)
+
+
+func _tests() -> void:
 	_test_every_variable()
 	_test_round_trips()
 	await _test_expeditions()
@@ -64,13 +75,6 @@ func _run() -> void:
 	_test_broken_runs()
 	await _test_title()
 	_test_cost()
-
-	svc.enabled = false
-	for f in DirAccess.get_files_at(dir):
-		DirAccess.remove_absolute(ProjectSettings.globalize_path(dir.path_join(f)))
-	DirAccess.remove_absolute(ProjectSettings.globalize_path(dir))
-	print("%d failure(s)" % _fail)
-	quit(1 if _fail > 0 else 0)
 
 
 # --- Helpers ------------------------------------------------------------------------------
@@ -140,7 +144,7 @@ func _test_every_variable() -> void:
 	var seen: Array = []
 	var s: Script = gs.get_script()
 	while s != null:
-		if s.resource_path.get_file() in ["expedition_state.gd", "mission_state.gd"]:
+		if s.resource_path.get_file() in ["expedition_state.gd", "mission_state.gd", "quest_state.gd"]:
 			var below: Array = s.get_base_script().get_script_property_list().map(func(p): return p["name"])
 			for p in s.get_script_property_list():
 				var v: String = str(p["name"])

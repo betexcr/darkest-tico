@@ -57,6 +57,8 @@ const ResidentButtonScript := preload("res://scripts/hacienda/resident_button.gd
 const HintCardScript := preload("res://scripts/ui/hint_card.gd")
 const SettingsCardScript := preload("res://scripts/ui/settings_card.gd")
 const MissionBoardScript := preload("res://scripts/hacienda/mission_board.gd")
+const QuestCardScript := preload("res://scripts/ui/quest_card.gd")
+const QuestNoticeScript := preload("res://scripts/ui/quest_notice.gd")
 const TownBuildingScript := preload("res://scripts/hacienda/town_building.gd")
 const TownLookScript := preload("res://scripts/hacienda/town_look.gd")
 const TownGrowthScript := preload("res://scripts/domain/town_growth.gd")
@@ -147,6 +149,8 @@ var _equip_open: bool = false
 ## Building id -> whether its "Mejoras" fold is open (closed by default, owner 2026-11-23).
 var _mejoras_open: Dictionary = {}
 var _equip_bar: Button
+var _quest_notice: Button
+const NOTICE_Y := 118.0
 var _painted_rects: Dictionary = {}
 
 
@@ -204,6 +208,9 @@ func _ready() -> void:
 		Sfx.play("week")
 	_build_event_button()
 	_build_journal_button()
+	_quest_notice = QuestNoticeScript.new(self)  # P9-30
+	add_child(_quest_notice)
+	move_child(_quest_notice, $Building.get_index())
 	# P9: the Archivo Familiar (Bitácora…).
 	var archive := ArchiveButtonScript.new()
 	archive.host = self
@@ -243,6 +250,9 @@ func _ready() -> void:
 
 ## P9-10: the mission board opened from the bottom bar picked something.
 func mission_picked() -> void:
+	for i in _difficulty_option.item_count:  # a hero's story may raise it (GameState.pick_quest)
+		if str(ResolveSystemScript.difficulties()[i].get("id", "")) == GameState.selected_difficulty_id:
+			_difficulty_option.select(i)
 	_refresh_difficulty_labels()
 	_say("")
 
@@ -367,6 +377,7 @@ func _refresh() -> void:
 	_refresh_who()
 	_refresh_event_button()
 	_refresh_journal_button()
+	refresh_quests()
 	_refresh_recruits()
 	_refresh_roster()
 	MissionBoardScript.label_button(_btn_mission)
@@ -377,7 +388,16 @@ func _refresh() -> void:
 	if not refusing.is_empty():
 		_btn_start.text = tr("No quieren ir")
 		_btn_start.tooltip_text = tr("%s no quiere ir a una expedición tan fácil: suba la dificultad o cambie la cuadrilla.") % ", ".join(refusing.map(func(h): return str(h.get("name", "?"))))
+	elif GameState.expedition_block_reason() != "":  # P9-30: a story without its hero
+		_btn_start.disabled = true
+		_btn_start.tooltip_text = GameState.expedition_block_reason()
 	_fit_bars()
+
+
+## P9-30: the note about a story nobody has read, in the sky next to the heroes' panel.
+func refresh_quests() -> void:
+	_quest_notice.refresh()
+	_quest_notice.position = Vector2($Right.get_global_rect().position.x - _quest_notice.size.x - 14.0, NOTICE_Y)
 
 
 ## P7-04: the banner and the bottom bar stay inside the screen at every text size. The
@@ -1400,9 +1420,9 @@ func _show_hero_sheet(h: Dictionary) -> void:
 		chips.add_child(CardScript.chip(tr("Virtud: %s") % StressSystemScript.virtud_name(str(h["virtud_id"])), Color(0.45, 0.72, 0.4), 11))
 	if GameState.is_in_party(h):
 		chips.add_child(CardScript.chip(tr("Cuadrilla · posición %d") % (GameState.party.find(h) + 1), Color(0.72, 0.56, 0.3), 11))
-	var path_chip: Control = SpecBoxScript.chip(h)
-	if path_chip != null:
-		chips.add_child(path_chip)
+	for extra_chip in [SpecBoxScript.chip(h), QuestCardScript.chip(h)]:
+		if extra_chip != null:
+			chips.add_child(extra_chip)
 	if GameState.busy_place(h) != "":
 		chips.add_child(CardScript.chip(tr("Esta semana en %s") % GameState.busy_place(h), Color(0.5, 0.55, 0.7), 11))
 	titles.add_child(chips)
@@ -1411,6 +1431,10 @@ func _show_hero_sheet(h: Dictionary) -> void:
 	top.add_child(titles)
 	col.add_child(top)
 	col.add_child(CardScript.rule())
+	var story: Control = QuestCardScript.sheet_section(self, dlg, h)  # P9-30
+	if story != null:
+		col.add_child(story)
+		col.add_child(CardScript.rule())
 	# Stats.
 	col.add_child(CardScript.section(tr("Estadísticas")))
 	var grid := GridContainer.new()
@@ -1605,6 +1629,8 @@ func _roster_row(h: Dictionary) -> Control:
 		extra = tr(" · Quebranto: %s") % StressSystemScript.affliction_name(aff)
 	elif str(h.get("virtud_id", "")) != "":
 		extra = tr(" · Virtud: %s") % StressSystemScript.virtud_name(str(h["virtud_id"]))
+	if GameState.quest_heroes().has(h):  # P9-30
+		extra += tr(" · Tiene algo que contar")
 	if GameState.in_clinic(h):
 		extra += tr(" · En la Clínica esta semana")
 	elif HubActivitiesScript.is_busy(h):
@@ -1733,6 +1759,9 @@ func _on_start_pressed() -> void:
 		return
 	if not GameState.party_refusals().is_empty():
 		_hub_status.text = tr("Héroes de mucha resolución no salen a expediciones fáciles: sube la dificultad o cambia la cuadrilla.")
+		return
+	if GameState.expedition_block_reason() != "":
+		_hub_status.text = GameState.expedition_block_reason()
 		return
 	# Covered for exploring every room: nothing to ask.
 	if GameState.missing_provisions("", "full").is_empty():

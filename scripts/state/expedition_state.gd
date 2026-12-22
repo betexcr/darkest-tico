@@ -1,6 +1,6 @@
 extends "res://scripts/state/hacienda_state.gd"
 
-## GameState, layer 3 of 7 (P9-02, doc 13 §1): one expedition from start_mission to complete_mission.
+## GameState, layer 3 of 8 (P9-02, doc 13 §1): one expedition from start_mission to complete_mission.
 ## Rooms, Luz, hunger, curios, hazards, the roaming mini-boss, fight set-up, rewards. New mission rules are
 ## pure functions in scripts/domain/; this file holds the running mission and applies them.
 
