@@ -1281,6 +1281,16 @@ Broken down 2026-12-19 (same mandate). Doc 06 §5: a stable day-1 patch, a hotfi
 - Found by P8-04: 37 of 40 armor icons in `assets/items` show a person wearing the garment instead of the garment itself, so they read badly on the hero sheet and in the Taller. Their manifest subjects now ask for the empty garment hanging on an iron hook (still life), with person/face/body in the negative; regenerated on CPU with the same seeds. The three that already showed the object (delantal de herrería, coraza de comal, coraza de carreta) are kept.
 - Done when: [ ] every armor icon shows the object; [ ] metadata; [ ] validator clean
 
+### P8-09 · S · Release builds on GitHub
+- Status: `in-progress (Claude Code, release/0.8.0-beta, 2026-12-22)` · Depends: P8-01, P8-03 · Spec: `14` §2
+- Owner 2026-12-22: release an `.exe` so people can help test. A push to `release/**` builds Windows and Linux, starts both with `-- --smoke` (the `.exe` on Windows) and leaves a draft release with the changelog's notes. First version: 0.8.0-beta. `tools/build.sh` also works in Git Bash on Windows.
+- Done when: [ ] the workflow passes on GitHub; [ ] the draft release holds both downloads; [ ] the owner opened the Windows zip (doc 14 §2.8) and published it
+
+### P8-10 · S · Three tests fail on the owner's Windows PC
+- Status: `todo` · Depends: — · Spec: `10` "QA"
+- Found by P8-09: on Windows (Godot 4.7.2, headless) `test_sfx` ("the same id right away is throttled"), `test_ui` ("each portrait's frame hugs its picture") and `test_perf_budget` (`static_mb` grows 16–17 MB over 1 expedition, budget 12) fail every time, also on `main` b4108b3. The same commit passes on GitHub (Linux). Find out whether each is the test or the game on Windows; the memory growth matters most, because players are on Windows.
+- Done when: [ ] each cause is known; [ ] the suite passes on Windows and on GitHub
+
 ---
 
 ## P9 — Variety, voices and replay (owner 2026-12-21)

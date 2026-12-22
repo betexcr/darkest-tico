@@ -4,14 +4,16 @@
 #   tools/build.sh [--templates-dir DIR] [--only linux|windows] [--godot PATH] [--no-smoke]
 #
 # - Fetches the official export templates for the Godot version in use into DIR (default:
-#   ~/.local/share/godot/export_templates/<ver>, where Godot looks), unless they are there.
+#   where Godot looks: ~/.local/share/godot/export_templates/<ver>, or
+#   %APPDATA%/Godot/export_templates/<ver> on Windows), unless they are there.
 #   With another DIR, the default place becomes a symlink to it.
 # - Imports the project (the *.import files are not in git), writes the texture import settings
 #   from data/perf_budget.json (tools/texture_import.py, P7-06) and imports again what changed,
 #   then runs --export-release for each preset in export_presets.cfg into build/<platform>/.
 # - The Windows file/product version fields are synced from application/config/version in
 #   project.godot first (Windows wants four numbers: 0.7.0-beta -> 0.7.0.0).
-# - After the Linux export, the build is started headless with `-- --smoke`
+# - Works on Linux and in Git Bash on Windows (P8-09).
+# - The build for the system it runs on is then started headless with `-- --smoke`
 #   (scripts/bootstrap/smoke_check.gd: every data file in the pack, title, town, one expedition
 #   played to its end). A failure, SCRIPT ERROR or missing file fails the build. --no-smoke skips
 #   it. (Release templates ignore `-s`, so tests/smoke_expedition.gd can't run on a build.)
@@ -23,6 +25,14 @@ GODOT="${GODOT:-godot}"
 TEMPLATES_DIR=""
 ONLY=""
 SMOKE=1
+case "$(uname -s)" in
+	MINGW*|MSYS*|CYGWIN*)
+		HOST=windows
+		TEMPLATES_ROOT="$(cygpath -u "$APPDATA")/Godot/export_templates" ;;
+	*)
+		HOST=linux
+		TEMPLATES_ROOT="${XDG_DATA_HOME:-$HOME/.local/share}/godot/export_templates" ;;
+esac
 
 while [[ $# -gt 0 ]]; do
 	case "$1" in
@@ -30,7 +40,7 @@ while [[ $# -gt 0 ]]; do
 		--only) ONLY="$2"; shift 2 ;;
 		--godot) GODOT="$2"; shift 2 ;;
 		--no-smoke) SMOKE=0; shift ;;
-		-h|--help) sed -n '2,17p' "$0"; exit 0 ;;
+		-h|--help) sed -n '2,19p' "$0"; exit 0 ;;
 		*) echo "build.sh: unknown argument $1" >&2; exit 2 ;;
 	esac
 done
@@ -46,7 +56,7 @@ esac
 TAG="${GODOT_VER%.*}-${GODOT_VER##*.}"
 # 4.7.0 releases are tagged "4.7-stable".
 TAG="${TAG/.0-/-}"
-DEFAULT_DIR="${XDG_DATA_HOME:-$HOME/.local/share}/godot/export_templates/$GODOT_VER"
+DEFAULT_DIR="$TEMPLATES_ROOT/$GODOT_VER"
 TEMPLATES_DIR="${TEMPLATES_DIR:-$DEFAULT_DIR}"
 
 # --- Templates -----------------------------------------------------------------------------
@@ -88,7 +98,8 @@ if [[ "$(cd "$TEMPLATES_DIR" && pwd -P)" != "$(mkdir -p "$DEFAULT_DIR" 2>/dev/nu
 fi
 
 # --- Version -------------------------------------------------------------------------------
-VERSION="$(sed -n 's/^config\/version="\(.*\)"$/\1/p' "$ROOT/project.godot")"
+# (tr: a Windows checkout may have CRLF line ends.)
+VERSION="$(tr -d '\r' <"$ROOT/project.godot" | sed -n 's/^config\/version="\(.*\)"$/\1/p')"
 [[ -n "$VERSION" ]] || { echo "build.sh: no application/config/version in project.godot" >&2; exit 1; }
 NUM="${VERSION%%-*}"
 NUM="${NUM%%+*}"
@@ -137,13 +148,13 @@ for p in "${PLATFORMS[@]}"; do
 	fi
 done
 
-# --- Linux smoke ---------------------------------------------------------------------------
-if [[ "$SMOKE" == 1 && " ${PLATFORMS[*]} " == *" linux "* ]]; then
-	bin="$ROOT/build/${OUT[linux]}"
+# --- Smoke (only the build this system can run) --------------------------------------------
+if [[ "$SMOKE" == 1 && " ${PLATFORMS[*]} " == *" $HOST "* ]]; then
+	bin="$ROOT/build/${OUT[$HOST]}"
 	# Godot's own leak report at quit ("... at exit", "leaked") is not a failure.
 	bad='SCRIPT ERROR|Parse Error|^ERROR:|not found|Cannot open|Failed loading|No loader found'
 	errors() { grep -E "$bad" "$1" | grep -vE 'at exit|leaked' >&2; }
-	echo "== Smoke: -- --smoke (data files, title, town, one expedition)"
+	echo "== Smoke ($HOST): -- --smoke (data files, title, town, one expedition)"
 	log="$ROOT/build/smoke.log"
 	if ! "$bin" --headless -- --smoke >"$log" 2>&1 || errors "$log"; then
 		tail -n 30 "$log" >&2

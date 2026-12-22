@@ -17,6 +17,19 @@ Newest entry first. Every agent session ends by adding an entry here (rules: [..
 
 ---
 
+## 2026-12-22 (107) — P8-09 — 0.8.0-beta: release builds on GitHub
+- **Agent / branch:** Claude Code / `release/0.8.0-beta` (from `main` b4108b3)
+- **Status after session:** P8-09 in-progress (the workflow has not run on GitHub yet); P8-10 added as `todo`.
+- **Changed:**
+  - `.github/workflows/release.yml`: a push to `release/**` builds both platforms, starts them with `-- --smoke` (the `.exe` on Windows) and leaves a draft release.
+  - `tools/release_notes.py`: release notes from `CHANGELOG.md`. `tools/build.sh` also runs in Git Bash on Windows; `.gitattributes` keeps `*.sh` with LF.
+  - Version 0.8.0-beta (`project.godot`, `export_presets.cfg`, `CHANGELOG.md`, press texts, bug form). `test_title_settings.gd` checks the version against the changelog instead of a typed number.
+  - Save v24 is closed by this release: the next change of shape bumps to v25 (AGENTS §6, `campaign_save.gd` comment, doc 14 §2).
+- **Verified:** validator 0 errors; `--smoke` in the editor passes; suite on Windows 53 of 56, and the 3 failures (P8-10) also happen on unchanged `main`. `build.sh` run in Git Bash with a stand-in Godot and templates only.
+- **Not verified / risks:** the workflow itself, a real export of this version, the `.exe` on a real window. `betomm/kind-shannon-q7eqk0` still adds keys to v24: after this merges it must take `main` and move them to v25.
+- **Decisions needed:** none.
+- **Next step:** P8-09: push `release/0.8.0-beta`, open the pull request into `main`, and fix `.github/workflows/release.yml` until the draft release `v0.8.0-beta` holds the Windows zip and the Linux tar.gz. Then the owner does doc 14 §2.8–9.
+
 ## 2026-12-22 (106) — P9-10a, P9-10b, P9-10c, P9-10d — five mission types (encargos)
 - **Agent / branch:** Claude Code (orchestrator + task agent) / `betomm/kind-shannon-q7eqk0`
 - **Status after session:** P9-10a done; P9-10b done; P9-10c done; P9-10d done.

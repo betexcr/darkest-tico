@@ -335,7 +335,9 @@ Look only: no rule, no sound, nothing saved. Data in `data/atmosphere.json`, che
   - imports the project (`*.import` files are not in git), writes the texture import settings from `data/perf_budget.json` `textures` into them (`tools/texture_import.py`, P7-06, doc 13 §7) and imports again what changed;
   - syncs the Windows `file_version` / `product_version` / `file_description` in `export_presets.cfg` from `application/config/version` (Windows wants four numbers: `0.7.0-beta` → `0.7.0.0`, and the full version goes in the description);
   - runs `--headless --export-release` for each preset into `build/<platform>/` (in `.gitignore`, with a `.gdignore` so the editor skips it). Logs go to `build/export_<platform>.log`;
-  - after the Linux export, runs the smoke check (below) and prints the sizes.
+  - runs the smoke check (below) on the build of the system it is on, and prints the sizes.
+- **On GitHub (P8-09):** `.github/workflows/release.yml` runs it on every push to a `release/**` branch, starts the zipped `.exe` on a Windows machine too, and leaves a draft release (doc 14 §2.7).
+- **On Windows (P8-09):** run it in Git Bash with `--godot /c/Godot/Godot_v4.7.2-stable_win64.exe`; templates go to `%APPDATA%/Godot/export_templates/4.7.2.stable`. `.gitattributes` keeps `*.sh` with LF, or Git Bash can't run them.
 - **Outputs** (0.7.0-beta, 2026-12-19). The `.pck` sits next to the binary (not embedded), so a hotfix that only changes data or scripts could ship just the `.pck`.
 
   | Preset | Files | Size |
