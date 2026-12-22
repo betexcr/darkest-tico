@@ -33,6 +33,9 @@ const BalanceScript := preload("res://scripts/domain/balance.gd")
 const TrapRulesScript := preload("res://scripts/domain/trap_rules.gd")
 const CardScript := preload("res://scripts/ui/tooltip_card.gd")
 const CombatControllerScript := preload("res://scripts/combat/combat_controller.gd")
+const ArenaChipScript := preload("res://scripts/ui/arena_chip.gd")
+const CombosScript := preload("res://scripts/domain/combos.gd")
+const TelegraphScript := preload("res://scripts/domain/telegraph.gd")
 const ItemHoverScript := preload("res://scripts/ui/item_hover.gd")
 const ModifiersScript := preload("res://scripts/domain/modifiers.gd")
 const ContrastScript := preload("res://scripts/ui/contrast.gd")
@@ -613,6 +616,10 @@ func _show_enemy_info(e: Dictionary) -> void:
 		kind.append(tr("mutación: %s") % mname)
 	if not kind.is_empty():
 		lines.append("[color=#c9b98f]%s[/color]" % " · ".join(kind))
+	# P9-21: what it announced, with the ways out.
+	var intent: PackedStringArray = TelegraphScript.lines(e)
+	if not intent.is_empty():
+		lines.append("[color=#ffb050][b]! %s[/b][/color]\n%s" % [TelegraphScript.title(e["_prepared"]), "\n".join(intent)])
 	if bool(e.get("dead", false)):
 		lines.append(tr("Derrotado."))
 	elif not GameState.party_can_scout():
@@ -1809,6 +1816,7 @@ func _start_combat_from_context(node_id: String) -> void:
 	_combat.start(_fight_party, squad, fight_units, _enemy_units,
 		bool(ctx.get("is_elite", false)), bool(ctx.get("is_boss", false)), _combat_is_ambush or surprise == "party",
 		surprise == "enemies", note)
+	ArenaChipScript.show_on($Stage, _combat.arena)
 
 
 func _update_turn_label() -> void:
@@ -1946,7 +1954,8 @@ func _on_hero_turn(hero: Dictionary) -> void:
 		var cursed: bool = CurseRulesScript.blocks_skill(hero, sk)  # P9-51
 		_bar_button(str(sid), str(sk.get("kind", "attack")), tr("%s (rango %d)") % [sk.get("name", sid), rank],
 			(tr("Maldición: en pelea solo puede usar habilidades de ataque") + "\n" if cursed else "") + _skill_tooltip(sk),
-			func(): _begin_pending({"side": side, "skill": sk}), usable, rank, SkillRanksScript.max_rank(), str(_bar_slot + 1))
+			func(): _begin_pending({"side": side, "skill": sk}), usable, rank, SkillRanksScript.max_rank(), str(_bar_slot + 1),
+			CombosScript.ready_note(hero, sk, _combat.targets_for(sk)) if usable and str(sk.get("kind", "")) == "attack" else "")
 		if not usable and not cursed:
 			blocked += 1
 	_bar_button("_items", "item", tr("Alforja"), tr("Usar un artículo (agua de pipa, venda, café...). Usarlo gasta el turno."),
@@ -1999,7 +2008,7 @@ func _bar_begin() -> void:
 
 
 func _bar_button(icon_id: String, kind: String, title: String, body: String, action: Callable,
-		enabled: bool = true, rank: int = 0, max_rank: int = 5, key: String = "") -> void:
+		enabled: bool = true, rank: int = 0, max_rank: int = 5, key: String = "", combo: String = "") -> void:
 	var kids: Array = _bar_kids()
 	var b
 	if _bar_slot < kids.size():
@@ -2010,6 +2019,7 @@ func _bar_button(icon_id: String, kind: String, title: String, body: String, act
 	_bar_slot += 1
 	b.setup(icon_id, kind, title, body, rank, max_rank)
 	b.set_hotkey(key if key != "" else str(BAR_KEYS.get(icon_id, "")))
+	b.set_combo(combo)
 	b.action = action
 	b.disabled = not enabled
 	b.modulate = Color.WHITE if enabled else Color(1, 1, 1, 0.35)
@@ -2127,6 +2137,7 @@ func _on_combat_over(victory: bool) -> void:
 	GameState.equip_turn_hero = {}
 	_selected_enemy = {}
 	_hide_enemy_info()
+	ArenaChipScript.show_on($Stage, {})
 	_pending = {}
 	_clear_selectable()
 	var nd: Dictionary = GameState.mission_nodes_index.get(_combat_node_id, {})

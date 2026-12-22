@@ -68,6 +68,7 @@ func _run() -> void:
 	gs = root.get_node("GameState")
 	se = load("res://scripts/domain/status_effects.gd")
 	gs.reset_party_from_catalog()
+	load("res://scripts/domain/balance.gd").override("arenas.chance", 0.0)  # P9-22 has its own test
 	gs.start_mission()
 	_test_squads()
 	_test_embargado()
@@ -83,6 +84,7 @@ func _run() -> void:
 	_test_drops()
 	_test_infernales()
 	load("res://scripts/domain/balance.gd").reset()
+	load("res://scripts/domain/balance.gd").override("arenas.chance", 0.0)
 	print("%d failure(s)" % _fail)
 	quit(1 if _fail > 0 else 0)
 
@@ -232,6 +234,7 @@ func _test_light_and_theft() -> void:
 	await cc._enemy_turn(bat)
 	_check(gs.mission_light == 80 + int(bat["on_hit_light"]), "a bat bite takes %d Luz (80 -> %d)" % [int(bat["on_hit_light"]), gs.mission_light])
 	bal.reset()
+	bal.override("arenas.chance", 0.0)
 	gs.mission_light = 100
 	var duende: Dictionary = gs.make_enemy("duende_sotano", 1)
 	_setup([duende])
@@ -241,6 +244,7 @@ func _test_light_and_theft() -> void:
 	bal.override("combat.hit_max", 1.0)
 	await cc._enemy_turn(duende)
 	bal.reset()
+	bal.override("arenas.chance", 0.0)
 	var stolen: int = int(duende.get("stolen", 0))
 	_check(stolen > 0 and gs.colones == 500 - stolen, "the Duende steals %d colones" % stolen)
 	cc._apply_damage_to_enemy(duende, 999)

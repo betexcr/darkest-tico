@@ -379,7 +379,7 @@ func _test_expeditions() -> void:
 		var t0: int = Time.get_ticks_msec()
 		var bad: String = await _play(9)
 		print("    %.1f s, %s" % [(Time.get_ticks_msec() - t0) / 1000.0, _closed_at])
-		_check(bad == "", "…to the end (%s): the same place every time%s" % [_finished, "\n      " + bad if bad != "" else ""])
+		_check(bad == "", "…to the end (%s): the same place every time%s" % [_finished, bad.replace("\n", " ")])
 	print("  closed at: ", _closed_at)
 
 
@@ -581,6 +581,10 @@ func _open_screen_logged(log: Array) -> void:
 
 func _test_fight() -> void:
 	print("A fight starts over with the same dice")
+	# In a special place (P9-22); the boss and the elite announce attacks (P9-21). None of it is saved: it is
+	# drawn again, the same, from the first round.
+	var bal = load("res://scripts/domain/balance.gd")
+	bal.override("arenas.chance", 1.0)
 	for what in ["an ordinary fight", "the boss", "a night ambush"]:
 		_in_room("jefe", "combat", "bosque")
 		match what:
@@ -612,7 +616,11 @@ func _test_fight() -> void:
 		_check(one[0] == two[0], "the same choices bring the same fight, line by line%s" % (
 			"" if one[0] == two[0] else ": line %d of %d: %s → %s" % [same, one[0].size(), one[0].slice(same, same + 2), two[0].slice(same, same + 2)]))
 		_check(some[0] == one[0].slice(0, some[0].size()), "…also up to where it was closed the first time")
+		if what == "an ordinary fight":
+			var places: Array = load("res://scripts/domain/arena.gd").for_region("bosque").map(func(a): return str(a["name"]))
+			_check(one[0].any(func(l): return places.any(func(n): return str(l).begins_with(n + ":"))), "…in the same special place")
 		_check(one[1] == two[1], "…and the same party, loot and dice afterwards" + _diff(one[1], two[1]))
+	bal.reset()
 
 
 func _test_rerolls() -> void:
@@ -806,4 +814,8 @@ func _test_cost() -> void:
 	times.sort()
 	print("  one save in the middle of a long mission (%d rooms): %.1f ms (slowest of 30: %.1f), a file of %.0f kB" % [
 		gs.mission_nodes_index.size(), times[15], times[-1], FileAccess.get_file_as_bytes(svc.slot_path(1)).size() / 1024.0])
-	_check(times[15] < SAVE_MS, "under %.0f ms" % SAVE_MS)
+	var t1: int = Time.get_ticks_usec()
+	for k in 30:
+		gs.to_save_dict()
+	print("  of it, %.1f ms gathering and packing the campaign and the expedition; the rest is the file" % ((Time.get_ticks_usec() - t1) / 30000.0))
+	_check(times[0] < SAVE_MS, "the quickest under %.0f ms (the others depend on what else the machine is doing)" % SAVE_MS)

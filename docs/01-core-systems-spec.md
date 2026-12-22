@@ -77,6 +77,7 @@ Implemented (P1-03a). Rules: `scripts/domain/formation.gd`; combat: `combat_cont
   1. Higher base speed
   2. Higher resolve level
   3. Random
+- **Announced attacks** (P9-21, doc 05 §2.9): a hero that a boss or elite is aiming its announced attack at always plays before it lands.
 
 ### 2.3 Hit, Crit, and Damage
 
@@ -95,6 +96,8 @@ Implemented (P1-05) in `scripts/domain/combat_resolver.gd`:
 - **Crits** (owner 2026-11-11, Darkest Dungeon style):
   - A hero's crit relieves 3 stress for every living hero.
   - Enemies crit too: 5% base, or `crit` in `enemies.json` (bosses 8). An enemy crit deals ×1.5 damage and +10 stress to the hero hit (after stress resist and stress mods).
+
+- **Guard** halves physical damage until the hero's next turn; magic goes through it, except an announced attack (P9-21), whose damage and stress it halves either way.
 
 ### 2.4 Death's Door Equivalent
 
@@ -119,6 +122,16 @@ Implemented (P1-05, `CombatResolver.death_save_chance`):
 - Control: stun, pull, push, root. (Stun: Atarantado. Pull, push and shuffle: `move_target` / `shuffle_target`. Root: Amarrado. See §2.1.)
 - Utility: mark, guard, riposte, stealth, taunt.
 - Mental: fear, paranoia, panic spikes.
+
+### 2.6 Class Combos (P9-20)
+
+Two heroes working together: one leaves a status on an enemy (the **opening**), another uses a skill that makes the most of it (the **finisher**).
+
+- The finisher must be a different hero from the one who left the status. Any hero's skill or weapon effect can open, not items or curios.
+- One opening pays one combo. The status stays on the enemy, but it has to be left again to open another. A missed finisher doesn't spend it; a resisted status opens nothing.
+- Effects: more damage, more crit chance, a small heal for the worst-hurt hero, a little stress off the party, or one more status.
+- The action bar marks a skill with a combo ready (gold frame, two linked rings, first line of the tooltip); every finisher's tooltip explains its combo at all times; the log and a floating text name it when it lands. The Glosario lists them all.
+- Rules `scripts/domain/combos.gd`, data `data/combos.json` (table in doc 03), tests `tests/test_combos.gd`.
 
 ## 3) Stress and Affliction Model
 

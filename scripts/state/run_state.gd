@@ -16,7 +16,9 @@ const RUN_VARS := ["current_region_id", "mission_region_data", "mission_light", 
 	"current_node_id", "visited_node_ids", "previous_node_id", "cleared_node_ids", "objective_node_id", "mission_params",
 	"combat_context", "pending_hazards", "pending_scout_note", "node_item_uses", "scouted_node_ids", "mission_difficulty",
 	"mission_firewood", "camped_node_ids", "mission_roaming", "mission", "mission_start_snapshot", "mission_event",
-	"mission_ledger", "inventory"]
+	"mission_ledger", "inventory",
+	# Also a key of the campaign's save, but JSON sorts it, and a new bond is drawn in its order.
+	"bonds"]
 ## Variables of expedition_state.gd and mission_state.gd that the run leaves out.
 const NOT_IN_RUN := {
 	"mission_nodes_index": "the rooms of mission_region_data by id: built again on load",

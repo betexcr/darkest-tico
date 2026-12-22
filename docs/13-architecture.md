@@ -90,6 +90,7 @@ Units are plain dictionaries everywhere. A hero is one dictionary that lives in 
 | `bonds` | `{"<uid>:<uid>": "compadres" \| "pleito"}`, lower uid first (P9-11c, doc 01 §3.5). Empty when missing; pairs with an unknown hero or kind are dropped on load |
 | `inventory` | `[{id, qty}]`, the shared alforja |
 | `records` | What the hacienda remembers (P9, `scripts/domain/records.gd`): `log` and `totals` of the Bitácora, `since_week`, `fallen` and `flowers` of the Cementerio, `bestiary` (what is known of each enemy). Missing parts load empty |
+| `residents` | The town's residents (P9-41, `scripts/domain/residents.gd`): `heard`, `chose`, `last`, this week's `offers` and `sales`. Missing: every story starts from the beginning, two conversations a week |
 | `week_colones` | `{in, out}`: colones gained and spent since the last week ended (telemetry) |
 | `run` | The expedition in progress (§2.2); missing in the hacienda and in saves from 0.8.0-beta or older |
 | `run_over` | The victory screen's summary while it is open, packed like `run`; missing otherwise |
@@ -136,13 +137,13 @@ Closing the game, a crash or "Volver al título" never ends an expedition: *Cont
 
 **Nothing can be rolled again.** What a choice brings is applied and saved before its card shows, and the dice are saved too, so closing the game before choosing and choosing the same brings the same.
 
-**Fights** are saved at their start and at their end, not in between. A fight cut short starts over from round 1 with the same PV, enemies, surprise and dice: the same decisions bring the same fight, other decisions may not. A defeat is saved with the last blow (`CombatController.combat_decided`), a retreat when it works, a victory with its loot before the card.
+**Fights** are saved at their start and at their end, not in between. A fight cut short starts over from round 1 with the same PV, enemies, surprise and dice: the same decisions bring the same fight, other decisions may not. What only exists inside a fight (statuses, the special place, an announced attack, a combo's opening) is not saved: it is rolled again, the same, from round 1. So a new rule of that kind needs nothing here except rolling with `Dice`. A defeat is saved with the last blow (`CombatController.combat_decided`), a retreat when it works, a victory with its loot before the card.
 
 **What is in `run`:** `region`, `mission`, `at` and `build` in plain text (the title screen reads them), and `state`: everything else through `var_to_bytes`, zstd and base64, with a SHA-256 `check`. It is not JSON because JSON turns whole numbers into decimals and rounds the decimals, and then a fight rolls differently. `godot --headless --path . -s tools/show_run.gd -- <save_1.json> [variable …]` prints it.
 
 **A run that can't be resumed** (damaged; or naming a region, room, item, enemy, curio, trap, class, skill or hero this build doesn't have) is dropped with a warning: the party is in the hacienda with what the campaign's own keys say, the fallen in the graveyard, and the hub says so once. A run written by another build has its heroes brought up to date like the roster's.
 
-**Cost:** one save in the middle of a long mission (21 rooms, a fight ready) takes 2–3 ms and the file is about 20 kB (headless, cloud container, 2026-12-22). `tests/test_resume.gd` prints the figure and fails above 60 ms.
+**Cost:** one save in the middle of a long mission (21 rooms, a fight ready) takes 2–7 ms, about 1 ms of it packing and the rest writing and reading back the file, which is 20–30 kB (headless, cloud container, 2026-12-22). `tests/test_resume.gd` prints the figure and fails when even the quickest of 30 is above 60 ms.
 
 **Adding a variable to the expedition:**
 1. Declare it in `expedition_state.gd` or `mission_state.gd`, with plain data only (no nodes, no objects), and reset it in `start_mission` or `end_mission_abandon`.

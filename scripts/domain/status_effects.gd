@@ -268,6 +268,8 @@ static func stat(unit: Dictionary, key: String) -> int:
 	for b in unit.get("camp_buffs", []):
 		if b is Dictionary and b.get("mods", null) is Dictionary:
 			n += int(b["mods"].get(key, 0))
+	# P9-22: where they stand in this fight (scripts/domain/arena.gd).
+	n += int((unit.get("_arena_mods", {}) as Dictionary).get(key, 0))
 	return n
 
 

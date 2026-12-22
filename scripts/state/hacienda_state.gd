@@ -680,7 +680,7 @@ func heal_cost(hero: Dictionary) -> int:
 		return 0
 	var base: int = maxi(missing * BalanceScript.int_of("hub.heal_cost_per_hp"), BalanceScript.int_of("hub.heal_min_cost"))
 	return int(round(base * tier_price_mult(hero) * TownEventsScript.service_mult(active_event(), "ebais")
-		* (1.0 - upgrade_effect("clinica", "heal_discount"))))
+		* (1.0 - upgrade_effect("clinica", "heal_discount")) * ResidentsScript.sale_mult(residents, "clinica", week)))
 
 
 func heal_hero(hero: Dictionary) -> String:
@@ -816,7 +816,7 @@ func clinic_options(hero: Dictionary) -> Array:
 		var q: Dictionary = QuirksScript.get_quirk(id)
 		var op: String = QuirksScript.op_for(id)
 		var price: int = int(round(QuirksScript.cost(op, hero) * TownEventsScript.service_mult(active_event(), "clinica")
-			* (1.0 - upgrade_effect("clinica", "cost_discount"))))
+			* (1.0 - upgrade_effect("clinica", "cost_discount")) * ResidentsScript.sale_mult(residents, "clinica", week)))
 		var acts: Array = []
 		var wanted: Array = [["remove", tr("Quitar") if op != "disease" else tr("Curar")]]
 		if op == "positive" and not bool(e.get("locked", false)):
@@ -970,7 +970,7 @@ func roll_elite_reliquia() -> String:
 ## cost upgrade (P3-18), × the town event.
 func activity_cost(building_id: String, activity_id: String, hero: Dictionary = {}) -> int:
 	var mult: float = tier_price_mult(hero) * (1.0 - upgrade_effect(building_id, "cost_discount")) \
-		* TownEventsScript.service_mult(active_event(), building_id)
+		* TownEventsScript.service_mult(active_event(), building_id) * ResidentsScript.sale_mult(residents, building_id, week)
 	return HubActivitiesScript.cost(HubActivitiesScript.activity(building_id, activity_id), mult)
 
 
@@ -1283,6 +1283,96 @@ func leave_flowers(uid: int) -> String:
 		if h is Dictionary and not bool(h.get("dead", false)):
 			StressSystemScript.add_stress(h, -calm)
 	return tr("Flores para %s. En la hacienda se habla más bajito esa tarde: estrés -%d a cada héroe.") % [g.get("name", "?"), calm]
+
+
+# --- Town residents (P9-41, doc 02 §12.3; data/residents.json) -----------------------------
+
+## What the residents know about the campaign (scripts/domain/residents.gd `met`).
+func resident_ctx() -> Dictionary:
+	var fallen: Array = records["fallen"].filter(func(g): return int(g.get("back", 0)) == 0)
+	return {"week": week, "clears": RegionProgressScript.cleared_count(regions_cleared), "colones": colones,
+		"cleared": regions_cleared.keys().filter(func(r): return _region_is_cleared(str(r))),
+		"story": story_flags.keys().filter(func(k): return bool(story_flags[k])),
+		"deaths": RecordsScript.dead_count(records), "event": active_event_id,
+		"fallen_last_week": not fallen.is_empty() and int(fallen[-1].get("week", 0)) == week - 1}
+
+
+## Closed by the week's town event (`closed_by`): nobody to talk to.
+func resident_away(r: Dictionary) -> bool:
+	return r.get("closed_by", []).any(func(c): return TownEventsScript.is_closed(active_event(), str(c)))
+
+
+## Ids of the residents with something new to say this week (drawn the first time it is asked).
+func resident_offers() -> Array:
+	if int(residents["offers"].get("week", -1)) != week:
+		var away: Array = ResidentsScript.all().filter(resident_away).map(func(r): return str(r["building"]))
+		residents["offers"] = {"week": week, "ids": ResidentsScript.draw(residents, resident_ctx(), away)}
+	return residents["offers"]["ids"]
+
+
+## The new conversation of `resident_id` ({} if they have nothing new this week).
+func resident_step(resident_id: String) -> Dictionary:
+	if not resident_offers().has(resident_id):
+		return {}
+	return ResidentsScript.next_step(ResidentsScript.get_resident(resident_id), residents, resident_ctx())
+
+
+## Why a choice can't be taken now ("" if it can).
+func resident_choice_block(choice: Dictionary) -> String:
+	var fx: Dictionary = choice.get("effects", {})
+	if colones < -int(fx.get("colones", 0)):
+		return tr("No alcanza: cuesta %d ₡.") % -int(fx["colones"])
+	if fx.has("give") and item_count(str(fx["give"])) <= 0:
+		return tr("Hace falta llevar: %s.") % get_item(str(fx["give"])).get("name", "?")
+	if fx.has("item") and inventory.size() >= inventory_slots() and item_count(str(fx["item"])) <= 0:
+		return tr("No cabe en la alforja: haga campo primero.")
+	return ""
+
+
+## What a choice does, one short line per effect, for its button.
+func resident_effect_lines(choice: Dictionary) -> PackedStringArray:
+	var fx: Dictionary = choice.get("effects", {})
+	var out := PackedStringArray()
+	if fx.has("colones"):
+		out.append(tr("%+d ₡") % int(fx["colones"]))
+	if fx.has("reliquias"):
+		out.append(tr_n("+%d Reliquia", "+%d Reliquias", int(fx["reliquias"])) % int(fx["reliquias"]))
+	if fx.has("give"):
+		out.append(tr("Entrega: %s") % get_item(str(fx["give"])).get("name", "?"))
+	if fx.has("item"):
+		out.append(tr("Recibe: %s") % get_item(str(fx["item"])).get("name", "?"))
+	if fx.has("stress"):
+		out.append(tr("%+d de estrés a cada héroe") % int(fx["stress"]))
+	if fx.has("sale"):
+		out.append(tr("%s: %d%% esta semana") % [ResidentsScript.place_name(str(fx["sale"]["at"])), int(fx["sale"]["pct"])])
+	return out
+
+
+## Answers a resident: the conversation is over and the choice does what it says. "" or why not.
+func resident_answer(resident_id: String, choice_id: String) -> String:
+	var step: Dictionary = resident_step(resident_id)
+	for c in step.get("choices", []):
+		if str(c["id"]) != choice_id:
+			continue
+		var why: String = resident_choice_block(c)
+		if why != "":
+			return why
+		var fx: Dictionary = c.get("effects", {})
+		colones += int(fx.get("colones", 0))
+		reliquias += int(fx.get("reliquias", 0))
+		if fx.has("give"):
+			remove_item(str(fx["give"]), 1)
+		if fx.has("item"):
+			add_item(str(fx["item"]), 1)
+		if fx.has("stress"):
+			for h in roster:
+				if not bool(h.get("dead", false)):
+					StressSystemScript.add_stress(h, int(fx["stress"]))
+		if fx.has("sale"):
+			residents["sales"][str(fx["sale"]["at"])] = {"week": week, "pct": int(fx["sale"]["pct"])}
+		ResidentsScript.hear(residents, resident_id, str(step["id"]), choice_id, week)
+		return ""
+	return tr("Ya no se puede.")
 
 
 func resurrect(uid: int) -> String:
