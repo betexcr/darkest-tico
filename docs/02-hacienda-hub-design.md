@@ -100,6 +100,12 @@ The EBAIS stays a button on each roster row. Mejoras de Hacienda has no picture 
 - Rank purchase is in the hub: a row for the selected hero, with ranks 1–5 gated by resolve level and doc 04 §3.3 prices. Rules are in doc 01 §6.3.
 - Skill unlocks built (P3-17, 2026-11-24): under the 4 skills the hero brings, the class's other 3 with "Aprender — N ₡" (once per hero) or, once learned, "Llevar…" (a menu of the 3 skills it can replace; free, in town only) and their own rank button. The hero sheet lists what the hero knows but left at home and what is still to learn. Rules in doc 01 §6.3.
 
+### Paths of the trade (P9-31, 2026-12-21)
+
+- Between the skills and "Otras habilidades" the page shows the class's two paths (`scripts/ui/spec_box.gd`): name, stat bonus, the skills it changes (the changed card on hover) and "Tomar este camino". Below Resolución 4 the buttons are off and say what is missing. A click asks first, with the full text and "Es para siempre"; after that only the chosen path shows.
+- It is free: reaching that resolve is the price. Closed with the Casa Comunal and on an expedition.
+- The hero card and sheet carry a chip: "Puede escoger camino", then "Camino: …". Rules in doc 01 §6.4.
+
 ### Upgrades built (P3-16, 2026-11-20)
 
 - *Maestría de Oficio*: the max rank starts at 3; two levels raise it to 4 and 5.

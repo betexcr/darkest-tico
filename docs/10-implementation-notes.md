@@ -170,6 +170,10 @@ With hero accuracy in the dark (owner 2026-11-12: Penumbra −3, Oscuro −6, Ne
 
 
 
+### Paths (P9-31, 2026-12-21)
+
+`--spec <path id>[,<path id>…]` gives those paths of `data/specializations.json` to the heroes of the party whose class they belong to; `--spec auto` gives each hero the one the campaign bot would take (`best_path` in `tools/sim_policy.gd`). The bot picks attacks by damage only, so the sim understates paths built on statuses. Results: `docs/playtests/2026-12-21-p9-31.md`.
+
 ## Campaign bot and crash soak (P6-51, 2026-12-19)
 
 `tools/playtest_campaign.gd` plays the whole campaign, from the Sótanos to the Portón's ending:
