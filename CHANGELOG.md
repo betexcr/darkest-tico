@@ -6,6 +6,14 @@ Add your lines under `## [Sin publicar]` in the same commit as the change.
 
 ## [Sin publicar]
 
+## [0.8.0-beta] — 2026-12-22
+
+Primera versión para descargar y probar. La campaña se puede jugar de principio a fin, pero sigue en construcción:
+
+- Si cerrás el juego en media expedición, esa expedición se pierde. La hacienda y los héroes sí quedan guardados.
+- Lo mejor es jugarla en español: en inglés todavía faltan los encargos, las frases de los héroes y otros textos.
+- A los encargos les faltan unos dibujos y no están bien balanceados todavía. Contanos si se sienten muy fáciles o muy difíciles.
+
 ### Para jugadores
 - **Nuevo:** versiones para Windows y Linux, listas para descargar y jugar sin instalar Godot.
 - **Nuevo: Reportar problema.** En *Ajustes* (y en la pantalla de título si el juego se cerró de golpe) se guarda un .zip con la partida, el registro del juego y la versión, para adjuntarlo en la página de reportes. No se envía nada solo.
@@ -14,7 +22,7 @@ Add your lines under `## [Sin publicar]` in the same commit as the change.
 - **Mejorado:** retratos, dibujos de edificios, números de la ficha del héroe y la insignia de resolución explican qué son al pasar el ratón.
 - **Arreglado:** la pantalla de victoria después de un jefe ya no deja el botón "Volver a la hacienda" fuera de la pantalla; se puede desplazar.
 - **Mejorado:** el juego pesa mucho menos (el paquete de datos bajó de 115 MB a 35 MB) y ya no va acumulando memoria de video con cada expedición.
-- **Nuevo: Idioma → English (prueba).** En *Ajustes* ya se puede escoger inglés: por ahora solo están traducidos el menú de inicio, los Ajustes, unos botones de la pelea, los Sótanos y el Agua bendita; todo lo demás sigue en español. Sirve para probar que el juego se puede traducir.
+- **Nuevo: Idioma → English (prueba).** En *Ajustes* ya se puede escoger inglés. Casi todo está traducido; lo que falta sale en español.
 - **Nuevo:** el juego tiene ícono propio (la cabeza del Cadejo negro) en la ventana, en la barra de tareas y en el .exe de Windows.
 - **Nuevo: juegos de accesorios.** Algunos accesorios hacen juego: con la *Faja de sabanero* y el *Pañuelo rojo de sabanero* puestos, el héroe gana el *Atuendo de sabanero* (+1 Velocidad, +2 Precisión, +10% contra Atarantado). La tarjeta del accesorio y la del héroe lo muestran.
 
@@ -54,6 +62,7 @@ Add your lines under `## [Sin publicar]` in the same commit as the change.
 - **Sacar a un vecino**: hay gente que no volvió. Hay que encontrarla y traerla con vida hasta la entrada, a pie o a cuestas, con los guardianes detrás.
 
 ### Dev notes
+- P8-09: release builds on GitHub (`.github/workflows/release.yml`: both builds, the `.exe` smoke-tested on Windows, a draft release), `tools/release_notes.py`, `tools/build.sh` also runs in Git Bash on Windows. Save version 24. Sizes: Windows zip 78 MB, Linux tar.gz 68 MB.
 - P9-10a: missions framework (`data/missions.json`, `scripts/domain/missions.gd`, `scripts/state/mission_state.gd`, doc 13 §3.9), mission lengths, the hub's board, the objective tracker, *Reconocer el terreno*.
 - P9-10b: mission types `altares` and `santos` (type keys `light_tax`, `carry_slots`, `chase`).
 - P9-10c: mission type `caza` (`prey`), built on the roaming mini-boss's hooks.

@@ -17,6 +17,19 @@ Newest entry first. Every agent session ends by adding an entry here (rules: [..
 
 ---
 
+## 2026-12-22 (107) — P8-09 — 0.8.0-beta: release builds on GitHub
+- **Agent / branch:** Claude Code / `release/0.8.0-beta` (from `main` b4108b3)
+- **Status after session:** P8-09 review (the owner tries the build and publishes); P8-10 added as `todo`.
+- **Changed:**
+  - `.github/workflows/release.yml`: a push to `release/**` builds both platforms, starts them with `-- --smoke` (the `.exe` on Windows) and leaves a draft release.
+  - `tools/release_notes.py`: release notes from `CHANGELOG.md`. `tools/build.sh` also runs in Git Bash on Windows; `.gitattributes` keeps `*.sh` with LF.
+  - Version 0.8.0-beta (`project.godot`, `export_presets.cfg`, `CHANGELOG.md`, press texts, bug form). `test_title_settings.gd` checks the version against the changelog instead of a typed number.
+  - Save v24 is closed by this release: the next change of shape bumps to v25 (AGENTS §6, `campaign_save.gd` comment, doc 14 §2).
+- **Verified:** validator 0 errors; `--smoke` in the editor passes; suite on Windows 53 of 56, and the 3 failures (P8-10) also happen on unchanged `main`. `build.sh` run in Git Bash with a stand-in Godot and templates only. On GitHub (run 50977521494): both builds export (`.exe` 109 MB + `.pck` 42 MB; zip 78 MB, Linux tar.gz 68 MB), both end in `SMOKE PASS`, the `.exe` on Windows from the zip, and the draft release holds both files.
+- **Not verified / risks:** the `.exe` in a real window (GitHub starts it headless); the soak, `--long`, random-seed and screenshot-diff steps of doc 14 §2 were not run for this test release. `betomm/kind-shannon-q7eqk0` still adds keys to v24: after this merges it must take `main` and move them to v25.
+- **Decisions needed:** none.
+- **Next step:** the owner does doc 14 §2.8–9: try the Windows zip from the draft release `v0.8.0-beta`, merge pull request 1 with a merge commit, press Publish release. Agents: take `main` into `betomm/kind-shannon-q7eqk0`, bump `SAVE_VERSION` to 25 with the v24 fixture before adding more keys (`tests/fixtures/README.md`), then P9-10e.
+
 ## 2026-12-22 (106) — P9-10a, P9-10b, P9-10c, P9-10d — five mission types (encargos)
 - **Agent / branch:** Claude Code (orchestrator + task agent) / `betomm/kind-shannon-q7eqk0`
 - **Status after session:** P9-10a done; P9-10b done; P9-10c done; P9-10d done.

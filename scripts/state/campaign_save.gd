@@ -7,8 +7,9 @@ extends "res://scripts/state/mission_state.gd"
 const HintsScript := preload("res://scripts/domain/hints.gd")
 
 
-## v24 is the P9 version: every P9 task adds its own keys to it (unreleased, so no bump per
-## task), and each key must load with a safe default when it is missing.
+## v24 ships in 0.8.0-beta, so it is closed. The next change of shape bumps to v25 (fixture of v24
+## first), which then takes every new key until the next release; each key must load with a safe
+## default when it is missing.
 const SAVE_VERSION := 24
 
 
