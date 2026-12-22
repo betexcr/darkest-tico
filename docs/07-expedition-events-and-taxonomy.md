@@ -23,6 +23,18 @@ Companion to [01-core-systems-spec.md](01-core-systems-spec.md). Use these table
 - `camp` count: boss hunts as the region says; short 0, medium 1, long 2.
 - Dead-end branches may attach `curio` + `trap` pairs for risk/reward.
 
+### 2.1 Mission rooms (P9-10)
+
+| `mission_kind` | Mission | Choices |
+|---|---|---|
+| `mirador` | Reconocer el terreno | Draw it (Luz), climb higher (risk), take a look |
+| `altar` | Limpiar los altares | Holy water, break it (elite fight), pray it backwards (stress, risk of a curse) |
+| `santo` | Los santos robados | Wrap it (Luz), pad it (bandage), on the shoulder (risk of a chip); "Hacer campo" when the alforja is full |
+| `rastro` | Espanto suelto | Read it (Luz), bait (2 gallo pinto), shout (stress, it attacks now) |
+| `cautivo` | Sacar a un vecino | Fight the guards, sneak (Luz, risk), sign a voucher (pay) |
+
+Their texts and numbers are in `data/missions.json`; each region gives its own names to the rooms (`regions.<id>.labels`).
+
 ## 3) Curio table (starter set)
 
 Roll or place by biome. Format: `id` — interaction — outcomes (weighted).

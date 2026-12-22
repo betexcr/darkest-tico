@@ -1092,8 +1092,11 @@ func _show_explore_actions() -> void:
 	var flee := Button.new()
 	flee.text = tr("Abandonar expedición")
 	flee.tooltip_text = tr("Volver a la hacienda sin completar el objetivo. La cuadrilla se lleva los colones y artículos que ya encontró; no hay paga del objetivo ni experiencia de resolución.")
+	if GameState.mission_leave_warning() != "":
+		flee.tooltip_text += " " + GameState.mission_leave_warning()
 	flee.pressed.connect(_on_flee_pressed)
 	_skills.add_child(flee)
+	_mission.add_guest_button(_skills)
 	_add_snuff_button()
 
 
@@ -1120,6 +1123,8 @@ func _on_snuff_pressed() -> void:
 func _on_flee_pressed() -> void:
 	if _mode != Mode.EXPLORE:
 		return
+	for l in GameState.mission_abandoned():
+		_log_line(l, "cc7744")
 	_end_expedition("flee", tr("La cuadrilla vuelve a la hacienda sin terminar el trabajo. Se llevan lo que ya habían encontrado; la paga del objetivo y la experiencia se quedan en el sótano."))
 
 
@@ -1266,7 +1271,7 @@ func _card_dialog(title: String, fill: Callable, then: Callable = Callable()) ->
 	add_child(dlg)
 	dlg.popup_centered()
 	await get_tree().process_frame
-	if is_instance_valid(dlg):
+	if is_instance_valid(dlg) and dlg.visible:  # not closed in that same frame
 		dlg.reset_size()
 		dlg.popup_centered()
 
@@ -1569,6 +1574,9 @@ func _camp_sleep() -> void:
 	var chance: int = CampingSystemScript.ambush_chance(GameState.mission_light, _camp_watch, GameState.party, GameState.region_ambush_bonus())
 	GameState.mission_light = GameState.light_max()
 	GameState.mark_node_cleared(GameState.current_node_id)
+	var rested: String = GameState.mission_camped()  # P9-10d
+	if rested != "":
+		_log_line(rested, "66aa66")
 	if randi() % 100 < chance:
 		_close_event()
 		_log_line(tr("¡Emboscada nocturna! Algo sale de la oscuridad."), "e06050")

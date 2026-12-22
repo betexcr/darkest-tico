@@ -132,6 +132,7 @@ func _run() -> void:
 	_altars()
 	_saints()
 	_hunt()
+	_neighbour()
 	_abandon()
 	_saved()
 	_boss_hunt()
@@ -339,6 +340,59 @@ func _hunt() -> void:
 	prey["alert"] = false
 	res = gs.mission_choose("gritar")
 	_check(bool(res["fight"]) and gs.roaming_here() and gs.combat_context["surprise"] == "party", "shouting brings it now, on its terms")
+	gs.end_mission_abandon()
+
+
+func _neighbour() -> void:
+	print("Sacar a un vecino (P9-10d)")
+	_fresh()
+	seed(24)
+	_start("vecino", "media", "bosque", 1)
+	_check(not gs.guest_alive() and not gs.guest_draws_attack() and gs.mission_abandoned().is_empty(), "not found yet: no neighbour, no attacks on them, leaving costs nothing")
+	gs.current_node_id = gs.mission_rooms("cautivo")[0]
+	var vale: Dictionary = gs.mission_options().filter(func(o): return o["id"] == "vale")[0]
+	_check(str(vale["label"]).contains("-35"), "a choice paid out of the mission's pay says so (%s)" % vale["label"])
+	gs.mission_choose("vale")
+	var g: Dictionary = gs.mission["guest"]
+	var start: String = str(gs.mission_region_data["start_node"])
+	_check(gs.guest_alive() and gs.guest_needs_carrier() and gs.mission_goal_rooms() == [start] and int(gs.mission["pay_pct"]) == -35, "out: now back to the entrance")
+	var full: int = int(g["hp_max"])
+	gs.set_guest_carrier(0)
+	var res: Dictionary = gs.hit_guest(6)
+	_check(int(res["dmg"]) == 6 and int(g["hp"]) == full - 6 and not gs.guest_needs_carrier(), "walking, they take the whole hit")
+	var h: Dictionary = gs.party[0]
+	gs.set_guest_carrier(int(h["uid"]))
+	res = gs.hit_guest(6)
+	_check(int(res["dmg"]) == 3 and h["camp_buffs"].size() == 1, "carried, half of it, and the one who carries is slower")
+	gs.set_guest_carrier(int(gs.party[1]["uid"]))
+	_check(h["camp_buffs"].is_empty() and gs.party[1]["camp_buffs"].size() == 1, "somebody else takes over")
+	gs.party[1]["dead"] = true
+	_check(gs.guest_needs_carrier(), "the one who carried falls: it has to be decided again")
+	gs.party[1]["dead"] = false
+	gs.add_item("venda_manta", 1)
+	var before: int = int(g["hp"])
+	_check(gs.heal_guest_with_item() > 0 and int(g["hp"]) > before and gs.item_count("venda_manta") == 0, "a bandage heals them")
+	g["hp"] = 1
+	gs.mission_camped()
+	_check(int(g["hp"]) == 1 + int(ceil(full * 0.5)), "a night at the fogata, half of their PV")
+	var drawn: int = 0
+	for _k in 1000:
+		drawn += 1 if gs.guest_draws_attack() else 0
+	_check(drawn > 160 and drawn < 280, "they draw about 22%% of the single attacks (%d of 1000)" % drawn)
+	gs.current_node_id = start
+	_check(gs.mission_update() and bool(gs.mission["done"]), "at the entrance: done")
+	gs.end_mission_abandon()
+	_heal()
+	_start("vecino", "corta", "sotanos")
+	gs.current_node_id = gs.mission_rooms("cautivo")[0]
+	gs.mission_choose("vale")
+	_check(gs.mission_leave_warning() != "" and not gs.mission_abandoned().is_empty() and int(gs.party[0]["stress"]) > 0, "leaving them behind costs stress, and the button warns")
+	_heal()
+	gs.set_guest_carrier(0)
+	res = gs.hit_guest(999)
+	_check(bool(res["dead"]) and bool(gs.mission["failed"]) and int(gs.party[0]["stress"]) > 0 and not gs.guest_alive(), "dead: the mission is lost and it weighs on everyone")
+	gs.current_node_id = str(gs.mission_region_data["start_node"])
+	_check(not gs.mission_update() and gs.mission_goal_rooms().is_empty(), "…for good")
 	gs.end_mission_abandon()
 
 

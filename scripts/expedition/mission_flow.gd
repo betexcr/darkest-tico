@@ -20,10 +20,12 @@ func _init(p_screen) -> void:
 	screen = p_screen
 	tracker = TrackerScript.new()
 	tracker.name = "MissionTracker"
+	GameState.guest_changed.connect(refresh)
 	screen.get_node("Stage").add_child(tracker)
 	screen.get_node("Stage").move_child(tracker, screen.get_node("Stage/EventPanel").get_index())
 
 
+## Redraws the tracker (GameState.guest_changed too, in the middle of a fight).
 func refresh() -> void:
 	tracker.show_mission(GameState.mission_tracker())
 
@@ -118,7 +120,8 @@ func _show(res: Dictionary) -> void:
 ## After the battle card: the option that started the fight does its thing.
 func after_fight() -> void:
 	if str(GameState.combat_context.get("mission_option", "")) != "":
-		_show(GameState.mission_fight_won())
+		# Deferred: the battle card is still closing, and only one exclusive window may be open.
+		_show.call_deferred(GameState.mission_fight_won())
 	else:
 		after_room()
 
@@ -131,6 +134,10 @@ func after_room() -> void:
 		return
 	var met: bool = GameState.mission_update()
 	refresh()
+	if bool(GameState.mission.get("failed", false)) and not bool(GameState.mission.get("told", false)):
+		_open_failed()
+	elif GameState.guest_needs_carrier():
+		open_guest()
 	if met:
 		open_done(str(GameState.mission_summary().get("done_text", "")))
 
@@ -147,6 +154,66 @@ func open_done(text: String) -> void:
 	if stay:
 		screen._event_button(screen.tr("Seguir explorando"), _stay)
 	refresh()
+
+
+## The mission can't be met any more (P9-10d: the neighbour died): home with what they found, or on.
+func _open_failed() -> void:
+	GameState.mission["told"] = true
+	screen._open_event(screen.tr("El encargo se perdió"), screen.tr("%s no va a volver a la hacienda. Ya no hay paga que cobrar, pero lo que encuentren sigue siendo de ustedes.") % GameState.guest_name())
+	screen._mode = screen.Mode.ENDED
+	screen._event_button(screen.tr("Volver a la hacienda"), func():
+		GameState.log_mission_end("flee")
+		GameState.end_mission_abandon()
+		screen.expedition_finished.emit("flee"))
+	screen._event_button(screen.tr("Seguir explorando"), func():
+		screen._close_event()
+		screen._leave_fight())
+
+
+# --- The neighbour (P9-10d) -------------------------------------------------------------
+
+func add_guest_button(box: Container) -> void:
+	if not GameState.guest_alive():
+		return
+	var b := Button.new()
+	b.name = "Guest"
+	b.text = screen.tr("Atender a %s") % GameState.guest_name()
+	b.tooltip_text = screen.tr("Curar con una venda o cambiar quién carga.")
+	b.pressed.connect(func():
+		if screen._mode == screen.Mode.EXPLORE:
+			open_guest())
+	box.add_child(b)
+
+
+## Who carries the neighbour, and their bandages. Without a decision yet there is no way out but taking one.
+func open_guest() -> void:
+	var g: Dictionary = GameState.mission["guest"]
+	screen._open_event(GameState.guest_name(), screen.tr("PV %d de %d. No pelea, y los espantos le tiran igual. A cuestas recibe la mitad de cada golpe, pero quien carga anda más lento y esquiva menos. Un héroe en Guardia le tapa los golpes.") % [int(g["hp"]), int(g["hp_max"])])
+	for h in GameState.party:
+		var uid: int = int(h.get("uid", 0))
+		if not bool(h.get("dead", false)) and not GameState.is_lost(h) and uid != int(g["carrier"]):
+			_button(screen.tr("Que cargue %s") % str(h.get("name", "?")), func(): _set_carrier(uid))
+	if int(g["carrier"]) != 0:
+		_button(screen.tr("Que camine por su cuenta"), func(): _set_carrier(0))
+	if int(g["hp"]) < int(g["hp_max"]):
+		var item: String = str(GameState.get_item(GameState.guest_heal_item()).get("name", ""))
+		_button(screen.tr("Curar (gasta %s)") % item, func():
+			screen._log_line(screen.tr("%s: +%d PV.") % [GameState.guest_name(), GameState.heal_guest_with_item()], "66aa66")
+			open_guest(), "" if GameState.guest_can_heal() else screen.tr("No llevan %s.") % item)
+	if not GameState.guest_needs_carrier():
+		_button(screen.tr("Seguir"), _close_guest)
+
+
+func _set_carrier(uid: int) -> void:
+	GameState.set_guest_carrier(uid)
+	_close_guest()
+
+
+func _close_guest() -> void:
+	screen._close_event()
+	screen._mode = screen.Mode.EXPLORE
+	screen._show_explore_actions()
+	screen._refresh_all()
 
 
 func _stay() -> void:

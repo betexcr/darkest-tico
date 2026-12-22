@@ -74,12 +74,35 @@ func _rebuild() -> void:
 		col.add_child(bar)
 	if str(_shown["line"]) != "" and not done and not failed:
 		col.add_child(CardScript.label(str(_shown["line"]), 12, CardScript.MUTED.lightened(0.25), true, width))
+	if _shown.has("guest"):
+		col.add_child(_guest_row(int(_shown["guest"][0]), int(_shown["guest"][1])))
 	for n in _shown["notes"]:
 		col.add_child(_note(str(n), width))
 	_ignore_mouse(self)
 	# Down to its content again, growing left and down from the corner under the Luz bar.
 	offset_left = offset_right
 	offset_bottom = offset_top
+
+
+## The neighbour's PV (P9-10d): portrait when there is one, a red bar and the number.
+func _guest_row(hp: int, hp_max: int) -> Control:
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", 8)
+	var pic: String = GameState.guest_picture()
+	if pic != "":
+		row.add_child(CardScript.picture(pic, 36.0))
+	var bar := ProgressBar.new()
+	bar.show_percentage = false
+	bar.custom_minimum_size = Vector2(0, 8)
+	bar.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	bar.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	bar.max_value = hp_max
+	bar.value = hp
+	bar.add_theme_stylebox_override("background", CardScript.flat(Color(0.14, 0.11, 0.09), Color(CardScript.BORDER, 0.4), 1, 2, 0))
+	bar.add_theme_stylebox_override("fill", CardScript.flat(Color(0.72, 0.16, 0.14), Color.TRANSPARENT, 0, 2, 0))
+	row.add_child(bar)
+	row.add_child(CardScript.label(tr("PV %d/%d") % [hp, hp_max], 13, CardScript.TEXT, false))
+	return row
 
 
 ## A note keeps the tone its writer gave it (ResultTone): bad ones red with a ▼.

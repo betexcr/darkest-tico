@@ -8,6 +8,12 @@ extends "res://scripts/state/expedition_state.gd"
 
 
 const MissionsScript := preload("res://scripts/domain/missions.gd")
+## The camp buff on whoever carries the neighbour, and a number of fights no expedition reaches.
+const GUEST_BUFF := "vecino_a_cuestas"
+const WHOLE_MISSION := 99
+
+## The neighbour's PV or carrier changed (P9-10d): the tracker redraws, also in the middle of a fight.
+signal guest_changed
 
 ## This week's offers (saved; MissionsScript.roll_offers) and the picked one's id ("" = the boss hunt of
 ## `selected_mission_region_path`).
@@ -245,6 +251,8 @@ func mission_update() -> bool:
 	if mission_counts_rooms():
 		mission["have"] = mission_nodes_index.keys().filter(func(id): return is_room_explored(str(id))).size()
 	_apply_light_tax()
+	if guest_alive() and current_node_id == str(mission_region_data.get("start_node", "")):
+		_guest_delivered()
 	if int(mission["have"]) < int(mission["need"]):
 		return false
 	mission["done"] = true
@@ -269,6 +277,8 @@ func mission_goal_rooms() -> Array:
 	if mission.has("prey"):
 		var trails: Array = mission_rooms("rastro").filter(func(id): return not is_node_cleared(str(id)))
 		return [roaming_node()] if bool(mission["prey"]["tracked"]) or trails.is_empty() else trails
+	if guest_alive():
+		return [str(mission_region_data.get("start_node", ""))]
 	return mission_rooms().filter(func(id): return not is_node_cleared(str(id)))
 
 
@@ -292,6 +302,9 @@ func mission_tracker() -> Dictionary:
 		out["line"] = str(type.get("tracker", "")).replace("%s", boss)
 		return out
 	out["line"] = str(out["line"]).replace("%s", I18n.to_name(_mission_subject(mission)))
+	if guest_alive():
+		out["line"] = str(type.get("tracker_back", "")).replace("%s", I18n.to_name(_mission_subject(mission)))
+		out["guest"] = [int(mission["guest"]["hp"]), int(mission["guest"]["hp_max"])]
 	if not bool(mission["done"]):
 		out["notes"] = _mission_notes()
 	return out
@@ -305,6 +318,9 @@ func _mission_notes() -> Array:
 		out.append(ResultTone.bad(tr("Los altares en pie gastan %d de Luz más por paso.") % tax))
 	if mission_carry_slots() > 0:
 		out.append(tr("Los santos ocupan %d espacios de la alforja.") % mission_carry_slots())
+	if guest_alive():
+		var who: Dictionary = _guest_carrier()
+		out.append(tr("La carga: %s.") % who["name"] if not who.is_empty() else tr("Camina por su cuenta."))
 	if mission.has("prey"):
 		var prey: Dictionary = mission["prey"]
 		if bool(prey["tracked"]):
@@ -501,6 +517,147 @@ func mission_leave_stack(index: int) -> void:
 		inventory.remove_at(index)
 
 
+# --- P9-10d: a neighbour to bring back ("guest") ----------------------------------------
+# mission["guest"] = {hp, hp_max, carrier}: carrier = a hero's uid, 0 = walks, -1 = not decided yet.
+
+func guest_alive() -> bool:
+	return mission.has("guest") and int(mission["guest"]["hp"]) > 0
+
+
+func _guest_rules() -> Dictionary:
+	return _mission_type().get("guest", {})
+
+
+func guest_name() -> String:
+	return _mission_subject(mission)
+
+
+## Portrait of the neighbour, or "" while there is no art for them.
+func guest_picture() -> String:
+	var path: String = "res://assets/portraits/vecino_%s.png" % str(mission_flavor(mission, "vecino").get("sex", "m"))
+	return path if ResourceLoader.exists(path) else ""
+
+
+## Out of there, having lost `hurt_pct` of their PV on the way.
+func _rescue(hurt_pct: int) -> String:
+	var hp: int = int(ceil(int(_guest_rules()["hp"]) * float(mission_difficulty.get("enemy_dmg", 1.0))))
+	mission["guest"] = {"hp": maxi(int(ceil(hp * (100 - hurt_pct) / 100.0)), 1), "hp_max": hp, "carrier": -1}
+	mission["chase_moves"] = 0
+	guest_changed.emit()
+	return ResultTone.good(tr("%s va con la cuadrilla. Ahora, a la entrada.") % guest_name())
+
+
+## The hero carrying the neighbour, {} if nobody (or if they fell).
+func _guest_carrier() -> Dictionary:
+	if not guest_alive():
+		return {}
+	for h in party:
+		if int(h.get("uid", 0)) == int(mission["guest"]["carrier"]) and not bool(h.get("dead", false)):
+			return h
+	return {}
+
+
+## Somebody has to say who carries: just rescued, or the one who did has fallen.
+func guest_needs_carrier() -> bool:
+	return guest_alive() and int(mission["guest"]["carrier"]) != 0 and _guest_carrier().is_empty()
+
+
+## uid 0 = they walk. Carrying slows the hero down and halves what the neighbour takes.
+func set_guest_carrier(uid: int) -> void:
+	_drop_guest_buff()
+	mission["guest"]["carrier"] = uid
+	var h: Dictionary = _guest_carrier()
+	if not h.is_empty():
+		CampingSystemScript.add_buff(h, GUEST_BUFF, tr("Con alguien a cuestas"), _guest_rules()["carry_mods"], WHOLE_MISSION, guest_name())
+	guest_changed.emit()
+
+
+func _drop_guest_buff() -> void:
+	for h in party:
+		if h.get("camp_buffs", null) is Array:
+			h["camp_buffs"] = h["camp_buffs"].filter(func(b): return str(b.get("source", "")) != GUEST_BUFF)
+
+
+func guest_can_heal() -> bool:
+	return guest_alive() and int(mission["guest"]["hp"]) < int(mission["guest"]["hp_max"]) and item_count(str(_guest_rules()["heal_item"])) > 0
+
+
+func guest_heal_item() -> String:
+	return str(_guest_rules().get("heal_item", ""))
+
+
+## Spends one bandage on the neighbour.
+func heal_guest_with_item() -> int:
+	if not guest_can_heal():
+		return 0
+	remove_item(guest_heal_item(), 1)
+	return _heal_guest(int(_guest_rules()["heal_pct"]))
+
+
+func _heal_guest(pct: int) -> int:
+	var g: Dictionary = mission["guest"]
+	var before: int = int(g["hp"])
+	g["hp"] = mini(before + int(ceil(int(g["hp_max"]) * pct / 100.0)), int(g["hp_max"]))
+	guest_changed.emit()
+	return int(g["hp"]) - before
+
+
+## The party slept at a fogata. A log line, or "".
+func mission_camped() -> String:
+	if not guest_alive():
+		return ""
+	var up: int = _heal_guest(int(_guest_rules()["camp_heal_pct"]))
+	return tr("%s descansa: +%d PV.") % [guest_name(), up] if up > 0 else ""
+
+
+## In a fight: whether this single-target attack goes for the neighbour instead of a hero. No dice without one.
+func guest_draws_attack() -> bool:
+	return mission_active and guest_alive() and randi() % 100 < int(_guest_rules()["hit_pct"])
+
+
+## The neighbour takes a hit (half of it if carried). {dmg, dead, lines}.
+func hit_guest(dmg: int) -> Dictionary:
+	var g: Dictionary = mission["guest"]
+	var got: int = maxi(dmg, 0)
+	if not _guest_carrier().is_empty():
+		got = int(ceil(got * int(_guest_rules()["carried_dmg_pct"]) / 100.0))
+	g["hp"] = maxi(int(g["hp"]) - got, 0)
+	var lines := PackedStringArray()
+	if int(g["hp"]) <= 0:
+		_drop_guest_buff()
+		mission["failed"] = true
+		lines.append(tr("%s no aguantó. El encargo se perdió.") % guest_name())
+		lines.append_array(_whole_party_stress(int(_guest_rules()["death_stress"])))
+	guest_changed.emit()
+	return {"dmg": got, "dead": int(g["hp"]) <= 0, "lines": lines}
+
+
+func _guest_delivered() -> void:
+	mission["have"] = int(mission["need"])
+	_drop_guest_buff()
+	var r: Dictionary = _guest_rules()
+	if int(mission["guest"]["hp"]) * 100 >= int(mission["guest"]["hp_max"]) * int(r["whole_min_pct"]):
+		mission["pay_pct"] = int(mission.get("pay_pct", 0)) + int(r["whole_bonus_pct"])
+
+
+## Going home without them, once found, weighs on everybody. Log lines.
+func mission_abandoned() -> PackedStringArray:
+	return _whole_party_stress(int(_guest_rules()["leave_stress"])) if _leaves_guest() else PackedStringArray()
+
+
+func _leaves_guest() -> bool:
+	return guest_alive() and not bool(mission["done"])
+
+
+## What "Abandonar expedición" warns about, or "".
+func mission_leave_warning() -> String:
+	return tr("Dejar atrás a %s le pesa a toda la cuadrilla: +%d de estrés.") % [guest_name(), int(_guest_rules()["leave_stress"])] if _leaves_guest() else ""
+
+
+func _whole_party_stress(amount: int) -> PackedStringArray:
+	return apply_event_outcome({"stress_party": amount})
+
+
 # --- Being followed (type `chase`) ------------------------------------------------------
 
 func move_to_node(target_id: String) -> bool:
@@ -517,7 +674,8 @@ func mission_chase_pct() -> int:
 	if not c is Dictionary or bool(mission.get("done", false)) or bool(mission.get("failed", false)) \
 			or int(mission.get("chased", 0)) >= int(c.get("max", {}).get(str(mission.get("length", "")), 0)):
 		return 0
-	return int(c.get("per_carried", 0)) * int(mission.get("carried", 0))
+	return int(c.get("per_carried", 0)) * int(mission.get("carried", 0)) \
+		+ (int(c.get("per_move", 0)) * int(mission.get("chase_moves", 0)) if guest_alive() else 0)
 
 
 ## Walking into a cleared room: rolls the chase. If it catches them, the fight is ready and this returns
@@ -558,6 +716,8 @@ func _option_label(o: Dictionary) -> String:
 		cost.append(tr("gasta %s") % (("%d × " % qty if qty > 1 else "") + str(get_item(item).get("name", item))))
 	if int(o.get("light", 0)) > 0:
 		cost.append(tr("-%d Luz") % int(o["light"]))
+	if int(o.get("pay_pct", 0)) < 0:
+		cost.append(tr("%d%% de la paga") % int(o["pay_pct"]))
 	return str(o.get("label", "?")) + (" (%s)" % ", ".join(cost) if not cost.is_empty() else "")
 
 
@@ -643,6 +803,8 @@ func _option_effect(fx: Dictionary) -> PackedStringArray:
 	var lines := PackedStringArray()
 	if fx.has("lure"):
 		_lure_prey()
+	if fx.has("rescue"):
+		lines.append(_rescue(int(fx["rescue"])))
 	if fx.has("clue"):
 		lines.append(ResultTone.good(_add_clues(int(fx["clue"]))))
 	if fx.has("survey"):
@@ -699,8 +861,11 @@ func apply_objective_rewards() -> void:
 
 func mission_summary() -> Dictionary:
 	var type: Dictionary = _mission_type()
+	var lines: PackedStringArray = MissionsScript.tally_lines(type, mission.get("tally", {}))
+	if guest_alive():
+		lines.append(tr("%s llegó con %d de %d PV") % [guest_name(), int(mission["guest"]["hp"]), int(mission["guest"]["hp_max"])])
 	return {"type": str(type.get("id", "")), "name": str(type.get("name", "")), "clears": is_boss_hunt(),
 		"length": str(MissionsScript.length_of(str(mission.get("length", ""))).get("name", "")),
 		"done_text": str(type.get("done_text", "")), "have": int(mission.get("have", 0)), "need": int(mission.get("need", 0)),
 		"rooms": visited_node_ids.size(), "rooms_total": mission_nodes_index.size(), "pay_pct": int(mission.get("pay_pct", 0)),
-		"reward_item": str(mission.get("reward_item", "")), "lines": MissionsScript.tally_lines(type, mission.get("tally", {}))}
+		"reward_item": str(mission.get("reward_item", "")), "lines": lines}

@@ -256,7 +256,7 @@
       "id": "encargos",
       "category": "expedicion",
       "title": "Encargos",
-      "text": "A qué va la cuadrilla. Cada semana hay encargos nuevos en las regiones abiertas, cortos, medianos o largos: entre más largo, más cuartos, más leña, más paga y más experiencia. Al cumplirlo, la cuadrilla escoge: volver y cobrar, o seguir explorando y arriesgarlo todo. Vencer al jefe siempre está disponible y es lo único que limpia una región.",
+      "text": "A qué va la cuadrilla. Cada semana hay encargos nuevos en las regiones abiertas, cortos, medianos o largos: entre más largo, más cuartos, más leña, más paga y más experiencia. Al cumplirlo, la cuadrilla escoge: volver y cobrar, o seguir explorando y arriesgarlo todo. Vencer al jefe siempre está disponible y es lo único que limpia una región. En el mapa, los cuartos del encargo llevan una «E»; arriba a la derecha está lo que falta.",
       "see": [
         "jefes",
         "gallo_pinto",

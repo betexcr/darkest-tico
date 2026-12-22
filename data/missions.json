@@ -1,5 +1,5 @@
 {
-  "_doc": "Mission types and lengths (P9-10, doc 01 §5, doc 13 §3.9). Rules: scripts/domain/missions.gd (pure) and scripts/state/mission_state.gd (the running mission); screens: scripts/hacienda/mission_board.gd, scripts/expedition/mission_flow.gd, scripts/expedition/mission_tracker.gd. offers: how many a week (never for a `final` region; the boss hunt `jefe` is always on offer apart from these). lengths: rooms [min, max], camps, firewood, elites, min_combat, extra_links and min_far (least distance to the farthest dead end) replace the region generator's; xp_mult on the difficulty's XP, reward_mult on the region's objective_reward_colones, reliquias added to the difficulty's, provisions_mult on the region's kits, item_pct = chance that the pay includes a piece of equipment (picked and shown when the offer is made), weight and min_week for the weekly draw. types: name, text (the hub card), objective (with the number that has to be done), tracker (short line on the expedition screen), done_text, goal {length: N} or goal_pct {length: % of the rooms}, provisions (extra items per goal step), reward_mult, spots (rooms the map keeps for the mission: kind, count {length: N} or 'goal', min_share = least distance from the entrance as a share of the farthest room, far = the first one is the farthest dead end, shown = on the map from the start), rooms {kind: {name, text, options}}; light_tax {length: Luz that each step still to do takes on every move}, carry_slots (alforja spaces each step done takes until they go home), chase (something catches up in cleared rooms: per_carried % each, max {length: times}, count [min, max] enemies, text). flavor names the region's rows this type picks from (regions.<id>.presa: enemy_id, name, text); prey {clues {length: needed to track it}, escort {length: N}, hp_pct, move_every (party moves), flee_after (rounds), hurt_max_pct (the wounds it keeps when it runs)}. Room options (also for class quests and the descent): id, label, text, optional item + qty and light (what it costs), effect {survey: N steps seen from here | clue: N | lure: the prey comes near | call: it attacks now}, outcome (curio vocabulary, GameState.apply_event_outcome), risk {pct, text, outcome, effect, pay_pct, fight} (what may go wrong instead of the option's own result: text and effect replace it when given, the rest is added), fight {pool: enemy_pool | elite_pool, count, extra, surprise} (won first, then the option counts), advance (a step of the objective), pay_pct (changes the objective's pay), tally (the line on the victory screen). Every room needs one option without item or Luz cost, so no mission can get stuck. regions: names per region. Player texts in Tico Spanish, doc 08 tone.",
+  "_doc": "Mission types and lengths (P9-10, doc 01 §5, doc 13 §3.9). Rules: scripts/domain/missions.gd (pure) and scripts/state/mission_state.gd (the running mission); screens: scripts/hacienda/mission_board.gd, scripts/expedition/mission_flow.gd, scripts/expedition/mission_tracker.gd. offers: how many a week (never for a `final` region; the boss hunt `jefe` is always on offer apart from these). lengths: rooms [min, max], camps, firewood, elites, min_combat, extra_links and min_far (least distance to the farthest dead end) replace the region generator's; xp_mult on the difficulty's XP, reward_mult on the region's objective_reward_colones, reliquias added to the difficulty's, provisions_mult on the region's kits, item_pct = chance that the pay includes a piece of equipment (picked and shown when the offer is made), weight and min_week for the weekly draw. types: name, text (the hub card), objective (with the number that has to be done), tracker (short line on the expedition screen), done_text, goal {length: N} or goal_pct {length: % of the rooms}, provisions (extra items per goal step), reward_mult, spots (rooms the map keeps for the mission: kind, count {length: N} or 'goal', min_share = least distance from the entrance as a share of the farthest room, far = the first one is the farthest dead end, shown = on the map from the start), rooms {kind: {name, text, options}}; light_tax {length: Luz that each step still to do takes on every move}, carry_slots (alforja spaces each step done takes until they go home), chase (something catches up in cleared rooms: per_carried % each, max {length: times}, count [min, max] enemies, text). flavor names the region's rows this type picks from (regions.<id>.presa: enemy_id, name, text); prey {clues {length: needed to track it}, escort {length: N}, hp_pct, move_every (party moves), flee_after (rounds), hurt_max_pct (the wounds it keeps when it runs)}. guest {hp (× the difficulty's enemy damage), hit_pct (single-target attacks that go to the neighbour), carried_dmg_pct, carry_mods (on who carries), camp_heal_pct, heal_item, heal_pct, death_stress, leave_stress, whole_min_pct / whole_bonus_pct (extra pay for bringing them back well)} with vecino rows (name, sex, text) and tracker_back; chase also takes per_move (% per move since the rescue). Room options (also for class quests and the descent): id, label, text, optional item + qty and light (what it costs), effect {survey: N steps seen from here | clue: N | lure: the prey comes near | call: it attacks now | rescue: % of PV the neighbour has lost}, outcome (curio vocabulary, GameState.apply_event_outcome), risk {pct, text, outcome, effect, pay_pct, fight} (what may go wrong instead of the option's own result: text and effect replace it when given, the rest is added), fight {pool: enemy_pool | elite_pool, count, extra, surprise} (won first, then the option counts), advance (a step of the objective), pay_pct (changes the objective's pay), tally (the line on the victory screen). Every room needs one option without item or Luz cost, so no mission can get stuck. regions: names per region. Player texts in Tico Spanish, doc 08 tone.",
   "offers": {
     "per_week": 3
   },
@@ -401,6 +401,120 @@
           ]
         }
       }
+    },
+    {
+      "id": "vecino",
+      "name": "Sacar a un vecino",
+      "text": "Hay gente que no volvió.",
+      "objective": "Encontrar %s y volver con vida hasta la entrada. No pelea, y los espantos le tiran igual.",
+      "tracker": "Encontrar %s",
+      "tracker_back": "Llevar %s hasta la entrada",
+      "done_text": "Llegaron a la entrada con todos los que salieron de aquí y uno más. En la hacienda ya hay café puesto.",
+      "goal": {
+        "corta": 1,
+        "media": 1,
+        "larga": 1
+      },
+      "reward_mult": 1.15,
+      "flavor": "vecino",
+      "provisions": {
+        "venda_manta": 2
+      },
+      "guest": {
+        "hp": 26,
+        "hit_pct": 22,
+        "carried_dmg_pct": 50,
+        "carry_mods": {
+          "speed": -2,
+          "dodge": -4
+        },
+        "camp_heal_pct": 50,
+        "heal_item": "venda_manta",
+        "heal_pct": 35,
+        "death_stress": 15,
+        "leave_stress": 10,
+        "whole_min_pct": 75,
+        "whole_bonus_pct": 15
+      },
+      "chase": {
+        "per_move": 7,
+        "max": {
+          "corta": 1,
+          "media": 2,
+          "larga": 3
+        },
+        "count": [
+          2,
+          3
+        ],
+        "text": "Los guardianes volvieron a contar y les falta alguien. Vienen a emparejar la cuenta."
+      },
+      "spots": [
+        {
+          "kind": "cautivo",
+          "count": {
+            "corta": 1,
+            "media": 1,
+            "larga": 1
+          },
+          "min_share": 0.7,
+          "far": true
+        }
+      ],
+      "rooms": {
+        "cautivo": {
+          "name": "Donde lo tienen",
+          "text": "Ahí está, con vida, contra la pared y con cara de no creerles. Alrededor, los guardianes. Cuidar y guardar no es lo mismo, y estos guardan.",
+          "options": [
+            {
+              "id": "pelear",
+              "label": "Entrar de frente",
+              "fight": {
+                "pool": "enemy_pool",
+                "count": 3,
+                "text": "Entran de frente. Los guardianes se alegran: hacía rato que nadie venía a renovar la visita."
+              },
+              "effect": {
+                "rescue": 0
+              },
+              "text": "Le quitan las amarras. Dice gracias tres veces y pregunta si trajeron algo de comer.",
+              "tally": "Rescates de frente: %d"
+            },
+            {
+              "id": "escondidas",
+              "label": "Entrar y salir a escondidas",
+              "light": 20,
+              "effect": {
+                "rescue": 0
+              },
+              "text": "Candela baja, zapatos en la mano y ni una palabra. Para cuando los guardianes voltean, hay una silla vacía.",
+              "tally": "Rescates a escondidas: %d",
+              "risk": {
+                "pct": 40,
+                "text": "Iba perfecto hasta que alguien pisó una lata. Siempre hay una lata.",
+                "effect": {
+                  "rescue": 25
+                },
+                "fight": {
+                  "pool": "enemy_pool",
+                  "count": 3,
+                  "surprise": "party"
+                }
+              }
+            },
+            {
+              "id": "vale",
+              "label": "Firmarles un vale",
+              "pay_pct": -35,
+              "effect": {
+                "rescue": 0
+              },
+              "text": "Resulta que los guardianes aceptan un vale contra la paga. Leen la letra pequeña, cuentan las copias y abren la puerta. Hasta dan recibo.",
+              "tally": "Rescates con vale firmado: %d"
+            }
+          ]
+        }
+      }
     }
   ],
   "regions": {
@@ -429,6 +543,11 @@
           "Barriles reventados",
           "Huella en la harina",
           "Arañazos en la viga"
+        ],
+        "cautivo": [
+          "Bodega con tranca",
+          "Cuarto de las cadenas",
+          "Despensa sin ventana"
         ]
       },
       "presa": [
@@ -441,6 +560,18 @@
           "enemy_id": "mandador_en_pena",
           "name": "Mandador Filadelfo",
           "text": "Setenta años muerto y sigue pasando lista. Ya encerró a dos muchachos por llegar tarde a un turno de 1911."
+        }
+      ],
+      "vecino": [
+        {
+          "name": "Don Nayo",
+          "sex": "m",
+          "text": "Don Nayo bajó por una botella el martes. Es viernes, y la botella ya subió sola."
+        },
+        {
+          "name": "Doña Cecilia",
+          "sex": "f",
+          "text": "Doña Cecilia bajó a reclamar un recibo mal cobrado. Abajo le dieron número y todavía no la llaman."
         }
       ]
     },
@@ -469,6 +600,11 @@
           "Monte quebrado",
           "Nido aplastado",
           "Corteza arrancada"
+        ],
+        "cautivo": [
+          "Jaula de bejucos",
+          "Cueva con guardia",
+          "Rancho sin puerta"
         ]
       },
       "presa": [
@@ -481,6 +617,18 @@
           "enemy_id": "viejo_del_monte",
           "name": "Tata Barbas",
           "text": "Cuida el monte desde antes de que hubiera a quién cobrarle. Este mes decidió que la gente es la plaga."
+        }
+      ],
+      "vecino": [
+        {
+          "name": "Beto el baqueano",
+          "sex": "m",
+          "text": "Beto conoce el bosque como la palma de su mano. Lleva cuatro días sin encontrar la mano."
+        },
+        {
+          "name": "Doña Virgita",
+          "sex": "f",
+          "text": "Doña Virgita salió por orquídeas y alguien la oyó cantar anteayer. Hoy ya no canta."
         }
       ]
     },
@@ -509,6 +657,11 @@
           "Huella en la ceniza",
           "Cerca volada",
           "Surco que no es de arado"
+        ],
+        "cautivo": [
+          "Galerón de los castigos",
+          "Pozo seco del ingenio",
+          "Barraca cerrada"
         ]
       },
       "presa": [
@@ -521,6 +674,18 @@
           "enemy_id": "tulevieja",
           "name": "La Tulevieja del Desagüe",
           "text": "Anda buscando lo suyo por las acequias y no distingue. En el ingenio ya nadie saca agua de noche."
+        }
+      ],
+      "vecino": [
+        {
+          "name": "Chepe el zafrero",
+          "sex": "m",
+          "text": "A Chepe le ofrecieron turno doble en un ingenio que cerró hace noventa años. Firmó sin leer."
+        },
+        {
+          "name": "Doña Rosaura",
+          "sex": "f",
+          "text": "Doña Rosaura fue a cobrar la quincena de su papá, que en paz descanse. Le dijeron que esperara sentada."
         }
       ]
     },
@@ -549,6 +714,11 @@
           "Huella en el adoquín",
           "Ventana reventada",
           "Banca partida"
+        ],
+        "cautivo": [
+          "Cárcel municipal",
+          "Aula con candado",
+          "Sala de espera eterna"
         ]
       },
       "presa": [
@@ -561,6 +731,18 @@
           "enemy_id": "santo_poseido",
           "name": "San Nadie",
           "text": "No está en ningún santoral. Se bajó solo del altar y va de casa en casa preguntando quién le reza."
+        }
+      ],
+      "vecino": [
+        {
+          "name": "Don Rigo el sacristán",
+          "sex": "m",
+          "text": "Don Rigo volvió por las llaves del templo. Las puertas se cerraron detrás, muy agradecidas."
+        },
+        {
+          "name": "La maestra Odilie",
+          "sex": "f",
+          "text": "La maestra Odilie entró a la escuela vieja por unos cuadernos. La clase, dicen, no la deja salir a recreo."
         }
       ]
     },
@@ -589,6 +771,11 @@
           "Huella derretida",
           "Ceniza revuelta",
           "Pared chamuscada"
+        ],
+        "cautivo": [
+          "Gruta tibia",
+          "Corral de piedra",
+          "Caseta del vulcanólogo"
         ]
       },
       "presa": [
@@ -601,6 +788,18 @@
           "enemy_id": "coloso_de_basalto",
           "name": "El Coloso Mal Dormido",
           "text": "Llevaba tres mil años dormido hasta que alguien midió el terreno a martillazos. Quiere hablar con el topógrafo."
+        }
+      ],
+      "vecino": [
+        {
+          "name": "El ingeniero Solano",
+          "sex": "m",
+          "text": "El ingeniero Solano subió a medir el cráter. El cráter lo está midiendo a él."
+        },
+        {
+          "name": "Doña Melba",
+          "sex": "f",
+          "text": "Doña Melba vende agua dulce a los turistas del volcán. Ayer le compraron todo, y a ella también."
         }
       ]
     }

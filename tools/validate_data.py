@@ -1352,7 +1352,7 @@ def main() -> int:
 
 
 # --- P9-10: data/missions.json (scripts/domain/missions.gd, scripts/state/mission_state.gd) ---
-MISSION_EFFECTS = {"survey", "clue", "lure", "call"}
+MISSION_EFFECTS = {"survey", "clue", "lure", "call", "rescue"}
 MISSION_OPTION_KEYS = {"id", "label", "text", "item", "qty", "light", "effect", "outcome", "risk", "fight", "advance",
                        "pay_pct", "tally", "stay"}
 MISSION_RISK_KEYS = {"pct", "text", "outcome", "effect", "pay_pct", "advance", "fight"}
@@ -1454,6 +1454,13 @@ def check_missions(errors: list, items: dict, enemies: set, check_outcome) -> No
             trails = next((s["count"] for s in t.get("spots", []) if s.get("kind") == "rastro"), {})
             if any(trails.get(l, 0) < pr["clues"].get(l, 0) for l in lengths):
                 errors.append(f"{where}: needs at least as many rastro rooms as clues")
+        gu = t.get("guest")
+        if gu is not None:
+            for k in ("hp", "hit_pct", "carried_dmg_pct", "camp_heal_pct", "heal_pct", "death_stress", "leave_stress", "whole_min_pct", "whole_bonus_pct"):
+                if not whole(gu.get(k), 1) or (k.endswith("_pct") and gu[k] > 100):
+                    errors.append(f"{where}: guest {k} must be a whole number >= 1 (and a % at most 100)")
+            if gu.get("heal_item") not in items or not gu.get("carry_mods") or not t.get("tracker_back"):
+                errors.append(f"{where}: guest needs a heal_item, carry_mods and the type a tracker_back")
         ch = t.get("chase")
         if ch is not None:
             per_length(f"{where} chase max", ch.get("max"))

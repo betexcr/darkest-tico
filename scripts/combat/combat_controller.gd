@@ -1021,6 +1021,23 @@ func _enemy_reposition(enemy: Dictionary) -> void:
 	await _pause(0.3)
 
 
+## An enemy goes for the neighbour the party is bringing home (P9-10d): they don't dodge or fight back.
+func _attack_guest(enemy: Dictionary, skill: Dictionary, magical: bool) -> void:
+	StatusEffectsScript.remove(enemy, "agazapado")
+	var eu = _unit_for_enemy(enemy)
+	if eu != null:
+		await eu.play_action("cast" if magical else "attack")
+	var span: Array = skill.get("damage", [4, 9])
+	var dmg: int = int(round(randi_range(int(span[0]), int(span[1])) * float(enemy.get("dmg_mult", 1.0)) * (1.0 + LightSystemScript.val(GameState.mission_light, "enemy_dmg_pct") / 100.0)))
+	var res: Dictionary = GameState.hit_guest(dmg)
+	_log(tr("%s usa %s contra %s: -%d PV.") % [enemy.get("name", "?"), skill.get("name", "?"), GameState.guest_name(), int(res["dmg"])], "cc6655")
+	if eu != null:
+		eu.float_text(tr("¡A %s!") % GameState.guest_name(), COLOR_CRIT)
+	_log_all(res["lines"])
+	_refresh_units()
+	await _pause(0.4)
+
+
 func _enemy_turn(enemy: Dictionary) -> void:
 	# Ailments tick first; a stunned enemy loses its turn.
 	var tk: Dictionary = StatusEffectsScript.tick(enemy)
@@ -1075,6 +1092,13 @@ func _enemy_turn(enemy: Dictionary) -> void:
 			if not hero_shield.is_empty():
 				_log(tr("%s (abnegación) se interpone por %s.") % [hero_shield.get("name", "?"), pick.get("name", "?")], "88bb88")
 				pick = hero_shield
+		# P9-10d: a neighbour in the party's care draws some of these; a hero en guardia covers them.
+		if int(Array(skill.get("damage", [4, 9])).back()) > 0 and GameState.guest_draws_attack():
+			if guarding.is_empty():
+				await _attack_guest(enemy, skill, magical)
+				return
+			pick = guarding[0]
+			_log(tr("%s cubre a %s.") % [pick.get("name", "?"), GameState.guest_name()], "88bb88")
 		targets = [pick]
 	# Attacking gives away a hidden enemy (unless this skill is the one that hides it).
 	var hides: bool = false

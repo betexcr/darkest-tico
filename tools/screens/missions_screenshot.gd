@@ -112,6 +112,18 @@ func _mission(type: String) -> void:
 		if int(ex._mode) != 0:
 			ex._close_event()
 			ex._mode = 0
+	if type == "vecino":
+		if not _gs.guest_alive():
+			_gs.mission_choose("vale")
+		ex._mission.open_guest()
+		await _shot("vecino_cargar")
+		ex._mission._set_carrier(int(_gs.party[0]["uid"]))
+		_gs.hit_guest(14)
+		await _shot("vecino_camino")
+		_gs.add_item("venda_manta", 1)
+		ex._mission.open_guest()
+		await _shot("vecino_atender")
+		ex._mission._close_guest()
 	if _gs.mission_carry_slots() > 0:
 		ex._show_page(true)
 		await _shot(type + "_alforja")
