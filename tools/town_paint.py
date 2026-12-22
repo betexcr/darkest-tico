@@ -118,29 +118,42 @@ def edges(layout):
     return Image.fromarray(np.stack([e, e, e], axis=-1))
 
 
-def paint(layout, strength: float, seed: int, manifest: dict, control_scale: float = CONTROL_SCALE):
+def painter(manifest: dict, control: bool):
+    """The img2img pipeline, with or without ControlNet. bfloat16 on the CPU: half the memory
+    (about 3 GB) and faster with AMX."""
     import torch
-    from diffusers import ControlNetModel, DPMSolverMultistepScheduler, StableDiffusionControlNetImg2ImgPipeline
+    from diffusers import DPMSolverMultistepScheduler
 
-    cn = ControlNetModel.from_pretrained(CONTROLNET, torch_dtype=torch.float32)
-    pipe = StableDiffusionControlNetImg2ImgPipeline.from_pretrained(
-        manifest["model"], controlnet=cn, torch_dtype=torch.float32, safety_checker=None, requires_safety_checker=False
-    )
+    kw = {"torch_dtype": torch.bfloat16, "safety_checker": None, "requires_safety_checker": False}
+    if control:
+        from diffusers import ControlNetModel, StableDiffusionControlNetImg2ImgPipeline
+
+        cn = ControlNetModel.from_pretrained(CONTROLNET, torch_dtype=torch.bfloat16)
+        pipe = StableDiffusionControlNetImg2ImgPipeline.from_pretrained(manifest["model"], controlnet=cn, **kw)
+    else:
+        from diffusers import StableDiffusionImg2ImgPipeline
+
+        pipe = StableDiffusionImg2ImgPipeline.from_pretrained(manifest["model"], **kw)
     pipe.scheduler = DPMSolverMultistepScheduler.from_config(
         pipe.scheduler.config, use_karras_sigmas=True, algorithm_type="dpmsolver++"
     )
     pipe.set_progress_bar_config(disable=True)
-    gen = torch.Generator(device="cpu").manual_seed(seed)
+    return pipe
+
+
+def paint(pipe, picture, prompt: str, negative: str, strength: float, seed: int, manifest: dict, control: bool):
+    import torch
+
+    kw = {"control_image": edges(picture), "controlnet_conditioning_scale": CONTROL_SCALE} if control else {}
     return pipe(
-        prompt=PROMPT,
-        negative_prompt=manifest["negative_prompt"],
-        image=layout,
-        control_image=edges(layout),
-        controlnet_conditioning_scale=control_scale,
+        prompt=prompt,
+        negative_prompt=negative,
+        image=picture,
         strength=strength,
         num_inference_steps=int(manifest["steps"]) + 5,
         guidance_scale=float(manifest["cfg_scale"]),
-        generator=gen,
+        generator=torch.Generator(device="cpu").manual_seed(seed),
+        **kw,
     ).images[0]
 
 
