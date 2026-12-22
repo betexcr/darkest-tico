@@ -1,9 +1,10 @@
 extends SceneTree
 
-## Renders the P9 fight systems for review: an announced attack (P9-21).
+## Renders the P9 fight systems for review: an announced attack (P9-21),
+## a combo ready on the action bar (P9-20).
 ##   xvfb-run -a godot --path . --rendering-driver opengl3 -s tools/screens/fight_systems_screenshot.gd -- <out_dir>
 ## Saves <out_dir>/fight_announce.png (the danger sign and the enemy panel) and
-## fight_announce_tip.png (the sign's tooltip).
+## fight_announce_tip.png (the sign's tooltip), fight_combo.png (the marked skill and its tooltip).
 
 var _out: String = "user://"
 var gs
@@ -60,6 +61,23 @@ func _run() -> void:
 	card.position = Vector2(420, 60)
 	screen.add_child(card)
 	await _shot("fight_announce_tip.png")
+	screen.queue_free()
+	await process_frame
+	screen = await _fight("res://data/regions/sotanos.json", "combat")
+	cc = screen._combat
+	var statuses = load("res://scripts/domain/status_effects.gd")
+	for st in ["salado", "fichado", "aturdido", "sangrado", "amarrado"]:
+		statuses.apply(cc.enemies[0], st, 3, 1, {"ignore_resist": true})
+		load("res://scripts/domain/combos.gd").note_opening(cc.enemies[0], st, 99999, true)
+	cc._unit_for_enemy(cc.enemies[0]).refresh()
+	screen._on_hero_turn(cc.active_hero())
+	for b in screen._bar_kids():
+		if str(b.combo_note) != "":
+			card = b._make_custom_tooltip("")
+			card.position = Vector2(300, 200)
+			screen.add_child(card)
+			break
+	await _shot("fight_combo.png")
 	screen.queue_free()
 	await process_frame
 	print("saved to ", _out)

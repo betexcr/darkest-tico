@@ -123,6 +123,16 @@ Implemented (P1-05, `CombatResolver.death_save_chance`):
 - Utility: mark, guard, riposte, stealth, taunt.
 - Mental: fear, paranoia, panic spikes.
 
+### 2.6 Class Combos (P9-20)
+
+Two heroes working together: one leaves a status on an enemy (the **opening**), another uses a skill that makes the most of it (the **finisher**).
+
+- The finisher must be a different hero from the one who left the status. Any hero's skill or weapon effect can open, not items or curios.
+- One opening pays one combo. The status stays on the enemy, but it has to be left again to open another. A missed finisher doesn't spend it; a resisted status opens nothing.
+- Effects: more damage, more crit chance, a small heal for the worst-hurt hero, a little stress off the party, or one more status.
+- The action bar marks a skill with a combo ready (gold frame, two linked rings, first line of the tooltip); every finisher's tooltip explains its combo at all times; the log and a floating text name it when it lands. The Glosario lists them all.
+- Rules `scripts/domain/combos.gd`, data `data/combos.json` (table in doc 03), tests `tests/test_combos.gd`.
+
 ## 3) Stress and Affliction Model
 
 ### 3.1 Stress Scale

@@ -270,6 +270,33 @@ Skill keys in `data/skills.json` (rules in `scripts/combat/combat_controller.gd`
   - `loot_pct` (Negocio Redondo, enemy drop odds);
   - `scout_pct` (Vista de Águila: the chance, on entering a new room, to reveal the rooms beyond it; capped by `balance.json` `scouting.max_pct`).
 
+## Class Combos (P9-20)
+
+A companion leaves the status, this skill finishes the combo (rules in doc 01 §2.6). The data is `data/combos.json`; change numbers there and this table with them. Every class finishes at least one and can open one for a companion with the skills it knows at hire (the validator checks both).
+
+| Combo | Opening | Finished by | Pays |
+|---|---|---|---|
+| *Machete al Señalado* | Fichado | Campesino Machetero: Golpe de Faena | +25% damage |
+| *Caña Amarrada* | Amarrado | Campesino Machetero: Machetazo | +35% damage |
+| *Sal al Gusto* | Salado | Abuelo Sabio: Cucharonazo | +30% damage, −2 stress for the party |
+| *Corriente con Sal* | Salado | Tecnólogo Errante: Corrientazo | +30% damage |
+| *Al Toro Mareado* | Atarantado | Montador de Toros: Entrada Brava | +30% damage |
+| *Sospechoso de Siempre* | Fichado | Guachimán Jubilado: Ronda Nocturna | +20% damage, 30% Atarantado |
+| *Cirugía de Campaña* | Sangrado | Médico Josefino: Bisturí | +25% damage, heals the worst-hurt hero 3–5 PV |
+| *Deuda de Sangre* | Sangrado | Curandero Nicoyano: Deuda Espiritual | +15% damage, heals the worst-hurt hero 2–4 PV |
+| *Sal Bendita* | Salado | Exorcista de Barrio: Liturgia de Hierro | +30% damage |
+| *La Montaña Responde* | Sangrado | Chamán Bribri: Susurro de Sibú | +20% damage, −2 stress for the party |
+| *No Puso Atención* | Atarantado | Maestro de Escuela Rural: Tarea Pendiente | +50% damage |
+| *A la Dirección* | Fichado | Maestro de Escuela Rural: Regla en Mano | +25% damage |
+| *Pieza Marcada* | Fichado | Pistero de Motocross: Llave de Cruz | +12% crit |
+| *Blanco Quieto* | Atarantado | Cazador de Cerro: Disparo de Sendero | +10% damage, +20% crit |
+| *Madera Curada* | Salado | Artesano de Sarchí: Mazazo de Taller | +35% damage |
+| *Poda de Raíz* | Sangrado | Cafetalero: Tajo de Podadera | +35% damage |
+| *Pez en la Red* | Amarrado | Pescador del Pacífico: Garfiazo | +35% damage |
+| *Olor a Carnada* | Sangrado | Pescador del Pacífico: Corte de Escama | +30% damage |
+| *Res Enlazada* | Amarrado | Sabanero de Guanacaste: Garrochazo | +35% damage |
+| *Toro Vencido* | Atarantado | Sabanero de Guanacaste: Espuela Corta | +20% damage, +8% crit |
+
 ## Team Composition Guidelines
 
 - Stable beginner teams:
