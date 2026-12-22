@@ -53,6 +53,11 @@ func prompts() -> Array:
 	return []
 
 
+## True when A on `_cell` (an alforja cell) would do nothing here: it opens its menu too.
+func accept_opens_menu(_cell: Control) -> bool:
+	return false
+
+
 ## X on an alforja cell or a hero's equipment slot (scripts/ui/item_menu.gd): [text, Callable, enabled].
 func item_options(_id: String) -> Array:
 	return []

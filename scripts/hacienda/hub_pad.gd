@@ -132,6 +132,10 @@ func _hero_of(cur: Control) -> Dictionary:
 	return screen._selected
 
 
+func accept_opens_menu(cell: Control) -> bool:
+	return cell is InventorySlotScript and cell.item_id != "" and not screen._selling()
+
+
 func item_options(id: String) -> Array:
 	var out: Array = []
 	var shop: String = screen._sell_shop()

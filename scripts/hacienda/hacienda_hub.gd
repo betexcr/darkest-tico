@@ -978,7 +978,7 @@ func _refresh_equipment() -> void:
 	_equip_title.text = tr("Arrastre armas, armaduras y accesorios desde la alforja (a la derecha) hasta un espacio, o haga clic en la pieza en la alforja. Clic en un espacio para quitarla. En expedición no se cambia el equipo en plena pelea.")
 	var pack_title: Label = $Right/VBox/PackTitle
 	if _selling():
-		pack_title.text = tr("Vendiendo: clic en un artículo (mitad de precio)")
+		pack_title.text = Gamepad.say(tr("Vendiendo: clic en un artículo (mitad de precio)"), tr("Vendiendo: A en un artículo (mitad de precio)"))
 		pack_title.add_theme_color_override("font_color", Color(1, 0.7, 0.45))
 	else:
 		pack_title.text = tr("Alforja (%d/%d espacios)") % [GameState.inventory.size(), GameState.inventory_slots()]
@@ -1306,7 +1306,7 @@ func _refresh_roster() -> void:
 ## What a click on a roster row does: the full sheet in the town view, else pick the hero
 ## for the open building.
 func _roster_click_hint() -> String:
-	return tr("Clic para ver su ficha completa.") if _open_building == "" else tr("Clic para elegirlo en este edificio.")
+	return Gamepad.say(tr("Clic para ver su ficha completa."), tr("A para ver su ficha completa.")) if _open_building == "" else tr("Clic para elegirlo en este edificio.")
 
 
 ## Resistances in the hero sheet: icon + name + % per category, with a tooltip saying what
@@ -2084,7 +2084,7 @@ func _refresh_who() -> void:
 	var head: Control = HeroCardScript.header(_selected, 44.0)
 	head.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_who.add_child(head)
-	_who.add_child(CardScript.label(tr("Clic en otro héroe a la derecha para cambiar."), 12, CardScript.HINT, false))
+	_who.add_child(CardScript.label(Gamepad.say(tr("Clic en otro héroe a la derecha para cambiar."), tr("A en otro héroe a la derecha para cambiar.")), 12, CardScript.HINT, false))
 	_who.get_child(1).size_flags_vertical = Control.SIZE_SHRINK_CENTER
 
 
@@ -2170,7 +2170,7 @@ func _refresh_equip_fold() -> void:
 		page.move_child(_equip_bar, 0)
 		_move_equip_to(_open_building if _open_building in EQUIP_PAGES else "taller")
 	var who: String = str(_selected.get("name", "—"))
-	_equip_bar.text = (tr("▾ Equipo de %s  ✕") % who) if _equip_open else (tr("▸ Equipo de %s (clic en un héroe para ponerle o quitarle equipo)") % who)
+	_equip_bar.text = (tr("▾ Equipo de %s  ✕") % who) if _equip_open else (Gamepad.say(tr("▸ Equipo de %s (clic en un héroe para ponerle o quitarle equipo)"), tr("▸ Equipo de %s (A para ponerle o quitarle equipo)")) % who)
 	_equip_title.visible = _equip_open
 	_equip_row.visible = _equip_open
 	_refresh_gear_ranks()

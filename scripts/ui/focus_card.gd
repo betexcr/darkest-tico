@@ -41,7 +41,8 @@ func follow(c: Control, on: bool) -> void:
 ## The control's own text, then the one of the card it is in (a mission's dangers).
 static func text_of(c: Control) -> String:
 	var out: PackedStringArray = PackedStringArray()
-	if c.tooltip_text.strip_edges() != "":
+	# (A tooltip that only repeats the caption, there for when it is cut, says nothing here.)
+	if c.tooltip_text.strip_edges() != "" and c.tooltip_text != str(c.get("text")):
 		out.append(c.tooltip_text)
 	var up: Node = c.get_parent()
 	while up is Container:
@@ -65,6 +66,7 @@ func _open(c: Control) -> void:
 		card = C.from_text(_text)
 	for l in card.find_children("*", "Label", true, false):
 		l.text = for_pad(l.text)
+		l.visible = l.text != ""
 	window = Window.new()
 	window.name = "FocusCard"
 	window.unfocusable = true
@@ -82,13 +84,16 @@ func _open(c: Control) -> void:
 	window.show()
 
 
-## "Clic para comprar." is for the mouse: with the pad it is A.
+## "Clic para comprar." is for the mouse: with the pad it is A. Dragging and the keys are not for it.
 static func for_pad(text: String) -> String:
 	var click: String = I18n.t("Clic ")
-	var out: PackedStringArray = text.split("\n")
-	for i in out.size():
-		if out[i].begins_with(click):
-			out[i] = "A " + out[i].substr(click.length())
+	var out: PackedStringArray = PackedStringArray()
+	for line in text.split("\n"):
+		if line.begins_with(I18n.t("Arrastra")) or line.begins_with(I18n.t("Arrástra")):
+			continue
+		if line.begins_with(click):
+			line = "A " + line.substr(click.length())
+		out.append(line.replace(" (Esc)", ""))
 	return "\n".join(out)
 
 

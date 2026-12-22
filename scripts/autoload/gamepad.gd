@@ -46,6 +46,11 @@ var _card := FocusCardScript.new()
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	get_tree().node_added.connect(_on_node_added)
+	# Godot closes a dialog with an action of its own, which has no gamepad button and differs per system.
+	var b := InputEventJoypadButton.new()
+	b.device = -1
+	b.button_index = JOY_BUTTON_B
+	InputMap.action_add_event("ui_close_dialog", b)
 
 
 ## `keys` for the keyboard and mouse, `pad` for the gamepad (both already translated).
@@ -181,7 +186,8 @@ func roots(win: Window) -> Array:
 	var h: Node = host(win)
 	var out: Array = h.roots() if h != null else []
 	if out.is_empty():
-		return [win] if win != get_tree().root else get_tree().root.get_children()
+		# (Internal children too: a dialog's own buttons.)
+		return win.get_children(true).filter(func(n): return not n is Window)
 	return out + _extras()
 
 
@@ -225,6 +231,10 @@ func _press(action: String, win: Window) -> bool:
 		"ui_accept":
 			if cur is LineEdit and cur.editable:
 				LetterGridScript.open(cur)
+				return true
+			# An article that A does nothing with here: its choices.
+			if cur != null and cur.has_method("pad_menu") and h != null and h.accept_opens_menu(cur):
+				cur.pad_menu(h)
 				return true
 			# Nothing was marked: the first press only shows where the focus is.
 			if cur == null and (h == null or not h.walks()):
@@ -372,7 +382,7 @@ func focus_somewhere(win: Window) -> bool:
 	var rs: Array = roots(win)
 	var m: Dictionary = _memory.get(win.get_instance_id(), {})
 	var c: Control = null
-	if not m.is_empty() and rs.any(func(r): return r.get_instance_id() == m["root"]):
+	if not m.is_empty() and rs.any(func(r): return is_instance_valid(r) and r.get_instance_id() == m["root"]):
 		c = NavScript.nearest(m["at"], m["text"], m["script"], rs)
 	if c == null and h != null:
 		c = h.first()

@@ -60,7 +60,9 @@ func zones() -> Array:
 
 
 func walks() -> bool:
-	return _picking() or (_mode() == EXPLORE and not screen._event_panel.visible)
+	if _mode() == COMBAT:
+		return _picking() or screen._combat.active_hero().is_empty()  # the enemies are playing
+	return _mode() == EXPLORE and not screen._event_panel.visible
 
 
 func first() -> Control:
@@ -74,7 +76,7 @@ func _start_turn() -> void:
 	if not Gamepad.active or not is_inside_tree() or _mode() != COMBAT or _picking():
 		return
 	var cur: Control = _focus_owner()
-	if cur == null or (screen._skills.is_ancestor_of(cur) and cur is BaseButton and cur.disabled):
+	if cur == null or not screen._skills.is_ancestor_of(cur) or (cur is BaseButton and cur.disabled):
 		Gamepad.focus(first())
 
 
@@ -83,7 +85,8 @@ func step(dir: Vector2i) -> bool:
 		screen._move_cursor(-1 if dir.x < 0 or dir.y < 0 else 1)
 		return true
 	if walks() and _focus_owner() == null:
-		screen._try_move(dir)
+		if _mode() == EXPLORE:
+			screen._try_move(dir)
 		return true
 	return false
 
