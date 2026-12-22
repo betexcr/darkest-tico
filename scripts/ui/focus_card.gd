@@ -106,7 +106,8 @@ static func screen_rect(c: Control) -> Rect2:
 	return r
 
 
-## Beside the control: right, left, under or over it, wherever the card fits.
+## Beside the control: right, left, under or over it, wherever the card fits. Low on the screen it goes
+## over the control, so the row the player is walking along (the actions, the alforja) stays in sight.
 func _place(c: Control) -> void:
 	var card: Control = window.get_child(0)
 	var want: Vector2 = card.get_combined_minimum_size().ceil()
@@ -117,6 +118,9 @@ func _place(c: Control) -> void:
 	var top: float = clampf(r.position.y, 4.0, maxf(4.0, area.size.y - want.y - 4.0))
 	var left: float = clampf(r.position.x, 4.0, maxf(4.0, area.size.x - want.x - 4.0))
 	var at := Vector2(r.end.x + GAP, top)
+	if r.position.y > area.size.y * 0.55 and r.position.y - GAP - want.y >= 4.0:
+		window.position = Vector2i(Vector2(left, r.position.y - GAP - want.y).round())
+		return
 	if at.x + want.x > area.size.x - 4.0:
 		at.x = r.position.x - GAP - want.x
 	if at.x < 4.0 or r.size.x > area.size.x * 0.4:

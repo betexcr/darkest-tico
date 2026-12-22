@@ -425,6 +425,8 @@ func _process(delta: float) -> void:
 			focus_somewhere(win)
 	else:
 		_lost = 0
+		if not cur.has_focus(true):
+			cur.grab_focus()  # taken after a click, so without its ring
 		_remember(win, cur)
 		_put_mark(cur)
 		_card.follow(cur, tips_on)
@@ -494,7 +496,7 @@ func _corner(c: Control, action: String, left: bool) -> Control:
 
 ## The A on the focused control.
 func _put_mark(c: Control) -> void:
-	var presses: bool = (c is BaseButton and not c.disabled) or c is LineEdit or (c.has_signal("chosen") and not c is Container)
+	var presses: bool = (c is BaseButton and not c.disabled) or c is LineEdit
 	if is_instance_valid(_mark):
 		if _mark.get_parent() == c and presses:
 			return

@@ -405,7 +405,9 @@ func _init() -> void:
 			show_entry(str(shown_ids[0]))
 	)
 	head.add_child(_search)
-	head.add_child(C.label(tr("F1 abre y cierra"), 11, C.HINT, false))
+	var keys: Label = C.label(tr("F1 abre y cierra"), 11, C.HINT, false)
+	keys.modulate.a = 0.0 if Gamepad.active else 1.0
+	head.add_child(keys)
 	col.add_child(head)
 	col.add_child(C.rule())
 	var body := HBoxContainer.new()
