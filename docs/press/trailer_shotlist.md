@@ -8,7 +8,7 @@ dark, the pact. The owner records it; nothing here is recorded yet.
 
 - **Recommended: OBS on the owner's Windows machine** (real GPU, smooth 60 fps). Window mode
   1920×1080, *Ajustes*: combat speed ×1 (×0.75 for the hits in shots 7–9), *Mostrar consejos*
-  off, text size 1.0, screen shake on. Start from a dedicated save (copy `user://save.json`
+  off, text size 1.0, screen shake on. Start from a dedicated save (copy `user://save_1.json`
   aside first and put it back after: Windows `%APPDATA%\Godot\app_userdata\Darkest Tico\`).
 - **Deterministic alternative: Godot's Movie Maker mode.** Any scene or `-s` script can be
   recorded frame by frame at a fixed rate, even on a slow machine:
