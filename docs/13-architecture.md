@@ -297,7 +297,7 @@ One story per class, lived once by each hero of it (doc 03 "Las historias de cad
 - `bullets`: the tracker's line for each step; `goal` = the rooms that are not `optional` (plus the prey).
 - `rooms.<kind>`: `opens_at` (steps needed first) with `sealed_text`; `optional` (not a step); `no_carry` (a step here loads nothing).
 - Options: `ending` (a | b, only in the last room), `if_took` / `if_not` (another option of the quest), `pick` (which row of its `flavors` it is about from here on), `effect.hero` {stress, damage, heal}, `effect.unload`.
-- Fights: `enemy_ids` (exactly these), `elite`, `name`. Also `chase.always`, `carry_note`, `tax_note`, `fail_text`, `guest.lost_text`.
+- Fights: `enemy_ids` (exactly these), `elite`, `name`. Also `chase.always`, `carry_note`, `tax_note`, `fail_text`, `guest.lost_text`, `guest.walk_label`, and a guest's own portrait (`flavors.vecino[].art` → `assets/portraits/vecino_<art>.png`).
 
 **State:** `hero["quest"]` = {retry, tries, ending, owed, seen, told} (v25; missing = fresh), and in the running `mission` `hero` (uid) and `ending`. The type id is `historia_<class>`, the offer id `historia:<uid>`; `MissionsScript.type_of` knows both kinds, so the Bitácora, the victory screen and the tracker need nothing special. Nothing has to be undone when a try fails: starting it already set `retry`. A story in progress is saved like any expedition (§2.2): everything it needs is in `mission` and in the hero, it rolls with `Dice`, and its cards go through `mission_flow.gd`; `tests/test_quest_resume.gd` closes the game at every step and at every ending.
 

@@ -3520,6 +3520,243 @@
         "dodge": 2,
         "stress_resist": 5
       }
+    },
+    {
+      "id": "mechon_del_manchado",
+      "name": "Mechón del Manchado",
+      "description": "Tres patas, y nadie lo alcanza: +2 velocidad y +4 esquiva.",
+      "price": 0,
+      "max_stack": 1,
+      "uses_per_node": 1,
+      "usable": "equip",
+      "target": "none",
+      "slot": "accessory",
+      "class_only": "cazadora_cerro",
+      "effects": {},
+      "bonus": {
+        "speed": 2,
+        "dodge": 4
+      }
+    },
+    {
+      "id": "cartucho_sin_usar",
+      "name": "Cartucho sin usar",
+      "description": "Uno solo, y bien puesto: +3 crítico y +2 precisión.",
+      "price": 0,
+      "max_stack": 1,
+      "uses_per_node": 1,
+      "usable": "equip",
+      "target": "none",
+      "slot": "accessory",
+      "class_only": "cazadora_cerro",
+      "effects": {},
+      "bonus": {
+        "crit": 3,
+        "accuracy": 2
+      }
+    },
+    {
+      "id": "pincel_de_la_firma",
+      "name": "Pincel de la firma",
+      "description": "Quien firma responde: +3 precisión y +2 crítico.",
+      "price": 0,
+      "max_stack": 1,
+      "uses_per_node": 1,
+      "usable": "equip",
+      "target": "none",
+      "slot": "accessory",
+      "class_only": "artesano_sarchi",
+      "effects": {},
+      "bonus": {
+        "accuracy": 3,
+        "crit": 2
+      }
+    },
+    {
+      "id": "astilla_de_cedro",
+      "name": "Astilla de cedro",
+      "description": "Madera devuelta. Aguanta callada: +4% protección, +10% de resistencia al estrés y +20% de resistencia a lo salado.",
+      "price": 0,
+      "max_stack": 1,
+      "uses_per_node": 1,
+      "usable": "equip",
+      "target": "none",
+      "slot": "accessory",
+      "class_only": "artesano_sarchi",
+      "effects": {},
+      "bonus": {
+        "prot": 4,
+        "stress_resist": 10
+      },
+      "status_resist": {
+        "salado": 20
+      }
+    },
+    {
+      "id": "cajuela_cabal",
+      "name": "Cajuelita cabal",
+      "description": "Mide lo que mide, ni un grano menos: +2 daño, +2 precisión y +2 PV.",
+      "price": 0,
+      "max_stack": 1,
+      "uses_per_node": 1,
+      "usable": "equip",
+      "target": "none",
+      "slot": "accessory",
+      "class_only": "cafetalera",
+      "effects": {},
+      "bonus": {
+        "damage": 2,
+        "accuracy": 2,
+        "hp_max": 2
+      }
+    },
+    {
+      "id": "confite_de_menta",
+      "name": "Confite de menta",
+      "description": "Nadie se lo va a comer: +15% de resistencia al estrés y +4 PV; protege del fuego.",
+      "price": 0,
+      "max_stack": 1,
+      "uses_per_node": 1,
+      "usable": "equip",
+      "target": "none",
+      "slot": "accessory",
+      "class_only": "cafetalera",
+      "effects": {},
+      "bonus": {
+        "stress_resist": 15,
+        "hp_max": 4
+      },
+      "resist": {
+        "fuego": 0.75
+      }
+    },
+    {
+      "id": "escama_de_don_pargo",
+      "name": "Escama de don Pargo",
+      "description": "No da suerte. Es de recuerdo: +2 daño y +3 PV; protege del agua.",
+      "price": 0,
+      "max_stack": 1,
+      "uses_per_node": 1,
+      "usable": "equip",
+      "target": "none",
+      "slot": "accessory",
+      "class_only": "pescador_pacifico",
+      "effects": {},
+      "bonus": {
+        "damage": 2,
+        "hp_max": 3
+      },
+      "resist": {
+        "agua": 0.5
+      }
+    },
+    {
+      "id": "cuerda_de_los_nudos",
+      "name": "Cuerda de los treinta y siete nudos",
+      "description": "Un nudo por cada quien: +4% protección y +4 PV; empieza cada pelea con ganas (+2 velocidad, 2 turnos).",
+      "price": 0,
+      "max_stack": 1,
+      "uses_per_node": 1,
+      "usable": "equip",
+      "target": "none",
+      "slot": "accessory",
+      "class_only": "pescador_pacifico",
+      "effects": {},
+      "bonus": {
+        "prot": 4,
+        "hp_max": 4
+      },
+      "start_status": {
+        "status": "chiva",
+        "turns": 2,
+        "mods": {
+          "speed": 2
+        }
+      }
+    },
+    {
+      "id": "baqueta_de_marimba",
+      "name": "Baqueta de marimba",
+      "description": "Marca el compás hasta la última nota: +2 velocidad y +1 daño; empieza cada pelea con ritmo (+3 precisión, 2 turnos).",
+      "price": 0,
+      "max_stack": 1,
+      "uses_per_node": 1,
+      "usable": "equip",
+      "target": "none",
+      "slot": "accessory",
+      "class_only": "sabanero_guanacaste",
+      "effects": {},
+      "bonus": {
+        "speed": 2,
+        "damage": 1
+      },
+      "start_status": {
+        "status": "chiva",
+        "turns": 2,
+        "mods": {
+          "accuracy": 3
+        }
+      }
+    },
+    {
+      "id": "flor_de_chayo",
+      "name": "Flor de Chayo",
+      "description": "No se marchita mientras haya baile pendiente: +4 PV, +8% de resistencia al estrés y +8% de resistencia al golpe de gracia.",
+      "price": 0,
+      "max_stack": 1,
+      "uses_per_node": 1,
+      "usable": "equip",
+      "target": "none",
+      "slot": "accessory",
+      "class_only": "sabanero_guanacaste",
+      "effects": {},
+      "bonus": {
+        "hp_max": 4,
+        "stress_resist": 8
+      },
+      "status_resist": {
+        "golpe_de_gracia": 8
+      }
+    },
+    {
+      "id": "taza_de_jicara",
+      "name": "Jícara para el cacao",
+      "description": "Se comparte, y se devuelve el sábado: +15% de resistencia al estrés, +4 PV y +20% de resistencia al susto.",
+      "price": 0,
+      "max_stack": 1,
+      "uses_per_node": 1,
+      "usable": "equip",
+      "target": "none",
+      "slot": "accessory",
+      "class_only": "chaman_bribri",
+      "effects": {},
+      "bonus": {
+        "stress_resist": 15,
+        "hp_max": 4
+      },
+      "status_resist": {
+        "susto": 20
+      }
+    },
+    {
+      "id": "mapa_corregido",
+      "name": "Mapa corregido",
+      "description": "La línea, donde siempre fue: +2 precisión, +2 velocidad y +15% de resistencia a las trampas.",
+      "price": 0,
+      "max_stack": 1,
+      "uses_per_node": 1,
+      "usable": "equip",
+      "target": "none",
+      "slot": "accessory",
+      "class_only": "chaman_bribri",
+      "effects": {},
+      "bonus": {
+        "accuracy": 2,
+        "speed": 2
+      },
+      "status_resist": {
+        "trampa": 15
+      }
     }
   ],
   "elements": [

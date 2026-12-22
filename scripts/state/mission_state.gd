@@ -530,6 +530,11 @@ func guest_alive() -> bool:
 	return mission.has("guest") and int(mission["guest"]["hp"]) > 0 and not bool(mission["guest"].get("home", false))
 
 
+## The button for letting them go on their own.
+func guest_walk_label() -> String:
+	return str(_guest_rules().get("walk_label", tr("Que camine por su cuenta")))
+
+
 func _guest_rules() -> Dictionary:
 	return _mission_type().get("guest", {})
 
@@ -538,9 +543,11 @@ func guest_name() -> String:
 	return _mission_subject(mission)
 
 
-## Portrait of the neighbour, or "" while there is no art for them.
+## Portrait of the neighbour, or "" while there is no art for them. A flavor with its own `art` (P9-30) has
+## its own picture: assets/portraits/vecino_<art>.png.
 func guest_picture() -> String:
-	var path: String = "res://assets/portraits/vecino_%s.png" % str(mission_flavor(mission, "vecino").get("sex", "m"))
+	var who: Dictionary = mission_flavor(mission, "vecino")
+	var path: String = "res://assets/portraits/vecino_%s.png" % str(who.get("art", who.get("sex", "m")))
 	return path if ResourceLoader.exists(path) else ""
 
 
