@@ -231,6 +231,13 @@ python3 tools/telemetry_report.py <log>
 - Files, crash safety and the move of the old `save.json`: doc 13 §2. Telemetry lines carry `slot`, and `tools/telemetry_report.py` keeps each slot's campaigns apart.
 - Tests: `tests/test_save_slots.gd` (every crash point, slots, the title by keyboard, records), `tests/test_screens_title.gd`.
 
+### Resuming an expedition (P9-13, 2026-12-22)
+
+- Continuar opens the expedition (or the victory screen) when the save has one: `main.gd` `_on_continue`. The slot card and Continuar's tooltip say "En expedición: <región>" (`SaveService.slot_info` `expedition`, `fighting`); the crash card says that the expedition is safe, and that a fight starts over.
+- `scripts/ui/expedition_menu.gd`: "Menú" on the expedition's top bar, also Esc: Volver al título / Salir del juego. In a fight it waits for a hero's turn before leaving. "Abandonar expedición" is unchanged.
+- `main.gd` `_leave_expedition` reads the slot from disk again, so what is in memory on the title is what Continuar will open.
+- How it is saved, and how to add a variable: doc 13 §2.2. Screenshots: `tools/screens/resume_screenshot.gd -- <out_dir>`. Test: `tests/test_resume.gd` (about 80 s): it closes the game at every kind of moment in the five mission types and the boss hunt.
+
 ## Tutorial hints (P7-02, 2026-12-19)
 
 - Data: `data/hints.json` — `triggers` (id → where the game fires it) and 22 `hints` (id, trigger, title, text, optional `glossary` entry id). Text numbers are `{balance.path}` placeholders, filled by `GlossaryCard.fill`. A trigger may own several hints; each firing shows the next unseen one. Rules: `scripts/domain/hints.gd` (pure: `next_for(trigger, seen)`).

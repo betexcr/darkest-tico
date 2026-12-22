@@ -1410,7 +1410,13 @@ Every P9 task follows AGENTS §2 and §4, and also:
 - Done when: [ ] each is reachable from a won campaign (including older won saves); [ ] tests; [ ] a sim shows how far typical parties get
 
 ### P9-13 · M · Resume an expedition
-- Status: `in-progress (Claude Code, betomm/kind-shannon-q7eqk0, 2026-12-22)` · Depends: P9-02a, P9-02b · Spec: `01` §4, `10`
+- Status: `done` (Claude Code, `betomm/kind-shannon-q7eqk0`, 2026-12-22: Boxes: [x] quitting in any room, at camp or in a fight comes back to the same place; [x] party, map, alforja, Luz, hunger, buffs and ledger match (byte for byte); [x] reloading can't change a result already rolled; [x] the crash card mentions the saved expedition; [x] save keys (v25, no bump: saves without them just load) and tests.) · Depends: P9-02a, P9-02b · Spec: `01` §4, `10`
+- Built:
+  - `scripts/state/run_state.gd` (new GameState layer): the save's `run` key holds the whole expedition packed and checksummed, plus `run_over` while the victory screen is open. A damaged or impossible run is dropped and the campaign kept.
+  - `scripts/expedition/run_keeper.gd`: the screen saves where the party is on entering a room and with every result, before showing it, and goes back there.
+  - `scripts/domain/dice.gd` (`Dice`): the expedition's own dice, saved with it. Outside an expedition they are the global generator.
+  - `scripts/ui/expedition_menu.gd`: "Menú" (Esc) on the expedition: Volver al título / Salir. Continuar goes straight back; the slot card, its tooltip and the crash card say so.
+  - `tests/test_resume.gd`, `tools/show_run.gd`, `tools/screens/resume_screenshot.gd`, validator `check_dice`; Glosario entry "Dejarla para después", a line in the map hint; docs 01 §4.8, 10 and 13 §2.2.
 - `apply_save_data` always abandons the mission ("Never resume mid-expedition in this slice"), so closing the game mid-run loses it.
 - Save on entering a room and when its result is settled. Default for fights: loading starts that fight again from its first round with the same seed, so quitting is no way out of a bad roll. Event results are saved before they are shown, for the same reason.
 - Done when: [ ] quitting in any room, at camp or in a fight comes back to the same place; [ ] party, map, alforja, Luz, hunger, buffs and ledger match; [ ] reloading can't change a result already rolled; [ ] the crash card (P8-02) mentions the saved expedition; [ ] save bump, migration, tests
@@ -1516,7 +1522,7 @@ Every P9 task follows AGENTS §2 and §4, and also:
 - Done when: [ ] each story has at least 4 steps and one choice with an effect; [ ] portraits with metadata; [ ] owner reads the texts
 
 ### P9-42 · M · The town changes as you improve it
-- Status: `todo` · Depends: — · Spec: `02` §1, `11`
+- Status: `in-progress (Claude Code, betomm/kind-shannon-q7eqk0, 2026-12-22)` · Depends: — · Spec: `02` §1, `11`
 - Buildings look the same at every upgrade level. Paint three states of each (run-down, repaired, thriving) with `tools/town_paint.py`, chosen by how much of the building's upgrades are bought. Region clears also show in town (lights, people, papel picado).
 - Done when: [ ] 3 states per upgradable building, with metadata; [ ] seams invisible next to neighbours in any state; [ ] texture budget holds (`data/perf_budget.json`); [ ] owner look
 

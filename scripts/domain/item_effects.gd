@@ -21,7 +21,7 @@ static func light_amount(item: Dictionary) -> int:
 static func damage_roll(item: Dictionary) -> int:
 	var d = item.get("effects", {}).get("damage", null)
 	if d is Array and d.size() >= 2:
-		return randi_range(int(d[0]), int(d[1]))
+		return Dice.randi_range(int(d[0]), int(d[1]))
 	return 0
 
 
@@ -62,7 +62,7 @@ static func apply_to_hero(item: Dictionary, hero: Dictionary) -> PackedStringArr
 		if msg != "":
 			logs.append(msg)
 	var risk = fx.get("hp_risk", null)
-	if risk is Dictionary and randf() < float(risk.get("chance", 0.0)):
+	if risk is Dictionary and Dice.randf() < float(risk.get("chance", 0.0)):
 		var hp: int = int(hero.get("hp", 0))
 		hero["hp"] = maxi(hp - int(risk.get("amount", 0)), mini(hp, 1))
 		logs.append(I18n.t("%s sufre la goma (-%d PV).") % [who, hp - int(hero["hp"])])

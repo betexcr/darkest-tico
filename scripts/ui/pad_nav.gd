@@ -82,13 +82,25 @@ static func next(cur: Control, dir: Vector2i, roots: Array) -> Control:
 	var box: ScrollContainer = scroll_of(cur)
 	var best: Control = null
 	var best_score: float = INF
-	for c in stops(roots):
+	var list: Array = stops(roots)
+	var lit: Dictionary = {}  # scroll boxes with a stop in sight
+	for c in list:
+		if shown_rect(c).size.y >= 4.0:
+			lit[scroll_of(c)] = true
+	for c in list:
 		if c == cur or c.is_ancestor_of(cur) or cur.is_ancestor_of(c):
 			continue
 		# Inside the same scroll box what is out of sight counts too (it scrolls there).
 		var to: Rect2 = c.get_global_rect() if box != null and box.is_ancestor_of(c) else shown_rect(c)
 		if to.size.x < 4.0 or to.size.y < 4.0:
-			continue
+			# A long text whose buttons are all further down: the first one stands for the whole box.
+			var its: ScrollContainer = scroll_of(c)
+			if its == null or its == box or lit.has(its):
+				continue
+			lit[its] = true
+			to = shown_rect(its)
+			if to.size.x < 4.0 or to.size.y < 4.0:
+				continue
 		var s: float = score(from, to, dir)
 		if s < best_score:
 			best_score = s

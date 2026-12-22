@@ -25,7 +25,7 @@ func _initialize() -> void:
 	_run.call_deferred()
 
 
-func _settle(frames: int = 5) -> void:
+func _settle(frames: int = 4) -> void:
 	for i in frames:
 		await process_frame
 
@@ -320,7 +320,7 @@ func _town(hub: Control) -> void:
 				break
 			await _press(JOY_BUTTON_DPAD_DOWN)
 		await _press(JOY_BUTTON_A)
-	_check(gs.party[0].get("equipment", {}).values().has(bought), "and puts it on a hero")
+	_check(gs.party[0].get("equipment", {}).values().has(bought), "and puts it on a hero (%s: %s)" % [bought, hub.get_node("Banner").find_child("LblMessage", true, false)])
 	_check(_win() == root and _focus() != null, "the menu is gone and the focus is back (%s)" % _where())
 
 	# The sheet, renaming with the letters.
@@ -432,6 +432,11 @@ func _expedition(ex: Control, main: Node) -> void:
 	await _press(JOY_BUTTON_B)
 	_check(not ex._inventory.visible, "B closes it")
 	var v0: Dictionary = ex._viewed_hero
+	await _press(JOY_BUTTON_START)
+	_check(_win().name == "ExpeditionMenu", "Start opens the expedition's menu")
+	await _all_reachable("expedition menu")
+	await _press(JOY_BUTTON_B)
+	_check(_win() == root and _focus() == null, "B closes it and the d-pad walks again")
 	await _press(JOY_BUTTON_RIGHT_SHOULDER)
 	_check(not is_same(v0, ex._viewed_hero), "RB shows the next hero")
 	await _press(JOY_BUTTON_Y)

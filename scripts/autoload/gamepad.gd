@@ -226,6 +226,10 @@ func _press(action: String, win: Window) -> bool:
 	var h: Node = host(win)
 	if h != null and h.press(action):
 		return true
+	# A card with uses of its own for the buttons (the letters).
+	for t in get_tree().get_nodes_in_group("pad_press"):
+		if t.get_window() == win and t.is_visible_in_tree() and t.pad_press(action):
+			return true
 	var cur: Control = focus_owner(win)
 	match action:
 		"ui_accept":

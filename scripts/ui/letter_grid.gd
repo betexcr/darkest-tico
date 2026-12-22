@@ -47,6 +47,7 @@ class Card extends VBoxContainer:
 
 	func build() -> void:
 		name = "Letters"
+		add_to_group("pad_press")
 		add_theme_constant_override("separation", 8)
 		text = field.text
 		_big = text == ""
@@ -77,10 +78,14 @@ class Card extends VBoxContainer:
 			Gamepad.badge(b, k[2])
 		_refresh()
 
-	func _input(event: InputEvent) -> void:
-		for a in {"pad_x": erase, "pad_y": put.bind(" "), "pad_tab_next": shift, "pad_tab_prev": shift, "pad_menu": done}:
-			if event.is_action_pressed(a):
-				{"pad_x": erase, "pad_y": put.bind(" "), "pad_tab_next": shift, "pad_tab_prev": shift, "pad_menu": done}[a].call()
+	func pad_press(action: String) -> bool:
+		match action:
+			"pad_x": erase()
+			"pad_y": put(" ")
+			"pad_tab_next", "pad_tab_prev": shift()
+			"pad_menu": done()
+			_: return false
+		return true
 
 	func put(ch: String) -> void:
 		if field.max_length <= 0 or text.length() < field.max_length:

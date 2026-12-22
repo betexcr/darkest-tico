@@ -21,6 +21,7 @@ func _ready() -> void:
 	var actions: Control = screen.get_node("BottomPanel/Row/Actions")
 	actions.add_child(bar)
 	actions.move_child(bar, screen._turn_label.get_index() + 1)
+	Gamepad.badge(screen._menu, "pad_menu")
 	screen._combat.hero_turn_started.connect(func(_h): _start_turn.call_deferred())
 	Gamepad.device_changed.connect(_on_device)
 	if Gamepad.active:
@@ -56,7 +57,7 @@ func roots() -> Array:
 func zones() -> Array:
 	if screen._event_panel.visible:
 		return [screen._event_panel]
-	return [screen._skills, screen.get_node("BottomPanel/Row/HeroInfo"), screen.get_node("BottomPanel/Row/SidePanel"), screen.get_node("Stage/TopBar")]
+	return [screen._skills, screen.get_node("BottomPanel/Row/HeroInfo"), screen.get_node("BottomPanel/Row/SidePanel"), screen.get_node("Stage/TopBar"), screen._enemy_info]
 
 
 func walks() -> bool:
@@ -92,6 +93,9 @@ func step(dir: Vector2i) -> bool:
 
 
 func press(action: String) -> bool:
+	if action == "pad_menu":
+		screen._menu.open()
+		return true
 	if _picking():
 		return _press_picking(action)
 	var cur: Control = _focus_owner()

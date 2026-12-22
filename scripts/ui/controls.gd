@@ -27,7 +27,7 @@ const PAD_ROWS := [  # i18n
 	[["pad_zone_prev", "pad_zone_next"], "Saltar a otra parte de la pantalla. En una tarjeta larga, pasar página."],
 	[["scroll"], "Subir y bajar los textos largos."],
 	[["pad_tips"], "Esconder o mostrar la tarjeta de lo que está marcado."],
-	[["pad_menu"], "El menú, con los Ajustes."],
+	[["pad_menu"], "El menú."],
 	[["pad_help"], "El Glosario. Si hay un consejo en pantalla, lo cierra."],
 ]
 const KEY_ROWS := [  # i18n

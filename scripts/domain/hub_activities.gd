@@ -87,11 +87,11 @@ static func relief_range(act: Dictionary, mult: float) -> Array:
 
 static func roll_relief(act: Dictionary, mult: float) -> int:
 	var r: Array = relief_range(act, mult)
-	return randi_range(int(r[0]), int(r[1]))
+	return Dice.randi_range(int(r[0]), int(r[1]))
 
 
 ## One side effect drawn by weight, or {} (no side effect this time). `roll` in [0, 1).
-static func roll_side_effect(act: Dictionary, roll: float = randf()) -> Dictionary:
+static func roll_side_effect(act: Dictionary, roll: float = Dice.randf()) -> Dictionary:
 	if roll >= float(BalanceScript.req(act, "side_chance", "hub_activities.json activity")):
 		return {}
 	var pool: Array = act.get("side_effects", [])
@@ -100,7 +100,7 @@ static func roll_side_effect(act: Dictionary, roll: float = randf()) -> Dictiona
 		total += int(s.get("weight", 1))
 	if total <= 0:
 		return {}
-	var pick: int = randi() % total
+	var pick: int = Dice.randi() % total
 	for s in pool:
 		pick -= int(s.get("weight", 1))
 		if pick < 0:
@@ -111,7 +111,7 @@ static func roll_side_effect(act: Dictionary, roll: float = randf()) -> Dictiona
 ## [min, max] amount of a side effect, rolled.
 static func roll_amount(side: Dictionary) -> int:
 	var a: Array = BalanceScript.req(side, "amount", "hub_activities.json side effect")
-	return randi_range(int(a[0]), int(a[1]))
+	return Dice.randi_range(int(a[0]), int(a[1]))
 
 
 ## "Meditación — 1000 ₡, -25–40 estrés" line for buttons and tooltips.

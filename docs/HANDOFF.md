@@ -17,6 +17,19 @@ Newest entry first. Every agent session ends by adding an entry here (rules: [..
 
 ---
 
+## 2026-12-22 (114) — P9-13 — an expedition in progress is saved and resumed
+- **Agent / branch:** Claude Code (orchestrator + task agent) / `betomm/kind-shannon-q7eqk0`
+- **Status after session:** P9-13 done.
+- **P9-13:**
+  **Changed:** above, plus about 90 rolls in the rules now go through `Dice`; `CombatController.combat_decided` signal (a defeat is saved with the last blow); the light bar in the expedition's top bar is 130 px wide instead of 200, to fit "Menú". Fixed on the way: with Despensa Central bought, loading a save dropped the stacks above the base alforja size (24 of 28 kept with the old order, 28 of 28 now).
+  **Verified:** suite.sh on the merge with the main branch at 958f29b: 67 of 67 passed (`test_resume` takes 80–145 s). One check was added to `test_resume` afterwards and that test run again: 0 failures. Validator 0 errors. `test_resume` plays the five mission types and the boss hunt and closes the game at every kind of moment (15 kinds); fights replayed line by line (ordinary in a special place, boss, night ambush); curio, trap and camp results opened three times; 22 kinds of broken run. One save in the middle of a long mission: 2–7 ms (about 1 ms packing, the rest writing the file), 20–30 kB; with the machine overloaded, medians up to 32 ms. Screenshots at text size 1.0 and 1.3 reviewed. `sim_combat` and `playtest_campaign` ran.
+  **Not verified:** the exported Windows / Linux builds and a real kill of the process; save time on a slow disk; the new texts in English (untranslated until the next translation pass).
+  **Decided for the owner:**
+  - A fight cut short starts over from round 1 with the same dice. The same decisions give the same fight, but a player who quits can decide differently, for example to save a hero who died. Stopping that would mean saving every turn.
+  - A victory is saved about 1 s after the last blow, with its loot; closing the game inside that second repeats the fight.
+  - After changing the language in the middle of an expedition, its room names and an open card stay in the old language.
+- **Next step:** P9-12 (new game+, the descent), P9-30 and P9-81 are being finished; then P9-42 (town art) and P9-98 (balance).
+
 ## 2026-12-22 (113) — P9-41a, P9-41b — ten town residents
 - **Agent / branch:** Claude Code (orchestrator + task agent) / `betomm/kind-shannon-q7eqk0`
 - **Status after session:** P9-41a review; P9-41b review.
