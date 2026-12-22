@@ -1493,11 +1493,6 @@ func _show_hero_sheet(h: Dictionary) -> void:
 			stext.add_child(CardScript.label(line, 12, CardScript.TEXT if line == body[body.size() - 1] else CardScript.MUTED, true, 520.0))
 		srow.add_child(stext)
 		col.add_child(srow)
-	# P9-31: the path of their class.
-	var spec: Dictionary = SpecializationsScript.of(h)
-	if not spec.is_empty():
-		col.add_child(CardScript.section(tr("Camino del oficio")))
-		col.add_child(SpecBoxScript.path_card(h, spec))
 	# P3-17: the class's other skills, known (left at home) and still to learn.
 	var tmpl: Dictionary = GameState.hero_template(h)
 	var home: Array = SkillLoadoutScript.benched(h, tmpl).map(func(id): return str(GameState.get_skill(str(id)).get("name", id)))
@@ -1506,6 +1501,11 @@ func _show_hero_sheet(h: Dictionary) -> void:
 		col.add_child(CardScript.label(tr("También sabe (no la lleva): %s") % ", ".join(home), 12, CardScript.TEXT, true, 560.0))
 	if not to_learn.is_empty():
 		col.add_child(CardScript.label(tr("Se aprende en la Casa Comunal: %s") % ", ".join(to_learn), 12, CardScript.MUTED, true, 560.0))
+	# P9-31: the path of their class.
+	var spec: Dictionary = SpecializationsScript.of(h)
+	if not spec.is_empty():
+		col.add_child(CardScript.section(tr("Camino del oficio")))
+		col.add_child(SpecBoxScript.path_card(h, spec))
 	col.add_child(CardScript.rule())
 	# Quirks: badge (tooltip) and the flavour + effect written out.
 	col.add_child(CardScript.section(tr("Rasgos y enfermedades")))
