@@ -187,7 +187,7 @@ Two additions (P5-02b), so that a dragging fight always ends:
 Two heroes who fight and camp together may become *compadres* (two women: *comadres*) or start a *pleito*. Rules: `scripts/domain/bonds.gd`; numbers: `data/balance.json` `bonds.*`; saved in `GameState.bonds`, one entry per pair of hero uids.
 
 - **Forming:** after a won fight (8%) or a quiet night at the fogata (25%), one pair of the party with no bond gets one. It is a pleito 35% of the time, 65% when one of the two has a Quebranto or 60 stress or more. At most 2 bonds per hero.
-- **In a fight,** while both stand: compadres +2 accuracy, +2 dodge, −10% stress; a pleito −2 accuracy, +10% stress. Each bond counts.
+- **In a fight,** while both stand: compadres +1 accuracy, +1 dodge, −5% stress; a pleito −1 accuracy, +5% stress. Each kind counts once per hero: two compadres help no more than one.
 - **Death:** when a hero falls, each standing compadre gains 12 stress (once; also when a trap or a curio kills).
 - **At the fogata:** after a quiet night compadres lose 5 stress each and rivals gain 3. Caring for a rival with a camp skill ends the pleito 35% of the time.
 - **In town** (when the week ends): a pleito ends if both spent the week at the Iglesia or the Cantina (not necessarily the same one), 50% if only one did. Two heroes at the Cantina the same week become compadres 25% of the time.

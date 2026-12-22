@@ -152,6 +152,20 @@ With hero accuracy in the dark (owner 2026-11-12: Penumbra −3, Oscuro −6, Ne
 - **Why fights stalled.** The log of a 41-round boss fight showed the same loop every round: a hero collapses at 200 stress and drops to Al Borde, a companion heals them back up, and the next stress collapses them again. Nobody died and nobody attacked. A second Colapso in the same fight is now a death roll (doc 01 §3.4).
 - **The smart policy changed too.** Once a fight is about to drag it stops calming, heals only a hero Al Borde or under 25% PV, and attacks. Before that it spent every turn healing and calming while one self-healing enemy was left, which is what a player would not do. With the rule off the policy plays as before.
 
+### Bonds between heroes (2026-12-22, P9-11c)
+
+`--bonds compadres|pleito` bonds positions 1–2 and 3–4; `compadres2|pleito2` is the extreme, a ring where every hero has two. Smart policy, chains of 3 fights + elite + boss. Campeón (level 4, rank 4, gear) is 900 chains per cell, 300 on each of seeds 5, 6 and 7:
+
+| Bond effect | No bonds | Compadres | Pleitos | Ring of compadres | Ring of pleitos |
+|---|---:|---:|---:|---:|---:|
+| ±2 accuracy (and dodge), ±5% stress, stacking | 64.9% | 70.6% | 60.4% | 76.7% (300) | 47.7% (300) |
+| ±1, ±5%, stacking | | 68.3% | 61.0% | 73.9% | 51.9% |
+| **±1, ±5%, each kind once (shipped)** | | same rule as above | same | **66.8%** | **61.2%** |
+
+- The first try (±2, ±10% stress) gave 76.3% / 54.3% for pairs on one seed, outside the 55–70% Campeón band, so the numbers came down and bonds of one kind stopped stacking.
+- 300 chains are noisy: the no-bond party alone cleared 66.7%, 68.0% and 60.0% on the three seeds.
+- Aprendiz and Veterano (300 chains, seed 7, shipped numbers): 96.0% / 91.3% without bonds, 96.0% / 96.3% with compadres, 96.7% / 91.7% with pleitos. The sim sits above those two bands with or without bonds, so there it only shows the difference.
+
 ### Rerun on the P5-02c/f numbers (2026-11-15)
 
 `--level N --ranks R --gear` plays a seasoned party: every hero at that resolve level, every skill at that rank, the dearest weapon and armor. Chains of 3 fights + elite + boss, 10,000 per row, smart policy:

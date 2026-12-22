@@ -1464,9 +1464,9 @@ def check_balance(errors: list) -> None:
     if not isinstance(rc, list) or len(rc) != int(get("taller.max_rank") or 0) + 1 \
             or any(not isinstance(c, int) or c < 0 for c in rc) or rc[2:] != sorted(rc[2:]):
         errors.append("balance.json: taller.rank_costs needs max_rank + 1 whole numbers >= 0, rising from rank 2 (P3-05d)")
-    # P9-11c: a bond helps (compadres) or hurts (pleito), a little: at most 5 points, 20% stress.
+    # P9-11c: a bond helps (compadres) or hurts (pleito), a little: at most 2 points, 10% stress (doc 10 has the sim).
     for k, sign in (("compadres", 1), ("pleito", -1)):
-        for stat, most in (("accuracy", 5), ("dodge", 5), ("stress_pct", 20)):
+        for stat, most in (("accuracy", 2), ("dodge", 2), ("stress_pct", 10)):
             v = (get(f"bonds.{k}_{stat}") or 0) * sign * (-1 if stat == "stress_pct" else 1)
             if not 0 <= v <= most:
                 errors.append(f"balance.json: bonds.{k}_{stat} must {'help' if sign > 0 else 'hurt'} by at most {most}")

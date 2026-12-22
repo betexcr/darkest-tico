@@ -81,7 +81,7 @@ static func _both_women(a: Dictionary, b: Dictionary) -> bool:
 	return str(a.get("sex", "")) == "f" and str(b.get("sex", "")) == "f"
 
 
-## "+2 precisión, +2 esquiva, -10 % estrés recibido" and what else it does.
+## "+1 precisión, +1 esquiva, -5 % estrés recibido" and what else it does.
 static func effect_text(kind: String) -> String:
 	var m: Dictionary = mods(kind)
 	var parts: PackedStringArray = PackedStringArray()
@@ -152,8 +152,8 @@ static func mods(kind: String) -> Dictionary:
 		"stress_pct": BalanceScript.int_of("bonds.compadres_stress_pct")}
 
 
-## Gives every hero of the fight the sum of their bonds with those still standing
-## (hero["bond_mods"], read by StatusEffects.stat). Called again whenever somebody may have
+## Gives every hero of the fight what their bonds with those still standing do, each kind
+## once: two compadres help no more than one (hero["bond_mods"], read by StatusEffects.stat). Called again whenever somebody may have
 ## fallen; `disarm` when the fight ends.
 static func arm(bonds: Dictionary, party: Array) -> void:
 	disarm(party)
@@ -162,7 +162,11 @@ static func arm(bonds: Dictionary, party: Array) -> void:
 	var up: Array = party.filter(func(h): return h is Dictionary and not bool(h.get("dead", false)))
 	for h in up:
 		var sum: Dictionary = {}
+		var seen: Dictionary = {}
 		for b in of(bonds, h, up):
+			if seen.has(b["kind"]):
+				continue
+			seen[b["kind"]] = true
 			var m: Dictionary = mods(str(b["kind"]))
 			for k in m:
 				sum[k] = int(sum.get(k, 0)) + int(m[k])

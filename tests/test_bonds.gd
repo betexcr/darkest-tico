@@ -123,7 +123,10 @@ func _run() -> void:
 	_check(SE.stat(a, "accuracy") == Bal.int_of("bonds.compadres_accuracy") and SE.stat(a, "stress_pct") == Bal.int_of("bonds.compadres_stress_pct"), "compadres: %s" % B.effect_text("compadres"))
 	_check(SE.stat(b, "stress_pct") == Bal.int_of("bonds.compadres_stress_pct") and SE.stat(d, "accuracy") == 0, "only with those in the fight")
 	B.arm(pair, [a, b, c])
-	_check(SE.stat(b, "stress_pct") == Bal.int_of("bonds.compadres_stress_pct") + Bal.int_of("bonds.pleito_stress_pct"), "two bonds add up")
+	_check(SE.stat(b, "stress_pct") == Bal.int_of("bonds.compadres_stress_pct") + Bal.int_of("bonds.pleito_stress_pct"), "a compadre and a rival add up")
+	B.arm({B.key(1, 2): "compadres", B.key(2, 3): "compadres"}, [a, b, c])
+	_check(SE.stat(b, "accuracy") == Bal.int_of("bonds.compadres_accuracy"), "two compadres count once")
+	B.arm(pair, [a, b, c])
 	b["dead"] = true
 	B.arm(pair, [a, b, c])
 	_check(not a.has("bond_mods") and not c.has("bond_mods"), "the fallen no longer count")
