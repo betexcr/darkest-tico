@@ -161,9 +161,9 @@ func _shapes() -> void:
 				for x in range(0, im.get_width(), 3):
 					if im.get_pixel(x, y).a > 0.5 and a.get_pixel(x, y).a < 0.1:
 						var near: bool = false
-						# (anywhere within 6 px, the reach of town_states.py plus its soft edge)
-						for dy in range(-6, 7, 2):
-							for dx in range(-6, 7, 2):
+						# (anywhere within 5 px, the reach of town_states.py plus its soft edge)
+						for dy in range(-5, 6):
+							for dx in range(-5, 6):
 								var p: Vector2i = (Vector2i(x + dx, y + dy)).clamp(Vector2i.ZERO, im.get_size() - Vector2i.ONE)
 								near = near or a.get_pixelv(p).a >= 0.1
 						far += 0 if near else 1
