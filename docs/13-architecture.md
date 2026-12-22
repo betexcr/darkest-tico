@@ -11,12 +11,14 @@ Written 2026-11-12 (P1-08), against save version 9.
 | Data | `data/*.json`, `data/regions/*.json` | All content and balance numbers. Checked by `tools/validate_data.py`. |
 | Domain rules | `scripts/domain/*.gd` | Pure static functions on plain dictionaries. No nodes, no autoloads, no numeric literals (balance comes from `Balance.num("section.key")`). |
 | State | `scripts/autoload/game_state.gd` (`GameState`) and the scripts it extends in `scripts/state/` (§1.1) | Owns the campaign (roster, colones, week, inventory) and the current expedition. Calls domain rules, holds the results. |
-| Save | `scripts/autoload/save_service.gd` (`SaveService`) | Reads and writes `user://save.json` (§2). |
+| Save | `scripts/autoload/save_service.gd` (`SaveService`) | The three save slots, `user://save_1.json` to `save_3.json` (§2). |
+| Records | `scripts/autoload/records.gd` (`Records`) | `user://records.json`: what outlives a campaign, shared by the slots (§2.1). |
+| Safe files | `scripts/data/safe_file.gd` | The crash-safe JSON files both of them use (§2). |
 | Telemetry | `scripts/autoload/telemetry.gd` (`Telemetry`) | Appends JSON lines to `user://telemetry.jsonl` (P5-01): `session`, `mission_end` (the screen's `_end_expedition` → `GameState.log_mission_end`), `stress_spike` (StressSystem's `spike_hook`), `week` (`end_of_expedition_week`; money in/out via the `colones` setter). Off in `-s` runs; rotates to `.1` past 2 MB. |
 | Screens | `scripts/bootstrap/`, `scripts/hacienda/`, `scripts/expedition/`, `scripts/combat/`, `scripts/ui/` | UI and flow. `CombatController` runs a fight; the screens own the nodes. |
 | Tests and tools | `tests/*.gd`, `tools/*.gd`, `tools/*.py` | Headless Godot `-s` scripts and Python checks. |
 
-Autoloads, in order: `TooltipStyler`, `GameState`, `SaveService`, `Telemetry` (draws every `tooltip_text` as the shared card).
+Autoloads, in order: `Settings`, `TooltipStyler` (draws every `tooltip_text` as the shared card), `GameState`, `SaveService`, `Records`, `Telemetry`, `BugReport`, `Sfx`.
 
 Units are plain dictionaries everywhere. A hero is one dictionary that lives in `GameState.roster`. The same dictionary sits in `GameState.party` and is what combat changes, so PV, stress and statuses carry over between fights without copying. An enemy is a deep copy of its `data/enemies.json` entry, scaled for the fight.
 
@@ -48,17 +50,23 @@ Units are plain dictionaries everywhere. A hero is one dictionary that lives in 
 
 ## 2. Save system
 
-**File:** `user://save.json`. On the owner's Windows machine that is `%APPDATA%\Godot\app_userdata\Darkest Tico\save.json`.
+**Files** (P9-80): three slots, `user://save_1.json`, `save_2.json` and `save_3.json`, each with its own `.bak`. On the owner's Windows machine that folder is `%APPDATA%\Godot\app_userdata\Darkest Tico\`. `SaveService.active_slot` is the slot the campaign in memory belongs to (0 = none, and then nothing is saved).
 
 **When it is read and written:**
-- `SaveService._ready` loads the save once at startup and writes it straight back. If there is no save, or it can't be read, the game starts new with `GameState.reset_party_from_catalog()`.
+- `SaveService._ready` → `start()` moves an old `save.json` to its slot (below) and loads the slot played last, without writing. If there is none, a fresh campaign waits in memory and no file is made.
+- The title screen's buttons: `open_slot(n)` (`GameState.clear_campaign()`, then `apply_save_data`, so nothing leaks from another campaign; `main.gd` saves it back at once), `start_slot(n)` (a new campaign; refuses a slot with anything in it) and `delete_slot(n)`. Only `delete_slot` (and the hub's DEV reset, on its own slot) removes a campaign.
+- `slot_info(n)` reads what a slot's card shows, for a save of any version: `state` (`empty`, `ok`, `newer`, `broken`), week, colones, regions cleared, final arc, won, `saved_at`. `last_slot()` is the one with the highest `opened` counter; the date only breaks ties, so a wrong computer clock doesn't matter.
 - `main.gd` `_back_to_hub` saves after every expedition, once the week has ended and the town event is drawn.
 - `hacienda_hub.gd` saves after hub actions.
 
 **Safety (P1-19):**
 - **Scripts:** while a `-s` script runs (tests, `tools/sim_combat.gd`, `tools/screens/*`), `SaveService.enabled` is false. These scripts start from a fresh catalog party and never read or write the real save. Several can run at once.
-- **Writes:** `save_to()` writes `save.json.tmp` and reads it back. The previous good save becomes `save.json.bak`, then the temp file is renamed into place. A crash mid-write leaves the old save.
-- **Bad loads:** `load_from()` copies an unreadable save to `save.broken-<unix time>.json` and loads the `.bak` instead. A broken file never becomes the backup.
+- **Writes** (`SafeFile.write`): the new save goes to `save_1.json.tmp` and is read back. The previous good save becomes `save_1.json.bak`, then the temp file is renamed into place. A crash at any step leaves the new save or the one before it: when the file is missing but its `.tmp` is complete, the `.tmp` is the save.
+- **Bad loads:** an unreadable save is copied to `save_1.broken-<unix time>.json` and the `.bak` is loaded instead. A broken file never becomes the backup.
+- **Newer builds:** a save whose `version` is higher than `SAVE_VERSION` is never loaded or written over (doc 14 §5.1). Deleting its slot moves it to `save_1.newer-v<N>.json`.
+- **The old `save.json`** (`move_legacy`, `SafeFile.move_set`): it goes to the first free slot, which is slot 1 for everyone who comes from an older build. The `.bak` is copied first (through a checked `.part` file), then the save is renamed, then the old `.bak` is removed. The rename is the moment it moves: a crash before it leaves everything in the old place, one after it leaves everything in the slot, and the next start finishes the job. The file is moved as it is, unread, so a newer or damaged save arrives untouched. If the file is locked, slot 1 plays from `save.json` for that session and the next start tries again. If the three slots are taken (someone ran an older build again), it waits and the title screen says so.
+- **Limit:** Godot has no fsync, so a power cut can still leave a file the system had not written out. That is what the `.bak` is for.
+- **Tests:** `tests/test_save_slots.gd` cuts the disk off after every single change (`SafeFile.crash_after`), and a second time on the next start.
 
 **Schema** (`GameState.to_save_dict()`, in `scripts/state/campaign_save.gd`):
 
@@ -76,6 +84,8 @@ Units are plain dictionaries everywhere. A hero is one dictionary that lives in 
 | `bonds` | `{"<uid>:<uid>": "compadres" \| "pleito"}`, lower uid first (P9-11c, doc 01 §3.5). Empty when missing; pairs with an unknown hero or kind are dropped on load |
 | `inventory` | `[{id, qty}]`, the shared alforja |
 | `week_colones` | `{in, out}`: colones gained and spent since the last week ended (telemetry) |
+
+Two more keys in the file belong to `SaveService`, not to `GameState`: `saved_at` (unix time) and `opened` (above).
 
 **Not saved:** the expedition in progress. Loading always calls `end_mission_abandon()`, so quitting mid-expedition abandons it. Mission state (map, Luz, hunger count, firewood, ledger) lives only in `GameState` while the expedition runs.
 
@@ -100,6 +110,10 @@ Units are plain dictionaries everywhere. A hero is one dictionary that lives in 
 3. Add a case to `tests/test_hub.gd` or `tests/test_progression.gd` (both load old-shape saves).
 
 JSON numbers load as floats: compare uids and counts with `int()`.
+
+### 2.1 Records (P9-80)
+
+`Records` (`scripts/autoload/records.gd`) keeps `user://records.json`, `{version, records: {key: value}}`: what outlives a campaign and is shared by the three slots. Nothing writes to it yet; New game+ (P9-12a) will. `Records.get_record(key, fallback)` returns a copy, `Records.set_record(key, value)` writes at once with the same safe writes as the saves. Off in `-s` runs: a test sets `path` and `enabled`, then calls `load_records()`.
 
 ## 3. Encounter flow (hub → map → combat → map)
 

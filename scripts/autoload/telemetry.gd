@@ -22,7 +22,8 @@ func _ready() -> void:
 		"roster": GameState.roster.size()})
 
 
-## Appends one event. Every line gets "kind", "t" (unix time) and "week".
+## Appends one event. Every line gets "kind", "t" (unix time), "week" and, once a campaign is
+## open, "slot" (P9-80: which save slot it belongs to; telemetry_report.py keeps them apart).
 func log_event(kind: String, data: Dictionary = {}) -> void:
 	if not enabled:
 		return
@@ -30,6 +31,8 @@ func log_event(kind: String, data: Dictionary = {}) -> void:
 	line["kind"] = kind
 	line["t"] = int(Time.get_unix_time_from_system())
 	line["week"] = GameState.week
+	if SaveService.active_slot > 0:
+		line["slot"] = SaveService.active_slot
 	_rotate_if_big()
 	var f: FileAccess = FileAccess.open(path, FileAccess.READ_WRITE) if FileAccess.file_exists(path) else FileAccess.open(path, FileAccess.WRITE)
 	if f == null:

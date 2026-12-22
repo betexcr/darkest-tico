@@ -17,6 +17,41 @@ Newest entry first. Every agent session ends by adding an entry here (rules: [..
 
 ---
 
+## 2026-12-22 (103) — P9-90c — English: events, regions, story, hints, Glosario
+- **Agent / branch:** Claude Code (orchestrator + task agent) / `betomm/kind-shannon-q7eqk0`
+- **Status after session:** P9-90c done.
+- **P9-90c:**
+  - Changed: `locale/en.po`, `docs/16-english-glossary.md`. No code or data. Branch already merges `betomm/kind-shannon-q7eqk0` up to P9-90b.
+  - Verified: `check_translation.py` 0 untranslated, 0 broken; `validate_data.py` 0 errors; test_i18n, test_glossary, test_hints and test_story pass after the merge. `tools/ui_audit.gd --lang en` at 1.0 and 1.3: 68 passes, 0 findings. A throwaway sweep opened every curio (87), trap (34) and town event (63) card in English at both sizes with the audit rules: 0 findings. The audit's 40 "looks Spanish" texts are names and kept words (Doña, pulpería, Sarchí), plus one placeholder inside the audit tool itself ("Clic: ver la ficha.").
+  - Not verified: the full Godot suite (not run, as the task allowed); test_town_events passed on the half-merged tree but was not rerun after the merge; hint cards were not looked at on screen; no fluent human reader yet.
+  - Decided for the owner: la Caja = "Social Security"; Mano vuelta = "A day's work for a day's work"; "patrón" and "agua de sapo" stay in Spanish; La Llorona, duendes, ánimas and the OIJ get a few words of gloss where they first matter. Two small jokes added in English (municipal funds "Yes, really."; the Tico bullring "where only the bull is safe").
+- **Next step:** English top-up once the running P9 tasks have landed (the save slots texts and later ones have no English yet).
+
+## 2026-12-22 (102) — P9-80 — three save slots, old save moved to slot 1
+- **Agent / branch:** Claude Code (orchestrator + task agent) / `betomm/kind-shannon-q7eqk0`
+- **Status after session:** P9-80 done.
+- **P9-80:**
+  **Changed:** new `scripts/data/safe_file.gd`, `scripts/autoload/records.gd`, `scripts/ui/slot_card.gd`, `tests/test_save_slots.gd`; rewritten `save_service.gd` and most of `title_screen.gd`; small changes in `main.gd`, `report_card.gd`, `bug_report.gd`, `telemetry.gd`, `game_state.gd` (`clear_campaign()` split out of `dev_reset_campaign()`), `tools/telemetry_report.py`; docs 10, 13 §2, 14 §4–5, 15, README. `campaign_save.gd` is untouched and SAVE_VERSION stays 24. `SaveService` adds two keys of its own to the file: `saved_at` and `opened` (a counter, so "last played" doesn't depend on the clock).
+  **Removed API:** `SaveService.save_path`, `load_game()`, `wipe_save()`, `newer_save_version`. Use `base_dir`, `active_slot`, `open_slot`, `slot_info`. Title signals are now `continue_requested(slot)` / `new_campaign_requested(slot)`.
+  **For P9-13:** put the run in `to_save_dict` / `apply_save_data`; `save_game()` writes it to the open slot. If the card should say "en expedición", add it in `SaveService.summary_of` and `slot_card.lines`.
+  **For P9-12a:** `start_slot(n)` then set the maldiciones and `save_game()`; results through `Records.set_record`.
+  **Verified:** full suite 49 of 49 on the merge with `c4b215f`; after merging `02f2202` (texts only) the 10 related tests pass again; validator 0 errors. `test_save_slots` cuts the disk off after every single change of the move, and again on the next start, for 8 kinds of old save (healthy, newer build, corrupt, both corrupt, only `.bak`, caught mid-write…), and of saving, deleting and writing records; it fails when the order of the steps is broken on purpose. The real game was also killed with SIGKILL 16 times during the move, at each of its four stages: both files were byte-identical in slot 1 after the next start. Title screen checked in screenshots at 1.0 and 1.3 and by keyboard (simulated keys); `ui_audit` 68 screens, 0 findings.
+  **Not verified:** on Windows (a file locked by another program is played from `save.json` that session; tested on Linux with a rename that fails); a real power cut (Godot has no fsync; the `.bak` covers it); the owner's own save.
+  **Decided for the owner:** the slots are called "Partida 1–3"; a newer or damaged save is moved aside when its slot is freed, never deleted; if an older build is run again, the campaign it makes goes to the next free slot, or waits with a note on the title. A build from before the slots won't see the campaigns (doc 14 §5.1). New texts use "usted", like the cards around them.
+  **Pending for the orchestrator:** `locale/` is not regenerated (40 new strings, no English yet).
+- **Next step:** P9-12a (new game+, records in the Records autoload) and P9-13 (resume a run) once P9-10a-d are merged; notes for both are in this entry.
+
+## 2026-12-22 (101) — P9-90b — English: items, skills, enemies, statuses
+- **Agent / branch:** Claude Code (orchestrator + task agent) / `betomm/kind-shannon-q7eqk0`
+- **Status after session:** P9-90b done.
+- **P9-90b:**
+  - Changed: `locale/en.po`, `docs/16-english-glossary.md`. No code, no Spanish text.
+  - Verified: `tools/validate_data.py` 0 errors; `test_i18n` passes; `tools/ui_audit.gd -- --lang en` at text size 1.0 and 1.3: 68 screens, 0 findings. Its 82 "looks Spanish" lines were read: none comes from these nine files (they are curios, regions, story, town events and Glosario texts, or names that stay in Spanish). Three screenshots at 1.3 looked at (Trades Hall, enemy panel, hero sheet).
+  - Not verified: the full Godot suite (not needed for this task); not every ability name was seen on screen; no native reader yet (P9-90d).
+  - Decided for the owner: *mandador* is "overseer" (Restless Overseer) so it differs from *capataz* "foreman" (The Ash Foreman). Enemies named in the plural became singular groups (Granary Rat Pack, Belfry Bat Swarm) so "%s uses %s." reads right. The Viejo del Monte has the article (The Old Man of the Woods), as in the glossary. *Chancletazo* is "Flying Flip-Flop".
+  - Spanish source slips found, not fixed (out of scope; fixing them changes the msgid, so the English entry has to be carried over): `data/statuses.json` `quemado` description shows the task id "(P6-13)" to the player; `data/items.json` `pulsera_de_azabache` description says the same thing twice ("Contra el mal de ojo, como la de los chiquitos. La del mal de ojo, como a los chiquitos."). The English already reads clean in both.
+- **Next step:** P9-90c, then the English top-up for texts other P9 tasks add.
+
 ## 2026-12-21 (100) — P9-90a — English: term glossary and every interface text
 - **Agent / branch:** Claude Code (orchestrator + task agent) / `betomm/kind-shannon-q7eqk0`
 - **Status after session:** P9-90a done.
