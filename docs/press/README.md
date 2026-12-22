@@ -13,7 +13,7 @@ Placeholders in `<angle brackets>` are for the owner to fill.
 | Publisher | Self-published (`<propietario>`) |
 | Based in | Costa Rica |
 | Release date | `<por definir>` (current build: beta) |
-| Version | 0.7.0-beta (`application/config/version` in `project.godot`) |
+| Version | 0.8.0-beta (`application/config/version` in `project.godot`) |
 | Platforms | Windows 10/11 (64-bit), Linux (x86_64) |
 | Engine | Godot 4.7 |
 | Price | `<por definir>` |

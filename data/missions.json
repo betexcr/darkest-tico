@@ -1,0 +1,807 @@
+{
+  "_doc": "Mission types and lengths (P9-10, doc 01 §5, doc 13 §3.9). Rules: scripts/domain/missions.gd (pure) and scripts/state/mission_state.gd (the running mission); screens: scripts/hacienda/mission_board.gd, scripts/expedition/mission_flow.gd, scripts/expedition/mission_tracker.gd. offers: how many a week (never for a `final` region; the boss hunt `jefe` is always on offer apart from these). lengths: rooms [min, max], camps, firewood, elites, min_combat, extra_links and min_far (least distance to the farthest dead end) replace the region generator's; xp_mult on the difficulty's XP, reward_mult on the region's objective_reward_colones, reliquias added to the difficulty's, provisions_mult on the region's kits, item_pct = chance that the pay includes a piece of equipment (picked and shown when the offer is made), weight and min_week for the weekly draw. types: name, text (the hub card), objective (with the number that has to be done), tracker (short line on the expedition screen), done_text, goal {length: N} or goal_pct {length: % of the rooms}, provisions (extra items per goal step), reward_mult, spots (rooms the map keeps for the mission: kind, count {length: N} or 'goal', min_share = least distance from the entrance as a share of the farthest room, far = the first one is the farthest dead end, shown = on the map from the start), rooms {kind: {name, text, options}}; light_tax {length: Luz that each step still to do takes on every move}, carry_slots (alforja spaces each step done takes until they go home), chase (something catches up in cleared rooms: per_carried % each, max {length: times}, count [min, max] enemies, text). flavor names the region's rows this type picks from (regions.<id>.presa: enemy_id, name, text); prey {clues {length: needed to track it}, escort {length: N}, hp_pct, move_every (party moves), flee_after (rounds), hurt_max_pct (the wounds it keeps when it runs)}. guest {hp (× the difficulty's enemy damage), hit_pct (single-target attacks that go to the neighbour), carried_dmg_pct, carry_mods (on who carries), camp_heal_pct, heal_item, heal_pct, death_stress, leave_stress, whole_min_pct / whole_bonus_pct (extra pay for bringing them back well)} with vecino rows (name, sex, text) and tracker_back; chase also takes per_move (% per move since the rescue). Room options (also for class quests and the descent): id, label, text, optional item + qty and light (what it costs), effect {survey: N steps seen from here | clue: N | lure: the prey comes near | call: it attacks now | rescue: % of PV the neighbour has lost}, outcome (curio vocabulary, GameState.apply_event_outcome), risk {pct, text, outcome, effect, pay_pct, fight} (what may go wrong instead of the option's own result: text and effect replace it when given, the rest is added), fight {pool: enemy_pool | elite_pool, count, extra, surprise} (won first, then the option counts), advance (a step of the objective), pay_pct (changes the objective's pay), tally (the line on the victory screen). Every room needs one option without item or Luz cost, so no mission can get stuck. regions: names per region. Player texts in Tico Spanish, doc 08 tone.",
+  "offers": {
+    "per_week": 3
+  },
+  "lengths": [
+    {
+      "id": "corta",
+      "name": "Corta",
+      "rooms": [
+        8,
+        12
+      ],
+      "camps": 0,
+      "firewood": 0,
+      "elites": 1,
+      "min_combat": 3,
+      "extra_links": 1,
+      "min_far": 4,
+      "xp_mult": 0.5,
+      "reward_mult": 0.7,
+      "reliquias": 0,
+      "provisions_mult": 0.75,
+      "item_pct": 0,
+      "weight": 40,
+      "min_week": 1
+    },
+    {
+      "id": "media",
+      "name": "Media",
+      "rooms": [
+        13,
+        18
+      ],
+      "camps": 1,
+      "firewood": 1,
+      "elites": 1,
+      "min_combat": 5,
+      "extra_links": 2,
+      "min_far": 6,
+      "xp_mult": 1.0,
+      "reward_mult": 1.2,
+      "reliquias": 1,
+      "provisions_mult": 1.2,
+      "item_pct": 40,
+      "weight": 40,
+      "min_week": 1
+    },
+    {
+      "id": "larga",
+      "name": "Larga",
+      "rooms": [
+        19,
+        26
+      ],
+      "camps": 2,
+      "firewood": 2,
+      "elites": 2,
+      "min_combat": 7,
+      "extra_links": 3,
+      "min_far": 7,
+      "xp_mult": 1.5,
+      "reward_mult": 1.8,
+      "reliquias": 2,
+      "provisions_mult": 1.8,
+      "item_pct": 100,
+      "weight": 25,
+      "min_week": 3
+    }
+  ],
+  "types": [
+    {
+      "id": "jefe",
+      "name": "Vencer al jefe",
+      "text": "El que manda aquí tiene que caer. Solo así se limpia la región y vuelve un recuerdo del abuelo.",
+      "objective": "Llegar hasta el fondo y vencer: %s.",
+      "tracker": "Busquen al jefe: %s",
+      "done_text": "El jefe ha caído. Lo que quede de la región puede esperar… o no."
+    },
+    {
+      "id": "explorar",
+      "name": "Reconocer el terreno",
+      "text": "El Guardabosques ocupa un mapa de verdad, no el que dibujó un primo de oídas. Desde un mirador se ve media región sin poner un pie en ella.",
+      "objective": "Explorar %d de los cuartos de la región. Cuenta el que quede despejado y el que se vea desde un mirador.",
+      "tracker": "Cuartos en el mapa",
+      "done_text": "El mapa está completo. El Guardabosques va a querer enmarcarlo.",
+      "goal_pct": {
+        "corta": 85,
+        "media": 80,
+        "larga": 75
+      },
+      "reward_mult": 0.9,
+      "spots": [
+        {
+          "kind": "mirador",
+          "count": {
+            "corta": 1,
+            "media": 2,
+            "larga": 3
+          },
+          "min_share": 0.4
+        }
+      ],
+      "rooms": {
+        "mirador": {
+          "name": "Mirador",
+          "text": "Desde aquí se domina el terreno. Hay papel, hay lápiz y hay quien dibuje; falta decidir cuánto se quedan mirando.",
+          "options": [
+            {
+              "id": "dibujar",
+              "label": "Dibujarlo con calma",
+              "light": 15,
+              "effect": {
+                "survey": 2
+              },
+              "text": "Una hora larga con la candela pegada al papel. Queda todo: pasillos, puertas y lo que se mueve detrás.",
+              "tally": "Miradores dibujados con calma: %d"
+            },
+            {
+              "id": "trepar",
+              "label": "Que alguien trepe más arriba",
+              "effect": {
+                "survey": 3
+              },
+              "text": "Trepa, se amarra con lo que puede y va cantando lo que ve. Abajo apuntan todo.",
+              "tally": "Miradores trepados: %d",
+              "risk": {
+                "pct": 40,
+                "text": "Trepa bien. Baja mal. Entre el golpe y el susto alcanzó a ver lo de al lado, nada más.",
+                "outcome": {
+                  "damage_random": 6,
+                  "stress_random": 8
+                },
+                "effect": {
+                  "survey": 1
+                }
+              }
+            },
+            {
+              "id": "ojear",
+              "label": "Echar un ojo y seguir",
+              "effect": {
+                "survey": 1
+              },
+              "text": "Un vistazo desde la orilla. Los cuartos de al lado, y suficiente.",
+              "tally": "Miradores de pasada: %d"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "altares",
+      "name": "Limpiar los altares",
+      "text": "Alguien anda levantando altares a quien no se le reza, y mientras estén en pie la candela se cansa más rápido. Hay que ir y dejarlos en cero.",
+      "objective": "Limpiar los altares profanados: %d. Ya están marcados en el mapa. Cada uno en pie gasta más Luz por paso.",
+      "tracker": "Altares limpios",
+      "done_text": "No queda un altar en pie. La candela, por fin, alumbra como la gente.",
+      "goal": {
+        "corta": 1,
+        "media": 2,
+        "larga": 3
+      },
+      "reward_mult": 1.0,
+      "light_tax": {
+        "corta": 3,
+        "media": 2,
+        "larga": 1
+      },
+      "provisions": {
+        "agua_bendita": 1,
+        "candela_sebo": 0.5
+      },
+      "spots": [
+        {
+          "kind": "altar",
+          "count": "goal",
+          "min_share": 0.6,
+          "far": true,
+          "shown": true
+        }
+      ],
+      "rooms": {
+        "altar": {
+          "name": "Altar profanado",
+          "text": "Piedra negra, monedas ajenas y una lista de nombres. Alguno conocido. La candela se inclina hacia el altar como si la llamaran.",
+          "options": [
+            {
+              "id": "agua",
+              "label": "Lavarlo con agua bendita",
+              "item": "agua_bendita",
+              "advance": true,
+              "outcome": {
+                "stress_party": -6
+              },
+              "text": "El agua hierve al caer, chilla y se va por las ranuras con todo y nombres. Queda una piedra. Una piedra cualquiera.",
+              "tally": "Altares lavados con agua bendita: %d"
+            },
+            {
+              "id": "quebrar",
+              "label": "Quebrarlo a golpes",
+              "advance": true,
+              "fight": {
+                "pool": "elite_pool",
+                "count": 1,
+                "extra": 1,
+                "text": "Al primer golpe el altar se raja. Al segundo, alguien pregunta quién va a pagar eso."
+              },
+              "text": "Con el dueño fuera de discusión, el resto fue puro mazo.",
+              "tally": "Altares quebrados a golpes: %d"
+            },
+            {
+              "id": "desrezar",
+              "label": "Rezarle al revés",
+              "advance": true,
+              "outcome": {
+                "stress_party": 8
+              },
+              "text": "Van diciendo el rezo de atrás para adelante. La última palabra, que era la primera, apaga la piedra.",
+              "tally": "Altares rezados al revés: %d",
+              "risk": {
+                "pct": 45,
+                "text": "Alguien se equivoca en un amén y tienen que empezar otra vez, con el altar corrigiéndoles la pronunciación. Se apaga, pero algo se les queda pegado.",
+                "outcome": {
+                  "debuff": {
+                    "name": "Rezo torcido",
+                    "mods": {
+                      "accuracy": -4,
+                      "stress_pct": 10
+                    },
+                    "fights": 3,
+                    "party": true
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "santos",
+      "name": "Los santos robados",
+      "text": "De la ermita se llevaron los santos de madera, uno por uno. Pesan, estorban y no se pueden echar en cualquier lado; pero el pueblo los quiere de vuelta.",
+      "objective": "Recoger los santos de madera: %d. Cada uno ocupa 2 espacios de la alforja, y cargarlos atrae visitas en los cuartos ya despejados.",
+      "tracker": "Santos en la alforja",
+      "done_text": "Los santos van para la ermita. Uno que otro con una historia nueva que contar.",
+      "goal": {
+        "corta": 3,
+        "media": 4,
+        "larga": 6
+      },
+      "reward_mult": 1.05,
+      "carry_slots": 2,
+      "chase": {
+        "per_carried": 4,
+        "max": {
+          "corta": 1,
+          "media": 2,
+          "larga": 3
+        },
+        "count": [
+          2,
+          2
+        ],
+        "text": "Algo venía siguiendo el olor a cedro. Quiere el santo de vuelta, y no lo pide con buenos modos."
+      },
+      "spots": [
+        {
+          "kind": "santo",
+          "count": "goal",
+          "min_share": 0.25
+        }
+      ],
+      "rooms": {
+        "santo": {
+          "name": "Santo de madera",
+          "text": "Ahí está, de pie entre la mugre, con cara de llevar rato esperando. Es más pesado de lo que parece y tiene los dedos finos.",
+          "options": [
+            {
+              "id": "envolver",
+              "label": "Envolverlo con calma",
+              "light": 12,
+              "advance": true,
+              "text": "Mantas, mecate y paciencia. Queda como para mandarlo por encomienda.",
+              "tally": "Santos envueltos con calma: %d"
+            },
+            {
+              "id": "vendar",
+              "label": "Forrarlo con vendas",
+              "item": "venda_manta",
+              "advance": true,
+              "outcome": {
+                "stress_party": -3
+              },
+              "text": "Lo dejan como momia de velorio, pero entero. Hasta parece que respira mejor.",
+              "tally": "Santos forrados con vendas: %d"
+            },
+            {
+              "id": "al_hombro",
+              "label": "Echárselo al hombro y ya",
+              "advance": true,
+              "text": "Al hombro y para adelante. El santo no dijo nada, que es lo que se espera de un santo.",
+              "tally": "Santos al hombro: %d",
+              "risk": {
+                "pct": 40,
+                "text": "Un marco de puerta, un mal cálculo y un dedo menos. Del santo. En la ermita lo van a notar.",
+                "pay_pct": -10,
+                "outcome": {
+                  "stress_party": 4
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "caza",
+      "name": "Espanto suelto",
+      "text": "Uno de los grandes se salió de donde lo tenían y anda cobrando por la libre. No se queda quieto: hay que leerle el rastro.",
+      "objective": "Encontrar y vencer %s. Anda de cuarto en cuarto; los rastros dicen por dónde. Si la pelea se alarga, se escapa.",
+      "tracker": "Encontrar y vencer %s",
+      "done_text": "Ya no anda suelto. En la hacienda van a dormir con las dos puertas abiertas. Bueno, con una.",
+      "goal": {
+        "corta": 1,
+        "media": 1,
+        "larga": 1
+      },
+      "reward_mult": 1.1,
+      "flavor": "presa",
+      "provisions": {
+        "gallo_pinto": 3
+      },
+      "prey": {
+        "clues": {
+          "corta": 2,
+          "media": 2,
+          "larga": 3
+        },
+        "escort": {
+          "corta": 0,
+          "media": 1,
+          "larga": 1
+        },
+        "hp_pct": 120,
+        "move_every": 3,
+        "flee_after": 5,
+        "hurt_max_pct": 70
+      },
+      "spots": [
+        {
+          "kind": "rastro",
+          "count": {
+            "corta": 2,
+            "media": 3,
+            "larga": 4
+          },
+          "min_share": 0.25
+        }
+      ],
+      "rooms": {
+        "rastro": {
+          "name": "Rastro fresco",
+          "text": "Huellas hondas, un poste partido y ese silencio que queda cuando algo grande acaba de pasar. Pasó hace poco, y puede volver.",
+          "options": [
+            {
+              "id": "seguir",
+              "label": "Leer el rastro con la candela",
+              "light": 12,
+              "effect": {
+                "clue": 1
+              },
+              "text": "De rodillas, con la candela a ras de suelo. El que sabe leer lee, y el que no sostiene la luz.",
+              "tally": "Rastros leídos: %d"
+            },
+            {
+              "id": "cebo",
+              "label": "Dejarle un cebo",
+              "item": "gallo_pinto",
+              "qty": 2,
+              "effect": {
+                "clue": 1,
+                "lure": true
+              },
+              "text": "Dos gallos pintos abiertos en media sala y todos escondidos. Se acerca, olfatea, y le ven el camino de vuelta.",
+              "tally": "Cebos puestos: %d"
+            },
+            {
+              "id": "gritar",
+              "label": "Llamarlo a gritos",
+              "outcome": {
+                "stress_party": 6
+              },
+              "effect": {
+                "call": true
+              },
+              "text": "Le gritan de todo, incluido lo de la mamá. Tarda un segundo en contestar, y contesta desde muy cerca.",
+              "tally": "Veces que lo llamaron a gritos: %d"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "vecino",
+      "name": "Sacar a un vecino",
+      "text": "Hay gente que no volvió.",
+      "objective": "Encontrar %s y volver con vida hasta la entrada. No pelea, y los espantos le tiran igual.",
+      "tracker": "Encontrar %s",
+      "tracker_back": "Llevar %s hasta la entrada",
+      "done_text": "Llegaron a la entrada con todos los que salieron de aquí y uno más. En la hacienda ya hay café puesto.",
+      "goal": {
+        "corta": 1,
+        "media": 1,
+        "larga": 1
+      },
+      "reward_mult": 1.15,
+      "flavor": "vecino",
+      "provisions": {
+        "venda_manta": 2
+      },
+      "guest": {
+        "hp": 26,
+        "hit_pct": 22,
+        "carried_dmg_pct": 50,
+        "carry_mods": {
+          "speed": -2,
+          "dodge": -4
+        },
+        "camp_heal_pct": 50,
+        "heal_item": "venda_manta",
+        "heal_pct": 35,
+        "death_stress": 15,
+        "leave_stress": 10,
+        "whole_min_pct": 75,
+        "whole_bonus_pct": 15
+      },
+      "chase": {
+        "per_move": 7,
+        "max": {
+          "corta": 1,
+          "media": 2,
+          "larga": 3
+        },
+        "count": [
+          2,
+          3
+        ],
+        "text": "Los guardianes volvieron a contar y les falta alguien. Vienen a emparejar la cuenta."
+      },
+      "spots": [
+        {
+          "kind": "cautivo",
+          "count": {
+            "corta": 1,
+            "media": 1,
+            "larga": 1
+          },
+          "min_share": 0.7,
+          "far": true
+        }
+      ],
+      "rooms": {
+        "cautivo": {
+          "name": "Donde lo tienen",
+          "text": "Ahí está, con vida, contra la pared y con cara de no creerles. Alrededor, los guardianes. Cuidar y guardar no es lo mismo, y estos guardan.",
+          "options": [
+            {
+              "id": "pelear",
+              "label": "Entrar de frente",
+              "fight": {
+                "pool": "enemy_pool",
+                "count": 3,
+                "text": "Entran de frente. Los guardianes se alegran: hacía rato que nadie venía a renovar la visita."
+              },
+              "effect": {
+                "rescue": 0
+              },
+              "text": "Le quitan las amarras. Dice gracias tres veces y pregunta si trajeron algo de comer.",
+              "tally": "Rescates de frente: %d"
+            },
+            {
+              "id": "escondidas",
+              "label": "Entrar y salir a escondidas",
+              "light": 20,
+              "effect": {
+                "rescue": 0
+              },
+              "text": "Candela baja, zapatos en la mano y ni una palabra. Para cuando los guardianes voltean, hay una silla vacía.",
+              "tally": "Rescates a escondidas: %d",
+              "risk": {
+                "pct": 40,
+                "text": "Iba perfecto hasta que alguien pisó una lata. Siempre hay una lata.",
+                "effect": {
+                  "rescue": 25
+                },
+                "fight": {
+                  "pool": "enemy_pool",
+                  "count": 3,
+                  "surprise": "party"
+                }
+              }
+            },
+            {
+              "id": "vale",
+              "label": "Firmarles un vale",
+              "pay_pct": -35,
+              "effect": {
+                "rescue": 0
+              },
+              "text": "Resulta que los guardianes aceptan un vale contra la paga. Leen la letra pequeña, cuentan las copias y abren la puerta. Hasta dan recibo.",
+              "tally": "Rescates con vale firmado: %d"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "regions": {
+    "sotanos": {
+      "labels": {
+        "mirador": [
+          "Respiradero alto",
+          "Escalera de caracol",
+          "Balcón de la cava"
+        ],
+        "altar": [
+          "Altar de sebo negro",
+          "Altar entre barriles",
+          "Altar de la libreta"
+        ],
+        "santo": [
+          "San Isidro entre costales",
+          "San Blas en un barril",
+          "San Roque sin el perro",
+          "Santa Bárbara bajo la escalera",
+          "San Cayetano empeñado",
+          "San Judas en la alacena"
+        ],
+        "rastro": [
+          "Puerta arrancada",
+          "Barriles reventados",
+          "Huella en la harina",
+          "Arañazos en la viga"
+        ],
+        "cautivo": [
+          "Bodega con tranca",
+          "Cuarto de las cadenas",
+          "Despensa sin ventana"
+        ]
+      },
+      "presa": [
+        {
+          "enemy_id": "sombra_cuadrilla",
+          "name": "La Sombra Cobradora",
+          "text": "Los peones que murieron debiendo se juntaron en una sola sombra y ahora cobran ellos. No aceptan abonos."
+        },
+        {
+          "enemy_id": "mandador_en_pena",
+          "name": "Mandador Filadelfo",
+          "text": "Setenta años muerto y sigue pasando lista. Ya encerró a dos muchachos por llegar tarde a un turno de 1911."
+        }
+      ],
+      "vecino": [
+        {
+          "name": "Don Nayo",
+          "sex": "m",
+          "text": "Don Nayo bajó por una botella el martes. Es viernes, y la botella ya subió sola."
+        },
+        {
+          "name": "Doña Cecilia",
+          "sex": "f",
+          "text": "Doña Cecilia bajó a reclamar un recibo mal cobrado. Abajo le dieron número y todavía no la llaman."
+        }
+      ]
+    },
+    "bosque": {
+      "labels": {
+        "mirador": [
+          "Roble caído sobre la loma",
+          "Peña sin neblina",
+          "Copa de la ceiba"
+        ],
+        "altar": [
+          "Altar de musgo",
+          "Altar bajo la ceiba",
+          "Altar de huesos de danta"
+        ],
+        "santo": [
+          "San Isidro en el barreal",
+          "San Blas colgado de un bejuco",
+          "San Roque con un perro ajeno",
+          "Santa Bárbara en el tronco hueco",
+          "San Cayetano entre helechos",
+          "San Judas a media quebrada"
+        ],
+        "rastro": [
+          "Huella en el barro",
+          "Monte quebrado",
+          "Nido aplastado",
+          "Corteza arrancada"
+        ],
+        "cautivo": [
+          "Jaula de bejucos",
+          "Cueva con guardia",
+          "Rancho sin puerta"
+        ]
+      },
+      "presa": [
+        {
+          "enemy_id": "danta_embrujada",
+          "name": "La Danta Coronada",
+          "text": "Alguien le puso una corona de bejuco y una rabia que no era de ella. Ya botó tres ranchos y va por el cuarto."
+        },
+        {
+          "enemy_id": "viejo_del_monte",
+          "name": "Tata Barbas",
+          "text": "Cuida el monte desde antes de que hubiera a quién cobrarle. Este mes decidió que la gente es la plaga."
+        }
+      ],
+      "vecino": [
+        {
+          "name": "Beto el baqueano",
+          "sex": "m",
+          "text": "Beto conoce el bosque como la palma de su mano. Lleva cuatro días sin encontrar la mano."
+        },
+        {
+          "name": "Doña Virgita",
+          "sex": "f",
+          "text": "Doña Virgita salió por orquídeas y alguien la oyó cantar anteayer. Hoy ya no canta."
+        }
+      ]
+    },
+    "canaverales": {
+      "labels": {
+        "mirador": [
+          "Torre del ingenio",
+          "Loma del lindero",
+          "Carreta sobre la loma"
+        ],
+        "altar": [
+          "Altar de bagazo",
+          "Altar de machetes clavados",
+          "Altar del trapiche viejo"
+        ],
+        "santo": [
+          "San Isidro de espantapájaros",
+          "San Blas en la paila",
+          "San Roque entre la caña",
+          "Santa Bárbara en la carreta",
+          "San Cayetano en la romana",
+          "San Judas al pie del ingenio"
+        ],
+        "rastro": [
+          "Caña acostada",
+          "Huella en la ceniza",
+          "Cerca volada",
+          "Surco que no es de arado"
+        ],
+        "cautivo": [
+          "Galerón de los castigos",
+          "Pozo seco del ingenio",
+          "Barraca cerrada"
+        ]
+      },
+      "presa": [
+        {
+          "enemy_id": "buey_de_ceniza",
+          "name": "El Buey Lucero",
+          "text": "Lo quemaron con el cañal y volvió a terminar la zafra. Va arando lo que encuentre, cercas y casas incluidas."
+        },
+        {
+          "enemy_id": "tulevieja",
+          "name": "La Tulevieja del Desagüe",
+          "text": "Anda buscando lo suyo por las acequias y no distingue. En el ingenio ya nadie saca agua de noche."
+        }
+      ],
+      "vecino": [
+        {
+          "name": "Chepe el zafrero",
+          "sex": "m",
+          "text": "A Chepe le ofrecieron turno doble en un ingenio que cerró hace noventa años. Firmó sin leer."
+        },
+        {
+          "name": "Doña Rosaura",
+          "sex": "f",
+          "text": "Doña Rosaura fue a cobrar la quincena de su papá, que en paz descanse. Le dijeron que esperara sentada."
+        }
+      ]
+    },
+    "pueblo_fantasma": {
+      "labels": {
+        "mirador": [
+          "Muro alto de la parroquia",
+          "Balcón del cabildo",
+          "Tejado sin tejas"
+        ],
+        "altar": [
+          "Altar en media calle",
+          "Altar de la casa cural",
+          "Altar de los avisos fúnebres"
+        ],
+        "santo": [
+          "San Isidro en el corredor",
+          "San Blas en la pulpería cerrada",
+          "San Roque en la plaza",
+          "Santa Bárbara en el campanario",
+          "San Cayetano en la ventanilla",
+          "San Judas en la escuela"
+        ],
+        "rastro": [
+          "Portón descolgado",
+          "Huella en el adoquín",
+          "Ventana reventada",
+          "Banca partida"
+        ],
+        "cautivo": [
+          "Cárcel municipal",
+          "Aula con candado",
+          "Sala de espera eterna"
+        ]
+      },
+      "presa": [
+        {
+          "enemy_id": "padre_sin_cabeza",
+          "name": "El Padre de la Misa Chueca",
+          "text": "Da misa a medianoche, sin cabeza y sin permiso. El que entra a oírla no sale a contar de qué se trató."
+        },
+        {
+          "enemy_id": "santo_poseido",
+          "name": "San Nadie",
+          "text": "No está en ningún santoral. Se bajó solo del altar y va de casa en casa preguntando quién le reza."
+        }
+      ],
+      "vecino": [
+        {
+          "name": "Don Rigo el sacristán",
+          "sex": "m",
+          "text": "Don Rigo volvió por las llaves del templo. Las puertas se cerraron detrás, muy agradecidas."
+        },
+        {
+          "name": "La maestra Odilie",
+          "sex": "f",
+          "text": "La maestra Odilie entró a la escuela vieja por unos cuadernos. La clase, dicen, no la deja salir a recreo."
+        }
+      ]
+    },
+    "ruinas_volcanicas": {
+      "labels": {
+        "mirador": [
+          "Labio del cráter",
+          "Roca del vigía",
+          "Cornisa de basalto"
+        ],
+        "altar": [
+          "Altar de azufre",
+          "Altar de piedra caliente",
+          "Altar al borde del cráter"
+        ],
+        "santo": [
+          "San Isidro chamuscado",
+          "San Blas en la grieta",
+          "San Roque entre piedra pómez",
+          "Santa Bárbara bajo la ceniza",
+          "San Cayetano junto a la fumarola",
+          "San Judas en la lava seca"
+        ],
+        "rastro": [
+          "Piedra partida",
+          "Huella derretida",
+          "Ceniza revuelta",
+          "Pared chamuscada"
+        ],
+        "cautivo": [
+          "Gruta tibia",
+          "Corral de piedra",
+          "Caseta del vulcanólogo"
+        ]
+      },
+      "presa": [
+        {
+          "enemy_id": "toro_de_magma",
+          "name": "El Toro Candelillo",
+          "text": "Se le escapó a una corrida y se metió al volcán a refrescarse. No funcionó."
+        },
+        {
+          "enemy_id": "coloso_de_basalto",
+          "name": "El Coloso Mal Dormido",
+          "text": "Llevaba tres mil años dormido hasta que alguien midió el terreno a martillazos. Quiere hablar con el topógrafo."
+        }
+      ],
+      "vecino": [
+        {
+          "name": "El ingeniero Solano",
+          "sex": "m",
+          "text": "El ingeniero Solano subió a medir el cráter. El cráter lo está midiendo a él."
+        },
+        {
+          "name": "Doña Melba",
+          "sex": "f",
+          "text": "Doña Melba vende agua dulce a los turistas del volcán. Ayer le compraron todo, y a ella también."
+        }
+      ]
+    }
+  }
+}

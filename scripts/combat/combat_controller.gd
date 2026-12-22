@@ -19,6 +19,7 @@ const HeroDamageScript := preload("res://scripts/domain/hero_damage.gd")
 const LightSystemScript := preload("res://scripts/domain/light_system.gd")
 const RecordsScript := preload("res://scripts/domain/records.gd")
 const HintCardScript := preload("res://scripts/ui/hint_card.gd")
+const BondsScript := preload("res://scripts/domain/bonds.gd")
 
 ## A hero is waiting for the player's choice.
 signal hero_turn_started(hero: Dictionary)
@@ -30,6 +31,8 @@ signal enemy_changed
 signal combat_over(victory: bool)
 ## The party got away (retreat()): the fight is over, nobody won.
 signal combat_fled
+## P9-11: something a hero may comment on (a trigger of data/barks.json); not in `instant` fights.
+signal barked(trigger: String, hero: Dictionary)
 
 ## Heroes in formation order (index 0 = position 1), index-aligned with hero_units.
 ## Positions count only the living; the dead are moved to the back (_collapse_ranks).
@@ -177,11 +180,13 @@ func start(p_party: Array, p_enemies: Array, p_hero_units: Array, p_enemy_units:
 		if h is Dictionary and not h.get("dead", false):
 			for ss in h.get("start_status", []):
 				_try_apply(h, ss, false, "")
+	BondsScript.arm(GameState.bonds, party)
 	_refresh_markers()
 	_collapse_ranks()
 	_hint("fight_start")
 	if boss:
 		_hint("boss")
+		_bark("boss")
 	_start_round()
 
 
@@ -315,6 +320,7 @@ func retreat() -> void:
 		return
 	_close_fight()
 	actor_changed.emit(tr("Retirada"))
+	_bark("retreat")
 	combat_fled.emit()
 
 
@@ -462,6 +468,7 @@ func _sort_initiative(a: Dictionary, b: Dictionary) -> bool:
 
 
 func _process_turn() -> void:
+	_mourn()
 	_refresh_units()
 	if _check_end():
 		return
@@ -518,6 +525,8 @@ func _process_turn() -> void:
 		actor_changed.emit(tr("Turno: %s") % str(hero.get("name", "?")))
 		_awaiting_hero = true
 		_hint("hero_turn")
+		if str(hero.get("affliction_id", "")) != "":
+			_bark("quebrado", hero)
 		hero_turn_started.emit(hero)
 		return
 	_start_round()
@@ -550,6 +559,7 @@ func _finish(victory: bool) -> void:
 	actor_changed.emit(tr("Victoria") if victory else tr("Derrota"))
 	_sfx("victory" if victory else "defeat")
 	if victory:
+		_bark("victory")
 		_log(tr("Victoria. Cae el último enemigo."), "66aa66")
 	else:
 		_log(tr("Derrota. La hacienda guarda silencio."), "e06050")
@@ -569,6 +579,7 @@ func _close_fight() -> void:
 			StatusEffectsScript.clear(h)
 			# Camp buffs last a number of fights (P3-07).
 			CampingSystemScript.tick_fight(h)
+	BondsScript.disarm(party)
 	for e in enemies:
 		StatusEffectsScript.clear(e)
 	for u in hero_units:
@@ -747,6 +758,7 @@ func _strike(hero: Dictionary, skill: Dictionary, enemy: Dictionary, am: Diction
 		_log_all(StressSystemScript.add_stress(hero, int(enemy["illusion_stress"])))
 	if crit:
 		_log(tr("%s — %s a %s ¡CRÍTICO! %d") % [hero.get("name", "?"), skill.get("name", "?"), enemy.get("name", "?"), dmg], "ddbb55")
+		_bark("crit_dealt", hero)
 		_crit_relief()
 	else:
 		_log("%s — %s a %s: %d" % [hero.get("name", "?"), skill.get("name", "?"), enemy.get("name", "?"), dmg], "")
@@ -1049,6 +1061,23 @@ func _enemy_reposition(enemy: Dictionary) -> void:
 	await _pause(0.3)
 
 
+## An enemy goes for the neighbour the party is bringing home (P9-10d): they don't dodge or fight back.
+func _attack_guest(enemy: Dictionary, skill: Dictionary, magical: bool) -> void:
+	StatusEffectsScript.remove(enemy, "agazapado")
+	var eu = _unit_for_enemy(enemy)
+	if eu != null:
+		await eu.play_action("cast" if magical else "attack")
+	var span: Array = skill.get("damage", [4, 9])
+	var dmg: int = int(round(randi_range(int(span[0]), int(span[1])) * float(enemy.get("dmg_mult", 1.0)) * (1.0 + LightSystemScript.val(GameState.mission_light, "enemy_dmg_pct") / 100.0)))
+	var res: Dictionary = GameState.hit_guest(dmg)
+	_log(tr("%s usa %s contra %s: -%d PV.") % [enemy.get("name", "?"), skill.get("name", "?"), GameState.guest_name(), int(res["dmg"])], "cc6655")
+	if eu != null:
+		eu.float_text(tr("¡A %s!") % GameState.guest_name(), COLOR_CRIT)
+	_log_all(res["lines"])
+	_refresh_units()
+	await _pause(0.4)
+
+
 func _enemy_turn(enemy: Dictionary) -> void:
 	# Ailments tick first; a stunned enemy loses its turn.
 	_fx("prime_statuses", [_unit_for_enemy(enemy)])
@@ -1104,6 +1133,13 @@ func _enemy_turn(enemy: Dictionary) -> void:
 			if not hero_shield.is_empty():
 				_log(tr("%s (abnegación) se interpone por %s.") % [hero_shield.get("name", "?"), pick.get("name", "?")], "88bb88")
 				pick = hero_shield
+		# P9-10d: a neighbour in the party's care draws some of these; a hero en guardia covers them.
+		if int(Array(skill.get("damage", [4, 9])).back()) > 0 and GameState.guest_draws_attack():
+			if guarding.is_empty():
+				await _attack_guest(enemy, skill, magical)
+				return
+			pick = guarding[0]
+			_log(tr("%s cubre a %s.") % [pick.get("name", "?"), GameState.guest_name()], "88bb88")
 		targets = [pick]
 	# Attacking gives away a hidden enemy (unless this skill is the one that hides it).
 	var hides: bool = false
@@ -1146,6 +1182,7 @@ func _enemy_turn(enemy: Dictionary) -> void:
 		dmg = _elemental(dmg, str(skill.get("element", "")), t)
 		if crit:
 			_log(tr("  ¡CRÍTICO de %s!") % enemy.get("name", "?"), "ddbb55")
+			_bark("crit_taken", t)
 			var cu = _unit_for_hero(t)
 			if cu != null:
 				cu.float_text(tr("¡Crítico!"), COLOR_CRIT)
@@ -1689,7 +1726,16 @@ func _party_snapshot() -> Array:
 	return out
 
 
+## P9-11c: whoever just fell hurts their compadres, and their bonds stop counting.
+func _mourn() -> void:
+	if party.any(func(h): return h is Dictionary and bool(h.get("dead", false)) and not bool(h.get("mourned", false))):
+		for l in BondsScript.mourn(GameState.bonds, party, _stress_after_mods):
+			_log(l, "aa88cc")
+		BondsScript.arm(GameState.bonds, party)
+
+
 func _animate_party_changes(before: Array) -> void:
+	_mourn()
 	for k in party.size():
 		var h: Dictionary = party[k]
 		var b: Dictionary = before[k]
@@ -1703,18 +1749,22 @@ func _animate_party_changes(before: Array) -> void:
 		if str(h.get("affliction_id", "")) != "" and str(h.get("affliction_id", "")) != str(b.get("aff", "")):
 			_sfx("quebranto")
 			_hint("quebranto")
+			_bark("quebranto", h)
 		elif str(h.get("virtud_id", "")) != "" and str(h.get("virtud_id", "")) != str(b.get("vir", "")):
 			_sfx("virtud")
 			_hint("virtud")
+			_bark("virtud", h)
 		if bool(h.get("al_borde", false)) and not bool(b["borde"]) and not bool(h.get("dead", false)):
 			_sfx("al_borde")
 			_hint("al_borde")
+			_bark("al_borde", h)
 			_fx("moment", ["al_borde", hero_units[k]])
 			await _moment("al_borde", hero_units[k])
 		elif lost > 0 and _crit_heroes.any(func(x): return is_same(x, h)):
 			await _moment("crit", hero_units[k])
 		_fx("impact", [hero_units[k], lost, false, bool(h.get("dead", false)) and not bool(b["dead"])])
 		if bool(h.get("dead", false)) and not bool(b["dead"]):
+			_bark("ally_dead", h)
 			await hero_units[k].play_death(maxi(lost, 0))
 		elif lost > 0 or (bool(h.get("al_borde", false)) and not bool(b["borde"])):
 			await hero_units[k].play_hurt(maxi(lost, 0))
@@ -1774,6 +1824,12 @@ func _moment(id: String, unit) -> void:
 func _hint(trigger: String) -> void:
 	if not instant:
 		HintCardScript.fire(self, trigger)
+
+
+## A hero may say something about it (P9-11, text only); none in `instant` mode.
+func _bark(trigger: String, hero: Dictionary = {}) -> void:
+	if not instant:
+		barked.emit(trigger, hero)
 
 
 func _log(text: String, color: String) -> void:

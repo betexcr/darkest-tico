@@ -152,6 +152,20 @@ With hero accuracy in the dark (owner 2026-11-12: Penumbra −3, Oscuro −6, Ne
 - **Why fights stalled.** The log of a 41-round boss fight showed the same loop every round: a hero collapses at 200 stress and drops to Al Borde, a companion heals them back up, and the next stress collapses them again. Nobody died and nobody attacked. A second Colapso in the same fight is now a death roll (doc 01 §3.4).
 - **The smart policy changed too.** Once a fight is about to drag it stops calming, heals only a hero Al Borde or under 25% PV, and attacks. Before that it spent every turn healing and calming while one self-healing enemy was left, which is what a player would not do. With the rule off the policy plays as before.
 
+### Bonds between heroes (2026-12-22, P9-11c)
+
+`--bonds compadres|pleito` bonds positions 1–2 and 3–4; `compadres2|pleito2` is the extreme, a ring where every hero has two. Smart policy, chains of 3 fights + elite + boss. Campeón (level 4, rank 4, gear) is 900 chains per cell, 300 on each of seeds 5, 6 and 7:
+
+| Bond effect | No bonds | Compadres | Pleitos | Ring of compadres | Ring of pleitos |
+|---|---:|---:|---:|---:|---:|
+| ±2 accuracy (and dodge), ±5% stress, stacking | 64.9% | 70.6% | 60.4% | 76.7% (300) | 47.7% (300) |
+| ±1, ±5%, stacking | | 68.3% | 61.0% | 73.9% | 51.9% |
+| **±1, ±5%, each kind once (shipped)** | | same rule as above | same | **66.8%** | **61.2%** |
+
+- The first try (±2, ±10% stress) gave 76.3% / 54.3% for pairs on one seed, outside the 55–70% Campeón band, so the numbers came down and bonds of one kind stopped stacking.
+- 300 chains are noisy: the no-bond party alone cleared 66.7%, 68.0% and 60.0% on the three seeds.
+- Aprendiz and Veterano (300 chains, seed 7, shipped numbers): 96.0% / 91.3% without bonds, 96.0% / 96.3% with compadres, 96.7% / 91.7% with pleitos. The sim sits above those two bands with or without bonds, so there it only shows the difference.
+
 ### Rerun on the P5-02c/f numbers (2026-11-15)
 
 `--level N --ranks R --gear` plays a seasoned party: every hero at that resolve level, every skill at that rank, the dearest weapon and armor. Chains of 3 fights + elite + boss, 10,000 per row, smart policy:
@@ -218,6 +232,18 @@ python3 tools/telemetry_report.py <log>
 - Card: `scripts/ui/hint_card.gd` — `HintCard.fire(host, trigger)` queues a non-blocking card (top-left corner, 360 px, "Entendido" + "Ver en el Glosario") on one `HintLayer` CanvasLayer under the root; a card goes away with the node that fired it, and a queued hint whose screen closed first is unseen again. `HintCard.inline(col, trigger, width)` puts the hint inside a card being built (the provisions dialog, where a corner card would sit under the modal window). Turning "Mostrar consejos" off clears the card.
 - Hooks (one line each): hub `_ready` (town, week, reliquias), `open_building` (`building_<id>`), `_confirm_provisions` (inline); expedition `_ready` (map), `_open_trap` / `_open_curio` / `_open_hunger` / `_open_camp`, `_state_hints` from `_refresh_all` (light_drop below the starting tier, al_borde / quebranto from a trap or curio); combat controller `_hint()` (silent when `instant`): fight_start, boss, hero_turn, stress, al_borde, quebranto, virtud.
 - "Reiniciar consejos" (Ajustes, `settings_card.gd`): clears the list and saves. Validator `check_hints`: shape, unique ids, ≥ 15 hints, known triggers each fired in `scripts/` (or `building_<town id>` through `open_building`), placeholders, glossary links. Tests: `tests/test_hints.gd`.
+
+## Hero lines (P9-11, 2026-12-21)
+
+What the heroes say, in text (owner: no audio). Data: `data/barks.json`; rules: `scripts/domain/barks.gd` (pure); bubble: `scripts/ui/bark_layer.gd`, one layer on the expedition's `Stage`.
+
+- **Triggers** have a `priority`, a `chance` and who speaks (`self`, `other` = a companion, `any`). The combat controller calls `_bark("<trigger>", hero)` (signal `barked`; nothing in `instant` fights); the screen calls `_barks.say("<trigger>")` for hunger and the fogata, and `_barks.watch(fighting)` on every refresh for the Luz and for what traps and curios do. To add one: a row in `triggers`, its lines, and the call (the validator checks all three).
+- **Never spam:** what happens within `gather_s` competes and the highest priority speaks; a bubble on screen gives way only to a higher priority; then `cooldown_s` of silence, which priorities from `urgent_priority` up skip.
+- **No repeats:** the last `recent` lines don't come back while another fits. Class lines weigh `class_weight` times a shared one. A hero with a Quebranto answers a `mood` trigger with a `quebrado` line `mood_chance` of the time.
+- **Dice:** the lines have their own random generator, so they never change a fight's rolls.
+- **Place:** over the speaker, between the top bar and the fighters, inside the heroes' half; it steps aside for the event and info cards (then the name goes in front of the text). With large text and no room it covers the status icons for a moment, and out of a fight it may hang over the heroes. No clicks, no waiting. If there is no room at all, the line is only in the log.
+- **Time on screen** follows the text's length and the combat speed, never under the reading floor (`read_floor_*`). "Reducir movimiento": no fade. Off with "Frases de los héroes" in Ajustes (`hero_barks`).
+- `tools/screens/barks_screenshot.gd` draws it at text sizes 1.0 and 1.3; `tests/test_barks.gd` checks the place at every size.
 
 ## Localization (P7-05a/b, 2026-12-19)
 
@@ -309,7 +335,9 @@ Look only: no rule, no sound, nothing saved. Data in `data/atmosphere.json`, che
   - imports the project (`*.import` files are not in git), writes the texture import settings from `data/perf_budget.json` `textures` into them (`tools/texture_import.py`, P7-06, doc 13 §7) and imports again what changed;
   - syncs the Windows `file_version` / `product_version` / `file_description` in `export_presets.cfg` from `application/config/version` (Windows wants four numbers: `0.7.0-beta` → `0.7.0.0`, and the full version goes in the description);
   - runs `--headless --export-release` for each preset into `build/<platform>/` (in `.gitignore`, with a `.gdignore` so the editor skips it). Logs go to `build/export_<platform>.log`;
-  - after the Linux export, runs the smoke check (below) and prints the sizes.
+  - runs the smoke check (below) on the build of the system it is on, and prints the sizes.
+- **On GitHub (P8-09):** `.github/workflows/release.yml` runs it on every push to a `release/**` branch, starts the zipped `.exe` on a Windows machine too, and leaves a draft release (doc 14 §2.7).
+- **On Windows (P8-09):** run it in Git Bash with `--godot /c/Godot/Godot_v4.7.2-stable_win64.exe`; templates go to `%APPDATA%/Godot/export_templates/4.7.2.stable`. `.gitattributes` keeps `*.sh` with LF, or Git Bash can't run them.
 - **Outputs** (0.7.0-beta, 2026-12-19). The `.pck` sits next to the binary (not embedded), so a hotfix that only changes data or scripts could ship just the `.pck`.
 
   | Preset | Files | Size |
@@ -341,7 +369,7 @@ Look only: no rule, no sound, nothing saved. Data in `data/atmosphere.json`, che
 ## QA (P7-08, 2026-12-19)
 
 - **On GitHub** (P9-01, `.github/workflows/checks.yml`): every push and pull request runs the validator, `tools/test_telemetry_report.py` and the headless suite with a cached Godot 4.7.2 (`--timeout 900`: shared runners are slow). A failed run keeps the test logs as the `test-logs` artifact.
-- **Default run** (`godot --headless --path . -s tests/run_tests.gd`, about 3 minutes): the smoke test (3 expeditions) and every `tests/test_*.gd`, each in its own process. A test fails on a non-zero exit or any `SCRIPT ERROR` in its output. **Time limit** (P1-24): each test process is killed after 300 s (`-- --timeout N`; the `--long` jobs get 1200 s) and reported as `TIMED OUT` with its last output lines, so a test that hangs (a scene that never loads) fails instead of hanging the run. The child runs through `tests/proc_runner.gd` (`OS.execute_with_pipe`, non-blocking, both pipes drained while polling; its output is also written to `user://qa/run_tests/<test>.log`). `tests/test_run_timeout.gd` proves it on `tests/fixtures/hang_forever.gd` and `quit_with_code.gd`.
+- **Default run** (`godot --headless --path . -s tests/run_tests.gd`, about 3 minutes): the smoke test (3 expeditions) and every `tests/test_*.gd`, each in its own process. A test fails on a non-zero exit or any `SCRIPT ERROR` in its output. **Time limit** (P1-24): each test process is killed after 300 s (`-- --timeout N`; the `--long` jobs get 1200 s) and reported as `TIMED OUT` with its last output lines, so a test that hangs (a scene that never loads) fails instead of hanging the run. The child runs through `tests/proc_runner.gd` (`OS.execute_with_pipe`, non-blocking, both pipes drained while polling, every 2 ms because on Windows each print waits for the read (P8-10); its output is also written to `user://qa/run_tests/<test>.log`). `tests/test_run_timeout.gd` proves it on `tests/fixtures/hang_forever.gd` and `quit_with_code.gd`.
 - **Seeded:** every test gets `-- --seed N` (default 1). `SaveService` reads it in `-s` runs (`seed_from_args`, before the catalog party is drawn), so a run rolls the same dice every time and a failure replays. A failing test prints its replay line (`godot --headless --path . -s tests/test_x.gd -- --seed 1`). `-- --seed 42` runs the suite on another seed; `-- --seed random` picks one (to hunt for flaky tests). Without `--seed` a test run alone stays random.
 - **The flaky `test_upgrades` (2026-12-19):** "…paid with colones and Fragmentos" failed about 1 run in 75. An earlier check handed out 60 random curio gifts (`random_equipment`), and that pool included infernal gear (P6-50: never given, only bought with Fragmentos). When the gift was the piece the Taller then sold, the alforja held two. Fixed in `GameState.apply_event_outcome` (curio gifts and the roaming bounty skip infernal gear) and the test checks it. Every other test that rolls dice (fights, shuffles, recruits, stock) is covered by the seeded run; `test_final_arc` also seeds its own shuffle.
 - **UI smoke tests per screen** (`tests/test_screens_*.gd`, helpers in `tests/screens_lib.gd`): open a screen or dialog, press every button a player could press (`click_all`: shown, enabled, not on the deny list; a dialog a press opens gets its own buttons pressed, then it is closed; the page reopens if a press closed it), close it, and check `Performance` `OBJECT_ORPHAN_NODE_COUNT` is back to where it started. The deny list (`DENY`, `DENY_EXACT`, `DENY_NAMES`, meta `qa_skip`) keeps out Salir del juego, Abrir carpeta, Abrir página de reportes, Reportar problema / Guardar reporte (they quit, open the OS or write to the desktop) and the DEV menu.

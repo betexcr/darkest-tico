@@ -242,7 +242,8 @@ static func remove(unit: Dictionary, status: String) -> bool:
 
 
 ## Sum of one stat's changes from salado/chiva/encarrerado stacks, the Al Borde / Convaleciente
-## states, the hero's Quebranto/Virtud ("mental_mods"), quirks (hero["quirks"], P3-06) and
+## states, the hero's Quebranto/Virtud ("mental_mods"), quirks (hero["quirks"], P3-06), bonds
+## (hero["bond_mods"], P9-11c) and
 ## camp buffs (hero["camp_buffs"]).
 ## Stats: accuracy, dodge, speed, crit, prot, dmg_pct, stress_pct.
 static func stat(unit: Dictionary, key: String) -> int:
@@ -262,6 +263,8 @@ static func stat(unit: Dictionary, key: String) -> int:
 	n += mental_mod(unit, key)
 	# Quirks and diseases (P3-06): always on.
 	n += QuirksScript.mod(unit, key)
+	# Compadres and pleitos with those standing in this fight (P9-11c, bonds.gd `arm`).
+	n += int(unit.get("bond_mods", {}).get(key, 0))
 	for b in unit.get("camp_buffs", []):
 		if b is Dictionary and b.get("mods", null) is Dictionary:
 			n += int(b["mods"].get(key, 0))

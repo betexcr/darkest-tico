@@ -90,6 +90,7 @@ func _bitacora() -> void:
 	_check(r["colones"] == 400 and r["reliquias"] == 2 and r["items"] == {"gallo_pinto": 3}, "…its loot (three kinds of colones added up)")
 	_check(r["party"].map(func(h): return h["name"]) == names and RecordsScript.deaths(r) == 1 and r["party"][1]["dead"], "…its party and who fell")
 	_check(r["rooms"] >= 1 and r["rooms_total"] > r["rooms"], "…and how much of the map was seen (%d of %d)" % [r["rooms"], r["rooms_total"]])
+	_check(r["mission"] == "jefe" and r.has("length"), "…and which mission it was (%s)" % r["mission"])
 	_expedition("defeat", {"loot_colones": 10, "fights": 1}, [0])
 	_expedition("flee", {"loot_colones": 5, "fights": 2})
 	var rec: Dictionary = gs.records

@@ -131,6 +131,10 @@
       {"text": "Quiso saber. Alguien tenía que querer saber."},
       {"text": "Metió la mano donde le dijimos que no. Queríamos saber también."}
     ],
+    "mission": [
+      {"text": "Había un encargo y alguien tenía que arrimarse. No esperó a que lo echaran a la suerte."},
+      {"text": "El trabajo era de todos. La peor parte le tocó a {él|ella}."}
+    ],
     "hazard": [
       {"text": "No {lo|la} mató nadie: fue el lugar, que estaba de malas."},
       {"text": "El camino se {lo|la} quedó. Le pusimos nombre al recodo."}

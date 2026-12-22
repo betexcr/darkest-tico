@@ -13,8 +13,8 @@ body:
     id: version
     attributes:
       label: Versión del juego
-      description: Sale en la esquina de la pantalla de título (por ejemplo 0.7.0-beta).
-      placeholder: 0.7.0-beta
+      description: Sale en la esquina de la pantalla de título (por ejemplo 0.8.0-beta).
+      placeholder: 0.8.0-beta
     validations:
       required: true
   - type: dropdown

@@ -101,6 +101,26 @@
       "subject": "portrait of a weathered Costa Rican farm woman gripping a long steel machete, big blade in her hand, straw hat, dark braid, work shirt, determined face, dark background"
     },
     {
+      "id": "portrait_vecino_m",
+      "out": "assets/portraits/vecino_m.png",
+      "size": [
+        512,
+        512
+      ],
+      "seed": 1291,
+      "subject": "portrait of a tired Costa Rican village man, waist up, plain cotton shirt, torn blanket on his shoulders, rope marks on his wrists, relieved face, dark background"
+    },
+    {
+      "id": "portrait_vecino_f",
+      "out": "assets/portraits/vecino_f.png",
+      "size": [
+        512,
+        512
+      ],
+      "seed": 1292,
+      "subject": "portrait of a tired older Costa Rican village woman, waist up, simple dress, torn blanket on her shoulders, gray braid, relieved face, dark background"
+    },
+    {
       "id": "portrait_montador_f",
       "out": "assets/portraits/montador_f.png",
       "size": [
@@ -427,6 +447,96 @@
       },
       "seed": 3106,
       "subject": "game icon of a glowing red corrupted eye sigil, simple bold shape, dark background"
+    },
+    {
+      "id": "node_mirador",
+      "out": "assets/map_nodes/mirador.png",
+      "size": [
+        512,
+        512
+      ],
+      "out_size": [
+        128,
+        128
+      ],
+      "post": {
+        "brightness": 1.5,
+        "contrast": 1.2
+      },
+      "seed": 3121,
+      "subject": "game icon of an old brass spyglass resting on a folded paper map, simple bold shape, dark background"
+    },
+    {
+      "id": "node_altar",
+      "out": "assets/map_nodes/altar.png",
+      "size": [
+        512,
+        512
+      ],
+      "out_size": [
+        128,
+        128
+      ],
+      "post": {
+        "brightness": 1.5,
+        "contrast": 1.2
+      },
+      "seed": 3122,
+      "subject": "game icon of a small black stone altar with scattered old coins and faint red glow, simple bold shape, dark background"
+    },
+    {
+      "id": "node_santo",
+      "out": "assets/map_nodes/santo.png",
+      "size": [
+        512,
+        512
+      ],
+      "out_size": [
+        128,
+        128
+      ],
+      "post": {
+        "brightness": 1.5,
+        "contrast": 1.2
+      },
+      "seed": 3123,
+      "subject": "game icon of a small carved wooden saint statue, worn paint, simple bold shape, dark background"
+    },
+    {
+      "id": "node_rastro",
+      "out": "assets/map_nodes/rastro.png",
+      "size": [
+        512,
+        512
+      ],
+      "out_size": [
+        128,
+        128
+      ],
+      "post": {
+        "brightness": 1.5,
+        "contrast": 1.2
+      },
+      "seed": 3124,
+      "subject": "game icon of a big clawed beast footprint pressed in wet mud, simple bold shape, dark background"
+    },
+    {
+      "id": "node_cautivo",
+      "out": "assets/map_nodes/cautivo.png",
+      "size": [
+        512,
+        512
+      ],
+      "out_size": [
+        128,
+        128
+      ],
+      "post": {
+        "brightness": 1.5,
+        "contrast": 1.2
+      },
+      "seed": 3125,
+      "subject": "game icon of a wooden cage door closed with rope and a rusty padlock, simple bold shape, dark background"
     },
     {
       "id": "bg_hub",

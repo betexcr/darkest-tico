@@ -41,7 +41,7 @@ static func cause_key(cause: Dictionary, family: String = "") -> String:
 			return "enemy_" + id if data().get("cause", {}).has("enemy_" + id) else "family_" + family
 		"status":
 			return "status_" + id
-		"trap", "curio", "hazard", "ally", "colapso":
+		"trap", "curio", "mission", "hazard", "ally", "colapso":
 			return kind
 	return "unknown"
 

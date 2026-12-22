@@ -34,9 +34,13 @@ const CombatControllerScript := preload("res://scripts/combat/combat_controller.
 const ItemHoverScript := preload("res://scripts/ui/item_hover.gd")
 const ModifiersScript := preload("res://scripts/domain/modifiers.gd")
 const ContrastScript := preload("res://scripts/ui/contrast.gd")
+const MissionFlowScript := preload("res://scripts/expedition/mission_flow.gd")
 const CombatFxScript := preload("res://scripts/combat/combat_fx.gd")
 const AtmosphereScript := preload("res://scripts/ui/atmosphere.gd")
 const CombatCameraScript := preload("res://scripts/combat/combat_camera.gd")
+const BarkLayerScript := preload("res://scripts/ui/bark_layer.gd")
+const BondsScript := preload("res://scripts/domain/bonds.gd")
+const HeroCardScript := preload("res://scripts/ui/hero_card.gd")
 
 const BG_EXPLORE := "res://assets/ui_bg/expedition_bg.png"
 const BG_COMBAT := "res://assets/ui_bg/combat_bg.png"
@@ -83,8 +87,12 @@ var _battle_start: Dictionary = {}
 @onready var _enemy_info_body: RichTextLabel = $Stage/EnemyInfo/VBox/Body
 
 var _mode: int = Mode.EXPLORE
+## P9-10: the mission's rooms, tracker and end (scripts/expedition/mission_flow.gd).
+var _mission: MissionFlowScript = null
 ## P9-72: the light and the weather over the backdrop (scripts/ui/atmosphere.gd).
 var _atmosphere
+## P9-11: what the heroes say, in bubbles over them.
+var _barks
 var _hero_units: Array = []
 var _enemy_units: Array = []
 var _viewed_hero: Dictionary = {}
@@ -135,6 +143,7 @@ func _ready() -> void:
 	glossary.context = func(): return "estados" if _mode == Mode.COMBAT else ""
 	$Stage/TopBar.add_child(glossary)
 	$Stage/TopBar.add_child(VolumeButtonScript.new())
+	_mission = MissionFlowScript.new(self)
 	_build_party()
 	_map_view.room_clicked.connect(_on_room_clicked)
 	_btn_map.pressed.connect(_show_page.bind(false))
@@ -150,6 +159,8 @@ func _ready() -> void:
 	_combat.combat_over.connect(_on_combat_over)
 	_combat.combat_fled.connect(_on_combat_fled)
 	_build_effects()
+	_barks = BarkLayerScript.attach($Stage, func(): return _hero_units, _combat, _log, [_event_panel, _enemy_info])
+	_combat.barked.connect(_barks.say)
 	_build_equip_row()
 	_build_formation_row()
 	$Stage/EnemyInfo/VBox/Head/Close.pressed.connect(_hide_enemy_info)
@@ -487,9 +498,11 @@ func _refresh_all() -> void:
 	_light_label.mouse_filter = Control.MOUSE_FILTER_PASS
 	_light_bar.tooltip_text = light_tip
 	_state_hints()
+	_barks.watch(_mode == Mode.COMBAT)
 	_view_hero(_viewed_hero)
 	_refresh_inventory()
 	_map_view.refresh()
+	_mission.refresh()
 	if _enemy_info.visible:
 		if _inspected_is_hero:
 			_show_hero_info(_inspected)
@@ -619,6 +632,11 @@ func _show_hero_info(h: Dictionary) -> void:
 			# Doc 01 §2.4: the odds of surviving the next hit (drop with each roll and high stress).
 			lines.append(tr("[color=#dd8844]Al Borde: sobrevive al próximo golpe con [b]%d%%[/b].[/color]") % int(round(CombatResolver.death_save_chance(h) * 100)))
 		lines.append(_effects_bbcode(h))
+		# P9-11c: bonds with the others of this party.
+		for b in BondsScript.of(GameState.bonds, h, GameState.party):
+			var good: bool = str(b["kind"]) == BondsScript.COMPADRES
+			lines.append("[color=#%s]%s %s[/color] (%s)" % ["88bb88" if good else "dd8844", CardScript.tone_mark(good),
+				BondsScript.title(str(b["kind"]), h, b["hero"]), BondsScript.effect_text(str(b["kind"]))])
 		lines.append(_resist_bbcode(h, true))
 	_enemy_info_body.text = "\n".join(lines)
 
@@ -986,6 +1004,10 @@ func _refresh_inventory() -> void:
 		else:
 			b.setup("", 0)
 		_inventory.add_child(b)
+	for _k in GameState.mission_carry_slots():  # P9-10b: spaces the mission's load takes
+		var load_cell = InventorySlotScript.new()
+		load_cell.setup_load("res://assets/map_nodes/santo.png", tr("Santo de madera\nCada uno ocupa 2 espacios. Se entrega al volver a la hacienda."))
+		_inventory.add_child(load_cell)
 
 
 func _on_item_pressed(item_id: String) -> void:
@@ -1092,12 +1114,14 @@ func _resolve_room() -> void:
 	var nid: String = GameState.current_node_id
 	# The roaming mini-boss (P2-05) is waiting here, cleared room or not.
 	if GameState.roaming_here():
-		_narrate(str(GameState.mission_region_data.get("generator", {}).get("roaming", {}).get("encounter_text", tr("Algo les cierra el paso."))))
+		_narrate(GameState.roaming_text())
 		GameState.build_roaming_context(nid)
 		_start_combat_from_context(nid)
 		return
 	if GameState.is_node_cleared(nid):
 		_narrate(tr("%s (despejado).") % nd.get("label", nid))
+		if not _mission.caught():
+			_mission.after_room()
 		return
 	Sfx.play("door")
 	match str(nd.get("type", "")):
@@ -1109,22 +1133,36 @@ func _resolve_room() -> void:
 			_open_curio()
 		"camp":
 			_open_camp()
+		"mission":
+			_mission.open_room()
 		"safe":
 			_narrate(tr("%s. Por ahora, silencio.") % nd.get("label", ""))
 			GameState.mark_node_cleared(nid)
+			_mission.after_room()
 		_:
 			_narrate("%s." % nd.get("label", ""))
 			GameState.mark_node_cleared(nid)
+			_mission.after_room()
 
 
 func _show_explore_actions() -> void:
 	_clear_skills()
 	_turn_label.text = tr("Explorando: flechas o clic en una sala vecina. Clic en un héroe para verlo.")
+	if _mission.add_home_button(_skills):
+		_add_snuff_button()
+		return
 	var flee := Button.new()
 	flee.text = tr("Abandonar expedición")
 	flee.tooltip_text = tr("Volver a la hacienda sin completar el objetivo. La cuadrilla se lleva los colones y artículos que ya encontró; no hay paga del objetivo ni experiencia de resolución.")
+	if GameState.mission_leave_warning() != "":
+		flee.tooltip_text += " " + GameState.mission_leave_warning()
 	flee.pressed.connect(_on_flee_pressed)
 	_skills.add_child(flee)
+	_mission.add_guest_button(_skills)
+	_add_snuff_button()
+
+
+func _add_snuff_button() -> void:
 	var snuff := Button.new()
 	snuff.text = tr("Apagar la candela (-%d Luz)") % BalanceScript.int_of("light.snuff")
 	snuff.tooltip_text = tr("Bajar la Luz a propósito: más botín, pero más peligro y más estrés.")
@@ -1147,6 +1185,8 @@ func _on_snuff_pressed() -> void:
 func _on_flee_pressed() -> void:
 	if _mode != Mode.EXPLORE:
 		return
+	for l in GameState.mission_abandoned():
+		_log_line(l, "cc7744")
 	_end_expedition("flee", tr("La cuadrilla vuelve a la hacienda sin terminar el trabajo. Se llevan lo que ya habían encontrado; la paga del objetivo y la experiencia se quedan en el sótano."))
 
 
@@ -1155,6 +1195,7 @@ func _on_flee_pressed() -> void:
 ## DD hunger check: time to eat, one gallo pinto per living hero; then the room resolves.
 func _open_hunger() -> void:
 	HintCardScript.fire(self, "hunger")  # P7-02
+	_barks.say("hunger")
 	var need: int = CampingSystemScript.travel_meal_cost(GameState.party)
 	var food: int = GameState.item_count("gallo_pinto")
 	_open_event(tr("Hambre"), tr("La cuadrilla tiene hambre. Comer cuesta %d gallo pinto (uno por héroe); llevan %d. Quien no come lo va a sentir.") % [need, food])
@@ -1217,7 +1258,7 @@ func _resolve_event(text: String, lines: PackedStringArray = PackedStringArray()
 	_narrate(text)
 	_refresh_all()
 	if not _check_wipe():
-		_show_result(title, text, lines)
+		_show_result(title, text, lines, _mission.after_room)
 
 
 ## Good (1), bad (-1) or neutral (0) for one result line: what the code that wrote it said
@@ -1293,7 +1334,7 @@ func _card_dialog(title: String, fill: Callable, then: Callable = Callable()) ->
 	add_child(dlg)
 	dlg.popup_centered()
 	await get_tree().process_frame
-	if is_instance_valid(dlg):
+	if is_instance_valid(dlg) and dlg.visible:  # not closed in that same frame
 		dlg.reset_size()
 		dlg.popup_centered()
 
@@ -1358,6 +1399,8 @@ func _show_battle_result(title: String, pay: int, drops: Dictionary, then: Calla
 			var vir: String = str(h.get("virtud_id", ""))
 			if vir != "" and vir != str(b["vir"]):
 				col.add_child(_tone_label(tr("%s: +Virtud — %s") % [who, StressSystemScript.virtud_name(vir)]))
+		if str(drops.get("bond", "")) != "":
+			col.add_child(_tone_label(str(drops["bond"])))
 	, then)
 
 
@@ -1447,6 +1490,7 @@ func _curio_result(text: String, outcome: Dictionary) -> void:
 ## An event outcome (curio or trap): effects, then either an ambush fight or the room clears.
 func _apply_outcome(text: String, outcome: Dictionary) -> void:
 	var lines: PackedStringArray = GameState.apply_event_outcome(outcome)
+	lines.append_array(BondsScript.mourn(GameState.bonds, GameState.party))  # P9-11c
 	for l in lines:
 		_log_line(l, "cc9944")
 	if _check_wipe():
@@ -1485,6 +1529,7 @@ func _open_camp() -> void:
 		_mode = Mode.EXPLORE
 		_narrate(tr("Guardan la leña para más adelante."))
 		_refresh_all()
+		_mission.after_room()
 	)
 
 
@@ -1499,6 +1544,7 @@ func _camp_begin() -> void:
 	for h in CampingSystemScript.living(GameState.party):
 		_camp_hands[int(h.get("uid", 0))] = CampingSystemScript.deal_hand(h, GameState.camp_extra_class_skills())
 	_log_line(tr("Encienden la fogata (-1 leña)."), "ffd27a")
+	_barks.say("camp")
 	_camp_meal()
 
 
@@ -1588,6 +1634,9 @@ func _camp_use(user: Dictionary, sk: Dictionary, ally: Dictionary) -> void:
 	for l in res["logs"]:
 		_log_line(l, "ffd27a")
 	_camp_watch = _camp_watch or bool(res["prevent_ambush"])
+	var peace: String = BondsScript.care(GameState.bonds, user, ally)  # P9-11c
+	if peace != "":
+		_log_line(peace, "66aa66")
 	_refresh_all()
 	_camp_respite_menu()
 
@@ -1596,6 +1645,9 @@ func _camp_sleep() -> void:
 	var chance: int = CampingSystemScript.ambush_chance(GameState.mission_light, _camp_watch, GameState.party, GameState.region_ambush_bonus())
 	GameState.mission_light = GameState.light_max()
 	GameState.mark_node_cleared(GameState.current_node_id)
+	var rested: String = GameState.mission_camped()  # P9-10d
+	if rested != "":
+		_log_line(rested, "66aa66")
 	if randi() % 100 < chance:
 		_close_event()
 		_log_line(tr("¡Emboscada nocturna! Algo sale de la oscuridad."), "e06050")
@@ -1603,7 +1655,30 @@ func _camp_sleep() -> void:
 		GameState.build_ambush_context(GameState.current_node_id)
 		_start_combat_from_context(GameState.current_node_id)
 		return
-	_resolve_event(tr("La noche pasa tranquila. Amanece y la Luz vuelve a %d.") % GameState.light_max())
+	# P9-11c: how compadres and rivals slept, and maybe a new bond.
+	var lines: PackedStringArray = BondsScript.night(GameState.bonds, GameState.party)
+	for l in lines:
+		_log_line(l, "ffd27a")
+	var bond_line: String = _maybe_bond("camp")
+	if bond_line != "":
+		lines.append(bond_line)
+	_resolve_event(tr("La noche pasa tranquila. Amanece y la Luz vuelve a %d.") % GameState.light_max(), lines)
+
+
+## P9-11c: after a won fight ("fight") or a quiet night ("camp") two heroes may become
+## compadres or start a pleito. The line for the result card, or "".
+func _maybe_bond(where: String) -> String:
+	var made: Dictionary = BondsScript.form(GameState.bonds, GameState.party, where)
+	if made.is_empty():
+		return ""
+	var good: bool = str(made["kind"]) == BondsScript.COMPADRES
+	_log_line(str(made["line"]), "66aa66" if good else "cc7744")
+	if good:
+		_barks.say("bond_compadres", made["a"], made["b"])
+	else:
+		_barks.say("bond_pleito", made["a"], made["b"])
+	HintCardScript.fire(self, "bond")
+	return str(made["line"])
 
 
 func _party_stress(delta: int) -> void:
@@ -1984,6 +2059,7 @@ func _on_combat_over(victory: bool) -> void:
 	GameState.note_fight_won()
 	Achievements.check("fight", Achievements.fight_facts(_combat, GameState.mission_light,
 		roaming and not _combat.enemies.any(func(e): return bool(e.get("fled", false)))))
+	var bond_line: String = _maybe_bond("fight")
 	var won_pay: int = 0
 	var won_rel: int = 0
 	if roaming:
@@ -2012,15 +2088,29 @@ func _on_combat_over(victory: bool) -> void:
 	# Enemy drops (P5-10): logged; the boss's go to the expedition's victory screen.
 	var drops: Dictionary = GameState.roll_drops(_combat.enemies)
 	drops["reliquias"] = won_rel
+	drops["bond"] = bond_line
 	for id in drops["got"]:
 		_log_line(tr("Botín: %s.") % GameState.get_item(str(id)).get("name", id), "66aa66")
 	for id in drops["lost"]:
 		_log_line(tr("%s no cabe en la alforja.") % GameState.get_item(str(id)).get("name", id), "cc9944")
 	if not _combat_is_ambush and (bool(nd.get("is_boss", false)) or _combat_node_id == GameState.objective_node_id):
-		GameState.complete_mission()
-		_end_expedition("objective", tr("%s ha caído. La corrupción del sótano retrocede… por ahora.") % GameState.combat_context.get("enemies", [{}])[0].get("name", tr("El jefe")))
+		GameState.mission_boss_down()
+		_mission.open_done(tr("%s ha caído. La corrupción del sótano retrocede… por ahora.") % GameState.combat_context.get("enemies", [{}])[0].get("name", tr("El jefe")))
 		return
 	await get_tree().create_timer(0.6).timeout
+	_leave_fight()
+	# The battle card (P5-10); after a roaming mini-boss in a curio or trap room, the room's
+	# own event is still there once it is closed.
+	var after := func():
+		if roaming and not GameState.is_node_cleared(_combat_node_id):
+			_resolve_room()
+		else:
+			_mission.after_fight()
+	_show_battle_result(tr("¡Victoria!"), won_pay, drops, after)
+
+
+## The stage after a won fight: the enemies gone, the party exploring again.
+func _leave_fight() -> void:
 	_clear_enemies()
 	for u in _hero_units:
 		u.set_active(false)
@@ -2031,17 +2121,10 @@ func _on_combat_over(victory: bool) -> void:
 	_narrate(tr("La sala queda en silencio."))
 	_view_hero(_viewed_hero if not _viewed_hero.get("dead", false) else _first_living_hero())
 	_refresh_all()
-	# The battle card (P5-10); after a roaming mini-boss in a curio or trap room, the room's
-	# own event is still there once it is closed.
-	var after := func():
-		if roaming and not GameState.is_node_cleared(_combat_node_id):
-			_resolve_room()
-	_show_battle_result(tr("¡Victoria!"), won_pay, drops, after)
 
 
 func _end_expedition(reason: String, text: String) -> void:
 	GameState.log_mission_end(reason)
-	Achievements.check("expedition", Achievements.expedition_facts(reason))
 	_mode = Mode.ENDED
 	_clear_skills()
 	_open_event(tr("Fin de la expedición"), text)

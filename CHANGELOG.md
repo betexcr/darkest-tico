@@ -7,6 +7,19 @@ Add your lines under `## [Sin publicar]` in the same commit as the change.
 ## [Sin publicar]
 
 ### Para jugadores
+
+### Dev notes
+- Save v25: opened after 0.8.0-beta closed v24 (fixture `save_v24.json`).
+
+## [0.8.0-beta] — 2026-12-22
+
+Primera versión para descargar y probar. La campaña se puede jugar de principio a fin, pero sigue en construcción:
+
+- Si cerrás el juego en media expedición, esa expedición se pierde. La hacienda y los héroes sí quedan guardados.
+- Lo mejor es jugarla en español: en inglés todavía faltan los encargos, las frases de los héroes y otros textos.
+- A los encargos les faltan unos dibujos y no están bien balanceados todavía. Contanos si se sienten muy fáciles o muy difíciles.
+
+### Para jugadores
 - **Nuevo:** versiones para Windows y Linux, listas para descargar y jugar sin instalar Godot.
 - **Nuevo: Reportar problema.** En *Ajustes* (y en la pantalla de título si el juego se cerró de golpe) se guarda un .zip con la partida, el registro del juego y la versión, para adjuntarlo en la página de reportes. No se envía nada solo.
 - **Arreglado:** una partida guardada con una versión más nueva del juego ya no se abre ni se sobreescribe en una versión vieja; el juego avisa y la guarda aparte si empezás otra campaña.
@@ -14,7 +27,7 @@ Add your lines under `## [Sin publicar]` in the same commit as the change.
 - **Mejorado:** retratos, dibujos de edificios, números de la ficha del héroe y la insignia de resolución explican qué son al pasar el ratón.
 - **Arreglado:** la pantalla de victoria después de un jefe ya no deja el botón "Volver a la hacienda" fuera de la pantalla; se puede desplazar.
 - **Mejorado:** el juego pesa mucho menos (el paquete de datos bajó de 115 MB a 35 MB) y ya no va acumulando memoria de video con cada expedición.
-- **Nuevo: Idioma → English (prueba).** En *Ajustes* ya se puede escoger inglés: por ahora solo están traducidos el menú de inicio, los Ajustes, unos botones de la pelea, los Sótanos y el Agua bendita; todo lo demás sigue en español. Sirve para probar que el juego se puede traducir.
+- **Nuevo: Idioma → English (prueba).** En *Ajustes* ya se puede escoger inglés. Casi todo está traducido; lo que falta sale en español.
 - **Nuevo:** el juego tiene ícono propio (la cabeza del Cadejo negro) en la ventana, en la barra de tareas y en el .exe de Windows.
 - **Nuevo: juegos de accesorios.** Algunos accesorios hacen juego: con la *Faja de sabanero* y el *Pañuelo rojo de sabanero* puestos, el héroe gana el *Atuendo de sabanero* (+1 Velocidad, +2 Precisión, +10% contra Atarantado). La tarjeta del accesorio y la del héroe lo muestran.
 
@@ -42,8 +55,26 @@ Add your lines under `## [Sin publicar]` in the same commit as the change.
 - **Nuevo: la candela alumbra de verdad.** La luz titila y se va cerrando sobre la cuadrilla conforme baja la Luz: cada nivel se ve distinto.
 - **Nuevo: clima en cada región.** Polvo en los Sótanos, neblina y garúa en el Bosque, ceniza en los Cañaverales, aguacero en el Pueblo Fantasma, chispas en las Ruinas y bruma roja en el Portón. En la *Temporada de lluvias* también llueve en el pueblo. *Reducir movimiento* lo deja todo quieto.
 - **Mejorado:** los nombres y los textos sobre el fondo de la expedición se leen bien aunque el dibujo sea claro.
+- Los héroes hablan: comentan los críticos, las muertes, el hambre, la fogata y sus propios Quebrantos en un globo sobre la cabeza y en el registro. Se apaga en Ajustes, *Frases de los héroes*.
+- Cada oficio habla a su manera: 15 frases propias para cada una de las 16 clases.
+- **Compadres y pleitos**: los héroes que pelean y acampan juntos pueden volverse compadres (se ayudan en la pelea y duermen mejor) o agarrarse en un pleito (se estorban). Si un compadre muere, el otro lo sufre. Los pleitos se arreglan en la Iglesia, en la Cantina o cuidándose en la fogata. Los vínculos se ven en la ficha de cada héroe.
+- **Encargos.** Cada semana llegan tres encargos a la hacienda, además de los jefes de cada región: cortos, medianos o largos, con su paga, su experiencia y las provisiones que conviene llevar.
+- **Reconocer el terreno**: hay que dejar la región en el mapa. Desde un mirador se ven varios cuartos sin pisarlos.
+- Al cumplir el encargo, la cuadrilla escoge: volver y cobrar, o seguir explorando y arriesgarlo todo. También después de vencer a un jefe.
+- **Limpiar los altares**: mientras un altar siga en pie, la candela se gasta más rápido. Agua bendita, golpes o un rezo al revés.
+- **Los santos robados**: hay que cargar los santos de la ermita en la alforja. Pesan, ocupan campo y atraen visitas.
+- **Espanto suelto**: uno de los grandes anda por la libre. Hay que leerle el rastro, ponerle un cebo o llamarlo a gritos, y vencerlo antes de que se escape.
+- **Sacar a un vecino**: hay gente que no volvió. Hay que encontrarla y traerla con vida hasta la entrada, a pie o a cuestas, con los guardianes detrás.
 
 ### Dev notes
+- P8-09: release builds on GitHub (`.github/workflows/release.yml`: both builds, the `.exe` smoke-tested on Windows, a draft release), `tools/release_notes.py`, `tools/build.sh` also runs in Git Bash on Windows. Save version 24. Sizes: Windows zip 78 MB, Linux tar.gz 68 MB.
+- P9-10a: missions framework (`data/missions.json`, `scripts/domain/missions.gd`, `scripts/state/mission_state.gd`, doc 13 §3.9), mission lengths, the hub's board, the objective tracker, *Reconocer el terreno*.
+- P9-10b: mission types `altares` and `santos` (type keys `light_tax`, `carry_slots`, `chase`).
+- P9-10c: mission type `caza` (`prey`), built on the roaming mini-boss's hooks.
+- P9-10d: mission type `vecino` (`guest`; `GameState.guest_draws_attack` / `hit_guest` in the combat controller).
+- Written hero lines (P9-11a): `data/barks.json`, `scripts/domain/barks.gd`, `scripts/ui/bark_layer.gd`, setting `hero_barks`, validator `check_barks`.
+- 240 class lines in `data/barks.json` (P9-11b); the validator requires 12 per class and sex.
+- Bonds between heroes (P9-11c): `scripts/domain/bonds.gd`, `balance.json bonds.*`, `GameState.bonds` (saved in v24), `sim_combat.gd --bonds`.
 - P9-70: data-driven combat effects (`data/combat_fx.json`, `scripts/combat/combat_fx.gd`, code-painted textures in `scripts/ui/fx_textures.gd`), checked by `tools/validate_fx.py`.
 - P9-71: combat camera (`scripts/combat/combat_camera.gd`, numbers in `data/combat_fx.json` `camera`).
 - P9-72: candlelight and weather (`data/atmosphere.json`, `scripts/ui/atmosphere.gd`, `scripts/ui/weather_layer.gd`, `scripts/hacienda/town_weather.gd`), contrast over the scenery tested in `tests/test_atmosphere.gd`; `tools/screens.gd` runs with reduced motion.

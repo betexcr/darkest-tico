@@ -55,7 +55,7 @@ static func _ints(v: Variant) -> Variant:
 # --- Bitácora (P9-83) -------------------------------------------------------------------
 
 ## One expedition's row, from what the running mission knows when it ends.
-##   m: {week, region, difficulty, level, result, rooms, rooms_total}
+##   m: {week, region, difficulty, level, result, mission, length, rooms, rooms_total}
 static func expedition_row(m: Dictionary, ledger: Dictionary, party: Array) -> Dictionary:
 	var row: Dictionary = m.duplicate()
 	row["colones"] = int(ledger.get("loot_colones", 0)) + int(ledger.get("objective_colones", 0)) + int(ledger.get("treasure_colones", 0))
@@ -107,7 +107,7 @@ static func result_name(result: String) -> String:
 # --- Cementerio (P9-40) -------------------------------------------------------------------
 
 ## What is hurting the heroes right now: {kind, id, skill}. kind: enemy | status | trap | curio |
-## hazard | ally ("" = nothing in particular). Whoever hurts them says so just before (one
+## mission | hazard | ally ("" = nothing in particular). Whoever hurts them says so just before (one
 ## line, blame()), and a death copies it.
 static var _harm: Dictionary = {}
 

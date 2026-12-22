@@ -46,7 +46,7 @@ def _check_text(errors: list, where: str, text) -> None:
 def check_epitaphs(errors: list, enemies: dict, heroes: dict, regions: set) -> None:
     data = _load("epitaphs.json")
     causes = {f"family_{e.get('family')}" for e in enemies.values()} | {f"status_{s}" for s in TICK_STATUSES} \
-        | {"trap", "curio", "hazard", "ally", "colapso", "unknown"}
+        | {"trap", "curio", "mission", "hazard", "ally", "colapso", "unknown"}
     for part, need in (("class", set(heroes)), ("region", regions), ("cause", causes)):
         have = data.get(part, {})
         for k in sorted(need - set(have)):

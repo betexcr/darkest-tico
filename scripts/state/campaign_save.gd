@@ -1,15 +1,15 @@
-extends "res://scripts/state/expedition_state.gd"
+extends "res://scripts/state/mission_state.gd"
 
-## GameState, layer 4 of 5 (P9-02, doc 13 §2): what a save holds and how any older version loads.
+## GameState, layer 5 of 6 (P9-02, doc 13 §2): what a save holds and how any older version loads.
 ## Files, backups and slots are SaveService's. A new saved key goes in to_save_dict and apply_save_data.
 
 
 const HintsScript := preload("res://scripts/domain/hints.gd")
 
 
-## v24 is the P9 version: every P9 task adds its own keys to it (unreleased, so no bump per
-## task), and each key must load with a safe default when it is missing.
-const SAVE_VERSION := 24
+## v24 shipped in 0.8.0-beta, so it is closed. v25 takes every new key until the next release (no
+## bump per task); each key must load with a safe default when it is missing.
+const SAVE_VERSION := 25
 
 
 # --- Save and load (doc 13 §2) ----------------------------------------------------------
@@ -74,7 +74,7 @@ func apply_save_data(data: Dictionary) -> void:
 		hints_seen = HintsScript.known_ids(data["hints_seen"])
 	else:
 		hints_seen = HintsScript.hints().map(func(h): return str(h.get("id", "")))
-	# v24 (P9): the hacienda's records. Older saves start theirs this week.
+	# v25 (P9): the hacienda's records. Older saves start theirs this week.
 	records = RecordsScript.sanitize(data.get("records", null), week)
 	# v4: inventory. Older saves keep the starter pack and convert hub purchases to items.
 	var raw_inv = data.get("inventory", null)
@@ -99,6 +99,8 @@ func apply_save_data(data: Dictionary) -> void:
 					h["uid"] = _next_uid
 				_next_uid = maxi(_next_uid, int(h["uid"]) + 1)
 				roster.append(h)
+	# v24 (P9-11c): bonds, only between heroes still here (older saves: none).
+	bonds = BondsScript.clean(data.get("bonds", {}), roster)
 	# JSON numbers load as floats: compare uids as ints.
 	var raw_uids = data.get("party_uids", null)
 	var uids: Array = []
@@ -138,6 +140,8 @@ func apply_save_data(data: Dictionary) -> void:
 		taller_stock = (data["taller_stock"] as Array).map(func(x): return str(x)).filter(func(x): return is_equipment(x) and not is_accessory(x))
 	else:
 		refresh_taller()
+	# v24 (P9-10): this week's missions and the one picked. Older saves: fresh offers, the boss hunt.
+	load_mission_offers(data.get("mission_offers", null), str(data.get("selected_mission_id", "")))
 	# Never resume mid-expedition in this slice.
 	end_mission_abandon()
 	# v11 (P5-01): the week's money in / out so far (older saves: start counting now).
@@ -302,7 +306,10 @@ func to_save_dict() -> Dictionary:
 		"feria_stock": feria_stock.duplicate(),
 		"taller_stock": taller_stock.duplicate(),
 		"next_uid": _next_uid,
+		"bonds": BondsScript.clean(bonds, roster),
 		"selected_mission_region_path": selected_mission_region_path,
+		"mission_offers": mission_offers.duplicate(true),
+		"selected_mission_id": selected_mission_id,
 		"regions_cleared": regions_cleared.duplicate(true),
 		"story_flags": story_flags.duplicate(),
 		"journal_read": journal_read.duplicate(),

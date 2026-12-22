@@ -3,6 +3,7 @@ extends "res://scripts/ui/archive_page.gd"
 ## Bitácora (P9-83): the last expeditions (GameState.records.log), newest first, and the
 ## campaign's totals as the first row.
 
+const MissionsScript := preload("res://scripts/domain/missions.gd")
 const RecordsScript := preload("res://scripts/domain/records.gd")
 const ResolveSystemScript := preload("res://scripts/domain/resolve_system.gd")
 
@@ -68,6 +69,10 @@ func _expedition(r: Dictionary) -> void:
 	title("%s · %s" % [tr("Semana %d") % int(r.get("week", 0)), region(str(r.get("region", "")))])
 	chips([C.chip(RecordsScript.result_name(res), C.GOOD if res == "objective" else (C.BAD if res == "defeat" else C.MUTED), 11, C.tone_mark(res == "objective")),
 		C.chip(tr("%s, nivel %d") % [str(ResolveSystemScript.difficulty(str(r.get("difficulty", ""))).get("name", "")), int(r.get("level", 1))], C.BORDER, 11)])
+	var job: Dictionary = MissionsScript.type_of(str(r.get("mission", "")))
+	if not job.is_empty():
+		var size_name: String = str(MissionsScript.length_of(str(r.get("length", ""))).get("name", ""))
+		text(str(job.get("name", "")) + ("" if size_name == "" else " · %s" % size_name), 13, C.MUTED)
 	add(C.rule())
 	add(C.section(tr("La cuadrilla")))
 	var faces := HFlowContainer.new()

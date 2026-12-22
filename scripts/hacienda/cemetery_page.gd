@@ -14,6 +14,7 @@ const ResolveSystemScript := preload("res://scripts/domain/resolve_system.gd")
 const RegionHazardsScript := preload("res://scripts/domain/region_hazards.gd")
 const RegionProgressScript := preload("res://scripts/domain/region_progress.gd")
 const ExpeditionLoaderScript := preload("res://scripts/domain/expedition_loader.gd")
+const MissionsScript := preload("res://scripts/domain/missions.gd")
 const TrapRulesScript := preload("res://scripts/domain/trap_rules.gd")
 const StatusEffectsScript := preload("res://scripts/domain/status_effects.gd")
 
@@ -226,6 +227,8 @@ static func cause_text(g: Dictionary) -> String:
 			return str(TrapRulesScript.get_trap(id).get("name", I18n.t("Una trampa")))
 		"curio":
 			return str(GameState.get_curio(id).get("name", I18n.t("Lo que no había que tocar")))
+		"mission":  # a choice in one of the mission's rooms (P9-10)
+			return str(MissionsScript.room(MissionsScript.type_of(id), str(c.get("skill", ""))).get("name", I18n.t("El encargo")))
 		"hazard":
 			var entry: Dictionary = RegionProgressScript.entry_by_id(str(g.get("region", "")))
 			for h in ExpeditionLoaderScript.load_region(str(entry.get("path", ""))).get("hazards", []) if not entry.is_empty() else []:

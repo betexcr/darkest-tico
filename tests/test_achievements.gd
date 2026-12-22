@@ -216,6 +216,8 @@ func _screens() -> void:
 		ex._combat._apply_damage_to_enemy(e, 99999)
 	ex._on_combat_over(true)
 	await ui.settle(4)
+	if gs.mission_active:
+		ex._mission.go_home()
 	var d: Dictionary = ach.done()
 	_check(d.has("con_la_luz_apagada") and d.has("ni_tiempo_de_asustarse"), "a won boss fight is checked (%s)" % ", ".join(d.keys()))
 	_check(d.has("primer_regreso"), "so is the expedition it ends")
