@@ -3125,6 +3125,161 @@
         "dodge": 3
       },
       "fragmentos": 1
+    },
+    {
+      "id": "cuaderno_saldado",
+      "name": "Cuaderno saldado",
+      "description": "Las cuentas claras pesan menos: +4 PV y +10% de resistencia al estrés; empieza cada pelea con ánimo (+4% protección, 2 turnos).",
+      "price": 0,
+      "max_stack": 1,
+      "uses_per_node": 1,
+      "usable": "equip",
+      "target": "none",
+      "slot": "accessory",
+      "class_only": "campesino",
+      "effects": {},
+      "bonus": {
+        "hp_max": 4,
+        "stress_resist": 10
+      },
+      "start_status": {
+        "status": "chiva",
+        "turns": 2,
+        "mods": {
+          "prot": 4
+        }
+      }
+    },
+    {
+      "id": "sobre_de_jornales",
+      "name": "Sobre de jornales",
+      "description": "Sin abrir. Hay cosas por las que se sigue volteando tierra: +2 daño y +10% de resistencia al golpe de gracia.",
+      "price": 0,
+      "max_stack": 1,
+      "uses_per_node": 1,
+      "usable": "equip",
+      "target": "none",
+      "slot": "accessory",
+      "class_only": "campesino",
+      "effects": {},
+      "bonus": {
+        "damage": 2
+      },
+      "status_resist": {
+        "golpe_de_gracia": 10
+      }
+    },
+    {
+      "id": "bolincha_de_nachito",
+      "name": "Bolincha de Nachito",
+      "description": "Rueda sola hacia donde hay peligro: +2 velocidad y +3 esquiva.",
+      "price": 0,
+      "max_stack": 1,
+      "uses_per_node": 1,
+      "usable": "equip",
+      "target": "none",
+      "slot": "accessory",
+      "class_only": "abuela",
+      "effects": {},
+      "bonus": {
+        "speed": 2,
+        "dodge": 3
+      }
+    },
+    {
+      "id": "cobija_de_retazos",
+      "name": "Cobija de retazos",
+      "description": "Ocho retazos, uno por cada quien: +5 PV y +12% de resistencia al estrés; protege del hielo.",
+      "price": 0,
+      "max_stack": 1,
+      "uses_per_node": 1,
+      "usable": "equip",
+      "target": "none",
+      "slot": "accessory",
+      "class_only": "abuela",
+      "effects": {},
+      "bonus": {
+        "hp_max": 5,
+        "stress_resist": 12
+      },
+      "resist": {
+        "hielo": 0.5
+      }
+    },
+    {
+      "id": "fusible_de_la_central",
+      "name": "Fusible de la central",
+      "description": "Quemado por una buena causa: +2 crítico y +2 daño; protege del rayo.",
+      "price": 0,
+      "max_stack": 1,
+      "uses_per_node": 1,
+      "usable": "equip",
+      "target": "none",
+      "slot": "accessory",
+      "class_only": "tecnologo",
+      "effects": {},
+      "bonus": {
+        "crit": 2,
+        "damage": 2
+      },
+      "resist": {
+        "rayo": 0.5
+      }
+    },
+    {
+      "id": "telefono_de_disco",
+      "name": "Teléfono de disco",
+      "description": "Siempre hay alguien del otro lado que avisa: +2 precisión y +8% de resistencia al estrés; muestra los cuartos de al lado.",
+      "price": 0,
+      "max_stack": 1,
+      "uses_per_node": 1,
+      "usable": "equip",
+      "target": "none",
+      "slot": "accessory",
+      "class_only": "tecnologo",
+      "effects": {},
+      "bonus": {
+        "accuracy": 2,
+        "stress_resist": 8
+      },
+      "scout": true
+    },
+    {
+      "id": "espuela_de_chispa",
+      "name": "Espuela de Chispa",
+      "description": "Ocho segundos completos: +2 daño y +2 crítico.",
+      "price": 0,
+      "max_stack": 1,
+      "uses_per_node": 1,
+      "usable": "equip",
+      "target": "none",
+      "slot": "accessory",
+      "class_only": "montador",
+      "effects": {},
+      "bonus": {
+        "damage": 2,
+        "crit": 2
+      }
+    },
+    {
+      "id": "cencerro_del_tercer_aviso",
+      "name": "Cencerro del Tercer Aviso",
+      "description": "Ya no suena, y así se anda mejor: +4 PV, +3% protección y +40% de resistencia a los empujones.",
+      "price": 0,
+      "max_stack": 1,
+      "uses_per_node": 1,
+      "usable": "equip",
+      "target": "none",
+      "slot": "accessory",
+      "class_only": "montador",
+      "effects": {},
+      "bonus": {
+        "hp_max": 4,
+        "prot": 3
+      },
+      "status_resist": {
+        "movimiento": 40
+      }
     }
   ],
   "elements": [

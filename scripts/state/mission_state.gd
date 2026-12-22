@@ -1,6 +1,6 @@
 extends "res://scripts/state/expedition_state.gd"
 
-## GameState, layer 4 of 6 (P9-10, doc 13 §3.9): what the party is sent to do. This week's offers and the one
+## GameState, layer 4 of 7 (P9-10, doc 13 §3.9): what the party is sent to do. This week's offers and the one
 ## picked in the hub, and the running mission (`mission`, plain data): its goal, its rooms and what each choice
 ## there does. The rules and the numbers are data/missions.json and scripts/domain/missions.gd; the expedition
 ## screen's side is scripts/expedition/mission_flow.gd. A type hooks into an expedition by overriding a function
@@ -93,7 +93,8 @@ func end_of_expedition_week(went_out: bool = true) -> void:
 
 ## The name (or other text) of this region for `kind` that the offer's `pick` points at: {} if it has none.
 func mission_flavor(offer: Dictionary, kind: String) -> Dictionary:
-	var rows = MissionsScript.data().get("regions", {}).get(str(offer.get("region", "")), {}).get(kind, [])
+	var own: Dictionary = MissionsScript.type_of(str(offer.get("type", ""))).get("flavors", {})  # P9-30: a story's own people
+	var rows = own.get(kind, MissionsScript.data().get("regions", {}).get(str(offer.get("region", "")), {}).get(kind, []))
 	return rows[int(offer.get("pick", 0)) % rows.size()] if rows is Array and not rows.is_empty() else {}
 
 
@@ -191,8 +192,7 @@ func _mission_region(r: Dictionary) -> Dictionary:
 		return r
 	var type: Dictionary = _mission_type()
 	var length: Dictionary = MissionsScript.length_of(str(mission["length"]))
-	r["generator"] = MissionsScript.generator(r.get("generator", {}), type, str(mission["length"]),
-		MissionsScript.data().get("regions", {}).get(str(mission["region"]), {}).get("labels", {}))
+	r["generator"] = MissionsScript.generator(r.get("generator", {}), type, str(mission["length"]), MissionsScript.labels(type, str(mission["region"])))
 	r["objective_reward_colones"] = MissionsScript.pay(type, length, int(r.get("objective_reward_colones", 0)))
 	r["firewood"] = int(length.get("firewood", 0))
 	mission["reliquias"] = int(length.get("reliquias", 0))
@@ -274,7 +274,7 @@ func mission_goal_rooms() -> Array:
 		return [objective_node_id]
 	if mission_counts_rooms():
 		return mission_nodes_index.keys().filter(func(id): return not is_room_explored(str(id)))
-	if mission.has("prey"):
+	if mission.has("prey") and not mission_roaming.is_empty():
 		var trails: Array = mission_rooms("rastro").filter(func(id): return not is_node_cleared(str(id)))
 		return [roaming_node()] if bool(mission["prey"]["tracked"]) or trails.is_empty() else trails
 	if guest_alive():
@@ -315,13 +315,13 @@ func _mission_notes() -> Array:
 	var out: Array = []
 	var tax: int = int(mission_params.get("light_tax", 0))
 	if tax > 0:
-		out.append(ResultTone.bad(tr("Los altares en pie gastan %d de Luz más por paso.") % tax))
+		out.append(ResultTone.bad(str(_mission_type().get("tax_note", tr("Los altares en pie gastan %d de Luz más por paso."))) % tax))
 	if mission_carry_slots() > 0:
-		out.append(tr("Los santos ocupan %d espacios de la alforja.") % mission_carry_slots())
+		out.append(str(_mission_type().get("carry_note", tr("Los santos ocupan %d espacios de la alforja."))) % mission_carry_slots())
 	if guest_alive():
 		var who: Dictionary = _guest_carrier()
 		out.append(tr("La carga: %s.") % who["name"] if not who.is_empty() else tr("Camina por su cuenta."))
-	if mission.has("prey"):
+	if mission.has("prey") and not mission_roaming.is_empty():
 		var prey: Dictionary = mission["prey"]
 		if bool(prey["tracked"]):
 			out.append(ResultTone.good(tr("Está marcado en el mapa.")))
@@ -435,7 +435,7 @@ func finish_roaming(killed: bool) -> PackedStringArray:
 		out.append(ResultTone.bad(tr("%s se escapó, pero va dejando rastro: quedó marcado en el mapa.") % _mission_subject(mission)))
 		return out
 	mission_roaming = {}
-	mission["have"] = int(mission["need"])
+	mission["have"] = int(mission["have"]) + 1
 	ledger_add("elites")
 	out.append(ResultTone.good(tr("¡Cayó %s!") % _mission_subject(mission)))
 	var rel_line: String = roll_elite_reliquia()
@@ -495,7 +495,13 @@ func inventory_slots() -> int:
 
 ## Spaces missing to pick up what is in this room (0 = it fits, or there is nothing to carry).
 func mission_slots_short() -> int:
-	return maxi(int(_mission_type().get("carry_slots", 0)) - (inventory_slots() - inventory.size()), 0) if not mission_room().is_empty() else 0
+	return maxi(int(_mission_type().get("carry_slots", 0)) - (inventory_slots() - inventory.size()), 0) if not current_node().is_empty() and _room_carries() else 0
+
+
+## A step done in this room adds to the load (type `carry_slots`), unless the room says `no_carry` (P9-30).
+func _room_carries() -> bool:
+	return _mission_type().has("carry_slots") and str(current_node().get("type", "")) == "mission" \
+		and not bool(MissionsScript.room(_mission_type(), str(current_node().get("mission_kind", ""))).get("no_carry", false))
 
 
 ## Stacks the party could leave behind to make room, the cheapest first: [{index, id, qty}].
@@ -521,7 +527,7 @@ func mission_leave_stack(index: int) -> void:
 # mission["guest"] = {hp, hp_max, carrier}: carrier = a hero's uid, 0 = walks, -1 = not decided yet.
 
 func guest_alive() -> bool:
-	return mission.has("guest") and int(mission["guest"]["hp"]) > 0
+	return mission.has("guest") and int(mission["guest"]["hp"]) > 0 and not bool(mission["guest"].get("home", false))
 
 
 func _guest_rules() -> Dictionary:
@@ -626,18 +632,25 @@ func hit_guest(dmg: int) -> Dictionary:
 	if int(g["hp"]) <= 0:
 		_drop_guest_buff()
 		mission["failed"] = true
-		lines.append(tr("%s no aguantó. El encargo se perdió.") % guest_name())
+		lines.append(str(_guest_rules().get("lost_text", tr("%s no aguantó. El encargo se perdió."))) % guest_name())
 		lines.append_array(_whole_party_stress(int(_guest_rules()["death_stress"])))
 	guest_changed.emit()
 	return {"dmg": got, "dead": int(g["hp"]) <= 0, "lines": lines}
 
 
 func _guest_delivered() -> void:
-	mission["have"] = int(mission["need"])
-	_drop_guest_buff()
+	mission["have"] = int(mission["have"]) + 1
+	_guest_home()
 	var r: Dictionary = _guest_rules()
 	if int(mission["guest"]["hp"]) * 100 >= int(mission["guest"]["hp_max"]) * int(r["whole_min_pct"]):
 		mission["pay_pct"] = int(mission.get("pay_pct", 0)) + int(r["whole_bonus_pct"])
+
+
+## P9-30: when the mission goes on after bringing them back, they wait at the entrance, out of danger.
+func _guest_home() -> void:
+	_drop_guest_buff()
+	if int(mission["have"]) < int(mission["need"]):
+		mission["guest"]["home"] = true
 
 
 ## Going home without them, once found, weighs on everybody. Log lines.
@@ -647,6 +660,12 @@ func mission_abandoned() -> PackedStringArray:
 
 func _leaves_guest() -> bool:
 	return guest_alive() and not bool(mission["done"])
+
+
+## What the screen says once the mission can't be met any more.
+func mission_fail_text() -> String:
+	return str(_mission_type().get("fail_text", tr("%s no va a volver a la hacienda."))).replace("%s", guest_name()) \
+		+ " " + tr("Ya no hay paga que cobrar, pero lo que encuentren sigue siendo de ustedes.")
 
 
 ## What "Abandonar expedición" warns about, or "".
@@ -675,7 +694,7 @@ func mission_chase_pct() -> int:
 			or int(mission.get("chased", 0)) >= int(c.get("max", {}).get(str(mission.get("length", "")), 0)):
 		return 0
 	return int(c.get("per_carried", 0)) * int(mission.get("carried", 0)) \
-		+ (int(c.get("per_move", 0)) * int(mission.get("chase_moves", 0)) if guest_alive() else 0)
+		+ (int(c.get("per_move", 0)) * int(mission.get("chase_moves", 0)) if guest_alive() or bool(c.get("always", false)) else 0)
 
 
 ## Walking into a cleared room: rolls the chase. If it catches them, the fight is ready and this returns
@@ -783,7 +802,7 @@ func _resolve_option(o: Dictionary) -> Dictionary:
 	mission["tally"][id] = int(mission["tally"].get(id, 0)) + 1
 	if bool(src.get("advance", false)):
 		mission["have"] = int(mission["have"]) + 1
-		if _mission_type().has("carry_slots"):
+		if _room_carries():
 			mission["carried"] = int(mission.get("carried", 0)) + 1
 	if not bool(src.get("stay", false)):
 		mark_node_cleared(current_node_id)
@@ -821,14 +840,15 @@ func _option_effect(fx: Dictionary) -> PackedStringArray:
 
 
 ## A fight that belongs to the mission's room: {pool: enemy_pool | elite_pool, count, extra (more from the
-## enemy pool), surprise}. The room keeps the squad and, for an elite leader, the elite pay.
+## enemy pool), surprise}, or (P9-30) {enemy_ids: [exactly these], elite, name (what the first one is called)}.
+## The room keeps the squad and, for an elite leader, the elite pay.
 func _build_mission_fight(spec: Dictionary, option_id: String) -> void:
 	var gen: Dictionary = mission_region_data.get("generator", {})
 	var nd: Dictionary = current_node()
-	var elite: bool = str(spec.get("pool", "")) == "elite_pool"
-	var ids: Array = []
+	var elite: bool = str(spec.get("pool", "")) == "elite_pool" or bool(spec.get("elite", false))
+	var ids: Array = spec.get("enemy_ids", []).duplicate()
 	var pool: Array = gen.get(str(spec.get("pool", "enemy_pool")), gen.get("enemy_pool", []))
-	for _k in int(spec.get("count", 1)):
+	for _k in (int(spec.get("count", 1)) if ids.is_empty() else 0):
 		ids.append(str(pool[randi() % pool.size()]))
 	for _k in int(spec.get("extra", 0)):
 		ids.append(str(gen["enemy_pool"][randi() % gen["enemy_pool"].size()]))
@@ -838,6 +858,8 @@ func _build_mission_fight(spec: Dictionary, option_id: String) -> void:
 	nd["reward_colones"] = randi_range(int(pay[0]), int(pay[1]))
 	build_combat_context_for_node(current_node_id)
 	combat_context["mission_option"] = option_id
+	if spec.has("name"):
+		combat_context["enemy"]["name"] = str(spec["name"])
 	if spec.has("surprise"):
 		combat_context["surprise"] = str(spec["surprise"])
 
@@ -863,7 +885,7 @@ func apply_objective_rewards() -> void:
 func mission_summary() -> Dictionary:
 	var type: Dictionary = _mission_type()
 	var lines: PackedStringArray = MissionsScript.tally_lines(type, mission.get("tally", {}))
-	if guest_alive():
+	if mission.has("guest") and int(mission["guest"]["hp"]) > 0:
 		lines.append(tr("%s llegó con %d de %d PV") % [guest_name(), int(mission["guest"]["hp"]), int(mission["guest"]["hp_max"])])
 	return {"type": str(type.get("id", "")), "name": str(type.get("name", "")), "clears": is_boss_hunt(),
 		"length": str(MissionsScript.length_of(str(mission.get("length", ""))).get("name", "")),

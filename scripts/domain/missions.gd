@@ -11,6 +11,7 @@ extends RefCounted
 ## start any type with an offer of their own through GameState.start_offer().
 
 const BalanceScript := preload("res://scripts/domain/balance.gd")
+const ClassQuestsScript := preload("res://scripts/domain/class_quests.gd")
 const DATA_PATH := "res://data/missions.json"
 const BOSS := "jefe"
 
@@ -32,8 +33,15 @@ static func _by_id(list: Array, id: String) -> Dictionary:
 	return {}
 
 
+## A type of data/missions.json, or the mission of a hero's story (P9-30, "historia_<class>").
 static func type_of(id: String) -> Dictionary:
-	return _by_id(data().get("types", []), id)
+	var story: Dictionary = ClassQuestsScript.type_of(id)
+	return story if not story.is_empty() else _by_id(data().get("types", []), id)
+
+
+## The names of a type's rooms: the region's, or its own (P9-30: a story's rooms are always the same place).
+static func labels(type: Dictionary, region_id: String) -> Dictionary:
+	return type["labels"] if type.has("labels") else data().get("regions", {}).get(region_id, {}).get("labels", {})
 
 
 static func length_of(id: String) -> Dictionary:

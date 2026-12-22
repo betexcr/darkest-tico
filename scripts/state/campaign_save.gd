@@ -1,6 +1,6 @@
-extends "res://scripts/state/mission_state.gd"
+extends "res://scripts/state/quest_state.gd"
 
-## GameState, layer 5 of 6 (P9-02, doc 13 §2): what a save holds and how any older version loads.
+## GameState, layer 6 of 7 (P9-02, doc 13 §2): what a save holds and how any older version loads.
 ## Files, backups and slots are SaveService's. A new saved key goes in to_save_dict and apply_save_data.
 
 
@@ -240,6 +240,8 @@ func _sanitize_runtime_hero(e: Dictionary) -> Dictionary:
 	# v25 (P9-31): the path chosen at the Casa Comunal (older saves, or a path that is not of
 	# the class: none yet).
 	out["spec"] = str(out.get("spec", "")) if not SpecializationsScript.of(out).is_empty() else ""
+	# v25 (P9-30): their class's story (older saves: not told yet).
+	out["quest"] = ClassQuestsScript.clean(out.get("quest", null), str(out.get("hero_id", "")))
 	if not out.has("affliction_id"):
 		out["affliction_id"] = ""
 	if not out.has("virtud_id"):

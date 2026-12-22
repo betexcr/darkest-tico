@@ -1,0 +1,607 @@
+{
+  "_doc": "P9-30: one story per class, for each hero from balance.json quests.min_level. Rules: scripts/domain/class_quests.gd; state: scripts/state/quest_state.gd; card: scripts/ui/quest_card.gd; design: doc 03 'Las historias de cada oficio' and doc 13 §3.10. id = the class (heroes.json). `mission` is a mission type as in missions.json with plain numbers (one length per quest), its own room labels, and: bullets (tracker line per step), flavors (its own presa / vecino), rooms.<kind>.opens_at + sealed_text (steps needed first), rooms.<kind>.optional (not a step), option.ending (a | b), option.if_took / if_not (another option's id), option.effect.hero {stress, damage, heal}, option.effect.unload, fight.enemy_ids / elite / name. {name} = the hero. Texts must be right for a man or a woman. endings.<x>: item = accessory with class_only, text = in the last room, after = back home.",
+  "quests": [
+    {
+      "id": "campesino",
+      "region": "sotanos",
+      "length": "corta",
+      "text": "{name} saca de la alforja un cuaderno de pulpería con las tapas amarradas con cabuya. Adentro, una raya por cada día trabajado. «En la zafra del noventa y ocho éramos catorce. Doscientos doce jornales, y el patrón dijo que la semana entrante. A nueve se los llevó el derrumbe con el sobre todavía en veremos. Dicen que abajo siguen volteando tierra, porque nadie les ha dicho que ya terminó la jornada. Yo llevo la cuenta. Y la cuenta no me cuadra.»",
+      "again": "{name} volvió a contar las rayas del cuaderno. Siguen siendo las mismas.",
+      "mission": {
+        "name": "La cuenta de los jornales",
+        "text": "Nueve peones siguen trabajando bajo la hacienda para un patrón que nunca pagó. La plata está en la pagaduría, y la cuenta la lleva {name}.",
+        "objective": "Encontrar a las dos cuadrillas que siguen en la tarea y después abrir la pagaduría. {name} tiene que ir.",
+        "tracker": "La cuenta de los jornales",
+        "done_text": "Queda saldada la cuenta.",
+        "bullets": [
+          "Pasar lista en la primera tarea",
+          "Pasar lista en la segunda tarea",
+          "Abrir la pagaduría"
+        ],
+        "goal": 3,
+        "reward_mult": 0.8,
+        "spots": [
+          {
+            "kind": "pagaduria",
+            "min_share": 0.7,
+            "far": true,
+            "shown": true
+          },
+          {
+            "kind": "tarea",
+            "count": 2,
+            "min_share": 0.25
+          }
+        ],
+        "labels": {
+          "pagaduria": [
+            "Pagaduría de la hacienda"
+          ],
+          "tarea": [
+            "Zanja sin fondo",
+            "Muro que nadie pidió"
+          ]
+        },
+        "rooms": {
+          "tarea": {
+            "name": "Tarea sin terminar",
+            "text": "Peones flacos como astas de pala, volteando la misma tierra de un lado para el otro. No amenazan: están trabajando. Uno se limpia el sudor que ya no tiene y pregunta si ya son las cinco.",
+            "options": [
+              {
+                "id": "lista",
+                "label": "Pasar lista con el cuaderno, nombre por nombre",
+                "light": 14,
+                "advance": true,
+                "outcome": {
+                  "stress_party": -4
+                },
+                "text": "{name} lee despacio, a la luz de la candela. A cada nombre, una pala se queda quieta. «Presente», dicen, y suena a que hacía años nadie les preguntaba.",
+                "tally": "Cuadrillas llamadas por su nombre: %d"
+              },
+              {
+                "id": "tarea",
+                "label": "Agarrar pala y terminarles la tarea",
+                "advance": true,
+                "effect": {
+                  "hero": {
+                    "damage": 4
+                  }
+                },
+                "outcome": {
+                  "stress_party": 4
+                },
+                "text": "{name} se escupe las manos y le entra a la zanja. Los demás ven, se ven entre ellos y también le entran. A la hora no hay zanja, ni espalda que no duela.",
+                "tally": "Tareas terminadas a pala: %d"
+              },
+              {
+                "id": "capataz",
+                "label": "Reclamarle al que los vigila",
+                "advance": true,
+                "fight": {
+                  "enemy_ids": [
+                    "mandador_en_pena",
+                    "peon_penado"
+                  ],
+                  "elite": true,
+                  "text": "Al fondo hay uno sentado, a la sombra, sin sudar. Siempre hay uno. «¿Y ustedes qué, vienen a trabajar o a hacer política?»"
+                },
+                "text": "Con el capataz en el suelo, las palas se van cayendo una por una. Nadie corre. Nada más se sientan, que es lo que querían.",
+                "tally": "Capataces puestos en su lugar: %d"
+              }
+            ]
+          },
+          "pagaduria": {
+            "name": "Pagaduría",
+            "opens_at": 2,
+            "sealed_text": "Una ventanilla con reja y un rótulo: «Se paga contra planilla completa». Detrás, alguien pasa las hojas. Sin las dos cuadrillas en el cuaderno, la reja no se levanta.",
+            "text": "La reja sube sola. Adentro está el cofre, con catorce sobres a nombre de cada quien y la plata completa, sin una excusa. Los nueve hacen fila detrás de {name}, con el sombrero en la mano. Un sobre es de {name}. De los otros, hay viudas arriba que todavía lavan ajeno. Alcanza para pagarles a los muertos o a los que los esperan. Para los dos, no.",
+            "options": [
+              {
+                "id": "muertos",
+                "label": "Pagarles a los nueve, uno por uno",
+                "ending": "a",
+                "advance": true,
+                "outcome": {
+                  "stress_party": -10
+                },
+                "text": "{name} paga contando en voz alta. Cada peón revisa el sobre, porque una cosa es estar muerto y otra que le roben. Después se ponen el sombrero y salen por donde no hay puerta.",
+                "tally": ""
+              },
+              {
+                "id": "viudas",
+                "label": "Guardar los sobres para las familias",
+                "ending": "b",
+                "advance": true,
+                "effect": {
+                  "hero": {
+                    "stress": 12
+                  }
+                },
+                "text": "{name} mete los sobres en el pecho y explica, sin adornos, para quién son. La fila lo piensa. El primero se quita el sombrero y dice: «A la mía dígale que no fue por falta de ganas». Y vuelve a agarrar la pala.",
+                "tally": ""
+              }
+            ]
+          }
+        }
+      },
+      "endings": {
+        "a": {
+          "item": "cuaderno_saldado",
+          "text": "Nueve sobres, nueve firmas con cruz. En la tarea no queda nadie; hasta la zanja se tapó. {name} cierra el cuaderno y le hace el último nudo a la cabuya.",
+          "after": "{name} anota la última raya y escribe al lado: «Pagado». Las viudas no van a ver esa plata. A la de Toño le contó igual la verdad, y ella dijo que bueno, que por lo menos ya puede dejar de guardarle comida."
+        },
+        "b": {
+          "item": "sobre_de_jornales",
+          "text": "Los sobres suben por la escalera en el pecho de {name}. Abajo, las palas siguen. Suenan distinto: como quien ya sabe para quién trabaja.",
+          "after": "{name} repartió nueve sobres en tres pueblos y en ninguno aceptó café. Quedó uno, el suyo. No lo ha abierto. Dice que cuando abajo den las cinco, lo abre."
+        }
+      }
+    },
+    {
+      "id": "abuela",
+      "region": "bosque",
+      "length": "corta",
+      "text": "«Yo crié a siete», dice siempre {name}. Esta noche, pelando papas, se le salió la otra cuenta: «Ocho. Pero al octavo lo presté». Nachito, el del vecino, seis años, un domingo de convivio. Jugaron escondido en el monte, le tocaba contar a {name}, llegó hasta cien… y han pasado cuarenta años. «Los duendes se lo llevaron, dijeron. Yo nunca dije que me rendía. Y mientras uno no diga que se rinde, el chiquito tiene que seguir escondido. Así es el juego.»",
+      "again": "{name} dejó un plato servido en la orilla del monte. Amaneció vacío y con la cuchara lavada.",
+      "mission": {
+        "name": "Uno, dos, tres por Nachito",
+        "text": "Hace cuarenta años, a {name} le tocaba buscar. En el bosque hay un chiquito que todavía no ha salido, porque nadie le ha ganado.",
+        "objective": "Encontrar los dos escondites donde estuvo Nachito, dar con él y decidir cómo termina el juego. {name} tiene que ir.",
+        "tracker": "Seguirle el juego a Nachito",
+        "tracker_back": "Llevar a %s hasta la entrada",
+        "done_text": "Se acabó el juego.",
+        "fail_text": "%s se asustó y se volvió a esconder. Conoce el monte mejor que nadie.",
+        "bullets": [
+          "Buscar en el primer escondite",
+          "Buscar en el segundo escondite",
+          "Encontrar a Nachito"
+        ],
+        "goal": 3,
+        "reward_mult": 0.8,
+        "flavor": "vecino",
+        "flavors": {
+          "vecino": [
+            {
+              "name": "Nachito",
+              "sex": "m",
+              "text": "Seis años, desde hace cuarenta."
+            }
+          ]
+        },
+        "provisions": {
+          "venda_manta": 1
+        },
+        "guest": {
+          "hp": 24,
+          "hit_pct": 18,
+          "carried_dmg_pct": 50,
+          "carry_mods": {
+            "speed": -1,
+            "dodge": -3
+          },
+          "camp_heal_pct": 50,
+          "heal_item": "venda_manta",
+          "heal_pct": 35,
+          "death_stress": 12,
+          "leave_stress": 10,
+          "whole_min_pct": 75,
+          "whole_bonus_pct": 10,
+          "lost_text": "%s suelta la mano, echa a correr y se pierde entre los palos. El juego sigue."
+        },
+        "spots": [
+          {
+            "kind": "tronco",
+            "min_share": 0.7,
+            "far": true
+          },
+          {
+            "kind": "escondite",
+            "count": 2,
+            "min_share": 0.25
+          }
+        ],
+        "labels": {
+          "tronco": [
+            "Ceiba hueca"
+          ],
+          "escondite": [
+            "Matorral con risas",
+            "Ranchito de ramas"
+          ]
+        },
+        "rooms": {
+          "escondite": {
+            "name": "Escondite",
+            "text": "Un hueco del tamaño de alguien de seis años. Adentro: tres jocotes ordenados por tamaño, un caballito de olote y una risa que se corta en seco. Aquí estuvo. Aquí está, casi.",
+            "options": [
+              {
+                "id": "contar",
+                "label": "Contar en voz alta, como se debe",
+                "light": 12,
+                "advance": true,
+                "outcome": {
+                  "stress_party": -3
+                },
+                "text": "{name} se tapa los ojos contra un palo y cuenta hasta cien, sin saltarse el setenta. Al abrirlos hay huellitas frescas, corriendo muertas de risa hacia el otro lado.",
+                "tally": "Veces que contaron hasta cien: %d"
+              },
+              {
+                "id": "comida",
+                "label": "Destapar un gallo pinto y esperar",
+                "item": "gallo_pinto",
+                "advance": true,
+                "effect": {
+                  "hero": {
+                    "stress": -6
+                  }
+                },
+                "text": "No hay escondite que le gane al hambre. Una mano chiquita sale, agarra y se devuelve. {name} alcanza a decir: «¿Y las gracias?». Desde el monte: «¡Graciaaas!».",
+                "tally": "Platos servidos en el monte: %d"
+              },
+              {
+                "id": "duendes",
+                "label": "Sacar a los duendes de las orejas",
+                "advance": true,
+                "fight": {
+                  "enemy_ids": [
+                    "duende_sotano",
+                    "mono_congo_poseido",
+                    "duende_sotano"
+                  ],
+                  "text": "«¡Salgan de ahí, malcriados!» Y salen. Más de los que uno pensaría que caben en un matorral."
+                },
+                "text": "El último duende confiesa con la oreja estirada: el chiquito no se perdió, ganó. Lleva cuarenta años ganando.",
+                "tally": "Duendes regañados: %d"
+              }
+            ]
+          },
+          "tronco": {
+            "name": "Ceiba hueca",
+            "opens_at": 2,
+            "sealed_text": "Una ceiba hueca, enorme. Adentro alguien se tapa la boca para no reírse. Nadie sale: todavía faltan escondites por revisar, y hacer trampa no se vale.",
+            "text": "Ahí está Nachito, en cuclillas, con la camisa del convivio todavía limpia. «¡Uy! ¿Y a usted qué le pasó en el pelo?» No sabe. {name} se sienta en la raíz, que las rodillas no perdonan. Se le puede decir la verdad, aquí, con calma, y quedarse hasta que se duerma. O se le puede decir «un, dos, tres por Nachito», darle la mano y llevárselo a la casa, que es lo que él ha esperado siempre.",
+            "options": [
+              {
+                "id": "verdad",
+                "label": "Decirle la verdad y quedarse hasta que se duerma",
+                "ending": "b",
+                "light": 20,
+                "advance": true,
+                "effect": {
+                  "hero": {
+                    "stress": 14
+                  }
+                },
+                "text": "{name} se lo cuenta todo: los cuarenta años, la mamá que lo buscó, la escuela que lleva su nombre. Nachito piensa un rato. «Entonces gané por mucho», dice. Bosteza, se acomoda en el regazo, y al rato en el regazo no hay más que hojas.",
+                "tally": ""
+              },
+              {
+                "id": "casa",
+                "label": "«Un, dos, tres por Nachito», y para la casa",
+                "ending": "a",
+                "effect": {
+                  "rescue": 0
+                },
+                "text": "«¡No se vale, se tardó!» Pero ya va agarrado de la mano, contando todo lo que ha visto en cuarenta años como si fuera desde el almuerzo. El monte se queda muy callado. Al monte tampoco le gusta perder.",
+                "tally": ""
+              }
+            ]
+          }
+        }
+      },
+      "endings": {
+        "a": {
+          "item": "bolincha_de_nachito",
+          "text": "Al cruzar la última cerca, Nachito se suelta y sale corriendo hacia la cocina. Se oye la puerta, se oye la olla. Cuando {name} entra, hay una silla corrida y nadie en ella. Por ahora.",
+          "after": "En la hacienda se pierden los jocotes y las tortillas amanecen mordidas. {name} pone ocho platos, sin dar explicaciones. Sigue teniendo seis años. Sigue sin saber. {name} dice que un día de estos se lo cuenta."
+        },
+        "b": {
+          "item": "cobija_de_retazos",
+          "text": "{name} dobla la cobija despacio, una esquina con la otra. En el hueco de la ceiba quedan los tres jocotes. «Ocho», dice. «Yo crié a ocho.»",
+          "after": "{name} llevó flores donde la mamá de Nachito, y duró toda la tarde. Esa noche, por primera vez en cuarenta años, puso siete platos. Después sacó el octavo igual y se sirvió doble."
+        }
+      }
+    },
+    {
+      "id": "tecnologo",
+      "region": "pueblo_fantasma",
+      "length": "corta",
+      "text": "{name} lleva semanas viendo la misma notificación. «Mae, es una vara de cuando trabajaba en la telefónica. Puse la central del pueblo viejo un viernes a las cinco, con prisa, porque había birra. Al mes abrieron un tiquete: que a las tres de la mañana entraban llamadas de gente enterrada. Lo cerré. “No se pudo reproducir.” Di, no lo intenté reproducir. Ayer me entró una llamada de ese prefijo. Era mi mamá, mae. Preguntando si ya había comido.»",
+      "again": "El tiquete 4471 volvió a abrirse solo. {name} le puso prioridad alta y un emoji del que ahora se arrepiente.",
+      "mission": {
+        "name": "Tiquete 4471",
+        "text": "La central telefónica del pueblo sigue en pie, sin nadie que la atienda, y conecta a quien no debe. La instaló {name}, un viernes.",
+        "objective": "Bajar las dos repetidoras y llegar a la central. Mientras estén encendidas gastan más Luz por paso. {name} tiene que ir.",
+        "tracker": "Cerrar el tiquete 4471",
+        "done_text": "Tiquete cerrado.",
+        "bullets": [
+          "Bajar la primera repetidora",
+          "Bajar la segunda repetidora",
+          "Entrar a la central"
+        ],
+        "goal": 3,
+        "reward_mult": 0.8,
+        "light_tax": 1,
+        "tax_note": "La señal gasta %d de Luz más por paso.",
+        "provisions": {
+          "bateria_radio": 0.5
+        },
+        "spots": [
+          {
+            "kind": "central",
+            "min_share": 0.7,
+            "far": true
+          },
+          {
+            "kind": "repetidora",
+            "count": 2,
+            "min_share": 0.3,
+            "shown": true
+          }
+        ],
+        "labels": {
+          "central": [
+            "Central telefónica"
+          ],
+          "repetidora": [
+            "Repetidora del campanario",
+            "Repetidora de la escuela"
+          ]
+        },
+        "rooms": {
+          "repetidora": {
+            "name": "Repetidora",
+            "text": "Una caja gris atornillada donde no va, con un bombillito verde muy contento. Zumba. Si uno arrima la oreja, no es zumbido: es una fila de gente esperando que la atiendan.",
+            "options": [
+              {
+                "id": "proceso",
+                "label": "Apagarla en orden, según el manual",
+                "light": 14,
+                "advance": true,
+                "text": "Alguien sostiene la candela y {name} va leyendo: respaldar, avisar a los usuarios, esperar. «Señores, vamos a dar un mantenimiento.» Desde la caja, un murmullo resignado. El bombillo se apaga sin rencor.",
+                "tally": "Repetidoras apagadas según el manual: %d"
+              },
+              {
+                "id": "bateria",
+                "label": "Puentearla con una batería de radio",
+                "item": "bateria_radio",
+                "advance": true,
+                "outcome": {
+                  "light": 10
+                },
+                "text": "Dos cables, una batería y una fe que no viene en el manual. La repetidora se apaga y, de rebote, revive la linterna de {name}. Nadie pregunta cómo.",
+                "tally": "Repetidoras puenteadas: %d"
+              },
+              {
+                "id": "arrancar",
+                "label": "Arrancar los cables y ya",
+                "advance": true,
+                "outcome": {
+                  "stress_party": 4
+                },
+                "text": "{name} cierra los ojos y jala. Chispas, un pito larguísimo y silencio. Lo que un ingeniero llamaría «solución de contorno».",
+                "tally": "Repetidoras arrancadas a jalones: %d",
+                "risk": {
+                  "pct": 45,
+                  "text": "{name} cierra los ojos y jala. La repetidora también jala. Cuando vuelve la vista, el bombillo está apagado y todos huelen a pollo asado.",
+                  "outcome": {
+                    "damage_party": 3,
+                    "stress_party": 4
+                  }
+                }
+              }
+            ]
+          },
+          "central": {
+            "name": "Central telefónica",
+            "opens_at": 2,
+            "sealed_text": "El tablero está vivo: clavijas que se cambian solas, líneas que se cruzan. Con una repetidora todavía al aire, tocar esto es darle vuelta a la caja de bombillos con la luz puesta.",
+            "text": "Un tablero de clavijas de pared a pared, y en cada una, alguien esperando línea. No quieren asustar a nadie. Quieren decir dónde quedó la escritura, que perdonen, que si ya comieron. En la pantalla parpadea el tiquete 4471: «¿Resolver?». La quinta clavija es la de la mamá de {name}. Lleva once llamadas perdidas.",
+            "options": [
+              {
+                "id": "apagar",
+                "label": "Contestarle, despedirse y bajar el breaker",
+                "ending": "a",
+                "advance": true,
+                "effect": {
+                  "hero": {
+                    "stress": 10
+                  }
+                },
+                "text": "«Sí, má. Ya comí.» Hablan lo que dura una llamada normal: del clima, de una prima, de nada. Después {name} dice buenas noches, y baja el breaker con las dos manos. El pueblo se queda oscuro y, por fin, dormido.",
+                "tally": ""
+              },
+              {
+                "id": "horario",
+                "label": "Dejar una sola línea, con horario",
+                "ending": "b",
+                "light": 10,
+                "advance": true,
+                "fight": {
+                  "enemy_ids": [
+                    "escribano_del_cabildo",
+                    "sacristan_del_terremoto",
+                    "animas_procesion"
+                  ],
+                  "elite": true,
+                  "text": "Para poner horario hay que quitarle el tablero al que lo administra. El Escribano pide la solicitud por triplicado. Y con timbres."
+                },
+                "text": "{name} suelda, escribe y reinicia. Una línea, de siete a ocho, una llamada por persona y sin cobro revertido. En el tablero, las clavijas se forman en fila. Alguien da las gracias. Alguien pregunta por los feriados.",
+                "tally": ""
+              }
+            ]
+          }
+        }
+      },
+      "endings": {
+        "a": {
+          "item": "fusible_de_la_central",
+          "text": "Sin zumbido, se oyen los grillos. {name} guarda el fusible en la bolsa de la camisa. En la pantalla, el tiquete 4471 dice por fin algo cierto: «Resuelto».",
+          "after": "El teléfono de {name} ya no suena a las tres. Las primeras noches se despertó igual, por si acaso. En la nota de cierre escribió: «Se reprodujo. Se atendió. Era importante»."
+        },
+        "b": {
+          "item": "telefono_de_disco",
+          "text": "La línea queda con luz verde y un papelito pegado: «7 a 8 p. m. Sea breve, hay gente esperando». {name} se lleva el aparato de prueba. Nada más para monitorear, mae.",
+          "after": "Todas las noches a las siete, media fila del pueblo de arriba habla con la mitad de abajo. {name} da el soporte, sin cobrar y sin vacaciones. Los martes tiene reservado un campo. Es para reportar que sí, que ya comió."
+        }
+      }
+    },
+    {
+      "id": "montador",
+      "region": "canaverales",
+      "length": "corta",
+      "text": "Todos le han oído a {name} la historia del Tercer Aviso, el toro que nadie le aguantó ocho segundos. Hoy la contó completa. «Esa noche el monte era mío. Me dio miedo. Dije que la rodilla. Y Chispa, que tenía diecinueve años y menos juicio que un ternero, dijo “yo voy”. Siete segundos y pico duró. Al toro lo soltaron en el cañal, porque ningún ganadero lo quiso. Y todavía anda ahí, dando vueltas, como si le faltara el pico.»",
+      "again": "{name} se sentó en la baranda del corral a contar en voz alta. Nunca pasa del siete.",
+      "mission": {
+        "name": "Siete segundos y pico",
+        "text": "El toro que mató a Chispa sigue suelto en el cañal, y el redondel donde pasó también sigue ahí. {name} tenía ese turno.",
+        "objective": "Encontrar al Tercer Aviso, cansarlo peleando y llevarlo al viejo redondel. Los rastros dicen por dónde anda; si la pelea se alarga, se escapa. {name} tiene que ir.",
+        "tracker": "Encontrar y cansar al Tercer Aviso",
+        "done_text": "Sonó la campana.",
+        "bullets": [
+          "Encontrar y cansar al Tercer Aviso",
+          "Esperar al toro en el redondel"
+        ],
+        "goal": 2,
+        "reward_mult": 0.9,
+        "flavor": "presa",
+        "flavors": {
+          "presa": [
+            {
+              "enemy_id": "buey_de_ceniza",
+              "name": "Tercer Aviso",
+              "text": "Novecientos kilos de rencor ajeno."
+            }
+          ]
+        },
+        "prey": {
+          "clues": 2,
+          "escort": 0,
+          "hp_pct": 110,
+          "move_every": 3,
+          "flee_after": 6,
+          "hurt_max_pct": 70
+        },
+        "spots": [
+          {
+            "kind": "redondel",
+            "min_share": 0.6,
+            "far": true,
+            "shown": true
+          },
+          {
+            "kind": "rastro",
+            "count": 2,
+            "min_share": 0.25
+          }
+        ],
+        "labels": {
+          "redondel": [
+            "Redondel abandonado"
+          ],
+          "rastro": [
+            "Cerca partida en ocho",
+            "Cañal aplastado en círculo"
+          ]
+        },
+        "rooms": {
+          "rastro": {
+            "name": "Rastro del toro",
+            "optional": true,
+            "text": "La caña está aplastada en un círculo perfecto, del tamaño de un redondel. Vueltas y vueltas. En el centro, un sombrero pisoteado que nadie se ha animado a juntar.",
+            "options": [
+              {
+                "id": "huellas",
+                "label": "Medirle el paso con la candela",
+                "light": 10,
+                "effect": {
+                  "clue": 1
+                },
+                "text": "{name} camina el círculo contando. Al llegar a siete, las huellas se quiebran hacia un lado. Siempre al mismo lado.",
+                "tally": "Rastros medidos: %d"
+              },
+              {
+                "id": "trapo",
+                "label": "Torear con el poncho y hacer ruido",
+                "effect": {
+                  "clue": 1,
+                  "lure": true,
+                  "hero": {
+                    "stress": 5
+                  }
+                },
+                "text": "{name} abre el poncho y le grita de todo a la caña vacía, con pasodoble tarareado y saludo a la gradería. Algo resopla, bastante más cerca de lo que convenía.",
+                "tally": "Faenas a la caña vacía: %d"
+              },
+              {
+                "id": "sombrero",
+                "label": "Juntar el sombrero y sacudirlo",
+                "effect": {
+                  "clue": 1,
+                  "hero": {
+                    "stress": -8
+                  }
+                },
+                "outcome": {
+                  "stress_random": 4
+                },
+                "text": "No es el de Chispa. Es de otro que también dijo «yo voy». {name} lo cuelga de una caña alta, donde le dé el sol. Desde ahí se ve por dónde se fue el toro.",
+                "tally": "Sombreros colgados al sol: %d"
+              }
+            ]
+          },
+          "redondel": {
+            "name": "Redondel abandonado",
+            "opens_at": 1,
+            "sealed_text": "Tablas podridas, gradas sin gente y una campana que se mueve sin viento. La puerta de los toros está abierta. Falta el toro.",
+            "text": "El Tercer Aviso entra solo, cojeando, y se para en el centro. No embiste. Espera. En las gradas no hay nadie, y aun así se oye a la gente contener el aire. {name} entiende lo que falta: el pico. Se puede montar y aguantarlo hasta los ocho, en el turno que era suyo. O se puede abrir la puerta del otro lado, la que da al potrero, que a ese toro nadie se la abrió nunca.",
+            "options": [
+              {
+                "id": "montar",
+                "label": "Montar, en el turno que era suyo",
+                "ending": "a",
+                "advance": true,
+                "effect": {
+                  "hero": {
+                    "damage": 8,
+                    "stress": -10
+                  }
+                },
+                "text": "Uno. Dos. La baranda pasa volando. Cinco. A los siete el toro se quiebra a la izquierda, y {name} ya iba para la izquierda. Ocho. La campana suena sola, larga, y el Tercer Aviso se va haciendo ceniza debajo, sin botar a nadie.",
+                "tally": ""
+              },
+              {
+                "id": "puerta",
+                "label": "Abrirle la puerta del potrero",
+                "ending": "b",
+                "advance": true,
+                "effect": {
+                  "hero": {
+                    "stress": 8
+                  }
+                },
+                "outcome": {
+                  "stress_party": -6
+                },
+                "text": "{name} cruza la arena sin correr y levanta la tranca. «Usted tampoco pidió estar aquí.» El toro lo piensa ocho segundos exactos. Pasa tan cerca que le roza la camisa, y se va trotando, sin cojear, hacia donde no hay cercas.",
+                "tally": ""
+              }
+            ]
+          }
+        }
+      },
+      "endings": {
+        "a": {
+          "item": "espuela_de_chispa",
+          "text": "En la arena queda una espuela, chica, de las que usan los que apenas empiezan. {name} se la amarra en la bota buena. «Ocho, Chispa. Apúntelo.»",
+          "after": "{name} fue donde la familia de Chispa a contar lo de la rodilla. Le pusieron café y nadie dijo nada por un buen rato. Después la mamá preguntó cuántos segundos. «Ocho», dijo. «Entonces ya bájese», dijo ella."
+        },
+        "b": {
+          "item": "cencerro_del_tercer_aviso",
+          "text": "Del pescuezo del toro se soltó el cencerro, partido, y quedó en la tranca. {name} lo recoge. En las gradas vacías alguien aplaude, uno solo, como aplaudía Chispa.",
+          "after": "Dicen que por el potrero de arriba pasta un toro cenizo que no molesta a nadie. {name} no ha vuelto a contar la historia para hacer reír. Ahora la cuenta despacio, y la parte del miedo la cuenta de primero."
+        }
+      }
+    }
+  ]
+}

@@ -159,7 +159,7 @@ func open_done(text: String) -> void:
 ## The mission can't be met any more (P9-10d: the neighbour died): home with what they found, or on.
 func _open_failed() -> void:
 	GameState.mission["told"] = true
-	screen._open_event(screen.tr("El encargo se perdió"), screen.tr("%s no va a volver a la hacienda. Ya no hay paga que cobrar, pero lo que encuentren sigue siendo de ustedes.") % GameState.guest_name())
+	screen._open_event(screen.tr("El encargo se perdió"), GameState.mission_fail_text())
 	screen._mode = screen.Mode.ENDED
 	screen._event_button(screen.tr("Volver a la hacienda"), func():
 		GameState.log_mission_end("flee")

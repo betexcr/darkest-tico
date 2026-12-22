@@ -133,6 +133,11 @@
     "_doc": "P9-31: the resolve level at which a hero picks one of the two paths of their class at the Casa Comunal (data/specializations.json).",
     "min_level": 4
   },
+  "quests": {
+    "_doc": "P9-30: the resolve level at which a hero has their class's story to tell (data/class_quests.json), and the full weeks to wait before trying again when it was left unfinished.",
+    "min_level": 4,
+    "retry_weeks": 3
+  },
   "hunger": {
     "_doc": "Travel hunger (P1-18, DD hunger checks). Every every_moves moves the party stops to eat: 1 gallo pinto per living hero. A hero who doesn't eat loses hp_pct of max PV (never below 1) and gains stress. A camp meal resets the count.",
     "every_moves": 6,
