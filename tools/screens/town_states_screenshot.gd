@@ -89,7 +89,7 @@ func _run() -> void:
 			gs.buy_upgrade("cantina", t["id"])
 	hub._refresh()
 	hub.close_building()
-	await create_timer(1.2).timeout
+	await create_timer(0.7).timeout
 	await _snap("moment", 1)
 	_put(gs, mixed, 3)
 	await _open(gs)

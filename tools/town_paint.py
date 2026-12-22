@@ -227,7 +227,7 @@ def add_cementerio(painted, order: list, manifest: dict, tile_png: str | None):
     info.pop("controlnet_conditioning_scale")
     cut = tile.resize(alpha.size).convert("RGBA")
     cut.putalpha(alpha)
-    write_png(cut, ROOT / "assets" / "town" / "cementerio.png", info)
+    write_png(cut.crop([v * cem.K for v in cem.BOX]), ROOT / "assets" / "town" / "cementerio.png", info)
     return cem.patch(painted, tile, alpha, front_of(order, "cementerio", painted.size))
 
 
@@ -250,7 +250,7 @@ def write_states(painted, order: list, manifest: dict, strength: float, seed: in
         whole = ts.edit(painted, state, vis, ids)
         info = dict(base, state=state, edited_by="tools/town_states.py (tools/town_states.json)")
         for bid in ids:
-            write_png(ts.crop(whole, rects[bid], alphas[bid], vis[bid]), CROPS / f"{bid}_{state}.png",
+            write_png(ts.crop(whole, state, rects[bid], alphas[bid], vis[bid]), CROPS / f"{bid}_{state}.png",
                       meta(strength, seed, manifest, dict(info, id=f"town_painted_{bid}_{state}", rect=rects[bid])))
     (CROPS / "layout.json").write_text(json.dumps({"_doc": "Where each crop sits in town_painted.png (design pixels), written by tools/town_paint.py. The run-down and thriving crops (<id>_rundown.png, <id>_thriving.png) use the same rects.", "rects": rects}, indent=2) + "\n", encoding="utf-8")
     for p in ts.PEOPLE:

@@ -17,6 +17,9 @@ from PIL import Image, ImageDraw, ImageFilter
 
 ## The square of the painting that is worked on, and how much larger the painter sees it.
 TILE = (672, 372, 848, 548)
+## What of it is the building's cut-out (tile units). data/town.json must place it there:
+## x 760, bottom 540, height 118.
+BOX = (4, 50, 172, 168)
 K = 3  # 176 px -> 528 (img2img wants multiples of 8)
 PROMPT = (
     "small old village graveyard on a hill at night, whitewashed stone tombs with crosses, "

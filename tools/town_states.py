@@ -282,9 +282,14 @@ def thriving(a, vis, s: dict, seed: int):
 EDIT = {"rundown": rundown, "thriving": thriving}
 
 
+## How far a state's picture runs past the cut-out: in ruin enough to cover the rim of the old
+## light; thriving hardly, or the fog behind would light up too.
+REACH = {"rundown": (3, 1.4), "thriving": (1, 1.0)}
+
+
 # --- whole picture and crops ------------------------------------------------------------------
 
-def spread(vis, px: int = 3, soft: float = 1.4):
+def spread(vis, px: int, soft: float):
     """A building's visible mask grown a little and softened: the painting's outline strays a few
     pixels from the cut-out's, and a rim of the old light would show."""
     from scipy import ndimage
@@ -300,7 +305,7 @@ def edit(painted: Image.Image, state: str, vis: dict, order_ids: list) -> Image.
     front = np.zeros(a.shape[:2], np.float32)
     masks = {}
     for bid in reversed(order_ids):  # nearest first: a far one never touches a nearer one
-        m = spread(vis[bid]) * (1 - front)
+        m = spread(vis[bid], *REACH[state]) * (1 - front)
         masks[bid] = m
         front = np.maximum(front, np.clip(vis[bid] * 1.0, 0, 1))
     for i, bid in enumerate(order_ids):
@@ -313,10 +318,10 @@ def edit(painted: Image.Image, state: str, vis: dict, order_ids: list) -> Image.
     return Image.fromarray((np.clip(out, 0, 1) * 255 + 0.5).astype("uint8"))
 
 
-def crop(whole: Image.Image, rect, base_alpha: Image.Image, vis_b) -> Image.Image:
+def crop(whole: Image.Image, state: str, rect, base_alpha: Image.Image, vis_b) -> Image.Image:
     """A building in its state: the same rect as its repaired crop, the edge a little wider."""
     x, y, w, h = rect
-    m = spread(vis_b)[y:y + h, x:x + w]
+    m = spread(vis_b, *REACH[state])[y:y + h, x:x + w]
     base = np.asarray(base_alpha, np.float32) / 255.0
     # Fade to nothing at the rect's border, so a wide edge never ends in a straight line.
     fy = np.clip(np.minimum(np.arange(h), np.arange(h)[::-1]) / 3.0, 0, 1)[:, None]
