@@ -165,10 +165,10 @@
       "bonus": {"speed": 3, "hp_max": 3, "stress_resist": 10},
       "skills": {
         "triage_urbano": {
-          "heal_min": 15,
-          "heal_max": 20,
-          "applies": {"status": "sobado", "turns": 3, "value": 3},
-          "description": "Atención de emergencia: cura muchísimo al aliado elegido y lo deja sobado, +3 PV por turno durante 3 turnos."
+          "heal_min": 14,
+          "heal_max": 19,
+          "applies": [{"status": "sobado", "turns": 3, "value": 3}, {"status": "santiguado", "value": 1}],
+          "description": "Atención de emergencia: cura muchísimo al aliado elegido y lo deja sobado, +3 PV por turno durante 3 turnos, y santiguado: bloquea el próximo golpe."
         },
         "desfibrilar": {
           "heal_min": 8,
@@ -222,7 +222,7 @@
       "class": "curandero",
       "name": "Cobros del más allá",
       "desc": "Lo que se debe se paga: aprieta a los espantos hasta el último cinco.",
-      "bonus": {"accuracy": 2, "crit": 5, "damage": 2, "stress_resist": 10},
+      "bonus": {"accuracy": 2, "crit": 7, "damage": 2, "hp_max": 3, "stress_resist": 10},
       "skills": {
         "deuda_espiritual": {
           "damage_min": 9,
@@ -239,8 +239,8 @@
           "heal_min": 2,
           "heal_max": 4,
           "stress_relief": 5,
-          "applies": {"status": "chiva", "turns": 3, "mods": {"dodge": 8, "dmg_pct": 15}},
-          "description": "Humo espeso de copal y hierbas, y lo cobrado se reparte: cura un poco y calma a toda la cuadrilla. Todos quedan chivas: +15% de daño y +8 esquiva por 3 turnos."
+          "applies": {"status": "chiva", "turns": 3, "mods": {"dodge": 8, "dmg_pct": 20}},
+          "description": "Humo espeso de copal y hierbas, y lo cobrado se reparte: cura un poco y calma a toda la cuadrilla. Todos quedan chivas: +20% de daño y +8 esquiva por 3 turnos."
         }
       }
     },
@@ -354,10 +354,8 @@
           "description": "Tiza bendita en el piso y todos adentro: alivia el estrés de la cuadrilla, le quita el susto y la deja chiva, +8 protección por 3 turnos."
         },
         "sal_de_proteccion": {
-          "heal_min": 1,
-          "heal_max": 2,
-          "stress_relief": 4,
-          "description": "Un círculo de sal alrededor del aliado elegido: lo cura un poco, queda en guardia y más tranquilo. Además lo deja santiguado: bloquea el próximo golpe."
+          "stress_relief": 6,
+          "description": "Un círculo de sal alrededor del aliado elegido: queda en guardia y mucho más tranquilo. Además lo deja santiguado: bloquea el próximo golpe."
         }
       }
     },
@@ -506,7 +504,7 @@
       "class": "artesano_sarchi",
       "name": "El mazo pesado",
       "desc": "La madera dura no se convence hablando.",
-      "bonus": {"damage": 2, "crit": 4},
+      "bonus": {"damage": 3, "crit": 6, "hp_max": 3},
       "skills": {
         "mazazo_de_taller": {
           "damage_min": 8,
@@ -548,7 +546,7 @@
       "class": "cafetalera",
       "name": "La cosecha grande",
       "desc": "Diciembre, el cafetal rojo y nadie descansa: podadera en mano hasta la última mata.",
-      "bonus": {"crit": 4, "damage": 3},
+      "bonus": {"crit": 5, "damage": 3},
       "skills": {
         "tajo_de_podadera": {
           "damage_min": 6,
