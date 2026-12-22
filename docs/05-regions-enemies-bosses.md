@@ -271,7 +271,23 @@ Authored squads (`generator.squads`, used for 50% of regular fights): Portón (P
 - Ability names are Costa Rican and specific to the monster (folklore, hacienda work, Church, pulpería life), following [08-content-standards-satire.md](08-content-standards-satire.md).
 - Data lives in `data/enemies.json` → `skills`; the AI picks by `weight`.
 
-## 2.8 Announced Attacks (P9-21)
+## 2.8 Bestiario (P9-60)
+
+The *Bestiario* (Archivo Familiar, tab 2; in a fight, B or the button on an enemy's panel) has a page per enemy, by family. It only adds: the enemy panel and its tooltips show what they showed before, Lentes included.
+
+| Part of the page | Opens |
+|---|---|
+| Name, portrait, family, regions | the first time the party meets it |
+| Each skill | once that enemy uses it |
+| Each phase of a boss | once it happens; until then the page only says how many are missing |
+| Elements and resistances / lore / drops | after 3 / 5 / 8 kills; bosses and roaming mini-bosses after 1 / 1 / 2 (`data/bestiary.json` `reveal`, `rare`) |
+
+- Counts are per enemy. Mirror images don't count, and one that runs away was seen, not killed.
+- A boss's page follows the hardest variant met (P6-06).
+- Every enemy needs a short `lore` text in `data/bestiary.json`; the validator asks for it. The page copes with a missing one.
+- Rules in `scripts/domain/bestiary.gd`, saved in `GameState.records.bestiary`; older saves start empty.
+
+## 2.9 Announced Attacks (P9-21)
 
 Bosses and elites show their strongest special one turn ahead. Ordinary enemies never do.
 

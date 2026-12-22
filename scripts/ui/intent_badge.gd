@@ -1,6 +1,6 @@
 extends Control
 
-## The danger sign over a boss or elite that announced its big attack (P9-21, doc 05 §2.8):
+## The danger sign over a boss or elite that announced its big attack (P9-21, doc 05 §2.9):
 ## a warning triangle with a "!", first in the fighter's row of status icons. The shape says
 ## it, not the colour; the tooltip names the attack, whom it is aimed at and how to stop it.
 ##   IntentBadge.for_enemy(enemy)   # null when nothing is announced

@@ -74,6 +74,13 @@ The EBAIS stays a button on each roster row. Mejoras de Hacienda has no picture 
 - Ensure steady hero replacement due to death, stress lockout, and diseases.
 - Encourage bench depth and role redundancy.
 
+### Renaming heroes (P9-32, 2026-12-21)
+
+- The hero sheet (a click on a roster row) has a pencil next to the name. Free, in town only.
+- Up to 16 characters (`limits.hero_name_max`: the longest class name, and it fits every card at "Muy grande"): letters, digits, spaces, `'`, `.` and `-`. Refused: empty, no letters, or the name of another hero of the hacienda or of a candidate at the terminal.
+- The name lives only in the hero, so fights, bookings, the diary cards and the graveyard follow. The reports of the current week are rewritten. Recruits still skip names in use (`GameState._names_in_use`).
+- Rules `scripts/domain/hero_names.gd`, field `scripts/ui/hero_name_row.gd`, `GameState.rename_hero`.
+
 ## 4) Casa Comunal de Oficios (Skill Training)
 
 ### Upgrade Tracks
@@ -92,6 +99,12 @@ The EBAIS stays a button on each roster row. Mejoras de Hacienda has no picture 
 
 - Rank purchase is in the hub: a row for the selected hero, with ranks 1–5 gated by resolve level and doc 04 §3.3 prices. Rules are in doc 01 §6.3.
 - Skill unlocks built (P3-17, 2026-11-24): under the 4 skills the hero brings, the class's other 3 with "Aprender — N ₡" (once per hero) or, once learned, "Llevar…" (a menu of the 3 skills it can replace; free, in town only) and their own rank button. The hero sheet lists what the hero knows but left at home and what is still to learn. Rules in doc 01 §6.3.
+
+### Paths of the trade (P9-31, 2026-12-21)
+
+- Between the skills and "Otras habilidades" the page shows the class's two paths (`scripts/ui/spec_box.gd`): name, stat bonus, the skills it changes (the changed card on hover) and "Tomar este camino". Below Resolución 4 the buttons are off and say what is missing. A click asks first, with the full text and "Es para siempre"; after that only the chosen path shows.
+- It is free: reaching that resolve is the price. Closed with the Casa Comunal and on an expedition.
+- The hero card and sheet carry a chip: "Puede escoger camino", then "Camino: …". Rules in doc 01 §6.4.
 
 ### Upgrades built (P3-16, 2026-11-20)
 
@@ -371,4 +384,41 @@ Each region boss opens one more town event, with `requires: {"cleared": "<region
 | Ruinas | *El yunque frío* | weapons and armor −30% at the Taller |
 
 The validator wants one such event for every region.
+
+## 13) Archivo Familiar (P9)
+
+One dialog holds the hacienda's books, so the hub needs only one more button: *Archivo* in the banner, or F2. Each book is a tab (`scripts/ui/archive_card.gd` `TABS`, digits switch them) with a list on the left and the picked row on the right; the arrows walk the list and show each row. What is remembered is one plain dictionary, `GameState.records`, with its rules in `scripts/domain/records.gd`.
+
+### 13.1 Bitácora (P9-83)
+
+- One row per expedition, however it ends: week, region, difficulty, party (with who fell), result, rooms, fights, elites, bosses, colones, Reliquias, Fragmentos and items. Written by `GameState.log_mission_end`, not from telemetry.
+- It keeps the last `limits.expedition_log` (100). The campaign totals are counted apart, so they include the rows already dropped.
+- Older saves start an empty Bitácora in the week they are loaded, and the page says so.
+- The ending screen shows the expeditions and the fights won among its totals.
+
+### 13.2 Bestiario (P9-60)
+
+A page per enemy that fills in as the party fights it: doc 05 §2.8.
+
+### 13.3 Logros (P9-82)
+
+37 achievements (30 or more, the validator checks) in `data/achievements.json`, 7 of them secret: the page shows neither their name nor their text until they are unlocked. They belong to the player: kept in `user://records.json`, shared by the save slots, never lost with a campaign.
+
+- `when` lists facts that must all hold. Campaign facts are looked at whenever the town changes, so a save from before P9 gets what it already earned; a won fight, the end of an expedition and the ending bring their own.
+- "All of them" goals count what is missing (`classes_left`, `champion_left`…), so new content raises the bar by itself.
+- A notice at the top of the screen (6 seconds, no clicks, no sound; several at once share it) says which one.
+- Nothing unlocks while the dev menu's endless money is on.
+- A store's achievements connect to the signal `Achievements.unlocked(id, store_id)`; `Achievements.sync()` repeats it for the ones already unlocked. Never rename an id.
+
+## 14) Cementerio de la Hacienda (P9-40)
+
+A building of the town (`cementerio` in `data/town.json`) with a gravestone per hero who died. It has no upgrades and no prices.
+
+- **Graves:** `GameState.records.fallen` keeps a short row per dead hero (name, class, sex, resolve, week, region, difficulty, cause) and is never trimmed. `GameState.graveyard` still keeps only the last 12 whole heroes, for Día de los Difuntos.
+- **Cause:** whatever is about to hurt a hero says so with one line, `RecordsScript.blame(kind, id, skill)` (enemy and skill, status, trap, curio, a choice in a mission room, region hazard, a companion in ira ciega). A death copies it to `hero.death`; a Colapso is its own cause and remembers which enemy was at them.
+- **Epitaphs:** two lines from `data/epitaphs.json`, always the same for a hero: one for the class, one for the cause or the region. `{m|f}` is the word for a man or a woman. Tone: doc 08, dark and tender. The Chamán Bribri lines go in the cultural review with the class.
+- **Flowers:** once a week, on one grave, free: every hero in the hacienda loses `cemetery.flowers_stress` (4) stress. A week resting at home takes off 20, so it's a gesture, not a strategy.
+- **Who comes back:** the grave stays, marked empty. Dying again gives that hero one new grave.
+- **Older saves:** the heroes in the graveyard get a grave with what is known (no week, region or cause).
+- **Art:** `town_cementerio` in the art manifest. Until it's painted, `art_fallback` draws a stand-in on the empty slope between the Clínica and the Cantina; the town must be repainted (P4-19) once the picture exists.
 

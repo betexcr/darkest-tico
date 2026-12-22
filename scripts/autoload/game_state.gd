@@ -92,10 +92,11 @@ func reset_inventory_to_starter() -> void:
 
 # --- Skills -----------------------------------------------------------------------------
 
-## The skill as this hero uses it: data from skills.json at the hero's Casa Comunal rank.
+## The skill as this hero uses it: data from skills.json, their path's changes (P9-31) and
+## their Casa Comunal rank.
 ## Combat and the action bar read skills through this, never get_skill() directly.
 func hero_skill(hero: Dictionary, skill_id: String) -> Dictionary:
-	return SkillRanksScript.ranked(get_skill(skill_id), SkillRanksScript.rank(hero, skill_id))
+	return SkillRanksScript.ranked(base_skill(hero, skill_id), SkillRanksScript.rank(hero, skill_id))
 
 
 # --- Heroes: catalog, creation, names, art ----------------------------------------------

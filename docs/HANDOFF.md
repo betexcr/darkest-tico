@@ -17,6 +17,56 @@ Newest entry first. Every agent session ends by adding an entry here (rules: [..
 
 ---
 
+## 2026-12-22 (111) — P9-32, P9-31a, P9-31b — renaming; two paths per class
+- **Agent / branch:** Claude Code (orchestrator + task agent) / `betomm/kind-shannon-q7eqk0`
+- **Status after session:** P9-32 done; P9-31a done; P9-31b review.
+- **P9-32:**
+  - Changed: the files above, `hacienda_hub.gd` (`_show_hero_sheet`, roster row), `hacienda_state.gd`, `data/balance.json`, doc 02 "Renaming heroes", `tests/test_rename.gd`, `tools/screens/heroes_p9_screenshot.gd`.
+  - Verified: suite 62/62 on the merged branch; `test_rename` covers roster, party, bookings, reports, a fight, the save, and clipping at text size "Muy grande". Screenshots looked at (text 1.0 and 1.3).
+  - Not verified: typing with a real keyboard or an on-screen one.
+  - Decided for the owner: 16 characters at most; two heroes (or a Terminal candidate) can't share a name; renaming is free, in town only.
+- **P9-31a:**
+  - Changed: the files above, `state_core.gd`, `hacienda_state.gd`, `campaign_save.gd`, `game_state.gd`, `hero_card.gd`, `hacienda_hub.gd`, `validate_data.py`, `sim_combat.gd`, `sim_policy.gd`, `playtest_campaign.gd`, docs 01 §6.4, 02 §4, 10, 13, `tests/test_specializations.gd`.
+  - Verified: suite 62/62 on the merged branch, validator 0 errors. Screenshots of the page, confirmation and sheet looked at (text 1.0 and 1.3, 1280x720). A bot run of 2 campaigns x 6 weeks took 8 paths without errors.
+  - Not verified: English on screen; the new texts are not translated yet (`extract_strings.py` to be run at the merge; locale/ is not in this branch).
+  - Decided for the owner: paths open at Resolución 4 (`specializations.min_level`), are free and permanent. `spec` is a v25 save key, "" by default, so beta saves load with no path chosen.
+- **P9-31b:**
+  - Changed: `data/specializations.json`, doc 03, the playtest report.
+  - Verified: P7-07's parity frame at Campeón, Bosque and Pueblo, 200 chains each, seeds 1 and 2. Pooled (800 chains per path), all 32 are within ±8 of the median 76.9; the farthest is 7.6. The numbers were tuned on seed 1. On seed 2 alone three fall just outside: Monte cerrado +9.8, La palabra de los mayores +8.5, Cobros del más allá −9.5. Suite 62/62.
+  - Not verified: the 32 were not re-measured one by one after the merges with P9-10, P9-40/60/82/83, P9-50/51/61 and P9-80; no campaign soak; class combos (`data/combos.json`) were not in the tree.
+  - **Decision needed:** Campeón with no paths 71.5 (Bosque) / 65.0 (Pueblo); with the four heroes on the bot's paths 96.5 / 95.5; four damage paths 78.5 and four support paths 95.0 (Bosque). Support paths stack. Recommended: raise Campeón (`progression.json`) with a campaign soak once combos are in, because cutting the support paths breaks the parity.
+  - The bot picks attacks by damage only, so control paths are probably better in a player's hands than the sim says.
+  - Seen, not touched: `loadout_value` in `tools/sim_policy.gd` looks for status ids "atarantado" / "envenenado", but the real ids are "aturdido" / "veneno".
+- **Next step:** P9-98 (balance pass over all of P9): Campeón is far too easy for a party where all four heroes have a path (96%, band 55-70%). Next task to start: P9-30a (class quests), which only needs P9-10b.
+
+## 2026-12-22 (110) — P9-83, P9-40, P9-60, P9-82 — Archivo Familiar: Bitácora, Bestiario, Logros; Cementerio
+- **Agent / branch:** Claude Code (orchestrator + task agent) / `betomm/kind-shannon-q7eqk0`
+- **Status after session:** P9-83 done; P9-40 review; P9-60 done; P9-82 done.
+- **P9-83:**
+  **Changed:** new `scripts/domain/records.gd`, `scripts/ui/archive_card.gd` (`TABS`: a new book is one row), `archive_page.gd`, `archive_button.gd`, `archive_log_page.gd`, `tests/test_records.gd`, `tools/screens/archive_screenshot.gd`; hooks of a line or two in `log_mission_end`, `campaign_save.gd`, `ending_screen.gd`, the hub; Glosario entry; docs 02 §13, 13.
+  **Verified:** full suite 60 of 60 on the merge with `41fd277` (head `3cb4d4b`); `ui_audit` (76 screens at 1.0 and 1.3) 0 findings on the merge with `8ae991b`, just before the last one; validator 0 errors; screenshots at 1.0 and 1.3 looked at.
+  **Not verified:** a real long campaign; keyboard was tested with simulated keys.
+  **Decided for the owner:** older saves start their Bitácora the week they are loaded, and the page says so. The keys are part of v25 (a v24 save starts them empty); no bump. A row names the mission and its length (P9-10).
+  **Pending for the orchestrator:** `locale/` is not regenerated. Run `extract_strings.py`; the new texts of these four tasks have no English yet.
+- **P9-40:**
+  **Changed:** new `scripts/domain/epitaphs.gd`, `data/epitaphs.json`, `scripts/hacienda/cemetery_page.gd`, `assets/town/fallback/cementerio.svg`, `tools/validate_records.py`; `data/town.json` building `cementerio` (x 760, bottom 514, height 82) with a new optional `art_fallback`; `RecordsScript.blame()` calls where damage is dealt; a hint, a Glosario entry, docs 02 §14 and 13.
+  **Art needed:** `town_cementerio` (entry in `tools/art_manifest.json`, cutout, seed 5210), then the town repaint. The validator warns that it isn't generated yet; that is expected.
+  **Verified:** full suite 60 of 60 on the merge with `41fd277` (head `3cb4d4b`); `ui_audit` (76 screens at 1.0 and 1.3) 0 findings on the merge with `8ae991b`, just before the last one; validator 0 errors; town and page looked at in screenshots at 1.0 and 1.3, name plate clear of the roster.
+  **Not verified:** whether 4 stress a week is worth the click; it was not simulated.
+  **Decided for the owner:** flowers cost nothing and once a week in all, so they are a gesture, not a second Iglesia. A hero brought back by an event keeps their row marked as returned. Dead from older saves have a grave without a cause.
+- **P9-60:**
+  **Changed:** new `data/bestiary.json`, `scripts/domain/bestiary.gd`, `scripts/ui/archive_bestiary_page.gd`, `tests/test_bestiary.gd`; one-line hooks in `combat_controller.gd`; button and key in `expedition_screen.gd`; `tier_id` on merged bosses (`boss_tiers.gd`); Glosario entries; docs 02 §13.2, 05 §2.8, 13.
+  **Verified:** full suite 60 of 60 on the merge with `41fd277` (head `3cb4d4b`); `ui_audit` (76 screens at 1.0 and 1.3) 0 findings on the merge with `8ae991b`, just before the last one; every one of the 69 pages opened and read in a test; validator 0 errors; screenshots at 1.0 and 1.3 looked at.
+  **Not verified:** the pace of 3 / 5 / 8 kills in a real campaign (numbers in `data/bestiary.json`).
+  **Decided for the owner:** mirror images don't count; an enemy that runs away was seen, not killed; a boss's page follows the hardest variant met.
+  **For whoever adds enemies:** the 5 new infernales (P9-61) have their lore. The validator fails for any later enemy until it has a `lore` text in `data/bestiary.json` (and bosses or roaming ones a place in `rare`).
+- **P9-82:**
+  **Changed:** new `data/achievements.json`, `scripts/domain/achievements.gd`, autoload `Achievements`, `scripts/ui/achievement_toast.gd`, `scripts/ui/archive_achievements_page.gd`, `tests/test_achievements.gd`; one-line checks in the hub's `_refresh`, `expedition_screen.gd` (fight), `GameState.log_mission_end` (every way a mission ends) and `ending_screen.gd`; Glosario entry; docs 02 §13.3, 13.
+  **Verified:** full suite 60 of 60 on the merge with `41fd277` (head `3cb4d4b`); `ui_audit` (76 screens at 1.0 and 1.3) 0 findings on the merge with `8ae991b`, just before the last one; a real boss fight through the expedition screen unlocks its Logros; saving and reading them back on a scratch records file; screenshots at 1.0 and 1.3 looked at; a check in the town takes about 1.5 ms, once per frame at most.
+  **Not verified:** how long the hard ones take (all regions on Campeón, every building upgrade).
+  **Decided for the owner:** a campaign from before P9 gets at once what it already earned (one notice for all). Nothing unlocks while the dev menu's endless money is on. Totals like "ten expeditions" count one campaign, not all of them.
+- **Next step:** P9-42 paints town_cementerio and the town. P9-41 (town residents) can start.
+
 ## 2026-12-22 (109) — P9-50, P9-51, P9-61, P9-03 — eight trinket sets, ten cursed trinkets, five infernales, seasons on
 - **Agent / branch:** Claude Code (orchestrator + task agent) / `betomm/kind-shannon-q7eqk0`
 - **Status after session:** P9-50 review; P9-51 review; P9-61 review; P9-03 review.

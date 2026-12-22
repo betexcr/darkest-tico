@@ -1,6 +1,6 @@
 extends RefCounted
 
-## Announced attacks (P9-21, doc 05 §2.8): bosses and elites prepare their strongest special
+## Announced attacks (P9-21, doc 05 §2.9): bosses and elites prepare their strongest special
 ## one turn ahead. Pure rules, no nodes; the combat controller calls them.
 ## Data: `telegraph` on an enemy in data/enemies.json: {skill, text, power_pct?} (a boss tier
 ## may override keys). `power_pct` defaults to balance.json telegraph.power_pct.

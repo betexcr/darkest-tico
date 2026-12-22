@@ -11,6 +11,7 @@ const SkillLoadoutScript := preload("res://scripts/domain/skill_loadout.gd")
 const HubActivitiesScript := preload("res://scripts/domain/hub_activities.gd")
 const QuirksScript := preload("res://scripts/domain/quirks.gd")
 const FeriaScript := preload("res://scripts/domain/feria.gd")
+const HeroNamesScript := preload("res://scripts/domain/hero_names.gd")
 
 
 # --- Balance limits and prices (data/balance.json, P1-06) ---------------------------
@@ -296,7 +297,8 @@ func learn_skill(hero: Dictionary, skill_id: String) -> String:
 
 ## "" when `skill_id` can go in loadout slot `slot` now (free, in town only).
 func skill_slot_block_reason(hero: Dictionary, slot: int, skill_id: String) -> String:
-	return SkillLoadoutScript.swap_block_reason(hero, hero_template(hero), slot, skill_id, mission_active, get_skill)
+	return SkillLoadoutScript.swap_block_reason(hero, hero_template(hero), slot, skill_id, mission_active,
+		func(sid): return base_skill(hero, str(sid)))
 
 
 ## Puts a known skill in slot 1–3 of the 4 brought; one already brought swaps places with it.
@@ -310,6 +312,30 @@ func set_skill_slot(hero: Dictionary, slot: int, skill_id: String) -> String:
 	if not (hero["skill_ids"] as Array).has(old):
 		return tr("%s lleva %s en vez de %s.") % [hero.get("name", "?"), sk_name, get_skill(old).get("name", old)]
 	return tr("%s cambia de lugar %s y %s.") % [hero.get("name", "?"), sk_name, get_skill(old).get("name", old)]
+
+
+# --- Casa Comunal: the two paths of each class (P9-31, doc 03) ---------------------------
+
+## "" when the hero can take path `path_id` this week; otherwise the reason (Spanish).
+func spec_block_reason(hero: Dictionary, path_id: String) -> String:
+	if mission_active:
+		return tr("En plena expedición no se escoge camino.")
+	if TownEventsScript.is_closed(active_event(), "casa_comunal"):
+		return tr("La Casa Comunal está cerrada esta semana (%s).") % active_event().get("name", "")
+	return SpecializationsScript.block_reason(hero, path_id)
+
+
+## The hero takes one of their class's two paths, for good and for free: getting to that
+## resolve is the price.
+func choose_spec(hero: Dictionary, path_id: String) -> String:
+	var why: String = spec_block_reason(hero, path_id)
+	if why != "":
+		return "%s: %s" % [hero.get("name", "?"), why]
+	var before: int = int(hero.get("hp_max", 0))
+	hero["spec"] = path_id
+	recompute_stats(hero)
+	hero["hp"] = clampi(int(hero.get("hp", 0)) + int(hero["hp_max"]) - before, 1, int(hero["hp_max"]))
+	return tr("%s escoge su camino: %s.") % [hero.get("name", "?"), SpecializationsScript.path(path_id).get("name", path_id)]
 
 
 # --- Taller: weapon and armor ranks (P3-05d, doc 04 §3.4) ---------------------------------
@@ -549,6 +575,34 @@ func hire_recruit(index: int) -> String:
 	return tr("%s (%s) se baja del bus y se une a la hacienda%s.") % [h.get("name", "?"), h.get("class_name", ""), (" (-%d ₡)" % cost) if cost > 0 else ""]
 
 
+# --- Renaming heroes (P9-32) --------------------------------------------------------------
+
+## "" when `hero` can take this name now; otherwise the reason (Spanish). Only in town.
+func rename_block_reason(hero: Dictionary, raw: String) -> String:
+	if mission_active:
+		return tr("En plena expedición no se cambian los nombres.")
+	return HeroNamesScript.block_reason(HeroNamesScript.clean(raw),
+		(roster + recruit_pool).filter(func(h): return not is_same(h, hero)))
+
+
+## Gives the hero another name. Everything reads it from the hero, so bookings follow by
+## themselves; the reports of the week already written change with it.
+func rename_hero(hero: Dictionary, raw: String) -> String:
+	var why: String = rename_block_reason(hero, raw)
+	var old: String = str(hero.get("name", "?"))
+	if why != "":
+		return "%s: %s" % [old, why]
+	var fresh: String = HeroNamesScript.clean(raw)
+	if fresh == old:
+		return ""
+	hero["name"] = fresh
+	last_week_report = HeroNamesScript.replaced(last_week_report, old, fresh)
+	RecordsScript.rename(records, int(hero.get("uid", 0)), fresh)
+	for k in event_report.size():
+		event_report[k] = HeroNamesScript.replaced(event_report[k], old, fresh)
+	return tr("%s ahora se llama %s.") % [old, fresh]
+
+
 ## Dismiss a hero for good: equipment goes back to the inventory first (refused if it
 ## doesn't fit, so nothing is lost). The last hero can't be dismissed.
 func dismiss_hero(hero: Dictionary) -> String:
@@ -657,6 +711,7 @@ func end_of_expedition_week(went_out: bool = true) -> void:
 		if bool(h.get("dead", false)):
 			fallen.append(str(h.get("name", "?")))
 			graveyard.append(h)
+			RecordsScript.bury(records, h, week - 1)
 			if graveyard.size() > graveyard_cap():
 				graveyard.remove_at(0)
 			roster.remove_at(k)
@@ -1209,6 +1264,20 @@ func resurrect_candidates() -> Array:
 	return out
 
 
+## Cementerio (P9-40): flowers on a grave, once a week, calm everyone at home a little.
+func leave_flowers(uid: int) -> String:
+	var g: Dictionary = RecordsScript.grave(records, uid)
+	if g.is_empty():
+		return tr("Aquí no hay nadie enterrado.")
+	if not RecordsScript.flower(records, uid, week):
+		return tr("Las flores de esta semana ya están puestas.")
+	var calm: int = BalanceScript.int_of("cemetery.flowers_stress")
+	for h in roster:
+		if h is Dictionary and not bool(h.get("dead", false)):
+			StressSystemScript.add_stress(h, -calm)
+	return tr("Flores para %s. En la hacienda se habla más bajito esa tarde: estrés -%d a cada héroe.") % [g.get("name", "?"), calm]
+
+
 func resurrect(uid: int) -> String:
 	if resurrect_candidates().filter(func(h): return int(h.get("uid", 0)) == uid).is_empty():
 		return tr("Ya no se puede.")
@@ -1219,6 +1288,8 @@ func resurrect(uid: int) -> String:
 		if int(h.get("uid", 0)) == uid:
 			graveyard.remove_at(k)
 			h["dead"] = false
+			h.erase("death")
+			RecordsScript.came_back(records, uid, week)
 			h.erase("mourned")
 			h["al_borde"] = false
 			h.erase("convaleciente")

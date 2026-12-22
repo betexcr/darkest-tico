@@ -18,6 +18,7 @@ const FormationScript := preload("res://scripts/domain/formation.gd")
 const BalanceScript := preload("res://scripts/domain/balance.gd")
 const HeroDamageScript := preload("res://scripts/domain/hero_damage.gd")
 const LightSystemScript := preload("res://scripts/domain/light_system.gd")
+const RecordsScript := preload("res://scripts/domain/records.gd")
 const CurseRulesScript := preload("res://scripts/domain/curse_rules.gd")
 const HintCardScript := preload("res://scripts/ui/hint_card.gd")
 const TelegraphScript := preload("res://scripts/domain/telegraph.gd")
@@ -168,6 +169,7 @@ func start(p_party: Array, p_enemies: Array, p_hero_units: Array, p_enemy_units:
 	var names: PackedStringArray = PackedStringArray()
 	for e in enemies:
 		names.append(str(e.get("name", "?")))
+		GameState.bestiary_note("seen", e)  # P9-60
 	_log(tr("%s%s bloquean el paso.") % [tier, ", ".join(names)] if enemies.size() > 1 else tr("%s%s bloquea el paso.") % [tier, names[0]], "dd8866")
 	# P6-06: a boss's Veterano / Campeón variant says how it changed.
 	for e in enemies:
@@ -177,6 +179,7 @@ func start(p_party: Array, p_enemies: Array, p_hero_units: Array, p_enemy_units:
 	for hz in GameState.roll_fight_hazards():
 		_log("%s: %s" % [hz.get("name", "?"), hz.get("text", "")], "dd8844")
 		if hz.get("outcome", null) is Dictionary:
+			RecordsScript.blame("hazard", str(hz.get("id", "")))  # P9-40
 			_log_all(GameState.apply_event_outcome(hz["outcome"]))
 			_resync_hero_units()
 		for e in enemies:
@@ -418,6 +421,10 @@ func _after_action(enemy_before: Array, party_before: Array) -> void:
 	_process_turn()
 
 
+func round_number() -> int:
+	return _round
+
+
 func _start_round() -> void:
 	_round += 1
 	if _round > 1:
@@ -564,6 +571,7 @@ func _process_turn() -> void:
 			continue
 		_set_active(hero)
 		hero["guarding"] = false
+		RecordsScript.blame("status", StatusEffectsScript.worst_tick(hero))
 		_fx("prime_statuses", [_unit_for_hero(hero)])
 		var tk: Dictionary = StatusEffectsScript.tick(hero)
 		_log_all(tk["logs"])
@@ -639,6 +647,7 @@ func _finish(victory: bool) -> void:
 func _close_fight() -> void:
 	_ended = true
 	_awaiting_hero = false
+	RecordsScript.blame()
 	for h in party:
 		if h is Dictionary:
 			h["guarding"] = false
@@ -748,6 +757,7 @@ func _resolve_hero_attack(hero: Dictionary, skill: Dictionary, foes: Array, move
 	var ff: Dictionary = StressSystemScript.ira_ciega_friendly_fire_target(hero, party)
 	if not ff.is_empty():
 		var fdmg: int = StressSystemScript.friendly_fire_damage()
+		RecordsScript.blame("ally", str(hero.get("hero_id", "")))
 		_apply_damage_to_hero(ff, fdmg)
 		_log(tr("%s (ira ciega) hiere a %s por %d") % [hero.get("name", "?"), ff.get("name", "?"), fdmg], "cc7744")
 		_log_all(StressSystemScript.add_stress(hero, BalanceScript.int_of("afflictions.ira_ciega_self_stress")))
@@ -964,6 +974,7 @@ func _apply_damage_to_enemy(enemy: Dictionary, dmg: int) -> void:
 	if int(enemy["hp"]) <= 0 and not bool(enemy.get("dead", false)):
 		enemy["hp"] = 0
 		enemy["dead"] = true
+		GameState.bestiary_note("killed", enemy)
 		# A thief that dies drops what it stole (Duende del sótano, P2-04).
 		var stolen: int = int(enemy.get("stolen", 0))
 		if stolen > 0:
@@ -1014,6 +1025,7 @@ func _check_phases(enemy: Dictionary) -> void:
 		if done.has(k) or pct > float(ph.get("at_hp_pct", 0)):
 			continue
 		done.append(k)
+		GameState.bestiary_note("phase", enemy, k)
 		enemy["_phases_done"] = done
 		_phase_changes.append(enemy)
 		if str(ph.get("text", "")) != "":
@@ -1267,6 +1279,8 @@ func _enemy_turn(enemy: Dictionary) -> bool:
 	if eu != null:
 		_fx("cast", [eu, skill, enemy])
 		await eu.play_action("cast" if magical else "attack")
+	RecordsScript.blame("enemy", str(enemy.get("id", "")), str(skill.get("id", "")))
+	GameState.bestiary_note("skill", enemy, skill.get("id", ""))
 	_log(tr("%s usa %s%s.") % [enemy.get("name", "?"), skill.get("name", "?"), tr(" (mágico)") if magical else ""], "cc6655")
 	var dmg_range: Array = skill.get("damage", [4, 9])
 	var physical: bool = not magical and not bool(skill.get("ignores_guard", false))
@@ -1515,6 +1529,7 @@ func _enemy_riposte(enemy: Dictionary, hero: Dictionary) -> void:
 			basic = s
 	var dr: Array = basic.get("damage", [3, 6])
 	var dmg: int = _scaled_damage(randi_range(int(dr[0]), int(dr[1])), enemy, hero, basic)
+	RecordsScript.blame("enemy", str(enemy.get("id", "")), str(basic.get("id", "")))
 	_log(tr("%s responde el golpe: %d a %s.") % [enemy.get("name", "?"), dmg, hero.get("name", "?")], "cc6655")
 	_apply_damage_to_hero(hero, dmg, true)
 
@@ -1560,6 +1575,7 @@ func _enemy_support(enemy: Dictionary, skill: Dictionary) -> void:
 	if eu != null:
 		_fx("cast", [eu, skill, enemy])
 		await eu.play_action("cast")
+	GameState.bestiary_note("skill", enemy, skill.get("id", ""))
 	_log(tr("%s usa %s → %s.") % [enemy.get("name", "?"), skill.get("name", "?"), ", ".join(targets.map(func(e): return str(e.get("name", "?"))))], "cc6655")
 	for e in targets:
 		_fx("support", [_unit_for_enemy(e), skill])
@@ -1657,6 +1673,7 @@ func _add_enemy(e: Dictionary) -> Dictionary:
 		return {}
 	enemies.append(e)
 	enemy_units.append(u)
+	GameState.bestiary_note("seen", e)
 	_collapse_ranks()
 	_sync_rows()
 	_refresh_units()

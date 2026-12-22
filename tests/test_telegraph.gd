@@ -1,6 +1,6 @@
 extends SceneTree
 
-## Announced attacks (P9-21, doc 05 §2.8): who announces, when it lands, and the four answers
+## Announced attacks (P9-21, doc 05 §2.9): who announces, when it lands, and the four answers
 ## (Guard, stun, leaving its reach, killing the enemy).
 ##   godot --headless --path . -s tests/test_telegraph.gd
 

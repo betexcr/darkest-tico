@@ -109,7 +109,7 @@
       "category": "mente",
       "title": "Resolución",
       "text": "La experiencia del héroe, de Novato a Leyenda. Solo sube al completar una expedición, es decir, al vencer al jefe; si la cuadrilla huye o cae, no gana nada. Cada nivel le da más resistencia a estados y trampas y abre rangos más altos en la Casa Comunal y en el Taller.",
-      "see": ["dificultad", "rango"]
+      "see": ["dificultad", "rango", "caminos"]
     },
     {
       "id": "status_al_borde",
@@ -329,6 +329,13 @@
       "see": ["resolucion", "botin", "reliquias", "fragmentos"]
     },
     {
+      "id": "caminos",
+      "category": "hacienda",
+      "title": "Caminos del oficio",
+      "text": "Con Resolución {specializations.min_level}, cada héroe escoge en la Casa Comunal uno de los dos caminos de su oficio. Es gratis y para siempre: el otro camino se cierra. Un camino cambia una o dos de sus habilidades y le suma un poco a sus números; no le da habilidades nuevas.",
+      "see": ["resolucion", "building_casa_comunal"]
+    },
+    {
       "id": "reliquias",
       "category": "hacienda",
       "title": "Reliquias del Abuelo",
@@ -392,16 +399,46 @@
       "see": ["building_terminal", "eventos"]
     },
     {
+      "id": "archivo",
+      "category": "hacienda",
+      "title": "Archivo Familiar",
+      "text": "Los libros de la hacienda, en el botón «Archivo» del pueblo o con F2. La Bitácora apunta cada expedición: semana, región, dificultad, cuadrilla, cómo terminó, qué trajo y quién no volvió. Guarda las últimas {limits.expedition_log}; los totales cuentan toda la campaña.",
+      "see": ["bestiario", "logros", "dificultad", "reclutas"]
+    },
+    {
+      "id": "bestiario",
+      "category": "enemigos",
+      "title": "Bestiario",
+      "text": "Una página por enemigo, que se llena peleando: el retrato al toparse con él, cada habilidad cuando la usa y, después de vencerlo varias veces, sus elementos y resistencias, lo que se cuenta de él y lo que suelta. Los jefes y los mini-jefes errantes sueltan sus secretos más rápido, pero esconden sus mañas hasta que las muestran.",
+      "bullets": ["Se abre en el pueblo con «Archivo» (F2) o en una pelea con B, o desde el panel del enemigo."],
+      "see": ["archivo", "lentes", "jefes", "botin"]
+    },
+    {
+      "id": "logros",
+      "category": "hacienda",
+      "title": "Logros",
+      "text": "Cosas que vale la pena contar: cada una se consigue una sola vez y queda para todas las campañas y todas las ranuras de guardado. Sale un aviso arriba de la pantalla cuando se consigue uno. Los secretos no dicen nada hasta que pasan.",
+      "bullets": ["Se ven en el pueblo con «Archivo» (F2), en la pestaña Logros."],
+      "see": ["archivo", "bestiario"]
+    },
+    {
+      "id": "cementerio",
+      "category": "hacienda",
+      "title": "Lápidas y flores",
+      "text": "Cada héroe que muere tiene su lápida en el Cementerio: semana, región, qué lo mató y un epitafio. Una vez por semana se dejan flores en una, gratis, y cada héroe de la hacienda pierde {cemetery.flowers_stress} de estrés. Si un evento trae a alguien de vuelta, su tumba queda vacía.",
+      "see": ["building_cementerio", "golpe_de_gracia", "estres"]
+    },
+    {
       "id": "teclado",
       "category": "combate",
       "title": "Jugar con el teclado",
       "text": "Todo se puede hacer sin mouse. Tab y Mayús+Tab pasan de un botón a otro (el marco dorado dice dónde está), Enter o Espacio lo aprietan y Esc cierra ventanas y tarjetas. En el pueblo, Tab también recorre los edificios. En Ajustes, «Reducir movimiento» quita sacudidas y respiración y acorta los destellos.",
       "bullets": [
-        "Mapa: las flechas caminan; 1 a 4 muestran la ficha de cada héroe; M el mapa, I la alforja.",
+        "Mapa: las flechas caminan; 1 a 4 muestran la ficha de cada héroe; M el mapa, I la alforja, B el Bestiario.",
         "Pelea: 1 a 4 las habilidades, 5 Alforja, 6 Moverse, 7 Guardia, 8 Retirada, 9 Pasar (cada botón lleva su número).",
         "Pelea: ← y → cambian de objetivo. Al elegir a quién: flechas o Tab, Enter confirma y Esc vuelve.",
         "Alforja en la pelea: 1 a 9 usan el artículo, Esc vuelve a las habilidades.",
-        "F1 abre este Glosario."
+        "F1 abre este Glosario; en el pueblo, F2 abre el Archivo Familiar."
       ],
       "see": ["posicion", "guardia", "retirada"]
     }

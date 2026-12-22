@@ -1437,7 +1437,7 @@ Every P9 task follows AGENTS §2 and §4, and also:
 ### P9-30 · L→ split · A personal quest per class
 - Status: split into P9-30a–c · Depends: P9-10b · Spec: `03`, `08`, `05` §5
 - A hero at high resolve gets a short story of their class: a card in town, one special mission, a choice, and a lasting reward (default: a unique accessory for that class).
-- **P9-30a · M · Framework and 4 classes** (Campesino, Abuela, Tecnólogo, Montador). Status: `todo`
+- **P9-30a · M · Framework and 4 classes** (Campesino, Abuela, Tecnólogo, Montador). Status: `in-progress (Claude Code, betomm/kind-shannon-q7eqk0, 2026-12-22)`
 - **P9-30b · M · 6 more classes.** Status: `todo` · Depends: P9-30a
 - **P9-30c · M · The last 6**, with the Chamán Bribri written respectfully (owner 2026-11-26). Status: `todo` · Depends: P9-30a
 - Done when: [ ] each quest can be finished and failed; [ ] a hero's death ends it cleanly; [ ] owner reads the texts
@@ -1445,19 +1445,32 @@ Every P9 task follows AGENTS §2 and §4, and also:
 ### P9-31 · L→ split · Specializations
 - Status: split into P9-31a–b · Spec: `03`, `01` §6.3
 - At high resolve (default: level 4) each hero chooses one of two paths at the Casa Comunal, for good. A path changes one or two known skills and a stat; it adds no eighth skill, so the 7-per-class rule holds.
-- **P9-31a · M · Engine, screen and 4 classes.** Status: `in-progress (Claude Code, betomm/kind-shannon-q7eqk0, 2026-12-21)` · Depends: —
-- **P9-31b · M · The other 12 classes and balance.** Status: `in-progress (Claude Code, betomm/kind-shannon-q7eqk0, 2026-12-21)` · Depends: P9-31a
+- **P9-31a · M · Engine, screen and 4 classes.** Status: `done` (Claude Code, `betomm/kind-shannon-q7eqk0`, 2026-12-22: engine, screen, save key and tests; balance is under P9-31b) · Depends: —
+  - Built:
+    - `data/specializations.json` + `scripts/domain/specializations.gd`: a path writes fields over one or two of the class's skills (before the rank bonus, `GameState.base_skill`) and adds a stat bonus in `recompute_stats`. No eighth skill, skill ids unchanged. Hero key `spec`.
+    - Casa Comunal: both paths under the skills (`scripts/ui/spec_box.gd`), a confirmation, then only the chosen one. Chip on the hero card; a section on the sheet. `GameState.choose_spec` / `spec_block_reason`.
+    - Validator (merged skills pass every skill check), glossary entry "Caminos del oficio", `sim_combat.gd --spec <ids|auto>`, and the campaign bot picks paths (`sim_policy.gd best_path`).
+- **P9-31b · M · The other 12 classes and balance.** Status: `review` (Claude Code, `betomm/kind-shannon-q7eqk0`, 2026-12-22: both boxes met (2 paths per class; each within ±8 of the median), but a party where everybody has a path clears Campeón about 96% of the time in the sim (band 55–70%). That needs a decision.) · Depends: P9-31a
+  - Built:
+    - The 32 paths' final numbers and texts, tuned in five rounds; doc 03 "Los caminos" (table); `docs/playtests/2026-12-21-p9-31.md`.
 - Done when: [ ] 2 paths per class in data; [ ] both paths of a class within ±8 of the median in the sim; [ ] save bump, tests
 
 ### P9-32 · S · Rename heroes
-- Status: `in-progress (Claude Code, betomm/kind-shannon-q7eqk0, 2026-12-21)` · Depends: — · Spec: `02`
+- Status: `done` (Claude Code, `betomm/kind-shannon-q7eqk0`, 2026-12-22: both Done-when boxes met (the name shows everywhere, logs and old bookings included; saved; tests)) · Depends: — · Spec: `02`
+- Built:
+  - `scripts/domain/hero_names.gd` (rules: up to `limits.hero_name_max` = 16 characters, letters and simple marks, no name in use), `scripts/ui/hero_name_row.gd` (the pencil on the hero sheet), `GameState.rename_hero` / `rename_block_reason` (town only). Last week's report, the event report, and the hero's rows in the Bitácora (now with `uid`) take the new name (`Records.rename`).
+  - The roster row's text may shrink to 9 when it has no warning, Quebranto or booking, so the longest name fits.
 - A pencil on the hero sheet in town. A length limit that fits every card at "Muy grande", no empty names, and recruits still skip names in use.
 - Done when: [ ] the name shows everywhere, including logs and old bookings; [ ] saved; [ ] tests
 
 ### Hacienda
 
 ### P9-40 · M · Cemetery
-- Status: `in-progress (Claude Code, betomm/kind-shannon-q7eqk0, 2026-12-21)` · Depends: — · Spec: `02`, `08`
+- Status: `review` (Claude Code, `betomm/kind-shannon-q7eqk0`, 2026-12-22: everything works, but the building shows a drawn placeholder until the town is repainted. Met: every death listed, older saves keep their dead, tests. Not met: "building with town art (repaint, P4-19)", which is P9-42's.) · Depends: — · Spec: `02`, `08`
+- Built:
+  - *Cementerio de la Hacienda*, a tenth building: a grave per dead hero (name, class, level, weeks, region, what killed them) with an epitaph by class, cause and region, right for men and women.
+  - Once a week, flowers on one grave: every living hero loses `cemetery.flowers_stress` (4) stress.
+  - The game now records how each hero died: which enemy and skill, a trap, a curio, a choice in a mission room, bleeding or poison, a Colapso.
 - The fallen are saved, but they only show as a count on the ending screen and as candidates for the resurrection event. Add a *Cementerio* to the town with a grave per hero: name, class, week, region, what killed them, and an epitaph. Once a week, leaving flowers calms stress a little.
 - `limits.graveyard_cap` keeps only 12, so keep a short record of every fallen hero apart from the full hero data. The cause, region and week of death aren't kept today; older graves show what is known.
 - Done when: [ ] building with town art (repaint, P4-19); [ ] every death listed; [ ] older saves keep their dead; [ ] tests
@@ -1465,8 +1478,8 @@ Every P9 task follows AGENTS §2 and §4, and also:
 ### P9-41 · L→ split · Town residents
 - Status: split into P9-41a–b · Spec: `02` §12, `08`
 - The people who run the buildings, each with a portrait and a small story told over several weeks (the padre, the cantinera, the herrero, the pulpero, the doctora del EBAIS…).
-- **P9-41a · M · Engine and 3 residents.** Conversations gated by week, region clears and earlier choices; a mark on the building when there is something new. Status: `todo` · Depends: —
-- **P9-41b · M · The other residents.** Status: `todo` · Depends: P9-41a
+- **P9-41a · M · Engine and 3 residents.** Conversations gated by week, region clears and earlier choices; a mark on the building when there is something new. Status: `in-progress (Claude Code, betomm/kind-shannon-q7eqk0, 2026-12-22)` · Depends: —
+- **P9-41b · M · The other residents.** Status: `in-progress (Claude Code, betomm/kind-shannon-q7eqk0, 2026-12-22)` · Depends: P9-41a
 - Done when: [ ] each story has at least 4 steps and one choice with an effect; [ ] portraits with metadata; [ ] owner reads the texts
 
 ### P9-42 · M · The town changes as you improve it
@@ -1493,7 +1506,11 @@ Every P9 task follows AGENTS §2 and §4, and also:
 - Done when: [ ] 15 cursed accessories; [ ] at least 5 with a rule-changing drawback; [ ] icons with metadata; [ ] validator clean
 
 ### P9-60 · M · Bestiary
-- Status: `in-progress (Claude Code, betomm/kind-shannon-q7eqk0, 2026-12-21)` · Depends: — · Spec: `05` §2, `08`
+- Status: `done` (Claude Code, `betomm/kind-shannon-q7eqk0`, 2026-12-22: All boxes met: all 69 enemies, a short lore each, keyboard use, older saves start empty, tests.) · Depends: — · Spec: `05` §2, `08`
+- Built:
+  - *Bestiario*, the Archivo's second book: a page per enemy, by family, "???" until met. Portrait and family on sight, each skill once it is used, each boss phase once it happens (before that, only how many are missing), then elements and resistances, lore and drops after 3 / 5 / 8 kills (bosses and roaming mini-bosses 1 / 1 / 2).
+  - In a fight: B, or the "Bestiario (B)" button on an enemy's panel, opens it at that enemy. That panel shows what it showed before.
+  - The enemy panel now stays inside the stage at text size 1.3 (it ran under the lower panel).
 - *Bestiario*: a page per enemy that fills in as you fight it: portrait on sight, skills once used, elements and resistances after a few kills, lore and drops later. Kill counts are saved. Bosses hide their phases until seen. Opened from the hub and from an enemy in a fight.
 - Decision needed (default): enemy tooltips keep showing what they show now; the Bestiario adds to them and hides nothing.
 - Done when: [ ] all 64 enemies; [ ] a short lore text for each; [ ] keyboard use; [ ] older saves start empty; [ ] tests
@@ -1555,12 +1572,19 @@ Every P9 task follows AGENTS §2 and §4, and also:
 - Done when: [ ] an expedition and a week in town with only a gamepad; [ ] prompts switch by themselves; [ ] keyboard play unchanged (`test_keyboard`); [ ] tried on a real gamepad by the owner
 
 ### P9-82 · M · Achievements
-- Status: `in-progress (Claude Code, betomm/kind-shannon-q7eqk0, 2026-12-21)` · Depends: — · Spec: `08`
+- Status: `done` (Claude Code, `betomm/kind-shannon-q7eqk0`, 2026-12-22: All boxes met: 37 achievements, each unlocked by a test (the validator checks it); the 7 secret ones hide name and text; off in `-s` runs.) · Depends: — · Spec: `08`
+- Built:
+  - *Logros*, the Archivo's third book, and a small notice at the top of the screen (6 seconds, no clicks, no sound; several at once share it).
+  - Kept in `user://records.json` through P9-80's `Records`: they last across campaigns and slots.
+  - The signal `Achievements.unlocked(id, store_id)` and `sync()` are there for a store; every achievement has a `store_id`. No store is connected.
 - About 30 *Logros* in `data/achievements.json`, kept outside the campaign save so they last across campaigns, with a page and a small notice. Written so a store's achievements can be connected later.
 - Done when: [ ] 30 achievements, each with a test that unlocks it; [ ] secret ones hide their text; [ ] off in `-s` runs
 
 ### P9-83 · S · Expedition history
-- Status: `in-progress (Claude Code, betomm/kind-shannon-q7eqk0, 2026-12-21)` · Depends: — · Spec: `02`
+- Status: `done` (Claude Code, `betomm/kind-shannon-q7eqk0`, 2026-12-22: All boxes met: a page in the hub, saved with migration, shown in brief on the ending screen, tests.) · Depends: — · Spec: `02`
+- Built:
+  - *Archivo Familiar*: one "Archivo" button in the town banner (or F2), a dialog with a tab per book (keys 1–3, arrows for the list). First book: *Bitácora*, a row per expedition (week, region, difficulty, result, who went, who died, what it brought) plus campaign totals.
+  - `GameState.records` (rules in `scripts/domain/records.gd`), saved whole under `records`; the log keeps the last `limits.expedition_log`, the totals never stop. The ending screen shows a short version.
 - *Bitácora*: past expeditions with week, region, difficulty, party, result, loot and deaths, plus campaign totals. Keep the last 100. Telemetry isn't the source: the player can delete it.
 - Done when: [ ] a page in the hub; [ ] saved with migration; [ ] shown in brief on the ending screen; [ ] tests
 
@@ -1592,6 +1616,11 @@ Every P9 task follows AGENTS §2 and §4, and also:
 - Status: `todo` · Depends: P9-81 · Spec: `06` §4
 - 1280×800, readable text at arm's length, gamepad only, suspend and resume, and the Linux build. Whatever can be checked without the device goes first; the rest needs a real Deck.
 - Done when: [ ] UI audit at 1280×800; [ ] text on screen meets the Deck's minimum size; [ ] owner's or a tester's run on a real Deck
+
+### P9-98 · M · Balance pass over all of P9
+- Status: `todo` · Depends: P9-10e, P9-12, P9-20, P9-22, P9-30, P9-31b · Spec: `01` §6, `04`, `09` §5–6
+- Each P9 task was measured alone. Together they change the campaign: two paths per class (a party where all four have one clears Campeón about 96% of the time, P9-31b), class combos, trinket sets, bonds, special arenas, seasons, mission types and residents. Bring every tier back to its band, by raising the enemy side (`progression.json`) rather than by weakening the paths.
+- Done when: [ ] Aprendiz, Veterano and Campeón in band in every region with what a party of that level really has; [ ] campaign soak over 10 seeds with missions, seasons and bonds (weeks to the ending, deaths, colones); [ ] report in `docs/playtests/`
 
 ### P9-99 · S · P9 sign-off (owner)
 - Status: `todo` · Depends: all P9
