@@ -95,12 +95,17 @@ jobs:
         with:
           name: release
           path: out
-      - name: Unzip like a player and start the .exe
-        shell: bash
+      - name: Unzip like a player
+        shell: pwsh
         env:
           VERSION: ${{ needs.build.outputs.version }}
         run: |
-          unzip -q "out/DarkestTico-$VERSION-windows.zip" -d play
+          Expand-Archive "out/DarkestTico-$env:VERSION-windows.zip" -DestinationPath play
+          Get-ChildItem play -Recurse -File | Format-Table Name, Length
+          (Get-Item play/DarkestTico/DarkestTico.exe).VersionInfo | Format-List ProductName, ProductVersion, FileDescription
+      - name: Start the .exe
+        shell: bash
+        run: |
           code=0
           timeout 300 ./play/DarkestTico/DarkestTico.exe --headless -- --smoke >smoke.log 2>&1 || code=$?
           cat smoke.log
