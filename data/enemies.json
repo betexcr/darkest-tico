@@ -5338,6 +5338,571 @@
         }
       ]
     },
+    "fogon_endemoniado": {
+      "id": "fogon_endemoniado",
+      "name": "Fogón endemoniado",
+      "family": "infernales",
+      "ranks": [
+        1,
+        2
+      ],
+      "hp_max": 38,
+      "speed": 3,
+      "dodge": 1,
+      "accuracy": 8,
+      "prot": 20,
+      "skills": [
+        {
+          "id": "leno_ardiendo",
+          "name": "Leño ardiendo",
+          "basic": true,
+          "type": "physical",
+          "damage": [
+            5,
+            8
+          ],
+          "accuracy": 0,
+          "stress": 2,
+          "target": "single",
+          "target_ranks": [
+            1,
+            2
+          ],
+          "weight": 50,
+          "description": "Le tira un leño encendido, de los que ya no caben."
+        },
+        {
+          "id": "rescoldo",
+          "name": "Rescoldo",
+          "type": "magical",
+          "damage": [
+            2,
+            4
+          ],
+          "accuracy": 0,
+          "stress": 2,
+          "target": "single",
+          "target_ranks": [
+            1,
+            2,
+            3
+          ],
+          "weight": 30,
+          "element": "fuego",
+          "applies": {
+            "status": "quemado",
+            "chance": 0.7,
+            "turns": 3,
+            "value": 2
+          },
+          "description": "Deja la brasa debajo de la ceniza: parece apagada y no lo está. Se va sumando."
+        },
+        {
+          "id": "humo_de_lena_verde",
+          "name": "Humo de leña verde",
+          "type": "magical",
+          "damage": [
+            1,
+            2
+          ],
+          "accuracy": 0,
+          "stress": 3,
+          "target": "party",
+          "weight": 15,
+          "light": -5,
+          "description": "Llena todo de humo: se llora, se tose y no se ve la mano."
+        }
+      ],
+      "elements": {
+        "fuego": 0.0,
+        "agua": 1.5,
+        "hielo": 1.5,
+        "tierra": 0.75
+      },
+      "status_resist": {
+        "aturdido": 50,
+        "veneno": 100,
+        "sangrado": 100,
+        "quemado": 100,
+        "salado": 30,
+        "movimiento": 70
+      },
+      "drops": [
+        {
+          "item": "tizon_de_fogon",
+          "chance": 0.06
+        },
+        {
+          "item": "cafe_chorreado",
+          "chance": 0.08
+        },
+        {
+          "item": "coraza_de_comal",
+          "chance": 0.04
+        }
+      ]
+    },
+    "bailarin_de_cascos": {
+      "id": "bailarin_de_cascos",
+      "name": "Bailarín de cascos",
+      "family": "infernales",
+      "ranks": [
+        2,
+        3
+      ],
+      "hp_max": 31,
+      "speed": 7,
+      "dodge": 8,
+      "accuracy": 9,
+      "skills": [
+        {
+          "id": "taconazo",
+          "name": "Taconazo",
+          "basic": true,
+          "type": "physical",
+          "damage": [
+            4,
+            7
+          ],
+          "accuracy": 0,
+          "stress": 2,
+          "target": "single",
+          "target_ranks": [
+            1,
+            2,
+            3
+          ],
+          "weight": 60,
+          "description": "Buen traje, buen porte y un casco de cabra donde debería ir el zapato."
+        },
+        {
+          "id": "me_concede_esta_pieza",
+          "name": "¿Me concede esta pieza?",
+          "type": "magical",
+          "damage": [
+            2,
+            4
+          ],
+          "accuracy": 0,
+          "stress": 5,
+          "target": "single",
+          "target_ranks": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "weight": 15,
+          "element": "oscuridad",
+          "shuffle_target": true,
+          "description": "Saca a bailar a alguien y lo suelta donde le da la gana."
+        },
+        {
+          "id": "media_vuelta",
+          "name": "Media vuelta",
+          "type": "magical",
+          "damage": [
+            1,
+            3
+          ],
+          "accuracy": 0,
+          "stress": 3,
+          "target": "single",
+          "target_ranks": [
+            1,
+            2,
+            3
+          ],
+          "weight": 20,
+          "element": "viento",
+          "applies": {
+            "status": "aturdido",
+            "chance": 0.35,
+            "turns": 1
+          },
+          "description": "Una vuelta rapidísima: la cabeza sigue girando cuando el cuerpo ya paró."
+        }
+      ],
+      "elements": {
+        "sagrado": 1.5,
+        "tierra": 1.25,
+        "fuego": 0.75,
+        "oscuridad": 0.5
+      },
+      "status_resist": {
+        "aturdido": 25,
+        "veneno": 40,
+        "sangrado": 30,
+        "quemado": 60,
+        "salado": 25,
+        "movimiento": 40
+      },
+      "drops": [
+        {
+          "item": "guaro_contrabando",
+          "chance": 0.08
+        },
+        {
+          "item": "chaqueta_de_tope",
+          "chance": 0.05
+        },
+        {
+          "item": "termo_de_cafe",
+          "chance": 0.05
+        }
+      ]
+    },
+    "cachudo_de_la_reja": {
+      "id": "cachudo_de_la_reja",
+      "name": "Cachudo de la reja",
+      "family": "infernales",
+      "ranks": [
+        1,
+        2
+      ],
+      "hp_max": 40,
+      "speed": 4,
+      "dodge": 3,
+      "accuracy": 9,
+      "prot": 20,
+      "skills": [
+        {
+          "id": "portazo",
+          "name": "Portazo",
+          "basic": true,
+          "type": "physical",
+          "damage": [
+            5,
+            9
+          ],
+          "accuracy": 0,
+          "stress": 2,
+          "target": "single",
+          "target_ranks": [
+            1,
+            2
+          ],
+          "weight": 50,
+          "description": "Le cierra la reja en la cara, con ganas."
+        },
+        {
+          "id": "hoy_no_hay_paso",
+          "name": "Hoy no hay paso",
+          "type": "physical",
+          "damage": [
+            3,
+            5
+          ],
+          "accuracy": 0,
+          "stress": 4,
+          "target": "single",
+          "target_ranks": [
+            1,
+            2
+          ],
+          "weight": 25,
+          "move_target": 1,
+          "description": "Lo saca de la fila y lo manda para atrás: «Vuelva mañana»."
+        },
+        {
+          "id": "aliento_de_azufre",
+          "name": "Aliento de azufre",
+          "type": "magical",
+          "damage": [
+            3,
+            5
+          ],
+          "accuracy": 0,
+          "stress": 3,
+          "target": "single",
+          "target_ranks": [
+            1,
+            2,
+            3
+          ],
+          "weight": 20,
+          "element": "fuego",
+          "applies": {
+            "status": "salado",
+            "chance": 0.5,
+            "turns": 3,
+            "mods": {
+              "accuracy": -4
+            }
+          },
+          "description": "Bosteza en la cara del que pregunta."
+        }
+      ],
+      "elements": {
+        "sagrado": 1.5,
+        "agua": 1.25,
+        "fuego": 0.5,
+        "oscuridad": 0.75
+      },
+      "status_resist": {
+        "aturdido": 45,
+        "veneno": 50,
+        "sangrado": 30,
+        "quemado": 80,
+        "salado": 30,
+        "movimiento": 70
+      },
+      "drops": [
+        {
+          "item": "guarapo",
+          "chance": 0.08
+        },
+        {
+          "item": "punal_del_porton",
+          "chance": 0.06
+        },
+        {
+          "item": "cota_de_cadenas",
+          "chance": 0.04
+        }
+      ]
+    },
+    "testaferro_del_pacto": {
+      "id": "testaferro_del_pacto",
+      "name": "Testaferro del Pacto",
+      "family": "infernales",
+      "ranks": [
+        3,
+        4
+      ],
+      "hp_max": 26,
+      "speed": 5,
+      "dodge": 6,
+      "accuracy": 9,
+      "skills": [
+        {
+          "id": "firma_prestada",
+          "name": "Firma prestada",
+          "basic": true,
+          "type": "magical",
+          "damage": [
+            3,
+            5
+          ],
+          "accuracy": 0,
+          "stress": 3,
+          "target": "single",
+          "target_ranks": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "weight": 50,
+          "element": "oscuridad",
+          "description": "Firma por otro, como toda la vida, y la firma quema."
+        },
+        {
+          "id": "traspaso_de_deuda",
+          "name": "Traspaso de deuda",
+          "type": "magical",
+          "damage": [
+            2,
+            4
+          ],
+          "accuracy": 0,
+          "stress": 4,
+          "target": "single",
+          "target_ranks": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "weight": 25,
+          "element": "oscuridad",
+          "applies": {
+            "status": "salado",
+            "chance": 0.65,
+            "turns": 4,
+            "mods": {
+              "dmg_pct": -10,
+              "speed": -1
+            }
+          },
+          "description": "Le pasa la deuda de otro. Cada traspaso pesa encima del anterior."
+        },
+        {
+          "id": "sociedad_anonima",
+          "name": "Sociedad anónima",
+          "type": "magical",
+          "damage": [
+            1,
+            3
+          ],
+          "accuracy": 0,
+          "stress": 4,
+          "target": "single",
+          "target_ranks": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "weight": 20,
+          "element": "oscuridad",
+          "self_applies": {
+            "status": "agazapado",
+            "chance": 1.0,
+            "turns": 2
+          },
+          "description": "Se esconde detrás de una empresa que no tiene dueño, ni teléfono, ni puerta."
+        }
+      ],
+      "elements": {
+        "sagrado": 1.5,
+        "rayo": 1.25,
+        "oscuridad": 0.5,
+        "hielo": 0.75
+      },
+      "status_resist": {
+        "aturdido": 25,
+        "veneno": 40,
+        "sangrado": 30,
+        "quemado": 40,
+        "salado": 40,
+        "movimiento": 30
+      },
+      "drops": [
+        {
+          "item": "cafe_cargado",
+          "chance": 0.09
+        },
+        {
+          "item": "lentes_del_abuelo",
+          "chance": 0.04
+        },
+        {
+          "item": "corbata_de_luto",
+          "chance": 0.06
+        }
+      ]
+    },
+    "mico_malo": {
+      "id": "mico_malo",
+      "name": "El Mico Malo",
+      "family": "infernales",
+      "telegraph": {"skill": "jalon_de_cola", "text": "Se guinda de la viga y va desenrollando la cola, viendo a quién se trae."}, "ranks": [
+        1,
+        2
+      ],
+      "hp_max": 58,
+      "speed": 8,
+      "dodge": 8,
+      "accuracy": 10,
+      "crit": 8,
+      "prot": 10,
+      "phases": [
+        {
+          "at_hp_pct": 50,
+          "text": "El Mico Malo se cuelga de una viga, apaga lo que alcanza y revuelca a la cuadrilla entera.",
+          "light": -8,
+          "shuffle_party": true,
+          "stress_party": 3
+        }
+      ],
+      "skills": [
+        {
+          "id": "coletazo",
+          "name": "Coletazo",
+          "basic": true,
+          "type": "physical",
+          "damage": [
+            7,
+            11
+          ],
+          "accuracy": 0,
+          "stress": 3,
+          "target": "single",
+          "target_ranks": [
+            1,
+            2
+          ],
+          "weight": 50,
+          "description": "La cola le da vuelta al cuarto antes que él."
+        },
+        {
+          "id": "jalon_de_cola",
+          "name": "Jalón de cola",
+          "type": "physical",
+          "damage": [
+            4,
+            7
+          ],
+          "accuracy": 0,
+          "stress": 4,
+          "target": "single",
+          "target_ranks": [
+            2,
+            3,
+            4
+          ],
+          "weight": 15,
+          "move_target": -3,
+          "applies": {
+            "status": "sangrado",
+            "chance": 0.4,
+            "turns": 3,
+            "value": 2
+          },
+          "description": "Enrolla al de atrás por el tobillo y lo trae hasta el frente."
+        },
+        {
+          "id": "pleito_en_la_casa",
+          "name": "Pleito en la casa",
+          "type": "magical",
+          "damage": [
+            1,
+            3
+          ],
+          "accuracy": 0,
+          "stress": 5,
+          "target": "party",
+          "weight": 20,
+          "element": "oscuridad",
+          "applies": {
+            "status": "susto",
+            "chance": 0.35,
+            "turns": 3,
+            "value": 2
+          },
+          "description": "Llega donde hay pleitos, y si no hay, los arma: todos se acuerdan de algo que les hicieron."
+        }
+      ],
+      "elements": {
+        "sagrado": 1.5,
+        "rayo": 1.25,
+        "fuego": 0.5,
+        "oscuridad": 0.5
+      },
+      "status_resist": {
+        "aturdido": 50,
+        "veneno": 50,
+        "sangrado": 40,
+        "quemado": 80,
+        "salado": 40,
+        "movimiento": 60
+      },
+      "drops": [
+        {
+          "item": "colmillo_de_cadejo",
+          "chance": 0.12
+        },
+        {
+          "item": "cinta_roja",
+          "chance": 0.1
+        },
+        {
+          "item": "medallita_de_la_negrita",
+          "chance": 0.08
+        }
+      ]
+    },
     "penitente_del_irazu": {
       "id": "penitente_del_irazu",
       "name": "Penitente del Irazú",

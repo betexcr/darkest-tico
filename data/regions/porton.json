@@ -74,12 +74,16 @@
       "monaguillo_porton",
       "rezadora_del_porton",
       "sacerdote_de_la_lava",
-      "diablillo_del_crater"
+      "diablillo_del_crater",
+      "cachudo_de_la_reja",
+      "testaferro_del_pacto",
+      "bailarin_de_cascos"
     ],
     "elite_pool": [
       "santo_poseido",
       "coloso_de_basalto",
-      "boticario_del_azufre"
+      "boticario_del_azufre",
+      "mico_malo"
     ],
     "boss_enemy_id": "pacto_del_abuelo",
     "boss_escort": [],
@@ -113,6 +117,16 @@
         "custodio_del_porton",
         "custodio_del_porton",
         "monaguillo_porton"
+      ],
+      [
+        "cachudo_de_la_reja",
+        "bailarin_de_cascos",
+        "testaferro_del_pacto"
+      ],
+      [
+        "cachudo_de_la_reja",
+        "cofrade_del_porton",
+        "testaferro_del_pacto"
       ]
     ],
     "squad_size": [

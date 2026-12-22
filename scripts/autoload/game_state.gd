@@ -242,6 +242,8 @@ func item_tooltip_parts(item_id: String) -> Dictionary:
 	var parts: PackedStringArray = PackedStringArray()
 	if bool(it.get("cursed", false)):
 		parts.append(tr("Maldito: mucho poder, con su precio"))
+	if it.get("curse", null) is Dictionary:  # P9-51: drawbacks that change a rule
+		parts.append_array(CurseRulesScript.lines(it["curse"]))
 	if is_infernal(item_id):
 		parts.append(tr_n("Infernal: cuesta también %d Fragmento Infernal", "Infernal: cuesta también %d Fragmentos Infernales", item_fragmentos(item_id)) % item_fragmentos(item_id))
 	var slot_names := {"weapon": tr("Arma"), "armor": tr("Armadura"), "accessory": tr("Accesorio")}

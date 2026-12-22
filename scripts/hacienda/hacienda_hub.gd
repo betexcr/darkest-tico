@@ -208,6 +208,8 @@ func _ready() -> void:
 		HintCardScript.fire(self, "week")
 	if GameState.reliquias > 0:
 		HintCardScript.fire(self, "reliquias")
+	if not GameState.active_modifier().is_empty():
+		HintCardScript.fire(self, "season")
 
 
 ## P9-10: the mission board opened from the bottom bar picked something.

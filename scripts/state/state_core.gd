@@ -16,6 +16,7 @@ const BuildingUpgradesScript := preload("res://scripts/domain/building_upgrades.
 const GearRanksScript := preload("res://scripts/domain/gear_ranks.gd")
 const ModifiersScript := preload("res://scripts/domain/modifiers.gd")
 const ItemSetsScript := preload("res://scripts/domain/item_sets.gd")
+const CurseRulesScript := preload("res://scripts/domain/curse_rules.gd")
 const BondsScript := preload("res://scripts/domain/bonds.gd")
 
 
@@ -428,7 +429,8 @@ func recompute_stats(hero: Dictionary) -> void:
 		sres[k] = clampi(int(sres[k]), 0, BalanceScript.int_of("stress.status_resist_cap"))
 	hero["status_resist"] = sres
 	hero["on_hit"] = on_hit
-	hero["start_status"] = start_status
+	hero["curse"] = CurseRulesScript.merge(worn_items(hero))
+	hero["start_status"] = start_status + CurseRulesScript.start_statuses(hero["curse"])
 	hero["scout"] = scout
 
 

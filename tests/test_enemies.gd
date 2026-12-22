@@ -82,6 +82,7 @@ func _run() -> void:
 	await _test_cadejo()
 	_test_new_roamers()
 	_test_drops()
+	_test_infernales()
 	load("res://scripts/domain/balance.gd").reset()
 	load("res://scripts/domain/balance.gd").override("arenas.chance", 0.0)
 	print("%d failure(s)" % _fail)
@@ -497,3 +498,25 @@ func _test_drops() -> void:
 		gs.inventory.clear()
 	_check(got > 80 and got < 200 and others == 0, "200 boss kills: %d drops (about 70%%), none from the fled or the living" % got)
 
+
+## P9-61: five infernales more, each one reachable: in a pool or elite list, and in two authored squads.
+func _test_infernales() -> void:
+	print("Infernales (P9-61)")
+	var regions: Dictionary = {}
+	for r in ["ruinas_volcanicas", "porton"]:
+		regions[r] = JSON.parse_string(FileAccess.get_file_as_string("res://data/regions/%s.json" % r))["generator"]
+	var where := {"fogon_endemoniado": ["ruinas_volcanicas"], "bailarin_de_cascos": ["ruinas_volcanicas", "porton"],
+		"cachudo_de_la_reja": ["porton"], "testaferro_del_pacto": ["porton"], "mico_malo": ["ruinas_volcanicas", "porton"]}
+	var squads: int = 0
+	for r in regions:
+		for sq in regions[r]["squads"]:
+			if sq.any(func(x): return where.has(str(x))):
+				squads += 1
+	for id in where:
+		var e: Dictionary = gs._enemies_by_id.get(id, {})
+		_check(str(e.get("family", "")) == "infernales", "%s is an infernal" % id)
+		for r in where[id]:
+			_check(regions[r]["enemy_pool"].has(id) or regions[r]["elite_pool"].has(id), "%s can show up in %s" % [id, r])
+	_check(squads >= 2, "%d authored squads bring them" % squads)
+	var mico: Dictionary = gs.make_enemy("mico_malo", 0)
+	_check(int(mico["hp"]) > 0 and mico.get("phases", []).size() == 1, "the Mico Malo has its phase at half PV")
