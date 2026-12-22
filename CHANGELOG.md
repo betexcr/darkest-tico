@@ -21,8 +21,14 @@ Add your lines under `## [Sin publicar]` in the same commit as the change.
 - **Póngale nombre a su gente:** el lápiz de la ficha del héroe le cambia el nombre, gratis y en el pueblo. El nombre nuevo sale en todo lado.
 - **Caminos del oficio:** con Resolución 4, cada héroe escoge en la Casa Comunal uno de los dos caminos de su oficio. Es gratis y para siempre: cambia una o dos de sus habilidades y le mejora los números.
 - **Treinta y dos caminos**, dos por oficio: la Abuela escoge entre *La olla grande* y *La chancleta*; el Montador, entre *Ocho segundos* y *Toro suelto*.
+- Combos de cuadrilla: cuando un héroe le deja un estado a un enemigo (Fichado, Salado, Sangrado, Atarantado o Amarrado), un compañero puede rematar con una habilidad que lo aprovecha. Hay 20, al menos uno por clase; la habilidad lista sale con marco dorado y dos aros enlazados.
+- Los jefes y los élites ahora avisan su ataque más fuerte un turno antes, con una señal de peligro encima. Póngase en Guardia (aquí también frena la magia), atarántelos, túmbelos o saque al blanco de donde alcanzan.
+- Lugares con maña: algunas peleas pasan en un sitio con su propia regla, igual para los dos bandos (Neblina, Cañal en llamas, Piso podrido, Campanadas, Lava cerca y cinco más). El letrero de arriba dice qué hace y cómo sacarle provecho.
 
 ### Dev notes
+- P9-20: `data/combos.json` + `scripts/domain/combos.gd`; the validator checks that every class finishes one and can open one with its hire skills.
+- P9-21: `telegraph` on bosses, elites and roaming enemies (`scripts/domain/telegraph.gd`, `balance.json telegraph.power_pct`).
+- P9-22: `data/arenas.json` + `scripts/domain/arena.gd`, two places per regular region (validator), `balance.json arenas.chance`.
 - Hero renaming (P9-32): `hero_names.gd`, `hero_name_row.gd`, `GameState.rename_hero`, `limits.hero_name_max`.
 - Specializations (P9-31a): `data/specializations.json`, `specializations.gd`, `spec_box.gd`, hero key `spec`, `sim_combat.gd --spec`.
 - The 32 paths balanced with `sim_combat.gd --spec` (P9-31b, `docs/playtests/2026-12-21-p9-31.md`).
