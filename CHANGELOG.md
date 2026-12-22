@@ -6,6 +6,11 @@ Add your lines under `## [Sin publicar]` in the same commit as the change.
 
 ## [Sin publicar]
 
+### Para jugadores
+
+### Dev notes
+- Save v25: opened after 0.8.0-beta closed v24 (fixture `save_v24.json`).
+
 ## [0.8.0-beta] — 2026-12-22
 
 Primera versión para descargar y probar. La campaña se puede jugar de principio a fin, pero sigue en construcción:

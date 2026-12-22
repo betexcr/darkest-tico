@@ -7,10 +7,9 @@ extends "res://scripts/state/mission_state.gd"
 const HintsScript := preload("res://scripts/domain/hints.gd")
 
 
-## v24 ships in 0.8.0-beta, so it is closed. The next change of shape bumps to v25 (fixture of v24
-## first), which then takes every new key until the next release; each key must load with a safe
-## default when it is missing.
-const SAVE_VERSION := 24
+## v24 shipped in 0.8.0-beta, so it is closed. v25 takes every new key until the next release (no
+## bump per task); each key must load with a safe default when it is missing.
+const SAVE_VERSION := 25
 
 
 # --- Save and load (doc 13 §2) ----------------------------------------------------------
