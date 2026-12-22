@@ -162,10 +162,12 @@ func _ready() -> void:
 	var cemetery := CemeteryPageScript.new()  # P9-40
 	cemetery.flowers.connect(func(uid: int): _act("stress_relief", GameState.leave_flowers.bind(uid)))
 	_pages.add_child(cemetery)
-	# P9-41: whoever runs the building, next to its name.
+	# P9-41: whoever runs the building, under the way out.
 	_resident_btn.hub = self
-	$Building/VBox/Head.add_child(_resident_btn)
-	$Building/VBox/Head.move_child(_resident_btn, $Building/VBox/Head/Close.get_index())
+	var side := VBoxContainer.new()
+	$Building/VBox/Head.add_child(side)
+	$Building/VBox/Head/Close.reparent(side, false)
+	side.add_child(_resident_btn)
 	_try_load_hub_background()
 	_build_town()
 	# P9-72: rain in town while the Temporada de lluvias is on.
