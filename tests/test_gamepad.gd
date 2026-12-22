@@ -366,7 +366,7 @@ func _town(hub: Control) -> void:
 	await _press(JOY_BUTTON_A)
 	_check(_win().name == "LetterGrid", "A on the name opens the letters")
 	await _all_reachable("letters")
-	for i in 14:
+	for i in 40:  # (names are at most 24 letters)
 		await _press(JOY_BUTTON_X)
 	await _go_press(_button_with("T"), "T")
 	await _go_press(_button_with("i"), "i")
@@ -478,6 +478,7 @@ func _expedition(ex: Control, main: Node) -> void:
 	await _press(JOY_BUTTON_Y)
 	_check(not ex._enemy_info.visible, "and hides it")
 
+	await _camp(ex)
 	var stats := {"moves": 0, "events": 0, "turns": 0, "picks": 0, "dialogs": 0, "lost": 0}
 	var tried: Dictionary = {}
 	var until: int = Time.get_ticks_msec() + 200000
@@ -492,6 +493,14 @@ func _expedition(ex: Control, main: Node) -> void:
 			0:
 				if ex._event_panel.visible:
 					await _press(JOY_BUTTON_A)
+					continue
+				# Enough seen: home by the button, as a player would.
+				if stats["turns"] > 20 and stats["moves"] > 3:
+					if _focus() == null:
+						await _axis(JOY_AXIS_TRIGGER_RIGHT, 1.0)
+					await _go_press(_button_with("Abandonar expedición", ex), "Abandonar expedición")
+					if _win() is ConfirmationDialog:
+						await _go_press(_win().get_ok_button(), "its confirmation")
 					continue
 				var d: Vector2i = _map_step()
 				if d == Vector2i.ZERO:
@@ -529,6 +538,35 @@ func _expedition(ex: Control, main: Node) -> void:
 	await _settle(8)
 	_check(_focus() != null, "with the focus on something (%s)" % _where())
 	_check(gs.week > 1, "a week went by (week %d)" % gs.week)
+
+
+## The fogata: light it, the meal, the respite, back to the map.
+func _camp(ex: Control) -> void:
+	gs.mission_firewood = maxi(1, int(gs.mission_firewood))
+	gs.add_item("gallo_pinto", 8)
+	ex._open_camp()
+	var pages: Dictionary = {}
+	for i in 12:
+		await _settle(6)
+		if not ex._event_panel.visible or int(ex._mode) != 1:
+			break
+		var title: String = str(ex._event_title.text).get_slice(":", 0)
+		if not pages.has(title):
+			pages[title] = true
+			await _all_reachable("camp, %s" % title)
+		var f: Control = _focus()
+		if f is BaseButton and f.disabled:
+			await _press(JOY_BUTTON_DPAD_DOWN)
+		# In the respite: the last button lies down to sleep.
+		if title.contains("respiro"):
+			await _go(_last_button(ex._event_panel))
+		await _press(JOY_BUTTON_A)
+	_check(pages.size() >= 3, "the camp was played: %s" % ", ".join(PackedStringArray(pages.keys())))
+
+
+func _last_button(under: Control) -> BaseButton:
+	var list: Array = Nav.stops([under], false).filter(func(c): return c is BaseButton and not c.disabled)
+	return list[-1] if not list.is_empty() else null
 
 
 func _fight_turn(ex: Control, stats: Dictionary, tried: Dictionary) -> void:

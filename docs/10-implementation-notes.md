@@ -331,6 +331,7 @@ The whole game with a gamepad and nothing else. The bindings are in the input ma
 - **A screen with ways of its own** adds a node that extends `scripts/ui/pad_host.gd` (`hub_pad.gd`, `expedition_pad.gd`): which parts can take the focus, the LT / RT zones, where the focus starts, buttons with a special use, what the prompt bar says, and the choices of an item or an equipment slot (`item_menu.gd`: what dragging does). Without one the whole screen takes the focus.
 - **A card with tabs** joins group `pad_tabs` and has `pad_tab(step)`; one with uses of its own for the buttons joins `pad_press` and has `pad_press(action) -> bool`; a card over the screen that is nobody's page joins `pad_extra` (the hints).
 - Prompts: `prompt_bar.gd` (over the town's bottom bar, over the expedition's actions), drawn by `pad_glyph.gd`: letters in shapes in our own style, no logos, no symbol fonts.
+- **Steam Deck** (P9-91, `docs/playtests/2026-12-22-p9-91-steam-deck.md`): with `SteamDeck=1` in the environment and no text size picked yet, `Settings` starts at 1.3. `tools/ui_audit.gd -- --size 1280x800 --pad [--lang en] [--min-cap 9]` audits the Deck's screen and prints how tall the letters come out.
 - `tests/test_gamepad.gd` plays from the title through a week in town and an expedition with `InputEventJoypad*` only, and checks on every page and card that each button can be reached. Screenshots: `tools/screens/gamepad_screenshot.gd -- <out_dir> [text_scale] [WxH]`.
 
 ## Combat effects (P9-70)

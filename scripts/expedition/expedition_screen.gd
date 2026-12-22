@@ -1645,7 +1645,8 @@ func _camp_meal() -> void:
 ## Respite: every living hero's camp skills; ally skills then ask for a companion.
 func _camp_respite_menu() -> void:
 	_open_event(tr("Fogata — respiro: %d puntos") % _camp_respite,
-		tr("Cada héroe puede usar cada una de sus habilidades una vez. Las de su oficio cambian en cada fogata.%s Pasa el mouse por una habilidad para ver qué hace.") % (
+		Gamepad.say(tr("Cada héroe puede usar cada una de sus habilidades una vez. Las de su oficio cambian en cada fogata.%s Pasa el mouse por una habilidad para ver qué hace."),
+			tr("Cada héroe puede usar cada una de sus habilidades una vez. Las de su oficio cambian en cada fogata.%s")) % (
 			tr(" Alguien hace guardia: no habrá emboscada.") if _camp_watch else ""))
 	var rest := Button.new()
 	rest.text = tr("Dormir")
