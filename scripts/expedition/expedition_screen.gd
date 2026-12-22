@@ -1052,7 +1052,7 @@ func _resolve_room() -> void:
 	var nid: String = GameState.current_node_id
 	# The roaming mini-boss (P2-05) is waiting here, cleared room or not.
 	if GameState.roaming_here():
-		_narrate(str(GameState.mission_region_data.get("generator", {}).get("roaming", {}).get("encounter_text", tr("Algo les cierra el paso."))))
+		_narrate(GameState.roaming_text())
 		GameState.build_roaming_context(nid)
 		_start_combat_from_context(nid)
 		return

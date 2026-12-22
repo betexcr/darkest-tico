@@ -1,5 +1,5 @@
 {
-  "_doc": "Mission types and lengths (P9-10, doc 01 §5, doc 13 §3.9). Rules: scripts/domain/missions.gd (pure) and scripts/state/mission_state.gd (the running mission); screens: scripts/hacienda/mission_board.gd, scripts/expedition/mission_flow.gd, scripts/expedition/mission_tracker.gd. offers: how many a week (never for a `final` region; the boss hunt `jefe` is always on offer apart from these). lengths: rooms [min, max], camps, firewood, elites, min_combat, extra_links and min_far (least distance to the farthest dead end) replace the region generator's; xp_mult on the difficulty's XP, reward_mult on the region's objective_reward_colones, reliquias added to the difficulty's, provisions_mult on the region's kits, item_pct = chance that the pay includes a piece of equipment (picked and shown when the offer is made), weight and min_week for the weekly draw. types: name, text (the hub card), objective (with the number that has to be done), tracker (short line on the expedition screen), done_text, goal {length: N} or goal_pct {length: % of the rooms}, provisions (extra items per goal step), reward_mult, spots (rooms the map keeps for the mission: kind, count {length: N} or 'goal', min_share = least distance from the entrance as a share of the farthest room, far = the first one is the farthest dead end, shown = on the map from the start), rooms {kind: {name, text, options}}; light_tax {length: Luz that each step still to do takes on every move}, carry_slots (alforja spaces each step done takes until they go home), chase (something catches up in cleared rooms: per_carried % each, max {length: times}, count [min, max] enemies, text). Room options (also for class quests and the descent): id, label, text, optional item + qty and light (what it costs), effect {survey: N steps seen from here | ...}, outcome (curio vocabulary, GameState.apply_event_outcome), risk {pct, text, outcome, effect, pay_pct, fight} (what may go wrong instead of the option's own result: text and effect replace it when given, the rest is added), fight {pool: enemy_pool | elite_pool, count, extra, surprise} (won first, then the option counts), advance (a step of the objective), pay_pct (changes the objective's pay), tally (the line on the victory screen). Every room needs one option without item or Luz cost, so no mission can get stuck. regions: names per region. Player texts in Tico Spanish, doc 08 tone.",
+  "_doc": "Mission types and lengths (P9-10, doc 01 §5, doc 13 §3.9). Rules: scripts/domain/missions.gd (pure) and scripts/state/mission_state.gd (the running mission); screens: scripts/hacienda/mission_board.gd, scripts/expedition/mission_flow.gd, scripts/expedition/mission_tracker.gd. offers: how many a week (never for a `final` region; the boss hunt `jefe` is always on offer apart from these). lengths: rooms [min, max], camps, firewood, elites, min_combat, extra_links and min_far (least distance to the farthest dead end) replace the region generator's; xp_mult on the difficulty's XP, reward_mult on the region's objective_reward_colones, reliquias added to the difficulty's, provisions_mult on the region's kits, item_pct = chance that the pay includes a piece of equipment (picked and shown when the offer is made), weight and min_week for the weekly draw. types: name, text (the hub card), objective (with the number that has to be done), tracker (short line on the expedition screen), done_text, goal {length: N} or goal_pct {length: % of the rooms}, provisions (extra items per goal step), reward_mult, spots (rooms the map keeps for the mission: kind, count {length: N} or 'goal', min_share = least distance from the entrance as a share of the farthest room, far = the first one is the farthest dead end, shown = on the map from the start), rooms {kind: {name, text, options}}; light_tax {length: Luz that each step still to do takes on every move}, carry_slots (alforja spaces each step done takes until they go home), chase (something catches up in cleared rooms: per_carried % each, max {length: times}, count [min, max] enemies, text). flavor names the region's rows this type picks from (regions.<id>.presa: enemy_id, name, text); prey {clues {length: needed to track it}, escort {length: N}, hp_pct, move_every (party moves), flee_after (rounds), hurt_max_pct (the wounds it keeps when it runs)}. Room options (also for class quests and the descent): id, label, text, optional item + qty and light (what it costs), effect {survey: N steps seen from here | clue: N | lure: the prey comes near | call: it attacks now}, outcome (curio vocabulary, GameState.apply_event_outcome), risk {pct, text, outcome, effect, pay_pct, fight} (what may go wrong instead of the option's own result: text and effect replace it when given, the rest is added), fight {pool: enemy_pool | elite_pool, count, extra, surprise} (won first, then the option counts), advance (a step of the objective), pay_pct (changes the objective's pay), tally (the line on the victory screen). Every room needs one option without item or Luz cost, so no mission can get stuck. regions: names per region. Player texts in Tico Spanish, doc 08 tone.",
   "offers": {
     "per_week": 3
   },
@@ -314,6 +314,93 @@
           ]
         }
       }
+    },
+    {
+      "id": "caza",
+      "name": "Espanto suelto",
+      "text": "Uno de los grandes se salió de donde lo tenían y anda cobrando por la libre. No se queda quieto: hay que leerle el rastro.",
+      "objective": "Encontrar y vencer %s. Anda de cuarto en cuarto; los rastros dicen por dónde. Si la pelea se alarga, se escapa.",
+      "tracker": "Encontrar y vencer %s",
+      "done_text": "Ya no anda suelto. En la hacienda van a dormir con las dos puertas abiertas. Bueno, con una.",
+      "goal": {
+        "corta": 1,
+        "media": 1,
+        "larga": 1
+      },
+      "reward_mult": 1.1,
+      "flavor": "presa",
+      "provisions": {
+        "gallo_pinto": 3
+      },
+      "prey": {
+        "clues": {
+          "corta": 2,
+          "media": 2,
+          "larga": 3
+        },
+        "escort": {
+          "corta": 0,
+          "media": 1,
+          "larga": 1
+        },
+        "hp_pct": 120,
+        "move_every": 3,
+        "flee_after": 5,
+        "hurt_max_pct": 70
+      },
+      "spots": [
+        {
+          "kind": "rastro",
+          "count": {
+            "corta": 2,
+            "media": 3,
+            "larga": 4
+          },
+          "min_share": 0.25
+        }
+      ],
+      "rooms": {
+        "rastro": {
+          "name": "Rastro fresco",
+          "text": "Huellas hondas, un poste partido y ese silencio que queda cuando algo grande acaba de pasar. Pasó hace poco, y puede volver.",
+          "options": [
+            {
+              "id": "seguir",
+              "label": "Leer el rastro con la candela",
+              "light": 12,
+              "effect": {
+                "clue": 1
+              },
+              "text": "De rodillas, con la candela a ras de suelo. El que sabe leer lee, y el que no sostiene la luz.",
+              "tally": "Rastros leídos: %d"
+            },
+            {
+              "id": "cebo",
+              "label": "Dejarle un cebo",
+              "item": "gallo_pinto",
+              "qty": 2,
+              "effect": {
+                "clue": 1,
+                "lure": true
+              },
+              "text": "Dos gallos pintos abiertos en media sala y todos escondidos. Se acerca, olfatea, y le ven el camino de vuelta.",
+              "tally": "Cebos puestos: %d"
+            },
+            {
+              "id": "gritar",
+              "label": "Llamarlo a gritos",
+              "outcome": {
+                "stress_party": 6
+              },
+              "effect": {
+                "call": true
+              },
+              "text": "Le gritan de todo, incluido lo de la mamá. Tarda un segundo en contestar, y contesta desde muy cerca.",
+              "tally": "Veces que lo llamaron a gritos: %d"
+            }
+          ]
+        }
+      }
     }
   ],
   "regions": {
@@ -336,8 +423,26 @@
           "Santa Bárbara bajo la escalera",
           "San Cayetano empeñado",
           "San Judas en la alacena"
+        ],
+        "rastro": [
+          "Puerta arrancada",
+          "Barriles reventados",
+          "Huella en la harina",
+          "Arañazos en la viga"
         ]
-      }
+      },
+      "presa": [
+        {
+          "enemy_id": "sombra_cuadrilla",
+          "name": "La Sombra Cobradora",
+          "text": "Los peones que murieron debiendo se juntaron en una sola sombra y ahora cobran ellos. No aceptan abonos."
+        },
+        {
+          "enemy_id": "mandador_en_pena",
+          "name": "Mandador Filadelfo",
+          "text": "Setenta años muerto y sigue pasando lista. Ya encerró a dos muchachos por llegar tarde a un turno de 1911."
+        }
+      ]
     },
     "bosque": {
       "labels": {
@@ -358,8 +463,26 @@
           "Santa Bárbara en el tronco hueco",
           "San Cayetano entre helechos",
           "San Judas a media quebrada"
+        ],
+        "rastro": [
+          "Huella en el barro",
+          "Monte quebrado",
+          "Nido aplastado",
+          "Corteza arrancada"
         ]
-      }
+      },
+      "presa": [
+        {
+          "enemy_id": "danta_embrujada",
+          "name": "La Danta Coronada",
+          "text": "Alguien le puso una corona de bejuco y una rabia que no era de ella. Ya botó tres ranchos y va por el cuarto."
+        },
+        {
+          "enemy_id": "viejo_del_monte",
+          "name": "Tata Barbas",
+          "text": "Cuida el monte desde antes de que hubiera a quién cobrarle. Este mes decidió que la gente es la plaga."
+        }
+      ]
     },
     "canaverales": {
       "labels": {
@@ -380,8 +503,26 @@
           "Santa Bárbara en la carreta",
           "San Cayetano en la romana",
           "San Judas al pie del ingenio"
+        ],
+        "rastro": [
+          "Caña acostada",
+          "Huella en la ceniza",
+          "Cerca volada",
+          "Surco que no es de arado"
         ]
-      }
+      },
+      "presa": [
+        {
+          "enemy_id": "buey_de_ceniza",
+          "name": "El Buey Lucero",
+          "text": "Lo quemaron con el cañal y volvió a terminar la zafra. Va arando lo que encuentre, cercas y casas incluidas."
+        },
+        {
+          "enemy_id": "tulevieja",
+          "name": "La Tulevieja del Desagüe",
+          "text": "Anda buscando lo suyo por las acequias y no distingue. En el ingenio ya nadie saca agua de noche."
+        }
+      ]
     },
     "pueblo_fantasma": {
       "labels": {
@@ -402,8 +543,26 @@
           "Santa Bárbara en el campanario",
           "San Cayetano en la ventanilla",
           "San Judas en la escuela"
+        ],
+        "rastro": [
+          "Portón descolgado",
+          "Huella en el adoquín",
+          "Ventana reventada",
+          "Banca partida"
         ]
-      }
+      },
+      "presa": [
+        {
+          "enemy_id": "padre_sin_cabeza",
+          "name": "El Padre de la Misa Chueca",
+          "text": "Da misa a medianoche, sin cabeza y sin permiso. El que entra a oírla no sale a contar de qué se trató."
+        },
+        {
+          "enemy_id": "santo_poseido",
+          "name": "San Nadie",
+          "text": "No está en ningún santoral. Se bajó solo del altar y va de casa en casa preguntando quién le reza."
+        }
+      ]
     },
     "ruinas_volcanicas": {
       "labels": {
@@ -424,8 +583,26 @@
           "Santa Bárbara bajo la ceniza",
           "San Cayetano junto a la fumarola",
           "San Judas en la lava seca"
+        ],
+        "rastro": [
+          "Piedra partida",
+          "Huella derretida",
+          "Ceniza revuelta",
+          "Pared chamuscada"
         ]
-      }
+      },
+      "presa": [
+        {
+          "enemy_id": "toro_de_magma",
+          "name": "El Toro Candelillo",
+          "text": "Se le escapó a una corrida y se metió al volcán a refrescarse. No funcionó."
+        },
+        {
+          "enemy_id": "coloso_de_basalto",
+          "name": "El Coloso Mal Dormido",
+          "text": "Llevaba tres mil años dormido hasta que alguien midió el terreno a martillazos. Quiere hablar con el topógrafo."
+        }
+      ]
     }
   }
 }

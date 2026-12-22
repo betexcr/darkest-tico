@@ -1352,7 +1352,7 @@ def main() -> int:
 
 
 # --- P9-10: data/missions.json (scripts/domain/missions.gd, scripts/state/mission_state.gd) ---
-MISSION_EFFECTS = {"survey"}
+MISSION_EFFECTS = {"survey", "clue", "lure", "call"}
 MISSION_OPTION_KEYS = {"id", "label", "text", "item", "qty", "light", "effect", "outcome", "risk", "fight", "advance",
                        "pay_pct", "tally", "stay"}
 MISSION_RISK_KEYS = {"pct", "text", "outcome", "effect", "pay_pct", "advance", "fight"}
@@ -1434,6 +1434,26 @@ def check_missions(errors: list, items: dict, enemies: set, check_outcome) -> No
             per_length(f"{where} light_tax", t["light_tax"])
         if "carry_slots" in t and not (whole(t["carry_slots"], 1) and t["carry_slots"] * max(t["goal"].values()) <= 12):
             errors.append(f"{where}: carry_slots must be >= 1 and leave half of the alforja free")
+        fk = t.get("flavor")
+        if fk:
+            for rid in regular:
+                rows = flavor.get(rid, {}).get(fk, [])
+                if not rows or not all(r.get("name") and r.get("text") for r in rows):
+                    errors.append(f"{where}: region '{rid}' needs '{fk}' rows with name and text")
+                if fk == "presa" and not all(r.get("enemy_id") in enemies for r in rows):
+                    errors.append(f"{where}: region '{rid}' hunts an unknown enemy")
+        if any("%s" in t.get(k, "") for k in ("objective", "tracker")) and not fk:
+            errors.append(f"{where}: %s in a text needs a flavor")
+        pr = t.get("prey")
+        if pr is not None:
+            per_length(f"{where} prey clues", pr.get("clues"))
+            per_length(f"{where} prey escort", pr.get("escort"), 0)
+            for k in ("hp_pct", "move_every", "flee_after", "hurt_max_pct"):
+                if not whole(pr.get(k), 1):
+                    errors.append(f"{where}: prey {k} must be a whole number >= 1")
+            trails = next((s["count"] for s in t.get("spots", []) if s.get("kind") == "rastro"), {})
+            if any(trails.get(l, 0) < pr["clues"].get(l, 0) for l in lengths):
+                errors.append(f"{where}: needs at least as many rastro rooms as clues")
         ch = t.get("chase")
         if ch is not None:
             per_length(f"{where} chase max", ch.get("max"))

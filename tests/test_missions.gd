@@ -131,6 +131,7 @@ func _run() -> void:
 	_pay()
 	_altars()
 	_saints()
+	_hunt()
 	_abandon()
 	_saved()
 	_boss_hunt()
@@ -295,6 +296,50 @@ func _saints() -> void:
 	_check(gs.inventory_slots() == free, "handing them over gives the spaces back")
 	gs.end_mission_abandon()
 	_check(gs.inventory_slots() == free, "…and so does giving up")
+
+
+func _hunt() -> void:
+	print("Espanto suelto (P9-10c)")
+	_fresh()
+	seed(23)
+	_start("caza", "media", "bosque", 1)
+	var prey: Dictionary = gs.mission["prey"]
+	_check(gs.roaming_node() != "" and gs.roaming_seen_node() == "" and gs.roaming_enemy_name() == "Tata Barbas", "it is somewhere, by name, and nobody knows where")
+	gs.build_roaming_context(gs.roaming_node())
+	var e: Dictionary = gs.combat_context["enemy"]
+	_check(e["name"] == "Tata Barbas" and gs.combat_context["enemies"].size() == 2 and int(e["flee_after"]) > 0 and gs.combat_context["surprise"] == "party", "found with no trail read: it strikes first, with company")
+	e["fled"] = true
+	e["dead"] = true
+	e["hp"] = int(e["hp_max"]) / 2
+	var from: String = gs.roaming_node()
+	gs.current_node_id = from
+	gs.finish_roaming(false)
+	_check(int(gs.mission["have"]) == 0 and gs.roaming_node() != from and gs.roaming_seen_node() != "" and int(prey["hurt"]) in [50, 51, 49], "it runs far, on the map now, and keeps its wounds (%d%%)" % int(prey["hurt"]))
+	gs.build_roaming_context(gs.roaming_node())
+	e = gs.combat_context["enemy"]
+	_check(int(e["hp"]) < int(e["hp_max"]) * 0.6 and gs.combat_context["surprise"] == "", "…so the next fight starts with them, and nobody is surprised")
+	gs.fragmentos = 0
+	gs.finish_roaming(true)
+	_check(gs.mission_update() and gs.fragmentos == 0, "killed: the mission is done, with no Fragmentos")
+	gs.end_mission_abandon()
+	_heal()
+	_start("caza", "media", "bosque")
+	prey = gs.mission["prey"]
+	var trails: Array = gs.mission_rooms("rastro")
+	gs.current_node_id = trails[0]
+	var res: Dictionary = gs.mission_choose("seguir")
+	_check(int(prey["clues"]) == 1 and res["lines"].size() == 2 and str(prey["hint"]) != "", "a trail says which way and how far (%s)" % prey["hint"])
+	gs.current_node_id = trails[1]
+	gs.add_item("gallo_pinto", 2)
+	gs.mission_choose("cebo")
+	_check(bool(prey["tracked"]) and gs.scouted_node_ids.has(gs.roaming_seen_node()) and gs.item_count("gallo_pinto") == 0, "two are enough: it is on the map; the bait is spent")
+	gs.build_roaming_context(gs.roaming_node())
+	_check(gs.combat_context["surprise"] == "enemies", "…and the party strikes first")
+	gs.current_node_id = trails[2]
+	prey["alert"] = false
+	res = gs.mission_choose("gritar")
+	_check(bool(res["fight"]) and gs.roaming_here() and gs.combat_context["surprise"] == "party", "shouting brings it now, on its terms")
+	gs.end_mission_abandon()
 
 
 func _abandon() -> void:

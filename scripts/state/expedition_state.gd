@@ -790,6 +790,16 @@ func _place_roaming() -> void:
 	mission_roaming = {"node": str(rooms[randi() % rooms.size()]), "moves": 0}
 
 
+## What the party sees when it walks into it.
+func roaming_text() -> String:
+	return str(_roaming_cfg().get("encounter_text", tr("Algo les cierra el paso.")))
+
+
+## The room the map marks as the mini-boss's ("" = nobody knows where it is).
+func roaming_seen_node() -> String:
+	return roaming_node()
+
+
 func roaming_node() -> String:
 	return str(mission_roaming.get("node", ""))
 

@@ -101,7 +101,7 @@ func mission_info(offer: Dictionary, path: String = "") -> Dictionary:
 	var type: Dictionary = MissionsScript.type_of(str(offer.get("type", MissionsScript.BOSS)))
 	var length: Dictionary = MissionsScript.length_of(str(offer.get("length", "")))
 	var out: Dictionary = {"type": str(type.get("id", "")), "name": str(type.get("name", "")), "text": str(type.get("text", "")),
-		"region": str(r.get("name", "")), "path": where, "level": int(diff.get("level", 1)), "reward_item": str(offer.get("reward_item", "")),
+		"region": str(r.get("name", "")), "path": where, "subject": _mission_subject(offer), "level": int(diff.get("level", 1)), "reward_item": str(offer.get("reward_item", "")),
 		"picture": str(r.get("background", "res://assets/ui_bg/expedition_bg.png")), "clears": offer.is_empty()}
 	var gen: Dictionary = r.get("generator", {})
 	if offer.is_empty():
@@ -115,6 +115,7 @@ func mission_info(offer: Dictionary, path: String = "") -> Dictionary:
 			"boss": boss, "act": str(act.get("title", ""))})
 		out["picture"] = "res://assets/enemies/%s.png" % str(gen.get("boss_enemy_id", ""))
 		return out
+	out["text"] = str(mission_flavor(offer, str(type.get("flavor", ""))).get("text", out["text"]))
 	out.merge({"objective": mission_objective_text(offer), "length": str(length.get("name", "")), "rooms": length.get("rooms", [0, 0]),
 		"colones": int(round(MissionsScript.pay(type, length, int(r.get("objective_reward_colones", 0))) * float(diff.get("reward", 1.0)))),
 		"xp": MissionsScript.xp(length, int(diff.get("xp", 1))), "reliquias": int(diff.get("reliquias", 0)) + int(length.get("reliquias", 0)),
@@ -127,7 +128,12 @@ func mission_objective_text(offer: Dictionary) -> String:
 	var type: Dictionary = MissionsScript.type_of(str(offer.get("type", "")))
 	var span: Array = MissionsScript.goal_range(type, str(offer.get("length", "")))
 	var n: String = str(span[0]) if int(span[0]) == int(span[1]) else tr("%d a %d") % [int(span[0]), int(span[1])]
-	return str(type.get("objective", "")).replace("%d", n)
+	return str(type.get("objective", "")).replace("%d", n).replace("%s", I18n.to_name(_mission_subject(offer)))
+
+
+## Who the mission is about: the hunted one, the neighbour ("" for the types about nobody).
+func _mission_subject(offer: Dictionary) -> String:
+	return str(mission_flavor(offer, str(MissionsScript.type_of(str(offer.get("type", ""))).get("flavor", ""))).get("name", ""))
 
 
 ## The provision kit of the picked mission (hub, before leaving): scaled by its length.
@@ -173,6 +179,8 @@ func _mission_region(r: Dictionary) -> Dictionary:
 	mission = {"id": str(o.get("id", "")), "type": str(o.get("type", MissionsScript.BOSS)), "length": str(o.get("length", "")),
 		"region": str(r.get("region_id", "")), "pick": int(o.get("pick", 0)), "reward_item": str(o.get("reward_item", "")),
 		"reliquias": 0, "need": 1, "have": 0, "done": false, "failed": false, "stay": false, "pay_pct": 0, "tally": {}, "seen": [], "carried": 0, "chased": 0, "chase_moves": 0}
+	if _mission_type().has("prey"):
+		_prepare_prey(r.get("generator", {}))
 	if o.is_empty():
 		return r
 	var type: Dictionary = _mission_type()
@@ -258,6 +266,9 @@ func mission_goal_rooms() -> Array:
 		return [objective_node_id]
 	if mission_counts_rooms():
 		return mission_nodes_index.keys().filter(func(id): return not is_room_explored(str(id)))
+	if mission.has("prey"):
+		var trails: Array = mission_rooms("rastro").filter(func(id): return not is_node_cleared(str(id)))
+		return [roaming_node()] if bool(mission["prey"]["tracked"]) or trails.is_empty() else trails
 	return mission_rooms().filter(func(id): return not is_node_cleared(str(id)))
 
 
@@ -279,7 +290,9 @@ func mission_tracker() -> Dictionary:
 		if boss == "":
 			boss = str(_enemies_by_id.get(str(mission_region_data.get("generator", {}).get("boss_enemy_id", "")), {}).get("name", ""))
 		out["line"] = str(type.get("tracker", "")).replace("%s", boss)
-	elif not bool(mission["done"]):
+		return out
+	out["line"] = str(out["line"]).replace("%s", I18n.to_name(_mission_subject(mission)))
+	if not bool(mission["done"]):
 		out["notes"] = _mission_notes()
 	return out
 
@@ -292,7 +305,158 @@ func _mission_notes() -> Array:
 		out.append(ResultTone.bad(tr("Los altares en pie gastan %d de Luz más por paso.") % tax))
 	if mission_carry_slots() > 0:
 		out.append(tr("Los santos ocupan %d espacios de la alforja.") % mission_carry_slots())
+	if mission.has("prey"):
+		var prey: Dictionary = mission["prey"]
+		if bool(prey["tracked"]):
+			out.append(ResultTone.good(tr("Está marcado en el mapa.")))
+		else:
+			out.append(tr("Rastros: %d de %d") % [int(prey["clues"]), int(prey["need"])])
+			if str(prey["hint"]) != "":
+				out.append(str(prey["hint"]))
+		if int(prey["hurt"]) > 0:
+			out.append(ResultTone.good(tr("Va herido: le falta el %d%% de los PV.") % int(prey["hurt"])))
 	return out
+
+
+# --- P9-10c: a named elite on the loose ("prey"), on the roaming mini-boss's rules -------
+
+func _prepare_prey(gen: Dictionary) -> void:
+	var p: Dictionary = _mission_type()["prey"]
+	var pool: Array = gen.get("enemy_pool", ["espanto"])
+	var escort: Array = []
+	for _k in int(p["escort"].get(str(mission["length"]), 0)):
+		escort.append(str(pool[randi() % pool.size()]))
+	mission["prey"] = {"enemy_id": str(mission_flavor(mission, "presa").get("enemy_id", "")), "escort": escort, "clues": 0,
+		"need": int(p["clues"].get(str(mission["length"]), 1)), "hint": "", "tracked": false, "alert": false, "lured": false, "called": false, "hurt": 0}
+
+
+## In a hunt, the prey takes the place of the region's own roaming mini-boss.
+func _roaming_cfg() -> Dictionary:
+	if not mission.has("prey"):
+		return super._roaming_cfg()
+	var prey: Dictionary = mission["prey"]
+	return {"enemy_id": prey["enemy_id"], "escort": prey["escort"], "move_every": _mission_type()["prey"]["move_every"],
+		"encounter_text": tr("Ahí está: %s. Y ya los vio.") % _mission_subject(mission) if bool(prey["alert"]) else tr("Ahí está: %s.") % _mission_subject(mission)}
+
+
+func roaming_enemy_name() -> String:
+	return _mission_subject(mission) if mission.has("prey") else super.roaming_enemy_name()
+
+
+## On a small map the usual rooms may all be taken: then any room that is not the entrance.
+func _roaming_rooms() -> Array:
+	var ok: Array = super._roaming_rooms()
+	if ok.is_empty() and mission.has("prey"):
+		return mission_nodes_index.keys().filter(func(id): return str(id) != str(mission_region_data.get("start_node", "")))
+	return ok
+
+
+func _place_roaming() -> void:
+	if not mission.has("prey"):
+		super._place_roaming()
+		return
+	mission_roaming = {"node": _far_prey_room(), "moves": 0}
+
+
+## The prey's room farthest from the party.
+func _far_prey_room() -> String:
+	var dist: Dictionary = MissionsScript.distances(room_links(), current_node_id)
+	var rooms: Array = _roaming_rooms().filter(func(id): return str(id) != current_node_id)
+	rooms.sort_custom(func(a, b): return int(dist.get(str(a), 0)) > int(dist.get(str(b), 0)))
+	return str(rooms[0]) if not rooms.is_empty() else roaming_node()
+
+
+func roaming_seen_node() -> String:
+	return roaming_node() if not mission.has("prey") or bool(mission["prey"]["tracked"]) else ""
+
+
+func roaming_tick() -> void:
+	super.roaming_tick()
+	_show_prey()
+
+
+## A tracked prey's room is on the map, wherever it goes.
+func _show_prey() -> void:
+	if mission.has("prey") and bool(mission["prey"]["tracked"]) and roaming_node() != "" and not scouted_node_ids.has(roaming_node()):
+		scouted_node_ids.append(roaming_node())
+
+
+## Tracked or baited, the party strikes first; with no trail at all, or after shouting for it, it does.
+func build_roaming_context(node_id: String) -> void:
+	super.build_roaming_context(node_id)
+	if not mission.has("prey"):
+		return
+	var prey: Dictionary = mission["prey"]
+	var p: Dictionary = _mission_type()["prey"]
+	var e: Dictionary = combat_context["enemy"]
+	e["prey"] = true
+	e["name"] = _mission_subject(mission)
+	e["hp_max"] = int(ceil(int(e["hp_max"]) * int(p["hp_pct"]) / 100.0))
+	e["hp"] = maxi(int(ceil(int(e["hp_max"]) * (100 - int(prey["hurt"])) / 100.0)), 1)
+	e["flee_after"] = int(p["flee_after"])
+	if bool(prey["called"]):
+		combat_context["surprise"] = "party"
+	elif not bool(prey["alert"]):
+		combat_context["surprise"] = "enemies" if bool(prey["tracked"]) or bool(prey["lured"]) else ("party" if int(prey["clues"]) == 0 else "")
+	prey["called"] = false
+	prey["lured"] = false
+	prey["alert"] = true
+	prey["tracked"] = true
+
+
+## Dead: the mission is done. If it ran, it goes far away, keeps its wounds and leaves a trail of them.
+func finish_roaming(killed: bool) -> PackedStringArray:
+	if not mission.has("prey"):
+		return super.finish_roaming(killed)
+	var out := PackedStringArray()
+	var prey: Dictionary = mission["prey"]
+	var left: Array = combat_context.get("enemies", []).filter(func(e): return bool(e.get("prey", false)) and bool(e.get("fled", false)))
+	if not left.is_empty():
+		var e: Dictionary = left[0]
+		prey["hurt"] = clampi(100 - int(ceil(100.0 * int(e["hp"]) / maxi(int(e["hp_max"]), 1))), int(prey["hurt"]), maxi(int(_mission_type()["prey"]["hurt_max_pct"]), int(prey["hurt"])))
+		mission_roaming["node"] = _far_prey_room()
+		_show_prey()
+		out.append(ResultTone.bad(tr("%s se escapó, pero va dejando rastro: quedó marcado en el mapa.") % _mission_subject(mission)))
+		return out
+	mission_roaming = {}
+	mission["have"] = int(mission["need"])
+	ledger_add("elites")
+	out.append(ResultTone.good(tr("¡Cayó %s!") % _mission_subject(mission)))
+	var rel_line: String = roll_elite_reliquia()
+	if rel_line != "":
+		out.append(rel_line)
+	var pay: Array = mission_region_data.get("generator", {}).get("elite_reward_colones", [0, 0])
+	out.append_array(apply_event_outcome({"colones": pay}))
+	return out
+
+
+## One trail read: how far and which way it is, or, with enough of them, its room on the map.
+func _add_clues(n: int) -> String:
+	var prey: Dictionary = mission["prey"]
+	prey["clues"] = int(prey["clues"]) + n
+	if int(prey["clues"]) >= int(prey["need"]):
+		prey["tracked"] = true
+		_show_prey()
+		return tr("Ya le tienen el paso medido: quedó marcado en el mapa.")
+	var steps: int = int(MissionsScript.distances(room_links(), current_node_id).get(roaming_node(), 0))
+	prey["hint"] = tr_n("Anda hacia el %s, a %d cuarto de aquí.", "Anda hacia el %s, a %d cuartos de aquí.", steps) % [_compass(node_pos(roaming_node()) - node_pos(current_node_id)), steps]
+	return str(prey["hint"])
+
+
+func _compass(d: Vector2i) -> String:
+	if absi(d.x) > absi(d.y):
+		return tr("este") if d.x > 0 else tr("oeste")
+	return tr("sur") if d.y > 0 else tr("norte")
+
+
+## The bait brings it to the room nearest the party that it can stand in.
+func _lure_prey() -> void:
+	var dist: Dictionary = MissionsScript.distances(room_links(), current_node_id)
+	var rooms: Array = _roaming_rooms().filter(func(id): return str(id) != current_node_id)
+	rooms.sort_custom(func(a, b): return int(dist.get(str(a), 0)) < int(dist.get(str(b), 0)))
+	if not rooms.is_empty():
+		mission_roaming["node"] = str(rooms[0])
+	mission["prey"]["lured"] = true
 
 
 # --- P9-10b: altars that eat the Luz, saints that fill the alforja ----------------------
@@ -466,12 +630,21 @@ func _resolve_option(o: Dictionary) -> Dictionary:
 	if wrong and risk.get("fight", null) is Dictionary:
 		_build_mission_fight(risk["fight"], "")
 		out["fight"] = true
+	elif src.get("effect", {}).has("call"):
+		mission["prey"]["called"] = true
+		mission_roaming["node"] = current_node_id
+		build_roaming_context(current_node_id)
+		out["fight"] = true
 	return out
 
 
 ## The option's special effect (data `effect`); returns result lines.
 func _option_effect(fx: Dictionary) -> PackedStringArray:
 	var lines := PackedStringArray()
+	if fx.has("lure"):
+		_lure_prey()
+	if fx.has("clue"):
+		lines.append(ResultTone.good(_add_clues(int(fx["clue"]))))
 	if fx.has("survey"):
 		var before: int = mission_nodes_index.keys().filter(func(id): return is_room_explored(str(id))).size()
 		for id in MissionsScript.within(room_links(), current_node_id, int(fx["survey"])):

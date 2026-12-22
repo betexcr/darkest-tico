@@ -137,7 +137,7 @@ func _draw() -> void:
 		elif neighbors.has(id):
 			draw_rect(r.grow(3.0), COLOR_REACHABLE, false, 2.0)
 		# Roaming mini-boss (P2-05): a red mark on its room once the room is revealed.
-		if id == GameState.roaming_node() and id != GameState.current_node_id:
+		if id == GameState.roaming_seen_node() and id != GameState.current_node_id:
 			draw_circle(r.position + Vector2(ROOM - 9, 9), 7.0, COLOR_BOSS)
 			draw_arc(r.position + Vector2(ROOM - 9, 9), 7.0, 0.0, TAU, 16, Color.BLACK, 1.5)
 	_draw_legend()
@@ -252,7 +252,7 @@ func _get_tooltip(at_position: Vector2) -> String:
 			var tag: String = tr(" (despejado)") if GameState.is_node_cleared(id) else ""
 			if tag == "" and GameState.mission_counts_rooms() and GameState.is_room_explored(id):
 				tag = tr(" (ya está en el mapa)")
-			if id == GameState.roaming_node():
+			if id == GameState.roaming_seen_node():
 				tag += tr("\n¡Rastro del %s! Anda rondando: se mueve de sala en sala.") % GameState.roaming_enemy_name()
 			return "%s%s" % [nd.get("label", id), tag]
 	return ""

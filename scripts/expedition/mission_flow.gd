@@ -32,6 +32,11 @@ func refresh() -> void:
 
 ## A room of the mission: its text and one button per choice, plus leaving it for later.
 func open_room() -> void:
+	if bool(GameState.mission.get("done", false)) or bool(GameState.mission.get("failed", false)):
+		screen._narrate(screen.tr("Lo del encargo ya no hace falta aquí."))
+		GameState.mark_node_cleared(GameState.current_node_id)
+		screen._refresh_all()
+		return
 	Sfx.play("curio")
 	HintCardScript.fire(screen, "mission_room")
 	var room: Dictionary = GameState.mission_room()
