@@ -27,13 +27,6 @@
   },
   "hints": [
     {
-      "id": "cementerio",
-      "trigger": "building_cementerio",
-      "title": "El Cementerio",
-      "text": "Aquí queda una lápida por cada uno que no vuelva. Una vez por semana, dejarle flores a alguien no cuesta nada y le quita {cemetery.flowers_stress} de estrés a cada héroe de la hacienda.",
-      "glossary": "cementerio"
-    },
-    {
       "id": "pueblo",
       "trigger": "town",
       "title": "La hacienda del abuelo",
@@ -186,6 +179,13 @@
       "title": "La Feria Nocturna",
       "text": "Unos pocos accesorios por semana, uno de cada uno. A veces aparece un amuleto maldito: bono fuerte, defecto de verdad. Lo que no compre esta semana tal vez no vuelva.",
       "glossary": "malditos"
+    },
+    {
+      "id": "cementerio",
+      "trigger": "building_cementerio",
+      "title": "El Cementerio",
+      "text": "Aquí queda una lápida por cada uno que no vuelva. Una vez por semana, dejarle flores a alguien no cuesta nada y le quita {cemetery.flowers_stress} de estrés a cada héroe de la hacienda.",
+      "glossary": "cementerio"
     }
   ]
 }

@@ -117,7 +117,7 @@
       "art": "res://assets/town/cementerio.png",
       "art_fallback": "res://assets/town/fallback/cementerio.svg",
       "text": "Una lápida por cada uno que no volvió: quién fue, dónde cayó y qué lo mató. Una vez por semana se le dejan flores a alguien, y eso le hace bien a todos.",
-      "x": 778,
+      "x": 760,
       "bottom": 514,
       "height": 82
     }

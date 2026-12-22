@@ -3,6 +3,8 @@ extends SceneTree
 ## The Archivo Familiar's books and the Cementerio (P9-40/60/82/83) at text size 1.0 and 1.3, for review.
 ##   xvfb-run -a godot --path . --rendering-driver opengl3 -s tools/screens/archive_screenshot.gd -- <out_dir>
 
+const CAUSES := [{"kind": "enemy", "id": "capataz_de_ceniza", "skill": "rejazo_de_ceniza"}, {"kind": "status", "id": "sangrado"}, {"kind": "colapso", "by": "segua_boss"}]
+
 var _out: String = ""
 var _scale: float = 1.0
 
@@ -33,6 +35,7 @@ func seed_history(gs) -> void:
 			"items": {"candela_sebo": 1 + i % 3, "gallo_pinto": 2}}, true)
 		if i % 4 == 2:
 			gs.party[1]["dead"] = true
+			gs.party[1]["death"] = CAUSES[(i / 4) % CAUSES.size()]
 		gs.log_mission_end(["objective", "flee", "objective", "defeat"][i % 4])
 		gs.end_mission_abandon()
 		gs.end_of_expedition_week()
@@ -61,5 +64,9 @@ func _run() -> void:
 		dlg.find_child("ArchiveCard", true, false).focus_page()
 		await _snap("bitacora")
 		dlg.hide()
+		hub._buildings["cementerio"].grab_focus()
+		await _snap("cementerio_pueblo")
+		hub.open_building("cementerio")
+		await _snap("cementerio")
 		hub.queue_free()
 	quit(0)

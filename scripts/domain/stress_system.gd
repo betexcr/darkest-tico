@@ -5,6 +5,7 @@ extends RefCounted
 const CombatResolverScript := preload("res://scripts/domain/combat_resolver.gd")
 const StatusEffectsScript := preload("res://scripts/domain/status_effects.gd")
 const BalanceScript := preload("res://scripts/domain/balance.gd")
+const RecordsScript := preload("res://scripts/domain/records.gd")
 
 
 ## Town events shift the Virtud chance for one expedition (+0.15 Fiesta patronal, -0.15 Se viene

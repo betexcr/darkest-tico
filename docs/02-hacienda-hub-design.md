@@ -366,3 +366,16 @@ One dialog holds the hacienda's books, so the hub needs only one more button: *A
 - It keeps the last `limits.expedition_log` (100). The campaign totals are counted apart, so they include the rows already dropped.
 - Older saves start an empty Bitácora in the week they are loaded, and the page says so.
 - The ending screen shows the expeditions and the fights won among its totals.
+
+## 14) Cementerio de la Hacienda (P9-40)
+
+A building of the town (`cementerio` in `data/town.json`) with a gravestone per hero who died. It has no upgrades and no prices.
+
+- **Graves:** `GameState.records.fallen` keeps a short row per dead hero (name, class, sex, resolve, week, region, difficulty, cause) and is never trimmed. `GameState.graveyard` still keeps only the last 12 whole heroes, for Día de los Difuntos.
+- **Cause:** whatever is about to hurt a hero says so with one line, `RecordsScript.blame(kind, id, skill)` (enemy and skill, status, trap, curio, region hazard, a companion in ira ciega). A death copies it to `hero.death`; a Colapso is its own cause and remembers which enemy was at them.
+- **Epitaphs:** two lines from `data/epitaphs.json`, always the same for a hero: one for the class, one for the cause or the region. `{m|f}` is the word for a man or a woman. Tone: doc 08, dark and tender. The Chamán Bribri lines go in the cultural review with the class.
+- **Flowers:** once a week, on one grave, free: every hero in the hacienda loses `cemetery.flowers_stress` (4) stress. A week resting at home takes off 20, so it's a gesture, not a strategy.
+- **Who comes back:** the grave stays, marked empty. Dying again gives that hero one new grave.
+- **Older saves:** the heroes in the graveyard get a grave with what is known (no week, region or cause).
+- **Art:** `town_cementerio` in the art manifest. Until it's painted, `art_fallback` draws a stand-in on the empty slope between the Clínica and the Cantina; the town must be repainted (P4-19) once the picture exists.
+

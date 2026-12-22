@@ -575,7 +575,7 @@ func _save_check() -> void:
 	_gs.apply_save_data(saved)
 
 
-## A full Bitácora (P9-83): limits.expedition_log rows of a full party with some loot.
+## A full Bitácora (P9-83), limits.expedition_log rows of a full party with some loot, and 60 graves (P9-40).
 func _fill_records(items: Dictionary) -> void:
 	var records = load("res://scripts/domain/records.gd")
 	var ids: Array = items.get("items", []).map(func(it): return str(it["id"]))
@@ -586,6 +586,11 @@ func _fill_records(items: Dictionary) -> void:
 			loot[ids[(i * 5 + j * 11) % ids.size()]] = 1 + j
 		records.log_expedition(_gs.records, records.expedition_row({"week": i, "region": "ruinas_volcanicas", "difficulty": "veterano", "level": 3,
 			"result": "objective", "rooms": 14, "rooms_total": 18}, {"loot_colones": 1450, "fights": 7, "elites": 1, "bosses": 1, "reliquias": 4, "items": loot}, _gs.party))
+	for i in 60:
+		var h: Dictionary = _gs.party[i % 4].duplicate()
+		h["uid"] = 5000 + i
+		h["death"] = {"kind": "enemy", "id": "capataz_de_ceniza", "skill": "rejazo_de_ceniza"}
+		records.bury(_gs.records, h, i)
 
 
 # --- Imported pictures ------------------------------------------------------------------

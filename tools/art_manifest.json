@@ -4016,6 +4016,18 @@
       "negative_extra": "people, crowd, other buildings, background buildings, street, town, village, landscape, sky, moon"
     },
     {
+      "id": "town_cementerio",
+      "out": "assets/town/cementerio.png",
+      "size": [
+        512,
+        512
+      ],
+      "seed": 5210,
+      "subject": "small old village graveyard on a low hill at night, whitewashed stone tombs and simple crosses, low mossy stone wall, open iron gate, one hanging lantern on the gate, dry flowers, isolated on black background",
+      "cutout": true,
+      "negative_extra": "people, church, chapel, house, other buildings, background buildings, candles, street, town, village, landscape, sky, moon"
+    },
+    {
       "id": "town_cantina",
       "out": "assets/town/cantina.png",
       "size": [

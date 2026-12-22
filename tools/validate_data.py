@@ -35,6 +35,8 @@ from collections import Counter
 from collections import deque
 from pathlib import Path
 
+import validate_records  # tools/validate_records.py (P9)
+
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
 
@@ -1330,6 +1332,7 @@ def main() -> int:
     check_sfx(errors)
     check_region_list(errors)
     check_story(errors)
+    validate_records.check(errors)
     glossary_ids = check_glossary(errors)
     check_hints(errors, glossary_ids)
     check_modifiers(errors)
