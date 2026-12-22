@@ -154,6 +154,8 @@ With hero accuracy in the dark (owner 2026-11-12: Penumbra −3, Oscuro −6, Ne
 
 ### Bonds between heroes (2026-12-22, P9-11c)
 
+`--wear class=item+item` puts accessories on a class (P9-50), `--season id` turns a season on (P9-03) and `--reform` lines the party up again between the fights of a chain, as a player does on the map (P9-61: use it when enemies move heroes around).
+
 `--bonds compadres|pleito` bonds positions 1–2 and 3–4; `compadres2|pleito2` is the extreme, a ring where every hero has two. Smart policy, chains of 3 fights + elite + boss. Campeón (level 4, rank 4, gear) is 900 chains per cell, 300 on each of seeds 5, 6 and 7:
 
 | Bond effect | No bonds | Compadres | Pleitos | Ring of compadres | Ring of pleitos |

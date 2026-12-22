@@ -31,6 +31,7 @@ extends SceneTree
 ##                     dies is replaced by one of the same class for its hire cost
 ##   --telemetry PATH  write the game's telemetry (campaign_start, mission_end, week, stress_spike) and one
 ##                     campaign_end line per campaign (P6-51) to PATH; tools/telemetry_report.py
+##   --no-seasons      play without the seasons of data/modifiers.json (P9-03: before / after)
 ##   --quiet           print only one progress line per campaign (tools/soak_campaigns.gd)
 ##   --reserve C       colones the bot never spends below (default 2000; P6-52's bot: 1000)
 ##   --roster N        living heroes the bot keeps hired (default 8; P6-52's bot: 6)
@@ -88,6 +89,7 @@ const StoryScript := preload("res://scripts/domain/story.gd")
 const ResolveSystemScript := preload("res://scripts/domain/resolve_system.gd")
 const SkillLoadoutScript := preload("res://scripts/domain/skill_loadout.gd")
 const ExpeditionLoaderScript := preload("res://scripts/domain/expedition_loader.gd")
+const ModifiersScript := preload("res://scripts/domain/modifiers.gd")
 
 const MAX_STEPS := 60000
 ## P7-07: 2 000 (was 1 000, `--reserve`): with 1 000 one empty expedition after a big week of
@@ -266,6 +268,8 @@ func _parse_args() -> void:
 			"--quiet":
 				# P6-51: only the one-line progress per campaign (tools/soak_campaigns.gd).
 				_opts["quiet"] = true
+			"--no-seasons":
+				ModifiersScript.set_override([])  # P9-03: the same campaigns without the rotation
 			"--set":
 				_opts["set"].append(val)
 				k += 1

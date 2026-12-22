@@ -4,6 +4,7 @@
     "town": "the hub opens (hacienda_hub.gd _ready)",
     "week": "the hub opens after a week change (last_week_report)",
     "reliquias": "the hub opens with Reliquias in the purse",
+    "season": "the hub opens while a season is on (data/modifiers.json)",
     "building_terminal": "the Terminal de Buses opens (open_building)",
     "building_pulperia": "the Pulpería opens (open_building)",
     "building_casa_comunal": "the Casa Comunal opens (open_building)",
@@ -174,6 +175,13 @@
       "title": "Reliquias del Abuelo",
       "text": "Ya tiene Reliquias. Junto con los colones pagan las mejoras de los edificios: más camas, mejores rangos, tiendas más grandes. Cada edificio enseña las suyas abajo, en «Mejoras del edificio».",
       "glossary": "reliquias"
+    },
+    {
+      "id": "temporada",
+      "trigger": "season",
+      "title": "Llegó una temporada",
+      "text": "Por unas semanas algo cambia en todo el pueblo y en las expediciones. Arriba, junto al evento de la semana, está el nombre: pásele el mouse por encima para ver qué cambia y cuántas semanas quedan. Después vienen semanas normales, y luego otra temporada.",
+      "glossary": "temporadas"
     },
     {
       "id": "casa_comunal",

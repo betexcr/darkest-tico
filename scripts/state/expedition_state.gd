@@ -240,7 +240,7 @@ func apply_event_outcome(outcome: Dictionary) -> PackedStringArray:
 	var victim: Dictionary = living[randi() % living.size()] if not living.is_empty() else {}
 	if outcome.has("heal_party"):
 		for h in living:
-			h["hp"] = mini(int(h["hp"]) + int(outcome["heal_party"]), int(h["hp_max"]))
+			h["hp"] = mini(int(h["hp"]) + CurseRulesScript.healed(h, int(outcome["heal_party"])), int(h["hp_max"]))
 			if bool(h.get("al_borde", false)):
 				h["al_borde"] = false
 				h["convaleciente"] = true
@@ -889,10 +889,11 @@ func hunger_due() -> bool:
 	return moves_since_meal >= BalanceScript.int_of("hunger.every_moves")
 
 
-## A hunger stop: `fed` heroes eat one gallo pinto each (capped by what the party carries),
+## A hunger stop: `fed` gallo pinto are shared, one per hero (capped by what the party carries),
 ## the rest go hungry. Resets the count. Returns log lines.
 func travel_meal(fed: int) -> PackedStringArray:
 	var n: int = clampi(fed, 0, mini(item_count("gallo_pinto"), CampingSystemScript.travel_meal_cost(party)))
+	n = CampingSystemScript.travel_rations_eaten(party, n)
 	if n > 0:
 		remove_item("gallo_pinto", n)
 	moves_since_meal = 0

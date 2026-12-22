@@ -1,5 +1,5 @@
 {
-  "_doc": "Items. usable: explore | combat | both | curio (key only) | equip. Consumables: target ally | party | enemy | none; effects heal, stress, light, damage [min,max] (+element), hp_risk, cure. Equipment (usable equip, max_stack 1): slot weapon | armor | accessory; bonus {damage, accuracy, crit, dodge, speed, hp_max, prot (% less physical damage), stress_resist (% less stress)}; weapon element (its attacks deal that element); resist {element: multiplier, <1 resists, 0 immune}; immune [ailments]; scout true (accessory): the party sees full enemy data; cursed true (accessory, P3-05b): a strong bonus with a real drawback, only sold at the Feria Nocturna (balance.json feria.cursed_chance), never dropped or given. fragmentos N (P6-50, late gear): an infernal piece that also costs N Fragmentos Infernales; it is never in the ordinary stock, only on top of it once the Taller's Fragua Infernal / the Feria's Puesto de Medianoche is bought (data/upgrades.json late_gear: that many a week), and never dropped or given; selling it back pays half its colones. set '<id>' (accessory, P8-06): a piece of a trinket set in data/item_sets.json; wearing that set's `pieces` adds its bonus. Consumable effects may include applies {status, chance, turns, value} for enemy-target items. Heroes: 1 weapon, 1 armor, 2 accessories. uses_per_node: per hero per room outside combat.",
+  "_doc": "Items. usable: explore | combat | both | curio (key only) | equip. Consumables: target ally | party | enemy | none; effects heal, stress, light, damage [min,max] (+element), hp_risk, cure. Equipment (usable equip, max_stack 1): slot weapon | armor | accessory; bonus {damage, accuracy, crit, dodge, speed, hp_max, prot (% less physical damage), stress_resist (% less stress)}; weapon element (its attacks deal that element); resist {element: multiplier, <1 resists, 0 immune}; immune [ailments]; scout true (accessory): the party sees full enemy data; cursed true (accessory, P3-05b): a strong bonus with a real drawback, only sold at the Feria Nocturna (balance.json feria.cursed_chance), never dropped or given; its drawback may be a rule instead of a number (P9-51): curse {no_guard, no_support, no_retreat, pull_front: true; extra_rations N (gallo pinto more per meal), light_per_fight N, colones_per_fight N, party_stress N (each fight's start), heal_pct -N, marked_turns N (starts fights Fichado)}, rules scripts/domain/curse_rules.gd. fragmentos N (P6-50, late gear): an infernal piece that also costs N Fragmentos Infernales; it is never in the ordinary stock, only on top of it once the Taller's Fragua Infernal / the Feria's Puesto de Medianoche is bought (data/upgrades.json late_gear: that many a week), and never dropped or given; selling it back pays half its colones. set '<id>' (accessory, P8-06): a piece of a trinket set in data/item_sets.json; wearing that set's `pieces` adds its bonus. Consumable effects may include applies {status, chance, turns, value} for enemy-target items. Heroes: 1 weapon, 1 armor, 2 accessories. uses_per_node: per hero per room outside combat.",
   "starter_inventory": [
     {
       "id": "gallo_pinto",
@@ -569,6 +569,7 @@
       "usable": "equip",
       "target": "none",
       "slot": "accessory",
+      "set": "herencia_de_la_abuela",
       "effects": {},
       "bonus": {
         "hp_max": 2
@@ -606,6 +607,7 @@
       "usable": "equip",
       "target": "none",
       "slot": "accessory",
+      "set": "contra_mal_de_ojo",
       "effects": {},
       "bonus": {},
       "status_resist": {
@@ -1987,6 +1989,7 @@
       "usable": "equip",
       "target": "none",
       "slot": "accessory",
+      "set": "promesa_de_romero",
       "effects": {},
       "bonus": {
         "stress_resist": 10
@@ -2008,6 +2011,7 @@
       "usable": "equip",
       "target": "none",
       "slot": "accessory",
+      "set": "contra_mal_de_ojo",
       "effects": {},
       "bonus": {
         "dodge": 1,
@@ -2065,6 +2069,7 @@
       "usable": "equip",
       "target": "none",
       "slot": "accessory",
+      "set": "turno_de_la_noche",
       "effects": {},
       "bonus": {
         "accuracy": 2
@@ -2080,6 +2085,7 @@
       "usable": "equip",
       "target": "none",
       "slot": "accessory",
+      "set": "herencia_de_la_abuela",
       "effects": {},
       "bonus": {
         "crit": 2,
@@ -2115,6 +2121,7 @@
       "usable": "equip",
       "target": "none",
       "slot": "accessory",
+      "set": "lagartero",
       "effects": {},
       "bonus": {
         "crit": 2,
@@ -2149,6 +2156,7 @@
       "usable": "equip",
       "target": "none",
       "slot": "accessory",
+      "set": "cogida_de_cafe",
       "effects": {},
       "bonus": {
         "dodge": 1
@@ -2281,6 +2289,7 @@
       "usable": "equip",
       "target": "none",
       "slot": "accessory",
+      "set": "domingo_de_estadio",
       "effects": {},
       "bonus": {},
       "start_status": {
@@ -2308,6 +2317,97 @@
       },
       "status_resist": {
         "susto": 25
+      }
+    },
+    {
+      "id": "tenis_de_romero",
+      "name": "Tenis de romero",
+      "description": "Gastadas de tanto caminar hasta Cartago. Ya se saben la cuesta de memoria.",
+      "price": 500,
+      "max_stack": 1,
+      "uses_per_node": 1,
+      "usable": "equip",
+      "target": "none",
+      "slot": "accessory",
+      "set": "promesa_de_romero",
+      "effects": {},
+      "bonus": {
+        "speed": 1,
+        "hp_max": 2
+      }
+    },
+    {
+      "id": "foco_de_carburo",
+      "name": "Foco de carburo",
+      "description": "Lámpara de monteador, de las que se amarran en la frente. Encandila al lagarto y al que se atraviese.",
+      "price": 500,
+      "max_stack": 1,
+      "uses_per_node": 1,
+      "usable": "equip",
+      "target": "none",
+      "slot": "accessory",
+      "set": "lagartero",
+      "effects": {},
+      "bonus": {
+        "accuracy": 2
+      },
+      "status_resist": {
+        "trampa": 10
+      }
+    },
+    {
+      "id": "radio_de_transistores",
+      "name": "Radio de transistores",
+      "description": "Pegado a la oreja todo el domingo. Narra hasta los goles que no fueron.",
+      "price": 500,
+      "max_stack": 1,
+      "uses_per_node": 1,
+      "usable": "equip",
+      "target": "none",
+      "slot": "accessory",
+      "set": "domingo_de_estadio",
+      "effects": {},
+      "bonus": {
+        "stress_resist": 8
+      },
+      "status_resist": {
+        "susto": 10
+      }
+    },
+    {
+      "id": "canasto_de_cafe",
+      "name": "Canasto de coger café",
+      "description": "De bejuco, amarrado a la cintura. Aguanta lo que caiga: granos, golpes o el almuerzo.",
+      "price": 550,
+      "max_stack": 1,
+      "uses_per_node": 1,
+      "usable": "equip",
+      "target": "none",
+      "slot": "accessory",
+      "set": "cogida_de_cafe",
+      "effects": {},
+      "bonus": {
+        "hp_max": 3,
+        "prot": 2
+      }
+    },
+    {
+      "id": "llavero_de_guachiman",
+      "name": "Llavero de guachimán",
+      "description": "Treinta llaves y ninguna rotulada. Con él encima no hay portón que lo agarre de sorpresa.",
+      "price": 500,
+      "max_stack": 1,
+      "uses_per_node": 1,
+      "usable": "equip",
+      "target": "none",
+      "slot": "accessory",
+      "set": "turno_de_la_noche",
+      "effects": {},
+      "bonus": {
+        "prot": 3
+      },
+      "status_resist": {
+        "trampa": 15
       }
     },
     {
@@ -2403,6 +2503,208 @@
       },
       "status_resist": {
         "golpe_de_gracia": -15
+      }
+    },
+    {
+      "id": "herradura_al_reves",
+      "name": "Herradura al revés",
+      "description": "La clavaron boca abajo en el portón y la suerte se fue vaciando. Quien la carga se va de frente y ya no sabe cubrirse.",
+      "price": 900,
+      "max_stack": 1,
+      "uses_per_node": 1,
+      "usable": "equip",
+      "target": "none",
+      "slot": "accessory",
+      "cursed": true,
+      "curse": {
+        "no_guard": true
+      },
+      "effects": {},
+      "bonus": {
+        "damage": 2,
+        "accuracy": 2
+      }
+    },
+    {
+      "id": "cencerro_de_la_carreta",
+      "name": "Cencerro de la Carreta",
+      "description": "De la carreta que anda sin bueyes. Uno se pone a caminar adelante, como si lo fueran arreando.",
+      "price": 900,
+      "max_stack": 1,
+      "uses_per_node": 1,
+      "usable": "equip",
+      "target": "none",
+      "slot": "accessory",
+      "cursed": true,
+      "curse": {
+        "pull_front": true
+      },
+      "effects": {},
+      "bonus": {
+        "dodge": 4,
+        "speed": 2,
+        "hp_max": 3,
+        "stress_resist": -10
+      }
+    },
+    {
+      "id": "cuchara_del_duende",
+      "name": "Cuchara del Duende",
+      "description": "Con ella la comida sabe a domingo y nunca llena. El duende se come la otra mitad.",
+      "price": 850,
+      "max_stack": 1,
+      "uses_per_node": 1,
+      "usable": "equip",
+      "target": "none",
+      "slot": "accessory",
+      "cursed": true,
+      "curse": {
+        "extra_rations": 1
+      },
+      "effects": {},
+      "bonus": {
+        "hp_max": 5,
+        "stress_resist": 10
+      }
+    },
+    {
+      "id": "as_del_tahur",
+      "name": "As del tahúr",
+      "description": "Del que le jugó una mano al Patas en una cantina de camino. Con la carta encima nadie se levanta de la mesa.",
+      "price": 1000,
+      "max_stack": 1,
+      "uses_per_node": 1,
+      "usable": "equip",
+      "target": "none",
+      "slot": "accessory",
+      "cursed": true,
+      "curse": {
+        "no_retreat": true
+      },
+      "effects": {},
+      "bonus": {
+        "crit": 4,
+        "accuracy": 2
+      }
+    },
+    {
+      "id": "linterna_tragaluz",
+      "name": "Linterna tragaluz",
+      "description": "Da una luz negra y chiquitica. Lo que alumbra de menos lo toma de las candelas de los demás.",
+      "price": 900,
+      "max_stack": 1,
+      "uses_per_node": 1,
+      "usable": "equip",
+      "target": "none",
+      "slot": "accessory",
+      "cursed": true,
+      "curse": {
+        "light_per_fight": 6
+      },
+      "effects": {},
+      "bonus": {
+        "dodge": 3,
+        "crit": 2
+      }
+    },
+    {
+      "id": "pagare_del_prestamista",
+      "name": "Pagaré del prestamista",
+      "description": "Firmado en blanco. Mientras se pague a tiempo no pasa nada, y siempre toca pagar.",
+      "price": 950,
+      "max_stack": 1,
+      "uses_per_node": 1,
+      "usable": "equip",
+      "target": "none",
+      "slot": "accessory",
+      "cursed": true,
+      "curse": {
+        "colones_per_fight": 60
+      },
+      "effects": {},
+      "bonus": {
+        "prot": 6,
+        "hp_max": 4
+      }
+    },
+    {
+      "id": "trapo_de_torear",
+      "name": "Trapo de torear",
+      "description": "Rojo, remendado y con historia. Todo lo que tenga cuernos, dientes o rencor lo busca primero.",
+      "price": 950,
+      "max_stack": 1,
+      "uses_per_node": 1,
+      "usable": "equip",
+      "target": "none",
+      "slot": "accessory",
+      "cursed": true,
+      "curse": {
+        "marked_turns": 2
+      },
+      "effects": {},
+      "bonus": {
+        "prot": 10,
+        "hp_max": 6
+      }
+    },
+    {
+      "id": "rencor_embotellado",
+      "name": "Rencor embotellado",
+      "description": "Una botella tapada con cera que hierve sola. Da fuerza para pegar y ninguna gana de ayudar.",
+      "price": 900,
+      "max_stack": 1,
+      "uses_per_node": 1,
+      "usable": "equip",
+      "target": "none",
+      "slot": "accessory",
+      "cursed": true,
+      "curse": {
+        "no_support": true
+      },
+      "effects": {},
+      "bonus": {
+        "damage": 3,
+        "crit": 2
+      }
+    },
+    {
+      "id": "muneca_de_la_llorona",
+      "name": "Muñeca de la Llorona",
+      "description": "La dejó la crecida en una piedra del río. Quien la carga duerme tranquilo; los demás la oyen llorar.",
+      "price": 950,
+      "max_stack": 1,
+      "uses_per_node": 1,
+      "usable": "equip",
+      "target": "none",
+      "slot": "accessory",
+      "cursed": true,
+      "curse": {
+        "party_stress": 3
+      },
+      "effects": {},
+      "bonus": {
+        "stress_resist": 25,
+        "dodge": 2
+      }
+    },
+    {
+      "id": "clavo_de_ataud",
+      "name": "Clavo de ataúd",
+      "description": "Lo sacaron derecho, sin un golpe. El que lo lleva aguanta como la madera vieja, y cicatriza igual.",
+      "price": 1000,
+      "max_stack": 1,
+      "uses_per_node": 1,
+      "usable": "equip",
+      "target": "none",
+      "slot": "accessory",
+      "cursed": true,
+      "curse": {
+        "heal_pct": -35
+      },
+      "effects": {},
+      "bonus": {
+        "hp_max": 9,
+        "prot": 3
       }
     },
     {
