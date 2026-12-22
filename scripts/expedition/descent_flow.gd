@@ -2,16 +2,14 @@ extends RefCounted
 
 ## The expedition screen's side of the descent, El Pozo sin Fondo (P9-12b): the landing between two floors,
 ## where the party goes on down or leaves with what it has earned, and the change of floor. The rules are
-## GameState's (scripts/state/descent_state.gd). `flow` = mission_flow.gd, which calls this one while
-## GameState.in_descent().
+## GameState's (scripts/state/descent_state.gd). mission_flow.gd (`screen._mission`) owns this one and calls it
+## while GameState.in_descent(); no reference back, or the two would keep each other alive.
 
-var flow
 var screen
 
 
-func _init(p_flow) -> void:
-	flow = p_flow
-	screen = flow.screen
+func _init(p_screen) -> void:
+	screen = p_screen
 
 
 ## The stairs, the first time (the floor goes to the bank). `guardian`: who held them until a moment ago.
@@ -35,9 +33,9 @@ func open_landing(guardian: String = "") -> void:
 	screen._clear_skills()
 	screen._open_event(screen.tr("Descanso del piso %d") % n, "\n".join(parts))
 	screen._event_button(screen.tr("Bajar al piso %d") % (n + 1), go_down)
-	screen._event_button(screen.tr("Salir del pozo"), flow.go_home)
+	screen._event_button(screen.tr("Salir del pozo"), screen._mission.go_home)
 	screen._event_button(screen.tr("Quedarse"), _stay)
-	flow.refresh()
+	screen._mission.refresh()
 
 
 func _stay() -> void:
@@ -68,7 +66,7 @@ func add_buttons(box: Container) -> bool:
 	if not GameState.on_landing():
 		return false
 	_button(box, "GoDown", screen.tr("Bajar al piso %d") % (GameState.descent_floor() + 1), screen.tr("El piso que sigue es más duro. La Luz, el hambre y las heridas bajan con ustedes."), go_down)
-	_button(box, "GoHome", screen.tr("Salir del pozo"), screen.tr("Vuelven a la hacienda con lo guardado (%s) y todo lo que llevan.") % GameState.descent_bank_text(), flow.go_home)
+	_button(box, "GoHome", screen.tr("Salir del pozo"), screen.tr("Vuelven a la hacienda con lo guardado (%s) y todo lo que llevan.") % GameState.descent_bank_text(), screen._mission.go_home)
 	return true
 
 

@@ -21,7 +21,7 @@ var descent
 
 func _init(p_screen) -> void:
 	screen = p_screen
-	descent = DescentFlowScript.new(self)
+	descent = DescentFlowScript.new(screen)
 	tracker = TrackerScript.new()
 	tracker.name = "MissionTracker"
 	GameState.guest_changed.connect(refresh)
