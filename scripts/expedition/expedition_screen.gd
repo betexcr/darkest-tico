@@ -1088,8 +1088,7 @@ func _enter_room() -> void:
 		GameState.pending_scout_note = ""
 	# P6-02: a region hazard hit on the way in (poison flora, falling rocks, a false exit…).
 	if not GameState.pending_hazards.is_empty():
-		var hzs: Array = GameState.pending_hazards.duplicate()
-		GameState.pending_hazards.clear()
+		var hzs: Array = GameState.pending_hazards
 		var lines: PackedStringArray = PackedStringArray()
 		for hz in hzs:
 			_log_line("%s: %s" % [hz["name"], hz["text"]], "cc7744")
@@ -1099,6 +1098,7 @@ func _enter_room() -> void:
 		Sfx.play("trap")
 		var first: Dictionary = hzs[0]
 		_show_result(str(first["name"]), str(first["text"]), lines, func():
+			GameState.pending_hazards.clear()  # only once seen (P9-13)
 			_refresh_all()
 			if not _check_wipe():
 				_run.mark("entered")

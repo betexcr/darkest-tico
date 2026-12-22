@@ -76,14 +76,18 @@ func to_save_dict() -> Dictionary:
 	return out
 
 
-## {region, mission, at: plain, for the title screen; size, state, check: everything else}.
+static func _build() -> String:
+	return str(ProjectSettings.get_setting("application/config/version", ""))
+
+
+## {region, mission, at: plain, for the title screen; build: the game's version; size, state, check: everything else}.
 func _run_to_save() -> Dictionary:
 	var vars: Dictionary = {}
 	for v in RUN_VARS:
 		vars[v] = get(v)
 	var out: Dictionary = _pack({"vars": vars, "heroes": party, "dice": Dice.save(), "point": run_point,
 		"tones": _tones_in([run_point, pending_hazards], {})})
-	out.merge({"region": current_region_id, "mission": str(mission.get("type", "")), "at": str(run_point.get("at", ""))})
+	out.merge({"build": _build(), "region": current_region_id, "mission": str(mission.get("type", "")), "at": str(run_point.get("at", ""))})
 	return out
 
 
@@ -148,10 +152,14 @@ func _load_run(raw: Variant) -> bool:
 			break
 	party = []
 	for e in state["heroes"]:
-		var h: Dictionary = _sanitize_runtime_hero(e)
-		for k in RUN_HERO_KEYS:
-			if e.has(k):
-				h[k] = e[k]
+		# The same build: the hero as they were, to the last detail (the order of what they know decides
+		# what the fogata deals). Another one: brought up to date first, like the roster.
+		var h: Dictionary = e
+		if str(raw.get("build", "")) != _build():
+			h = _sanitize_runtime_hero(e)
+			for k in RUN_HERO_KEYS:
+				if e.has(k):
+					h[k] = e[k]
 		for k in roster.size():
 			if int(roster[k].get("uid", 0)) == int(h["uid"]):
 				roster[k] = h
@@ -225,6 +233,8 @@ func _party_problem(heroes: Array, at: String) -> String:
 	for h in heroes:
 		if not h is Dictionary or get_hero_template(str(h.get("hero_id", ""))).is_empty() or not uids.has(int(h.get("uid", 0))):
 			return "unknown hero. "
+		if h.get("skill_ids", []).any(func(s): return get_skill(str(s)).is_empty()):
+			return "unknown skill. "
 		uids.erase(int(h["uid"]))
 	if at != "end" and heroes.all(func(h): return bool(h.get("dead", false))):
 		return "nobody left alive. "
