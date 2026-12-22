@@ -63,8 +63,8 @@
       "bonus": {"speed": 2, "crit": 4, "damage": 1},
       "skills": {
         "entrada_brava": {
-          "damage_min": 6,
-          "damage_max": 12,
+          "damage_min": 7,
+          "damage_max": 13,
           "skill_accuracy": 1,
           "skill_crit": 5,
           "description": "Embestida de montador con todo el peso: fuerte y a donde duele."
@@ -162,18 +162,18 @@
       "class": "medica_josefina",
       "name": "Sala de emergencias",
       "desc": "Uno a la vez, el más grave primero: nadie se le muere en el turno.",
-      "bonus": {"speed": 3, "hp_max": 3, "stress_resist": 5},
+      "bonus": {"speed": 3, "hp_max": 3, "stress_resist": 10},
       "skills": {
         "triage_urbano": {
-          "heal_min": 14,
-          "heal_max": 19,
+          "heal_min": 15,
+          "heal_max": 20,
           "applies": {"status": "sobado", "turns": 3, "value": 3},
           "description": "Atención de emergencia: cura muchísimo al aliado elegido y lo deja sobado, +3 PV por turno durante 3 turnos."
         },
         "desfibrilar": {
           "heal_min": 8,
           "heal_max": 12,
-          "stress_relief": 14,
+          "stress_relief": 16,
           "description": "Devuelve a la vida al que está Al Borde: lo cura bien y lo calma. Le quita lo atarantado y el susto."
         }
       }
@@ -209,11 +209,11 @@
       "bonus": {"hp_max": 3, "stress_resist": 10},
       "skills": {
         "rezo_de_nicoya": {
-          "heal_min": 2,
-          "heal_max": 6,
+          "heal_min": 1,
+          "heal_max": 5,
           "stress_relief": 3,
-          "applies": {"status": "sobado", "turns": 3, "value": 1},
-          "description": "Un rezo largo y sin apuro: cura y calma a toda la cuadrilla. Deja a todos sobados: +1 PV por turno durante 3 turnos."
+          "applies": {"status": "sobado", "turns": 2, "value": 1},
+          "description": "Un rezo largo y sin apuro: cura y calma a toda la cuadrilla. Deja a todos sobados: +1 PV por turno durante 2 turnos."
         }
       }
     },
@@ -222,22 +222,25 @@
       "class": "curandero",
       "name": "Cobros del más allá",
       "desc": "Lo que se debe se paga: aprieta a los espantos hasta el último cinco.",
-      "bonus": {"accuracy": 2, "crit": 5, "damage": 2},
+      "bonus": {"accuracy": 2, "crit": 5, "damage": 2, "stress_resist": 10},
       "skills": {
         "deuda_espiritual": {
-          "damage_min": 8,
-          "damage_max": 13,
+          "damage_min": 9,
+          "damage_max": 14,
           "self_stress": 1,
           "on_kill": {"heal_min": 5, "heal_max": 8, "stress_relief": 6},
           "applies": [
-            {"status": "salado", "chance": 0.8, "turns": 3, "mods": {"accuracy": -6, "dmg_pct": -25}},
+            {"status": "salado", "chance": 0.8, "turns": 3, "mods": {"accuracy": -6, "dmg_pct": -30}},
             {"status": "veneno", "chance": 0.6, "turns": 3, "value": 2}
           ],
           "description": "Cobra la deuda con intereses. Le cuesta un poquito de estrés; si con eso lo tumba, se cura y se calma. Lo puede dejar envenenado y salado (menos precisión y daño)."
         },
         "humo_de_hierbas": {
+          "heal_min": 2,
+          "heal_max": 4,
+          "stress_relief": 5,
           "applies": {"status": "chiva", "turns": 3, "mods": {"dodge": 8, "dmg_pct": 15}},
-          "description": "Humo espeso de copal y hierbas: alivia el estrés de todos y les calienta la sangre. Todos quedan chivas: +15% de daño y +8 esquiva por 3 turnos."
+          "description": "Humo espeso de copal y hierbas, y lo cobrado se reparte: cura un poco y calma a toda la cuadrilla. Todos quedan chivas: +15% de daño y +8 esquiva por 3 turnos."
         }
       }
     },
@@ -343,16 +346,16 @@
       "class": "exorcista",
       "name": "Rosario en familia",
       "desc": "Todos de la mano y contestando: mientras se reza juntos, no entra nada.",
-      "bonus": {"hp_max": 4, "stress_resist": 10},
+      "bonus": {"hp_max": 3, "stress_resist": 10},
       "skills": {
         "circulo_de_tiza": {
-          "stress_relief": 4,
+          "stress_relief": 3,
           "applies": {"status": "chiva", "turns": 3, "mods": {"prot": 8}},
           "description": "Tiza bendita en el piso y todos adentro: alivia el estrés de la cuadrilla, le quita el susto y la deja chiva, +8 protección por 3 turnos."
         },
         "sal_de_proteccion": {
-          "heal_min": 2,
-          "heal_max": 4,
+          "heal_min": 1,
+          "heal_max": 2,
           "stress_relief": 4,
           "description": "Un círculo de sal alrededor del aliado elegido: lo cura un poco, queda en guardia y más tranquilo. Además lo deja santiguado: bloquea el próximo golpe."
         }
@@ -367,7 +370,7 @@
       "skills": {
         "exploit_zero_day": {
           "use_ranks": [2, 3, 4],
-          "skill_accuracy": -1,
+          "skill_accuracy": 0,
           "vs_marked_pct": 75,
           "pierce_pct": 40,
           "description": "Una falla que nadie parchó, explotada con saña. Ignora el 40% de la protección y le hace +75% de daño a fichados; puede dejarlo salado (menos esquiva y protección)."
@@ -506,16 +509,16 @@
       "bonus": {"damage": 2, "crit": 4},
       "skills": {
         "mazazo_de_taller": {
-          "damage_min": 7,
-          "damage_max": 11,
+          "damage_min": 8,
+          "damage_max": 12,
           "pierce_pct": 40,
           "use_ranks": [1, 2, 3, 4],
-          "applies": {"status": "aturdido", "chance": 0.35, "turns": 1},
+          "applies": {"status": "aturdido", "chance": 0.4, "turns": 1},
           "description": "El mazo grande, el de las ruedas, a dos manos o por el aire: ignora parte de la protección y lo puede dejar atarantado."
         },
         "brochazo_de_carreta": {
-          "damage_min": 3,
-          "damage_max": 6,
+          "damage_min": 4,
+          "damage_max": 7,
           "description": "Le tira el tarro entero, rojo y amarillo con flores: queda fichado y salado, -8 esquiva. Así no hay quien lo pierda de vista."
         }
       }
@@ -555,8 +558,8 @@
           "description": "La podadera de los cafetos, afilada para la temporada y amarrada a una vara: casi siempre lo deja sangrando."
         },
         "cajuelazo": {
-          "damage_min": 4,
-          "damage_max": 8,
+          "damage_min": 5,
+          "damage_max": 9,
           "description": "Le tira una cajuela llena de café maduro, bien colmada: lo puede dejar atarantado."
         }
       }
@@ -588,8 +591,8 @@
       "bonus": {"hp_max": 3, "prot": 4},
       "skills": {
         "anzuelo_profundo": {
-          "damage_min": 4,
-          "damage_max": 7,
+          "damage_min": 3,
+          "damage_max": 6,
           "move_target": -2,
           "applies": [
             {"status": "fichado", "chance": 1.0, "turns": 3},
@@ -599,9 +602,9 @@
           "description": "Tira la cuerda con el anzuelo grande y la asegura: lo jala dos posiciones hacia adelante, queda fichado y puede quedar amarrado y salado, -8 precisión."
         },
         "churchill_del_paseo": {
-          "stress_relief": 5,
-          "applies": {"status": "chiva", "turns": 3, "mods": {"speed": 2, "prot": 8}},
-          "description": "Churchills del Paseo para todos, con doble leche en polvo: alivia el estrés de la cuadrilla y la deja chiva, +2 velocidad y +8 protección por 3 turnos."
+          "stress_relief": 4,
+          "applies": {"status": "chiva", "turns": 3, "mods": {"speed": 2, "prot": 6}},
+          "description": "Churchills del Paseo para todos, con doble leche en polvo: alivia el estrés de la cuadrilla y la deja chiva, +2 velocidad y +6 protección por 3 turnos."
         }
       }
     },
