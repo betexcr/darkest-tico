@@ -234,6 +234,9 @@ func _money() -> void:
 func _screen() -> void:
 	print("On the screen")
 	var ui = load("res://tests/screens_lib.gd").new(self)
+	# The largest text: the landing's buttons still have to fit.
+	var st = root.get_node("Settings")
+	st.set_value("text_scale", 1.3)
 	_won()
 	var hub = load("res://scenes/hacienda/hacienda_hub.tscn").instantiate()
 	root.add_child(hub)
@@ -260,7 +263,11 @@ func _screen() -> void:
 		ex._enter_room()
 		await ui.settle()
 		var labels: Array = ex._event_actions.get_children().filter(func(b): return not b.is_queued_for_deletion()).map(func(b): return b.text)
-		_check(ex._event_panel.visible and labels == ["Bajar al piso %d" % (n + 2), "Salir del pozo", "Quedarse en este piso"], "floor %d, the landing: %s" % [n + 1, labels])
+		_check(ex._event_panel.visible and labels == ["Bajar al piso %d" % (n + 2), "Salir del pozo", "Quedarse"], "floor %d, the landing: %s" % [n + 1, labels])
+		var low: float = 0.0
+		for b in ex._event_actions.get_children():
+			low = maxf(low, b.get_global_rect().end.y)
+		_check(low <= ex.get_node("Stage").get_global_rect().end.y and ex._event_panel.get_global_rect().position.y >= 0.0, "…all of it on screen at the largest text (down to %d)" % low)
 		if n == 0:
 			ex._mission.descent._stay()
 			await ui.settle()
@@ -280,4 +287,5 @@ func _screen() -> void:
 	victory._on_next()
 	await ui.settle()
 	victory.queue_free()
+	st.set_value("text_scale", 1.0)
 	await ui.settle()

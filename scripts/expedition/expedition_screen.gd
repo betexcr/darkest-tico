@@ -181,8 +181,11 @@ func _ready() -> void:
 	_fit_layout()
 	_show_page(false)
 	_view_hero(_first_living_hero())
-	_log_line(tr("La cuadrilla entra a %s (%s).") % [GameState.mission_region_data.get("name", tr("la oscuridad")),
-		GameState.mission_difficulty.get("name", "")], "dddddd")
+	if GameState.in_descent():
+		_log_line(tr("La cuadrilla baja al pozo. Piso %d: %s.") % [GameState.descent_floor(), GameState.mission_region_data.get("name", "")], "dddddd")
+	else:
+		_log_line(tr("La cuadrilla entra a %s (%s).") % [GameState.mission_region_data.get("name", tr("la oscuridad")),
+			GameState.mission_difficulty.get("name", "")], "dddddd")
 	log_region_dangers()
 	for l in GameState.mission_start_logs:
 		_log_line(l, "cc7744")

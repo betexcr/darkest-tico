@@ -408,7 +408,7 @@ Rules:
 
 ## 6) El Pozo sin Fondo: the descent (P9-12b)
 
-**What it is.** After the ending (any of the three, also in saves won before it existed) the hub's mission board shows *Debajo de todo*: a well under the Portón that the abuelo dug and never finished paying for. It has floors without end. Nothing in it is needed for the story, and the week's three offers, the region clears and the story flags never notice it. A descent takes the week, like any expedition.
+**What it is.** After the ending (any of the three, also in saves won before it existed) the hub's mission board shows *Debajo de todo*: the well of the hacienda's yard, dry since the night of the ending, with a staircase nobody remembers and floors without end. Nothing in it is needed for the story, and the week's three offers, the region clears and the story flags never notice it. A descent takes the week, like any expedition.
 
 **A floor** is a small map (7–9 rooms) of one of the five regions, with that region's hazards, curios and traps. The order of the regions changes every week, and each lap starts one further on. Its fights mix in *strangers*: enemies of the other regions, and from floor 6 those of the Portón. Somewhere at a dead end are the stairs.
 

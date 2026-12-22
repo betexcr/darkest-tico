@@ -27,18 +27,16 @@ func open_landing(guardian: String = "") -> void:
 		next.append(screen.tr("Abajo se ve brasa: hay fogata."))
 	if GameState.DescentScript.has_guardian(n + 1):
 		next.append(screen.tr("Abajo alguien cuida la escalera."))
-	var parts: PackedStringArray = PackedStringArray()
-	if guardian != "":
-		parts.append(screen.tr("%s ya no cuida esta escalera. La plaza queda vacante.") % guardian)
-	parts.append(GameState.DescentScript.landing_text(n))
-	parts.append(screen.tr("Guardado hasta aquí: %s. Se cobra al salir. Si la cuadrilla cae o abandona, se queda en el pozo.") % GameState.descent_bank_text())
+	# Short: with "Tamaño del texto" at its largest the three buttons still have to fit over the stage.
+	var parts := PackedStringArray([screen.tr("%s ya no cuida esta escalera. La plaza queda vacante.") % guardian if guardian != "" else GameState.DescentScript.landing_text(n)])
+	parts.append(screen.tr("Guardado: %s. Se cobra al salir; si caen o abandonan, se pierde.") % GameState.descent_bank_text())
 	if not next.is_empty():
 		parts.append(" ".join(next))
 	screen._clear_skills()
-	screen._open_event(screen.tr("Descanso del piso %d") % n, "\n\n".join(parts))
+	screen._open_event(screen.tr("Descanso del piso %d") % n, "\n".join(parts))
 	screen._event_button(screen.tr("Bajar al piso %d") % (n + 1), go_down)
 	screen._event_button(screen.tr("Salir del pozo"), flow.go_home)
-	screen._event_button(screen.tr("Quedarse en este piso"), _stay)
+	screen._event_button(screen.tr("Quedarse"), _stay)
 	flow.refresh()
 
 
