@@ -215,7 +215,7 @@
       "id": "gallo_pinto",
       "category": "expedicion",
       "title": "Gallo pinto",
-      "text": "La comida de la expedición. Se compra en la Pulpería y sirve para el hambre del camino y para la comida de la fogata. Antes de salir, la hacienda enseña dos alforjas recomendadas para la región: «Vuelta corta», para ir derecho al jefe, y «Explorar todo», para entrar a cada cuarto.",
+      "text": "La comida de la expedición. Se compra en la Pulpería y sirve para el hambre del camino y para la comida de la fogata. Antes de salir, la hacienda enseña dos alforjas recomendadas para la región: una para ir a lo que van (derecho al jefe, o lo justo para el encargo) y otra, «Explorar todo», para entrar a cada cuarto.",
       "see": ["hambre", "fogata", "building_pulperia"]
     },
     {
@@ -251,6 +251,18 @@
       "title": "Botín de los enemigos",
       "text": "Cada enemigo tiene tres cosas que puede soltar. Cuando muere (no cuando huye) se tira una sola vez para ver si suelta una de ellas; la mayoría de las veces no suelta nada. Los más fuertes sueltan más seguido y mejores cosas, y los jefes casi siempre. Las dificultades altas y la oscuridad suben las probabilidades. Después de cada pelea ganada, una tarjeta enseña lo que salió.",
       "see": ["luz", "dificultad", "jefes"]
+    },
+    {
+      "id": "encargos",
+      "category": "expedicion",
+      "title": "Encargos",
+      "text": "A qué va la cuadrilla. Cada semana hay encargos nuevos en las regiones abiertas, cortos, medianos o largos: entre más largo, más cuartos, más leña, más paga y más experiencia. Al cumplirlo, la cuadrilla escoge: volver y cobrar, o seguir explorando y arriesgarlo todo. Vencer al jefe siempre está disponible y es lo único que limpia una región.",
+      "see": [
+        "jefes",
+        "gallo_pinto",
+        "abandonar",
+        "resolucion"
+      ]
     },
     {
       "id": "abandonar",

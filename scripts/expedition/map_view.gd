@@ -180,6 +180,7 @@ static func type_letter(type: String) -> String:
 		"curio": return I18n.tc("C", "map_letter:curio")
 		"camp": return I18n.tc("F", "map_letter:camp")
 		"boss": return I18n.tc("J", "map_letter:boss")
+		"mission": return I18n.tc("E", "map_letter:mission")
 	return str(TYPE_LETTERS.get(type, ""))
 
 

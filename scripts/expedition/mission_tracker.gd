@@ -6,6 +6,8 @@ extends PanelContainer
 
 const CardScript := preload("res://scripts/ui/tooltip_card.gd")
 const WIDTH := 320.0
+## Large text widens it, but never into the event panel in the middle of the screen.
+const MAX_WIDTH := 338.0
 const DONE := Color(0.62, 0.86, 0.52)
 
 var _shown: Dictionary = {}
@@ -43,7 +45,7 @@ func _rebuild() -> void:
 		c.queue_free()
 	if _shown.is_empty():
 		return
-	var width: float = CardScript.scaled(int(WIDTH))
+	var width: float = minf(CardScript.scaled(int(WIDTH)), MAX_WIDTH)
 	var col := VBoxContainer.new()
 	col.custom_minimum_size = Vector2(width, 0)
 	col.add_theme_constant_override("separation", 3)

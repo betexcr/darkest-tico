@@ -116,7 +116,7 @@ static func goal(type: Dictionary, length_id: String, rooms: int) -> int:
 
 ## The least and most steps a hub card can promise before the map exists: [min, max].
 static func goal_range(type: Dictionary, length_id: String) -> Array:
-	var rooms: Array = length_of(length_id).get("rooms", [0, 0])
+	var rooms: Array = BalanceScript.req(length_of(length_id), "rooms", "mission length")
 	return [goal(type, length_id, int(rooms[0])), goal(type, length_id, int(rooms[1]))]
 
 

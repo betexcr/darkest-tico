@@ -13,13 +13,14 @@ Companion to [01-core-systems-spec.md](01-core-systems-spec.md). Use these table
 | `camp` | Fogata de Trocha | Camp phase | Safe if no ambush | Recovery |
 | `boss` | Jefe regional | Boss | Very high | Apex rewards |
 | `safe` | Refugio | Minor heal/stress relief | Low | Small |
-| `objective` | Objetivo de misión | Objective gate | High | Mission complete flag |
+| `mission` | Encargo | The mission's own room (`mission_kind`: P9-10, doc 01 §5.1): 2–4 choices, some of them fights | By choice | Moves the objective forward |
 
 ## 2) Edge and graph rules
 
-- Every mission has at least one path from start to `objective`.
-- `boss` appears only when mission type requires it (boss hunt, finale).
-- `camp` count: short 0–1, medium 1, long 1–2 (tuning).
+- Every room can be reached from the entrance, so every objective can (`tests/test_missions.gd` checks it over many seeds, in every region, at every length).
+- `boss` appears only in boss hunts and the Portón's acts; the other missions' maps have none.
+- `mission` rooms are spread out: each one goes where it is farthest from the entrance and from the others, at least `min_share` of the way to the farthest room.
+- `camp` count: boss hunts as the region says; short 0, medium 1, long 2.
 - Dead-end branches may attach `curio` + `trap` pairs for risk/reward.
 
 ## 3) Curio table (starter set)

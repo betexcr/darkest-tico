@@ -10,6 +10,8 @@
     "building_taller": "the Taller opens (open_building)",
     "building_feria": "the Feria Nocturna opens (open_building)",
     "provisions": "the provisions prompt before leaving (inline in that card)",
+    "missions": "the mission board opens (inline, scripts/hacienda/mission_board.gd)",
+    "mission_room": "a room of the mission (scripts/expedition/mission_flow.gd)",
     "map": "the expedition screen opens",
     "trap": "a trap room",
     "curio": "a curio room",
@@ -50,14 +52,28 @@
       "id": "provisiones",
       "trigger": "provisions",
       "title": "Provisiones",
-      "text": "«Vuelta corta» alcanza para ir derecho al jefe; «Explorar todo», para entrar a cada cuarto. Sin gallo pinto la cuadrilla pasa hambre, y sin candelas camina a oscuras.",
+      "text": "La primera lista alcanza para ir a lo que van (derecho al jefe, o lo justo para el encargo); «Explorar todo», para entrar a cada cuarto. Sin gallo pinto la cuadrilla pasa hambre, y sin candelas camina a oscuras.",
       "glossary": "gallo_pinto"
+    },
+    {
+      "id": "encargos",
+      "trigger": "missions",
+      "title": "Los encargos",
+      "text": "Cada semana llegan encargos a la hacienda: cortos, medianos o largos, y cada uno se cumple a su manera. Pagan y enseñan, pero una región solo se limpia venciendo a su jefe.",
+      "glossary": "encargos"
+    },
+    {
+      "id": "cuarto_encargo",
+      "trigger": "mission_room",
+      "title": "Aquí está el brete",
+      "text": "Los cuartos marcados con «E» son los del encargo. Cada salida tiene su precio: Luz, cosas de la alforja, golpes o nervios. Si no están listos, déjenlo y vuelvan después.",
+      "glossary": "encargos"
     },
     {
       "id": "mapa",
       "trigger": "map",
       "title": "El mapa",
-      "text": "Cada cuadro es un cuarto. Clic en uno de al lado, o las flechas, para avanzar; cada paso gasta Luz. El encargo se cumple al vencer al jefe de la región. Si la cosa se pone fea, «Abandonar expedición» los trae de vuelta con lo que llevan.",
+      "text": "Cada cuadro es un cuarto. Clic en uno de al lado, o las flechas, para avanzar; cada paso gasta Luz. El encargo y cuánto falta están arriba a la derecha. Si la cosa se pone fea, «Abandonar expedición» los trae de vuelta con lo que llevan.",
       "glossary": "luz"
     },
     {

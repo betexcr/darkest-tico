@@ -37,7 +37,7 @@ static func dangers(path: String) -> String:
 
 static func headline(info: Dictionary) -> String:
 	if bool(info["clears"]):
-		return I18n.t("Vencer a %s") % str(info["boss"]) if str(info["boss"]) != "" else str(info["name"])
+		return I18n.t("Vencer %s") % I18n.to_name(str(info["boss"])) if str(info["boss"]) != "" else str(info["name"])
 	return str(info["name"])
 
 

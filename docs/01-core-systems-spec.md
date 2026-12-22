@@ -270,22 +270,35 @@ Implemented (P2-01, P2-09). Data: `data/traps.json`, `data/curios.json`. Both us
 
 ## 5) Mission and Objective System
 
+Built in P9-10 (2026-12-22). Numbers and texts: `data/missions.json`; rules: `scripts/domain/missions.gd`; the code's shape: doc 13 §3.9.
+
+**The week's offers.** Every week the hacienda gets 3 *encargos* (`offers.per_week`) spread over the open regions, each with a type and a length, and the player picks one on the board ("Encargo:" in the hub's bar). Next to them there is always one **boss hunt** per open region, cleared or not. A card says what to do, how many rooms, the pay, the experience, the Reliquias, an item when there is one, and the provisions it takes.
+
+**Only the boss hunt** clears a region, opens the next ones, and gives the grandfather's memories, the pieces of the portal key and Fragmentos Infernales. The Portón offers only its acts.
+
+**When the objective is met** the party chooses: go home and get paid, or keep exploring. Nothing is paid until they go home, so if they fall while staying, the mission is lost. "Abandonar expedición" becomes "Volver a la hacienda".
+
+**A room of the mission** (marked **E** on the map) offers 2–4 choices. A choice's cost is always on its button (an item, Luz, part of the pay); what may go wrong never is (owner 2026-11-22). Every room has a choice that costs neither an item nor Luz, so nobody gets stuck, and "Dejarlo para después" leaves the room as it is.
+
 ### 5.1 Mission Types
 
-- Explore X% of map.
-- Purge corrupted altar.
-- Recover relic set.
-- Defeat roaming elite.
-- Kill regional boss.
-- Escort survivor to exit.
+| Type | What the party does | What makes it different |
+|---|---|---|
+| **Vencer al jefe** (`jefe`) | Reach the boss and beat it | The region's fixed map size (10–13 rooms), as before P9-10 |
+| **Reconocer el terreno** (`explorar`) | Map 85 / 80 / 75% of the rooms | A cleared room counts, and so does one seen from a *mirador* (1 / 2 / 3 on the map): draw it with care (−15 Luz, 2 rooms around), climb higher (3 rooms around, may end in a fall) or take a look (the rooms next door). It trades Luz and risk for fewer rooms to walk |
+<!-- P9-10b -->
+<!-- P9-10c -->
+<!-- P9-10d -->
 
 ### 5.2 Mission Length Tiers
 
-- Short: 8-12 nodes
-- Medium: 13-18 nodes
-- Long: 19-26 nodes
+| Length | Rooms | Camps / firewood | Elites | Pay | XP | Extra Reliquias | Extra item |
+|---|---|---|---|---|---|---|---|
+| Corta | 8–12 | 0 / 0 | 1 | ×0.7 | ×0.5 | 0 | no |
+| Media | 13–18 | 1 / 1 | 1 | ×1.2 | ×1 (the difficulty's XP, as a boss hunt) | +1 | 40% |
+| Larga (from week 3) | 19–26 | 2 / 2 | 2 | ×1.8 | ×1.5 | +2 | always |
 
-Longer missions increase reward multipliers and roster fatigue.
+The pay is the region's objective pay × the length × the type (`reward_mult`) × the difficulty. The recommended provisions scale with the length too (×0.75 / ×1.2 / ×1.8), plus what the type needs.
 
 ### 5.3 Failure/Retreat
 
