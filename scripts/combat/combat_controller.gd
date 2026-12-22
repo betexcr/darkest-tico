@@ -20,6 +20,7 @@ const HeroDamageScript := preload("res://scripts/domain/hero_damage.gd")
 const LightSystemScript := preload("res://scripts/domain/light_system.gd")
 const HintCardScript := preload("res://scripts/ui/hint_card.gd")
 const TelegraphScript := preload("res://scripts/domain/telegraph.gd")
+const ArenaScript := preload("res://scripts/domain/arena.gd")
 const CombosScript := preload("res://scripts/domain/combos.gd")
 
 ## A hero is waiting for the player's choice.
@@ -42,6 +43,8 @@ var enemies: Array = []
 var target_enemy: Dictionary = {}
 var hero_units: Array = []
 var enemy_units: Array = []
+## P9-22: the place of this fight (data/arenas.json), {} for most.
+var arena: Dictionary = {}
 var is_elite: bool = false
 var is_boss: bool = false
 var is_ambush: bool = false
@@ -132,6 +135,8 @@ func start(p_party: Array, p_enemies: Array, p_hero_units: Array, p_enemy_units:
 	enemies_surprised = surprised_enemies and not ambush
 	_round = 0
 	TelegraphScript.arm(enemies, is_elite, is_boss)
+	# P9-22: an ordinary fight may happen in one of the region's special places.
+	arena = {} if elite or boss or ambush else ArenaScript.draw(str(GameState.mission_region_data.get("region_id", "")), randf(), randf())
 	_ended = false
 	_busy = false
 	for h in party:
@@ -172,7 +177,11 @@ func start(p_party: Array, p_enemies: Array, p_hero_units: Array, p_enemy_units:
 				_try_apply(h, ss, false, "")
 	_refresh_markers()
 	_collapse_ranks()
+	if not arena.is_empty():
+		_log("%s: %s %s" % [arena.get("name", "?"), arena.get("text", ""), arena.get("tip", "")], "9fc4e0")
 	_hint("fight_start")
+	if not arena.is_empty():
+		_hint("arena")
 	if boss:
 		_hint("boss")
 	_start_round()
@@ -381,6 +390,8 @@ func _start_round() -> void:
 	_call_reinforcements()
 	_boss_round_start()
 	_apply_drag_stress()
+	_arena_round()
+	ArenaScript.refresh(arena, [party, enemies])
 	_roll_initiative_queue()
 	_turn_index = 0
 	_process_turn()
@@ -407,6 +418,44 @@ func _apply_drag_stress() -> void:
 			_log(tr("  %s: estrés +%d") % [h.get("name", "?"), up], "aa88cc")
 			if k < hero_units.size():
 				hero_units[k].float_text(tr("+%d estrés") % up, hero_units[k].COLOR_STRESS)
+
+
+## P9-22: the place's own beat (Cañal en llamas, Campanadas…), the same for both sides.
+func _arena_round() -> void:
+	var rule: Dictionary = ArenaScript.round_rule(arena, _round)
+	if rule.is_empty():
+		return
+	_log("%s: %s" % [arena.get("name", "?"), rule.get("text", "")], "9fc4e0")
+	for h in ArenaScript.affected(party, rule):
+		if bool(h.get("guarding", false)):
+			_log(tr("  %s se cubre y no le pasa nada.") % h.get("name", "?"), "88aacc")
+		else:
+			_arena_harm(h, true, rule)
+	for e in ArenaScript.affected(enemies, rule):
+		_arena_harm(e, false, rule)
+
+
+## Damage, stress and status of the place on one fighter. It never drops a hero below 1 PV.
+func _arena_harm(unit: Dictionary, is_hero: bool, rule: Dictionary, line: String = "") -> void:
+	if line != "":
+		_log("  " + line, "9fc4e0")
+	var dmg: int = _elemental(ArenaScript.roll_damage(rule), str(rule.get("element", "")), unit)
+	if is_hero:
+		dmg = mini(dmg, int(unit.get("hp", 0)) - 1)
+	var u = _unit_for_hero(unit) if is_hero else _unit_for_enemy(unit)
+	if dmg > 0:
+		if is_hero:
+			_apply_damage_to_hero(unit, dmg, false, false)
+		else:
+			_apply_damage_to_enemy(unit, dmg)
+		_log(tr("  %s: -%d PV") % [unit.get("name", "?"), dmg], "dd8844" if is_hero else "")
+		if u != null:
+			u.float_text("-%d" % dmg, COLOR_WARN)
+	var stress: int = int(rule.get("stress", 0))
+	if is_hero and stress > 0:
+		_log_all(StressSystemScript.add_stress(unit, _stress_after_mods(unit, stress)))
+	if rule.get("applies", null) is Dictionary:
+		_try_apply(unit, rule["applies"], false, "  ")
 
 
 func _roll_initiative_queue() -> void:
@@ -455,6 +504,7 @@ func _process_turn() -> void:
 	while _turn_index < _turn_queue.size():
 		# Between turns (no animation snapshot pending): the fallen go to the back.
 		_collapse_ranks()
+		ArenaScript.refresh(arena, [party, enemies])
 		var step: Dictionary = _turn_queue[_turn_index]
 		if step["kind"] == "enemy":
 			var foe: Dictionary = step["actor"]
@@ -558,6 +608,8 @@ func _close_fight() -> void:
 		StatusEffectsScript.clear(e)
 		TelegraphScript.clear(e)
 		CombosScript.clear(e)
+	ArenaScript.refresh({}, [party, enemies])
+	arena = {}
 	for u in hero_units:
 		u.set_active(false)
 		u.refresh()
@@ -1016,7 +1068,7 @@ func _elemental(dmg: int, element: String, target: Dictionary) -> int:
 		_log(tr("  ¡%s es débil a %s!") % [target.get("name", "?"), elname], "ffcc55")
 	elif mult < 1.0:
 		_log(tr("  %s resiste %s.") % [target.get("name", "?"), elname], "999999")
-	return int(round(dmg * mult))
+	return int(round(dmg * mult * ArenaScript.element_mult(arena, element)))
 
 
 ## Basic attack or a special, chosen by "weight" (data/enemies.json), among the skills
@@ -1597,6 +1649,9 @@ func _force_move(unit: Dictionary, skill: Dictionary) -> void:
 	_log(tr("  %s pasa a la posición %d (%s).") % [who, target_pos, word.trim_prefix("¡").trim_suffix("!").to_lower()], "88aacc")
 	if u != null:
 		u.float_text(word, COLOR_MOVE)
+	if arena.get("on_move", null) is Dictionary:
+		_arena_harm(unit, is_hero, arena["on_move"], "%s: %s." % [who, arena["on_move"].get("text", "")])
+	ArenaScript.refresh(arena, [party, enemies])
 	_refresh_units()
 	_refresh_markers()
 	await _pause(0.25)

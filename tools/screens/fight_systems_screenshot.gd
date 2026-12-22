@@ -1,10 +1,11 @@
 extends SceneTree
 
 ## Renders the P9 fight systems for review: an announced attack (P9-21),
-## a combo ready on the action bar (P9-20).
+## a combo ready on the action bar (P9-20), a fight in a special place (P9-22).
 ##   xvfb-run -a godot --path . --rendering-driver opengl3 -s tools/screens/fight_systems_screenshot.gd -- <out_dir>
 ## Saves <out_dir>/fight_announce.png (the danger sign and the enemy panel) and
-## fight_announce_tip.png (the sign's tooltip), fight_combo.png (the marked skill and its tooltip).
+## fight_announce_tip.png (the sign's tooltip), fight_combo.png (the marked skill and its tooltip),
+## fight_arena.png (the place's sign and its tooltip).
 
 var _out: String = "user://"
 var gs
@@ -78,6 +79,16 @@ func _run() -> void:
 			screen.add_child(card)
 			break
 	await _shot("fight_combo.png")
+	screen.queue_free()
+	await process_frame
+	load("res://scripts/domain/balance.gd").override("arenas.chance", 1.0)
+	screen = await _fight("res://data/regions/canaverales.json", "combat")
+	var chip: Control = screen.get_node("Stage/ArenaChip")
+	parts = chip.tooltip_text.split("\n")
+	card = load("res://scripts/ui/tooltip_card.gd").text_card(parts[0], Array(parts.slice(1)))
+	card.position = Vector2(490, 74)
+	screen.add_child(card)
+	await _shot("fight_arena.png")
 	screen.queue_free()
 	await process_frame
 	print("saved to ", _out)

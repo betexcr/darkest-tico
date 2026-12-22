@@ -29,6 +29,7 @@ const BalanceScript := preload("res://scripts/domain/balance.gd")
 const TrapRulesScript := preload("res://scripts/domain/trap_rules.gd")
 const CardScript := preload("res://scripts/ui/tooltip_card.gd")
 const CombatControllerScript := preload("res://scripts/combat/combat_controller.gd")
+const ArenaChipScript := preload("res://scripts/ui/arena_chip.gd")
 const CombosScript := preload("res://scripts/domain/combos.gd")
 const TelegraphScript := preload("res://scripts/domain/telegraph.gd")
 const ItemHoverScript := preload("res://scripts/ui/item_hover.gd")
@@ -1621,6 +1622,7 @@ func _start_combat_from_context(node_id: String) -> void:
 	_combat.start(_fight_party, squad, fight_units, _enemy_units,
 		bool(ctx.get("is_elite", false)), bool(ctx.get("is_boss", false)), _combat_is_ambush or surprise == "party",
 		surprise == "enemies", note)
+	ArenaChipScript.show_on($Stage, _combat.arena)
 
 
 func _update_turn_label() -> void:
@@ -1929,6 +1931,7 @@ func _on_combat_over(victory: bool) -> void:
 	GameState.equip_turn_hero = {}
 	_selected_enemy = {}
 	_hide_enemy_info()
+	ArenaChipScript.show_on($Stage, {})
 	_pending = {}
 	_clear_selectable()
 	var nd: Dictionary = GameState.mission_nodes_index.get(_combat_node_id, {})

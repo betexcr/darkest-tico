@@ -155,6 +155,16 @@
       "see": ["guardia", "jefes", "status_aturdido"]
     },
     {
+      "id": "lugares",
+      "category": "combate",
+      "title": "Lugares con maña",
+      "text": "Algunas peleas corrientes (más o menos {arenas.chance%} de ellas) pasan en un lugar con su propia regla, igual para los dos bandos: ni los jefes, ni los élites, ni las emboscadas. El letrero arriba de la pelea dice cuál es, y al pasarle el mouse, qué hace.",
+      "bullets": [
+        "El lugar nunca baja a un héroe de 1 PV, pero a un enemigo sí lo puede tumbar."
+      ],
+      "see": ["posicion", "guardia"]
+    },
+    {
       "id": "combos",
       "category": "combate",
       "title": "Combos de cuadrilla",

@@ -20,6 +20,7 @@ const BalanceScript := preload("res://scripts/domain/balance.gd")
 const ResolveSystemScript := preload("res://scripts/domain/resolve_system.gd")
 
 const DATA_PATH := "res://data/glossary.json"
+const ArenaScript := preload("res://scripts/domain/arena.gd")
 const CombosScript := preload("res://scripts/domain/combos.gd")
 const STATUSES_PATH := "res://data/statuses.json"
 const ENEMIES_PATH := "res://data/enemies.json"
@@ -176,6 +177,9 @@ static func _build_entries() -> void:
 		var bullets: Array = []
 		for b in h.get("bullets", []):
 			bullets.append(_fill_bullet(b))
+		if id == "lugares":  # P9-22: every place with its rules
+			for a in ArenaScript.all():
+				bullets.append("%s: %s" % [a.get("name", "?"), "; ".join(ArenaScript.lines(a, func(el): return I18n.t(str(GameState.ELEMENT_NAMES.get(el, el)))))])
 		if id == "combos":  # P9-20: every combo, from its data
 			bullets.append_array(CombosScript.glossary_lines(func(s): return str(GameState.get_skill(s).get("name", s))))
 		if _by_id.has(id):

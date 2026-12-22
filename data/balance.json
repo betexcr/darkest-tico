@@ -25,6 +25,10 @@
     "_doc": "Announced attacks (P9-21, doc 05 §2.8): a boss or elite shows its strongest special one turn ahead and uses it on its next turn with power_pct % more damage (an enemy may set its own). Guard cuts its damage and stress by combat.guard_mult even if it is magical; stun or death cancels it; a hero who leaves its reach makes it miss.",
     "power_pct": 10
   },
+  "arenas": {
+    "_doc": "Fights where the place matters (P9-22, data/arenas.json): share of ordinary fights that happen in one of the region's special places.",
+    "chance": 0.3
+  },
   "crits": {
     "_doc": "Doc 01 §2.3 stress shock (owner 2026-11-11, Darkest Dungeon style): a hero's crit relieves party_relief stress for every living hero; an enemy crit adds enemy_crit_stress to the hero hit.",
     "party_relief": 3,

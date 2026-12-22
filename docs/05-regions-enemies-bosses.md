@@ -140,6 +140,28 @@ Hazards: *Pulso de calor* (8%/move, +3 stress), *Erupción* (12% of fights start
 
 Hazards: *Salida falsa* (6%/move, back to the room before), *Niebla que separa* (3%/move, party split, +5 stress on return; P6-12c), *Campanas de noche* (+15% night ambush below Luz 50). Events: 15 new curios (cracked bell, possessed reliquary, town archive, saint's niche, confessional, font, wax procession, tower clock, police lieutenant's house, pilgrimage oxcart, plaza well, empty school, cult altar, mourning wardrobe, town photograph; three give Reliquias as archive fragments) + 4 Sótanos ones; 6 new traps + 1 Sótanos one. Sim (2000 fights, levels 2/4/6): regular 99.8–100%, elite 98–100%, boss 100 / 96.0 / 81.0%.
 
+## 1.6 Places with Their Own Rule (P9-22)
+
+About 30% of a regular region's ordinary fights (`arenas.chance` in `data/balance.json`) happen in one of its two special places. Never an elite, a boss, a roaming enemy or an ambush; the Portón has none.
+
+| Region | Place | Rule (both sides) |
+|---|---|---|
+| Sótanos | *Piso podrido* | pos. 1: dodge -4; whoever is pushed, pulled or shuffled: 3–5 damage, 50% amarrado |
+| Sótanos | *Agua a la rodilla* | all: speed -1, dodge -3; rayo ×1.25; fuego ×0.75 |
+| Bosque | *Neblina* | pos. 3–4: dodge +10 |
+| Bosque | *Suelo de barro* | all: speed -1; pos. 1–2: dodge -6 |
+| Cañaverales | *Cañal en llamas* | every 2 rounds, pos. 1: 2–4 damage (fuego), 40% quemado; fuego ×1.2 |
+| Cañaverales | *Viento en el cañal* | pos. 3–4: accuracy -6; viento ×1.25 |
+| Pueblo Fantasma | *Campanadas* | every 3 rounds, all: 4 stress on heroes, 40% salado |
+| Pueblo Fantasma | *Eco de la plaza* | all: crit +5 |
+| Ruinas | *Lava cerca* | every 2 rounds, last in line: 3–5 damage (fuego) |
+| Ruinas | *Lluvia de ceniza* | all: accuracy -6; agua ×1.15 |
+
+- The rule is the same for heroes and enemies, so the formation is the player's tool: pull the hidden ones forward, keep a hurt hero off the burning spot, push enemies over the rotten boards.
+- Round rules start in round 2. A hero on Guard is spared; the place never drops a hero below 1 PV, but it can kill an enemy.
+- Shown before the first turn: a log line and a sign under the top bar with the rules and a tip in its tooltip; the Glosario lists all ten.
+- Data `data/arenas.json`, rules `scripts/domain/arena.gd`, sign `scripts/ui/arena_chip.gd`, tests `tests/test_arenas.gd`. Different from `hazards`, which hit once when a fight starts or while moving.
+
 ## 2) Enemy Family Framework
 
 ## 2.1 Espantos Folcloricos

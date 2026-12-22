@@ -1332,6 +1332,7 @@ def main() -> int:
     check_hints(errors, glossary_ids)
     check_telegraphs(errors, enemies, merged_skills)
     check_combos(errors)
+    check_arenas(errors)
     check_modifiers(errors)
     check_item_sets(errors, items_raw, statuses_raw)
     check_i18n(errors, warnings)
@@ -1365,6 +1366,7 @@ BALANCE_KEYS = {
     "combat.drag_round": "pos", "combat.drag_round_boss": "pos", "combat.drag_stress": "int>=0",
     "combat.drag_stress_step": "int>=0", "combat.retreat_chance": "chance", "combat.retreat_stress": "int>=0",
     "telegraph.power_pct": "int>=0",
+    "arenas.chance": "chance",
     "crits.party_relief": "int>=0", "crits.enemy_crit_stress": "int>=0",
     "death.base": "pct", "death.check_penalty": "int>=0", "death.collapse_penalty": "int>=0",
     "stress.resolve_threshold": "pos", "stress.colapso": "pos", "stress.colapso_survive": "int>=0",
@@ -1952,6 +1954,60 @@ def check_combos(errors: list) -> None:
                if skills.get(s, {}).get("kind") == "attack"]
         if not any(a.get("status") in openings for a in aps):
             errors.append(f"combos.json: class '{cl['id']}' opens no combo for a companion with a skill it knows at hire")
+
+
+# Fights where the place matters (P9-22): data/arenas.json, rules in scripts/domain/arena.gd.
+ARENA_MODS = {"accuracy", "dodge", "speed", "crit", "prot", "dmg_pct"}
+
+
+def check_arenas(errors: list) -> None:
+    arenas = (load(DATA / "arenas.json") or {}).get("arenas", [])
+    regions = [r["id"] for r in load(DATA / "regions.json")["regions"] if not r.get("final")]
+    statuses = load(DATA / "statuses.json")["statuses"]
+    for field in ("id", "name"):
+        vals = [a.get(field) for a in arenas]
+        if len(set(vals)) != len(vals) or not all(vals):
+            errors.append(f"arenas.json: every place needs its own {field}")
+    for r in regions:
+        n = sum(a.get("region") == r for a in arenas)
+        if n < 2:
+            errors.append(f"arenas.json: region '{r}' has {n} places, 2 needed (P9-22)")
+
+    def pos_ok(p) -> bool:
+        return p is None or p == "last" or (isinstance(p, list) and p and set(p) <= {1, 2, 3, 4})
+
+    def harm_ok(where: str, h: dict, extra: set) -> None:
+        if set(h) - {"damage", "element", "applies", "text"} - extra or not h.get("text") or not ({"damage", "stress", "applies"} & set(h)):
+            errors.append(f"{where} needs a text and damage, stress or applies")
+        d = h.get("damage")
+        if d is not None and not (isinstance(d, list) and len(d) == 2 and all(_is_int(x) for x in d) and 0 < d[0] <= d[1] <= 12):
+            errors.append(f"{where}: damage must be [min, max], at most 12")
+        if h.get("element") and h["element"] not in GLOSSARY_ELEMENTS:
+            errors.append(f"{where}: unknown element '{h['element']}'")
+        ap = h.get("applies")
+        if ap is not None and not (statuses.get(ap.get("status"), {}).get("kind") == "negative" and 0 < ap.get("chance", 0) <= 1):
+            errors.append(f"{where}: applies needs a negative status and a chance up to 1")
+
+    for a in arenas:
+        where = f"arenas.json: '{a.get('id')}'"
+        if set(a) - {"id", "name", "region", "text", "tip", "mods", "elements", "round", "on_move"} or not a.get("text") or not a.get("tip"):
+            errors.append(f"{where}: unknown key, or no text or tip")
+        if a.get("region") not in regions:
+            errors.append(f"{where}: unknown regular region '{a.get('region')}'")
+        if not ({"mods", "elements", "round", "on_move"} & set(a)):
+            errors.append(f"{where} has no rule")
+        for m in a.get("mods", []):
+            if not pos_ok(m.get("positions")) or not m.get("mods") or set(m["mods"]) - ARENA_MODS or not all(_is_int(v) and v for v in m["mods"].values()):
+                errors.append(f"{where}: mods need positions 1-4, \"last\" or none, and whole numbers of {sorted(ARENA_MODS)}")
+        for el, v in a.get("elements", {}).items():
+            if el not in GLOSSARY_ELEMENTS or not 0.5 <= v <= 1.5:
+                errors.append(f"{where}: elements needs known elements and multipliers 0.5-1.5")
+        if "round" in a:
+            harm_ok(f"{where} round", a["round"], {"every", "positions", "stress"})
+            if not _is_int(a["round"].get("every")) or a["round"]["every"] < 1 or not pos_ok(a["round"].get("positions")):
+                errors.append(f"{where} round: every must be at least 1 and positions 1-4 or \"last\"")
+        if "on_move" in a:
+            harm_ok(f"{where} on_move", a["on_move"], set())
 
 
 def check_telegraphs(errors: list, enemies: dict, merged_skills) -> None:
