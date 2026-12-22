@@ -1447,17 +1447,29 @@ Every P9 task follows AGENTS §2 and §4, and also:
 ### Visuals
 
 ### P9-70 · M · Combat effects
-- Status: `in-progress (Claude Code, betomm/kind-shannon-q7eqk0, 2026-12-21)` · Depends: — · Spec: `10`, `13`
+- Status: `review` (Claude Code, `betomm/kind-shannon-q7eqk0`, 2026-12-22: met: every element and skill kind has an effect; softer (one still glow) with "Reducir movimiento"; no nodes in `instant` sims; frame budget holds. Needs a human look in motion on a real GPU.) · Depends: — · Spec: `10`, `13`
+- Built:
+  - `data/combat_fx.json`: effects by element, skill kind, weapon hit (skill / class / family), status, tick and moment. `scripts/combat/combat_fx.gd` draws them; `scripts/ui/fx_textures.gd` paints the textures in code (no art files); `scripts/ui/fx_particles.gd` builds particles (shared with the weather).
+  - One-line `_fx(...)` hooks in `combat_controller.gd`; `_build_effects()` in `expedition_screen.gd`.
+  - `tools/validate_fx.py` (called by validate_data.py), `tests/test_combat_fx.gd`, `tools/screens/fx_screenshot.gd`, doc 10 "Combat effects".
 - Attacks are pose swaps and tweens. Add particles for each element, for hits, crits, healing and statuses, chosen from data by skill type and element.
 - Done when: [ ] every element and skill kind has one; [ ] off or softer with "Reducir movimiento"; [ ] skipped in `instant` sims; [ ] frame budget holds
 
 ### P9-71 · S · Camera on the big moments
-- Status: `in-progress (Claude Code, betomm/kind-shannon-q7eqk0, 2026-12-21)` · Depends: P9-70 · Spec: `10`
+- Status: `review` (Claude Code, `betomm/kind-shannon-q7eqk0`, 2026-12-22: met: zoom and pause on a crit, a hero falling to Al Borde and a phase change; click targets right during and after (tested); nothing leaves the stage at text size "Muy grande" (1.3, screenshots and test). Needs a human feel check of the pauses.) · Depends: P9-70 · Spec: `10`
+- Built:
+  - `scripts/combat/combat_camera.gd`: scenery and weather zoom toward the fighter, the fighter steps closer, the rest dims, the fight holds 0.27–0.66 s (divided by the combat speed), then eases back.
+  - Numbers in `data/combat_fx.json` `camera`; the controller awaits `_moment(id, unit)`.
+  - `tests/test_combat_camera.gd`, `tools/screens/camera_screenshot.gd`, doc 10 bullet.
 - A short zoom and pause on crits, Al Borde and boss phase changes, following the combat speed setting. Off with "Reducir movimiento".
 - Done when: [ ] all three moments; [ ] click targets stay right during and after the zoom; [ ] nothing leaves the screen at text size "Muy grande"
 
 ### P9-72 · M · Weather and candlelight
-- Status: `in-progress (Claude Code, betomm/kind-shannon-q7eqk0, 2026-12-21)` · Depends: — · Spec: `01` §4.5, `10`
+- Status: `review` (Claude Code, `betomm/kind-shannon-q7eqk0`, 2026-12-22: met: each Luz tier and each region looks different; text on the scenery is 5.8:1 or better at worst in every region at every tier (the darkest included); "Reducir movimiento" stops flicker, mist and particles (light and colours stay); frame budget holds. Needs a human look in motion on a real GPU.) · Depends: — · Spec: `01` §4.5, `10`
+- Built:
+  - `data/atmosphere.json` (5 Luz tiers, 6 regions, town seasons), `scripts/ui/atmosphere.gd` (one backdrop shader: candle, region colour, mist, ground light, brightness cap behind texts; fighters darken away from the candle), `scripts/ui/weather_layer.gd`.
+  - `scripts/hacienda/town_weather.gd`: rain, ripples, mist and a cold tint while the Temporada de lluvias is active.
+  - `check_atmosphere` in `tools/validate_fx.py`, `tests/test_atmosphere.gd`, `tools/screens/atmosphere_screenshot.gd`, docs 01 §4.5 and 10.
 - Visual only (no ambient sound). Candlelight that flickers and closes in as Luz drops, rain, mist, ash and sparks by region, and rain in town during *Temporada de lluvias*.
 - Done when: [ ] each Luz tier and each region looks different; [ ] text contrast still passes in the darkest tier; [ ] off with "Reducir movimiento"; [ ] frame budget holds
 
