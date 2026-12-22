@@ -151,7 +151,7 @@ var _gs
 var _loader
 var _scene: PackedScene
 var _opts := {"missions": 0, "campaigns": 3, "weeks": 8, "seed": 1, "route": "full", "difficulty": "aprendiz", "set": [], "party": [], "region": "",
-	"start-level": 0, "start-ranks": 1, "start-gear": 0, "start-colones": -1, "quiet": false}
+	"start-level": 0, "start-ranks": 1, "start-gear": 0, "start-colones": -1, "quiet": false, "real-ui": false}
 var _finished: String = ""
 var _uses: Dictionary = {}
 var _all_rows: Array = []
@@ -166,7 +166,9 @@ var _telemetry_on: bool = false
 
 
 func _initialize() -> void:
-	Engine.time_scale = 20.0
+	Engine.time_scale = 100.0
+	# Headless Godot sleeps this long after every frame (6.9 ms by default).
+	OS.low_processor_usage_mode_sleep_usec = 1
 	_run.call_deferred()
 
 
@@ -268,6 +270,8 @@ func _parse_args() -> void:
 			"--quiet":
 				# P6-51: only the one-line progress per campaign (tools/soak_campaigns.gd).
 				_opts["quiet"] = true
+			"--real-ui":
+				_opts["real-ui"] = true
 			"--no-seasons":
 				ModifiersScript.set_override([])  # P9-03: the same campaigns without the rotation
 			"--set":
@@ -1081,6 +1085,8 @@ func _expedition(row: Dictionary) -> void:
 	row["rooms_total"] = _gs.mission_nodes_index.size()
 	_finished = ""
 	var screen = _scene.instantiate()
+	if not bool(_opts["real-ui"]):
+		screen.set_script(load("res://tools/fast_expedition_screen.gd"))
 	screen.expedition_finished.connect(func(reason: String): _finished = reason)
 	root.add_child(screen)
 	await process_frame
