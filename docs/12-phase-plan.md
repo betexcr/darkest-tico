@@ -1495,7 +1495,10 @@ Every P9 task follows AGENTS §2 and §4, and also:
     - `locale/en.po`: all code and scene strings, plus the small term files (town, heroes, progression, balance, item_sets).
     - Text that could not be translated now can: resolve level names, the map's room letters (F T C R B), " a toda la cuadrilla" in item cards, class names in town events, the compact "R · F" counter, "+5% damage" without the Spanish space (`I18n.percents`).
     - `tools/ui_audit.gd -- --lang en --leftovers <file>`: the audit in English plus a list of texts that still read as Spanish.
-- **P9-90b · M · Items, skills, camp skills, statuses, enemies, quirks, upgrades, hub activities, modifiers.** Status: `in-progress (Claude Code, betomm/kind-shannon-q7eqk0, 2026-12-21)` · Depends: P9-90a
+- **P9-90b · M · Items, skills, camp skills, statuses, enemies, quirks, upgrades, hub activities, modifiers.** Status: `done` (Claude Code, `betomm/kind-shannon-q7eqk0`, 2026-12-22: . All 1,427 texts of items, skills, camp_skills, statuses, enemies, quirks, upgrades, hub_activities and modifiers are in English (including the few already filled by P9-90a). Of P9-90's boxes: "placeholders and plurals checked by a script" is met; "UI audit passes in English at 1.0 and 1.3" is met today and must be rerun after P9-90c; "no Spanish left on an English screen" waits for P9-90c and the top-up pass over data texts other agents are still adding.) · Depends: P9-90a
+  - Built:
+    - `locale/en.po`: the nine data files translated in numbered batches with `tools/check_translation.py`; 0 refused, 0 broken.
+    - `docs/16-english-glossary.md` §10: 18 rows of recurring terms (overseer / foreman, Gate cultists, plural enemies as singular groups, camp-skill targets, status words inside sentences, plants, the numbers, brass band...).
 - **P9-90c · M · Curios, traps, town events, regions, story, hints, Glosario.** Status: `in-progress (Claude Code, betomm/kind-shannon-q7eqk0, 2026-12-21)` · Depends: P9-90a
 - **P9-90d · S · A fluent reader plays it in English** and corrects jokes and tone. Status: `todo` (human) · Depends: P9-90b, P9-90c
 - Done when: [ ] no Spanish left on an English screen except chosen names; [ ] placeholders and plurals checked by a script; [ ] UI audit passes in English at 1.0 and 1.3
