@@ -6,7 +6,7 @@
       "class": "campesino",
       "name": "Filo de jornal",
       "desc": "Machete bien afilado y surco parejo: tumba lo que tenga adelante, de dos en dos.",
-      "bonus": {"crit": 4, "accuracy": 1},
+      "bonus": {"crit": 4, "accuracy": 1, "damage": 1},
       "skills": {
         "machetazo": {
           "target": "enemies",
@@ -25,7 +25,7 @@
       "class": "campesino",
       "name": "Lomo de peón",
       "desc": "El que aguanta el sol aguanta los golpes: se pone delante de los compañeros y los levanta.",
-      "bonus": {"hp_max": 6, "prot": 6},
+      "bonus": {"hp_max": 8, "prot": 8},
       "skills": {
         "aguante_de_campo": {
           "heal_min": 4,
@@ -60,7 +60,7 @@
       "class": "montador",
       "name": "Toro suelto",
       "desc": "Puerta abierta y a embestir: entra de frente y no pregunta.",
-      "bonus": {"speed": 2, "crit": 4},
+      "bonus": {"speed": 2, "crit": 4, "damage": 1},
       "skills": {
         "entrada_brava": {
           "damage_min": 6,
@@ -128,8 +128,8 @@
           "description": "Una olla para todos, y con culantro: cura y calma a toda la cuadrilla. Deja a todos sobados: +2 PV por turno durante 3 turnos."
         },
         "cataplasma_casero": {
-          "heal_min": 6,
-          "heal_max": 10,
+          "heal_min": 5,
+          "heal_max": 9,
           "cure": ["salado", "veneno"],
           "description": "Hojas machacadas y mucha fe: cura muy bien al aliado elegido. Le quita lo salado y el veneno."
         }
@@ -162,17 +162,17 @@
       "class": "medica_josefina",
       "name": "Sala de emergencias",
       "desc": "Uno a la vez, el más grave primero: nadie se le muere en el turno.",
-      "bonus": {"speed": 2, "hp_max": 2},
+      "bonus": {"speed": 3, "hp_max": 3, "stress_resist": 5},
       "skills": {
         "triage_urbano": {
-          "heal_min": 13,
-          "heal_max": 18,
+          "heal_min": 14,
+          "heal_max": 19,
           "applies": {"status": "sobado", "turns": 3, "value": 3},
           "description": "Atención de emergencia: cura muchísimo al aliado elegido y lo deja sobado, +3 PV por turno durante 3 turnos."
         },
         "desfibrilar": {
-          "heal_min": 7,
-          "heal_max": 11,
+          "heal_min": 8,
+          "heal_max": 12,
           "stress_relief": 14,
           "description": "Devuelve a la vida al que está Al Borde: lo cura bien y lo calma. Le quita lo atarantado y el susto."
         }
@@ -187,16 +187,16 @@
       "skills": {
         "triage_urbano": {
           "target": "party",
-          "heal_min": 4,
-          "heal_max": 6,
-          "applies": {"status": "sobado", "turns": 3, "value": 2},
-          "description": "Atención para toda la fila: cura a toda la cuadrilla y la deja sobada, +2 PV por turno durante 3 turnos."
+          "heal_min": 3,
+          "heal_max": 5,
+          "applies": {"status": "sobado", "turns": 3, "value": 1},
+          "description": "Atención para toda la fila: cura a toda la cuadrilla y la deja sobada, +1 PV por turno durante 3 turnos."
         },
         "antibiotico_de_guardia": {
           "target": "party",
           "heal_min": 1,
           "heal_max": 3,
-          "stress_relief": 3,
+          "stress_relief": 2,
           "description": "Una pastilla para cada uno: quita sangrado y veneno a toda la cuadrilla, la cura un poco y la calma."
         }
       }
@@ -209,11 +209,11 @@
       "bonus": {"hp_max": 3, "stress_resist": 10},
       "skills": {
         "rezo_de_nicoya": {
-          "heal_min": 3,
-          "heal_max": 7,
-          "stress_relief": 4,
-          "applies": {"status": "sobado", "turns": 3, "value": 2},
-          "description": "Un rezo largo y sin apuro: cura y calma a toda la cuadrilla. Deja a todos sobados: +2 PV por turno durante 3 turnos."
+          "heal_min": 2,
+          "heal_max": 6,
+          "stress_relief": 3,
+          "applies": {"status": "sobado", "turns": 3, "value": 1},
+          "description": "Un rezo largo y sin apuro: cura y calma a toda la cuadrilla. Deja a todos sobados: +1 PV por turno durante 3 turnos."
         }
       }
     },
@@ -222,21 +222,22 @@
       "class": "curandero",
       "name": "Cobros del más allá",
       "desc": "Lo que se debe se paga: aprieta a los espantos hasta el último cinco.",
-      "bonus": {"accuracy": 2, "crit": 5},
+      "bonus": {"accuracy": 2, "crit": 5, "damage": 2},
       "skills": {
         "deuda_espiritual": {
           "damage_min": 8,
           "damage_max": 13,
-          "self_stress": 2,
+          "self_stress": 1,
+          "on_kill": {"heal_min": 5, "heal_max": 8, "stress_relief": 6},
           "applies": [
             {"status": "salado", "chance": 0.8, "turns": 3, "mods": {"accuracy": -6, "dmg_pct": -25}},
             {"status": "veneno", "chance": 0.6, "turns": 3, "value": 2}
           ],
-          "description": "Cobra la deuda con intereses. Al curandero le cuesta un poco de estrés. Lo puede dejar envenenado y salado (menos precisión y daño)."
+          "description": "Cobra la deuda con intereses. Le cuesta un poquito de estrés; si con eso lo tumba, se cura y se calma. Lo puede dejar envenenado y salado (menos precisión y daño)."
         },
         "humo_de_hierbas": {
-          "applies": {"status": "chiva", "turns": 3, "mods": {"dodge": 10}},
-          "description": "Humo espeso de copal y hierbas: alivia el estrés de todos y los tapa. Todos quedan chivas: +10 esquiva por 3 turnos."
+          "applies": {"status": "chiva", "turns": 3, "mods": {"dodge": 8, "dmg_pct": 15}},
+          "description": "Humo espeso de copal y hierbas: alivia el estrés de todos y les calienta la sangre. Todos quedan chivas: +15% de daño y +8 esquiva por 3 turnos."
         }
       }
     },
@@ -244,7 +245,7 @@
       "id": "voz_de_la_montana",
       "class": "chaman_bribri",
       "name": "La voz de la montaña",
-      "desc": "Escucha al monte y el monte contesta: raíces, lluvia y nadie da un paso de más.",
+      "desc": "Escucha al monte y el monte contesta: raíces en el suelo y truenos en la voz.",
       "bonus": {"accuracy": 2, "crit": 3},
       "skills": {
         "raices_vivas": {
@@ -256,14 +257,12 @@
           ],
           "description": "Las raíces del monte salen del suelo, lo jalan hacia adelante y lo pueden dejar amarrado y envenenado."
         },
-        "marca_del_bosque": {
-          "damage_min": 4,
-          "damage_max": 7,
-          "applies": [
-            {"status": "fichado", "chance": 1.0, "turns": 3},
-            {"status": "salado", "chance": 0.9, "turns": 3, "mods": {"dodge": -12}}
-          ],
-          "description": "Un golpe con el bastón de madera de pejibaye que deja honda la marca del bosque: queda fichado y esquiva mucho menos."
+        "susurro_de_sibu": {
+          "damage_min": 5,
+          "damage_max": 10,
+          "vs_marked_pct": 45,
+          "applies": {"status": "aturdido", "chance": 0.4, "turns": 1},
+          "description": "El monte habla por su boca, y el espanto oye. Daño sagrado, +45% a fichados; lo puede dejar atarantado."
         }
       }
     },
@@ -275,11 +274,9 @@
       "bonus": {"hp_max": 4, "stress_resist": 10},
       "skills": {
         "llamado_ancestral": {
-          "heal_min": 1,
-          "heal_max": 3,
           "stress_relief": 4,
           "applies": {"status": "chiva", "turns": 3, "mods": {"prot": 12}},
-          "description": "Llama a los que cuidaron estas montañas antes: la cuadrilla se cura un poco, pierde el susto y queda chiva, +12 protección por 3 turnos."
+          "description": "Llama a los que cuidaron estas montañas antes: la cuadrilla se calma, pierde el susto y queda chiva, +12 protección por 3 turnos."
         }
       }
     },
@@ -349,14 +346,14 @@
       "bonus": {"hp_max": 4, "stress_resist": 10},
       "skills": {
         "circulo_de_tiza": {
-          "stress_relief": 5,
-          "applies": {"status": "chiva", "turns": 3, "mods": {"prot": 12}},
-          "description": "Tiza bendita en el piso y todos adentro: alivia el estrés de la cuadrilla, le quita el susto y la deja chiva, +12 protección por 3 turnos."
+          "stress_relief": 4,
+          "applies": {"status": "chiva", "turns": 3, "mods": {"prot": 8}},
+          "description": "Tiza bendita en el piso y todos adentro: alivia el estrés de la cuadrilla, le quita el susto y la deja chiva, +8 protección por 3 turnos."
         },
         "sal_de_proteccion": {
-          "heal_min": 3,
-          "heal_max": 5,
-          "stress_relief": 5,
+          "heal_min": 2,
+          "heal_max": 4,
+          "stress_relief": 4,
           "description": "Un círculo de sal alrededor del aliado elegido: lo cura un poco, queda en guardia y más tranquilo. Además lo deja santiguado: bloquea el próximo golpe."
         }
       }
@@ -370,6 +367,7 @@
       "skills": {
         "exploit_zero_day": {
           "use_ranks": [2, 3, 4],
+          "skill_accuracy": -1,
           "vs_marked_pct": 75,
           "pierce_pct": 40,
           "description": "Una falla que nadie parchó, explotada con saña. Ignora el 40% de la protección y le hace +75% de daño a fichados; puede dejarlo salado (menos esquiva y protección)."
@@ -384,9 +382,9 @@
       "bonus": {"speed": 2, "dodge": 4},
       "skills": {
         "firewall_humano": {
-          "heal_min": 4,
-          "heal_max": 7,
-          "stress_relief": 10,
+          "heal_min": 3,
+          "heal_max": 6,
+          "stress_relief": 9,
           "cure": ["aturdido"],
           "use_ranks": [1, 2, 3, 4],
           "description": "Se pone en medio y calma al aliado elegido: alivia estrés, lo cura y le quita lo atarantado. Lo deja santiguado: bloquea el próximo golpe."
@@ -505,12 +503,12 @@
       "class": "artesano_sarchi",
       "name": "El mazo pesado",
       "desc": "La madera dura no se convence hablando.",
-      "bonus": {"damage": 1, "crit": 4},
+      "bonus": {"damage": 2, "crit": 4},
       "skills": {
         "mazazo_de_taller": {
-          "damage_min": 6,
-          "damage_max": 9,
-          "pierce_pct": 30,
+          "damage_min": 7,
+          "damage_max": 11,
+          "pierce_pct": 40,
           "use_ranks": [1, 2, 3, 4],
           "applies": {"status": "aturdido", "chance": 0.35, "turns": 1},
           "description": "El mazo grande, el de las ruedas, a dos manos o por el aire: ignora parte de la protección y lo puede dejar atarantado."
@@ -530,16 +528,14 @@
       "bonus": {"speed": 1, "stress_resist": 10},
       "skills": {
         "cafecito_chorreado": {
-          "stress_relief": 4,
-          "heal_min": 1,
-          "heal_max": 3,
-          "applies": {"status": "chiva", "turns": 3, "mods": {"speed": 3, "stress_pct": -25, "dmg_pct": 10}},
-          "description": "Café de altura chorreado ahí mismo: la cuadrilla se cura un poco y queda chiva, +3 velocidad, +10% de daño y -25% estrés recibido por 3 turnos."
+          "stress_relief": 3,
+          "applies": {"status": "chiva", "turns": 3, "mods": {"speed": 3, "stress_pct": -20, "dmg_pct": 10}},
+          "description": "Café de altura chorreado ahí mismo: la cuadrilla se calma y queda chiva, +3 velocidad, +10% de daño y -20% estrés recibido por 3 turnos."
         },
         "mano_firme": {
-          "heal_min": 5,
-          "heal_max": 8,
-          "stress_relief": 4,
+          "heal_min": 4,
+          "heal_max": 7,
+          "stress_relief": 3,
           "description": "Con la misma mano que escoge el grano bueno: cura y calma al aliado elegido y le quita sangrado, veneno, quemaduras, lo salado, el amarre y el susto."
         }
       }
@@ -549,11 +545,11 @@
       "class": "cafetalera",
       "name": "La cosecha grande",
       "desc": "Diciembre, el cafetal rojo y nadie descansa: podadera en mano hasta la última mata.",
-      "bonus": {"crit": 4, "damage": 2},
+      "bonus": {"crit": 4, "damage": 3},
       "skills": {
         "tajo_de_podadera": {
-          "damage_min": 5,
-          "damage_max": 9,
+          "damage_min": 6,
+          "damage_max": 10,
           "use_ranks": [1, 2, 3, 4],
           "applies": {"status": "sangrado", "chance": 0.7, "turns": 3, "value": 2},
           "description": "La podadera de los cafetos, afilada para la temporada y amarrada a una vara: casi siempre lo deja sangrando."
@@ -570,11 +566,11 @@
       "class": "pescador_pacifico",
       "name": "Marea roja",
       "desc": "Cuando el agua se pone roja, ya es tarde para salirse.",
-      "bonus": {"crit": 3, "accuracy": 2},
+      "bonus": {"crit": 4, "accuracy": 2, "damage": 1},
       "skills": {
         "corte_de_escama": {
-          "damage_min": 4,
-          "damage_max": 7,
+          "damage_min": 5,
+          "damage_max": 8,
           "applies": {"status": "sangrado", "chance": 0.95, "turns": 3, "value": 3},
           "description": "El corte rápido del muelle, pero hondo: casi siempre lo deja sangrando feo."
         },
@@ -589,7 +585,7 @@
       "class": "pescador_pacifico",
       "name": "Nudo marinero",
       "desc": "Lo que se amarra en Puntarenas no se suelta ni con temporal.",
-      "bonus": {"hp_max": 4, "prot": 5},
+      "bonus": {"hp_max": 3, "prot": 4},
       "skills": {
         "anzuelo_profundo": {
           "damage_min": 4,
@@ -603,7 +599,7 @@
           "description": "Tira la cuerda con el anzuelo grande y la asegura: lo jala dos posiciones hacia adelante, queda fichado y puede quedar amarrado y salado, -8 precisión."
         },
         "churchill_del_paseo": {
-          "stress_relief": 6,
+          "stress_relief": 5,
           "applies": {"status": "chiva", "turns": 3, "mods": {"speed": 2, "prot": 8}},
           "description": "Churchills del Paseo para todos, con doble leche en polvo: alivia el estrés de la cuadrilla y la deja chiva, +2 velocidad y +8 protección por 3 turnos."
         }
