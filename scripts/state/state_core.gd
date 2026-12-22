@@ -1,6 +1,6 @@
 extends Node
 
-## GameState, layer 1 of 5 (P9-02, doc 13 §1): the campaign and expedition state every layer shares,
+## GameState, layer 1 of 6 (P9-02, doc 13 §1): the campaign and expedition state every layer shares,
 ## and the items, heroes, regions and ledger helpers the layers above call. Each layer extends the one
 ## below and may only call down; a helper that a lower layer needs moves down here.
 

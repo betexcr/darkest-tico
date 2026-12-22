@@ -1,6 +1,6 @@
-extends "res://scripts/state/expedition_state.gd"
+extends "res://scripts/state/mission_state.gd"
 
-## GameState, layer 4 of 5 (P9-02, doc 13 §2): what a save holds and how any older version loads.
+## GameState, layer 5 of 6 (P9-02, doc 13 §2): what a save holds and how any older version loads.
 ## Files, backups and slots are SaveService's. A new saved key goes in to_save_dict and apply_save_data.
 
 
@@ -137,6 +137,8 @@ func apply_save_data(data: Dictionary) -> void:
 		taller_stock = (data["taller_stock"] as Array).map(func(x): return str(x)).filter(func(x): return is_equipment(x) and not is_accessory(x))
 	else:
 		refresh_taller()
+	# v24 (P9-10): this week's missions and the one picked. Older saves: fresh offers, the boss hunt.
+	load_mission_offers(data.get("mission_offers", null), str(data.get("selected_mission_id", "")))
 	# Never resume mid-expedition in this slice.
 	end_mission_abandon()
 	# v11 (P5-01): the week's money in / out so far (older saves: start counting now).
@@ -303,6 +305,8 @@ func to_save_dict() -> Dictionary:
 		"next_uid": _next_uid,
 		"bonds": BondsScript.clean(bonds, roster),
 		"selected_mission_region_path": selected_mission_region_path,
+		"mission_offers": mission_offers.duplicate(true),
+		"selected_mission_id": selected_mission_id,
 		"regions_cleared": regions_cleared.duplicate(true),
 		"story_flags": story_flags.duplicate(),
 		"journal_read": journal_read.duplicate(),

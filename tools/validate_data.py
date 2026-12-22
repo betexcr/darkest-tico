@@ -1335,6 +1335,7 @@ def main() -> int:
     check_barks(errors, set(classes_of_heroes()))
     check_modifiers(errors)
     check_item_sets(errors, items_raw, statuses_raw)
+    check_missions(errors, items, set(enemies), check_outcome)
     check_i18n(errors, warnings)
     check_fx(errors)
     fams = (load(DATA / "enemies.json") or {}).get("families", {})
@@ -1351,6 +1352,171 @@ def main() -> int:
         f"{len(errors)} error(s), {len(warnings)} warning(s)"
     )
     return 1 if errors else 0
+
+
+# --- P9-10: data/missions.json (scripts/domain/missions.gd, scripts/state/mission_state.gd) ---
+MISSION_EFFECTS = {"survey", "clue", "lure", "call", "rescue"}
+MISSION_OPTION_KEYS = {"id", "label", "text", "item", "qty", "light", "effect", "outcome", "risk", "fight", "advance",
+                       "pay_pct", "tally", "stay"}
+MISSION_RISK_KEYS = {"pct", "text", "outcome", "effect", "pay_pct", "advance", "fight"}
+
+
+def check_missions(errors: list, items: dict, enemies: set, check_outcome) -> None:
+    d = load(DATA / "missions.json")
+    if not isinstance(d, dict):
+        errors.append("missions.json: missing or invalid")
+        return
+
+    def whole(v, low=0) -> bool:
+        return isinstance(v, int) and not isinstance(v, bool) and v >= low
+
+    if not whole(d.get("offers", {}).get("per_week"), 1):
+        errors.append("missions.json: offers.per_week must be a whole number >= 1")
+    lengths = [l.get("id") for l in d.get("lengths", [])]
+    if len(set(lengths)) != len(lengths) or not lengths:
+        errors.append("missions.json: lengths need unique ids")
+    if not any(l.get("min_week") == 1 for l in d.get("lengths", [])):
+        errors.append("missions.json: one length must be on offer from week 1")
+    for l in d.get("lengths", []):
+        where = f"missions.json: length '{l.get('id')}'"
+        r = l.get("rooms")
+        if not (isinstance(r, list) and len(r) == 2 and whole(r[0], 8) and whole(r[1], r[0]) and r[1] <= 40):
+            errors.append(f"{where}: rooms must be [min, max] from 8 to 40")
+        for k in ("camps", "firewood", "elites", "min_combat", "extra_links", "reliquias", "item_pct"):
+            if not whole(l.get(k)):
+                errors.append(f"{where}: {k} must be a whole number >= 0")
+        for k in ("min_far", "weight", "min_week"):
+            if not whole(l.get(k), 1):
+                errors.append(f"{where}: {k} must be a whole number >= 1")
+        for k in ("xp_mult", "reward_mult", "provisions_mult"):
+            if not isinstance(l.get(k), (int, float)) or l[k] <= 0:
+                errors.append(f"{where}: {k} must be > 0")
+        if not l.get("name"):
+            errors.append(f"{where}: needs a name")
+
+    def per_length(where: str, v, low=1) -> None:
+        if not isinstance(v, dict) or set(v) != set(lengths) or not all(whole(x, low) for x in v.values()):
+            errors.append(f"{where}: needs a whole number >= {low} for each length {lengths}")
+
+    def fight(where: str, f) -> None:
+        if not isinstance(f, dict) or f.get("pool") not in ("enemy_pool", "elite_pool") or set(f) - {"pool", "count", "extra", "surprise", "text"}:
+            errors.append(f"{where}: fight needs pool enemy_pool / elite_pool (and only count, extra, surprise, text)")
+        elif not 1 <= f.get("count", 1) + f.get("extra", 0) <= 4 or f.get("surprise", "") not in ("", "party", "enemies"):
+            errors.append(f"{where}: fight takes 1-4 enemies and surprise party / enemies")
+
+    def effect(where: str, fx) -> None:
+        if not isinstance(fx, dict) or not fx or set(fx) - MISSION_EFFECTS:
+            errors.append(f"{where}: effect must be one of {sorted(MISSION_EFFECTS)}")
+
+    regions = {r["id"]: r for r in (load(DATA / "regions.json") or {}).get("regions", [])}
+    regular = [rid for rid, r in regions.items() if not r.get("final")]
+    flavor = d.get("regions", {})
+    if set(flavor) != set(regular):
+        errors.append(f"missions.json: regions must name exactly the regular regions {sorted(regular)}")
+    ids = [t.get("id") for t in d.get("types", [])]
+    if len(set(ids)) != len(ids) or "jefe" not in ids:
+        errors.append("missions.json: types need unique ids and the boss hunt 'jefe'")
+    if len(ids) - 1 < 1:
+        errors.append("missions.json: needs a type besides the boss hunt")
+    for t in d.get("types", []):
+        where = f"missions.json: type '{t.get('id')}'"
+        for k in ("name", "text", "objective", "tracker", "done_text"):
+            if not t.get(k):
+                errors.append(f"{where}: needs {k}")
+        for iid in t.get("provisions", {}):
+            if iid not in items:
+                errors.append(f"{where}: provisions name unknown item '{iid}'")
+        if t.get("id") == "jefe":
+            continue
+        if ("goal" in t) == ("goal_pct" in t):
+            errors.append(f"{where}: needs either goal or goal_pct")
+        per_length(f"{where} goal", t.get("goal", t.get("goal_pct")))
+        if "goal_pct" in t and not all(whole(v, 1) and v <= 90 for v in t["goal_pct"].values()):
+            errors.append(f"{where}: goal_pct may ask for at most 90% of the rooms")
+        if "light_tax" in t:
+            per_length(f"{where} light_tax", t["light_tax"])
+        if "carry_slots" in t and not (whole(t["carry_slots"], 1) and t["carry_slots"] * max(t["goal"].values()) <= 12):
+            errors.append(f"{where}: carry_slots must be >= 1 and leave half of the alforja free")
+        fk = t.get("flavor")
+        if fk:
+            for rid in regular:
+                rows = flavor.get(rid, {}).get(fk, [])
+                if not rows or not all(r.get("name") and r.get("text") for r in rows):
+                    errors.append(f"{where}: region '{rid}' needs '{fk}' rows with name and text")
+                if fk == "presa" and not all(r.get("enemy_id") in enemies for r in rows):
+                    errors.append(f"{where}: region '{rid}' hunts an unknown enemy")
+        if any("%s" in t.get(k, "") for k in ("objective", "tracker")) and not fk:
+            errors.append(f"{where}: %s in a text needs a flavor")
+        pr = t.get("prey")
+        if pr is not None:
+            per_length(f"{where} prey clues", pr.get("clues"))
+            per_length(f"{where} prey escort", pr.get("escort"), 0)
+            for k in ("hp_pct", "move_every", "flee_after", "hurt_max_pct"):
+                if not whole(pr.get(k), 1):
+                    errors.append(f"{where}: prey {k} must be a whole number >= 1")
+            trails = next((s["count"] for s in t.get("spots", []) if s.get("kind") == "rastro"), {})
+            if any(trails.get(l, 0) < pr["clues"].get(l, 0) for l in lengths):
+                errors.append(f"{where}: needs at least as many rastro rooms as clues")
+        gu = t.get("guest")
+        if gu is not None:
+            for k in ("hp", "hit_pct", "carried_dmg_pct", "camp_heal_pct", "heal_pct", "death_stress", "leave_stress", "whole_min_pct", "whole_bonus_pct"):
+                if not whole(gu.get(k), 1) or (k.endswith("_pct") and gu[k] > 100):
+                    errors.append(f"{where}: guest {k} must be a whole number >= 1 (and a % at most 100)")
+            if gu.get("heal_item") not in items or not gu.get("carry_mods") or not t.get("tracker_back"):
+                errors.append(f"{where}: guest needs a heal_item, carry_mods and the type a tracker_back")
+        ch = t.get("chase")
+        if ch is not None:
+            per_length(f"{where} chase max", ch.get("max"))
+            if not any(whole(ch.get(k), 1) for k in ("per_carried", "per_move")) or not ch.get("text") \
+                    or not (isinstance(ch.get("count"), list) and len(ch["count"]) == 2 and 1 <= ch["count"][0] <= ch["count"][1] <= 4):
+                errors.append(f"{where}: chase needs per_carried or per_move, max, count [min, max] and text")
+        kinds = {s.get("kind") for s in t.get("spots", [])}
+        if kinds != set(t.get("rooms", {})):
+            errors.append(f"{where}: every spot kind needs its rooms entry and the other way round")
+        for s in t.get("spots", []):
+            if s.get("count") != "goal":
+                per_length(f"{where} spot '{s.get('kind')}' count", s.get("count"))
+            if not 0 <= s.get("min_share", 0) <= 1:
+                errors.append(f"{where}: min_share must be 0-1")
+            for rid in regular:
+                labels = flavor.get(rid, {}).get("labels", {}).get(s.get("kind"), [])
+                if not labels or not all(isinstance(x, str) and x for x in labels):
+                    errors.append(f"{where}: region '{rid}' needs labels for '{s.get('kind')}'")
+        for kind, room in t.get("rooms", {}).items():
+            rw = f"{where} room '{kind}'"
+            if not room.get("name") or not room.get("text"):
+                errors.append(f"{rw}: needs name and text")
+            opts = room.get("options", [])
+            if len(opts) < 2 or len({o.get("id") for o in opts}) != len(opts):
+                errors.append(f"{rw}: needs at least 2 options with unique ids")
+            if not any(not o.get("item") and not o.get("light") for o in opts):
+                errors.append(f"{rw}: needs an option that costs no item and no Luz (nobody may get stuck)")
+            for o in opts:
+                ow = f"{rw} option '{o.get('id')}'"
+                if set(o) - MISSION_OPTION_KEYS:
+                    errors.append(f"{ow}: unknown keys {sorted(set(o) - MISSION_OPTION_KEYS)}")
+                if not o.get("label") or not o.get("text"):
+                    errors.append(f"{ow}: needs label and text")
+                if o.get("item") and o["item"] not in items:
+                    errors.append(f"{ow}: unknown item '{o['item']}'")
+                if o.get("tally") and o["tally"].count("%d") != 1:
+                    errors.append(f"{ow}: tally needs one %d")
+                if "effect" in o:
+                    effect(ow, o["effect"])
+                if "outcome" in o:
+                    check_outcome(ow, o["outcome"])
+                if "fight" in o:
+                    fight(ow, o["fight"])
+                r = o.get("risk")
+                if r is not None:
+                    if set(r) - MISSION_RISK_KEYS or not whole(r.get("pct"), 1) or r["pct"] > 95 or not r.get("text"):
+                        errors.append(f"{ow}: risk needs pct 1-95 and text, and only {sorted(MISSION_RISK_KEYS)}")
+                    if "effect" in r:
+                        effect(ow + " risk", r["effect"])
+                    if "outcome" in r:
+                        check_outcome(ow + " risk", r["outcome"])
+                    if "fight" in r:
+                        fight(ow + " risk", r["fight"])
 
 
 # --- P1-06: data/balance.json ------------------------------------------------------------
