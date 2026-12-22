@@ -48,6 +48,10 @@ class TargetsTest(unittest.TestCase):
         # An old log without campaign_start: the week going down starts a new campaign.
         old = [{"kind": "week", "week": 2}, {"kind": "week", "week": 3}, {"kind": "session", "week": 1}]
         self.assertEqual(len(tr.split_campaigns(old)), 2)
+        # P9-80: two save slots played in turns are two campaigns; lines without a slot are slot 1's.
+        turns = [{"kind": "week", "week": 9}, {"kind": "campaign_start", "week": 1, "slot": 2}, {"kind": "week", "week": 10, "slot": 1},
+                 {"kind": "week", "week": 2, "slot": 2}, {"kind": "week", "week": 11, "slot": 1}]
+        self.assertEqual([[r["week"] for r in c] for c in tr.split_campaigns(turns)], [[9, 10, 11], [1, 2]])
         # soak_session lines belong to no campaign.
         self.assertEqual(len(tr.split_campaigns(rows + [{"kind": "soak_session", "week": 9, "result": "ok"}])), 2)
 
