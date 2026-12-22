@@ -1396,6 +1396,12 @@ BALANCE_KEYS = {
     "taller.max_rank": "pos", "taller.top_rank_fragmentos": "int>=0", "taller.weapon_damage_per_rank": "int>=0",
     "taller.weapon_accuracy_per_rank": "int>=0", "taller.armor_prot_per_rank": "int>=0", "taller.armor_hp_per_rank": "int>=0",
     "scouting.max_pct": "pos",
+    "bonds.fight_chance": "chance", "bonds.camp_chance": "chance", "bonds.max_per_hero": "pos",
+    "bonds.pleito_chance": "chance", "bonds.pleito_chance_tense": "chance", "bonds.tense_stress": "pos",
+    "bonds.compadres_accuracy": "int>=0", "bonds.compadres_dodge": "int>=0", "bonds.compadres_stress_pct": "int",
+    "bonds.pleito_accuracy": "int", "bonds.pleito_dodge": "int", "bonds.pleito_stress_pct": "int>=0",
+    "bonds.grief_stress": "int>=0", "bonds.camp_relief": "int>=0", "bonds.camp_sting": "int>=0",
+    "bonds.care_ease_chance": "chance", "bonds.ease_one_chance": "chance", "bonds.cantina_chance": "chance",
 }
 
 # P1-17: every Luz tier needs these keys (numbers are percent points / stress; may be negative).
@@ -1457,6 +1463,12 @@ def check_balance(errors: list) -> None:
     if not isinstance(rc, list) or len(rc) != int(get("taller.max_rank") or 0) + 1 \
             or any(not isinstance(c, int) or c < 0 for c in rc) or rc[2:] != sorted(rc[2:]):
         errors.append("balance.json: taller.rank_costs needs max_rank + 1 whole numbers >= 0, rising from rank 2 (P3-05d)")
+    # P9-11c: a bond helps (compadres) or hurts (pleito), a little: at most 5 points, 20% stress.
+    for k, sign in (("compadres", 1), ("pleito", -1)):
+        for stat, most in (("accuracy", 5), ("dodge", 5), ("stress_pct", 20)):
+            v = (get(f"bonds.{k}_{stat}") or 0) * sign * (-1 if stat == "stress_pct" else 1)
+            if not 0 <= v <= most:
+                errors.append(f"balance.json: bonds.{k}_{stat} must {'help' if sign > 0 else 'hurt'} by at most {most}")
     tpm = get("hub.tier_price_mult")
     if not isinstance(tpm, list) or len(tpm) != 3 or tpm != sorted(tpm) or any(not isinstance(x, (int, float)) or x < 1 for x in tpm):
         errors.append("balance.json: hub.tier_price_mult must be 3 rising multipliers >= 1 (one per resolve tier)")
@@ -1690,13 +1702,13 @@ HINT_FIRE = re.compile(r'(?:HintCardScript\.(?:fire|inline)\([^,()]+,\s*|_hint\(
 # P9-11: what the heroes say (data/barks.json, scripts/domain/barks.gd): known triggers that
 # the game fires, known classes / Quebrantos / Virtudes, both sexes for a line that has one,
 # short enough for the bubble, and pools big enough that no line repeats back to back.
-BARK_KEYS = {"id", "trigger", "class", "sex", "affliction", "virtud", "text"}
+BARK_KEYS = {"id", "trigger", "class", "sex", "affliction", "virtud", "bond", "text"}
 BARK_TRIGGER_KEYS = {"priority", "chance", "who", "mood", "where"}
 BARK_SETTINGS = {"cooldown_s", "gather_s", "urgent_priority", "recent", "class_weight", "mood_chance",
                  "read_base_s", "read_per_char_s", "read_floor_base_s", "read_floor_per_char_s"}
 BARK_MAX = 60  # characters: one line across the heroes' half at the largest text size
 BARK_CLASS_MIN = 12  # lines of its own per class, for a man and for a woman (P9-11b)
-BARK_NAMED = {"ally_dead"}  # triggers whose lines may use {name}
+BARK_NAMED = {"ally_dead", "bond_compadres", "bond_pleito"}  # triggers whose lines may use {name}
 BARK_BY = {"quebranto": "affliction", "quebrado": "affliction"}  # lines only for one of these
 # "estoy cansado / cansada": a line for both sexes can't give the speaker's away.
 BARK_GENDERED = re.compile(r"\b(?:estoy|ando|qued[oé]|soy|sigo|me siento|voy)\s+(?:muy |tan |medio |bien |ya )?"
@@ -1730,7 +1742,7 @@ def check_barks(errors: list, classes: set) -> None:
     for key, const in (("affliction", "AFFLICTIONS"), ("virtud", "VIRTUDES")):
         m = re.search(rf"const {const} := (\[[^\]]*\])", src)
         known[key] = set(json.loads(m.group(1))) if m else set()
-    known["class"], known["sex"] = classes, {"m", "f"}
+    known["class"], known["sex"], known["bond"] = classes, {"m", "f"}, {"compadres", "pleito"}
     ids, texts, ok = set(), {}, []
     for l in lines:
         if not isinstance(l, dict) or not l.get("id") or not isinstance(l.get("text"), str) or not l["text"].strip():
@@ -1766,7 +1778,7 @@ def check_barks(errors: list, classes: set) -> None:
     # (per Quebranto / Virtud too), the same number of lines for men and women.
     def pool(tid, cls, sex, **mind):
         return [l for l in ok if l["trigger"] == tid and l.get("class", cls) == cls and l.get("sex", sex) == sex
-                and all(l.get(k, mind.get(k)) == mind.get(k) for k in ("affliction", "virtud"))]
+                and all(l.get(k, mind.get(k)) == mind.get(k) for k in ("affliction", "virtud", "bond"))]
     for tid in trig:
         minds = [{BARK_BY[tid]: v} for v in sorted(known[BARK_BY[tid]])] if tid in BARK_BY else \
             ([{"virtud": v} for v in sorted(known["virtud"])] if tid == "virtud" else [{}])

@@ -106,9 +106,9 @@ func say(trigger: String, about: Dictionary = {}, other: Dictionary = {}) -> voi
 	_waiting = b
 
 
-## func(a, b) -> String: the bond between two heroes; none yet.
+## func(a, b) -> String: the bond between two heroes (P9-11c).
 func _bond_of() -> Callable:
-	return Callable()
+	return GameState.bond_between
 
 
 ## The heroes standing on the stage.

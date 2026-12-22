@@ -18,6 +18,7 @@ const BalanceScript := preload("res://scripts/domain/balance.gd")
 const HeroDamageScript := preload("res://scripts/domain/hero_damage.gd")
 const LightSystemScript := preload("res://scripts/domain/light_system.gd")
 const HintCardScript := preload("res://scripts/ui/hint_card.gd")
+const BondsScript := preload("res://scripts/domain/bonds.gd")
 
 ## A hero is waiting for the player's choice.
 signal hero_turn_started(hero: Dictionary)
@@ -168,6 +169,7 @@ func start(p_party: Array, p_enemies: Array, p_hero_units: Array, p_enemy_units:
 		if h is Dictionary and not h.get("dead", false):
 			for ss in h.get("start_status", []):
 				_try_apply(h, ss, false, "")
+	BondsScript.arm(GameState.bonds, party)
 	_refresh_markers()
 	_collapse_ranks()
 	_hint("fight_start")
@@ -448,6 +450,7 @@ func _sort_initiative(a: Dictionary, b: Dictionary) -> bool:
 
 
 func _process_turn() -> void:
+	_mourn()
 	_refresh_units()
 	if _check_end():
 		return
@@ -555,6 +558,7 @@ func _close_fight() -> void:
 			StatusEffectsScript.clear(h)
 			# Camp buffs last a number of fights (P3-07).
 			CampingSystemScript.tick_fight(h)
+	BondsScript.disarm(party)
 	for e in enemies:
 		StatusEffectsScript.clear(e)
 	for u in hero_units:
@@ -1656,7 +1660,16 @@ func _party_snapshot() -> Array:
 	return out
 
 
+## P9-11c: whoever just fell hurts their compadres, and their bonds stop counting.
+func _mourn() -> void:
+	if party.any(func(h): return h is Dictionary and bool(h.get("dead", false)) and not bool(h.get("mourned", false))):
+		for l in BondsScript.mourn(GameState.bonds, party, _stress_after_mods):
+			_log(l, "aa88cc")
+		BondsScript.arm(GameState.bonds, party)
+
+
 func _animate_party_changes(before: Array) -> void:
+	_mourn()
 	for k in party.size():
 		var h: Dictionary = party[k]
 		var b: Dictionary = before[k]
