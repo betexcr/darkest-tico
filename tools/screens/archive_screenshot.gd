@@ -88,6 +88,19 @@ func _run() -> void:
 		dlg.find_child("ArchiveCard", true, false).focus_page()
 		await _snap("bestiario")
 		dlg.hide()
+		var ach = root.get_node("Achievements")
+		ach.enabled = true
+		root.get_node("Records").set_record("achievements", {})
+		var t0: int = Time.get_ticks_usec()
+		ach.campaign_facts()
+		print("campaign_facts: %d us" % (Time.get_ticks_usec() - t0))
+		ach.check("fight", {"light": 0})
+		await create_timer(0.6).timeout
+		await _snap("logro_aviso")
+		dlg = archive.open(hub, "logros", "con_la_luz_apagada")
+		await _snap("logros")
+		ach.enabled = false
+		dlg.hide()
 		hub._buildings["cementerio"].grab_focus()
 		await _snap("cementerio_pueblo")
 		hub.open_building("cementerio")

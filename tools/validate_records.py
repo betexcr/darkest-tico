@@ -2,6 +2,8 @@
   - data/epitaphs.json (Cementerio, P9-40): a line per class, per region and per way to die.
   - data/bestiary.json (Bestiario, P9-60): lore for every enemy, the kills that open each part,
     and every boss and roaming mini-boss listed as rare.
+  - data/achievements.json (Logros, P9-82): about 30, unique ids and store ids, facts that
+    scripts/autoload/achievements.gd really gathers, and a test that unlocks each.
 """
 import json
 import re
@@ -31,6 +33,7 @@ def check(errors: list) -> None:
     regions = {r.get("id") for r in _load("regions.json").get("regions", [])}
     check_epitaphs(errors, enemies, heroes, regions)
     check_bestiary(errors, enemies)
+    check_achievements(errors, regions)
 
 
 def _check_text(errors: list, where: str, text) -> None:
@@ -89,3 +92,35 @@ def check_bestiary(errors: list, enemies: dict) -> None:
                 errors.append(f"bestiary.json: reveal.{kind}.{part} must be a whole number of kills")
     for i in sorted(_boss_ids() - set(data.get("rare", []))):
         errors.append(f"bestiary.json: '{i}' is a boss or a roaming mini-boss, list it in rare")
+
+
+def check_achievements(errors: list, regions) -> None:
+    rows = _load("achievements.json").get("achievements", [])
+    code = (DATA.parent / "scripts/autoload/achievements.gd").read_text(encoding="utf-8")
+    facts = set(re.findall(r'"([a-z_]+)":', code)) | set(re.findall(r'out\["([a-z_]+)"\]', code)) | {"moment"}
+    facts |= {f"cleared_{r}" for r in regions}
+    test = (DATA.parent / "tests/test_achievements.gd").read_text(encoding="utf-8")
+    if len(rows) < 30:
+        errors.append(f"achievements.json: {len(rows)} achievements, doc 02 §13.3 asks for 30 or more")
+    seen: set = set()
+    for a in rows:
+        i = a.get("id", "?")
+        for key in (i, a.get("store_id", "")):
+            if not key or key in seen:
+                errors.append(f"achievements.json: '{i}' needs its own id and store_id")
+            seen.add(key)
+        for key in ("name", "text"):
+            if not str(a.get(key, "")).strip():
+                errors.append(f"achievements.json: '{i}' has no {key}")
+        when = a.get("when", {})
+        if not when:
+            errors.append(f"achievements.json: '{i}' has no conditions")
+        for fact, want in when.items():
+            if fact not in facts:
+                errors.append(f"achievements.json: '{i}' asks for '{fact}', a fact achievements.gd doesn't gather")
+            if isinstance(want, dict) and set(want) != {"max"}:
+                errors.append(f"achievements.json: '{i}': a condition is a number, a text, true/false or {{max}}")
+        if when.get("moment") not in (None, "fight", "expedition", "ending", "town"):
+            errors.append(f"achievements.json: '{i}' has an unknown moment '{when['moment']}'")
+        if f'"{i}"' not in test:
+            errors.append(f"tests/test_achievements.gd never unlocks '{i}'")

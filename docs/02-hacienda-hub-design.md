@@ -371,6 +371,16 @@ One dialog holds the hacienda's books, so the hub needs only one more button: *A
 
 A page per enemy that fills in as the party fights it: doc 05 §2.8.
 
+### 13.3 Logros (P9-82)
+
+37 achievements (30 or more, the validator checks) in `data/achievements.json`, 7 of them secret: the page shows neither their name nor their text until they are unlocked. They belong to the player: kept in `user://records.json`, shared by the save slots, never lost with a campaign.
+
+- `when` lists facts that must all hold. Campaign facts are looked at whenever the town changes, so a save from before P9 gets what it already earned; a won fight, the end of an expedition and the ending bring their own.
+- "All of them" goals count what is missing (`classes_left`, `champion_left`…), so new content raises the bar by itself.
+- A notice at the top of the screen (6 seconds, no clicks, no sound; several at once share it) says which one.
+- Nothing unlocks while the dev menu's endless money is on.
+- A store's achievements connect to the signal `Achievements.unlocked(id, store_id)`; `Achievements.sync()` repeats it for the ones already unlocked. Never rename an id.
+
 ## 14) Cementerio de la Hacienda (P9-40)
 
 A building of the town (`cementerio` in `data/town.json`) with a gravestone per hero who died. It has no upgrades and no prices.

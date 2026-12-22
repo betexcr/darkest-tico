@@ -334,7 +334,7 @@
       "category": "hacienda",
       "title": "Archivo Familiar",
       "text": "Los libros de la hacienda, en el botón «Archivo» del pueblo o con F2. La Bitácora apunta cada expedición: semana, región, dificultad, cuadrilla, cómo terminó, qué trajo y quién no volvió. Guarda las últimas {limits.expedition_log}; los totales cuentan toda la campaña.",
-      "see": ["bestiario", "dificultad", "reclutas"]
+      "see": ["bestiario", "logros", "dificultad", "reclutas"]
     },
     {
       "id": "bestiario",
@@ -343,6 +343,14 @@
       "text": "Una página por enemigo, que se llena peleando: el retrato al toparse con él, cada habilidad cuando la usa y, después de vencerlo varias veces, sus elementos y resistencias, lo que se cuenta de él y lo que suelta. Los jefes y los mini-jefes errantes sueltan sus secretos más rápido, pero esconden sus mañas hasta que las muestran.",
       "bullets": ["Se abre en el pueblo con «Archivo» (F2) o en una pelea con B, o desde el panel del enemigo."],
       "see": ["archivo", "lentes", "jefes", "botin"]
+    },
+    {
+      "id": "logros",
+      "category": "hacienda",
+      "title": "Logros",
+      "text": "Cosas que vale la pena contar: cada una se consigue una sola vez y queda para todas las campañas y todas las ranuras de guardado. Sale un aviso arriba de la pantalla cuando se consigue uno. Los secretos no dicen nada hasta que pasan.",
+      "bullets": ["Se ven en el pueblo con «Archivo» (F2), en la pestaña Logros."],
+      "see": ["archivo", "bestiario"]
     },
     {
       "id": "cementerio",

@@ -108,6 +108,7 @@ func _choose(ending_id: String) -> void:
 	if e.is_empty():
 		return
 	SaveService.save_game()
+	Achievements.check("ending")
 	_show_ending(e)
 
 

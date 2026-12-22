@@ -372,6 +372,10 @@ func _after_action(enemy_before: Array, party_before: Array) -> void:
 	_process_turn()
 
 
+func round_number() -> int:
+	return _round
+
+
 func _start_round() -> void:
 	_round += 1
 	if _round > 1:

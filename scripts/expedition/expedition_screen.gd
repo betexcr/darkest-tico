@@ -1955,6 +1955,8 @@ func _on_combat_over(victory: bool) -> void:
 		GameState.mark_node_cleared(_combat_node_id)
 	GameState.ledger_add("fights")
 	GameState.note_fight_won()
+	Achievements.check("fight", Achievements.fight_facts(_combat, GameState.mission_light,
+		roaming and not _combat.enemies.any(func(e): return bool(e.get("fled", false)))))
 	var won_pay: int = 0
 	var won_rel: int = 0
 	if roaming:
@@ -2012,6 +2014,7 @@ func _on_combat_over(victory: bool) -> void:
 
 func _end_expedition(reason: String, text: String) -> void:
 	GameState.log_mission_end(reason)
+	Achievements.check("expedition", Achievements.expedition_facts(reason))
 	_mode = Mode.ENDED
 	_clear_skills()
 	_open_event(tr("Fin de la expedición"), text)

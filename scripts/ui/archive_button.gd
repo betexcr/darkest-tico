@@ -14,7 +14,7 @@ func _init() -> void:
 	text = tr("Archivo")
 	CardScript.set_font_size(self, 14)
 	size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	tooltip_text = tr("Archivo Familiar (F2)\nLa Bitácora de las expediciones y el Bestiario de lo que se han topado.")
+	tooltip_text = tr("Archivo Familiar (F2)\nLa Bitácora de las expediciones, el Bestiario de lo que se han topado y los Logros.")
 	pressed.connect(open)
 
 
