@@ -31,6 +31,9 @@ extends SceneTree
 ##                     explorar | altares | santos | caza | vecino (always that encargo, drawn for it) | mix
 ##                     (the week's encargos and the boss hunts, chosen like a player; the default) | all
 ##                     (with --missions N: N parties for every type and length, the same N each)
+##   --trial T         start at the Tth party of --mission all (0 = the first): repeats one expedition of a
+##                     table with --missions 1, the same --seed, --tier and --mission, or splits a run in two
+##   --log             print every line of the expedition's log
 ##   --length L        corta | media | larga (default media); with --mission all only that length
 ##   --tier ID         measure one difficulty on its own: locks it, goes round every region (--region
 ##                     all), and starts with a party that has just reached it there: the lowest level the
@@ -172,7 +175,7 @@ var _gs
 var _loader
 var _scene: PackedScene
 var _opts := {"missions": 0, "campaigns": 3, "weeks": 8, "seed": 1, "route": "full", "difficulty": "aprendiz", "set": [], "party": [], "region": "",
-	"start-level": 0, "start-ranks": 1, "start-gear": 0, "start-colones": -1, "quiet": false, "real-ui": false, "mission": "", "length": "", "tier": "", "rows": ""}
+	"start-level": 0, "start-ranks": 1, "start-gear": 0, "start-colones": -1, "quiet": false, "real-ui": false, "mission": "", "length": "", "tier": "", "rows": "", "trial": -1, "log": false}
 var _finished: String = ""
 var _uses: Dictionary = {}
 ## P9-10e: the mission side of the bot, and the cells of --mission all: [type, length].
@@ -225,10 +228,10 @@ func _run() -> void:
 	for c in int(_opts["campaigns"]):
 		if not _cells.is_empty():
 			# The same parties and dice for every type and length.
-			seed(hash([int(_opts["seed"]), c / _cells.size()]))
+			_trial = int(_opts["trial"]) + c / _cells.size()
+			seed(hash([int(_opts["seed"]), _trial]))
 			_opts["mission"] = _cells[c % _cells.size()][0]
 			_opts["length"] = _cells[c % _cells.size()][1]
-			_trial = c / _cells.size()
 		_new_campaign()
 		var rows: Array = []
 		for w in int(_opts["weeks"]):
@@ -277,7 +280,7 @@ func _parse_args() -> void:
 				_opts["campaigns"] = int(val)
 				_opts["weeks"] = 1
 				k += 1
-			"--campaigns", "--weeks", "--seed", "--start-level", "--start-ranks", "--start-gear", "--start-colones":
+			"--campaigns", "--weeks", "--seed", "--start-level", "--start-ranks", "--start-gear", "--start-colones", "--trial":
 				_opts[flag.trim_prefix("--")] = int(val)
 				k += 1
 			"--reserve":
@@ -304,6 +307,8 @@ func _parse_args() -> void:
 			"--quiet":
 				# P6-51: only the one-line progress per campaign (tools/soak_campaigns.gd).
 				_opts["quiet"] = true
+			"--log":
+				_opts["log"] = true
 			"--real-ui":
 				_opts["real-ui"] = true
 			"--no-seasons":
@@ -338,9 +343,13 @@ func _setup_missions() -> void:
 		for t in MissionsScript.offer_types():
 			for l in lengths:
 				_cells.append([t, l])
-		_opts["campaigns"] = maxi(int(_opts["missions"]), 1) * _cells.size()
 	elif str(_opts["length"]) == "":
 		_opts["length"] = "media"
+	if int(_opts["trial"]) >= 0 and _cells.is_empty():
+		_cells = [[str(_opts["mission"]), str(_opts["length"])]]
+	if not _cells.is_empty():
+		_opts["trial"] = maxi(int(_opts["trial"]), 0)
+		_opts["campaigns"] = maxi(int(_opts["missions"]), 1) * _cells.size()
 
 
 func _new_campaign() -> void:
@@ -1176,6 +1185,7 @@ func _expedition(row: Dictionary) -> void:
 	_bot.start()
 	var before: Dictionary = _purse()
 	var mission: Dictionary = _gs.mission  # end_mission_abandon lets go of it
+	var camps: Array = _gs.camped_node_ids
 	_finished = ""
 	var screen = _scene.instantiate()
 	if not bool(_opts["real-ui"]):
@@ -1183,6 +1193,8 @@ func _expedition(row: Dictionary) -> void:
 	screen.expedition_finished.connect(func(reason: String): _finished = reason)
 	root.add_child(screen)
 	await process_frame
+	if bool(_opts["log"]):
+		screen._combat.logged.connect(func(t, _c): print("    ", t))
 	var policy = SimPolicyScript.new(screen._combat, _gs, "smart")
 	policy.use_items = true
 	var fights: Array = []
@@ -1278,6 +1290,8 @@ func _expedition(row: Dictionary) -> void:
 	row["deaths"] = deaths
 	row["max_stress"] = max_stress
 	row["breaks"] = ", ".join(breaks)
+	row["camped"] = not camps.is_empty()
+	row["camps"] = camps.size()
 	_note_balance(row, before, mission)
 	row["loot"] = int(_gs.mission_ledger.get("loot_colones", 0)) + int(_gs.mission_ledger.get("objective_colones", 0))
 	_bot.note_result(_gs.selected_mission_region_path, str(row["difficulty"]), _gs.party, str(row["mission"]), _finished == "objective")
@@ -1343,7 +1357,7 @@ func _append_row(row: Dictionary) -> void:
 	var out: Dictionary = {"seed": int(_opts["seed"]), "route": str(_opts["route"])}
 	for k in ["week", "region", "difficulty", "mission", "length", "levels", "result", "fled_fight", "gave_up", "deaths", "rooms_total", "rooms_seen", "moves",
 			"max_stress", "stress_start", "stress_end", "stress_up", "breaks", "gained", "used", "bill", "xp", "reliquias", "fragmentos", "have", "need", "done", "pay_pct",
-			"tally", "guest_hp", "light_end", "unfed", "hunger", "camped"]:
+			"tally", "guest_hp", "light_end", "unfed", "hunger", "camps"]:
 		if row.has(k):
 			out[k] = row[k]
 	out["fights"] = row["fights"].size()

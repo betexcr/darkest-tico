@@ -29,6 +29,8 @@ const REST_STRESS := 45
 const KEEP_LIGHT := 40
 ## With a neighbour to bring back and somebody dead, still finishes from this many rooms away.
 const CLOSE_TO_HOME := 3
+## Lets the prey go after it has run this many times, if the party is worn.
+const MAX_ESCAPES := 3
 ## The neighbour gets a bandage under this share of their PV.
 const GUEST_HURT := 0.6
 ## An average stress above which a party takes no boss and no long mission.
@@ -187,7 +189,7 @@ func almost_there() -> bool:
 ## The next steps, [here, next, …]; [] = nothing left to walk to: go home. (Not for the boss hunt, whose
 ## route is playtest_campaign._next_path.)
 func next_path() -> Array:
-	if should_go_home():
+	if should_go_home() or (int(gs.mission.get("prey", {}).get("escapes", 0)) >= MAX_ESCAPES and not fit()):
 		return []
 	if worn_out() and not bool(gs.mission.get("done", false)):
 		var rest: Array = _nearest(gs.mission_nodes_index.keys().filter(func(id): return id != gs.current_node_id \
