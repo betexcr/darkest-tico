@@ -7699,9 +7699,10 @@ msgid "Ropa vieja y recuerdos. Alguien se acuerda de su casa."
 msgstr ""
 
 #: data/curios.json
+#, fuzzy
 msgctxt "data:curios:curios.libreta_de_deudas:name"
 msgid "Libreta de deudas"
-msgstr ""
+msgstr "Debt Ledger"
 
 #: data/curios.json
 msgctxt "data:curios:curios.libreta_de_deudas:text"
@@ -13033,9 +13034,10 @@ msgid "Le entra a un héroe al quedar en 0 PV, por un golpe, una trampa o un col
 msgstr ""
 
 #: data/glossary.json
+#, fuzzy
 msgctxt "data:glossary:entries.golpe_de_gracia:title"
 msgid "Golpe de gracia"
-msgstr ""
+msgstr "Last Breath"
 
 #: data/glossary.json
 msgctxt "data:glossary:entries.golpe_de_gracia:text"
@@ -13083,9 +13085,10 @@ msgid "No es lo mismo que la posición: el rango es el nivel de una habilidad, d
 msgstr ""
 
 #: data/glossary.json
+#, fuzzy
 msgctxt "data:glossary:entries.empujones:title"
 msgid "Empujones"
-msgstr ""
+msgstr "Shoves"
 
 #: data/glossary.json
 msgctxt "data:glossary:entries.empujones:text"
@@ -13247,9 +13250,10 @@ msgid "Las habilidades de vigilancia evitan la emboscada."
 msgstr ""
 
 #: data/glossary.json
+#, fuzzy
 msgctxt "data:glossary:entries.trampas:title"
 msgid "Trampas"
-msgstr ""
+msgstr "Traps"
 
 #: data/glossary.json
 msgctxt "data:glossary:entries.trampas:text"
@@ -15245,7 +15249,7 @@ msgstr "Jet Bracelet"
 
 #: data/items.json
 msgctxt "data:items:items.pulsera_de_azabache:description"
-msgid "Contra el mal de ojo, como la de los chiquitos. La del mal de ojo, como a los chiquitos."
+msgid "Contra el mal de ojo, como la que les ponen a los chiquitos. Para esto nadie está muy viejo."
 msgstr "Against the evil eye, like the ones they put on babies. You are never too old for it."
 
 #: data/items.json
@@ -17280,7 +17284,7 @@ msgstr "Burning"
 
 #: data/statuses.json
 msgctxt "data:statuses:statuses.quemado:description"
-msgid "Pierde PV al inicio de cada turno por las quemaduras; atraviesa la protección. Se cura con sábila o ungüento (P6-13)."
+msgid "Pierde PV al inicio de cada turno por las quemaduras; atraviesa la protección. Se cura con sábila o ungüento."
 msgstr "Loses HP at the start of each turn from the burns; goes through protection. Cured with aloe or ointment."
 
 #: data/statuses.json
@@ -17735,9 +17739,10 @@ msgid "Le pedí al herrero del cráter una llave para cerrar lo que había abier
 msgstr ""
 
 #: data/story.json
+#, fuzzy
 msgctxt "data:story:mutations.agua_estancada:name"
 msgid "Agua estancada"
-msgstr ""
+msgstr "Stagnant Water"
 
 #: data/story.json
 msgctxt "data:story:mutations.agua_estancada:text"
@@ -17815,9 +17820,10 @@ msgid "Acto II: El Corazón del Portón"
 msgstr ""
 
 #: data/story.json
+#, fuzzy
 msgctxt "data:story:finale.acts.acto_corazon:boss_name"
 msgid "El Corazón del Portón"
-msgstr ""
+msgstr "The Heart of the Gate"
 
 #: data/story.json
 msgctxt "data:story:finale.acts.acto_corazon:boss_label"
@@ -17840,9 +17846,10 @@ msgid "Acto III: El Pacto del Abuelo"
 msgstr ""
 
 #: data/story.json
+#, fuzzy
 msgctxt "data:story:finale.acts.acto_pacto:boss_name"
 msgid "El Pacto del Abuelo"
-msgstr ""
+msgstr "Grandfather's Pact"
 
 #: data/story.json
 msgctxt "data:story:finale.acts.acto_pacto:boss_label"
@@ -19475,9 +19482,10 @@ msgid "Bosque Nuboso Maldito"
 msgstr ""
 
 #: data/regions/bosque.json
+#, fuzzy
 msgctxt "data:regions/bosque::boss_name"
 msgid "La Segua de Niebla"
-msgstr ""
+msgstr "The Segua of the Mist"
 
 #: data/regions/bosque.json
 msgctxt "data:regions/bosque:hazards.flora_venenosa:name"
@@ -19635,9 +19643,10 @@ msgid "Cañaverales Profanados"
 msgstr ""
 
 #: data/regions/canaverales.json
+#, fuzzy
 msgctxt "data:regions/canaverales::boss_name"
 msgid "El Capataz de Ceniza"
-msgstr ""
+msgstr "The Ash Foreman"
 
 #: data/regions/canaverales.json
 msgctxt "data:regions/canaverales:hazards.fuego_en_el_canal:name"
@@ -19795,9 +19804,10 @@ msgid "El Portón del Pacto"
 msgstr ""
 
 #: data/regions/porton.json
+#, fuzzy
 msgctxt "data:regions/porton::boss_name"
 msgid "El Pacto del Abuelo"
-msgstr ""
+msgstr "Grandfather's Pact"
 
 #: data/regions/porton.json
 msgctxt "data:regions/porton:hazards.nombres_en_la_pared:name"
@@ -19930,9 +19940,10 @@ msgid "Pueblo Fantasma de Cartago Viejo"
 msgstr ""
 
 #: data/regions/pueblo_fantasma.json
+#, fuzzy
 msgctxt "data:regions/pueblo_fantasma::boss_name"
 msgid "La Campanera Sin Rostro"
-msgstr ""
+msgstr "The Faceless Bell Ringer"
 
 #: data/regions/pueblo_fantasma.json
 msgctxt "data:regions/pueblo_fantasma:hazards.salida_falsa:name"
@@ -20090,9 +20101,10 @@ msgid "Ruinas Volcánicas"
 msgstr ""
 
 #: data/regions/ruinas_volcanicas.json
+#, fuzzy
 msgctxt "data:regions/ruinas_volcanicas::boss_name"
 msgid "El Herrero del Cráter"
-msgstr ""
+msgstr "The Crater Smith"
 
 #: data/regions/ruinas_volcanicas.json
 msgctxt "data:regions/ruinas_volcanicas:hazards.pulso_de_calor:name"
@@ -20250,9 +20262,10 @@ msgid "Sótanos de la Hacienda"
 msgstr "Hacienda Cellars"
 
 #: data/regions/sotanos.json
+#, fuzzy
 msgctxt "data:regions/sotanos::boss_name"
 msgid "El Mayordomo Hundido"
-msgstr ""
+msgstr "The Sunken Butler"
 
 #: data/regions/sotanos.json
 msgctxt "data:regions/sotanos:generator:labels.safe.0"

@@ -17,6 +17,17 @@ Newest entry first. Every agent session ends by adding an entry here (rules: [..
 
 ---
 
+## 2026-12-22 (101) — P9-90b — English: items, skills, enemies, statuses
+- **Agent / branch:** Claude Code (orchestrator + task agent) / `betomm/kind-shannon-q7eqk0`
+- **Status after session:** P9-90b done.
+- **P9-90b:**
+  - Changed: `locale/en.po`, `docs/16-english-glossary.md`. No code, no Spanish text.
+  - Verified: `tools/validate_data.py` 0 errors; `test_i18n` passes; `tools/ui_audit.gd -- --lang en` at text size 1.0 and 1.3: 68 screens, 0 findings. Its 82 "looks Spanish" lines were read: none comes from these nine files (they are curios, regions, story, town events and Glosario texts, or names that stay in Spanish). Three screenshots at 1.3 looked at (Trades Hall, enemy panel, hero sheet).
+  - Not verified: the full Godot suite (not needed for this task); not every ability name was seen on screen; no native reader yet (P9-90d).
+  - Decided for the owner: *mandador* is "overseer" (Restless Overseer) so it differs from *capataz* "foreman" (The Ash Foreman). Enemies named in the plural became singular groups (Granary Rat Pack, Belfry Bat Swarm) so "%s uses %s." reads right. The Viejo del Monte has the article (The Old Man of the Woods), as in the glossary. *Chancletazo* is "Flying Flip-Flop".
+  - Spanish source slips found, not fixed (out of scope; fixing them changes the msgid, so the English entry has to be carried over): `data/statuses.json` `quemado` description shows the task id "(P6-13)" to the player; `data/items.json` `pulsera_de_azabache` description says the same thing twice ("Contra el mal de ojo, como la de los chiquitos. La del mal de ojo, como a los chiquitos."). The English already reads clean in both.
+- **Next step:** P9-90c, then the English top-up for texts other P9 tasks add.
+
 ## 2026-12-21 (100) — P9-90a — English: term glossary and every interface text
 - **Agent / branch:** Claude Code (orchestrator + task agent) / `betomm/kind-shannon-q7eqk0`
 - **Status after session:** P9-90a done.
