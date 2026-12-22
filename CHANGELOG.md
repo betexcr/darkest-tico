@@ -45,8 +45,19 @@ Add your lines under `## [Sin publicar]` in the same commit as the change.
 - Los héroes hablan: comentan los críticos, las muertes, el hambre, la fogata y sus propios Quebrantos en un globo sobre la cabeza y en el registro. Se apaga en Ajustes, *Frases de los héroes*.
 - Cada oficio habla a su manera: 15 frases propias para cada una de las 16 clases.
 - **Compadres y pleitos**: los héroes que pelean y acampan juntos pueden volverse compadres (se ayudan en la pelea y duermen mejor) o agarrarse en un pleito (se estorban). Si un compadre muere, el otro lo sufre. Los pleitos se arreglan en la Iglesia, en la Cantina o cuidándose en la fogata. Los vínculos se ven en la ficha de cada héroe.
+- **Encargos.** Cada semana llegan tres encargos a la hacienda, además de los jefes de cada región: cortos, medianos o largos, con su paga, su experiencia y las provisiones que conviene llevar.
+- **Reconocer el terreno**: hay que dejar la región en el mapa. Desde un mirador se ven varios cuartos sin pisarlos.
+- Al cumplir el encargo, la cuadrilla escoge: volver y cobrar, o seguir explorando y arriesgarlo todo. También después de vencer a un jefe.
+- **Limpiar los altares**: mientras un altar siga en pie, la candela se gasta más rápido. Agua bendita, golpes o un rezo al revés.
+- **Los santos robados**: hay que cargar los santos de la ermita en la alforja. Pesan, ocupan campo y atraen visitas.
+- **Espanto suelto**: uno de los grandes anda por la libre. Hay que leerle el rastro, ponerle un cebo o llamarlo a gritos, y vencerlo antes de que se escape.
+- **Sacar a un vecino**: hay gente que no volvió. Hay que encontrarla y traerla con vida hasta la entrada, a pie o a cuestas, con los guardianes detrás.
 
 ### Dev notes
+- P9-10a: missions framework (`data/missions.json`, `scripts/domain/missions.gd`, `scripts/state/mission_state.gd`, doc 13 §3.9), mission lengths, the hub's board, the objective tracker, *Reconocer el terreno*.
+- P9-10b: mission types `altares` and `santos` (type keys `light_tax`, `carry_slots`, `chase`).
+- P9-10c: mission type `caza` (`prey`), built on the roaming mini-boss's hooks.
+- P9-10d: mission type `vecino` (`guest`; `GameState.guest_draws_attack` / `hit_guest` in the combat controller).
 - Written hero lines (P9-11a): `data/barks.json`, `scripts/domain/barks.gd`, `scripts/ui/bark_layer.gd`, setting `hero_barks`, validator `check_barks`.
 - 240 class lines in `data/barks.json` (P9-11b); the validator requires 12 per class and sex.
 - Bonds between heroes (P9-11c): `scripts/domain/bonds.gd`, `balance.json bonds.*`, `GameState.bonds` (saved in v24), `sim_combat.gd --bonds`.

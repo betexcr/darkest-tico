@@ -17,6 +17,32 @@ Newest entry first. Every agent session ends by adding an entry here (rules: [..
 
 ---
 
+## 2026-12-22 (106) — P9-10a, P9-10b, P9-10c, P9-10d — five mission types (encargos)
+- **Agent / branch:** Claude Code (orchestrator + task agent) / `betomm/kind-shannon-q7eqk0`
+- **Status after session:** P9-10a done; P9-10b done; P9-10c done; P9-10d done.
+- **P9-10a:**
+  - Changed: new files above; hooks in `expedition_state.gd`, `campaign_save.gd` (`mission_offers`, `selected_mission_id`, safe defaults, SAVE_VERSION stays 24), `map_generator.gd` (`no_boss`, `mission_spots`), `expedition_screen.gd`, `map_view.gd`, `victory_screen.gd`, `hacienda_hub.gd/.tscn` (the region dropdown is gone). New tests `test_missions.gd`, `test_screens_missions.gd`; `test_screens_expedition.gd` changed because beating the boss now also opens "Encargo cumplido" with two buttons. Docs 01 §5, 04 §2.1, 07 §1–2, 13 §1.1, §2, §3.2, §3.9.
+  - Verified: full suite on the branch merged with `betomm/kind-shannon-q7eqk0`: 56 of 56 pass. Validator: 0 errors. `--smoke` boot check passes. Campaign bot (1 campaign, 4 weeks) and `sim_combat` (200 chains, 95.0% cleared) still play the boss hunt with no script error. Screenshots at text size 1.0 and 1.3 looked at (`tools/screens/missions_screenshot.gd`).
+  - Known: `tools/perf_probe.gd` in this worktree reports 2 budgets over, both picture-import settings (118.8 MB; `.import` files are generated per checkout, this branch adds no pictures); its other numbers are inside the budget. The heroes' speech bubbles may cover part of the tracker for a moment in fights.
+  - Not verified: how hard the missions are for a careful player (the bot only plays boss hunts: P9-10e), a human playtest, an exported build, the English texts (new strings are untranslated; `locale/` not committed).
+  - Decided for the owner: after a boss falls the party may also stay and explore (not in the Portón), and it is paid only on going home, so falling afterwards loses that victory. Long missions start in week 3. A reward item that does not fit the alforja is paid at the buying-back price. For P9-13: the running mission is `GameState.mission` (plain JSON) + `mission_roaming` + `mission_params`; a test sends all three through JSON and finishes the mission. For P9-30 / P9-12b: `GameState.start_offer(offer)`, doc 13 §3.9.
+- **P9-10b:**
+  - Changed: `data/missions.json`, `mission_state.gd` (`light_tax`, `carry_slots`, `chase`), `mission_flow.gd`, `inventory_slot.gd` (`setup_load`), docs 01 §5.1, 07 §2.1, 13 §3.9, tests.
+  - Verified: full suite on the branch merged with `betomm/kind-shannon-q7eqk0`: 56 of 56 pass. Validator: 0 errors. `--smoke` boot check passes. Campaign bot (1 campaign, 4 weeks) and `sim_combat` (200 chains, 95.0% cleared) still play the boss hunt with no script error. Screenshots at text size 1.0 and 1.3 looked at (`tools/screens/missions_screenshot.gd`).
+  - Not verified: how hard the missions are for a careful player (the bot only plays boss hunts: P9-10e), a human playtest, an exported build, the English texts (new strings are untranslated; `locale/` not committed).
+  - Decided for the owner: the plan's "reliquias" are wooden saints, so they are not confused with the Reliquias del Abuelo. They are handed over on going home from any room; nobody has to walk back.
+- **P9-10c:**
+  - Changed: `data/missions.json` (`presa` rows), `mission_state.gd` overrides the roaming mini-boss's functions (`_roaming_cfg`, `_place_roaming`, `build_roaming_context`, `finish_roaming`), `expedition_state.gd` (`roaming_text`, `roaming_seen_node`), `map_view.gd`; `expedition_screen.gd` no longer re-opens a result card closed in the frame it appeared. Docs 01 §5.1, 13 §3.9, tests.
+  - Verified: full suite on the branch merged with `betomm/kind-shannon-q7eqk0`: 56 of 56 pass. Validator: 0 errors. `--smoke` boot check passes. Campaign bot (1 campaign, 4 weeks) and `sim_combat` (200 chains, 95.0% cleared) still play the boss hunt with no script error. Screenshots at text size 1.0 and 1.3 looked at (`tools/screens/missions_screenshot.gd`).
+  - Not verified: how hard the missions are for a careful player (the bot only plays boss hunts: P9-10e), a human playtest, an exported build, the English texts (new strings are untranslated; `locale/` not committed).
+  - Decided for the owner: in a hunt the region's own roaming mini-boss stays away, and the prey gives elite pay but no Fragmentos and no bounty.
+- **P9-10d:**
+  - Changed: `data/missions.json` (`guest`, `vecino` rows), `mission_state.gd`, `mission_flow.gd`, `mission_tracker.gd`, a hook in `combat_controller.gd` `_enemy_turn` (`_attack_guest`; no dice are rolled without a neighbour, so sims are unchanged), `expedition_screen.gd`, docs 01 §5.1, 07 §2.1, 13 §3.9, tests.
+  - Verified: full suite on the branch merged with `betomm/kind-shannon-q7eqk0`: 56 of 56 pass. Validator: 0 errors. `--smoke` boot check passes. Campaign bot (1 campaign, 4 weeks) and `sim_combat` (200 chains, 95.0% cleared) still play the boss hunt with no script error. Screenshots at text size 1.0 and 1.3 looked at (`tools/screens/missions_screenshot.gd`).
+  - Not verified: how hard the missions are for a careful player (the bot only plays boss hunts: P9-10e), a human playtest, an exported build, the English texts (new strings are untranslated; `locale/` not committed). Art still to generate (the game falls back to the curio icon and shows no portrait): `node_mirador`, `node_altar`, `node_santo`, `node_rastro`, `node_cautivo`, `portrait_vecino_m`, `portrait_vecino_f`.
+  - Decided for the owner: the neighbour is not on the stage in fights, only on the tracker; they never dodge.
+- **Next step:** P9-10e: measure and balance the missions with the bot, then the art queue (node_mirador, node_altar, node_santo, node_rastro, node_cautivo, portrait_vecino_m, portrait_vecino_f).
+
 ## 2026-12-22 (105) — P9-11a, P9-11b, P9-11c — heroes talk; compadres and pleitos
 - **Agent / branch:** Claude Code (orchestrator + task agent) / `betomm/kind-shannon-q7eqk0`
 - **Status after session:** P9-11a done; P9-11b review; P9-11c done.
