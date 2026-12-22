@@ -1,0 +1,39 @@
+{
+  "_doc": "The descent, El Pozo sin Fondo (P9-12b, doc 05 §6): floors without end, open once a campaign is won. Its name and texts are the `pozo` row of missions.json `special`. Rules: scripts/domain/descent.gd (pure), scripts/state/descent_state.gd (the running descent), scripts/expedition/descent_flow.gd (the landing between floors). Every number is per floor n, counted from 1. floor: rooms [min, max], min_far (least distance to the stairs), extra_links. pay: what each finished floor adds to the bank, collected only on leaving: colones + colones_step × (n - 1), xp, reliquias; a guardian floor adds guardian_colones and guardian_reliquias. camp_every / guardian_every: every that many floors there is a fogata (and one leña for it) / the stairs are held by the boss of that floor's region. growth: enemies of floor n are at base + step × (n - 1) + curve × (n - 1)²; reward multiplies the colones of fights and curios. stages: the last row whose `from` is reached applies: difficulty (id in progression.json: boss variants, drops, elite Reliquias), elites, squad_size, min_combat, strangers (enemies from other regions added to the pool), porton (the final region's enemies are among them). supplies: left on every landing for whoever goes down. provisions: the two kits the hub recommends. labels: names of the stairs room. landings: one line per landing, in turn. Measured depths: docs/playtests/2026-12-22-p9-after.md.",
+  "floor": {"rooms": [7, 9], "min_far": 3, "extra_links": 1},
+  "pay": {"colones": 250, "colones_step": 50, "xp": 2, "reliquias": 1, "guardian_colones": 500, "guardian_reliquias": 2},
+  "camp_every": 3,
+  "guardian_every": 5,
+  "growth": {
+    "enemy_hp": [0.85, 0.09, 0.004],
+    "enemy_dmg": [0.85, 0.06, 0.003],
+    "enemy_stress": [0.8, 0.07, 0.002],
+    "enemy_accuracy": [0, 0.7, 0],
+    "enemy_resist": [0, 2.5, 0],
+    "reward": [1.0, 0.08, 0]
+  },
+  "stages": [
+    {"from": 1, "difficulty": "aprendiz", "elites": 0, "squad_size": [1, 3], "min_combat": 2, "strangers": 2, "porton": false},
+    {"from": 3, "difficulty": "aprendiz", "elites": 1, "squad_size": [1, 3], "min_combat": 2, "strangers": 3, "porton": false},
+    {"from": 6, "difficulty": "veterano", "elites": 1, "squad_size": [2, 3], "min_combat": 3, "strangers": 4, "porton": true},
+    {"from": 11, "difficulty": "campeon", "elites": 2, "squad_size": [2, 4], "min_combat": 3, "strangers": 5, "porton": true}
+  ],
+  "supplies": {"gallo_pinto": 4, "candela_sebo": 1},
+  "provisions": {
+    "short": {"gallo_pinto": 12, "candela_sebo": 3, "venda_manta": 2},
+    "full": {"gallo_pinto": 20, "candela_sebo": 6, "venda_manta": 4, "cafe_chorreado": 2}
+  },
+  "labels": {"bajada": ["Escalera de caracol", "Escalera de piedra", "Boca del siguiente piso", "Escalera sin baranda", "Peldaños mojados"]},
+  "landings": [
+    "La escalera sigue. Alguien talló rayitas en la pared, como quien cuenta días. Se acaban antes del segundo escalón.",
+    "Tiran una moneda para oír el fondo. No se oye. Tampoco devuelven la moneda.",
+    "En el descanso hay una banca, un clavo para el sombrero y ningún sombrero.",
+    "Arriba, la luz del patio ya es del tamaño de un botón. Abajo no hay ni botón.",
+    "Un rótulo de la hacienda, con la letra del abuelo: «Prohibido el paso». La flecha señala para abajo.",
+    "El aire sube tibio, con olor a sótano ajeno. Alguien de abajo está cocinando y no invitó.",
+    "El balde del pozo cuelga aquí, lleno. No es agua, y nadie se ofrece a probar.",
+    "La escalera cambia de piedra a madera y otra vez a piedra. La hacienda no compró tanta piedra.",
+    "En la pared hay un recibo por la excavación de este piso. Está sin pagar.",
+    "Se oyen pasos que bajan al mismo ritmo que ustedes. Cuando paran, paran."
+  ]
+}

@@ -8,16 +8,20 @@ extends RefCounted
 
 const TrackerScript := preload("res://scripts/expedition/mission_tracker.gd")
 const HintCardScript := preload("res://scripts/ui/hint_card.gd")
+const DescentFlowScript := preload("res://scripts/expedition/descent_flow.gd")
 
 ## Stacks offered at once in "Hacer campo".
 const LEAVE_CHOICES := 6
 
 var screen
 var tracker: PanelContainer
+## The landing between two floors of the descent (P9-12b).
+var descent
 
 
 func _init(p_screen) -> void:
 	screen = p_screen
+	descent = DescentFlowScript.new(self)
 	tracker = TrackerScript.new()
 	tracker.name = "MissionTracker"
 	GameState.guest_changed.connect(refresh)
@@ -34,6 +38,9 @@ func refresh() -> void:
 
 ## A room of the mission: its text and one button per choice, plus leaving it for later.
 func open_room() -> void:
+	if GameState.in_descent():
+		descent.open_landing()
+		return
 	if bool(GameState.mission.get("done", false)) or bool(GameState.mission.get("failed", false)):
 		screen._narrate(screen.tr("Lo del encargo ya no hace falta aquí."))
 		GameState.mark_node_cleared(GameState.current_node_id)
@@ -145,6 +152,9 @@ func after_room() -> void:
 ## "Encargo cumplido": home with the pay, or on with the exploring. Nothing is paid until they go home, so
 ## staying is a real bet.
 func open_done(text: String) -> void:
+	if GameState.in_descent():
+		descent.open_landing(str(GameState.mission_region_data.get("boss_name", "")))
+		return
 	Sfx.play("loot")
 	screen._clear_skills()
 	var stay: bool = GameState.can_keep_exploring()
@@ -234,6 +244,8 @@ func go_home() -> void:
 
 ## With the objective met, going home takes the place of abandoning. True if it added the button.
 func add_home_button(box: Container) -> bool:
+	if GameState.in_descent():
+		return descent.add_buttons(box)
 	if not bool(GameState.mission.get("done", false)):
 		return false
 	var b := Button.new()

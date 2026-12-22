@@ -366,6 +366,20 @@
       ]
     },
     {
+      "id": "pozo",
+      "category": "expedicion",
+      "title": "El Pozo sin Fondo",
+      "text": "Se abre al ganar la campaña y queda de primero en los encargos. Es una expedición de pisos: en cada uno hay que hallar la escalera. En el descanso se decide si la cuadrilla sigue para abajo o sale con lo ganado.",
+      "bullets": [
+        "Cada piso superado guarda colones, experiencia y Reliquias. Se cobran al salir por la escalera; si la cuadrilla cae o abandona, se pierden.",
+        "La Luz, el hambre, el estrés y las heridas pasan de un piso al otro. En cada descanso hay algo de comida y una candela.",
+        "Hay enemigos de todas las regiones, más fuertes en cada piso. Cada tanto hay una fogata, y cada tanto un jefe cuida la escalera.",
+        "No usa la dificultad escogida ni pide resolución: nadie se niega a bajar.",
+        "La marca, el piso más hondo que alguien ha superado, se guarda aparte de las partidas."
+      ],
+      "see": ["encargos", "luz", "hambre", "fogata", "jefes", "abandonar"]
+    },
+    {
       "id": "reclutas",
       "category": "hacienda",
       "title": "Reclutas y camas",

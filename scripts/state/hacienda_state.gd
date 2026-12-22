@@ -1,6 +1,6 @@
 extends "res://scripts/state/state_core.gd"
 
-## GameState, layer 2 of 6 (P9-02, doc 13 §1): the hacienda between expeditions. Shops and their weekly
+## GameState, layer 2 of 7 (P9-02, doc 13 §1): the hacienda between expeditions. Shops and their weekly
 ## stock, skills and gear ranks, recruits, the party, EBAIS, bookings, building upgrades, the week, town events.
 
 

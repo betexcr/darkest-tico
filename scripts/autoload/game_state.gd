@@ -475,7 +475,7 @@ func sign_clauses(ids: Array) -> void:
 
 
 ## The hint triggers an experienced player has not met yet (P9-12).
-const ROUND_HINTS := ["clauses"]
+const ROUND_HINTS := ["clauses", "descent"]
 
 
 ## GameState as it boots: every variable back to its default (read from a fresh, unattached
@@ -614,10 +614,6 @@ func final_arc_open() -> bool:
 ## The next act of the final arc ({} when they are all beaten).
 func next_act() -> Dictionary:
 	return StoryScript.next_act(story_flags)
-
-
-func campaign_won() -> bool:
-	return bool(story_flags.get(StoryScript.CAMPAIGN_WON_FLAG, false))
 
 
 ## The endings with whether each can be chosen (some need every memory of the abuelo).

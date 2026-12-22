@@ -228,6 +228,9 @@ func _ready() -> void:
 		HintCardScript.fire(self, "season")
 	if not GameState.clauses.is_empty():
 		HintCardScript.fire(self, "clauses")
+	# P9-12b: the descent opened (the campaign is won).
+	if GameState.descent_open():
+		HintCardScript.fire(self, "descent")
 
 
 ## P9-10: the mission board opened from the bottom bar picked something.
@@ -248,7 +251,6 @@ func _build_difficulty_picker() -> void:
 	row.add_child(lbl)
 	_difficulty_label = lbl
 	_difficulty_option = OptionButton.new()
-	_difficulty_option.tooltip_text = tr("Dificultad\nLa de la próxima expedición: enemigos más duros, mejor paga.")
 	_difficulty_option.custom_minimum_size = Vector2(160, 0)
 	var diffs: Array = ResolveSystemScript.difficulties()
 	for i in diffs.size():
@@ -277,6 +279,10 @@ func _build_difficulty_picker() -> void:
 func _refresh_difficulty_labels() -> void:
 	if _difficulty_option == null:
 		return
+	# P9-12b: the descent gets harder on its own, floor by floor.
+	_difficulty_option.disabled = GameState.descent_picked()
+	_difficulty_option.tooltip_text = tr("Dificultad\nEl Pozo sin Fondo no la usa: cada piso es más duro que el anterior.") if GameState.descent_picked() \
+		else tr("Dificultad\nLa de la próxima expedición: enemigos más duros, mejor paga.")
 	var diffs: Array = ResolveSystemScript.difficulties()
 	for i in diffs.size():
 		var e: Dictionary = GameState.selected_expedition(str(diffs[i].get("id", "")))
@@ -1703,11 +1709,15 @@ func _confirm_provisions() -> void:
 	var totals: Dictionary = {}
 	# P9-10: a mission has its own kits; the boss hunt keeps the region's.
 	var just: String = tr("Vuelta corta (directo al jefe)") if GameState.selected_offer().is_empty() else tr("Lo justo para el encargo")
+	var all: String = tr("Explorar todo")
+	if GameState.descent_picked():
+		just = tr("Para los primeros pisos")
+		all = tr("Para bajar hondo")
 	for kit in ["short", "full"]:
 		var missing: Array = GameState.missing_provisions("", kit)
 		var total: int = 0
 		col.add_child(CardScript.rule())
-		col.add_child(CardScript.section(just if kit == "short" else tr("Explorar todo")))
+		col.add_child(CardScript.section(just if kit == "short" else all))
 		if missing.is_empty():
 			col.add_child(CardScript.label(tr("Ya está completa."), 13, CardScript.GOOD, false))
 		for m in missing:
@@ -1738,7 +1748,7 @@ func _confirm_provisions() -> void:
 	dlg.cancel_button_text = tr("Volver")
 	if int(totals["short"]) > 0:
 		dlg.add_button((tr("Vuelta corta (%d ₡)") if GameState.selected_offer().is_empty() else tr("Lo justo (%d ₡)")) % int(totals["short"]), true, "short")
-	dlg.add_button(tr("Explorar todo (%d ₡)") % int(totals["full"]), true, "full")
+	dlg.add_button((tr("Bajar hondo (%d ₡)") if GameState.descent_picked() else tr("Explorar todo (%d ₡)")) % int(totals["full"]), true, "full")
 	dlg.confirmed.connect(func(): start_mission_requested.emit())
 	dlg.custom_action.connect(func(action: StringName):
 		dlg.hide()

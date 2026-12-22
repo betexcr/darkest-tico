@@ -136,6 +136,8 @@ static func bury(rec: Dictionary, hero: Dictionary, week: int) -> void:
 	g["week"] = week
 	g["region"] = str(row.get("region", ""))
 	g["difficulty"] = str(row.get("difficulty", ""))
+	if row.has("floor"):  # P9-12b: how deep in the descent
+		g["floor"] = int(row["floor"])
 	var death = hero.get("death", {})
 	g["cause"] = (death as Dictionary).duplicate() if death is Dictionary else {}
 	rec["fallen"].append(g)

@@ -1,6 +1,6 @@
-extends "res://scripts/state/mission_state.gd"
+extends "res://scripts/state/descent_state.gd"
 
-## GameState, layer 5 of 6 (P9-02, doc 13 §2): what a save holds and how any older version loads.
+## GameState, layer 6 of 7 (P9-02, doc 13 §2): what a save holds and how any older version loads.
 ## Files, backups and slots are SaveService's. A new saved key goes in to_save_dict and apply_save_data.
 
 

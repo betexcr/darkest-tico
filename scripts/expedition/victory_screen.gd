@@ -56,7 +56,8 @@ func _ready() -> void:
 	var col := VBoxContainer.new()
 	col.add_theme_constant_override("separation", 10)
 	margin.add_child(col)
-	col.add_child(_label(tr("¡Victoria!"), 32, GOLD, true))
+	# P9-12b: nobody beats the descent; they come back from it.
+	col.add_child(_label(tr("De vuelta arriba") if summary.get("mission", {}).has("floor") else tr("¡Victoria!"), 32, GOLD, true))
 	var len_name: String = str(summary.get("mission", {}).get("length", ""))
 	col.add_child(_label("%s — %s%s" % [summary.get("region_name", ""), summary.get("difficulty_name", ""),
 		" — " + tr("misión %s") % len_name.to_lower() if len_name != "" else ""], 15, DIM, true))

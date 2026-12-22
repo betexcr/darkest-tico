@@ -43,6 +43,8 @@ static func headline(info: Dictionary) -> String:
 
 
 static func rewards_text(info: Dictionary) -> String:
+	if bool(info.get("per_floor", false)):
+		return I18n.t("Primer piso: %s. Cada uno paga más que el anterior.") % rewards_text(info.merged({"per_floor": false}, true))
 	var parts: PackedStringArray = PackedStringArray(["%d ₡" % int(info["colones"]), I18n.t("%d XP") % int(info["xp"])])
 	if int(info["reliquias"]) > 0:
 		parts.append(I18n.tn("%d Reliquia", "%d Reliquias", int(info["reliquias"])) % int(info["reliquias"]))
@@ -93,6 +95,11 @@ static func open(hub) -> AcceptDialog:
 		dlg.hide()
 		hub.mission_picked()
 	HintCardScript.inline(col, "missions", width)
+	# P9-12b: only once the campaign is won.
+	if GameState.descent_open():
+		col.add_child(CardScript.section(I18n.t("Debajo de todo")))
+		col.add_child(_descent_row(pick, width))
+		col.add_child(CardScript.rule())
 	col.add_child(CardScript.section(I18n.t("Encargos de esta semana")))
 	var row := HBoxContainer.new()
 	row.name = "Offers"
@@ -187,6 +194,54 @@ static func _pick_button(picked: bool) -> Button:
 	CardScript.set_font_size(b, 14)
 	b.tooltip_text = I18n.t("Este es el encargo de la próxima expedición.") if picked else I18n.t("Escoger este encargo para la próxima expedición.")
 	return b
+
+
+## El Pozo sin Fondo (P9-12b): what it is, what the first floor pays, the provisions and the mark to beat.
+static func _descent_row(pick: Callable, width: float) -> Control:
+	var offer: Dictionary = GameState.descent_offer()
+	var info: Dictionary = GameState.mission_info(offer)
+	var picked: bool = GameState.descent_picked()
+	var card := _frame(picked)
+	card.name = "Descent"
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", 10)
+	card.add_child(row)
+	var pic: Control = CardScript.picture(str(info["picture"]), 84.0)
+	pic.tooltip_text = "%s\n%s" % [info["name"], info["objective"]]
+	row.add_child(pic)
+	var mid := VBoxContainer.new()
+	mid.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	mid.add_theme_constant_override("separation", 2)
+	row.add_child(mid)
+	var inner: float = width - 268.0
+	var head := HBoxContainer.new()
+	head.add_theme_constant_override("separation", 8)
+	head.add_child(CardScript.title_label(str(info["name"]), 17, 0.0))
+	var best: Dictionary = GameState.descent_best()
+	var mark: Control = CardScript.chip(I18n.t("Marca: piso %d") % int(best["floor"]) if not best.is_empty() else I18n.t("Sin marca"), MISSION_COLOR)
+	mark.name = "Mark"
+	mark.mouse_filter = Control.MOUSE_FILTER_STOP
+	mark.tooltip_text = best_text(best)
+	head.add_child(mark)
+	mid.add_child(head)
+	mid.add_child(CardScript.label(str(info["text"]), 12, CardScript.MUTED.lightened(0.15), true, inner))
+	mid.add_child(CardScript.label(str(info["objective"]), 13, CardScript.TEXT, true, inner))
+	mid.add_child(CardScript.label(rewards_text(info), 13, CardScript.GOLD, true, inner))
+	mid.add_child(provisions_row(offer, ""))
+	var b := _pick_button(picked)
+	b.custom_minimum_size.x = 110.0
+	b.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	b.pressed.connect(func(): pick.call(str(offer["id"]), ""))
+	row.add_child(b)
+	return card
+
+
+## Who holds the mark of the descent, for its chip's hover.
+static func best_text(best: Dictionary) -> String:
+	if best.is_empty():
+		return I18n.t("Sin marca\nNadie ha llegado todavía a la escalera del primer piso.")
+	var who: Array = (best.get("heroes", []) as Array).map(func(h): return str(h.get("name", "?")))
+	return I18n.t("La marca: piso %d\nLa puso esta cuadrilla: %s. Se guarda aparte de las partidas.") % [int(best["floor"]), ", ".join(who)]
 
 
 static func _boss_row(r: Dictionary, pick: Callable, width: float) -> Control:

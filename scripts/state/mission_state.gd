@@ -1,6 +1,6 @@
 extends "res://scripts/state/expedition_state.gd"
 
-## GameState, layer 4 of 6 (P9-10, doc 13 §3.9): what the party is sent to do. This week's offers and the one
+## GameState, layer 4 of 7 (P9-10, doc 13 §3.9): what the party is sent to do. This week's offers and the one
 ## picked in the hub, and the running mission (`mission`, plain data): its goal, its rooms and what each choice
 ## there does. The rules and the numbers are data/missions.json and scripts/domain/missions.gd; the expedition
 ## screen's side is scripts/expedition/mission_flow.gd. A type hooks into an expedition by overriding a function
@@ -143,7 +143,7 @@ func _mission_subject(offer: Dictionary) -> String:
 
 
 ## The provision kit of the picked mission (hub, before leaving): scaled by its length.
-func _mission_kit(region_kit: Dictionary) -> Dictionary:
+func _mission_kit(region_kit: Dictionary, _kit: String) -> Dictionary:
 	var o: Dictionary = selected_offer()
 	return region_kit if o.is_empty() else MissionsScript.kit(region_kit, MissionsScript.type_of(str(o["type"])), str(o["length"]))
 
@@ -182,9 +182,7 @@ func _start_with(region_path: String, offer: Dictionary) -> bool:
 ## The region as the mission needs it: the length's map with the mission's rooms, and its pay.
 func _mission_region(r: Dictionary) -> Dictionary:
 	var o: Dictionary = _starting_offer
-	mission = {"id": str(o.get("id", "")), "type": str(o.get("type", MissionsScript.BOSS)), "length": str(o.get("length", "")),
-		"region": str(r.get("region_id", "")), "pick": int(o.get("pick", 0)), "reward_item": str(o.get("reward_item", "")),
-		"reliquias": 0, "need": 1, "have": 0, "done": false, "failed": false, "stay": false, "pay_pct": 0, "tally": {}, "seen": [], "carried": 0, "chased": 0, "chase_moves": 0}
+	mission = _new_mission(o, str(r.get("region_id", "")))
 	if _mission_type().has("prey"):
 		_prepare_prey(r.get("generator", {}))
 	if o.is_empty():
@@ -197,6 +195,13 @@ func _mission_region(r: Dictionary) -> Dictionary:
 	r["firewood"] = int(length.get("firewood", 0))
 	mission["reliquias"] = int(length.get("reliquias", 0))
 	return r
+
+
+## `mission` as an expedition starts it: plain data, whole after a trip through JSON.
+func _new_mission(o: Dictionary, region_id: String) -> Dictionary:
+	return {"id": str(o.get("id", "")), "type": str(o.get("type", MissionsScript.BOSS)), "length": str(o.get("length", "")),
+		"region": region_id, "pick": int(o.get("pick", 0)), "reward_item": str(o.get("reward_item", "")),
+		"reliquias": 0, "need": 1, "have": 0, "done": false, "failed": false, "stay": false, "pay_pct": 0, "tally": {}, "seen": [], "carried": 0, "chased": 0, "chase_moves": 0}
 
 
 func _mission_started() -> void:
@@ -868,5 +873,5 @@ func mission_summary() -> Dictionary:
 	return {"type": str(type.get("id", "")), "name": str(type.get("name", "")), "clears": is_boss_hunt(),
 		"length": str(MissionsScript.length_of(str(mission.get("length", ""))).get("name", "")),
 		"done_text": str(type.get("done_text", "")), "have": int(mission.get("have", 0)), "need": int(mission.get("need", 0)),
-		"rooms": visited_node_ids.size(), "rooms_total": mission_nodes_index.size(), "pay_pct": int(mission.get("pay_pct", 0)),
+		"rooms": mission_room_count()[0], "rooms_total": mission_room_count()[1], "pay_pct": int(mission.get("pay_pct", 0)),
 		"reward_item": str(mission.get("reward_item", "")), "lines": lines}

@@ -5,6 +5,7 @@
     "week": "the hub opens after a week change (last_week_report)",
     "reliquias": "the hub opens with Reliquias in the purse",
     "clauses": "the hub opens in a campaign with signed clauses (Otra vuelta, data/clauses.json)",
+    "descent": "the hub opens with El Pozo sin Fondo open (the campaign is won, data/descent.json)",
     "season": "the hub opens while a season is on (data/modifiers.json)",
     "building_terminal": "the Terminal de Buses opens (open_building)",
     "building_pulperia": "the Pulpería opens (open_building)",
@@ -191,6 +192,13 @@
       "title": "La letra menuda",
       "text": "Las cláusulas que firmó valen hasta el final de esta campaña. Arriba está su condena: pásele el mouse por encima para repasar qué cambia cada una. Si gana, la condena queda anotada con el final.",
       "glossary": "condena"
+    },
+    {
+      "id": "pozo",
+      "trigger": "descent",
+      "title": "El pozo del patio",
+      "text": "Desde que se cerró el Portón, el pozo amaneció seco y con escalera. Está de primero en los encargos. Baje cuantos pisos aguante la cuadrilla y salga a tiempo: lo ganado en cada piso solo se cobra si alguien vuelve a contarlo.",
+      "glossary": "pozo"
     },
     {
       "id": "casa_comunal",

@@ -200,6 +200,8 @@ static func facts(g: Dictionary) -> PackedStringArray:
 	var region: String = str(g.get("region", ""))
 	if int(g.get("week", 0)) <= 0:
 		out.append(I18n.t("Cayó antes de que alguien llevara estas cuentas."))
+	elif g.has("floor"):
+		out.append(I18n.t("Semana %d, Pozo sin Fondo, piso %d") % [int(g["week"]), int(g["floor"])])
 	elif region == "":
 		out.append(I18n.t("Semana %d") % int(g["week"]))
 	else:
