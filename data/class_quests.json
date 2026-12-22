@@ -602,6 +602,999 @@
           "after": "Dicen que por el potrero de arriba pasta un toro cenizo que no molesta a nadie. {name} no ha vuelto a contar la historia para hacer reír. Ahora la cuenta despacio, y la parte del miedo la cuenta de primero."
         }
       }
+    },
+    {
+      "id": "guachiman",
+      "region": "sotanos",
+      "length": "corta",
+      "text": "«Con todo respeto, jefe, hay una irregularidad.» {name} abre el libro de novedades en la última página: turno de seis a seis, treinta y un años de servicio, casilla de relevo en blanco. «El relevo era Chalo. Esa noche bajó a ver un ruido, en la ronda de las tres. Yo esperé hasta las seis y diez. Anoté “sin novedad”, porque así se anota, y me fui. O sea que, técnicamente, sigo de turno. Y Chalo también.»",
+      "again": "{name} pasó la noche en la silla de la entrada, con la linterna apagada para no gastar. A las seis nadie llegó a firmar.",
+      "mission": {
+        "name": "Sin novedad",
+        "text": "Hay una ronda de hace años que quedó sin terminar, y un relevo que nunca se firmó. {name} todavía tiene la llave del reloj marcador.",
+        "objective": "Marcar los tres puestos de la ronda y llegar a la caseta. Algo viene haciendo la misma ronda, unos pasos atrás. {name} tiene que ir.",
+        "tracker": "Terminar la ronda de las tres",
+        "done_text": "Turno terminado.",
+        "bullets": [
+          "Marcar el primer puesto",
+          "Marcar el segundo puesto",
+          "Marcar el tercer puesto",
+          "Llegar a la caseta"
+        ],
+        "goal": 4,
+        "reward_mult": 0.85,
+        "chase": {
+          "per_move": 4,
+          "always": true,
+          "max": 1,
+          "count": [
+            2,
+            2
+          ],
+          "text": "Los pasos de atrás se detienen un segundo después que los de ustedes. Esta vez no se detuvieron."
+        },
+        "spots": [
+          {
+            "kind": "caseta",
+            "min_share": 0.7,
+            "far": true
+          },
+          {
+            "kind": "puesto",
+            "count": 3,
+            "min_share": 0.2,
+            "shown": true
+          }
+        ],
+        "labels": {
+          "caseta": [
+            "Caseta del guarda"
+          ],
+          "puesto": [
+            "Puesto 1: portón de carga",
+            "Puesto 2: bodega de licores",
+            "Puesto 3: escalera de servicio"
+          ]
+        },
+        "rooms": {
+          "puesto": {
+            "name": "Puesto de ronda",
+            "text": "Un reloj marcador empotrado en la pared, con su ranura y su polvo. Al lado, en una tablilla, las firmas de cada noche. La de Chalo está repetida, con la tinta fresca, a las tres en punto. De todas las noches.",
+            "options": [
+              {
+                "id": "anotar",
+                "label": "Marcar y anotar todo lo que se ve",
+                "light": 12,
+                "advance": true,
+                "effect": {
+                  "hero": {
+                    "stress": -5
+                  }
+                },
+                "text": "{name} anota la tinta fresca, los pasos, el frío y la hora, con letra de molde. «Novedad: mucha.» Es la primera vez que usa esa casilla, y le toma el gusto.",
+                "tally": "Puestos anotados con novedad: %d"
+              },
+              {
+                "id": "ruido",
+                "label": "Ir a ver el ruido",
+                "advance": true,
+                "fight": {
+                  "pool": "enemy_pool",
+                  "count": 2,
+                  "extra": 1,
+                  "text": "«¿Quién anda ahí? Le informo que está en propiedad privada.» Se lo informan a varios, que ya lo sabían."
+                },
+                "text": "Ruido atendido y desalojado. {name} marca el reloj y le da un golpecito a la tablilla, como quien dice «así se hacía».",
+                "tally": "Ruidos atendidos: %d"
+              },
+              {
+                "id": "sin_novedad",
+                "label": "Marcar y anotar «sin novedad»",
+                "advance": true,
+                "effect": {
+                  "hero": {
+                    "stress": 6
+                  }
+                },
+                "text": "La mano lo escribe sola, de tantos años. {name} se queda viendo las dos palabras más de lo que se tarda en leerlas.",
+                "tally": "Veces que escribió «sin novedad»: %d"
+              }
+            ]
+          },
+          "caseta": {
+            "name": "Caseta del guarda",
+            "opens_at": 3,
+            "sealed_text": "Una caseta con la luz encendida y dos sillas. Un rótulo dice: «No se recibe turno con la ronda incompleta». Faltan puestos por marcar.",
+            "text": "Adentro está Chalo, de uniforme planchado, con el termo lleno. No envejeció. «Buenas, colega. Me agarró tarde.» Pone el libro sobre la mesa, abierto en la casilla del relevo. Con una firma, él recibe el puesto para siempre y {name} queda libre. O {name} puede tachar aquel «sin novedad», escribir la verdad y quedarse con el puesto, para que el que se vaya a la casa sea Chalo.",
+            "options": [
+              {
+                "id": "firmar",
+                "label": "Firmar el relevo y entregar las llaves",
+                "ending": "a",
+                "advance": true,
+                "effect": {
+                  "hero": {
+                    "stress": -15
+                  }
+                },
+                "text": "{name} firma despacio y cuenta las llaves una por una. Chalo las recibe como si fueran medallas. «Vaya con calma. Aquí estoy yo.» Y se nota que esperaba, desde hace mucho, que alguien le dijera que sí.",
+                "tally": ""
+              },
+              {
+                "id": "tachar",
+                "label": "Tachar «sin novedad» y escribir la verdad",
+                "ending": "b",
+                "light": 12,
+                "advance": true,
+                "effect": {
+                  "hero": {
+                    "stress": 10
+                  }
+                },
+                "text": "«A las 3:05 el compañero Gonzalo Ureña bajó solo. No fui a buscarlo. Me dio miedo.» Chalo lee, se quita la gorra y la deja en la mesa. «Eso era todo, compa. Con eso ya puedo marcar salida.» Y marca.",
+                "tally": ""
+              }
+            ]
+          }
+        }
+      },
+      "endings": {
+        "a": {
+          "item": "linterna_del_relevo",
+          "text": "Desde la escalera, {name} mira atrás. La caseta sigue encendida y la silueta de Chalo levanta el termo. Son las seis en punto.",
+          "after": "{name} durmió doce horas seguidas, cosa que no hacía desde 1989. Todas las noches, a las tres, en el sótano se oyen pasos. En el libro de la hacienda ahora hay una casilla para eso, y dice: «Es Chalo. Déjenlo trabajar»."
+        },
+        "b": {
+          "item": "libro_de_novedades",
+          "text": "La caseta se queda sola, con una gorra en la mesa y el reloj marcador callado. {name} se sienta un minuto. Uno nada más, que está de turno.",
+          "after": "La viuda de Chalo leyó la hoja completa, parada en la puerta. Dijo: «Treinta años esperando que alguien escribiera algo». {name} sigue haciendo la ronda. Ya no anota «sin novedad» ni cuando no hay ninguna."
+        }
+      }
+    },
+    {
+      "id": "medica_josefina",
+      "region": "pueblo_fantasma",
+      "length": "media",
+      "text": "{name} lo dice como quien lee un expediente. «Paciente masculino, setenta y un años, don Rafael Mora. Hacía fila en el EBAIS desde las cuatro de la mañana. Nunca alcanzó cupo. Le dije “mañana” nueve veces; están anotadas. A la décima no llegó. Diagnóstico: era tratable.» Se quita los guantes. «Ayer pidieron cita en el EBAIS del pueblo viejo, que cerró hace treinta años. A las seis. A nombre de él.»",
+      "again": "Sobre el escritorio de {name} amaneció otra ficha de cupo. La número uno, igual que siempre.",
+      "mission": {
+        "name": "Cupo para las seis",
+        "text": "En el EBAIS del pueblo fantasma hay gente haciendo fila desde hace treinta años. Falta quien atienda. Y las medicinas.",
+        "objective": "Recoger la hielera en la botica, atender a los dos pacientes que no pueden caminar y abrir la consulta. La hielera ocupa 3 espacios de la alforja. {name} tiene que ir.",
+        "tracker": "Atender a la fila",
+        "done_text": "Consulta cerrada.",
+        "bullets": [
+          "Recoger la hielera en la botica",
+          "Visitar al primer paciente",
+          "Visitar al segundo paciente",
+          "Abrir la consulta del EBAIS"
+        ],
+        "goal": 4,
+        "reward_mult": 0.75,
+        "carry_slots": 3,
+        "carry_note": "La hielera de las medicinas ocupa %d espacios de la alforja.",
+        "provisions": {
+          "venda_manta": 0.5
+        },
+        "spots": [
+          {
+            "kind": "ebais",
+            "min_share": 0.7,
+            "far": true,
+            "shown": true
+          },
+          {
+            "kind": "botica",
+            "min_share": 0.1,
+            "shown": true
+          },
+          {
+            "kind": "visita",
+            "count": 2,
+            "min_share": 0.4
+          }
+        ],
+        "labels": {
+          "ebais": [
+            "EBAIS del pueblo viejo"
+          ],
+          "botica": [
+            "Botica El Buen Remedio"
+          ],
+          "visita": [
+            "Casa de la señora que tose",
+            "Cuarto del muchacho del andamio"
+          ]
+        },
+        "rooms": {
+          "botica": {
+            "name": "Botica",
+            "text": "Estantes al suelo, frascos con etiqueta a mano y una hielera que sigue fría sin que nadie sepa por qué. En el mostrador, un aviso: «No se fía ni a los muertos». Alguien tachó el «ni» y puso «solo».",
+            "options": [
+              {
+                "id": "inventario",
+                "label": "Revisar fechas de vencimiento, frasco por frasco",
+                "light": 14,
+                "advance": true,
+                "outcome": {
+                  "add_item": {
+                    "id": "venda_manta",
+                    "qty": 2
+                  }
+                },
+                "text": "{name} bota lo que no sirve, que es casi todo, y alista lo que sí. De paso aparecen vendas buenas detrás de un santo. La hielera pesa, pero va completa.",
+                "tally": "Boticas inventariadas: %d"
+              },
+              {
+                "id": "echar_todo",
+                "label": "Echar todo en la hielera y cargar",
+                "advance": true,
+                "text": "Todo para adentro, y que Dios y la farmacología los acompañen. La hielera va que no cierra.",
+                "tally": "Hieleras llenas a la carrera: %d",
+                "risk": {
+                  "pct": 35,
+                  "text": "Un frasco se quiebra al fondo de la hielera. Huele a alcanfor y a mala decisión. Lo demás se salvó, menos la nariz de todos.",
+                  "outcome": {
+                    "stress_party": 5
+                  }
+                }
+              }
+            ]
+          },
+          "visita": {
+            "name": "Visita domiciliaria",
+            "opens_at": 1,
+            "no_carry": true,
+            "sealed_text": "Una cama, una silla para la visita y alguien que levanta apenas la mano. Sin medicinas, {name} solo podría decir «mañana». Y esa palabra ya no la dice.",
+            "text": "Lleva treinta años en la misma cama, esperando que pase la brigada. No es cosa de espantos: es alguien que se cansó de estar mal. Pregunta si hay que pagar. Pregunta si hay que traer copia de la cédula.",
+            "options": [
+              {
+                "id": "examen",
+                "label": "Examinar con calma, como si hubiera tiempo",
+                "light": 12,
+                "advance": true,
+                "effect": {
+                  "hero": {
+                    "stress": -6
+                  }
+                },
+                "text": "Pulso, pulmones, preguntas. {name} se sienta en la orilla de la cama y escucha hasta el final, incluido lo de la nuera. La mitad del tratamiento era eso.",
+                "tally": "Pacientes escuchados hasta el final: %d"
+              },
+              {
+                "id": "venda_visita",
+                "label": "Curar, vendar y dejar indicaciones",
+                "item": "venda_manta",
+                "advance": true,
+                "outcome": {
+                  "stress_party": -3
+                },
+                "text": "Venda limpia, dos cucharadas y una receta con la letra de siempre. «¿Qué dice aquí?» «Que se mejore.» No decía eso, pero ahora sí.",
+                "tally": "Pacientes vendados: %d"
+              },
+              {
+                "id": "rapido",
+                "label": "Resolver en cinco minutos",
+                "advance": true,
+                "effect": {
+                  "hero": {
+                    "stress": 8
+                  }
+                },
+                "text": "Dosis, firma, siguiente. Está bien hecho, y no hay nada que reclamar. El paciente da las gracias mirando la puerta por la que {name} ya va saliendo.",
+                "tally": "Pacientes en cinco minutos: %d"
+              }
+            ]
+          },
+          "ebais": {
+            "name": "EBAIS del pueblo viejo",
+            "opens_at": 3,
+            "no_carry": true,
+            "sealed_text": "La sala de espera está llena y en silencio. Todos con su ficha en la mano. Nadie se queja, que es lo que peor hace sentir. Todavía hay visitas pendientes en el pueblo.",
+            "text": "Cuarenta personas en fila, y de primero, don Rafael, con el sobre de los exámenes en el regazo. Se pone de pie. «Buenas, {name}. ¿Hoy sí?» Antes del amanecer hay tiempo para una consulta de verdad, la que él nunca tuvo, con toda la verdad adentro. O para cuarenta de dos minutos, y don Rafael como uno más en la fila.",
+            "options": [
+              {
+                "id": "consulta",
+                "label": "Darle a don Rafael la hora completa",
+                "ending": "a",
+                "advance": true,
+                "effect": {
+                  "unload": true,
+                  "hero": {
+                    "stress": 12
+                  }
+                },
+                "text": "{name} cierra la puerta y se lo dice sin latín: que era tratable, que faltó un campo, que lo sabía. Don Rafael dobla el sobre en cuatro. «Vea qué cosa. Y yo creyendo que era que no le caía bien.»",
+                "tally": ""
+              },
+              {
+                "id": "fila",
+                "label": "Atender a los cuarenta, dos minutos cada uno",
+                "ending": "b",
+                "advance": true,
+                "effect": {
+                  "unload": true,
+                  "hero": {
+                    "damage": 5
+                  }
+                },
+                "outcome": {
+                  "stress_party": -8
+                },
+                "text": "Cuarenta nombres, cuarenta manos en el hombro. La cuadrilla entera sostiene la lámpara, pasa vendas, llama números. Don Rafael sale a los dos minutos exactos, sonriendo: «Con eso me bastaba».",
+                "tally": ""
+              }
+            ]
+          }
+        }
+      },
+      "endings": {
+        "a": {
+          "item": "expediente_de_don_rafael",
+          "text": "Al amanecer, la sala está vacía. Los otros treinta y nueve se fueron sin reclamar, como siempre. En la silla de primero queda un sobre doblado en cuatro.",
+          "after": "{name} guarda el sobre en la gaveta donde otros tienen el título. Cuando alguien le pregunta cuántos cupos quedan, contesta: «Los que hagan falta». Al Ministerio le parece poco técnico."
+        },
+        "b": {
+          "item": "ficha_numero_uno",
+          "text": "Cuando el sol toca la ventana no queda nadie, ni en las sillas ni en la acera. Sobre el escritorio hay cuarenta fichas, y la número uno está encima.",
+          "after": "Dos minutos. {name} todavía piensa en qué habría encontrado con una hora. Pero en el pueblo viejo ya no madruga nadie a hacer fila, y eso, en este país, es casi un milagro médico."
+        }
+      }
+    },
+    {
+      "id": "curandero",
+      "region": "canaverales",
+      "length": "corta",
+      "text": "«Agua Milagrosa de {name}: cura el susto, el empacho y las deudas.» Hoy no lo dice cantando. «Era guaro con canela, para qué le voy a mentir. Tres mil la botella. Doña Amparo, la de los cañales, me compraba dos por mes. Por tomarse la mía dejó las pastillas de la presión. Yo me enteré en la vela, vendiendo. Y ahora me cuentan que en los cañales siguen anunciando el agua. Con mi cara. Y que hay fila.»",
+      "again": "Apareció otra botella en la puerta de {name}, vacía y bien enjuagada. Venía con un papelito: «¿Tiene más?».",
+      "mission": {
+        "name": "Agua milagrosa",
+        "text": "En los cañales alguien sigue vendiendo la receta de {name}. Los clientes están muertos, y salen satisfechos. Eso es lo que preocupa.",
+        "objective": "Cerrar los dos puestos de Agua Milagrosa y llegar al alambique donde la hacen. {name} tiene que ir.",
+        "tracker": "Acabar con el Agua Milagrosa",
+        "done_text": "Se acabó la venta.",
+        "bullets": [
+          "Cerrar el primer puesto",
+          "Cerrar el segundo puesto",
+          "Llegar al alambique"
+        ],
+        "goal": 3,
+        "reward_mult": 0.9,
+        "spots": [
+          {
+            "kind": "alambique",
+            "min_share": 0.7,
+            "far": true
+          },
+          {
+            "kind": "puesto_agua",
+            "count": 2,
+            "min_share": 0.25,
+            "shown": true
+          }
+        ],
+        "labels": {
+          "alambique": [
+            "Alambique entre la caña"
+          ],
+          "puesto_agua": [
+            "Puesto de agua: «Hoy 2 × 1»",
+            "Puesto de agua: «Se acepta empeño»"
+          ]
+        },
+        "rooms": {
+          "puesto_agua": {
+            "name": "Puesto de Agua Milagrosa",
+            "text": "Una mesa con mantel, botellas en fila y un retrato de {name} con aureola. Atiende un peón sin mandíbula, muy amable. Los clientes se toman el trago, dicen «ahhh» y se les pasa un poquito lo muertos. Se les devuelve al rato, y vuelven a la fila.",
+            "options": [
+              {
+                "id": "confesar_fila",
+                "label": "Subirse a la mesa y decir la verdad",
+                "advance": true,
+                "effect": {
+                  "hero": {
+                    "stress": 9
+                  }
+                },
+                "outcome": {
+                  "stress_party": -4
+                },
+                "text": "«¡Señores: es guaro con canela!» Silencio. Alguien levanta la mano: «Eso ya lo sabíamos. ¿Pero cura o no cura?». {name} dice que no. La fila se va deshaciendo, sin enojo, que es peor.",
+                "tally": "Puestos cerrados con la verdad: %d"
+              },
+              {
+                "id": "comprar_todo",
+                "label": "Comprar todas las botellas",
+                "pay_pct": -20,
+                "advance": true,
+                "outcome": {
+                  "add_item": {
+                    "id": "guaro_contrabando",
+                    "qty": 1
+                  }
+                },
+                "text": "{name} regatea contra su propio precio y pierde. Vacían las botellas en la acequia. Una se salva, por razones medicinales.",
+                "tally": "Puestos comprados completos: %d"
+              },
+              {
+                "id": "espantar_clientela",
+                "label": "Botar la mesa y correr a todos",
+                "advance": true,
+                "fight": {
+                  "enemy_ids": [
+                    "machetero_de_zafra",
+                    "quemador_de_cana",
+                    "rata_canera"
+                  ],
+                  "text": "A la clientela no le gusta que le boten el trago. Hay cosas que no cambian con la muerte."
+                },
+                "text": "Mesa patas arriba, mantel en llamas y el retrato con la aureola torcida. {name} lo descuelga. Por lo menos salía bien.",
+                "tally": "Puestos volcados: %d"
+              }
+            ]
+          },
+          "alambique": {
+            "name": "Alambique entre la caña",
+            "opens_at": 2,
+            "sealed_text": "Entre la caña sale humo dulce y se oye a alguien canturrear. Todavía hay un puesto abierto: si llegan ahora, esto vuelve a empezar mañana.",
+            "text": "Junto al fuego está doña Amparo, con delantal, llenando botellas. «¡Al fin! Yo decía: algo se le olvidó en la receta, porque a mí no me sirvió.» No está enojada. Eso es lo terrible. {name} puede decirle que no se le olvidó nada, que nunca hubo receta, y apagar el alambique. O sentarse con ella a hacer, por primera vez, un remedio de verdad, y dejar que siga creyendo en el primero.",
+            "options": [
+              {
+                "id": "no_hubo",
+                "label": "Decirle que nunca hubo receta",
+                "ending": "a",
+                "advance": true,
+                "effect": {
+                  "hero": {
+                    "stress": 15
+                  }
+                },
+                "text": "{name} lo dice sin rima y sin precio. Doña Amparo tapa la botella que tenía en la mano, despacio. «Ajá», dice. «Entonces era la presión.» Le da dos palmaditas en la mejilla y se va apagando con el fuego.",
+                "tally": ""
+              },
+              {
+                "id": "receta",
+                "label": "Cocinar con ella un remedio de verdad",
+                "ending": "b",
+                "light": 15,
+                "advance": true,
+                "outcome": {
+                  "heal_party": 5
+                },
+                "text": "Hojas de guayaba, manzanilla, ruda poquita. Nada de guaro. {name} le explica para qué sirve cada mata y para qué no. Doña Amparo prueba con la cuchara. «Ahora sí», dice. «¿Ve? Era eso lo que faltaba.»",
+                "tally": ""
+              }
+            ]
+          }
+        }
+      },
+      "endings": {
+        "a": {
+          "item": "botella_vacia",
+          "text": "El último hilo de humo se pierde entre la caña. {name} enjuaga una botella y no le pone etiqueta.",
+          "after": "{name} sigue vendiendo remedios, que de algo se vive. Pero ahora, antes de cobrar, pregunta: «¿Y usted qué pastillas toma?». Ya mandó a siete clientes al EBAIS. Dice que es pésimo para el negocio."
+        },
+        "b": {
+          "item": "recetario_de_amparo",
+          "text": "Doña Amparo se fue con la olla todavía tibia. En la mesa quedó la receta, escrita por ella, con todas las medidas. Arriba dice: «De {name}. Esta sí».",
+          "after": "El remedio de doña Amparo se regala los viernes. Sirve para la tos, y para nada más, y {name} lo dice en voz alta antes de servirlo. Nunca le contó la verdad completa. Los viernes, a veces, se la cuenta a la olla."
+        }
+      }
+    },
+    {
+      "id": "exorcista",
+      "region": "pueblo_fantasma",
+      "length": "corta",
+      "text": "«Fue mi primer caso», dice {name}, limpiando la tiza de los dedos. «Una casa del pueblo viejo. Todo según el libro: el agua, el rezo, el círculo en la puerta. A las tres quedó sellada y la vecindad aplaudió. A las siete contamos a la gente y faltaba don Memo, el de la ferretería. Había entrado a dejarnos café. Desde entonces, cuando sello una puerta, oigo tres golpecitos del otro lado. Muy educados.»",
+      "again": "{name} lleva noches sin dormir. No por los golpecitos. Es que ahora, después de los tres golpecitos, alguien silba.",
+      "mission": {
+        "name": "Tres golpecitos",
+        "text": "En el pueblo viejo hay una puerta sellada con alguien del lado que no era. La tiza es de {name}. La culpa, también.",
+        "objective": "Borrar los dos sellos que protegen la casa y llegar a la puerta de don Memo. {name} tiene que ir.",
+        "tracker": "Llegar a la puerta de don Memo",
+        "done_text": "La puerta quedó como tenía que quedar.",
+        "bullets": [
+          "Borrar el sello de la calle",
+          "Borrar el sello del patio",
+          "Tocar la puerta de don Memo"
+        ],
+        "goal": 3,
+        "reward_mult": 0.85,
+        "provisions": {
+          "agua_bendita": 0.5
+        },
+        "spots": [
+          {
+            "kind": "puerta",
+            "min_share": 0.7,
+            "far": true
+          },
+          {
+            "kind": "sello",
+            "count": 2,
+            "min_share": 0.25,
+            "shown": true
+          }
+        ],
+        "labels": {
+          "puerta": [
+            "La puerta de don Memo"
+          ],
+          "sello": [
+            "Sello de la calle",
+            "Sello del patio"
+          ]
+        },
+        "rooms": {
+          "sello": {
+            "name": "Sello de tiza",
+            "text": "Un círculo de tiza que no se borró en veinte años, con la letra apretada de quien apenas empezaba. Hay un error de ortografía en latín. Detrás de la pared, tres golpecitos. No son de ayuda ni de amenaza. Son de «¿hay alguien?».",
+            "options": [
+              {
+                "id": "leerlo",
+                "label": "Leer el sello al revés, corrigiendo el error",
+                "light": 14,
+                "advance": true,
+                "text": "{name} va borrando palabra por palabra, con la manga. Al llegar al error se detiene, lo corrige y después lo borra. Es cuestión de principios.",
+                "tally": "Sellos corregidos y borrados: %d"
+              },
+              {
+                "id": "lavarlo",
+                "label": "Lavarlo con agua bendita",
+                "item": "agua_bendita",
+                "advance": true,
+                "outcome": {
+                  "stress_party": -5
+                },
+                "text": "La tiza corre por la pared como leche. Debajo aparece, rayado con un clavo desde el otro lado: «NO HAY PRISA. ATTE. MEMO».",
+                "tally": "Sellos lavados: %d"
+              },
+              {
+                "id": "pisarlo",
+                "label": "Cruzarlo y que reviente",
+                "advance": true,
+                "effect": {
+                  "hero": {
+                    "damage": 5
+                  }
+                },
+                "text": "{name} respira hondo y pisa la raya que toda la vida ha dicho que no se pisa. El sello revienta como bombeta. Duele lo normal, dice. Nadie pregunta cuánto es lo normal.",
+                "tally": "Sellos reventados: %d",
+                "risk": {
+                  "pct": 35,
+                  "text": "El sello revienta, y al ruido se asoma lo que no había podido entrar en veinte años. Tenía curiosidad.",
+                  "fight": {
+                    "enemy_ids": [
+                      "cofrade_del_porton",
+                      "murcielagos_campanario"
+                    ]
+                  }
+                }
+              }
+            ]
+          },
+          "puerta": {
+            "name": "La puerta de don Memo",
+            "opens_at": 2,
+            "sealed_text": "Una puerta azul, de casa de familia. La manija está fría y no gira: todavía hay un sello sosteniéndola. Del otro lado alguien silba un bolero.",
+            "text": "«¿{name}? ¡Pase, pase! Bueno, no pase.» Don Memo habla a través de la madera. Está bien. No está solo. Con lo que quedó adentro lleva veinte años jugando dominó, y va ganando. Si abren, él sale, y la Visita también. «Déjela cerrada, si quiere. Mientras juega no molesta a nadie. Y yo ya le agarré el modo.» Se oye barajar las fichas.",
+            "options": [
+              {
+                "id": "abrir",
+                "label": "Abrir y sacarlo, salga lo que salga",
+                "ending": "a",
+                "advance": true,
+                "fight": {
+                  "enemy_ids": [
+                    "sombra_cuadrilla",
+                    "animas_procesion"
+                  ],
+                  "elite": true,
+                  "name": "La Visita",
+                  "text": "La puerta se abre. Don Memo sale con el termo en la mano. Detrás, agachándose para no golpearse con el marco, sale la Visita. Venía perdiendo."
+                },
+                "text": "Don Memo parpadea con la luz. «¡Qué cambiado está todo! ¿Y la ferretería?» Hace quince años es una venta de celulares. {name} le ofrece el brazo. Ya habrá tiempo de contarle.",
+                "tally": ""
+              },
+              {
+                "id": "cerrar",
+                "label": "Dejarla cerrada, y sellarla bien esta vez",
+                "ending": "b",
+                "light": 12,
+                "advance": true,
+                "effect": {
+                  "hero": {
+                    "stress": 14
+                  }
+                },
+                "text": "{name} dibuja el círculo sin un solo error, y le deja al centro un huequito del tamaño de un termo. Por ahí pasan café, pan dulce y un juego de naipes. «¡Ah, esto sí! Que con las fichas ya me hace trampa.»",
+                "tally": ""
+              }
+            ]
+          }
+        }
+      },
+      "endings": {
+        "a": {
+          "item": "doble_seis_de_memo",
+          "text": "Don Memo camina hasta la esquina, mirando los rótulos como si fueran milagros. Antes de doblar se devuelve y le pone una ficha en la mano a {name}. «Tenga. Con esta le iba a cerrar el juego.»",
+          "after": "Don Memo vive donde una sobrina que no sabía que lo tenía. Se queja del precio de los tornillos y duerme con la puerta abierta. {name} también. Ya no oye golpecitos. A veces los extraña, y eso no se lo cuenta a nadie."
+        },
+        "b": {
+          "item": "tiza_del_buen_sello",
+          "text": "{name} se queda un rato con la frente en la puerta. Adentro reparten las cartas. Tres golpecitos, y después un cuarto, nuevo: el de «gracias por el café».",
+          "after": "El primer sábado de cada mes, {name} pasa por el pueblo viejo con un termo lleno. Conversan una hora por el huequito. La Visita manda a preguntar si alguien sabe jugar conquián. Le dijeron que no se confiara."
+        }
+      }
+    },
+    {
+      "id": "maestra_rural",
+      "region": "bosque",
+      "length": "media",
+      "text": "{name} pone sobre la mesa tres papelitos que aparecieron clavados en la puerta de la hacienda. Dicen: «BENGA PROFE», «ya yege a la M» y una cruz. «Buenas tardes, clase. En la escuelita del bosque, cuando se iban los chiquitos, a las siete de la noche llegaban otros tres. No estaban en matrícula, por razones evidentes. El Ministerio cerró la escuela por falta de alumnos. Yo entregué la lista y no los mencioné. Quedamos en la letra M.»",
+      "again": "Llegó otro papelito: «profe ¿ubo rekreo largo?». {name} lo corrigió en rojo y lo guardó en el pecho.",
+      "mission": {
+        "name": "Quedamos en la M",
+        "text": "Tres alumnos que nunca estuvieron en la lista siguen esperando clases en el bosque. Uno es un duende, otra es una mona conga y el otro lleva muerto más de cien años.",
+        "objective": "Encontrar a los tres alumnos, cada uno con lo suyo, y volver a abrir la escuelita. {name} tiene que ir.",
+        "tracker": "Volver a juntar la clase",
+        "done_text": "Fin del curso lectivo.",
+        "bullets": [
+          "Encontrar al primer alumno",
+          "Encontrar al segundo alumno",
+          "Encontrar al tercer alumno",
+          "Abrir la escuelita"
+        ],
+        "goal": 4,
+        "reward_mult": 0.75,
+        "spots": [
+          {
+            "kind": "escuelita",
+            "min_share": 0.7,
+            "far": true
+          },
+          {
+            "kind": "cirilo",
+            "min_share": 0.2
+          },
+          {
+            "kind": "rufina",
+            "min_share": 0.3
+          },
+          {
+            "kind": "pastor",
+            "min_share": 0.4
+          }
+        ],
+        "labels": {
+          "escuelita": [
+            "Escuelita del bosque"
+          ],
+          "cirilo": [
+            "Tronco con pupitre"
+          ],
+          "rufina": [
+            "Guarumo de los gritos"
+          ],
+          "pastor": [
+            "Tapia a medio hacer"
+          ]
+        },
+        "rooms": {
+          "cirilo": {
+            "name": "Cirilo, el que copia",
+            "text": "Cirilo es duende, tiene trescientos años y un cuaderno impecable. Demasiado impecable: es la tarea de otro. Cuando ve a {name}, esconde el cuaderno detrás de la espalda y se pone a silbar.",
+            "options": [
+              {
+                "id": "cirilo_solo",
+                "label": "Sentarse a hacer la tarea con él",
+                "light": 14,
+                "advance": true,
+                "text": "Tarda una hora en escribir «mi mamá me mima». La duenda, dice, nunca lo mimó, pero la frase le quedó bonita. {name} le pone una estrellita en la frente.",
+                "tally": "Tareas de Cirilo hechas por Cirilo: %d"
+              },
+              {
+                "id": "cirilo_ley",
+                "label": "Pedirle el cuaderno con la mano extendida",
+                "advance": true,
+                "effect": {
+                  "hero": {
+                    "stress": -4
+                  }
+                },
+                "outcome": {
+                  "stress_random": 6
+                },
+                "text": "La mano extendida, sin decir nada, que es peor. Cirilo aguanta quince segundos. Entrega el cuaderno, un sacapuntas ajeno, dos monedas y la cartera de alguien de la cuadrilla.",
+                "tally": "Decomisos a Cirilo: %d"
+              }
+            ]
+          },
+          "rufina": {
+            "name": "Rufina, la que grita",
+            "text": "Rufina es mona conga y participa mucho. Está en lo alto de un guarumo, gritándole las vocales al bosque entero. Se sabe cuatro. La quinta la tiene de mal humor, y ya convocó a la familia para que opine.",
+            "options": [
+              {
+                "id": "rufina_gritar",
+                "label": "Gritar la U con ella, hasta que salga",
+                "advance": true,
+                "effect": {
+                  "hero": {
+                    "stress": -5
+                  }
+                },
+                "outcome": {
+                  "stress_party": 4
+                },
+                "text": "«¡UUUUU!» Tres kilómetros a la redonda se enteran de que Rufina se sabe las cinco. A la cuadrilla le pitan los oídos hasta el otro día.",
+                "tally": "Vocales gritadas en coro: %d"
+              },
+              {
+                "id": "rufina_familia",
+                "label": "Llamar a reunión de padres",
+                "advance": true,
+                "fight": {
+                  "enemy_ids": [
+                    "mono_congo_poseido",
+                    "mono_congo_poseido",
+                    "tigrillo_bruma"
+                  ],
+                  "text": "La reunión de padres empieza como todas: uno dice que en la casa se porta bien, otro pregunta por la cuota, y alguien tira una rama."
+                },
+                "text": "Los padres firman el acta con la huella, y con respeto. Rufina baja sola, con la mochila puesta.",
+                "tally": "Reuniones de padres terminadas: %d"
+              }
+            ]
+          },
+          "pastor": {
+            "name": "Pastor, el que llega tarde",
+            "text": "Pastor es un peón muerto en 1911. Desde entonces levanta la misma tapia, y por eso llega tarde. Firma con una cruz. Le da pena decir que la cruz no es por devoción.",
+            "options": [
+              {
+                "id": "pastor_nombre",
+                "label": "Enseñarle a escribir su nombre en el barro",
+                "light": 10,
+                "advance": true,
+                "effect": {
+                  "hero": {
+                    "stress": -8
+                  }
+                },
+                "text": "P, A, S. La T se le tuerce. Cuando lo termina, se queda viéndolo como si alguien lo hubiera llamado. No deja que nadie pise ese pedacito de barro.",
+                "tally": "Nombres escritos en el barro: %d"
+              },
+              {
+                "id": "pastor_tapia",
+                "label": "Terminarle la tapia para que llegue temprano",
+                "advance": true,
+                "outcome": {
+                  "damage_random": 4
+                },
+                "effect": {
+                  "hero": {
+                    "damage": 3
+                  }
+                },
+                "text": "Entre todos, la tapia queda lista en un rato. Era una tapia de media hora. {name} le explica la palabra «patrón», con dibujo y todo.",
+                "tally": "Tapias terminadas entre todos: %d"
+              }
+            ]
+          },
+          "escuelita": {
+            "name": "Escuelita del bosque",
+            "opens_at": 3,
+            "sealed_text": "Una casita de madera con la campana oxidada y tres pupitres limpios. Adentro no hay nadie: la clase no está completa. No se empieza sin todos.",
+            "text": "Tres alumnos sentados, con las manos en el pupitre. En la pizarra, la M. Saben juntar letras, a tropezones. Faltaría un año para que lean de corrido, pero afuera el monte ya cambió, y necesitan leer los rótulos que dicen «Peligro» y «Propiedad privada». {name} tiene tres diplomas en blanco en la gaveta. Se los puede dar hoy, y que se defiendan. O pueden repetir, y la escuelita sigue abierta.",
+            "options": [
+              {
+                "id": "graduar",
+                "label": "Llenar los diplomas y dejarlos ir",
+                "ending": "a",
+                "advance": true,
+                "outcome": {
+                  "stress_party": -8
+                },
+                "effect": {
+                  "hero": {
+                    "stress": 8
+                  }
+                },
+                "text": "Acto cívico completo: himno, palabras y aplauso. Cirilo no copió el nombre. Rufina recibe el diploma sin gritar. Pastor firma el suyo con todas las letras y pregunta si se lo puede llevar a la tumba. Se lo puede llevar.",
+                "tally": ""
+              },
+              {
+                "id": "repetir",
+                "label": "Que repitan el año, con clases y todo",
+                "ending": "b",
+                "light": 12,
+                "advance": true,
+                "effect": {
+                  "hero": {
+                    "stress": -6
+                  }
+                },
+                "text": "«Saquen el cuaderno. Mmm de mañana.» Nadie se queja. Rufina levanta la mano para ir al baño, que es un árbol. Cuando la candela se acaba, van por la página cuatro, y a {name} se le olvidó que tenía que irse.",
+                "tally": ""
+              }
+            ]
+          }
+        }
+      },
+      "endings": {
+        "a": {
+          "item": "diploma_en_blanco",
+          "text": "Los tres se van por el sendero leyendo en voz alta todo lo que encuentran. «Nnn-o... pa-sar.» «¡Pasemos!» {name} borra la M de la pizarra y guarda la tiza.",
+          "after": "De vez en cuando aparece un papelito en la puerta. El último decía: «Profe: hoy leí un rótulo y no me caí en el hueco. Atentamente, Pastor». Sin una falta. {name} lo tiene enmarcado, al lado del título."
+        },
+        "b": {
+          "item": "campana_de_recreo",
+          "text": "{name} engrasa la campana y deja la puerta sin llave. En el registro, donde el Ministerio puso «cero alumnos», escribe un 3 con tinta roja.",
+          "after": "Los martes por la noche {name} desaparece y vuelve con barro en los zapatos. Van por la R. El Ministerio mandó una nota preguntando por qué hay consumo de tiza en una escuela cerrada. {name} la devolvió corregida."
+        }
+      }
+    },
+    {
+      "id": "pistero_motocross",
+      "region": "ruinas_volcanicas",
+      "length": "corta",
+      "text": "«Mae, te cuento, pero no me interrumpás, que si paro no sigo.» {name} habla viendo la llanta. «Yo hacía mandados en la moto. Una noche me dieron una medicina para llevar arriba, por el volcán, a la casa de Karol. Era para el papá, y era ya. En la bomba había un mae con una moto nueva, y me tiró un pique. Un kilómetro. Gané. Llegué once minutos tarde. Karol me abrió, vio la bolsa y me dijo “gracias, ya no”. Y me la traje. Aún la ando.»",
+      "again": "La moto de {name} amaneció con el tanque lleno y viendo para el volcán. Nadie la tocó.",
+      "mission": {
+        "name": "Once minutos",
+        "text": "Hay un mandado que lleva años sin entregarse. La casa sigue arriba, en la falda del volcán, con la luz del corredor encendida.",
+        "objective": "Pasar las dos curvas del camino viejo y llegar a la casa de Karol. La moto de aquel pique todavía ronda por ahí. {name} tiene que ir.",
+        "tracker": "Entregar el mandado",
+        "done_text": "Mandado entregado.",
+        "bullets": [
+          "Pasar la curva del mirador",
+          "Pasar la curva del puente",
+          "Tocar en la casa de Karol"
+        ],
+        "goal": 3,
+        "reward_mult": 0.85,
+        "chase": {
+          "per_move": 9,
+          "always": true,
+          "max": 2,
+          "count": [
+            2,
+            3
+          ],
+          "text": "Un solo foco, detrás, acercándose. El del pique quiere la revancha, y trae compañía."
+        },
+        "spots": [
+          {
+            "kind": "casa",
+            "min_share": 0.7,
+            "far": true,
+            "shown": true
+          },
+          {
+            "kind": "curva",
+            "count": 2,
+            "min_share": 0.25,
+            "shown": true
+          }
+        ],
+        "labels": {
+          "casa": [
+            "La casa de Karol"
+          ],
+          "curva": [
+            "Curva del mirador",
+            "Curva del puente"
+          ]
+        },
+        "rooms": {
+          "curva": {
+            "name": "Curva",
+            "text": "Asfalto quebrado, un hueco del tamaño de una vaca y ceniza hasta la orilla. En la baranda hay flores de plástico, de otro cuento. {name} mide la curva con el ojo cerrado: se puede rápido, se puede bien, o se puede hoy.",
+            "options": [
+              {
+                "id": "suave",
+                "label": "Bajar la marcha y alumbrar el camino",
+                "light": 14,
+                "advance": true,
+                "effect": {
+                  "hero": {
+                    "stress": -4
+                  }
+                },
+                "text": "Primera, freno de atrás, y la cuadrilla alumbrando los huecos. {name} no manejaba así desde el examen. «Mae, qué bonito es por aquí. Nunca lo había visto.»",
+                "tally": "Curvas tomadas suave: %d"
+              },
+              {
+                "id": "fondo",
+                "label": "Entrarle a fondo",
+                "advance": true,
+                "effect": {
+                  "hero": {
+                    "stress": -8
+                  }
+                },
+                "text": "Rodilla al suelo, chispas y un grito que se oye en el otro volcán. Sale sin un rasguño. La cuadrilla, que venía detrás, también, aunque nadie sabe cómo.",
+                "tally": "Curvas a fondo: %d",
+                "risk": {
+                  "pct": 45,
+                  "text": "Rodilla al suelo, codo al suelo, todo al suelo. {name} se levanta diciendo que estaba calculado. La moto no dice nada.",
+                  "effect": {
+                    "hero": {
+                      "damage": 8
+                    }
+                  },
+                  "outcome": {
+                    "stress_party": 4
+                  }
+                }
+              },
+              {
+                "id": "esperarlo",
+                "label": "Parar y esperar al del foco",
+                "advance": true,
+                "fight": {
+                  "enemy_ids": [
+                    "bailarin_de_cascos",
+                    "diablillo_del_crater",
+                    "diablillo_del_crater"
+                  ],
+                  "text": "El del foco llega y apaga el motor, que nunca estuvo encendido. No viene a hablar. Al pique uno no va a hablar."
+                },
+                "text": "Queda un casco vacío dando vueltas en la ceniza. {name} lo pone en la baranda, junto a las flores. «Yo tampoco debí haber salido esa noche, mae.»",
+                "tally": "Piques rechazados: %d"
+              }
+            ]
+          },
+          "casa": {
+            "name": "La casa de Karol",
+            "opens_at": 2,
+            "sealed_text": "Arriba se ve la casa, con la luz del corredor encendida. Queda una curva antes. {name} no se salta más curvas.",
+            "text": "Karol abre. Está igual y está mayor. Mira la bolsa y se acuerda de todo. «Siempre pensé que había estado malo el camino», dice. «Eso me ayudó mucho, ¿sabe? Que no se pudo.» {name} trae la bolsa en una mano y once minutos en la otra. Puede contarle del pique. O puede dejarle lo único que le ayudó, y cargar la verdad otro rato.",
+            "options": [
+              {
+                "id": "decir_pique",
+                "label": "Contarle lo del pique",
+                "ending": "a",
+                "advance": true,
+                "effect": {
+                  "hero": {
+                    "stress": 16
+                  }
+                },
+                "text": "Se lo dice de corrido, sin respirar. Karol no llora ni grita. Se sienta en la grada. Pasa un rato largo, de los que miden once minutos. «¿Y ganó?», pregunta. «Sí.» «Qué porquería de premio.» Y se corre para hacerle campo en la grada.",
+                "tally": ""
+              },
+              {
+                "id": "callar",
+                "label": "Decir que sí, que estaba malo el camino",
+                "ending": "b",
+                "advance": true,
+                "effect": {
+                  "hero": {
+                    "stress": 8
+                  }
+                },
+                "outcome": {
+                  "stress_party": -4
+                },
+                "text": "«Sí. Estaba malo.» Karol respira. {name} pregunta si el bombillo del corredor siempre parpadea así. Lo arregla. Arregla también el portón, la canoa y una silla. Se hace de noche, y todavía encuentra otra cosa.",
+                "tally": ""
+              }
+            ]
+          }
+        }
+      },
+      "endings": {
+        "a": {
+          "item": "casco_abollado",
+          "text": "Karol se queda con la bolsa. «Esto lo boto yo», dice. Y apaga la luz del corredor, que llevaba años encendida. {name} baja el volcán en segunda, viendo cada hueco.",
+          "after": "{name} sigue corriendo, porque es lo que sabe hacer. Pero si en la moto va un mandado, se para en los altos, y si le tiran un pique, saluda. Los demás pisteros creen que se le quebró algo. Algo sí."
+        },
+        "b": {
+          "item": "bombillo_del_corredor",
+          "text": "Karol le regala el bombillo viejo, de recuerdo, «por la molestia». {name} lo envuelve en la chaqueta y baja despacio. Pesa muchísimo, para ser un bombillo.",
+          "after": "Todos los domingos sube {name} al volcán con algo que arreglar. Karol ya le guarda plato. Un día de estos se lo cuenta, dice. Mientras tanto, esa es la casa mejor mantenida de todo el Irazú."
+        }
+      }
     }
   ]
 }

@@ -1573,7 +1573,7 @@ def check_mission_types(errors: list, types: list, file: str, items: dict, enemi
 
 
 # --- P9-30: data/class_quests.json (scripts/domain/class_quests.gd, scripts/state/quest_state.gd) ---
-QUEST_CLASSES_PENDING: set = {"guachiman", "medica_josefina", "curandero", "exorcista", "chaman_bribri", "maestra_rural", "pistero_motocross",
+QUEST_CLASSES_PENDING: set = {"chaman_bribri", 
     "cazadora_cerro", "artesano_sarchi", "cafetalera", "pescador_pacifico", "sabanero_guanacaste"}  # classes whose story is not written yet
 
 
