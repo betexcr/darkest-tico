@@ -178,7 +178,7 @@ static func apply(unit: Dictionary, status: String, turns: int, value: int, opts
 	var d: Dictionary = def(status)
 	if is_negative(status) and not bool(d.get("irresistible", false)) and not bool(opts.get("ignore_resist", false)):
 		var r: int = resist_chance(unit, status)
-		if r > 0 and randi() % 100 < r:
+		if r > 0 and Dice.randi() % 100 < r:
 			return ResultTone.good(I18n.t("%s resiste: no queda %s.") % [who, display_name(status).to_lower()])
 	if turns <= 0:
 		turns = int(BalanceScript.req(data(), "default_turns", "statuses.json"))
@@ -352,9 +352,9 @@ static func pick_target(units: Array) -> Dictionary:
 	if pool.is_empty():
 		return {}
 	var marked: Array = pool.filter(func(u): return has(u, "fichado"))
-	if not marked.is_empty() and randf() < float(BalanceScript.req(data(), "marked_target_chance", "statuses.json")):
-		return marked[randi() % marked.size()]
-	return pool[randi() % pool.size()]
+	if not marked.is_empty() and Dice.randf() < float(BalanceScript.req(data(), "marked_target_chance", "statuses.json")):
+		return marked[Dice.randi() % marked.size()]
+	return pool[Dice.randi() % pool.size()]
 
 
 ## The guardian protecting `unit` (Al cuido) among `allies`, if it is still able to guard.

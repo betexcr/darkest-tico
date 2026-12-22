@@ -1405,7 +1405,7 @@ func _open_trap() -> void:
 
 %s la vio primero.") % [trap.get("text", ""), spotter.get("name", tr("Alguien"))])
 	_event_button(tr("Desarmar"), func():
-		if randi() % 100 < chance:
+		if Dice.randi() % 100 < chance:
 			var relief: int = TrapRulesScript.num("disarm_relief")
 			var got: PackedStringArray = PackedStringArray([ResultTone.good(tr("%s: -%d estrés") % [spotter.get("name", tr("Alguien")), relief])])
 			for l in StressSystemScript.add_stress(spotter, -relief):
@@ -1418,7 +1418,7 @@ func _open_trap() -> void:
 	)
 	_event_button(tr("Pasar con cuidado"), func():
 		GameState.mission_light = maxi(GameState.mission_light - careful_light, 0)
-		if randi() % 100 < careful_pct:
+		if Dice.randi() % 100 < careful_pct:
 			_spring_trap(trap)
 		else:
 			_resolve_event(tr("Pasan despacio, tanteando cada paso. La trampa no salta."), PackedStringArray([ResultTone.bad(tr("Luz -%d") % careful_light)]))
@@ -1625,7 +1625,7 @@ func _camp_sleep() -> void:
 	var rested: String = GameState.mission_camped()  # P9-10d
 	if rested != "":
 		_log_line(rested, "66aa66")
-	if randi() % 100 < chance:
+	if Dice.randi() % 100 < chance:
 		_close_event()
 		_log_line(tr("¡Emboscada nocturna! Algo sale de la oscuridad."), "e06050")
 		GameState.ledger_add("ambushes")

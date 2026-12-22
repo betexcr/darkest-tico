@@ -897,7 +897,7 @@ func grant_fragmentos(n: int) -> String:
 
 ## An elite fight won or a roaming mini-boss killed: maybe one Reliquia. "" if none.
 func roll_elite_reliquia() -> String:
-	if randf() < BalanceScript.num("upgrades.elite_reliquia_chance"):
+	if Dice.randf() < BalanceScript.num("upgrades.elite_reliquia_chance"):
 		return grant_reliquias(1)
 	return ""
 

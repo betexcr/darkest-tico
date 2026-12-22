@@ -149,7 +149,7 @@ static func hero_skills(hero: Dictionary) -> Array:
 ## Guardabosques teaches the rest.
 static func starting_known(class_id: String) -> Array:
 	var pool: Array = class_pool({"class_id": class_id}).map(func(sk): return str(sk["id"]))
-	pool.shuffle()
+	Dice.shuffle(pool)
 	return pool.slice(0, BalanceScript.int_of("camp.known_at_hire"))
 
 
@@ -183,7 +183,7 @@ static func deal_hand(hero: Dictionary, extra: int = 0) -> Array:
 		ids.append(fixed)
 		want -= 1
 	var pool: Array = known_ids(hero).filter(func(sid): return sid != fixed)
-	pool.shuffle()
+	Dice.shuffle(pool)
 	ids.append_array(pool.slice(0, maxi(want, 0)))
 	return ids
 
