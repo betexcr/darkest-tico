@@ -171,7 +171,7 @@ func _mission_started() -> void:
 
 
 func _quest_text(v: Variant) -> Variant:
-	return ClassQuestsScript.fill(v, str(quest_hero().get("name", ""))) if is_quest() else v
+	return ClassQuestsScript.fill(v, str(quest_hero().get("name", "")), str(quest_hero().get("sex", "m"))) if is_quest() else v
 
 
 ## A room of the story that waits for others: `opens_at` steps done.
@@ -260,12 +260,13 @@ func mission_goal_rooms() -> Array:
 
 func mission_objective_text(offer: Dictionary) -> String:
 	var hero: Dictionary = hero_by_uid(int(offer["hero"])) if offer.has("hero") else {}
-	return ClassQuestsScript.fill(super.mission_objective_text(offer), str(hero.get("name", "")))
+	return ClassQuestsScript.fill(super.mission_objective_text(offer), str(hero.get("name", "")), str(hero.get("sex", "m")))
 
 
 func mission_info(offer: Dictionary, path: String = "") -> Dictionary:
 	var out: Dictionary = super.mission_info(offer, path)
-	return ClassQuestsScript.fill(out, str(hero_by_uid(int(offer["hero"])).get("name", ""))) if offer.has("hero") else out
+	var hero: Dictionary = hero_by_uid(int(offer["hero"])) if offer.has("hero") else {}
+	return ClassQuestsScript.fill(out, str(hero.get("name", "")), str(hero.get("sex", "m"))) if offer.has("hero") else out
 
 
 ## The tracker says the step the story is at (the mission's `bullets`, one per step).
