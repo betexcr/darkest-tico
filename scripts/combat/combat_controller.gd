@@ -390,7 +390,7 @@ func _start_round() -> void:
 	_call_reinforcements()
 	_boss_round_start()
 	_apply_drag_stress()
-	_arena_round()
+	await _arena_round()
 	ArenaScript.refresh(arena, [party, enemies])
 	_roll_initiative_queue()
 	_turn_index = 0
@@ -426,6 +426,8 @@ func _arena_round() -> void:
 	if rule.is_empty():
 		return
 	_log("%s: %s" % [arena.get("name", "?"), rule.get("text", "")], "9fc4e0")
+	var foes_before: Array = _enemy_snapshot()
+	var party_before: Array = _party_snapshot()
 	for h in ArenaScript.affected(party, rule):
 		if bool(h.get("guarding", false)):
 			_log(tr("  %s se cubre y no le pasa nada.") % h.get("name", "?"), "88aacc")
@@ -433,6 +435,8 @@ func _arena_round() -> void:
 			_arena_harm(h, true, rule)
 	for e in ArenaScript.affected(enemies, rule):
 		_arena_harm(e, false, rule)
+	await _animate_party_changes(party_before)
+	await _animate_enemy_changes(foes_before)
 
 
 ## Damage, stress and status of the place on one fighter. It never drops a hero below 1 PV.
@@ -442,15 +446,12 @@ func _arena_harm(unit: Dictionary, is_hero: bool, rule: Dictionary, line: String
 	var dmg: int = _elemental(ArenaScript.roll_damage(rule), str(rule.get("element", "")), unit)
 	if is_hero:
 		dmg = mini(dmg, int(unit.get("hp", 0)) - 1)
-	var u = _unit_for_hero(unit) if is_hero else _unit_for_enemy(unit)
 	if dmg > 0:
 		if is_hero:
 			_apply_damage_to_hero(unit, dmg, false, false)
 		else:
 			_apply_damage_to_enemy(unit, dmg)
 		_log(tr("  %s: -%d PV") % [unit.get("name", "?"), dmg], "dd8844" if is_hero else "")
-		if u != null:
-			u.float_text("-%d" % dmg, COLOR_WARN)
 	var stress: int = int(rule.get("stress", 0))
 	if is_hero and stress > 0:
 		_log_all(StressSystemScript.add_stress(unit, _stress_after_mods(unit, stress)))
@@ -1650,7 +1651,12 @@ func _force_move(unit: Dictionary, skill: Dictionary) -> void:
 	if u != null:
 		u.float_text(word, COLOR_MOVE)
 	if arena.get("on_move", null) is Dictionary:
+		var was: Array = _party_snapshot() if is_hero else _enemy_snapshot()
 		_arena_harm(unit, is_hero, arena["on_move"], "%s: %s." % [who, arena["on_move"].get("text", "")])
+		if is_hero:
+			await _animate_party_changes(was)
+		else:
+			await _animate_enemy_changes(was)
 	ArenaScript.refresh(arena, [party, enemies])
 	_refresh_units()
 	_refresh_markers()
