@@ -61,7 +61,10 @@ func _page() -> Control:
 
 
 func roots() -> Array:
-	return [screen._window if _building_open() else screen._town, screen.get_node("Right"), screen.get_node("BottomBar"), screen.get_node("Banner")]
+	if _building_open():
+		return [screen._window, screen.get_node("Right"), screen.get_node("BottomBar"), screen.get_node("Banner")]
+	# The town, the bars and whatever a task hangs over the town (a hero's story to read).
+	return screen.get_children().filter(func(c): return c is Control and c.visible)
 
 
 func zones() -> Array:

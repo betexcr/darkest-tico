@@ -93,7 +93,7 @@ static func for_pad(text: String) -> String:
 			continue
 		if line.begins_with(click):
 			line = "A " + line.substr(click.length())
-		out.append(line.replace(" (Esc)", ""))
+		out.append(line.replace(". " + click, ". A ").replace(" (Esc)", ""))
 	return "\n".join(out)
 
 

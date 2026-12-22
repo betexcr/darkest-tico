@@ -219,7 +219,12 @@ func _run() -> void:
 	gs.colones = 9000
 	gs.reliquias = 20
 	_check(_focus() != null, "with the focus on something (%s)" % _where())
-	await _all_reachable("town")
+	hub._quest_notice.visible = true  # P9-30: a note over the town, outside its buildings
+	hub._quest_notice.text = "Una historia"
+	hub._quest_notice.size = Vector2(200, 48)
+	await _all_reachable("town, with a story to read")
+	_check(pad.roots(root).has(hub._quest_notice), "the note takes the focus too")
+	hub._quest_notice.refresh()
 	await _town(hub)
 
 	print("Leaving")
