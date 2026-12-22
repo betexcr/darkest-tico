@@ -78,7 +78,7 @@ const DATA_FIELDS := ["name", "description", "desc", "text", "title", "label", "
 	"objective", "tracker", "tracker_back", "done_text", "tally"]
 ## Keys whose value is a map or a list of texts ({m, f}, {family: name}, room labels, bullets).
 const DATA_MAPS := ["class_names", "note_by", "families", "element_text", "family_text", "labels",
-	"bullets", "level_names"]
+	"bullets", "level_names", "landings"]
 
 ## "path|tag" -> [[container, key, spanish, ctx], ...] of every cached tree (keep()).
 static var _kept: Dictionary = {}

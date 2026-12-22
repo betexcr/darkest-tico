@@ -60,7 +60,7 @@ DATA_FIELDS = ["name", "description", "desc", "text", "title", "label", "fail_te
                "ready_text", "key_name", "encounter_text", "date", "epilogue_title", "sealed_text",
                "objective", "tracker", "tracker_back", "done_text", "tally"]
 DATA_MAPS = ["class_names", "note_by", "families", "element_text", "family_text", "labels",
-             "bullets", "level_names"]
+             "bullets", "level_names", "landings"]
 TSCN_PROPS = ("text", "tooltip_text", "title", "placeholder_text", "ok_button_text",
               "cancel_button_text", "dialog_text")
 # Property assignments and calls whose string argument is shown to the player.
