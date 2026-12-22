@@ -38,6 +38,7 @@ from collections import deque
 from pathlib import Path
 
 import validate_records  # tools/validate_records.py (P9)
+import validate_residents  # tools/validate_residents.py (P9-41)
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
@@ -1354,6 +1355,7 @@ def main() -> int:
     check_region_list(errors)
     check_story(errors)
     validate_records.check(errors)
+    validate_residents.check(errors)
     glossary_ids = check_glossary(errors)
     check_hints(errors, glossary_ids)
     check_telegraphs(errors, enemies, merged_skills)
@@ -1583,6 +1585,7 @@ BALANCE_KEYS = {
     "camp.shared_swap_price": "int>=0",
     "limits.inventory_slots": "pos", "limits.recruit_pool": "pos",
     "limits.graveyard_cap": "pos", "limits.expedition_log": "pos", "limits.hero_name_max": "pos", "specializations.min_level": "pos", "cemetery.flowers_stress": "pos", "light.max": "pos", "light.snuff": "int>=0",
+    "residents.new_per_week": "pos", "residents.wait_weeks": "pos",
     "hunger.every_moves": "pos", "hunger.hp_pct": "pct", "hunger.stress": "int>=0",
     "quirks.positive_chance": "chance", "quirks.negative_chance": "chance", "quirks.disease_chance": "chance",
     "quirks.max_positive": "pos", "quirks.max_negative": "pos",

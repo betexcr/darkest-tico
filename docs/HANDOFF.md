@@ -17,6 +17,23 @@ Newest entry first. Every agent session ends by adding an entry here (rules: [..
 
 ---
 
+## 2026-12-22 (113) — P9-41a, P9-41b — ten town residents
+- **Agent / branch:** Claude Code (orchestrator + task agent) / `betomm/kind-shannon-q7eqk0`
+- **Status after session:** P9-41a review; P9-41b review.
+- **P9-41a:**
+  - Changed: small hooks in `hacienda_state.gd` (prices, `resident_*`), `state_core.gd` (`item_price`), `campaign_save.gd`, `hacienda_hub.gd`; "Volver al pueblo" now sits in a small column with the resident's button under it; the building's title may wrap.
+  - Verified: see P9-41b (one suite for both).
+  - Not verified: a real portrait in the card; a human playing it.
+  - Decided for the owner: two a week; closing the card without answering loses nothing; a building closed by an event has nobody to talk to.
+- **P9-41b:**
+  - Changed: `data/residents.json`, `tools/art_manifest.json` (10 portraits, 71–77 CLIP tokens), the validator now wants a resident for every building.
+  - Verified: full suite on the clean merged head `fce9ee7`: 66 of 66 (22+22+22). `validate_data.py` 0 errors. `test_residents` plays four 120-week campaigns (first / last answers, with and without deaths): never more than 2 a week, every story ends (week 28 with a region cleared every 5 weeks), and all of it together leaves −900 to −950 ₡, 2 to 6 Reliquias and 64 to 105 stress less per hero. Cards looked at on screenshots at text size 1.3 (all seven new residents' steps, first-visit variants) and a sample at 1.0; everything fits.
+  - Not verified: Nury's new fifth step on a screenshot (the tool visits her before Quincho, so it shows her idle line; the test does play it); the cards after an answer beyond a sample; the texts in English (locale/ not committed); real portraits (until then the card shows the building).
+  - Known: with the new "Caminos del oficio" box the Casa Comunal's window is taller than its place even without the resident's button (619 of 570 px at text size 1.0, 700 at 1.3). It fits on a 720 px screen but covers part of the bars.
+  - For New game+ (P9-12): `GameState.residents` is per campaign; a new round should reset it (`ResidentsScript.fresh()`) unless the stories are meant to carry over.
+  - Decided for the owner: names and voices of the ten; the abuelo's grave (standing up) and the fire of the cañal in 1962.
+- **Next step:** P9-81 (gamepad) and P9-42 (town art): the Casa Comunal window is taller than its place since the paths box (619 of 570 px); fixed in P9-81.
+
 ## 2026-12-22 (112) — P9-20, P9-21, P9-22 — combos, announced attacks, special places
 - **Agent / branch:** Claude Code (orchestrator + task agent) / `betomm/kind-shannon-q7eqk0`
 - **Status after session:** P9-20 done; P9-21 review; P9-22 review.

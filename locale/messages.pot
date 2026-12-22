@@ -18,20 +18,20 @@ msgid ""
 "Por ejemplo: %s."
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:1095
+#: scripts/hacienda/hacienda_hub.gd:1106
 msgid ""
 "\n"
 "(básico, siempre va)"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:1643
+#: scripts/hacienda/hacienda_hub.gd:1654
 #, c-format
 msgid ""
 "\n"
 "Precio ×%s por la Resolución %d: los héroes curtidos pagan más."
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:1630
+#: scripts/hacienda/hacienda_hub.gd:1641
 #, c-format
 msgid ""
 "\n"
@@ -257,7 +257,7 @@ msgid_plural " (%d golpes)"
 msgstr[0] ""
 msgstr[1] ""
 
-#: scripts/hacienda/hacienda_hub.gd:2330
+#: scripts/hacienda/hacienda_hub.gd:2347
 #, c-format
 msgid " (%d nuevo)"
 msgid_plural " (%d nuevos)"
@@ -286,7 +286,7 @@ msgstr ""
 msgid " (+%d PV por turno)"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:2103
+#: scripts/hacienda/hacienda_hub.gd:2120
 #, c-format
 msgid " (cuenta cuando lleve %s)"
 msgstr ""
@@ -295,12 +295,12 @@ msgstr ""
 msgid " (despejado)"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:604
+#: scripts/hacienda/hacienda_hub.gd:615
 #, c-format
 msgid " (en vez de %s)"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:1628
+#: scripts/hacienda/hacienda_hub.gd:1639
 msgid " (fijado)"
 msgstr ""
 
@@ -327,7 +327,7 @@ msgstr ""
 msgid " (ya está en el mapa)"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:730 scripts/hacienda/hacienda_hub.gd:2114
+#: scripts/hacienda/hacienda_hub.gd:741 scripts/hacienda/hacienda_hub.gd:2131
 #, c-format
 msgid " + %d Frag."
 msgstr ""
@@ -378,7 +378,7 @@ msgstr ""
 msgid " Llegaron candidatos nuevos a la terminal, la Feria Nocturna trae otros accesorios y el taller otras armas y armaduras."
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:2405
+#: scripts/hacienda/hacienda_hub.gd:2422
 msgid " o "
 msgstr ""
 
@@ -391,7 +391,7 @@ msgstr ""
 msgid " Se le quitó el %s."
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:720
+#: scripts/hacienda/hacienda_hub.gd:731
 #, c-format
 msgid " Siguiente: %s."
 msgstr ""
@@ -409,37 +409,37 @@ msgstr ""
 msgid " · %d uso(s) por héroe en cada lugar"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:1591
+#: scripts/hacienda/hacienda_hub.gd:1602
 #, c-format
 msgid " · En %s (%s)"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:1589
+#: scripts/hacienda/hacienda_hub.gd:1600
 msgid " · En la Clínica esta semana"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:768
+#: scripts/hacienda/hacienda_hub.gd:779
 msgid " · en la Clínica esta semana"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:1531
+#: scripts/hacienda/hacienda_hub.gd:1542
 msgid " · fija"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:1503 scripts/ui/hero_card.gd:79
+#: scripts/hacienda/hacienda_hub.gd:1514 scripts/ui/hero_card.gd:79
 msgid " · fijado"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:1531
+#: scripts/hacienda/hacienda_hub.gd:1542
 msgid " · no la conoce (Guardabosques)"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:1585
+#: scripts/hacienda/hacienda_hub.gd:1596
 #, c-format
 msgid " · Quebranto: %s"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:1587
+#: scripts/hacienda/hacienda_hub.gd:1598
 #, c-format
 msgid " · Virtud: %s"
 msgstr ""
@@ -451,18 +451,25 @@ msgid_plural " — %d turnos"
 msgstr[0] ""
 msgstr[1] ""
 
-#: scripts/hacienda/hacienda_hub.gd:1610
+#: scripts/hacienda/hacienda_hub.gd:1621
 #, c-format
 msgid " ⚠ fuera de posición (ideal %s)"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:1605
+#: scripts/hacienda/hacienda_hub.gd:1616
 msgid " ⚠ le falta resolución"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:1603
+#: scripts/hacienda/hacienda_hub.gd:1614
 #, c-format
 msgid " ⚠ no va a %s"
+msgstr ""
+
+#: scripts/hacienda/resident_button.gd:34
+#, c-format
+msgid ""
+"! %s\n"
+"Tiene algo que contar"
 msgstr ""
 
 #: scripts/domain/camping_system.gd:316
@@ -523,6 +530,11 @@ msgstr ""
 msgid "%+d de crítico de los enemigos"
 msgstr ""
 
+#: scripts/state/hacienda_state.gd:1338
+#, c-format
+msgid "%+d de estrés a cada héroe"
+msgstr ""
+
 #: scripts/ui/glossary_card.gd:311
 #, c-format
 msgid "%+d de precisión de los héroes"
@@ -536,6 +548,11 @@ msgstr ""
 #: scripts/ui/glossary_card.gd:318
 #, c-format
 msgid "%+d para desarmar trampas"
+msgstr ""
+
+#: scripts/state/hacienda_state.gd:1330
+#, c-format
+msgid "%+d ₡"
 msgstr ""
 
 #: scripts/expedition/ending_screen.gd:97
@@ -663,12 +680,12 @@ msgstr[1] ""
 msgid "%d XP"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:334 scripts/hacienda/hacienda_hub.gd:382
+#: scripts/hacienda/hacienda_hub.gd:345 scripts/hacienda/hacienda_hub.gd:393
 #, c-format
 msgid "%d ₡ · %d R · %d F"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:334 scripts/hacienda/hacienda_hub.gd:382
+#: scripts/hacienda/hacienda_hub.gd:345 scripts/hacienda/hacienda_hub.gd:393
 #, c-format
 msgid "%d ₡ · %d Reliq. · %d Frag."
 msgstr ""
@@ -718,12 +735,12 @@ msgstr ""
 msgid "%d%% más"
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:714 scripts/expedition/victory_screen.gd:329 scripts/hacienda/hacienda_hub.gd:1599
+#: scripts/expedition/expedition_screen.gd:714 scripts/expedition/victory_screen.gd:329 scripts/hacienda/hacienda_hub.gd:1610
 #, c-format
 msgid "%d/%d XP"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:1372
+#: scripts/hacienda/hacienda_hub.gd:1383
 #, c-format
 msgid "%d/%d XP para la siguiente"
 msgstr ""
@@ -753,6 +770,13 @@ msgid ""
 "Clic para quitarlo."
 msgstr ""
 
+#: scripts/hacienda/resident_button.gd:34
+#, c-format
+msgid ""
+"%s\n"
+"Conversar"
+msgstr ""
+
 #: scripts/hacienda/mission_board.gd:66
 #, c-format
 msgid ""
@@ -760,7 +784,7 @@ msgid ""
 "Recomendado: %d. En la alforja: %d."
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:1626
+#: scripts/hacienda/hacienda_hub.gd:1637
 #, c-format
 msgid ""
 "%s\n"
@@ -777,7 +801,7 @@ msgid ""
 "Vacío. Arrastra aquí un artículo de la alforja."
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:1532
+#: scripts/hacienda/hacienda_hub.gd:1543
 #, c-format
 msgid "%s %s (%d pts.)%s — %s"
 msgstr ""
@@ -792,7 +816,7 @@ msgstr ""
 msgid "%s (%d gallo pinto): %s"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:632
+#: scripts/hacienda/hacienda_hub.gd:643
 #, c-format
 msgid "%s (%d pts.)"
 msgstr ""
@@ -827,7 +851,7 @@ msgstr ""
 msgid "%s (bravata) agita la candela para lucirse: Luz -%d."
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:946
+#: scripts/hacienda/hacienda_hub.gd:957
 #, c-format
 msgid "%s (bueno)"
 msgstr ""
@@ -852,12 +876,12 @@ msgstr ""
 msgid "%s (ira ciega) hiere a %s por %d"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:948
+#: scripts/hacienda/hacienda_hub.gd:959
 #, c-format
 msgid "%s (malo)"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:277
+#: scripts/hacienda/hacienda_hub.gd:288
 #, c-format
 msgid "%s (nivel %d)"
 msgstr ""
@@ -872,7 +896,7 @@ msgstr ""
 msgid "%s (PV %d/%d, estrés %d)"
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:1900 scripts/hacienda/hacienda_hub.gd:1088 scripts/hacienda/hacienda_hub.gd:1249 scripts/hacienda/hacienda_hub.gd:1468
+#: scripts/expedition/expedition_screen.gd:1900 scripts/hacienda/hacienda_hub.gd:1099 scripts/hacienda/hacienda_hub.gd:1260 scripts/hacienda/hacienda_hub.gd:1479
 #: scripts/ui/spec_box.gd:76
 #, c-format
 msgid "%s (rango %d)"
@@ -893,7 +917,7 @@ msgstr ""
 msgid "%s ahora se llama %s."
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:718
+#: scripts/hacienda/hacienda_hub.gd:729
 #, c-format
 msgid "%s Ahora: %s."
 msgstr ""
@@ -943,7 +967,7 @@ msgstr ""
 msgid "%s cubre a %s."
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:2100
+#: scripts/hacienda/hacienda_hub.gd:2117
 #, c-format
 msgid "%s de %s: rango %d %s — %s"
 msgstr ""
@@ -1048,7 +1072,7 @@ msgstr ""
 msgid "%s lleva %s en vez de %s."
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:679
+#: scripts/hacienda/hacienda_hub.gd:690
 #, c-format
 msgid "%s Mejoras del edificio (%d/%d) — %d Reliquia del Abuelo"
 msgid_plural "%s Mejoras del edificio (%d/%d) — %d Reliquias del Abuelo"
@@ -1090,7 +1114,7 @@ msgstr ""
 msgid "%s no necesita el EBAIS."
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:362
+#: scripts/hacienda/hacienda_hub.gd:373
 #, c-format
 msgid "%s no quiere ir a una expedición tan fácil: suba la dificultad o cambie la cuadrilla."
 msgstr ""
@@ -1120,7 +1144,7 @@ msgstr ""
 msgid "%s no tiene nada que cancelar."
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:802
+#: scripts/hacienda/hacienda_hub.gd:813
 #, c-format
 msgid "%s no tiene rasgos ni enfermedades."
 msgstr ""
@@ -1145,7 +1169,7 @@ msgstr ""
 msgid "%s pasa a la posición %d."
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:795
+#: scripts/hacienda/hacienda_hub.gd:806
 #, c-format
 msgid "%s pasa esta semana en la Clínica."
 msgstr ""
@@ -1160,12 +1184,12 @@ msgstr ""
 msgid "%s pasa la semana en %s."
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:521
+#: scripts/hacienda/hacienda_hub.gd:532
 #, c-format
 msgid "%s pasa la semana en %s: %s. No sale de expedición."
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:515
+#: scripts/hacienda/hacienda_hub.gd:526
 #, c-format
 msgid "%s pasa la semana en la Clínica de Espantos. No sale de expedición."
 msgstr ""
@@ -1292,7 +1316,7 @@ msgstr[1] ""
 msgid "%s se va a %s (%s) esta semana (-%d ₡). No sale de expedición."
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:528
+#: scripts/hacienda/hacienda_hub.gd:539
 #, c-format
 msgid "%s sigue en %s una semana más (%s)."
 msgstr ""
@@ -1330,6 +1354,11 @@ msgstr ""
 #: scripts/domain/item_effects.gd:68
 #, c-format
 msgid "%s sufre la goma (-%d PV)."
+msgstr ""
+
+#: scripts/hacienda/resident_button.gd:39
+#, c-format
+msgid "%s tiene algo que contarle."
 msgstr ""
 
 #: scripts/domain/status_effects.gd:320
@@ -1377,7 +1406,7 @@ msgstr ""
 msgid "%s vuelve antes de tiempo: la hacienda lo necesita."
 msgstr ""
 
-#: scripts/state/hacienda_state.gd:1303
+#: scripts/state/hacienda_state.gd:1393
 #, c-format
 msgid "%s vuelve del más allá (Resolución %d, sin equipo)."
 msgstr ""
@@ -1412,7 +1441,7 @@ msgstr ""
 msgid "%s y %s se hicieron compadres."
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:1117
+#: scripts/hacienda/hacienda_hub.gd:1128
 #, c-format
 msgid "%s ya está en el rango más alto."
 msgstr ""
@@ -1467,7 +1496,7 @@ msgstr ""
 msgid "%s ya usó %s en este lugar."
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:1474
+#: scripts/hacienda/hacienda_hub.gd:1485
 #, c-format
 msgid "%s · rango %d/%d"
 msgstr ""
@@ -1487,7 +1516,7 @@ msgstr ""
 msgid "%s — %s contra un %s: %s"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:551
+#: scripts/hacienda/hacienda_hub.gd:562
 #, c-format
 msgid "%s — %s · quita %d–%d de estrés · cupos %d/%d"
 msgstr ""
@@ -1517,7 +1546,7 @@ msgstr ""
 msgid "%s%s no está: se perdió en la niebla."
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:1611
+#: scripts/hacienda/hacienda_hub.gd:1622
 #, c-format
 msgid ""
 "%s%s — %s%s\n"
@@ -1539,7 +1568,7 @@ msgstr ""
 msgid "%s, nivel %d"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:733
+#: scripts/hacienda/hacienda_hub.gd:744
 #, c-format
 msgid ""
 "%s, nivel %d\n"
@@ -1554,6 +1583,11 @@ msgstr ""
 #: scripts/expedition/expedition_screen.gd:1157
 #, c-format
 msgid "%s. Por ahora, silencio."
+msgstr ""
+
+#: scripts/state/hacienda_state.gd:1340
+#, c-format
+msgid "%s: %d%% esta semana"
 msgstr ""
 
 #: scripts/hacienda/mission_board.gd:147
@@ -1775,6 +1809,13 @@ msgstr ""
 msgid "+%d PV/turno"
 msgstr ""
 
+#: scripts/state/hacienda_state.gd:1332
+#, c-format
+msgid "+%d Reliquia"
+msgid_plural "+%d Reliquias"
+msgstr[0] ""
+msgstr[1] ""
+
 #: scripts/expedition/expedition_screen.gd:1374
 #, c-format
 msgid "+%d Reliquia del Abuelo"
@@ -1851,7 +1892,7 @@ msgstr ""
 msgid "+%d%% de probabilidad de %s"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:2242
+#: scripts/hacienda/hacienda_hub.gd:2259
 msgid "+1 Resolución"
 msgstr ""
 
@@ -1887,7 +1928,7 @@ msgstr ""
 msgid "-%d%% en el EBAIS"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:746
+#: scripts/hacienda/hacienda_hub.gd:757
 msgid "; las enfermedades, cuando sea. Cada tratamiento deja al héroe aquí el resto de la semana."
 msgstr ""
 
@@ -1957,7 +1998,7 @@ msgctxt "i18n:contractions"
 msgid "a El =al "
 msgstr ""
 
-#: scenes/hacienda/hacienda_hub.tscn:395
+#: scenes/hacienda/hacienda_hub.tscn:396
 msgid "A la venta: clic para comprar. El taller compra armas y armaduras usadas a la mitad del precio (arrastre aquí o use el modo vender). Los accesorios se compran y se venden en la Feria Nocturna."
 msgstr ""
 
@@ -1998,7 +2039,7 @@ msgstr ""
 msgid "Abra la página de reportes, cuente qué pasó y adjunte este archivo. Lleva la partida, el registro del juego, la versión y el sistema; nada se envía solo."
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:681
+#: scripts/hacienda/hacienda_hub.gd:692
 msgid "abrir"
 msgstr ""
 
@@ -2024,7 +2065,7 @@ msgstr ""
 msgid "Acces."
 msgstr ""
 
-#: scripts/autoload/game_state.gd:250 scripts/hacienda/hacienda_hub.gd:1437 scripts/hacienda/hacienda_hub.gd:1437 scripts/ui/equip_slot.gd:8
+#: scripts/autoload/game_state.gd:250 scripts/hacienda/hacienda_hub.gd:1448 scripts/hacienda/hacienda_hub.gd:1448 scripts/ui/equip_slot.gd:8
 #: scripts/ui/equip_slot.gd:8
 msgid "Accesorio"
 msgstr ""
@@ -2033,15 +2074,15 @@ msgstr ""
 msgid "accesorios"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:1405
+#: scripts/hacienda/hacienda_hub.gd:1416
 msgid "accuracy"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:2179
+#: scripts/hacienda/hacienda_hub.gd:2196
 msgid "activada"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:264
+#: scripts/hacienda/hacienda_hub.gd:275
 msgid "activado"
 msgstr ""
 
@@ -2053,7 +2094,7 @@ msgstr ""
 msgid "afilan"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:2114
+#: scripts/hacienda/hacienda_hub.gd:2131
 msgid "Afilar"
 msgstr ""
 
@@ -2074,7 +2115,7 @@ msgstr ""
 msgid "Aguantar el hambre"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:2203
+#: scripts/hacienda/hacienda_hub.gd:2220
 #, c-format
 msgid "Ahora hay %d ₡ en la bolsa."
 msgstr ""
@@ -2101,11 +2142,11 @@ msgstr ""
 msgid "Ahí está: %s. Y ya los vio."
 msgstr ""
 
-#: scripts/bootstrap/title_screen.gd:233 scripts/bootstrap/title_screen.gd:326 scripts/hacienda/hacienda_hub.gd:1795 scripts/hacienda/hacienda_hub.gd:1821
+#: scripts/bootstrap/title_screen.gd:233 scripts/bootstrap/title_screen.gd:326 scripts/hacienda/hacienda_hub.gd:1806 scripts/hacienda/hacienda_hub.gd:1832
 msgid "Ajustes"
 msgstr ""
 
-#: scripts/bootstrap/title_screen.gd:234 scripts/hacienda/hacienda_hub.gd:1795
+#: scripts/bootstrap/title_screen.gd:234 scripts/hacienda/hacienda_hub.gd:1806
 msgid ""
 "Ajustes\n"
 "Sonido, pantalla, tamaño del texto, velocidad de combate y consejos."
@@ -2138,11 +2179,11 @@ msgstr ""
 msgid "Al golpear: %d%% %s"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:727
+#: scripts/hacienda/hacienda_hub.gd:738
 msgid "Al máximo"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:1132
+#: scripts/hacienda/hacienda_hub.gd:1143
 #, c-format
 msgid "Al subir: %s"
 msgstr ""
@@ -2156,7 +2197,7 @@ msgstr ""
 msgid "Alforja"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:972
+#: scripts/hacienda/hacienda_hub.gd:983
 #, c-format
 msgid "Alforja (%d/%d espacios)"
 msgstr ""
@@ -2218,21 +2259,21 @@ msgstr[1] ""
 msgid "Apagar la candela (-%d Luz)"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:594
+#: scripts/hacienda/hacienda_hub.gd:605
 #, c-format
 msgid ""
 "Aprender %s\n"
 "%s"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:1151
+#: scripts/hacienda/hacienda_hub.gd:1162
 #, c-format
 msgid ""
 "Aprender %s\n"
 "%s%s"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:591 scripts/hacienda/hacienda_hub.gd:1149
+#: scripts/hacienda/hacienda_hub.gd:602 scripts/hacienda/hacienda_hub.gd:1160
 #, c-format
 msgid "Aprender — %d ₡"
 msgstr ""
@@ -2259,12 +2300,12 @@ msgid ""
 "La Bitácora de las expediciones, el Bestiario de lo que se han topado y los Logros."
 msgstr ""
 
-#: scripts/autoload/game_state.gd:250 scripts/hacienda/hacienda_hub.gd:1437 scripts/hacienda/hacienda_hub.gd:2100 scripts/ui/equip_slot.gd:8
+#: scripts/autoload/game_state.gd:250 scripts/hacienda/hacienda_hub.gd:1448 scripts/hacienda/hacienda_hub.gd:2117 scripts/ui/equip_slot.gd:8
 #: scripts/ui/equip_slot.gd:10
 msgid "Arma"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:1413
+#: scripts/hacienda/hacienda_hub.gd:1424
 msgid "Arma de"
 msgstr ""
 
@@ -2277,11 +2318,11 @@ msgstr ""
 msgid "Armad."
 msgstr ""
 
-#: scripts/autoload/game_state.gd:250 scripts/hacienda/hacienda_hub.gd:1437 scripts/hacienda/hacienda_hub.gd:2100 scripts/ui/equip_slot.gd:8
+#: scripts/autoload/game_state.gd:250 scripts/hacienda/hacienda_hub.gd:1448 scripts/hacienda/hacienda_hub.gd:2117 scripts/ui/equip_slot.gd:8
 msgid "Armadura"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:96
+#: scripts/hacienda/hacienda_hub.gd:97
 msgid "Armaduras"
 msgstr ""
 
@@ -2294,7 +2335,7 @@ msgstr ""
 msgid "armaduras hasta rango %d"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:96
+#: scripts/hacienda/hacienda_hub.gd:97
 msgid "Armas"
 msgstr ""
 
@@ -2311,7 +2352,7 @@ msgstr ""
 msgid "armas y armaduras"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:96
+#: scripts/hacienda/hacienda_hub.gd:97
 msgid "armor"
 msgstr ""
 
@@ -2319,7 +2360,7 @@ msgstr ""
 msgid "Arrastra"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:966
+#: scripts/hacienda/hacienda_hub.gd:977
 msgid "Arrastre armas, armaduras y accesorios desde la alforja (a la derecha) hasta un espacio, o haga clic en la pieza en la alforja. Clic en un espacio para quitarla. En expedición no se cambia el equipo en plena pelea."
 msgstr ""
 
@@ -2414,7 +2455,7 @@ msgstr ""
 msgid "Bajan la mecha de la candela (-%d Luz). Ahora: %s."
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:1658
+#: scripts/hacienda/hacienda_hub.gd:1669
 msgid "Bajar de rango (más atrás)"
 msgstr ""
 
@@ -2464,7 +2505,7 @@ msgstr ""
 msgid "Bloqueada"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:2254
+#: scripts/hacienda/hacienda_hub.gd:2271
 msgid "Borra la partida guardada y empieza como la primera vez: semana 1, los cuatro héroes iniciales, la alforja y la plata de inicio."
 msgstr ""
 
@@ -2536,7 +2577,7 @@ msgstr ""
 msgid "Cada héroe puede usar cada una de sus habilidades una vez. Las de su oficio cambian en cada fogata.%s Pasa el mouse por una habilidad para ver qué hace."
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:796
+#: scripts/hacienda/hacienda_hub.gd:807
 #, c-format
 msgid "Cada tratamiento deja a %s en la Clínica el resto de la semana (no sale de expedición)."
 msgstr ""
@@ -2560,7 +2601,7 @@ msgid ""
 "Máximo %d letras. Se ve en todas partes: la cuadrilla, las peleas y los avisos."
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:615
+#: scripts/hacienda/hacienda_hub.gd:626
 #, c-format
 msgid "Cambiar por %s — %d ₡"
 msgstr ""
@@ -2574,7 +2615,7 @@ msgstr ""
 msgid "Caminar a oscuras: +%d estrés a %s por sala."
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:1491 scripts/ui/spec_box.gd:27
+#: scripts/hacienda/hacienda_hub.gd:1502 scripts/ui/spec_box.gd:27
 msgid "Camino del oficio"
 msgstr ""
 
@@ -2602,8 +2643,8 @@ msgstr ""
 msgid "Campeón"
 msgstr ""
 
-#: scripts/bootstrap/title_screen.gd:291 scripts/expedition/expedition_screen.gd:1645 scripts/expedition/expedition_screen.gd:1838 scripts/hacienda/hacienda_hub.gd:1055
-#: scripts/hacienda/hacienda_hub.gd:1700 scripts/hacienda/hacienda_hub.gd:2272 scripts/ui/hero_name_row.gd:60
+#: scripts/bootstrap/title_screen.gd:291 scripts/expedition/expedition_screen.gd:1645 scripts/expedition/expedition_screen.gd:1838 scripts/hacienda/hacienda_hub.gd:1066
+#: scripts/hacienda/hacienda_hub.gd:1711 scripts/hacienda/hacienda_hub.gd:2289 scripts/ui/hero_name_row.gd:60
 msgid "Cancelar"
 msgstr ""
 
@@ -2613,7 +2654,7 @@ msgid ""
 "Vuelve a elegir acción. Tecla: Esc"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:524
+#: scripts/hacienda/hacienda_hub.gd:535
 #, c-format
 msgid "Cancelar %s (+%d ₡ de vuelta)"
 msgstr ""
@@ -2635,11 +2676,11 @@ msgstr ""
 msgid "Casa Comunal"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:1009
+#: scripts/hacienda/hacienda_hub.gd:1020
 msgid "Casa Comunal de Oficios"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:1011
+#: scripts/hacienda/hacienda_hub.gd:1022
 #, c-format
 msgid "Casa Comunal de Oficios — habilidades de %s (Resolución %d)"
 msgstr ""
@@ -2665,15 +2706,15 @@ msgstr ""
 msgid "Caídos: %d"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:1975
+#: scripts/hacienda/hacienda_hub.gd:1986
 msgid "Cerrada esta semana"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:743
+#: scripts/hacienda/hacienda_hub.gd:754
 msgid "Cerrada esta semana."
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:541
+#: scripts/hacienda/hacienda_hub.gd:552
 msgid "Cerrada esta semana: no recibe a nadie."
 msgstr ""
 
@@ -2686,12 +2727,12 @@ msgstr ""
 msgid "Cerrado: %s"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:793 scripts/hacienda/hacienda_hub.gd:1342 scripts/hacienda/hacienda_hub.gd:2170 scripts/ui/archive_card.gd:33
+#: scripts/hacienda/hacienda_hub.gd:804 scripts/hacienda/hacienda_hub.gd:1353 scripts/hacienda/hacienda_hub.gd:2187 scripts/ui/archive_card.gd:33
 #: scripts/ui/glossary_card.gd:365
 msgid "Cerrar"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:681
+#: scripts/hacienda/hacienda_hub.gd:692
 msgid "cerrar"
 msgstr ""
 
@@ -2709,11 +2750,11 @@ msgstr ""
 msgid "Clic "
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:2068
+#: scripts/hacienda/hacienda_hub.gd:2085
 msgid "Clic en otro héroe a la derecha para cambiar."
 msgstr ""
 
-#: scenes/hacienda/hacienda_hub.tscn:282
+#: scenes/hacienda/hacienda_hub.tscn:283
 msgid "Clic en un artículo para comprarlo. Compra consumibles usados a la mitad del precio: arrastre de la alforja hasta aquí o use el modo vender. Las armas y armaduras se venden en el taller; los accesorios, en la Feria Nocturna."
 msgstr ""
 
@@ -2721,11 +2762,11 @@ msgstr ""
 msgid "Clic para comprar."
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:1297
+#: scripts/hacienda/hacienda_hub.gd:1308
 msgid "Clic para elegirlo en este edificio."
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:939
+#: scripts/hacienda/hacienda_hub.gd:950
 msgid "Clic para mandarlo esta semana."
 msgstr ""
 
@@ -2737,7 +2778,7 @@ msgstr ""
 msgid "Clic para ver los encargos de la semana."
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:1297
+#: scripts/hacienda/hacienda_hub.gd:1308
 msgid "Clic para ver su ficha completa."
 msgstr ""
 
@@ -2745,19 +2786,19 @@ msgstr ""
 msgid "Clínica de Espantos"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:780
+#: scripts/hacienda/hacienda_hub.gd:791
 #, c-format
 msgid ""
 "Clínica de Espantos\n"
 "Quitar rasgos malos, fijar o quitar los buenos y curar enfermedades de %s."
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:790
+#: scripts/hacienda/hacienda_hub.gd:801
 #, c-format
 msgid "Clínica de Espantos — %s"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:780
+#: scripts/hacienda/hacienda_hub.gd:791
 msgid "Clínica de Espantos — cerrada esta semana"
 msgstr ""
 
@@ -2769,7 +2810,7 @@ msgstr ""
 msgid "Colones de peleas y curiosidades"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:2185
+#: scripts/hacienda/hacienda_hub.gd:2202
 msgid "Colones en la bolsa:"
 msgstr ""
 
@@ -2782,7 +2823,7 @@ msgstr ""
 msgid "Colones traídos"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:335
+#: scripts/hacienda/hacienda_hub.gd:346
 msgid ""
 "Colones, Reliquias del Abuelo y Fragmentos Infernales\n"
 "Las Reliquias salen de los objetivos cumplidos, de las peleas de élite y de algunas curiosidades. Con colones, pagan las mejoras de los edificios.\n"
@@ -2818,7 +2859,7 @@ msgstr ""
 msgid "Compadres con %s"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:609
+#: scripts/hacienda/hacienda_hub.gd:620
 msgid "Compartidas — lleva 2 de 3"
 msgstr ""
 
@@ -2937,14 +2978,19 @@ msgid ""
 "%s"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:1262
+#: scripts/hacienda/hacienda_hub.gd:1273
 #, c-format
 msgid ""
 "Contratar\n"
 "%s"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:1407
+#: scripts/hacienda/resident_card.gd:135
+#, c-format
+msgid "Conversó con %s."
+msgstr ""
+
+#: scripts/hacienda/hacienda_hub.gd:1418
 msgid "crit"
 msgstr ""
 
@@ -2967,7 +3013,7 @@ msgstr ""
 msgid "Crít %d%%"
 msgstr ""
 
-#: scripts/autoload/game_state.gd:234 scripts/hacienda/hacienda_hub.gd:1407
+#: scripts/autoload/game_state.gd:234 scripts/hacienda/hacienda_hub.gd:1418
 msgid "Crítico"
 msgstr ""
 
@@ -2980,15 +3026,15 @@ msgstr ""
 msgid "Crítico +%d%%"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:1672
+#: scripts/hacienda/hacienda_hub.gd:1683
 msgid "Cuadrilla"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:1281
+#: scripts/hacienda/hacienda_hub.gd:1292
 msgid "Cuadrilla en orden de posición: 1 = adelante. Use ↑ ↓ para cambiar el orden."
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:1383
+#: scripts/hacienda/hacienda_hub.gd:1394
 #, c-format
 msgid "Cuadrilla · posición %d"
 msgstr ""
@@ -3010,7 +3056,7 @@ msgstr ""
 msgid "Cuenta como poca luz para la emboscada de la fogata"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:935
+#: scripts/hacienda/hacienda_hub.gd:946
 #, c-format
 msgid "Cuesta %s"
 msgstr ""
@@ -3027,12 +3073,12 @@ msgstr ""
 msgid "Cumplido"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:556
+#: scripts/hacienda/hacienda_hub.gd:567
 #, c-format
 msgid "Cupos ocupados: %d de %d. Puede tener efectos secundarios."
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:925
+#: scripts/hacienda/hacienda_hub.gd:936
 #, c-format
 msgid "Cupos: %d de %d ocupados"
 msgstr ""
@@ -3074,7 +3120,7 @@ msgstr ""
 msgid "Curar con una venda o cambiar quién carga."
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:1642
+#: scripts/hacienda/hacienda_hub.gd:1653
 #, c-format
 msgid "Curar todos los PV en el EBAIS del pueblo.%s"
 msgstr ""
@@ -3130,7 +3176,7 @@ msgstr ""
 msgid "Daño %d–%d%s a %s"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:1409
+#: scripts/hacienda/hacienda_hub.gd:1420
 msgid "Daño extra"
 msgstr ""
 
@@ -3178,12 +3224,12 @@ msgstr ""
 msgid "de rasgos malos"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:1527
+#: scripts/hacienda/hacienda_hub.gd:1538
 #, c-format
 msgid "De su oficio (en cada fogata le salen %d de las que conoce, al azar):"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:583
+#: scripts/hacienda/hacienda_hub.gd:594
 #, c-format
 msgid "De su oficio — conoce %d de %d"
 msgstr ""
@@ -3200,7 +3246,7 @@ msgstr ""
 msgid "Deja "
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:2198
+#: scripts/hacienda/hacienda_hub.gd:2215
 msgid "Deja exactamente esa cantidad de colones (apaga la plata infinita)."
 msgstr ""
 
@@ -3259,11 +3305,11 @@ msgstr ""
 msgid "Derrotas"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:2179
+#: scripts/hacienda/hacienda_hub.gd:2196
 msgid "desactivada"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:264
+#: scripts/hacienda/hacienda_hub.gd:275
 msgid "desactivado"
 msgstr ""
 
@@ -3288,7 +3334,7 @@ msgstr[1] ""
 msgid "Descansaron en la hacienda (-%d estrés, +%d%% PV): %s."
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:594
+#: scripts/hacienda/hacienda_hub.gd:605
 msgid "Desde ahora puede salirle en las fogatas."
 msgstr ""
 
@@ -3309,28 +3355,28 @@ msgstr ""
 msgid "Desesperanza"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:1665 scripts/hacienda/hacienda_hub.gd:1699
+#: scripts/hacienda/hacienda_hub.gd:1676 scripts/hacienda/hacienda_hub.gd:1710
 msgid "Despedir"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:1692
+#: scripts/hacienda/hacienda_hub.gd:1703
 #, c-format
 msgid "Despedir a %s"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:1666
+#: scripts/hacienda/hacienda_hub.gd:1677
 msgid "Despedir a este héroe para siempre. Su equipo vuelve a la alforja."
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:2330
+#: scripts/hacienda/hacienda_hub.gd:2347
 msgid "Diario"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:2338
+#: scripts/hacienda/hacienda_hub.gd:2355
 msgid "Diario del abuelo"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:2332
+#: scripts/hacienda/hacienda_hub.gd:2349
 #, c-format
 msgid ""
 "Diario del abuelo\n"
@@ -3341,21 +3387,21 @@ msgstr ""
 msgid "Dificultad"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:245
+#: scripts/hacienda/hacienda_hub.gd:256
 msgid ""
 "Dificultad\n"
 "La de la próxima expedición: enemigos más duros, mejor paga."
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:241
+#: scripts/hacienda/hacienda_hub.gd:252
 msgid "Dificultad:"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:1409
+#: scripts/hacienda/hacienda_hub.gd:1420
 msgid "dmg_bonus"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:1406
+#: scripts/hacienda/hacienda_hub.gd:1417
 msgid "dodge"
 msgstr ""
 
@@ -3385,20 +3431,20 @@ msgstr ""
 msgid "EBAIS"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:1641
+#: scripts/hacienda/hacienda_hub.gd:1652
 #, c-format
 msgid "EBAIS %d ₡"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:1641
+#: scripts/hacienda/hacienda_hub.gd:1652
 msgid "EBAIS cerrado"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:1641
+#: scripts/hacienda/hacienda_hub.gd:1652
 msgid "EBAIS gratis"
 msgstr ""
 
-#: scripts/ui/glossary_card.gd:349 scenes/hacienda/hacienda_hub.tscn:246
+#: scripts/ui/glossary_card.gd:349 scenes/hacienda/hacienda_hub.tscn:247
 msgid "Edificio"
 msgstr ""
 
@@ -3442,7 +3488,7 @@ msgstr ""
 msgid "El ataque básico del oficio siempre va primero."
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:1050
+#: scripts/hacienda/hacienda_hub.gd:1061
 #, c-format
 msgid "El camino de %s"
 msgstr ""
@@ -3529,6 +3575,10 @@ msgstr ""
 msgid "El reporte es un .zip con la partida, el registro del juego y la versión. No se envía nada solo: usted decide si lo adjunta en la página de reportes."
 msgstr ""
 
+#: scripts/domain/residents.gd:18
+msgid "El Taller"
+msgstr ""
+
 #: scripts/domain/town_events.gd:180 scripts/state/hacienda_state.gd:62
 msgid "El taller"
 msgstr ""
@@ -3570,7 +3620,7 @@ msgstr ""
 msgid "Elegido: %s (Enter para confirmar)"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:1413 scripts/hacienda/hacienda_hub.gd:1413
+#: scripts/hacienda/hacienda_hub.gd:1424 scripts/hacienda/hacienda_hub.gd:1424
 msgid "element"
 msgstr ""
 
@@ -3591,12 +3641,12 @@ msgstr ""
 msgid "Elementos y resistencias"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:1430
+#: scripts/hacienda/hacienda_hub.gd:1441
 #, c-format
 msgid "Elementos: %s"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:1712
+#: scripts/hacienda/hacienda_hub.gd:1723
 msgid "Elige al menos un héroe para la cuadrilla."
 msgstr ""
 
@@ -3604,7 +3654,7 @@ msgstr ""
 msgid "Elige un héroe vivo."
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:512
+#: scripts/hacienda/hacienda_hub.gd:523
 msgid "Elija un héroe a la derecha."
 msgstr ""
 
@@ -3613,7 +3663,7 @@ msgstr ""
 msgid "emboscadas: %d"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:954
+#: scripts/hacienda/hacienda_hub.gd:965
 msgid "empeña algo"
 msgstr ""
 
@@ -3632,7 +3682,7 @@ msgstr ""
 msgid "empuja %d atrás"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:581
+#: scripts/hacienda/hacienda_hub.gd:592
 #, c-format
 msgid "En cada fogata, %s lleva sus 2 habilidades compartidas y %d de las de su oficio que conozca, al azar. Una fija sale siempre."
 msgstr ""
@@ -3704,7 +3754,7 @@ msgstr ""
 msgid "En plena expedición no se escoge camino."
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:1169
+#: scripts/hacienda/hacienda_hub.gd:1180
 #, c-format
 msgid "En vez de %s"
 msgstr ""
@@ -3756,15 +3806,15 @@ msgstr ""
 msgid "Enfermedad"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:821
+#: scripts/hacienda/hacienda_hub.gd:832
 msgid "Enfermedades"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:2442 scripts/ui/hint_card.gd:206 scripts/ui/report_card.gd:93
+#: scripts/hacienda/hacienda_hub.gd:2459 scripts/ui/hint_card.gd:206 scripts/ui/report_card.gd:93
 msgid "Entendido"
 msgstr ""
 
-#: scripts/hacienda/town_building.gd:161
+#: scripts/hacienda/town_building.gd:211
 msgid "Enter para entrar · Tab, el siguiente"
 msgstr ""
 
@@ -3772,16 +3822,21 @@ msgstr ""
 msgid "entes infernales"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:1130
+#: scripts/state/hacienda_state.gd:1334
+#, c-format
+msgid "Entrega: %s"
+msgstr ""
+
+#: scripts/hacienda/hacienda_hub.gd:1141
 #, c-format
 msgid "Entrenar %s al rango %d"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:1433 scenes/hacienda/hacienda_hub.tscn:380
+#: scripts/hacienda/hacienda_hub.gd:1444 scenes/hacienda/hacienda_hub.tscn:381
 msgid "Equipo"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:2144
+#: scripts/hacienda/hacienda_hub.gd:2161
 msgid ""
 "Equipo del héroe\n"
 "Clic aquí o en un héroe a la derecha para abrirlo; clic en el mismo héroe para cerrarlo."
@@ -3804,7 +3859,7 @@ msgstr ""
 msgid "Esa mejora no existe."
 msgstr ""
 
-#: scripts/state/hacienda_state.gd:1316
+#: scripts/state/hacienda_state.gd:1406
 msgid "Esa oferta ya no está."
 msgstr ""
 
@@ -3869,7 +3924,7 @@ msgstr ""
 msgid "Esq %d"
 msgstr ""
 
-#: scripts/autoload/game_state.gd:234 scripts/combat/combat_controller.gd:1295 scripts/hacienda/hacienda_hub.gd:1406
+#: scripts/autoload/game_state.gd:234 scripts/combat/combat_controller.gd:1295 scripts/hacienda/hacienda_hub.gd:1417
 msgid "Esquiva"
 msgstr ""
 
@@ -3881,17 +3936,17 @@ msgstr ""
 msgid "Esta región está cerrada."
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:1388
+#: scripts/hacienda/hacienda_hub.gd:1399
 #, c-format
 msgid "Esta semana en %s"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:1633
+#: scripts/hacienda/hacienda_hub.gd:1644
 #, c-format
 msgid "Esta semana en %s."
 msgstr ""
 
-#: scenes/hacienda/hacienda_hub.tscn:431
+#: scenes/hacienda/hacienda_hub.tscn:432
 msgid "Esta semana en el puesto: clic para comprar. Hay uno de cada uno y la otra semana trae otros. Compra accesorios usados a la mitad del precio (arrastre aquí o use el modo vender)."
 msgstr ""
 
@@ -3900,7 +3955,7 @@ msgstr ""
 msgid "Esta semana no se vende %s (%s)."
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:1396
+#: scripts/hacienda/hacienda_hub.gd:1407
 msgid "Estadísticas"
 msgstr ""
 
@@ -3916,7 +3971,7 @@ msgstr ""
 msgid "Este no se cuenta. Se sabrá cuando pase."
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:768 scripts/hacienda/hacienda_hub.gd:1403
+#: scripts/expedition/expedition_screen.gd:768 scripts/hacienda/hacienda_hub.gd:1414
 msgid "Estrés"
 msgstr ""
 
@@ -3969,7 +4024,7 @@ msgstr ""
 msgid "Están en el Archivo Familiar."
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:2423
+#: scripts/hacienda/hacienda_hub.gd:2440
 #, c-format
 msgid "Evento: %s"
 msgstr ""
@@ -3995,11 +4050,11 @@ msgstr ""
 msgid "Explorando: flechas o clic en una sala vecina. Clic en un héroe para verlo."
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:1739
+#: scripts/hacienda/hacienda_hub.gd:1750
 msgid "Explorar todo"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:1770
+#: scripts/hacienda/hacienda_hub.gd:1781
 #, c-format
 msgid "Explorar todo (%d ₡)"
 msgstr ""
@@ -4076,16 +4131,16 @@ msgstr ""
 msgid "Feria Nocturna (vender)"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:1339 scripts/hacienda/hacienda_hub.gd:1365
+#: scripts/hacienda/hacienda_hub.gd:1350 scripts/hacienda/hacienda_hub.gd:1376
 #, c-format
 msgid "Ficha de %s"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:606
+#: scripts/hacienda/hacienda_hub.gd:617
 msgid "Fija"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:849
+#: scripts/hacienda/hacienda_hub.gd:860
 msgid "Fijado"
 msgstr ""
 
@@ -4097,14 +4152,14 @@ msgstr ""
 msgid "Fijar"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:604
+#: scripts/hacienda/hacienda_hub.gd:615
 #, c-format
 msgid ""
 "Fijar %s\n"
 "%s"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:601
+#: scripts/hacienda/hacienda_hub.gd:612
 #, c-format
 msgid "Fijar — %d ₡"
 msgstr ""
@@ -4202,7 +4257,7 @@ msgstr ""
 msgid "físico"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:952
+#: scripts/hacienda/hacienda_hub.gd:963
 msgid "gana plata"
 msgstr ""
 
@@ -4248,8 +4303,8 @@ msgstr ""
 msgid "grande: ocupa dos posiciones"
 msgstr ""
 
-#: scripts/domain/hub_activities.gd:119 scripts/domain/town_events.gd:195 scripts/hacienda/hacienda_hub.gd:552 scripts/hacienda/hacienda_hub.gd:935
-#: scripts/hacienda/hacienda_hub.gd:1127 scripts/hacienda/hacienda_hub.gd:1262 scripts/ui/item_tooltip.gd:104 scripts/ui/shop_slot.gd:35
+#: scripts/domain/hub_activities.gd:119 scripts/domain/town_events.gd:195 scripts/hacienda/hacienda_hub.gd:563 scripts/hacienda/hacienda_hub.gd:946
+#: scripts/hacienda/hacienda_hub.gd:1138 scripts/hacienda/hacienda_hub.gd:1273 scripts/ui/item_tooltip.gd:104 scripts/ui/shop_slot.gd:35
 msgid "gratis"
 msgstr ""
 
@@ -4281,17 +4336,22 @@ msgstr ""
 msgid "Guardia: mitad de daño y de estrés, aunque sea magia."
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:1459 scripts/ui/archive_bestiary_page.gd:91 scripts/ui/hero_card.gd:148
+#: scripts/hacienda/hacienda_hub.gd:1470 scripts/ui/archive_bestiary_page.gd:91 scripts/ui/hero_card.gd:148
 msgid "Habilidades"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:1524
+#: scripts/hacienda/hacienda_hub.gd:1535
 msgid "Habilidades de fogata"
 msgstr ""
 
 #: scripts/state/expedition_state.gd:318
 #, c-format
 msgid "Había %s, pero no cabe en la alforja."
+msgstr ""
+
+#: scripts/state/hacienda_state.gd:1319
+#, c-format
+msgid "Hace falta llevar: %s."
 msgstr ""
 
 #: scripts/expedition/mission_flow.gd:50 scripts/expedition/mission_flow.gd:65
@@ -4306,7 +4366,7 @@ msgstr ""
 msgid "Hambre"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:745
+#: scripts/hacienda/hacienda_hub.gd:756
 #, c-format
 msgid "Hasta %d rasgos malos y %d buenos por semana (Sala de Pacientes)"
 msgstr ""
@@ -4315,7 +4375,7 @@ msgstr ""
 msgid "Hay otra partida en save.json, de una versión anterior. Al liberar un espacio, entra ahí la próxima vez que se abra el juego."
 msgstr ""
 
-#: scripts/state/hacienda_state.gd:1330
+#: scripts/state/hacienda_state.gd:1420
 msgid "Hecho"
 msgstr ""
 
@@ -4327,11 +4387,11 @@ msgstr ""
 msgid "Hielo"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:1402
+#: scripts/hacienda/hacienda_hub.gd:1413
 msgid "hp"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:1402
+#: scripts/hacienda/hacienda_hub.gd:1413
 msgid "hp_max"
 msgstr ""
 
@@ -4339,7 +4399,7 @@ msgstr ""
 msgid "Héroes"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:1279
+#: scripts/hacienda/hacienda_hub.gd:1290
 #, c-format
 msgid "Héroes %d/%d · cuadrilla %d/%d"
 msgstr ""
@@ -4348,11 +4408,11 @@ msgstr ""
 msgid "Héroes caídos"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:1715
+#: scripts/hacienda/hacienda_hub.gd:1726
 msgid "Héroes de mucha resolución no salen a expediciones fáciles: sube la dificultad o cambia la cuadrilla."
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:278
+#: scripts/hacienda/hacienda_hub.gd:289
 #, c-format
 msgid "Héroes de resolución %d–%d. Sobrevivientes ganan %d XP de resolución. Enemigos x%.2f PV, x%.2f daño, x%.2f estrés; paga x%.2f."
 msgstr ""
@@ -4426,7 +4486,7 @@ msgid_plural "Infernal: cuesta también %d Fragmentos Infernales"
 msgstr[0] ""
 msgstr[1] ""
 
-#: scripts/expedition/expedition_screen.gd:784 scripts/hacienda/hacienda_hub.gd:1313 scripts/hacienda/hacienda_hub.gd:1329
+#: scripts/expedition/expedition_screen.gd:784 scripts/hacienda/hacienda_hub.gd:1324 scripts/hacienda/hacienda_hub.gd:1340
 msgid "Inmune"
 msgstr ""
 
@@ -4510,6 +4570,10 @@ msgstr ""
 msgid "La Bitácora se lleva desde la semana %d: de lo anterior nadie apuntó nada."
 msgstr ""
 
+#: scripts/domain/residents.gd:18
+msgid "La Cantina"
+msgstr ""
+
 #: scripts/state/mission_state.gd:323
 #, c-format
 msgid "La carga: %s."
@@ -4533,7 +4597,11 @@ msgstr ""
 msgid "La Clínica está cerrada esta semana."
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:606
+#: scripts/domain/residents.gd:18
+msgid "La Clínica y el EBAIS"
+msgstr ""
+
+#: scripts/hacienda/hacienda_hub.gd:617
 msgid "La conoce"
 msgstr ""
 
@@ -4597,7 +4665,7 @@ msgstr ""
 msgid "La expedición"
 msgstr ""
 
-#: scripts/domain/town_events.gd:180 scripts/state/hacienda_state.gd:62
+#: scripts/domain/residents.gd:18 scripts/domain/town_events.gd:180 scripts/state/hacienda_state.gd:62
 msgid "La Feria Nocturna"
 msgstr ""
 
@@ -4641,6 +4709,10 @@ msgstr ""
 msgid "La historia termina aquí."
 msgstr ""
 
+#: scripts/domain/residents.gd:18
+msgid "La Iglesia Vieja"
+msgstr ""
+
 #: scripts/domain/town_events.gd:236
 #, c-format
 msgid "La Iglesia Vieja alivia %+d%% de estrés"
@@ -4650,12 +4722,12 @@ msgstr ""
 msgid "La ira ciega de un compañero"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:2380
+#: scripts/hacienda/hacienda_hub.gd:2397
 #, c-format
 msgid "La llave está completa. Falta vencer a %d jefes de región (van %d)."
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:621
+#: scripts/hacienda/hacienda_hub.gd:632
 msgid "La lleva"
 msgstr ""
 
@@ -4736,7 +4808,7 @@ msgstr ""
 msgid "La partida %d es de una versión más nueva del juego (partida v%d; esta versión lee hasta la v%d). Si se abriera aquí, se podría dañar."
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:1793
+#: scripts/hacienda/hacienda_hub.gd:1804
 msgid "La partida se guarda sola."
 msgstr ""
 
@@ -4746,6 +4818,10 @@ msgstr ""
 
 #: scripts/combat/combat_controller.gd:450
 msgid "La pelea se está alargando: la cuadrilla empieza a desesperarse."
+msgstr ""
+
+#: scripts/domain/residents.gd:18
+msgid "La Pulpería"
 msgstr ""
 
 #: scripts/domain/town_events.gd:180 scripts/state/hacienda_state.gd:62
@@ -4775,11 +4851,11 @@ msgstr ""
 msgid "La terminal está cerrada esta semana (%s)."
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:1266
+#: scripts/hacienda/hacienda_hub.gd:1277
 msgid "La terminal está cerrada esta semana."
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:2405
+#: scripts/hacienda/hacienda_hub.gd:2422
 #, c-format
 msgid "la tiene %s; sale al vencer a ese jefe en %s o más difícil."
 msgstr ""
@@ -4822,11 +4898,11 @@ msgstr ""
 msgid "Le cae a toda la cuadrilla en su próximo turno (+%d%% de daño)."
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:923
+#: scripts/hacienda/hacienda_hub.gd:934
 msgid "Le quita el Quebranto"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:604
+#: scripts/hacienda/hacienda_hub.gd:615
 #, c-format
 msgid "Le sale en cada fogata%s."
 msgstr ""
@@ -4836,7 +4912,7 @@ msgstr ""
 msgid "Leña: %d. Acampar gasta una: comen, usan habilidades de campamento (%d puntos de respiro) y duermen. La Luz vuelve a %d, pero la noche puede traer una emboscada."
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:1822 scripts/ui/settings_card.gd:20
+#: scripts/hacienda/hacienda_hub.gd:1833 scripts/ui/settings_card.gd:20
 msgid "Listo"
 msgstr ""
 
@@ -4848,7 +4924,7 @@ msgstr ""
 msgid "llave"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:2371
+#: scripts/hacienda/hacienda_hub.gd:2388
 msgid "Llave del Portón"
 msgstr ""
 
@@ -4862,12 +4938,12 @@ msgstr ""
 msgid "Llega al %s."
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:1164
+#: scripts/hacienda/hacienda_hub.gd:1175
 #, c-format
 msgid "Llevar %s en vez de otra habilidad (gratis, solo en el pueblo)."
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:1162
+#: scripts/hacienda/hacienda_hub.gd:1173
 msgid "Llevar…"
 msgstr ""
 
@@ -4893,12 +4969,12 @@ msgid_plural "Lo jala %d posiciones hacia adelante"
 msgstr[0] ""
 msgstr[1] ""
 
-#: scripts/hacienda/hacienda_hub.gd:1769
+#: scripts/hacienda/hacienda_hub.gd:1780
 #, c-format
 msgid "Lo justo (%d ₡)"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:1734
+#: scripts/hacienda/hacienda_hub.gd:1745
 msgid "Lo justo para el encargo"
 msgstr ""
 
@@ -5107,7 +5183,7 @@ msgstr ""
 msgid "Malo"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:530
+#: scripts/hacienda/hacienda_hub.gd:541
 #, c-format
 msgid "Mandar a %s (estrés %d) una semana — no sale de expedición:"
 msgstr ""
@@ -5133,19 +5209,19 @@ msgstr ""
 msgid "Mejora · %s: %s"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:730
+#: scripts/hacienda/hacienda_hub.gd:741
 #, c-format
 msgid "Mejorar — %d Reliq.%s + %d ₡"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:681
+#: scripts/hacienda/hacienda_hub.gd:692
 #, c-format
 msgid ""
 "Mejoras del edificio\n"
 "Clic para %s la lista."
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:1788 scenes/hacienda/hacienda_hub.tscn:207
+#: scripts/hacienda/hacienda_hub.gd:1799 scenes/hacienda/hacienda_hub.tscn:207
 msgid "Menú"
 msgstr ""
 
@@ -5155,11 +5231,11 @@ msgid ""
 "Ajustes, volver al título o salir del juego."
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:2167
+#: scripts/hacienda/hacienda_hub.gd:2184
 msgid "Menú de desarrollo"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:210
+#: scripts/hacienda/hacienda_hub.gd:219
 msgid ""
 "Menú de desarrollo (F12)\n"
 "Plata infinita, pasar la semana, subir resolución."
@@ -5174,24 +5250,24 @@ msgstr ""
 msgid "misión %s"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:264
+#: scripts/hacienda/hacienda_hub.gd:275
 #, c-format
 msgid "Modo Pura Vida %s."
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:259
+#: scripts/hacienda/hacienda_hub.gd:270
 msgid "Modo Pura Vida (como el modo Radiante): suben de resolución más rápido y aceptan expediciones de hasta 2 niveles menos."
 msgstr ""
 
-#: scenes/hacienda/hacienda_hub.tscn:435
+#: scenes/hacienda/hacienda_hub.tscn:436
 msgid "Modo vender: clic en un accesorio de la alforja para venderlo a la mitad del precio."
 msgstr ""
 
-#: scenes/hacienda/hacienda_hub.tscn:286
+#: scenes/hacienda/hacienda_hub.tscn:287
 msgid "Modo vender: clic en un artículo de la alforja para venderlo a la mitad del precio."
 msgstr ""
 
-#: scenes/hacienda/hacienda_hub.tscn:399
+#: scenes/hacienda/hacienda_hub.tscn:400
 msgid "Modo vender: clic en una pieza de equipo de la alforja para venderla a la mitad del precio."
 msgstr ""
 
@@ -5220,7 +5296,7 @@ msgstr ""
 msgid "Muestra la vida exacta, los ataques y las debilidades de los enemigos"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:2389
+#: scripts/hacienda/hacienda_hub.gd:2406
 msgid "Mutaciones en las regiones ya limpiadas"
 msgstr ""
 
@@ -5260,15 +5336,15 @@ msgstr ""
 msgid "mágico"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:958
+#: scripts/hacienda/hacienda_hub.gd:969
 msgid "más estrés"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:1599
+#: scripts/hacienda/hacienda_hub.gd:1610
 msgid "máx."
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:1372
+#: scripts/hacienda/hacienda_hub.gd:1383
 msgid "máxima"
 msgstr ""
 
@@ -5317,11 +5393,11 @@ msgstr ""
 msgid "Ninguna"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:1516
+#: scripts/hacienda/hacienda_hub.gd:1527
 msgid "Ninguno todavía: nacen peleando y acampando juntos."
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:1498
+#: scripts/hacienda/hacienda_hub.gd:1509
 msgid "Ninguno."
 msgstr ""
 
@@ -5351,7 +5427,7 @@ msgstr ""
 msgid "No alcanza la plata (%d ₡)."
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:1267 scripts/state/hacienda_state.gd:416 scripts/state/hacienda_state.gd:440 scripts/state/hacienda_state.gd:473
+#: scripts/hacienda/hacienda_hub.gd:1278 scripts/state/hacienda_state.gd:416 scripts/state/hacienda_state.gd:440 scripts/state/hacienda_state.gd:473
 #: scripts/ui/shop_slot.gd:63
 msgid "No alcanza la plata."
 msgstr ""
@@ -5371,7 +5447,8 @@ msgstr ""
 msgid "No alcanza: contratar a %s cuesta %d ₡."
 msgstr ""
 
-#: scripts/domain/building_upgrades.gd:102 scripts/domain/gear_ranks.gd:80 scripts/state/hacienda_state.gd:830 scripts/state/hacienda_state.gd:1319
+#: scripts/domain/building_upgrades.gd:102 scripts/domain/gear_ranks.gd:80 scripts/state/hacienda_state.gd:830 scripts/state/hacienda_state.gd:1317
+#: scripts/state/hacienda_state.gd:1409
 #, c-format
 msgid "No alcanza: cuesta %d ₡."
 msgstr ""
@@ -5386,12 +5463,16 @@ msgstr ""
 msgid "No alcanza: el rango %d cuesta %d ₡."
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:1760
+#: scripts/hacienda/hacienda_hub.gd:1771
 #, c-format
 msgid "No cabe en la alforja: falta %d espacio. Vende botín en las tiendas antes de salir."
 msgid_plural "No cabe en la alforja: faltan %d espacios. Vende botín en las tiendas antes de salir."
 msgstr[0] ""
 msgstr[1] ""
+
+#: scripts/state/hacienda_state.gd:1321
+msgid "No cabe en la alforja: haga campo primero."
+msgstr ""
 
 #: scripts/state/mission_state.gd:732
 #, c-format
@@ -5418,7 +5499,7 @@ msgstr ""
 msgid "No hace nada este turno."
 msgstr ""
 
-#: scripts/state/hacienda_state.gd:1285
+#: scripts/state/hacienda_state.gd:1375
 msgid "No hay camas libres en la hacienda."
 msgstr ""
 
@@ -5440,15 +5521,15 @@ msgstr ""
 msgid "No hay espacio en la alforja para guardar el equipo de %s."
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:1267
+#: scripts/hacienda/hacienda_hub.gd:1278
 msgid "No hay más camas en la hacienda."
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:1197
+#: scripts/hacienda/hacienda_hub.gd:1208
 msgid "No hay más candidatos esta semana."
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:606
+#: scripts/hacienda/hacienda_hub.gd:617
 msgid "No la conoce"
 msgstr ""
 
@@ -5469,19 +5550,19 @@ msgstr ""
 msgid "No queda leña para acampar. Solo pueden calentarse las manos."
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:449
+#: scripts/hacienda/hacienda_hub.gd:460
 msgid "No queda nada de esto en el taller esta semana. La otra semana el herrero trae otras armas y armaduras."
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:361
+#: scripts/hacienda/hacienda_hub.gd:372
 msgid "No quieren ir"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:924
+#: scripts/hacienda/hacienda_hub.gd:935
 msgid "No sale de expedición esta semana"
 msgstr ""
 
-#: scripts/state/hacienda_state.gd:1304
+#: scripts/state/hacienda_state.gd:1394
 msgid "No se encontró."
 msgstr ""
 
@@ -5555,7 +5636,7 @@ msgid ""
 "La hacienda del abuelo espera a su heredero."
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:2363
+#: scripts/hacienda/hacienda_hub.gd:2380
 msgid "NUEVO"
 msgstr ""
 
@@ -5594,8 +5675,12 @@ msgstr ""
 msgid "Oscuridad"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:1026
+#: scripts/hacienda/hacienda_hub.gd:1037
 msgid "Otras habilidades del oficio — lleva 4; cambiarlas es gratis en el pueblo"
+msgstr ""
+
+#: scripts/hacienda/resident_card.gd:40
+msgid "Otro día"
 msgstr ""
 
 #: scripts/expedition/map_view.gd:178
@@ -5686,7 +5771,7 @@ msgid ""
 "Cómo volver a jugarla."
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:733
+#: scripts/hacienda/hacienda_hub.gd:744
 #, c-format
 msgid "Pasa a: %s."
 msgstr ""
@@ -5699,7 +5784,7 @@ msgstr ""
 msgid "Pasar"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:2210
+#: scripts/hacienda/hacienda_hub.gd:2227
 #, c-format
 msgid "Pasar a la semana %d ya (sin expedición)"
 msgstr ""
@@ -5765,7 +5850,7 @@ msgstr ""
 msgid "Perdido"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:950
+#: scripts/hacienda/hacienda_hub.gd:961
 msgid "pierde plata"
 msgstr ""
 
@@ -5774,12 +5859,12 @@ msgstr ""
 msgid "Plata de los sucesos del pueblo: %s"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:2179
+#: scripts/hacienda/hacienda_hub.gd:2196
 #, c-format
 msgid "Plata infinita %s."
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:2175
+#: scripts/hacienda/hacienda_hub.gd:2192
 #, c-format
 msgid "Plata infinita (%d ₡ siempre)"
 msgstr ""
@@ -5789,12 +5874,12 @@ msgstr ""
 msgid "Pleito con %s"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:537
+#: scripts/hacienda/hacienda_hub.gd:548
 #, c-format
 msgid "Pleito con %s: aquí se puede arreglar (%d%%; seguro si van los dos a la Iglesia o la Cantina)."
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:2197
+#: scripts/hacienda/hacienda_hub.gd:2214
 msgid "Poner"
 msgstr ""
 
@@ -5809,7 +5894,7 @@ msgstr[1] ""
 msgid "Por conseguir"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:798
+#: scripts/hacienda/hacienda_hub.gd:809
 msgid "Por semana: un tratamiento de rasgos malos y uno de rasgos buenos; las enfermedades, cuando sea. Precios según la resolución."
 msgstr ""
 
@@ -5817,12 +5902,12 @@ msgstr ""
 msgid "Portón abierto"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:1391
+#: scripts/hacienda/hacienda_hub.gd:1402
 #, c-format
 msgid "Posiciones ideales en combate: %s"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:1631
+#: scripts/hacienda/hacienda_hub.gd:1642
 #, c-format
 msgid "Posiciones ideales: %s"
 msgstr ""
@@ -5858,12 +5943,12 @@ msgstr ""
 msgid "Prec %d · Esq %d · Vel %d · Crít %d%% · Prot %d%%"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:533
+#: scripts/hacienda/hacienda_hub.gd:544
 #, c-format
 msgid "Precio para Resolución %d: ×%s (los héroes curtidos pagan más; las mejoras del edificio lo bajan)."
 msgstr ""
 
-#: scripts/autoload/game_state.gd:234 scripts/hacienda/hacienda_hub.gd:1405
+#: scripts/autoload/game_state.gd:234 scripts/hacienda/hacienda_hub.gd:1416
 msgid "Precisión"
 msgstr ""
 
@@ -5901,7 +5986,7 @@ msgstr ""
 msgid "Prot"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:1408
+#: scripts/hacienda/hacienda_hub.gd:1419
 msgid "prot"
 msgstr ""
 
@@ -5910,7 +5995,7 @@ msgstr ""
 msgid "Prot %d%%"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:1408
+#: scripts/hacienda/hacienda_hub.gd:1419
 msgid "Protección"
 msgstr ""
 
@@ -5918,11 +6003,11 @@ msgstr ""
 msgid "Protección %"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:1728
+#: scripts/hacienda/hacienda_hub.gd:1739
 msgid "Provisiones"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:1731
+#: scripts/hacienda/hacienda_hub.gd:1742
 msgid "Provisiones recomendadas para esta expedición:"
 msgstr ""
 
@@ -5979,7 +6064,7 @@ msgstr ""
 msgid "Puede escoger camino"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:929
+#: scripts/hacienda/hacienda_hub.gd:940
 #, c-format
 msgid "Puede pasar (%d%%)"
 msgstr ""
@@ -6004,11 +6089,11 @@ msgstr ""
 msgid "Puntos de vida. Quien llega a 0 queda Al Borde."
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:258
+#: scripts/hacienda/hacienda_hub.gd:269
 msgid "Pura Vida"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:1402
+#: scripts/hacienda/hacienda_hub.gd:1413
 msgid "PV"
 msgstr ""
 
@@ -6017,7 +6102,7 @@ msgstr ""
 msgid "PV %d de %d. No pelea, y los espantos le tiran igual. A cuestas recibe la mitad de cada golpe, pero quien carga anda más lento y esquiva menos. Un héroe en Guardia le tapa los golpes."
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:1239
+#: scripts/hacienda/hacienda_hub.gd:1250
 #, c-format
 msgid "PV %d · Vel %d · Prot %d%% · Posiciones %s"
 msgstr ""
@@ -6037,7 +6122,7 @@ msgstr ""
 msgid "PV %d/%d · Estrés %d"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:769
+#: scripts/hacienda/hacienda_hub.gd:780
 #, c-format
 msgid "PV %d/%d · Estrés %d%s"
 msgstr ""
@@ -6076,7 +6161,7 @@ msgstr ""
 msgid "Que cargue %s"
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:982 scripts/hacienda/hacienda_hub.gd:1379 scripts/ui/hero_card.gd:53
+#: scripts/expedition/expedition_screen.gd:982 scripts/hacienda/hacienda_hub.gd:1390 scripts/ui/hero_card.gd:53
 #, c-format
 msgid "Quebranto: %s"
 msgstr ""
@@ -6091,12 +6176,12 @@ msgstr ""
 msgid "Quita %d de estrés"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:922
+#: scripts/hacienda/hacienda_hub.gd:933
 #, c-format
 msgid "Quita %d–%d de estrés al terminar la semana"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:555
+#: scripts/hacienda/hacienda_hub.gd:566
 #, c-format
 msgid "Quita %d–%d de estrés y el Quebranto al terminar la semana."
 msgstr ""
@@ -6123,31 +6208,31 @@ msgstr ""
 msgid "Qué {lo|la} mató: %s"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:1127
+#: scripts/hacienda/hacienda_hub.gd:1138
 #, c-format
 msgid "Rango %d — %s"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:2116
+#: scripts/hacienda/hacienda_hub.gd:2133
 #, c-format
 msgid "Rango %d: %s%s"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:1125
+#: scripts/hacienda/hacienda_hub.gd:1136
 #, c-format
 msgid "Rango %d: Maestría"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:1123
+#: scripts/hacienda/hacienda_hub.gd:1134
 #, c-format
 msgid "Rango %d: Resolución %d"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:1115
+#: scripts/hacienda/hacienda_hub.gd:1126
 msgid "Rango máx."
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:2110
+#: scripts/hacienda/hacienda_hub.gd:2127
 msgid "Rango máximo"
 msgstr ""
 
@@ -6172,15 +6257,15 @@ msgstr ""
 msgid "Rasgos"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:821
+#: scripts/hacienda/hacienda_hub.gd:832
 msgid "Rasgos buenos"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:821
+#: scripts/hacienda/hacienda_hub.gd:832
 msgid "Rasgos malos"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:1495
+#: scripts/hacienda/hacienda_hub.gd:1506
 msgid "Rasgos y enfermedades"
 msgstr ""
 
@@ -6191,6 +6276,16 @@ msgstr ""
 
 #: scripts/autoload/game_state.gd:20
 msgid "Rayo"
+msgstr ""
+
+#: scripts/hacienda/hacienda_hub.gd:1993
+#, c-format
+msgid "Rebaja esta semana: %d%%"
+msgstr ""
+
+#: scripts/state/hacienda_state.gd:1336
+#, c-format
+msgid "Recibe: %s"
 msgstr ""
 
 #: scripts/expedition/victory_screen.gd:151
@@ -6211,7 +6306,7 @@ msgstr ""
 msgid "reflejo: si lo golpean, asusta"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:2114
+#: scripts/hacienda/hacienda_hub.gd:2131
 msgid "Reforzar"
 msgstr ""
 
@@ -6239,7 +6334,7 @@ msgstr ""
 msgid "Regiones limpiadas: %d"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:2271
+#: scripts/hacienda/hacienda_hub.gd:2288
 msgid "Reiniciar"
 msgstr ""
 
@@ -6253,7 +6348,7 @@ msgid ""
 "Las tarjetas de ayuda vuelven a salir, una vez cada una, como en la primera semana."
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:2253
+#: scripts/hacienda/hacienda_hub.gd:2270
 msgid "Reiniciar el juego desde cero…"
 msgstr ""
 
@@ -6317,7 +6412,7 @@ msgstr ""
 msgid "Resist. %s %+d%%"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:1410
+#: scripts/hacienda/hacienda_hub.gd:1421
 msgid "Resist. estrés"
 msgstr ""
 
@@ -6338,11 +6433,11 @@ msgstr ""
 msgid "Resiste: %s"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:1422
+#: scripts/hacienda/hacienda_hub.gd:1433
 msgid "Resistencias"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:2224
+#: scripts/hacienda/hacienda_hub.gd:2241
 msgid "Resolución"
 msgstr ""
 
@@ -6351,7 +6446,7 @@ msgstr ""
 msgid "Resolución %d"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:1373
+#: scripts/hacienda/hacienda_hub.gd:1384
 #, c-format
 msgid "Resolución %d · %s (%s)"
 msgstr ""
@@ -6428,24 +6523,24 @@ msgid ""
 "Cierra el juego."
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:1766
+#: scripts/hacienda/hacienda_hub.gd:1777
 msgid "Salir así"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:359
+#: scripts/hacienda/hacienda_hub.gd:370
 #, c-format
 msgid "Salir con la cuadrilla (%d héroes)."
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:358 scenes/hacienda/hacienda_hub.tscn:200
+#: scripts/hacienda/hacienda_hub.gd:369 scenes/hacienda/hacienda_hub.tscn:200
 msgid "Salir de expedición"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:1804 scripts/ui/report_card.gd:93
+#: scripts/hacienda/hacienda_hub.gd:1815 scripts/ui/report_card.gd:93
 msgid "Salir del juego"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:1804
+#: scripts/hacienda/hacienda_hub.gd:1815
 msgid ""
 "Salir del juego\n"
 "Guarda la partida y cierra el juego."
@@ -6489,12 +6584,12 @@ msgstr ""
 msgid "Se acumula: cada aplicación nueva se suma a la anterior."
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:1487
+#: scripts/hacienda/hacienda_hub.gd:1498
 #, c-format
 msgid "Se aprende en la Casa Comunal: %s"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:2270
+#: scripts/hacienda/hacienda_hub.gd:2287
 msgid "Se borra la partida guardada (y su respaldo) y el juego empieza como la primera vez. No se puede deshacer."
 msgstr ""
 
@@ -6534,7 +6629,7 @@ msgstr ""
 msgid "Se llevó %d colones."
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:862
+#: scripts/hacienda/hacienda_hub.gd:873
 msgid "Se queda la semana en la Clínica."
 msgstr ""
 
@@ -6585,7 +6680,7 @@ msgstr ""
 msgid "Se usa en un lugar extraño."
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:1697
+#: scripts/hacienda/hacienda_hub.gd:1708
 msgid "Se va de la hacienda y no vuelve."
 msgstr ""
 
@@ -6606,7 +6701,7 @@ msgstr ""
 msgid "Seguir explorando"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:1792
+#: scripts/hacienda/hacienda_hub.gd:1803
 msgid "Seguir jugando"
 msgstr ""
 
@@ -6619,7 +6714,7 @@ msgstr ""
 msgid "Sem. %d"
 msgstr ""
 
-#: scripts/hacienda/cemetery_page.gd:204 scripts/hacienda/hacienda_hub.gd:336 scripts/ui/archive_log_page.gd:69
+#: scripts/hacienda/cemetery_page.gd:204 scripts/hacienda/hacienda_hub.gd:347 scripts/ui/archive_log_page.gd:69
 #, c-format
 msgid "Semana %d"
 msgstr ""
@@ -6687,7 +6782,7 @@ msgstr ""
 msgid "Sin %s, los demás se deshacen en ceniza."
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:1765
+#: scripts/hacienda/hacienda_hub.gd:1776
 msgid "Sin comida, la cuadrilla pasa hambre; sin candelas, camina a oscuras."
 msgstr ""
 
@@ -6695,15 +6790,15 @@ msgstr ""
 msgid "sin efecto"
 msgstr ""
 
-#: scripts/domain/gear_ranks.gd:56 scripts/hacienda/hacienda_hub.gd:717
+#: scripts/domain/gear_ranks.gd:56 scripts/hacienda/hacienda_hub.gd:728
 msgid "sin mejora"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:2423
+#: scripts/hacienda/hacienda_hub.gd:2440
 msgid "Sin novedades esta semana"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:771
+#: scripts/hacienda/hacienda_hub.gd:782
 msgid "Sin rasgos ni enfermedades."
 msgstr ""
 
@@ -6737,14 +6832,14 @@ msgstr ""
 msgid "Solo se usa en combate."
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:598
+#: scripts/hacienda/hacienda_hub.gd:609
 #, c-format
 msgid ""
 "Soltar %s\n"
 "Vuelve a salir al azar, como las demás."
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:597
+#: scripts/hacienda/hacienda_hub.gd:608
 msgid "Soltar (gratis)"
 msgstr ""
 
@@ -6763,23 +6858,23 @@ msgstr ""
 msgid "Sorpresa: %d%% que los sorprendan, %d%% de sorprenderlos."
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:1404
+#: scripts/hacienda/hacienda_hub.gd:1415
 msgid "speed"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:1403
+#: scripts/hacienda/hacienda_hub.gd:1414
 msgid "stress"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:1410
+#: scripts/hacienda/hacienda_hub.gd:1421
 msgid "stress_resist"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:1698
+#: scripts/hacienda/hacienda_hub.gd:1709
 msgid "Su equipo regresa a la alforja."
 msgstr ""
 
-#: scripts/state/state_core.gd:506 scripts/state/state_core.gd:506
+#: scripts/state/state_core.gd:510 scripts/state/state_core.gd:510
 msgid "su jefe"
 msgstr ""
 
@@ -6788,7 +6883,7 @@ msgstr ""
 msgid "subir %s a nivel %d"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:1650
+#: scripts/hacienda/hacienda_hub.gd:1661
 msgid "Subir de rango (más adelante)"
 msgstr ""
 
@@ -6832,7 +6927,7 @@ msgid ""
 "Letra más grande o más pequeña en los menús y las tarjetas. Lo que ya está abierto cambia al volver a abrirlo."
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:1485
+#: scripts/hacienda/hacienda_hub.gd:1496
 #, c-format
 msgid "También sabe (no la lleva): %s"
 msgstr ""
@@ -6879,7 +6974,7 @@ msgstr ""
 msgid "Todavía no la sabe: se aprende en la Casa Comunal."
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:1214
+#: scripts/hacienda/hacienda_hub.gd:1225
 #, c-format
 msgid "Todavía no llegan en el bus (%d)"
 msgstr ""
@@ -6892,15 +6987,15 @@ msgstr ""
 msgid "Todavía no se puede llegar."
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:96
+#: scripts/hacienda/hacienda_hub.gd:97
 msgid "Todo"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:96
+#: scripts/hacienda/hacienda_hub.gd:97
 msgid "todo"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:2211
+#: scripts/hacienda/hacienda_hub.gd:2228
 msgid "Todo lo de un cambio de semana: descanso en la hacienda, fin de la Iglesia/Cantina y la Clínica, candidatos nuevos y el evento del pueblo."
 msgstr ""
 
@@ -6928,7 +7023,7 @@ msgid ""
 "%s"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:1054 scripts/ui/spec_box.gd:50
+#: scripts/hacienda/hacienda_hub.gd:1065 scripts/ui/spec_box.gd:50
 msgid "Tomar este camino"
 msgstr ""
 
@@ -6941,12 +7036,12 @@ msgstr ""
 msgid "Totales de la campaña"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:2476
+#: scripts/hacienda/hacienda_hub.gd:2493
 #, c-format
 msgid "Traer de vuelta a %s — %s, Resolución %d"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:2473
+#: scripts/hacienda/hacienda_hub.gd:2490
 msgid "Traer de vuelta a uno"
 msgstr ""
 
@@ -6954,7 +7049,7 @@ msgstr ""
 msgid "Trampa"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:776
+#: scripts/hacienda/hacienda_hub.gd:787
 #, c-format
 msgid ""
 "Tratar\n"
@@ -6975,7 +7070,7 @@ msgstr ""
 msgid "un aliado"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:2103
+#: scripts/hacienda/hacienda_hub.gd:2120
 msgid "un arma"
 msgstr ""
 
@@ -7000,7 +7095,7 @@ msgstr ""
 msgid "Un héroe se une gratis a la hacienda"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:744
+#: scripts/hacienda/hacienda_hub.gd:755
 msgid "Un rasgo malo y uno bueno por semana"
 msgstr ""
 
@@ -7013,7 +7108,7 @@ msgstr ""
 msgid "Un roguelike de horror gótico tico: la hacienda del abuelo, los espantos de los cuentos y una deuda que no se paga sola."
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:2103
+#: scripts/hacienda/hacienda_hub.gd:2120
 msgid "una armadura"
 msgstr ""
 
@@ -7021,16 +7116,16 @@ msgstr ""
 msgid "una habilidad no alcanza"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:2409
+#: scripts/hacienda/hacienda_hub.gd:2426
 #, c-format
 msgid "una libreta que guarda %s (%s)"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:956
+#: scripts/hacienda/hacienda_hub.gd:967
 msgid "una semana más"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:1151
+#: scripts/hacienda/hacienda_hub.gd:1162
 msgid "Una sola vez: después la puede llevar en vez de otra, gratis."
 msgstr ""
 
@@ -7092,7 +7187,7 @@ msgstr ""
 msgid "Vel %d"
 msgstr ""
 
-#: scripts/autoload/game_state.gd:235 scripts/hacienda/hacienda_hub.gd:1404 scripts/ui/settings_card.gd:66
+#: scripts/autoload/game_state.gd:235 scripts/hacienda/hacienda_hub.gd:1415 scripts/ui/settings_card.gd:66
 msgid "Velocidad"
 msgstr ""
 
@@ -7126,11 +7221,11 @@ msgstr ""
 msgid "vencer al jefe de %s"
 msgstr ""
 
-#: scenes/hacienda/hacienda_hub.tscn:288 scenes/hacienda/hacienda_hub.tscn:401 scenes/hacienda/hacienda_hub.tscn:437
+#: scenes/hacienda/hacienda_hub.tscn:289 scenes/hacienda/hacienda_hub.tscn:402 scenes/hacienda/hacienda_hub.tscn:438
 msgid "Vender"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:969
+#: scripts/hacienda/hacienda_hub.gd:980
 msgid "Vendiendo: clic en un artículo (mitad de precio)"
 msgstr ""
 
@@ -7212,7 +7307,7 @@ msgstr ""
 msgid "Vigor"
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:985 scripts/hacienda/hacienda_hub.gd:1381 scripts/ui/hero_card.gd:55
+#: scripts/expedition/expedition_screen.gd:985 scripts/hacienda/hacienda_hub.gd:1392 scripts/ui/hero_card.gd:55
 #, c-format
 msgid "Virtud: %s"
 msgstr ""
@@ -7232,7 +7327,8 @@ msgstr ""
 msgid "Vistos: %d · Vencidos: %d"
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:2017 scripts/hacienda/hacienda_hub.gd:1767 scripts/hacienda/mission_board.gd:80
+#: scripts/expedition/expedition_screen.gd:2017 scripts/hacienda/hacienda_hub.gd:1778 scripts/hacienda/mission_board.gd:80 scripts/hacienda/resident_card.gd:37
+#: scripts/hacienda/resident_card.gd:133
 msgid "Volver"
 msgstr ""
 
@@ -7251,19 +7347,19 @@ msgstr ""
 msgid "Volver a la hacienda sin completar el objetivo. La cuadrilla se lleva los colones y artículos que ya encontró; no hay paga del objetivo ni experiencia de resolución."
 msgstr ""
 
-#: scenes/hacienda/hacienda_hub.tscn:259
+#: scenes/hacienda/hacienda_hub.tscn:260
 msgid "Volver al pueblo"
 msgstr ""
 
-#: scenes/hacienda/hacienda_hub.tscn:258
+#: scenes/hacienda/hacienda_hub.tscn:259
 msgid "Volver al pueblo (Esc)"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:1798
+#: scripts/hacienda/hacienda_hub.gd:1809
 msgid "Volver al título"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:1798
+#: scripts/hacienda/hacienda_hub.gd:1809
 msgid ""
 "Volver al título\n"
 "Guarda la partida y vuelve a la pantalla de inicio."
@@ -7273,24 +7369,24 @@ msgstr ""
 msgid "Volvieron todos."
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:1769
+#: scripts/hacienda/hacienda_hub.gd:1780
 #, c-format
 msgid "Vuelta corta (%d ₡)"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:1734
+#: scripts/hacienda/hacienda_hub.gd:1745
 msgid "Vuelta corta (directo al jefe)"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:2478
+#: scripts/hacienda/hacienda_hub.gd:2495
 msgid "Vuelve con su resolución, pero sin equipo."
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:1513 scripts/ui/hero_card.gd:154
+#: scripts/hacienda/hacienda_hub.gd:1524 scripts/ui/hero_card.gd:154
 msgid "Vínculos"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:96
+#: scripts/hacienda/hacienda_hub.gd:97
 msgid "weapon"
 msgstr ""
 
@@ -7319,7 +7415,7 @@ msgstr ""
 msgid "Ya está al rango máximo."
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:1741
+#: scripts/hacienda/hacienda_hub.gd:1752
 msgid "Ya está completa."
 msgstr ""
 
@@ -7352,15 +7448,15 @@ msgstr ""
 msgid "Ya no está entre los vivos."
 msgstr ""
 
-#: scripts/state/hacienda_state.gd:1283
+#: scripts/state/hacienda_state.gd:1368 scripts/state/hacienda_state.gd:1373
 msgid "Ya no se puede."
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:474
+#: scripts/hacienda/hacienda_hub.gd:485
 msgid "Ya se vendió todo lo del puesto. La otra semana la Feria trae otros accesorios."
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:1534
+#: scripts/hacienda/hacienda_hub.gd:1545
 #, c-format
 msgid "Ya sobrevivió %d golpe(s) de gracia en esta expedición."
 msgstr ""
@@ -7521,7 +7617,7 @@ msgstr ""
 msgid "¿Qué hace con el contrato del abuelo?"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:2267
+#: scripts/hacienda/hacienda_hub.gd:2284
 msgid "¿Reiniciar todo?"
 msgstr ""
 
@@ -7553,7 +7649,7 @@ msgstr ""
 msgid "— Ronda %d —"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:1445
+#: scripts/hacienda/hacienda_hub.gd:1456
 msgid "— vacío —"
 msgstr ""
 
@@ -7561,17 +7657,17 @@ msgstr ""
 msgid "← Adelante"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:2154
+#: scripts/hacienda/hacienda_hub.gd:2171
 #, c-format
 msgid "▸ Equipo de %s (clic en un héroe para ponerle o quitarle equipo)"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:2154
+#: scripts/hacienda/hacienda_hub.gd:2171
 #, c-format
 msgid "▾ Equipo de %s  ✕"
 msgstr ""
 
-#: scripts/hacienda/hacienda_hub.gd:1526
+#: scripts/hacienda/hacienda_hub.gd:1537
 #, c-format
 msgid "◆ %s (%d pts.) — %s"
 msgstr ""
@@ -18542,6 +18638,31 @@ msgid "Se ven en el pueblo con «Archivo» (F2), en la pestaña Logros."
 msgstr ""
 
 #: data/glossary.json
+msgctxt "data:glossary:entries.vecinos:title"
+msgid "La gente del pueblo"
+msgstr ""
+
+#: data/glossary.json
+msgctxt "data:glossary:entries.vecinos:text"
+msgid "Cada edificio lo atiende alguien con su propia historia, que va contando de a poquitos a lo largo de la campaña. Un globito con «!» sobre el edificio avisa que hay algo nuevo: a lo sumo {residents.new_per_week} conversaciones por semana. Lo que usted conteste cambia lo que cuentan después, y a veces deja un favor."
+msgstr ""
+
+#: data/glossary.json
+msgctxt "data:glossary:entries.vecinos:bullets.0"
+msgid "Se conversa desde la ventana del edificio, con el botón que lleva el retrato."
+msgstr ""
+
+#: data/glossary.json
+msgctxt "data:glossary:entries.vecinos:bullets.1"
+msgid "Una rebaja vale solo para esa semana y no se suma a otra rebaja: cuenta la mejor."
+msgstr ""
+
+#: data/glossary.json
+msgctxt "data:glossary:entries.vecinos:bullets.2"
+msgid "Cerrar sin contestar no pierde nada: esperan."
+msgstr ""
+
+#: data/glossary.json
 msgctxt "data:glossary:entries.cementerio:title"
 msgid "Lápidas y flores"
 msgstr ""
@@ -19114,6 +19235,16 @@ msgstr ""
 #: data/hints.json
 msgctxt "data:hints:hints.feria:text"
 msgid "Unos pocos accesorios por semana, uno de cada uno. A veces aparece un amuleto maldito: bono fuerte, defecto de verdad. Lo que no compre esta semana tal vez no vuelva."
+msgstr ""
+
+#: data/hints.json
+msgctxt "data:hints:hints.vecinos:title"
+msgid "Alguien quiere conversar"
+msgstr ""
+
+#: data/hints.json
+msgctxt "data:hints:hints.vecinos:text"
+msgid "El globito con «!» sobre un edificio dice que quien lo atiende tiene algo que contarle. Entre y toque su retrato, junto al nombre del edificio. No hay prisa: si no va hoy, ahí lo esperan."
 msgstr ""
 
 #: data/hints.json
@@ -22758,6 +22889,2281 @@ msgstr ""
 #: data/quirks.json
 msgctxt "data:quirks:quirks.empacho:desc"
 msgid "Se comió las sobras del sótano. La abuela le jala el cuerito y nada."
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.padre_abarca:name"
+msgid "Padre Abarca"
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.padre_abarca:label"
+msgid "Cura de la Iglesia Vieja"
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.padre_abarca.steps.goteras:title"
+msgid "Dieciséis baldes"
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.padre_abarca.steps.goteras.lines.0:text"
+msgid "Usted es de la hacienda. Se le nota en que miró primero la bodega y después el altar. Yo soy Abarca. Le enseño la iglesia en un momento: altar, confesionario y dieciséis baldes. Cuando llueve suena como una marimba."
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.padre_abarca.steps.goteras.lines.1:text"
+msgid "Hace once años le pido un techo a la Curia. Contestan siempre, muy atentos: que está en trámite y que les mande otra vez el formulario. El formulario ya va por la versión nueve."
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.padre_abarca.steps.goteras.lines.2:text"
+msgid "Su abuelo se sentaba en la última banca y se iba antes de dar la paz. Nunca le pregunté por qué. De lo que uno se arrepiente en este oficio es de eso, de las preguntas."
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.padre_abarca.steps.goteras.choices.techo:choice"
+msgid "Dar algo para el techo"
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.padre_abarca.steps.goteras.choices.techo:after"
+msgid "«Dios se lo pague», dijo, y miró los baldes. «Porque yo, ya ve». Esa semana les cobró menos a los de la cuadrilla y no quiso discutirlo."
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.padre_abarca.steps.goteras.choices.baldes:choice"
+msgid "Quedarse a correr baldes"
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.padre_abarca.steps.goteras.choices.baldes:after"
+msgid "Vaciaron baldes media tarde, oyendo el partido en un radio de pilas. Nadie rezó. Perdieron tres a uno y aun así algo se arregló."
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.padre_abarca.steps.libro:title"
+msgid "El libro de defunciones"
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.padre_abarca.steps.libro.lines.0:text"
+msgid "Buscando la copia del formulario di con el libro de defunciones del padre viejo. Mire el año 1963. Aquí hay nombres de gente que ese año estaba viva. A varios los enterré yo, mucho después, de viejitos."
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.padre_abarca.steps.libro.lines.1:text"
+msgid "La letra no es del padre viejo. Es muy bonita. Letra de notaría."
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.padre_abarca.steps.libro.lines.2:text"
+msgid "Perdone que se lo diga así: también están los suyos. {fallen}, con todo y fecha. Y la tinta se ve más vieja que {él|ella}."
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.padre_abarca.steps.libro.lines.3:text"
+msgid "Al final hay renglones en blanco, ya numerados. Como quien deja campo. Yo, por si acaso, no los conté."
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.padre_abarca.steps.libro.choices.quemar:choice"
+msgid "Quemar la página de 1963"
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.padre_abarca.steps.libro.choices.quemar:after"
+msgid "La quemaron en el incensario. El humo olía a timbre fiscal. Al otro día la página estaba otra vez en su lugar, un poco tibia. «Bueno», dijo el padre, «por lo menos ya sabe que no nos gustó»."
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.padre_abarca.steps.libro.choices.guardar:choice"
+msgid "Llevarse el libro a la hacienda"
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.padre_abarca.steps.libro.choices.guardar:after"
+msgid "«Envuélvalo en algo bendito y no lo lea de noche», dijo. Entre las páginas venía una estampita con las iniciales de su abuelo. Marcaba un renglón en blanco."
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.padre_abarca.steps.homilia:title"
+msgid "Lo que no dice en la homilía"
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.padre_abarca.steps.homilia.lines.0:text"
+msgid "¿Le cuento algo que no digo en la homilía? En el diablo creo sin esfuerzo: lo tengo de vecino. El que me cuesta es el Otro. Treinta y ocho años conversándole, y las dos voces las pongo yo."
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.padre_abarca.steps.homilia.lines.1:text"
+msgid "Cuando usted me trae un nombre para la misa de difuntos, ahí no dudo. Ahí me enojo. Y uno no se enoja con alguien que no existe, ¿verdad?"
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.padre_abarca.steps.homilia.lines.2:text"
+msgid "No ponga esa cara. Mañana doy misa igual. La gente no viene a que yo sepa, viene a que alguien esté. Algunos días creo que ese es todo el trabajo."
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.padre_abarca.steps.homilia.choices.estar:choice"
+msgid "Decirle que con estar alcanza"
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.padre_abarca.steps.homilia.choices.estar:after"
+msgid "Se quedó viendo una gotera como si fuera la primera vez. «Eso se lo voy a robar para el domingo», dijo. El domingo lo dijo. No la citó como suya."
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.padre_abarca.steps.homilia.choices.contar:choice"
+msgid "Contarle lo que hay allá abajo"
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.padre_abarca.steps.homilia.choices.contar:after"
+msgid "Oyó todo sin interrumpir, que en un cura es milagro. Después le llenó una botella de la pila. «Llévesela. Si con esto retroceden, alguien tendrá que explicarme por qué»."
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.padre_abarca.steps.campana:title"
+msgid "La que no suena"
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.padre_abarca.steps.campana.lines.0:text"
+msgid "¿Oyó anoche? Exacto: nada. En Cartago Viejo dejó de tocar aquella campana y yo dormí como no dormía desde el seminario."
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.padre_abarca.steps.campana.lines.1:text"
+msgid "Lo primero que hice fue ir a ver la página que quemamos. Ahí sigue, pero las fechas se borraron. Como debe ser: a uno no le toca saberlas."
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.padre_abarca.steps.campana.lines.2:text"
+msgid "Ábrame el libro, el que se llevó. Los nombres siguen, pero las fechas se borraron. Como debe ser: a uno no le toca saberlas."
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.padre_abarca.steps.campana.lines.3:text"
+msgid "Ahora extraño la nuestra. Lleva años muda: se le rajó el yugo. Con lo de la alcancía alcanza para arreglar la campana o para tres latas de zinc. Para las dos cosas no, y el formulario de campanas es aparte."
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.padre_abarca.steps.campana.choices.campana:choice"
+msgid "Que arregle la campana"
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.padre_abarca.steps.campana.choices.campana:after"
+msgid "Sonó el domingo a las seis, ronca y un poquito desafinada. Llegaron veintitrés personas y el perro. El padre dice que contó al perro porque fue el único que llegó temprano."
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.padre_abarca.steps.campana.choices.latas:choice"
+msgid "Que compre las latas"
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.padre_abarca.steps.campana.choices.latas:after"
+msgid "Quedan once baldes. El domingo dio la homilía sin gritar por encima de la lluvia, y la gente pudo dormirse mucho más a gusto."
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.padre_abarca.steps.techo:title"
+msgid "Carta de la Curia"
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.padre_abarca.steps.techo.lines.0:text"
+msgid "Llegó carta de la Curia. Me aprobaron el techo. El de la primera solicitud, que se cayó hace nueve años. Para el que está puesto hay que abrir otro expediente."
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.padre_abarca.steps.techo.lines.1:text"
+msgid "¿Sabe qué hice? Toqué la campana. Subieron con latas, clavos y una olla de tamales. En una tarde se hizo lo que no se hizo en once años."
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.padre_abarca.steps.techo.lines.2:text"
+msgid "¿Sabe qué hice? Nada. Vieron las tres latas nuevas y les dio pena con las otras. Subieron con clavos, zinc y una olla de tamales. En una tarde se hizo lo que no se hizo en once años."
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.padre_abarca.steps.techo.lines.3:text"
+msgid "Anoche, ya sin goteras, apagué todo y me quedé callado un rato, a ver. No le voy a decir que me contestaron. Pero esa vez la otra voz no la puse yo."
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.padre_abarca.steps.techo.choices.tamal:choice"
+msgid "Quedarse a comer tamal"
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.padre_abarca.steps.techo.choices.tamal:after"
+msgid "Le tocó un tamal de los que todavía estaban calientes y otro para el camino. En la puerta quedó un solo balde, por cariño. El perro duerme adentro."
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.padre_abarca.idle.0:text"
+msgid "Hoy la misa es por {fallen}. Voy a decir el nombre completo y despacio, que no es lo mismo que leerlo."
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.padre_abarca.idle.1:text"
+msgid "Esta semana hay más gente que bancas. Se me había olvidado cómo se oye una iglesia cuando contestan."
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.padre_abarca.idle.2:text"
+msgid "El perro ya cruza por el portón de la hacienda sin gruñir. Yo a ese perro le creo más que a la Curia."
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.padre_abarca.idle.3:text"
+msgid "Me escribieron de la Curia para preguntar cómo hicimos el techo. Quieren que les llene un formulario."
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.padre_abarca.idle.4:text"
+msgid "Ya no gotea. No se lo diga a nadie, pero a veces extraño la marimba."
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.padre_abarca.idle.5:text"
+msgid "Tengo una lista de difuntos que ya no cabe en una sola misa. Los reparto por la semana, para que ninguno vaya de prisa."
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.padre_abarca.idle.6:text"
+msgid "Pase, pase. Siéntese donde no caiga gota. Le recomiendo la cuarta banca, lado izquierdo, hasta las tres."
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.padre_abarca.idle.7:text"
+msgid "Hoy vinieron seis a misa. Siete con el perro, que es el más puntual."
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.padre_abarca.idle.8:text"
+msgid "Si viene a confesarse, tengo campo. Si viene por el partido, también, pero baje la voz."
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.nury:name"
+msgid "Nury"
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.nury:label"
+msgid "Cantinera de la Cantina del Centro"
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.nury.steps.banco:title"
+msgid "El banco del fondo"
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.nury.steps.banco.lines.0:text"
+msgid "Vos sos de la hacienda, ¿verdad? Se te ve en los zapatos. Yo soy Nury. Aquí se toma, se canta y se paga, y el orden de las tres cosas no es asunto mío."
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.nury.steps.banco.lines.1:text"
+msgid "Sentate donde querás, menos en el banco del fondo. Ese tiene dueño. Todas las noches le sirvo un trago y todas las mañanas lo boto en el lavatorio. Es el cliente más serio que tengo: nunca ha pedido fiado."
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.nury.steps.banco.choices.quien:choice"
+msgid "Preguntarle de quién es"
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.nury.steps.banco.choices.quien:after"
+msgid "«De mi hermano», dijo, y se puso a secar un vaso que ya estaba seco. «Otro día te cuento, que hoy hay karaoke y tengo que esconder el micrófono bueno». Y le sirvió uno a usted, para tener las manos ocupadas."
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.nury.steps.banco.choices.ronda:choice"
+msgid "Invitar una ronda y no preguntar"
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.nury.steps.banco.choices.ronda:after"
+msgid "Brindaron todos, el banco del fondo incluido. Nury lo miró a usted un rato largo. «Mirá vos», dijo. «Alguien en esa casa sabe cuándo callarse»."
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.nury.steps.chemo:title"
+msgid "Chemo"
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.nury.steps.chemo.lines.0:text"
+msgid "Se llamaba José María, pero quién le iba a decir así. Chemo. Dieciocho años, una risa que se oía desde el puente y cero oído para cantar. Cantaba igual."
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.nury.steps.chemo.lines.1:text"
+msgid "Se fue a la zafra con el capataz nuevo de tu abuelo. Dijo que volvía el sábado. Hubo una quema y de esa cuadrilla no volvió ninguno. Yo tenía siete años. Mamá sirvió un trago porque Chemo iba a llegar con sed, y ninguna de las dos se animó nunca a quitarlo de ahí."
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.nury.steps.chemo.lines.2:text"
+msgid "No te estoy cobrando nada, mi amor. Tu abuelo vino una vez, se sentó en la barra y no tomó. Dejó una propina que no supe dónde poner. Ahí está todavía, debajo del reloj."
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.nury.steps.chemo.choices.buscar:choice"
+msgid "Prometerle que va a buscarlo"
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.nury.steps.chemo.choices.buscar:after"
+msgid "«No prometás», dijo, muy seria. Y después, ya sirviéndole a otro: «Pero si andás por el cañal, gritá el nombre. A él le encantaba que lo llamaran»."
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.nury.steps.chemo.choices.cantar:choice"
+msgid "Cantar algo por Chemo, aunque salga feo"
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.nury.steps.chemo.choices.cantar:after"
+msgid "Salió feísimo. Un perro se fue. Nury aplaudió con el limpión en la mano y dijo que así, exactamente así, cantaba él."
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.nury.steps.sombrero:title"
+msgid "Un sombrero de lona"
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.nury.steps.sombrero.lines.0:text"
+msgid "Anoche vinieron los peones del cañal. Los de antes. Entraron sin abrir la puerta, saludaron uno por uno, como gente educada, y dejaron esto en la barra."
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.nury.steps.sombrero.lines.1:text"
+msgid "Es un sombrero de lona con un ala quemada. Las iniciales se las bordó mamá. La M le quedó torcida y él nunca le dijo."
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.nury.steps.sombrero.lines.2:text"
+msgid "Dicen que oyeron a alguien gritar el nombre entre el humo. Y que Chemo levantó la mano, como cuando pasan lista, y esa vez sí lo dejaron salir."
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.nury.steps.sombrero.lines.3:text"
+msgid "Les pregunté por él. Uno me dijo: «Ya viene, señora. Se quedó atrás porque venía cantando»."
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.nury.steps.sombrero.choices.enterrar:choice"
+msgid "Acompañarla a enterrar el sombrero"
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.nury.steps.sombrero.choices.enterrar:after"
+msgid "Fue un martes, con la cantina cerrada y todos los clientes de pie. Nury no lloró. Dijo: «Ya, Chemo, ya es sábado», y le echó encima la primera palada."
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.nury.steps.sombrero.choices.colgar:choice"
+msgid "Ayudarle a colgarlo detrás de la barra"
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.nury.steps.sombrero.choices.colgar:after"
+msgid "Quedó entre el calendario y la patente de licores. Nury dice que desde entonces la patente se ve menos vencida. Esa semana todo salió más barato, por si a Chemo le tocaba pagar."
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.nury.steps.karaoke:title"
+msgid "La última canción"
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.nury.steps.karaoke.lines.0:text"
+msgid "Sentate, que esto no lo cuento de pie. Anoche, ya cerrado, se prendió el karaoke solo. Puso una ranchera. Y alguien la cantó horrible, mi amor, pero horrible. Yo le hice la segunda voz desde la barra, llorando y muerta de risa."
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.nury.steps.karaoke.lines.1:text"
+msgid "Cuando terminó, el trago del banco estaba vacío. Toda una vida botándolo en el lavatorio y por fin alguien se lo tomó."
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.nury.steps.karaoke.choices.sentarse:choice"
+msgid "Sentarse en el banco del fondo"
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.nury.steps.karaoke.choices.sentarse:after"
+msgid "«Dale, estrenalo», dijo. «Dueño tiene. Lo que pasa es que ya no lo ocupa». Cojea un poco de una pata. Por lo demás, es el mejor banco de la cantina."
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.nury.steps.karaoke.choices.servir:choice"
+msgid "Servir otro, por si vuelve"
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.nury.steps.karaoke.choices.servir:after"
+msgid "«No, mi amor. Ya llegó. Ahora la que se va a acostar temprano soy yo». Cerró a las nueve, por primera vez desde que hay cantina, y al otro día amaneció una botella en la puerta de la hacienda."
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.nury.steps.hielo:title"
+msgid "Promoción de la fábrica"
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.nury.steps.hielo.lines.0:text"
+msgid "¿Vos sabías lo del hielo? Claro que sabías. Todo el mundo sabía. Veintidós años de «promoción», mi amor, y yo haciéndome la sorda, porque el día que le diera las gracias iba a dejar de traerlo."
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.nury.steps.hielo.lines.1:text"
+msgid "El domingo fuimos al parque. Los dos, en una banca, viendo cómo se derretía. Le conté de Chemo. No dijo nada. Quincho, callado. ¿Vos te imaginás el susto?"
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.nury.steps.hielo.lines.2:text"
+msgid "Después dijo: «Yo a él le habría fiado». Y ya. Ahí quedé."
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.nury.steps.hielo.choices.brindar:choice"
+msgid "Brindar por la fábrica"
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.nury.steps.hielo.choices.brindar:after"
+msgid "Con hielo, por supuesto. En forma de corazón, por supuesto. Nury mandó a decir que el que haga un chiste paga la ronda, y la ronda la pagó ella."
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.nury.idle.0:text"
+msgid "Aquí todavía hay un vaso con el nombre de {fallen}. No me lo pidás, que no lo voy a lavar."
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.nury.idle.1:text"
+msgid "Hoy no converso, hoy cobro. Agarrá un vaso y hacete a un lado."
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.nury.idle.2:text"
+msgid "Dicen que en la hacienda ya no se oyen pasos. Aquí tampoco, desde que subí el volumen. Pero salud por lo de ustedes."
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.nury.idle.3:text"
+msgid "El banco del fondo ya se alquila por hora. Con cariño, pero se alquila."
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.nury.idle.4:text"
+msgid "Cada vez vienen más caras de lejos, preguntando por la cuadrilla. Yo les digo que son altísimos. Con guaro me lo creen."
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.nury.idle.5:text"
+msgid "Con esa cara no me digás cuánto queda en la caja. Sentate. El agua es gratis y la lástima también."
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.nury.idle.6:text"
+msgid "¿Vos cantás? Todos dicen que no. A las once les tengo que quitar el micrófono."
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.nury.idle.7:text"
+msgid "La regla de la casa: de política, de fútbol y de la ex se habla afuera."
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.nury.idle.8:text"
+msgid "Si los tuyos toman de más yo te los mando caminando. Derecho no te prometo."
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.don_quincho:name"
+msgid "Don Quincho"
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.don_quincho:label"
+msgid "Pulpero de la Pulpería La Hacienda"
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.don_quincho.steps.cuenta:title"
+msgid "La cuenta del abuelo"
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.don_quincho.steps.cuenta.lines.0:text"
+msgid "¡Pero si es de la hacienda! Pase, pase, que tengo tortillas, natilla, jabón azul y un chisme que no es por contar, pero ya se lo cuento. Quincho, para servirle. Quincho mi papá, Quincho mi abuelo: ya somos como una marca."
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.don_quincho.steps.cuenta.lines.1:text"
+msgid "Vea que su abuelo dejó una cuenta abierta. Tres colones con veinticinco, de 1957. Mi papá la fue pasando de cuaderno en cuaderno y yo también. Con intereses serían... deje, que se me acabó el lápiz."
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.don_quincho.steps.cuenta.choices.pagar:choice"
+msgid "Pagarla, con todo y propina"
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.don_quincho.steps.cuenta.choices.pagar:after"
+msgid "Sopló el cuaderno, tachó la línea con regla y se le aguaron los ojos. «Más de sesenta años», dijo. «¿Y ahora yo con qué le abro conversación a la gente?». De la pura emoción, esa semana cobró menos."
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.don_quincho.steps.cuenta.choices.fiado:choice"
+msgid "Pedirle que la siga apuntando"
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.don_quincho.steps.cuenta.choices.fiado:after"
+msgid "«Así me gusta», dijo, aliviadísimo. «Una cuenta es como un parentesco: si se arregla del todo, la gente deja de venir»."
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.don_quincho.steps.pagina:title"
+msgid "La página pegada"
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.don_quincho.steps.pagina.lines.0:text"
+msgid "Fíjese que despegando una página, por la humedad, que de la humedad no le he contado, me hallo esto: el invierno del 57. Medio pueblo debiendo arroz, frijoles, candelas. Y todas las cuentas tachadas con la misma letra."
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.don_quincho.steps.pagina.lines.1:text"
+msgid "La de su abuelo. Pagó las de todos y no le dijo a nadie. Las de todos menos la de él. Yo creo que esa la dejó para que mi papá tuviera de qué reclamarle y no le preguntara por las otras."
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.don_quincho.steps.pagina.lines.2:text"
+msgid "Porque ese año no había plata, ¿me entiende? Ni aquí ni en la hacienda. No es por contar. Pero no había."
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.don_quincho.steps.pagina.choices.callar:choice"
+msgid "Pedirle que no lo cuente"
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.don_quincho.steps.pagina.choices.callar:after"
+msgid "«Una tumba», dijo, con la mano en el pecho. A las cuatro lo sabía el pueblo entero. A las cinco alguien dejó una tapa de dulce en la puerta de la hacienda, sin nombre, como quien paga algo viejo."
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.don_quincho.steps.pagina.choices.contar:choice"
+msgid "Darle permiso de contarlo"
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.don_quincho.steps.pagina.choices.contar:after"
+msgid "Se quedó mudo. Nunca nadie le había dado permiso. Tardó dos días en empezar y le salió tan mal que una clienta tuvo que ayudarle con el final."
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.don_quincho.steps.hielo:title"
+msgid "El hielo de un amigo"
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.don_quincho.steps.hielo.lines.0:text"
+msgid "Le voy a hacer una consulta de parte de un amigo. Este amigo mío le lleva el hielo a una cantina, no importa cuál. Hay una sola. Veintidós años llevándolo, de gratis. A la señora le dice que es promoción de la fábrica."
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.don_quincho.steps.hielo.lines.1:text"
+msgid "La fábrica cerró en el 2004. El hielo lo hace mi amigo en la refri de la casa, de noche, en moldecitos. No es por contar. ¿Usted qué le diría a ese amigo?"
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.don_quincho.steps.hielo.choices.decirle:choice"
+msgid "Que vaya y se lo diga"
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.don_quincho.steps.hielo.choices.decirle:after"
+msgid "Se puso blanco, después rojo, y después le cobró dos veces la misma natilla a una señora. «Mi amigo lo va a pensar», dijo."
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.don_quincho.steps.hielo.choices.seguir:choice"
+msgid "Que siga llevando hielo"
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.don_quincho.steps.hielo.choices.seguir:after"
+msgid "«Eso mismo pienso yo. Piensa él», dijo, y le rebajó lo que llevaba sin darse cuenta. «El hielo también habla, si la persona sabe oírlo»."
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.don_quincho.steps.domingo:title"
+msgid "La fábrica cerró en el 2004"
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.don_quincho.steps.domingo.lines.0:text"
+msgid "Mi amigo fue. Con camisa planchada. Se paró en la barra, se le olvidó el discurso y lo único que le salió fue: «La fábrica cerró en el 2004». Y ella le dijo: «Ya sé, Quincho. Yo fui al cierre»."
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.don_quincho.steps.domingo.lines.1:text"
+msgid "Ayer recogí la bolsa vacía y venía un papelito: «Dígale a la fábrica que el hielo en forma de corazón se derrite más rápido». Es que los moldecitos, ¿sabe?, eran los únicos que había en el bazar."
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.don_quincho.steps.domingo.lines.2:text"
+msgid "El domingo cierra temprano y vamos a salir. Bueno, vamos a pie hasta el parque. Yo llevo hielo. No me pregunte para qué."
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.don_quincho.steps.domingo.choices.flores:choice"
+msgid "Pagarle unas flores para que no lleve hielo"
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.don_quincho.steps.domingo.choices.flores:after"
+msgid "Llevó las flores. También llevó el hielo, para las flores. Dicen que no se marchitaron en toda la tarde y que Nury se rió hasta en la misa."
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.don_quincho.steps.domingo.choices.atender:choice"
+msgid "Cuidarle la pulpería el domingo"
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.don_quincho.steps.domingo.choices.atender:after"
+msgid "Se vendieron once confites, un jabón y un gallo que no estaba a la venta. Quincho volvió a las diez, silbando, y no contó nada. Nada. El pueblo está preocupado."
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.don_quincho.idle.0:text"
+msgid "De {fallen} quedó una cuentita. Ya la taché. No me diga nada, que esa no se cobra."
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.don_quincho.idle.1:text"
+msgid "No me pregunte por los precios, que me duele a mí primero. Y si le contaron lo que pasó, se lo contaron mal: siéntese."
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.don_quincho.idle.2:text"
+msgid "Dicen que ustedes cerraron un portón enorme allá abajo. Y yo aquí peleando treinta años con la bisagra de la bodega."
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.don_quincho.idle.3:text"
+msgid "De los domingos no cuento. Pregúnteme de cualquier otro día. ¿Por qué me mira así?"
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.don_quincho.idle.4:text"
+msgid "Ya vienen buses con gente que pregunta por la hacienda. Les vendo un mapa. Está malo, pero es a colores."
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.don_quincho.idle.5:text"
+msgid "Si anda corto de plata no se preocupe. En esta casa su apellido tiene crédito desde 1957."
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.don_quincho.idle.6:text"
+msgid "La candela está cara, la venda está carísima y el chisme de hoy es regalado."
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.don_quincho.idle.7:text"
+msgid "No es por contar, pero al herrero lo oyeron decir una frase completa."
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.don_quincho.idle.8:text"
+msgid "¿Lleva gallo pinto? Lleve gallo pinto. Nadie ha vuelto de un hueco de esos diciendo «me sobró comida»."
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.dona_zulay:name"
+msgid "Doña Zulay"
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.dona_zulay:label"
+msgid "Despachadora de la Terminal de Buses"
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.dona_zulay.steps.anden:title"
+msgid "El andén cuatro"
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.dona_zulay.steps.anden.lines.0:text"
+msgid "Estimados usuarios, muy buenas tardes. Perdone, es la costumbre: tantos años con este micrófono y ya no sé hablar bajito. Zulay, para servirle."
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.dona_zulay.steps.anden.lines.1:text"
+msgid "Andén uno, San José. Andén dos, Grecia. Andén tres, lo que vaya llegando. En el cuatro no me ponga las maletas, por favor, que está ocupado."
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.dona_zulay.steps.anden.lines.2:text"
+msgid "Ya sé que no hay nada. Está ocupado."
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.dona_zulay.steps.anden.choices.maletas:choice"
+msgid "Correr las maletas sin discutir"
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.dona_zulay.steps.anden.choices.maletas:after"
+msgid "«A la persona que acaba de correr sus maletas: la terminal se lo agradece», dijo por el micrófono, para todo el pueblo. Hubo quien aplaudió."
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.dona_zulay.steps.anden.choices.cual:choice"
+msgid "Preguntar cuál bus espera"
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.dona_zulay.steps.anden.choices.cual:after"
+msgid "«El de Cartago. El que salió a las tres y quince», contestó. «Viene con un poquito de atraso». Miró el reloj. El calendario de al lado es de 1987."
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.dona_zulay.steps.tres_quince:title"
+msgid "El de las tres y quince"
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.dona_zulay.steps.tres_quince.lines.0:text"
+msgid "Era mi primer día. Catorce de agosto. Me puse tan nerviosa que anuncié la salida diez minutos tarde. Don Nautilio, el chofer, para reponerlos cortó camino por Cartago Viejo. Por ahí ya no pasaba nadie."
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.dona_zulay.steps.tres_quince.lines.1:text"
+msgid "Once pasajeros y un gallo. No llegaron. En la empresa los apuntaron como «retrasados», y así siguen en el sistema."
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.dona_zulay.steps.tres_quince.lines.2:text"
+msgid "Una muchacha se arrepintió a última hora y se bajó. Todos los catorces de agosto me trae un queque para darme las gracias. Yo no me lo puedo comer."
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.dona_zulay.steps.tres_quince.choices.culpa:choice"
+msgid "Decirle que no fue culpa suya"
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.dona_zulay.steps.tres_quince.choices.culpa:after"
+msgid "«Eso dice ella», contestó, y acomodó el micrófono, que no estaba torcido. «Es de zanahoria. Dicen que es buenísimo. Eso es lo peor»."
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.dona_zulay.steps.tres_quince.choices.lista:choice"
+msgid "Pedirle la lista de pasajeros"
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.dona_zulay.steps.tres_quince.choices.lista:after"
+msgid "Se la sabe de memoria, pero le dejó copiarla: once nombres y «gallo, medio pasaje». Le dio también una vela. «Por si andan por allá y alguien contesta», dijo."
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.dona_zulay.steps.llegada:title"
+msgid "Con un poquito de atraso"
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.dona_zulay.steps.llegada.lines.0:text"
+msgid "Estimados usuarios: el servicio de Cartago, salida de las tres y quince, está entrando por el andén cuatro. Lo dije. Anoche. Por el micrófono."
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.dona_zulay.steps.llegada.lines.1:text"
+msgid "Entró con las luces puestas y lleno de tierra. Vivos no venían, eso se nota. Pero venían bien. Una señora me preguntó si todavía alcanzaba el de Grecia."
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.dona_zulay.steps.llegada.lines.2:text"
+msgid "Los llamé uno por uno con la lista, la misma que usted copió. Todos dijeron «presente». El gallo también."
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.dona_zulay.steps.llegada.lines.3:text"
+msgid "Don Nautilio se quitó la gorra. «Perdone el atraso, muchacha», me dijo. Usted tenía razón: él tampoco me echaba la culpa."
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.dona_zulay.steps.llegada.choices.caja:choice"
+msgid "Ayudarle a cuadrar la caja del bus"
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.dona_zulay.steps.llegada.choices.caja:after"
+msgid "Don Nautilio la entregó completa, en billetes que ya no circulan. Un coleccionista los pagó bien, y Zulay insistió en que la mitad era de la hacienda. «Por el aviso», dijo."
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.dona_zulay.steps.llegada.choices.despedir:choice"
+msgid "Quedarse con ella hasta que salga el bus"
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.dona_zulay.steps.llegada.choices.despedir:after"
+msgid "Salió a las tres y quince en punto. Lo anunció ni un segundo tarde. Después apagó el micrófono y dijo, bajito, que sí sabía: «Buen viaje»."
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.dona_zulay.steps.queque:title"
+msgid "Andén cuatro, libre"
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.dona_zulay.steps.queque.lines.0:text"
+msgid "Vino la muchacha del queque. Ya es abuela. La senté en el andén cuatro y le conté. Se quedó callada un rato y me dijo: «Entonces ya me puedo volver a montar en un bus»."
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.dona_zulay.steps.queque.lines.1:text"
+msgid "Desde el 87 andaba a pie. A Alajuela, a pie. Tiene unas pantorrillas que da gusto."
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.dona_zulay.steps.queque.lines.2:text"
+msgid "Me comí dos tajadas. Después, para qué le miento, fueron cuatro."
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.dona_zulay.steps.queque.choices.tajada:choice"
+msgid "Aceptar la quinta tajada"
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.dona_zulay.steps.queque.choices.tajada:after"
+msgid "Es el mejor queque de zanahoria del cantón y llevaba más de treinta años sin que nadie se lo dijera a la señora. Se lo dijeron por el micrófono."
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.dona_zulay.steps.queque.choices.banca:choice"
+msgid "Pagar una banca para el andén cuatro"
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.dona_zulay.steps.queque.choices.banca:after"
+msgid "Lleva una placa: «Para los que llegan tarde». Al anclarla apareció, debajo del andén, una encomienda sin reclamar a nombre de su abuelo. Zulay la hizo firmar tres papeles antes de soltarla."
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.dona_zulay.idle.0:text"
+msgid "Un minuto de silencio por {fallen}. Ya lo di por el micrófono. Sí, sé que es raro un silencio por micrófono, pero se oyó."
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.dona_zulay.idle.1:text"
+msgid "Estimados usuarios, se les ruega paciencia. A mí también se me ruega. Hoy llevo ruegos desde las cuatro."
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.dona_zulay.idle.2:text"
+msgid "Atención: el servicio de la hacienda hacia abajo queda suspendido hasta nuevo aviso. Qué gusto me dio decir eso."
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.dona_zulay.idle.3:text"
+msgid "El andén cuatro es ahora el de Guápiles. Ese también es un milagro cuando llega, pero uno más corriente."
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.dona_zulay.idle.4:text"
+msgid "Los que se bajan preguntan cuántos han vuelto. Yo les digo la verdad: que el bus de regreso siempre lleva campo."
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.dona_zulay.idle.5:text"
+msgid "Se está corriendo la voz, ¿sabe? Antes se bajaban aquí por error. Ahora algunos preguntan por ustedes."
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.dona_zulay.idle.6:text"
+msgid "Tenga a mano su cédula, su tiquete y su paciencia."
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.dona_zulay.idle.7:text"
+msgid "El de las cinco salió a las cinco. Se lo cuento porque nadie me lo cree."
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.dona_zulay.idle.8:text"
+msgid "Se le recuerda al señor del saco que las gallinas viajan, pero pagan."
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.don_arcadio:name"
+msgid "Don Arcadio"
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.don_arcadio:label"
+msgid "Herrero del Taller de Herrería y Carretas"
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.don_arcadio.steps.yunque:title"
+msgid "Un hombre de pocas palabras"
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.don_arcadio.steps.yunque.lines.0:text"
+msgid "Arcadio. Herrero."
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.don_arcadio.steps.yunque.lines.1:text"
+msgid "Ese machete corta de un solo lado. Se lo dejo bien."
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.don_arcadio.steps.yunque.lines.2:text"
+msgid "Ahí no se siente. Está caliente."
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.don_arcadio.steps.yunque.lines.3:text"
+msgid "Su abuelo tampoco miraba dónde se sentaba."
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.don_arcadio.steps.yunque.choices.callar:choice"
+msgid "Quedarse viéndolo trabajar, sin decir nada"
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.don_arcadio.steps.yunque.choices.callar:after"
+msgid "Pasó una hora. Él martilló, usted miró. Al final le dio la mano, que en don Arcadio es un discurso, y borró un número de la pizarra para poner otro más chiquito."
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.don_arcadio.steps.yunque.choices.abuelo:choice"
+msgid "Preguntarle por el abuelo"
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.don_arcadio.steps.yunque.choices.abuelo:after"
+msgid "«Buen cliente», dijo. «Mal encargo». Y siguió martillando más duro, para no oír la próxima pregunta. Después, con algo de pena, le regaló un mecate."
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.don_arcadio.steps.fuelle:title"
+msgid "Tres noches"
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.don_arcadio.steps.fuelle.lines.0:text"
+msgid "Le debo una respuesta. Mi señora dice que se la dé."
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.don_arcadio.steps.fuelle.lines.1:text"
+msgid "Usted no preguntó. Mi señora dice que por eso le cuente."
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.don_arcadio.steps.fuelle.lines.2:text"
+msgid "Yo tenía doce años. Halaba el fuelle. No aquí. Arriba, en el cráter. El maestro de allá pagaba bien y no preguntaba la edad."
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.don_arcadio.steps.fuelle.lines.3:text"
+msgid "Llegó su abuelo con un encargo. Fueron tres noches. No vi qué era. Vi la cara de él cuando se lo dieron."
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.don_arcadio.steps.fuelle.choices.nino:choice"
+msgid "Decirle que era un niño"
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.don_arcadio.steps.fuelle.choices.nino:after"
+msgid "Se quedó viendo la fragua un buen rato. «Eso dice mi señora», contestó. «Pero ella no lo vio irse»."
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.don_arcadio.steps.fuelle.choices.encargo:choice"
+msgid "Preguntarle qué se imagina que era"
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.don_arcadio.steps.fuelle.choices.encargo:after"
+msgid "«Una llave», dijo. «Por el largo del golpe. Pero nunca oí la lima, y sin lima no hay dientes». Lo pensó. «Una llave sin dientes no es una llave. Es una disculpa»."
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.don_arcadio.steps.manos:title"
+msgid "Las manos"
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.don_arcadio.steps.manos.lines.0:text"
+msgid "Me tiemblan. Vea."
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.don_arcadio.steps.manos.lines.1:text"
+msgid "De viejo no es. Es cuando pega el martillo de allá arriba. De noche se oye. Yo todavía le llevo el compás, dormido. Mi señora duerme en la otra orilla de la cama desde 1988."
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.don_arcadio.steps.manos.lines.2:text"
+msgid "Si un día usted sube y lo para, no sé qué voy a hacer con el silencio."
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.don_arcadio.steps.manos.choices.aprendiz:choice"
+msgid "Decirle que le enseñe a alguien"
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.don_arcadio.steps.manos.choices.aprendiz:after"
+msgid "«Hay una muchacha que mira por la ventana», dijo al rato. «Todos los días. Cree que no la veo». Volvió a la fragua. «El fuelle, no. Que empiece por el martillo»."
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.don_arcadio.steps.manos.choices.cafe:choice"
+msgid "Traerle un café y quedarse"
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.don_arcadio.steps.manos.choices.cafe:after"
+msgid "Se lo tomó de pie, hirviendo, en dos tragos. Después corrió unas tenazas del banco para hacerle campo a usted. Por la cara que puso, su señora no se lo iba a creer."
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.don_arcadio.steps.silencio:title"
+msgid "El martillo se calló"
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.don_arcadio.steps.silencio.lines.0:text"
+msgid "Se calló. Toda la noche esperé el golpe que seguía."
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.don_arcadio.steps.silencio.lines.1:text"
+msgid "La muchacha llegó a las seis y me vio sentado. No preguntó. Me puso un martillo en la mano y agarró el otro. Ahora el compás lo llevamos nosotros. Ella se adelanta. No se lo digo."
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.don_arcadio.steps.silencio.lines.2:text"
+msgid "Entonces el golpe lo di yo. Y otro. Amanecí haciendo una herradura. No es para ningún caballo."
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.don_arcadio.steps.silencio.lines.3:text"
+msgid "Tenga. Esto es del hierro de allá arriba. Lo guardé sesenta años en una lata de galletas. Ya no quema."
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.don_arcadio.steps.silencio.choices.clavos:choice"
+msgid "Pedirle que lo haga clavos"
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.don_arcadio.steps.silencio.choices.clavos:after"
+msgid "Salieron cuatrocientos. «Un clavo no le hace mal a nadie», dijo. Los regaló casi todos, y esa semana cobró menos por lo demás."
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.don_arcadio.steps.silencio.choices.rio:choice"
+msgid "Tirarlo juntos al río"
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.don_arcadio.steps.silencio.choices.rio:after"
+msgid "No sonó casi nada. Don Arcadio esperó a que se fueran las ondas y se puso el sombrero. «La lata sí me la llevo», dijo. «Es de mi señora»."
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.don_arcadio.steps.discurso:title"
+msgid "Un discurso"
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.don_arcadio.steps.discurso.lines.0:text"
+msgid "Esto lo practiqué con mi señora. No se ría."
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.don_arcadio.steps.discurso.lines.1:text"
+msgid "Su abuelo volvió, años después. Solo. Me pidió perdón por haberme visto en aquel fuelle y no haber dicho nada. Le dije que no importaba. Sí importaba. Pero lo pidió, y yo he visto a muy poca gente hacer eso sin que la obliguen."
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.don_arcadio.steps.discurso.lines.2:text"
+msgid "Ya. Eso era. Son más palabras de las que gasto en un año. No me hable hasta marzo."
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.don_arcadio.steps.discurso.choices.mano:choice"
+msgid "Darle la mano"
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.don_arcadio.steps.discurso.choices.mano:after"
+msgid "Apretó fuerte y le dejó algo en la palma: la moneda que el abuelo quiso darle aquel día. «Nunca hallé en qué gastarla», dijo. Y sí, ya eso contaba para el año entrante."
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.don_arcadio.idle.0:text"
+msgid "El filo de {fallen} aguantó. Lo revisé. No fue el filo."
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.don_arcadio.idle.1:text"
+msgid "Hay trabajo. Mucho. Eso es bueno. Ya."
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.don_arcadio.idle.2:text"
+msgid "Las bisagras del Portón eran de allá arriba. Buen trabajo. Mala puerta. Bien cerrada está."
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.don_arcadio.idle.3:text"
+msgid "La muchacha ya firma lo que hace. La firma es más grande que la mía. Está bien."
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.don_arcadio.idle.4:text"
+msgid "Mi señora duerme otra vez de este lado. Eso."
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.don_arcadio.idle.5:text"
+msgid "Traen mucho machete sin dueño. Yo los afilo igual."
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.don_arcadio.idle.6:text"
+msgid "Hierro frío no miente. La gente, vaya a ver."
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.don_arcadio.idle.7:text"
+msgid "No toque eso. Ni eso. Eso tampoco."
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.don_arcadio.idle.8:text"
+msgid "Mm."
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.dona_auristela:name"
+msgid "Doña Auristela"
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.dona_auristela:label"
+msgid "Presidenta de la Asociación de Desarrollo, en la Casa Comunal"
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.dona_auristela.steps.quorum:title"
+msgid "Falta de quórum"
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.dona_auristela.steps.quorum.lines.0:text"
+msgid "Buenas tardes. Se abre la sesión. Auristela, presidenta de la Asociación de Desarrollo. Primer punto: comprobación del quórum."
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.dona_auristela.steps.quorum.lines.1:text"
+msgid "Somos siete en la junta. Presentes, tres. Fallecidos, dos: don Nemo y doña Pura, que llegan igual, siempre puntuales. Los estatutos no dicen si su voto vale. Llevamos desde marzo discutiéndolo. Ellos se abstienen."
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.dona_auristela.steps.quorum.choices.valen:choice"
+msgid "Mocionar para que su voto valga"
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.dona_auristela.steps.quorum.choices.valen:after"
+msgid "Se aprobó por unanimidad, con dos aplausos muy fríos desde el fondo. Era lo primero que esa junta aprobaba en nueve años. Doña Auristela salió un momento al corredor y pidió que eso no constara en actas."
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.dona_auristela.steps.quorum.choices.cafe:choice"
+msgid "Mocionar un receso con café"
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.dona_auristela.steps.quorum.choices.cafe:after"
+msgid "Aprobado por aclamación: ninguna junta de este país ha votado jamás contra el café. Las dos tazas del fondo amanecieron vacías y lavadas."
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.dona_auristela.steps.puente:title"
+msgid "El acta 115"
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.dona_auristela.steps.puente.lines.0:text"
+msgid "Segundo punto: el puente. El acta 114 dice que en 1962 se juntó la plata para hacerlo de cemento. La cuidaba el tesorero. El tesorero era su abuelo."
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.dona_auristela.steps.puente.lines.1:text"
+msgid "El acta 115 dice, y leo: «No hay plata ni hay puente. El tesorero pide la palabra y no la usa»."
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.dona_auristela.steps.puente.lines.2:text"
+msgid "No se lo digo por cobrar. Se lo digo porque esa acta sigue abierta, y a mí las actas abiertas no me dejan dormir."
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.dona_auristela.steps.puente.choices.asumir:choice"
+msgid "Poner algo para el puente"
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.dona_auristela.steps.puente.choices.asumir:after"
+msgid "Usted firmó y ella selló. Al fondo alguien corrió una silla. «Consta», dictó, «que la hacienda volvió a pedir la palabra, y que esta vez la usó»."
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.dona_auristela.steps.puente.choices.plazo:choice"
+msgid "Pedir tiempo para averiguar"
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.dona_auristela.steps.puente.choices.plazo:after"
+msgid "Se concedieron treinta días prorrogables, que es como se mide el tiempo en una junta. Doña Auristela apuntó: «La hacienda no lo negó». Lo subrayó."
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.dona_auristela.steps.recibos:title"
+msgid "Fe de erratas"
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.dona_auristela.steps.recibos.lines.0:text"
+msgid "Apareció la plata. Los recibos, digo. Estaban en el acta 116, que nadie abrió porque esa noche había partido."
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.dona_auristela.steps.recibos.lines.1:text"
+msgid "Nueve entierros sin cuerpo, un médico para los quemados del cañal y una pensión que le pagó veinte años a una señora. La mamá de Nury, la de la cantina."
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.dona_auristela.steps.recibos.lines.2:text"
+msgid "Su abuelo se gastó el puente en la gente de la quema y se dejó decir ladrón, el muy terco, con tal de no explicar por qué se sentía en deuda. Solicito un receso. Se me metió algo en el ojo. Que conste que fue polvo."
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.dona_auristela.steps.recibos.choices.leer:choice"
+msgid "Que se lea en voz alta en la próxima sesión"
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.dona_auristela.steps.recibos.choices.leer:after"
+msgid "Se leyó completa. Nury la oyó desde la puerta, con el limpión en la mano. «Mamá siempre creyó que se la había pegado», dijo, «y compró lotería hasta el último día»."
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.dona_auristela.steps.recibos.choices.archivar:choice"
+msgid "Que quede en el acta y nada más"
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.dona_auristela.steps.recibos.choices.archivar:after"
+msgid "Se cerró el acta con llave y se dejó la llave puesta, que en esta junta equivale a publicarla. Entre los recibos venía un pañuelo del abuelo. Se lo entregaron a usted contra firma."
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.dona_auristela.steps.inauguracion:title"
+msgid "Se levanta la sesión"
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.dona_auristela.steps.inauguracion.lines.0:text"
+msgid "Punto único: el puente. Con lo que usted puso se compró el cemento, y lo demás se juntó solo."
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.dona_auristela.steps.inauguracion.lines.1:text"
+msgid "Punto único: el puente. Resulta que cuando no hay ladrón se acaban las excusas, y sin excusas la plata aparece."
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.dona_auristela.steps.inauguracion.lines.2:text"
+msgid "Lo hicimos en tres domingos. Doscientas personas, una cimarrona y un ingeniero que vino a explicarnos por qué no se podía."
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.dona_auristela.steps.inauguracion.lines.3:text"
+msgid "Don Nemo y doña Pura lo cruzaron de primeros. Hoy no llegaron a la sesión. Es la primera vez que faltan. Consta en actas que se les guarda el campo."
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.dona_auristela.steps.inauguracion.choices.cinta:choice"
+msgid "Cortar la cinta"
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.dona_auristela.steps.inauguracion.choices.cinta:after"
+msgid "La tijera no cortaba. La cinta la terminó de arrancar un güila en bicicleta. Doña Auristela dictó: «Inaugurado», y por esa vez no pidió que alguien la secundara."
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.dona_auristela.steps.inauguracion.choices.cuentas:choice"
+msgid "Pedir que se lean las cuentas"
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.dona_auristela.steps.inauguracion.choices.cuentas:after"
+msgid "Sobró plata. Hubo que leerlo dos veces, porque en la historia de las juntas eso no tenía precedente ni casilla. Se acordó devolverle una parte a la hacienda. Consta."
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.dona_auristela.idle.0:text"
+msgid "Se guarda un minuto de silencio por {fallen}. Aprobado sin discusión. Ojalá todo se aprobara así, y ojalá esto nunca."
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.dona_auristela.idle.1:text"
+msgid "Consta en actas que esta semana algo salió bien. Se solicita no tocarlo."
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.dona_auristela.idle.2:text"
+msgid "Punto de asuntos varios: el Portón. Se da por cerrado. ¿Alguien se opone? Nadie se opone."
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.dona_auristela.idle.3:text"
+msgid "Todo el que cruza el puente dice que lo hizo. Es la primera obra pública con doscientos dueños."
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.dona_auristela.idle.4:text"
+msgid "Ayer hubo dos sillas corridas al fondo. Vacías. Bueno, usted me entiende. Vinieron a ver cómo íbamos."
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.dona_auristela.idle.5:text"
+msgid "He empezado a dejar dos sillas más. Nadie las pidió. Las dejo."
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.dona_auristela.idle.6:text"
+msgid "Se le concede la palabra. Tres minutos. Ya va uno."
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.dona_auristela.idle.7:text"
+msgid "La Casa Comunal abre a las ocho, cierra a las cinco y discute a cualquier hora."
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.dona_auristela.idle.8:text"
+msgid "Aquí se enseña de todo menos a hacer fila. Eso se intentó. Consta el fracaso."
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.dra_sibaja:name"
+msgid "Dra. Sibaja"
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.dra_sibaja:label"
+msgid "Médica del EBAIS y de la Clínica de Espantos"
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.dra_sibaja.steps.codigos:title"
+msgid "Perro, negro, grande"
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.dra_sibaja.steps.codigos.lines.0:text"
+msgid "Doctora Sibaja, mucho gusto. Vine por un año de servicio social. De eso hace seis. ¿Alergias? ¿Medicamentos? ¿Ha tenido contacto con aparecidos en los últimos quince días?"
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.dra_sibaja.steps.codigos.lines.1:text"
+msgid "Todo lo que entra por esa puerta lleva un código. Mordedura de perro tiene código. Mordedura de Cadejo, no. Entonces pongo «perro, negro, grande», y en observaciones, «no insistir»."
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.dra_sibaja.steps.codigos.lines.2:text"
+msgid "La otra vez mandé una referencia a psiquiatría. Al paciente se la rechazaron. A mí me dieron cita."
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.dra_sibaja.steps.codigos.choices.inventar:choice"
+msgid "Ayudarle a inventar los códigos que faltan"
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.dra_sibaja.steps.codigos.choices.inventar:after"
+msgid "Se quedaron hasta las diez y salieron cuarenta y dos. El favorito de la doctora: «Contacto con aparición que pide aventón, primera vez». Hay otro para la segunda."
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.dra_sibaja.steps.codigos.choices.insumos:choice"
+msgid "Donarle unos insumos"
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.dra_sibaja.steps.codigos.choices.insumos:after"
+msgid "Contó las gasas dos veces, como si se fueran a arrepentir. «Se acusa recibo», dijo, y esa semana a los de la cuadrilla les hizo precio de gente con seguro."
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.dra_sibaja.steps.jueves:title"
+msgid "El señor de los jueves"
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.dra_sibaja.steps.jueves.lines.0:text"
+msgid "Hay un señor que viene todos los jueves, a las cuatro. Se sienta, se quita el sombrero, le tomo la presión y no tiene. Según el expediente falleció antes de que existiera este EBAIS."
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.dra_sibaja.steps.jueves.lines.1:text"
+msgid "Yo se la tomo igual. Le digo que está muy bien y me da las gracias. Es el único paciente que me da las gracias."
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.dra_sibaja.steps.jueves.lines.2:text"
+msgid "Las actas de su cuadrilla también las firmo yo. La de {fallen} la hice con letra bonita. Nadie la va a leer, pero me pareció lo correcto."
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.dra_sibaja.steps.jueves.choices.gracias:choice"
+msgid "Darle las gracias"
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.dra_sibaja.steps.jueves.choices.gracias:after"
+msgid "Se puso a buscar algo en una gaveta que estaba vacía. «De nada», le dijo a la gaveta."
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.dra_sibaja.steps.jueves.choices.acompanar:choice"
+msgid "Llegar el jueves a las cuatro"
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.dra_sibaja.steps.jueves.choices.acompanar:after"
+msgid "El señor llegó puntual y preguntó si había que sacar cita. Le dieron una para el otro jueves. A usted, la doctora le dio un té de tilo. «Por si le cuesta dormir después de esto. A mí ya no me cuesta. Bueno, un poco»."
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.dra_sibaja.steps.traslado:title"
+msgid "El traslado"
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.dra_sibaja.steps.traslado.lines.0:text"
+msgid "Me salió el traslado. Seis años pidiéndolo. Hospital grande, en San José, con aire acondicionado y una máquina que hace el café sola. Tengo hasta el viernes para firmar."
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.dra_sibaja.steps.traslado.lines.1:text"
+msgid "Pensé que iba a brincar. Me quedé viendo el papel como veinte minutos. Dígame usted qué haría. Y no me conteste por la hacienda: contésteme como paciente."
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.dra_sibaja.steps.traslado.choices.irse:choice"
+msgid "Decirle que se lo ganó, que se vaya"
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.dra_sibaja.steps.traslado.choices.irse:after"
+msgid "Le dio un abrazo rápido, de médica, de esos que de paso revisan la espalda. Dejó las llaves, una lista de quién miente sobre la sal y una venda, «por mientras»."
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.dra_sibaja.steps.traslado.choices.quedarse:choice"
+msgid "Decirle que aquí hace falta"
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.dra_sibaja.steps.traslado.choices.quedarse:after"
+msgid "«Eso no se vale», dijo. «En seis años nadie me lo había dicho». Dobló el papel en cuatro y calzó con él la camilla, que cojeaba."
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.dra_sibaja.steps.seis_dias:title"
+msgid "Seis días"
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.dra_sibaja.steps.seis_dias.lines.0:text"
+msgid "Duré seis días. Tres horas de presa para llegar y tres para volver. Al sexto entró un señor con un Cadejo prendido del ruedo y el sistema pidió un código. Yo lo tenía. En todo ese hospital, solo yo. Y ya ve, aquí estoy, desempacando."
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.dra_sibaja.steps.seis_dias.lines.1:text"
+msgid "Le dieron el campo a un compañero. Me llamó al sexto día: tres horas de presa y la máquina del café mala. Y le había entrado un señor con un Cadejo prendido del ruedo. Le dicté el código por teléfono. Se quedó callado y me preguntó si aquí había plaza."
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.dra_sibaja.steps.seis_dias.lines.2:text"
+msgid "El señor de los jueves trajo mangos. No sé de qué año serán, pero están buenísimos."
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.dra_sibaja.steps.seis_dias.choices.mango:choice"
+msgid "Comerse un mango con sal"
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.dra_sibaja.steps.seis_dias.choices.mango:after"
+msgid "Comieron de pie, inclinados sobre la pila, como se debe. La doctora buscó el código para eso y no lo halló. Lo inventó: «Tarde buena, sin complicaciones»."
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.dra_sibaja.steps.seis_dias.choices.rotulo:choice"
+msgid "Pagarle un rótulo nuevo"
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.dra_sibaja.steps.seis_dias.choices.rotulo:after"
+msgid "«Se atiende lo que venga». Lo clavó ella misma y le quedó chueco. El jueves, a las cuatro, amaneció derecho. Nadie lo tocó."
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.dra_sibaja.idle.0:text"
+msgid "Hora de la muerte de {fallen}: la dije en voz alta, como me enseñaron. Para que no pase sin que alguien se dé cuenta."
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.dra_sibaja.idle.1:text"
+msgid "Tengo insumos. Tengo guantes de las dos manos. No me hable, que me despierto."
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.dra_sibaja.idle.2:text"
+msgid "Bajaron las consultas por espanto. Subieron las de gastritis. Se llama volver a la normalidad."
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.dra_sibaja.idle.3:text"
+msgid "Mi compañero llega el lunes, por un año de servicio. Le guardé una silla y no le dije nada más."
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.dra_sibaja.idle.4:text"
+msgid "Me preguntan si me arrepiento de haber vuelto. En horas de consulta, no."
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.dra_sibaja.idle.5:text"
+msgid "Me tienen gastado el formulario. Vengan antes. Vengan aunque sea por un dolor de muela."
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.dra_sibaja.idle.6:text"
+msgid "Respire hondo. No, en serio, respire. Mucha gente llega aquí sin haberlo hecho."
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.dra_sibaja.idle.7:text"
+msgid "Tome agua. Casi todo empieza por no tomar agua. Lo otro son los espantos."
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.dra_sibaja.idle.8:text"
+msgid "Próxima cita disponible: marzo. De cuál año, no me presione."
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.danilo:name"
+msgid "Danilo"
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.danilo:label"
+msgid "Guardabosques del puesto Arenal"
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.danilo.steps.censo:title"
+msgid "Catorce pizotes"
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.danilo.steps.censo.lines.0:text"
+msgid "Danilo. Pasá, pero no movás la libreta, que voy contando. Dos dantas, un tepezcuintle, catorce pizotes y un perro negro, grande, con cadena. Salud: regular. Ánimo: malo."
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.danilo.steps.censo.lines.1:text"
+msgid "En la capital me devolvieron el informe. Que ese perro no es fauna silvestre y que le busque dueño. Buscáselo vos, a ver."
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.danilo.steps.censo.choices.contar:choice"
+msgid "Quedarse a contar con él"
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.danilo.steps.censo.choices.contar:after"
+msgid "Contaron hasta que se hizo oscuro. Veintidós especies y una que Danilo no quiso apuntar. «Esa nos estaba contando a nosotros»."
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.danilo.steps.censo.choices.firmar:choice"
+msgid "Firmar como responsable del perro"
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.danilo.steps.censo.choices.firmar:after"
+msgid "Quedó inscrito a nombre de la hacienda, con las vacunas pendientes. Danilo le dio una caja de fósforos para la vuelta. «Si lo ves, recordale lo de la rabia»."
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.danilo.steps.radio:title"
+msgid "Cinco y cuarenta"
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.danilo.steps.radio.lines.0:text"
+msgid "Todas las mañanas, a las cinco y cuarenta, me llaman por el radio. «Puesto Arenal, aquí Víquez, sendero dos, sin novedad». Yo le contesto: «Recibido»."
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.danilo.steps.radio.lines.1:text"
+msgid "Víquez era mi compañero. Se metió a la niebla a buscar a unos turistas, hace nueve años. Los turistas salieron solos. Estaban en el hotel."
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.danilo.steps.radio.lines.2:text"
+msgid "La doctora Sibaja dijo que era falta de sueño. Entonces le puse el radio. Ahora somos dos los que no dormimos."
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.danilo.steps.radio.choices.contestar:choice"
+msgid "Contestar usted, una mañana"
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.danilo.steps.radio.choices.contestar:after"
+msgid "«Recibido, Víquez», dijo usted. Hubo un silencio largo, con pájaros. «¿Hay gente nueva?», preguntó la voz. «Qué dicha. Danilo solo es malísimo para el café»."
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.danilo.steps.radio.choices.donde:choice"
+msgid "Preguntarle a Víquez dónde está"
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.danilo.steps.radio.choices.donde:after"
+msgid "«No se ve nada», contestó la voz, muy tranquila. «Sigo caminando». Danilo apagó el radio, lo volvió a prender y le dio a usted una batería de repuesto, por si algún día se oye mejor desde allá."
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.danilo.steps.despejado:title"
+msgid "Despejado"
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.danilo.steps.despejado.lines.0:text"
+msgid "Despejó. El sendero dos se ve completo, hasta el mirador. Nueve años sin verlo. Había una danta echada en medio, como si fuera la que cobra la entrada."
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.danilo.steps.despejado.lines.1:text"
+msgid "Hoy a las cinco y cuarenta llamó. «Puesto Arenal, aquí Víquez. Ya veo la caseta». Salí en medias. No había nadie. Pero el portoncito estaba abierto, y adentro olía a café recién hecho. Bueno. Café de verdad."
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.danilo.steps.despejado.choices.relevo:choice"
+msgid "Decirle que le dé el relevo por radio"
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.danilo.steps.despejado.choices.relevo:after"
+msgid "«Víquez, aquí Arenal. Turno cumplido. Vaya a dormir. Cambio y fuera». Del otro lado apretaron el botón dos veces, que es como se dice gracias cuando no sale la voz."
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.danilo.steps.despejado.choices.sendero:choice"
+msgid "Pagar un rótulo: Sendero Víquez"
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.danilo.steps.despejado.choices.sendero:after"
+msgid "Un kilómetro ochocientos, dificultad media. Al abrir el hueco para el poste salió una cajita con las iniciales de su abuelo. «Él siempre escogía bien dónde cavar», dijo Danilo."
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.danilo.steps.informe:title"
+msgid "El informe anual"
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.danilo.steps.informe.lines.0:text"
+msgid "Terminé el informe. Volvieron los yigüirros, hay dos quetzales y un señor con una mula que vende queso. No sé en cuál casilla va él."
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.danilo.steps.informe.lines.1:text"
+msgid "Del perro negro puse: «Se observa menos. Cuando se observa, mueve la cola»."
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.danilo.steps.informe.lines.2:text"
+msgid "A las cinco y cuarenta ahora canta un pájaro. Siempre el mismo. Yo le contesto «recibido». Uno no sabe."
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.danilo.steps.informe.choices.testigo:choice"
+msgid "Firmar el informe como testigo"
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.danilo.steps.informe.choices.testigo:after"
+msgid "La capital contestó en dos días, que es un récord: «Aprobado. Favor ampliar lo del perro». Danilo enmarcó la carta y le regaló un café. De los de Víquez. Se nota la diferencia."
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.danilo.steps.informe.choices.quetzal:choice"
+msgid "Pedirle que le enseñe los quetzales"
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.danilo.steps.informe.choices.quetzal:after"
+msgid "Salieron a las cuatro, sin hablar. A las seis y doce, uno. Duró lo que dura. Danilo cerró la libreta sin apuntarlo. «Ese no es para la capital», dijo."
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.danilo.idle.0:text"
+msgid "Puse a {fallen} en la libreta. No como fauna. En la página de atrás, donde está Víquez."
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.danilo.idle.1:text"
+msgid "Hoy hay gente en los senderos. Todos en chancletas. Rezá vos, que yo voy por el botiquín."
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.danilo.idle.2:text"
+msgid "Los animales volvieron a pasar por el bajo de la hacienda. Ellos saben antes que uno. Felicidades, supongo."
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.danilo.idle.3:text"
+msgid "El pájaro de las cinco y cuarenta trajo pareja. Ahora me reportan en estéreo."
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.danilo.idle.4:text"
+msgid "Se ve hasta el lago. Me asomo cada rato, por si lo quitan."
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.danilo.idle.5:text"
+msgid "Si te metés al monte y no ves nada, pará. Lo que se perdió caminando no se halla caminando más rápido."
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.danilo.idle.6:text"
+msgid "Van quince pizotes. Uno es nuevo o uno es muy rápido."
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.danilo.idle.7:text"
+msgid "Si ves una huella más grande que tu zapato, no te probés el zapato."
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.danilo.idle.8:text"
+msgid "Shh. Escuchá. ...Nada. Eso es bueno. Hoy no hay nada."
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.dona_zobeida:name"
+msgid "Doña Zobeida"
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.dona_zobeida:label"
+msgid "Vendedora de la Feria Nocturna"
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.dona_zobeida.steps.cajita:title"
+msgid "Lo que no se vende"
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.dona_zobeida.steps.cajita.lines.0:text"
+msgid "Mire sin miedo, que por mirar cobro aparte. Zobeida. Este anillo perdió a su dueña en un río. Este reloj se cansó de un señor puntual. Yo no vendo cosas: les busco con quién."
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.dona_zobeida.steps.cajita.lines.1:text"
+msgid "Esa cajita no. La cerradura es de Arcadio, que no pregunta. Y sí, el apellido de la tapa es el suyo. ¿Nadie se la había venido a reclamar?"
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.dona_zobeida.steps.cajita.choices.oir:choice"
+msgid "Preguntar qué hay adentro"
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.dona_zobeida.steps.cajita.choices.oir:after"
+msgid "«Algo que empeñó su abuelo. No pesa». Se la acercó al oído. No se oía nada, pero era un nada muy particular, como cuando alguien agarra aire para empezar una canción."
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.dona_zobeida.steps.cajita.choices.ruda:choice"
+msgid "Comprarle otra cosa y no preguntar"
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.dona_zobeida.steps.cajita.choices.ruda:after"
+msgid "Le envolvió un ramo de ruda en papel periódico de un país que ya no existe. «Usted sabe comprar», dijo. «Su abuelo también sabía. Lo que no sabía era vender»."
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.dona_zobeida.steps.empeno:title"
+msgid "La prenda"
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.dona_zobeida.steps.empeno.lines.0:text"
+msgid "Su abuelo silbaba. ¿No se lo contaron? Desde el portón hasta el corral, y las vacas se venían solas. En el 57 le faltaba un poquito para completar un pago, y me dejó el silbido en prenda."
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.dona_zobeida.steps.empeno.lines.1:text"
+msgid "Nunca más silbó. Dijo que volvía por él. Todos dicen. Le puse fecha larga, porque me caía bien."
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.dona_zobeida.steps.empeno.choices.pagar:choice"
+msgid "Sacarlo del empeño"
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.dona_zobeida.steps.empeno.choices.pagar:after"
+msgid "Contó los billetes sin verlos y le entregó la cajita. «No la abra aquí», dijo. «Aquí hay mucho ruido y se asusta»."
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.dona_zobeida.steps.empeno.choices.cambio:choice"
+msgid "Ofrecerle algo suyo a cambio"
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.dona_zobeida.steps.empeno.choices.cambio:after"
+msgid "«No me diga qué», dijo, y le puso un dedo en la frente. «Ya. No le va a hacer falta». Desde entonces usted trata de acordarse de un olor. Era de una cocina. Esa noche en la hacienda nadie durmió bien."
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.dona_zobeida.steps.empeno.choices.dejar:choice"
+msgid "Dejarlo ahí por ahora"
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.dona_zobeida.steps.empeno.choices.dejar:after"
+msgid "«Bien», dijo. «Lo que se compra con prisa se devuelve con prisa». Y le hizo precio en lo demás, que es como ella dice que alguien le cae bien."
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.dona_zobeida.steps.letra_chica:title"
+msgid "Letra chica"
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.dona_zobeida.steps.letra_chica.lines.0:text"
+msgid "¿Nunca se preguntó por qué ando de noche? Es el permiso. Quise vender lo que otros pierden y firmé con tres señores muy finos. De día no me dejan. Y por cada amuleto limpio, uno de los otros."
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.dona_zobeida.steps.letra_chica.lines.1:text"
+msgid "Los malditos del puesto son de ellos. Yo nada más los cargo. Por eso le digo a la gente que lea la etiqueta. Nadie la lee. Yo tampoco leí la mía."
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.dona_zobeida.steps.letra_chica.choices.leer:choice"
+msgid "Leerle el contrato en voz alta"
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.dona_zobeida.steps.letra_chica.choices.leer:after"
+msgid "Eran once páginas. En la nueve, en letra de hormiga: «o hasta que alguien le compre sin miedo a plena luz». Se lo hizo leer dos veces. Después guardó los lentes que no había querido confesar que usaba."
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.dona_zobeida.steps.letra_chica.choices.acompanar:choice"
+msgid "Quedarse hasta que recoja el puesto"
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.dona_zobeida.steps.letra_chica.choices.acompanar:after"
+msgid "Dobló los manteles, apagó el farol y contó los amuletos por el nombre. «Nadie se queda a esta parte», dijo. «A esta hora ya compraron»."
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.dona_zobeida.steps.de_dia:title"
+msgid "Las diez de la mañana"
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.dona_zobeida.steps.de_dia.lines.0:text"
+msgid "Hoy abrí a las diez de la mañana. ¡Qué luz más metiche! A todo se le ve el polvo. Vino una güila, me compró un escapulario y ni parpadeó. Oí que algo se rompía, allá lejos, como un sello."
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.dona_zobeida.steps.de_dia.lines.1:text"
+msgid "¿Y la cajita, ya la abrió? Hágalo en el portón, viendo para el corral."
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.dona_zobeida.steps.de_dia.lines.2:text"
+msgid "Tenga la cajita. Y tenga lo suyo también: olía a tortilla recién palmeada. No tengo corazón para eso, ni dónde ponerlo."
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.dona_zobeida.steps.de_dia.lines.3:text"
+msgid "Tenga la cajita. Sin cobro. Voy a empezar cuentas nuevas y no quiero dejar viejas."
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.dona_zobeida.steps.de_dia.choices.abrir:choice"
+msgid "Abrirla en el portón"
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.dona_zobeida.steps.de_dia.choices.abrir:after"
+msgid "Fue un silbido de nada, medio desafinado, de los que uno hace sin pensar. Duró del portón al corral. Las vacas del vecino, que nunca conocieron a su abuelo, se vinieron solas."
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.dona_zobeida.steps.de_dia.choices.guardar:choice"
+msgid "Guardarla sin abrir"
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.dona_zobeida.steps.de_dia.choices.guardar:after"
+msgid "La puso en la repisa, junto a la carta. Algunas noches, si no hay viento, la cajita agarra aire. Todavía no se decide. No hay prisa."
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.dona_zobeida.idle.0:text"
+msgid "Me ofrecieron algo de {fallen}. No lo compré. Hay cosas que se devuelven a la casa."
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.dona_zobeida.idle.1:text"
+msgid "Hoy amanecí generosa. Aproveche, que se me quita."
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.dona_zobeida.idle.2:text"
+msgid "A los tres señores finos no los he vuelto a ver. Me quedaron debiendo un paraguas. Que se lo queden."
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.dona_zobeida.idle.3:text"
+msgid "De noche vengo por costumbre. De día, por gusto. Se ve más gente y menos dientes."
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.dona_zobeida.idle.4:text"
+msgid "Usted compra mucho amuleto. Le voy a decir algo contra mi negocio: también sirve devolverse a tiempo."
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.dona_zobeida.idle.5:text"
+msgid "Antes me preguntaban si esto protege. Ahora me preguntan si esto combina. Ustedes me cambiaron la clientela."
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.dona_zobeida.idle.6:text"
+msgid "Ese no es para usted. Ese tampoco. Ese lo está viendo a usted desde que llegó."
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.dona_zobeida.idle.7:text"
+msgid "¿Garantía? Corazón, si yo diera garantías no andaría de noche."
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.dona_zobeida.idle.8:text"
+msgid "Regatee, regatee. Si no regatea se me ofenden las cosas."
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.don_delfin:name"
+msgid "Don Delfín"
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.don_delfin:label"
+msgid "Sepulturero del Cementerio de la Hacienda"
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.don_delfin.steps.inquilinos:title"
+msgid "Los inquilinos"
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.don_delfin.steps.inquilinos.lines.0:text"
+msgid "Shh, pasito, que están dormidos. Delfín, el que cuida. Aquella es doña Eduviges, que no perdona. Aquel, don Cheo, que debe. Yo los riego a todos por igual."
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.don_delfin.steps.inquilinos.lines.1:text"
+msgid "¿Ve la mata de chayote? Nació sola encima de un avaro. Da dos por semana, ni uno más."
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.don_delfin.steps.inquilinos.choices.regar:choice"
+msgid "Ayudarle a regar"
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.don_delfin.steps.inquilinos.choices.regar:after"
+msgid "Le tocó la fila de los maestros. Hay que echarles despacio y sin hacer charco, porque corrigen."
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.don_delfin.steps.inquilinos.choices.pinto:choice"
+msgid "Compartirle un gallo pinto"
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.don_delfin.steps.inquilinos.choices.pinto:after"
+msgid "Comieron en el murito. «De los cuatro mejores que he probado», dijo, «y las otras tres cocineras ya viven aquí». Le regaló una bolsita de tierra de la buena, de la del fondo."
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.don_delfin.steps.maleza:title"
+msgid "Donde da el sol"
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.don_delfin.steps.maleza.lines.0:text"
+msgid "A {fallen} {lo|la} puse donde da el sol de la mañana. Como no {lo|la} conocí, le fui preguntando: cómo tomaba el café, si roncaba, a quién había que avisarle. Uno pregunta igual."
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.don_delfin.steps.maleza.lines.1:text"
+msgid "Si viene y no sabe qué decir, no diga nada. Traiga algo que hacer con las manos. Yo siempre tengo maleza."
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.don_delfin.steps.maleza.choices.arrancar:choice"
+msgid "Quedarse a arrancar maleza"
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.don_delfin.steps.maleza.choices.arrancar:after"
+msgid "Media hora después, sin levantar la vista del zacate, usted ya estaba hablando. Delfín hizo como que no oía. Es buenísimo haciendo como que no oye."
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.don_delfin.steps.maleza.choices.contarle:choice"
+msgid "Contarle cómo era"
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.don_delfin.steps.maleza.choices.contarle:after"
+msgid "Escuchó con el sombrero en la mano y repitió el nombre dos veces, para aprendérselo. «Listo», dijo. «Ahora ya somos dos los que nos acordamos»."
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.don_delfin.steps.de_pie:title"
+msgid "Enterrado de pie"
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.don_delfin.steps.de_pie.lines.0:text"
+msgid "La de su abuelo es aquella, la del fondo. ¿Le extraña que sea tan angosta? Es que está de pie. Así lo pidió, viendo para la hacienda y con los zapatos puestos. Tuve que cavar para abajo lo que nunca he cavado para el lado."
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.don_delfin.steps.de_pie.lines.1:text"
+msgid "«Delfín», me dijo, «si un día se abre aquello, quiero que me agarre parado»."
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.don_delfin.steps.de_pie.lines.2:text"
+msgid "El campo de al lado también lo compró él. Normalito, acostado. Sin nombre. No dijo para quién. Yo le corto el zacate, por si acaso."
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.don_delfin.steps.de_pie.choices.mio:choice"
+msgid "Preguntarle si es para usted"
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.don_delfin.steps.de_pie.choices.mio:after"
+msgid "«Ay, no», se rió, bajito. «A la gente de esa casa se le nota cuando va a durar». Y después, más serio: «Si fuera el suyo, yo no se lo enseñaba»."
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.don_delfin.steps.de_pie.choices.flores:choice"
+msgid "Dejarle unas flores al abuelo"
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.don_delfin.steps.de_pie.choices.flores:after"
+msgid "Las puso paradas, para que hicieran juego. Desde ahí se ve la hacienda completa. Se ve también su ventana, la de usted. El abuelo escogió bien."
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.don_delfin.steps.sin_nombre:title"
+msgid "El campo sin nombre"
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.don_delfin.steps.sin_nombre.lines.0:text"
+msgid "Busqué el recibo de aquel campo. Dice: «Pagado, 1962. Para el primero que vuelva». La quema del cañal fue ese año. De aquella cuadrilla no volvió ninguno."
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.don_delfin.steps.sin_nombre.lines.1:text"
+msgid "Hasta ahora. Ahí quedó el sombrero de Chemo, el de Nury. Le queda grandecito el campo, pero dicen que él dormía atravesado."
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.don_delfin.steps.sin_nombre.lines.2:text"
+msgid "Nury vino a preguntar si ahí cabía un sombrero. Le dije que cabe y sobra. Lo pensó y dijo que no, que en la cantina tiene mejor música."
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.don_delfin.steps.sin_nombre.lines.3:text"
+msgid "Desde que se apagó el cañal, el zacate de ahí amanece aplastado. Como si alguien llegara muy cansado y se echara un ratito."
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.don_delfin.steps.sin_nombre.choices.lapida:choice"
+msgid "Pagarle una lápida para los de la quema"
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.don_delfin.steps.sin_nombre.choices.lapida:after"
+msgid "«Los que ya venían». Delfín la limpió con la manga. Debajo del recibo, su abuelo había dejado algo envuelto para quien preguntara. Usted preguntó."
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.don_delfin.steps.sin_nombre.choices.zacate:choice"
+msgid "Cortarle usted el zacate esta vez"
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.don_delfin.steps.sin_nombre.choices.zacate:after"
+msgid "Quedó disparejo. Delfín lo miró con la cabeza de lado y dijo que así estaba bien, que se veía que lo había cortado alguien de la familia."
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.don_delfin.steps.culantro:title"
+msgid "El que cuida"
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.don_delfin.steps.culantro.lines.0:text"
+msgid "Le voy a enseñar el mío. Allá, contra la tapia, donde corre airecito. Ya lo tengo cavado, para no darle trabajo a nadie. Mientras tanto le sembré culantro."
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.don_delfin.steps.culantro.lines.1:text"
+msgid "Los de su cuadrilla se portan muy bien. De noche conversan. A veces se ríen. Eso antes, aquí, no se oía."
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.don_delfin.steps.culantro.lines.2:text"
+msgid "Ustedes no me han traído a nadie. No sabe cuánto se lo agradezco. Se lo digo también de parte de los de aquí, que ya están apretados."
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.don_delfin.steps.culantro.lines.3:text"
+msgid "Cuando me toque, no me ponga «descansó». Póngame «anda regando»."
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.don_delfin.steps.culantro.choices.llevar:choice"
+msgid "Llevarse un rollito de culantro"
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.don_delfin.steps.culantro.choices.llevar:after"
+msgid "Esa noche la olla de carne de la hacienda supo mejor que nunca. Nadie preguntó de dónde era el culantro. Mejor."
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.don_delfin.idle.0:text"
+msgid "Ya acomodé a {fallen}. Le tocó buena vecindad. Le dejé la candela prendida, por ser la primera noche."
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.don_delfin.idle.1:text"
+msgid "Hoy hay visita. Vienen con flores, con café, con reclamos. A los de abajo les encanta."
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.don_delfin.idle.2:text"
+msgid "Su abuelo se acostó. No me pregunte cómo lo sé. Son cosas que uno siente en el zacho."
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.don_delfin.idle.3:text"
+msgid "El culantro va por el tercer corte. Si me descuido me muero y no quedo ni con hueco."
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.don_delfin.idle.4:text"
+msgid "Me están llenando la fila del sol. No se lo digo como reclamo. Se lo digo para que coman bien y se amarren los zapatos."
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.don_delfin.idle.5:text"
+msgid "Todavía no me ha dado trabajo. Siga así, que yo prefiero las matas."
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.don_delfin.idle.6:text"
+msgid "Pise por el caminito, por favorcito. Ahí no, que ese es quisquilloso."
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.don_delfin.idle.7:text"
+msgid "Los vivos dejan flores. A los difuntos lo que les gusta es que les cuenten."
+msgstr ""
+
+#: data/residents.json
+msgctxt "data:residents:residents.don_delfin.idle.8:text"
+msgid "Hoy amanecieron tranquilitos. Fue que llovió."
 msgstr ""
 
 #: data/skills.json

@@ -4,6 +4,7 @@
     "town": "the hub opens (hacienda_hub.gd _ready)",
     "week": "the hub opens after a week change (last_week_report)",
     "reliquias": "the hub opens with Reliquias in the purse",
+    "resident": "the hub opens and a resident has something new to say (data/residents.json)",
     "season": "the hub opens while a season is on (data/modifiers.json)",
     "building_terminal": "the Terminal de Buses opens (open_building)",
     "building_pulperia": "the Pulpería opens (open_building)",
@@ -235,6 +236,13 @@
       "title": "La Feria Nocturna",
       "text": "Unos pocos accesorios por semana, uno de cada uno. A veces aparece un amuleto maldito: bono fuerte, defecto de verdad. Lo que no compre esta semana tal vez no vuelva.",
       "glossary": "malditos"
+    },
+    {
+      "id": "vecinos",
+      "trigger": "resident",
+      "title": "Alguien quiere conversar",
+      "text": "El globito con «!» sobre un edificio dice que quien lo atiende tiene algo que contarle. Entre y toque su retrato, junto al nombre del edificio. No hay prisa: si no va hoy, ahí lo esperan.",
+      "glossary": "vecinos"
     },
     {
       "id": "cementerio",

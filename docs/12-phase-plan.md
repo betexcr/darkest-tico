@@ -1490,8 +1490,29 @@ Every P9 task follows AGENTS §2 and §4, and also:
 ### P9-41 · L→ split · Town residents
 - Status: split into P9-41a–b · Spec: `02` §12, `08`
 - The people who run the buildings, each with a portrait and a small story told over several weeks (the padre, the cantinera, the herrero, the pulpero, the doctora del EBAIS…).
-- **P9-41a · M · Engine and 3 residents.** Conversations gated by week, region clears and earlier choices; a mark on the building when there is something new. Status: `in-progress (Claude Code, betomm/kind-shannon-q7eqk0, 2026-12-22)` · Depends: —
-- **P9-41b · M · The other residents.** Status: `in-progress (Claude Code, betomm/kind-shannon-q7eqk0, 2026-12-22)` · Depends: P9-41a
+- **P9-41a · M · Engine and 3 residents.** Conversations gated by week, region clears and earlier choices; a mark on the building when there is something new. Status: `review` (Claude Code, `betomm/kind-shannon-q7eqk0`, 2026-12-22: the engine and the first three residents (Padre Abarca, Nury, Don Arcadio) are done. Met: each story has at least 4 steps and choices with an effect. Not met: portraits (manifest entries ready, art queue), owner reads the texts.) · Depends: —
+  - Built:
+    - `data/residents.json` + `scripts/domain/residents.gd` (pure): steps gated by week, region clears, story flags and earlier answers (their own or another resident's); lines with their own `when`; optional steps (deaths); at most 2 new conversations a week, unheard ones wait.
+    - Card `scripts/hacienda/resident_card.gd`, button with the portrait in the building's window (`resident_button.gd`), speech bubble with "!" over the building (`town_building.gd set_news`).
+    - Answers can move colones, Reliquias, stress, one consumable, or a discount at one building for that week. Discounts don't add up: the better one counts.
+    - `GameState.residents` saved in v25 (missing = every story from the beginning, two a week). `tools/validate_residents.py`, `tests/test_residents.gd`, `tools/screens/residents_screenshot.gd`, hint, Glosario, doc 02 §12.3, doc 13 §2.
+- **P9-41b · M · The other residents.** Status: `review` (Claude Code, `betomm/kind-shannon-q7eqk0`, 2026-12-22: ten residents, one per building. Met: each story has at least 4 steps and choices with an effect. Not met: portraits (ten manifest entries ready, art queue), owner reads the texts.) · Depends: P9-41a
+  - Built:
+    - Seven more residents (Don Quincho, Doña Zulay, Doña Auristela, Dra. Sibaja, Danilo, Doña Zobeida, Don Delfín) and a fifth step for Nury. 44 steps in all, one of them only if someone has died.
+    - The stories cross: Quincho and Nury, Nury's brother in Auristela's minutes and Delfín's empty plot, Danilo's radio and the doctor, Arcadio's lock on Zobeida's box. They fit the Diario: 1957 (the harvest), the zafra and its foreman, the crater's smith, the bell of Cartago Viejo, the three notaries.
+    - About nine more lines each that react to deaths, clears, town events, an empty purse and the ending.
+      | Edificio | Quién | Su historia |
+      |---|---|---|
+      | Iglesia Vieja | Padre Abarca | Once años pidiendo un techo a la Curia; halla un libro de difuntos con gente viva, confiesa que cree más en el diablo que en el Otro, y al final el techo lo hace el pueblo. |
+      | Cantina | Nury | Cada noche le sirve un trago a su hermano Chemo, que se fue a la zafra y no volvió. Al liberar el cañal regresa su sombrero, y una noche, su canto. |
+      | Pulpería | Don Quincho | El abuelo le debe 3,25 desde 1957, pero ese invierno pagó en secreto las cuentas de todos. Y «un amigo» lleva 22 años regalándole hielo a Nury. |
+      | Terminal | Doña Zulay | En 1987 anunció tarde un bus que nunca llegó; le guarda el andén cuatro. Cuando calla la campana de Cartago Viejo, el bus entra. |
+      | Taller | Don Arcadio | De niño haló el fuelle las tres noches en que se forjó el encargo del abuelo. Cuando el martillo del cráter se calla, aprende a vivir con el silencio. |
+      | Casa Comunal | Doña Auristela | Preside una junta con dos miembros difuntos que sí llegan. El abuelo «se robó» la plata del puente: la gastó en la gente de la quema. |
+      | Clínica / EBAIS | Dra. Sibaja | Vino por un año, hace seis. Inventa códigos para espantos, atiende a un difunto los jueves y por fin le sale el traslado. |
+      | Guardabosques | Danilo | Su compañero se perdió en la niebla hace nueve años y todavía llama por radio a las 5:40. Al vencer a la Segua, alguien le da el relevo. |
+      | Feria Nocturna | Doña Zobeida | El abuelo le empeñó el silbido. Ella también firmó con los notarios: por eso vende de noche y carga los malditos. |
+      | Cementerio | Don Delfín | Cuida a los difuntos como a vecinos. El abuelo está enterrado de pie, y compró al lado un campo «para el primero que vuelva». |
 - Done when: [ ] each story has at least 4 steps and one choice with an effect; [ ] portraits with metadata; [ ] owner reads the texts
 
 ### P9-42 · M · The town changes as you improve it
@@ -1579,7 +1600,7 @@ Every P9 task follows AGENTS §2 and §4, and also:
 - Done when: [x] create, load and delete (with confirmation); [x] the old save is moved, never lost; [x] the report zip includes every slot; [x] tests
 
 ### P9-81 · M · Gamepad
-- Status: `todo` · Depends: P7-10 · Spec: `10` "Accessibility"
+- Status: `in-progress (Claude Code, betomm/kind-shannon-q7eqk0, 2026-12-22)` · Depends: P7-10 · Spec: `10` "Accessibility"
 - The d-pad already walks the map through `ui_*`. Cover the rest: focus on every screen, combat hotkeys, tabs, tooltips on focus, moving items without dragging, and button prompts that follow the last device used.
 - Done when: [ ] an expedition and a week in town with only a gamepad; [ ] prompts switch by themselves; [ ] keyboard play unchanged (`test_keyboard`); [ ] tried on a real gamepad by the owner
 

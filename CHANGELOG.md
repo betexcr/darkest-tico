@@ -24,8 +24,12 @@ Add your lines under `## [Sin publicar]` in the same commit as the change.
 - Combos de cuadrilla: cuando un héroe le deja un estado a un enemigo (Fichado, Salado, Sangrado, Atarantado o Amarrado), un compañero puede rematar con una habilidad que lo aprovecha. Hay 20, al menos uno por clase; la habilidad lista sale con marco dorado y dos aros enlazados.
 - Los jefes y los élites ahora avisan su ataque más fuerte un turno antes, con una señal de peligro encima. Póngase en Guardia (aquí también frena la magia), atarántelos, túmbelos o saque al blanco de donde alcanzan.
 - Lugares con maña: algunas peleas pasan en un sitio con su propia regla, igual para los dos bandos (Neblina, Cañal en llamas, Piso podrido, Campanadas, Lava cerca y cinco más). El letrero de arriba dice qué hace y cómo sacarle provecho.
+- La gente del pueblo ahora conversa: cada quien cuenta su historia de a poquitos, a lo largo de la campaña. Un globito con «!» sobre el edificio avisa cuando hay algo nuevo. Lo que usted conteste cambia lo que cuentan después, y a veces deja un favor.
+- Diez vecinos, uno por edificio: el padre de las goteras, la cantinera del banco vacío, el pulpero que lleva cuentas desde 1957, la despachadora del bus que nunca llegó, el herrero de pocas palabras, la presidenta de una junta con difuntos, la doctora de los códigos, el guardabosques del radio, la vendedora de la Feria y el sepulturero.
 
 ### Dev notes
+- P9-41a: town residents (`data/residents.json`, `scripts/domain/residents.gd`, `GameState.residents`), `tools/validate_residents.py`.
+- P9-41b: the other seven residents; `portrait_*` entries for all ten in the art manifest.
 - P9-20: `data/combos.json` + `scripts/domain/combos.gd`; the validator checks that every class finishes one and can open one with its hire skills.
 - P9-21: `telegraph` on bosses, elites and roaming enemies (`scripts/domain/telegraph.gd`, `balance.json telegraph.power_pct`).
 - P9-22: `data/arenas.json` + `scripts/domain/arena.gd`, two places per regular region (validator), `balance.json arenas.chance`.

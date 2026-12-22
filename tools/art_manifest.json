@@ -6554,6 +6554,116 @@
       "subject": "a lone Costa Rican farmer with lantern and machete at an old hacienda gate at night, a giant black ghost dog with red eyes behind the mist",
       "style": "dark gothic oil painting, folk horror, moonlight, deep shadows, painterly, game key art",
       "negative_extra": "text, logo, letters, watermark, signature, candle, close-up"
+    },
+    {
+      "id": "portrait_padre_abarca",
+      "out": "assets/portraits/padre_abarca.png",
+      "size": [
+        512,
+        512
+      ],
+      "seed": 9101,
+      "subject": "half-length portrait of an old Costa Rican village priest man, thin grey hair, black cassock, white collar, holding a tin bucket, old wooden church pews and rain leaking behind him, lantern light",
+      "negative_extra": "woman, beard, candle, close-up, face only"
+    },
+    {
+      "id": "portrait_nury",
+      "out": "assets/portraits/nury.png",
+      "size": [
+        512,
+        512
+      ],
+      "seed": 9102,
+      "subject": "half-length portrait of a Costa Rican tavern keeper woman of seventy, curly dyed red hair, big earrings, apron, drying a glass with a cloth, old wooden bar and bottles behind her, lantern light",
+      "negative_extra": "man, beard, young, candle, close-up, face only"
+    },
+    {
+      "id": "portrait_don_arcadio",
+      "out": "assets/portraits/don_arcadio.png",
+      "size": [
+        512,
+        512
+      ],
+      "seed": 9103,
+      "subject": "half-length portrait of an old Costa Rican blacksmith man, bald, white mustache, burn-scarred leather apron, holding a heavy hammer, glowing forge and iron tools behind him",
+      "negative_extra": "woman, long beard, sword, candle, close-up, face only"
+    },
+    {
+      "id": "portrait_don_quincho",
+      "out": "assets/portraits/don_quincho.png",
+      "size": [
+        512,
+        512
+      ],
+      "seed": 9104,
+      "subject": "half-length portrait of a plump cheerful Costa Rican shopkeeper man in his sixties, grey mustache, shop apron, pencil behind his ear, holding a worn notebook, grocery shelves with jars behind him",
+      "negative_extra": "woman, beard, young, candle, close-up, face only"
+    },
+    {
+      "id": "portrait_dona_zulay",
+      "out": "assets/portraits/dona_zulay.png",
+      "size": [
+        512,
+        512
+      ],
+      "seed": 9105,
+      "subject": "half-length portrait of a neat Costa Rican bus dispatcher woman of sixty, grey hair in a tidy bun, blue uniform blouse, holding an old microphone, wooden ticket booth and bus behind her, night",
+      "negative_extra": "man, beard, young, candle, close-up, face only"
+    },
+    {
+      "id": "portrait_dona_auristela",
+      "out": "assets/portraits/dona_auristela.png",
+      "size": [
+        512,
+        512
+      ],
+      "seed": 9106,
+      "subject": "half-length portrait of a dignified elderly Costa Rican woman, silver hair, reading glasses on a chain, brooch on dark dress, holding a thick minute book, wooden meeting hall with empty chairs behind her",
+      "negative_extra": "man, beard, young, candle, close-up, face only"
+    },
+    {
+      "id": "portrait_dra_sibaja",
+      "out": "assets/portraits/dra_sibaja.png",
+      "size": [
+        512,
+        512
+      ],
+      "seed": 9107,
+      "subject": "half-length portrait of a tired young Costa Rican rural doctor woman, messy dark ponytail, white coat, stethoscope, holding a clipboard, small clinic with glass medicine cabinet behind her, lantern light",
+      "negative_extra": "man, beard, old, candle, close-up, face only"
+    },
+    {
+      "id": "portrait_danilo",
+      "out": "assets/portraits/danilo.png",
+      "size": [
+        512,
+        512
+      ],
+      "seed": 9108,
+      "subject": "half-length portrait of a Costa Rican park ranger man in his forties, short beard, khaki shirt, wide hat, binoculars, holding a notebook, wooden ranger hut and misty cloud forest behind him, night",
+      "negative_extra": "woman, old, gun, candle, close-up, face only"
+    },
+    {
+      "id": "portrait_dona_zobeida",
+      "out": "assets/portraits/dona_zobeida.png",
+      "size": [
+        512,
+        512
+      ],
+      "seed": 9109,
+      "subject": "half-length portrait of a mysterious ageless market woman, dark patterned shawl, many rings, black braids, sly smile, holding a small locked wooden box, night market stall with hanging amulets behind her",
+      "negative_extra": "man, beard, crystal ball, candle, close-up, face only"
+    },
+    {
+      "id": "portrait_don_delfin",
+      "out": "assets/portraits/don_delfin.png",
+      "size": [
+        512,
+        512
+      ],
+      "seed": 9110,
+      "subject": "half-length portrait of a thin gentle old Costa Rican gravedigger man, straw hat in his hands, white stubble, muddy work shirt, shovel, whitewashed tombs and garden plants behind him, night",
+      "negative_extra": "woman, skeleton, hood, candle, close-up, face only"
     }
   ],
   "sprites": {
