@@ -1464,7 +1464,13 @@ Every P9 task follows AGENTS §2 and §4, and also:
 ### Usability
 
 ### P9-80 · M · Save slots
-- Status: `in-progress (Claude Code, betomm/kind-shannon-q7eqk0, 2026-12-21)` · Depends: P9-02a · Spec: `10`, `14`
+- Status: `done` (Claude Code, `betomm/kind-shannon-q7eqk0`, 2026-12-22: . All four Done-when boxes met: create, load and delete with confirmation; the old save is moved, never lost; the report zip includes every slot; tests.) · Depends: P9-02a · Spec: `10`, `14`
+- Built:
+  - Three slots, `user://save_1.json` to `save_3.json`, each with its own `.bak`, broken-save and newer-save handling. `scripts/data/safe_file.gd` holds the crash-safe file code; `SaveService` has `slot_info`, `open_slot`, `start_slot`, `delete_slot`, `last_slot`.
+  - The old `save.json` moves, unread, to the first free slot at start. The rename is the commit point, and a cut-off move finishes at the next start.
+  - Title screen: three slot cards (`scripts/ui/slot_card.gd`) beside the menu. Continuar opens the slot played last; Nueva campaña takes the first empty slot; only Borrar removes a campaign, with Cancelar focused.
+  - `Records` autoload (`user://records.json`), shared by the slots, empty for now, for P9-12a.
+  - Report zip: every slot, its copies and the records; `info.txt` has a line per slot. Telemetry lines carry `slot` and `telemetry_report.py` keeps slots apart.
 - One `user://save.json` today. Three slots on the title screen, each showing week, colones, regions cleared and date. The existing save becomes slot 1; each slot keeps its own `.bak`, and the broken-save and newer-save handling work per slot.
 - Done when: [ ] create, load and delete (with confirmation); [ ] the old save is moved, never lost; [ ] the report zip includes every slot; [ ] tests
 

@@ -32,8 +32,13 @@ Add your lines under `## [Sin publicar]` in the same commit as the change.
 - Inglés: todos los menús, botones, avisos y mensajes de pelea ya están traducidos. Los nombres y las descripciones de artículos, habilidades y enemigos vienen después.
 - Los sucesos del pueblo dicen el nombre completo de la clase ("Campesino Machetero").
 - Inglés: objetos, habilidades, estados, enemigos, rasgos, mejoras, actividades del pueblo y temporadas ya están traducidos.
+- **Tres partidas:** la pantalla de título tiene tres espacios, cada uno con su semana, sus colones, las regiones limpiadas y la última vez que se jugó. La partida que ya existía pasa sola a la Partida 1.
+- *Continuar* abre la última partida jugada. *Nueva campaña* ya no borra nada: usa un espacio vacío. Para liberar uno está *Borrar*, que pregunta antes.
+- Una partida dañada o de una versión más nueva se muestra como tal y no afecta a las otras.
+- El reporte de problemas incluye las tres partidas.
 
 ### Dev notes
+- P9-80: three save slots (`save_1.json` to `save_3.json`), crash-safe move of `save.json`, `SafeFile`, `Records` autoload, `slot` in telemetry. Save version 24 (unchanged by this task).
 - P9-90b: English for nine data files (1,427 texts) and 18 more glossary rows in doc 16.
 - P9-90a: English glossary (doc 16), every UI string in `en.po`, `tools/check_translation.py` (progress, batch translation, placeholder and plural checks in the validator), `--lang` in `tools/ui_audit.gd`.
 - P9-02a: Save code out of `game_state.gd` into `scripts/state/campaign_save.gd`; doc 13 §1.1 and §2, doc 14 §1.

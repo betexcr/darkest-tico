@@ -1202,7 +1202,7 @@ msgstr "%s goes up to level %d: %s (-%d Relics%s, -%d ₡).%s"
 msgid "%s sube a Resolución %d."
 msgstr "%s reaches Resolve %d."
 
-#: scripts/autoload/game_state.gd:480
+#: scripts/autoload/game_state.gd:486
 #, c-format
 msgid "%s sube a resolución %d."
 msgstr "%s reaches Resolve %d."
@@ -1262,7 +1262,7 @@ msgstr "%s returns from the beyond (Resolve %d, no gear)."
 msgid "%s ya está en el rango más alto."
 msgstr "%s is already at the top rank."
 
-#: scripts/autoload/game_state.gd:477
+#: scripts/autoload/game_state.gd:483
 #, c-format
 msgid "%s ya está en la resolución máxima."
 msgstr "%s already has the highest resolve."
@@ -1878,11 +1878,11 @@ msgstr "Not now."
 msgid "Ahora no: espera el turno del héroe que se va a cambiar."
 msgstr "Not now: wait for the turn of the hero who is going to change."
 
-#: scripts/bootstrap/title_screen.gd:164 scripts/bootstrap/title_screen.gd:217 scripts/hacienda/hacienda_hub.gd:1745 scripts/hacienda/hacienda_hub.gd:1771
+#: scripts/bootstrap/title_screen.gd:233 scripts/bootstrap/title_screen.gd:326 scripts/hacienda/hacienda_hub.gd:1745 scripts/hacienda/hacienda_hub.gd:1771
 msgid "Ajustes"
 msgstr "Settings"
 
-#: scripts/bootstrap/title_screen.gd:165 scripts/hacienda/hacienda_hub.gd:1745
+#: scripts/bootstrap/title_screen.gd:234 scripts/hacienda/hacienda_hub.gd:1745
 msgid ""
 "Ajustes\n"
 "Sonido, pantalla, tamaño del texto, velocidad de combate y consejos."
@@ -2169,9 +2169,28 @@ msgstr "blessing"
 msgid "bestias"
 msgstr "beasts"
 
+#: scripts/autoload/bug_report.gd:24
+msgid "bien"
+msgstr ""
+
 #: scripts/hacienda/hacienda_hub.gd:2202
 msgid "Borra la partida guardada y empieza como la primera vez: semana 1, los cuatro héroes iniciales, la alforja y la plata de inicio."
 msgstr "Deletes the save and starts as if for the first time: week 1, the four starting heroes, the first saddlebag and the starting money."
+
+#: scripts/bootstrap/title_screen.gd:290
+msgid "Borrar"
+msgstr ""
+
+#: scripts/ui/slot_card.gd:58
+#, c-format
+msgid ""
+"Borrar la partida %d\n"
+"Pregunta antes de borrar. Las otras partidas no se tocan."
+msgstr ""
+
+#: scripts/ui/slot_card.gd:58
+msgid "Borrar…"
+msgstr ""
 
 #: scripts/expedition/victory_screen.gd:154
 msgid "Botija desenterrada"
@@ -2249,11 +2268,15 @@ msgstr "Swap for %s — %d ₡"
 msgid "Caminar a oscuras: +%d estrés a %s por sala."
 msgstr "Walking in the dark: +%d stress to %s per room."
 
+#: scripts/ui/slot_card.gd:110
+msgid "Campaña ganada"
+msgstr ""
+
 #: scripts/domain/boss_tiers.gd:12
 msgid "Campeón"
 msgstr "Champion"
 
-#: scripts/bootstrap/title_screen.gd:206 scripts/expedition/expedition_screen.gd:1528 scripts/expedition/expedition_screen.gd:1691 scripts/hacienda/hacienda_hub.gd:1652
+#: scripts/bootstrap/title_screen.gd:291 scripts/expedition/expedition_screen.gd:1528 scripts/expedition/expedition_screen.gd:1691 scripts/hacienda/hacienda_hub.gd:1652
 #: scripts/hacienda/hacienda_hub.gd:2220
 msgid "Cancelar"
 msgstr "Cancel"
@@ -2528,18 +2551,16 @@ msgstr "Consumable"
 msgid "consumibles"
 msgstr "consumables"
 
-#: scripts/bootstrap/title_screen.gd:156 scripts/expedition/expedition_screen.gd:1224
+#: scripts/bootstrap/title_screen.gd:225 scripts/expedition/expedition_screen.gd:1224 scripts/ui/slot_card.gd:52
 msgid "Continuar"
 msgstr "Continue"
 
-#: scripts/bootstrap/title_screen.gd:157
+#: scripts/bootstrap/title_screen.gd:226 scripts/ui/slot_card.gd:52
 #, c-format
 msgid ""
-"Continuar\n"
+"Continuar la partida %d\n"
 "%s"
 msgstr ""
-"Continue\n"
-"%s"
 
 #: scripts/hacienda/hacienda_hub.gd:1240
 #, c-format
@@ -2554,11 +2575,11 @@ msgstr ""
 msgid "crit"
 msgstr "crit"
 
-#: scripts/bootstrap/title_screen.gd:168 scripts/bootstrap/title_screen.gd:226
+#: scripts/bootstrap/title_screen.gd:237 scripts/bootstrap/title_screen.gd:335
 msgid "Créditos"
 msgstr "Credits"
 
-#: scripts/bootstrap/title_screen.gd:169
+#: scripts/bootstrap/title_screen.gd:238
 msgid ""
 "Créditos\n"
 "Quién y qué hizo este juego."
@@ -2657,7 +2678,7 @@ msgstr "Curio"
 msgid "curiosidades: %d"
 msgstr "curios: %d"
 
-#: scripts/bootstrap/title_screen.gd:105
+#: scripts/bootstrap/title_screen.gd:132
 msgid "DARKEST TICO"
 msgstr "DARKEST TICO"
 
@@ -2665,9 +2686,17 @@ msgstr "DARKEST TICO"
 msgid "Darkest Tico"
 msgstr "Darkest Tico"
 
-#: scripts/autoload/bug_report.gd:137
+#: scripts/autoload/bug_report.gd:149
 msgid "Darkest Tico — reporte de problema"
 msgstr "Darkest Tico — problem report"
+
+#: scripts/ui/slot_card.gd:105
+msgid "Dañada"
+msgstr ""
+
+#: scripts/autoload/bug_report.gd:24
+msgid "dañada"
+msgstr ""
 
 #: scripts/autoload/game_state.gd:231 scripts/expedition/expedition_screen.gd:683
 msgid "Daño"
@@ -2741,6 +2770,10 @@ msgstr "Class skills (each campfire deals %d of the ones they know, at random):"
 msgid "De su oficio — conoce %d de %d"
 msgstr "Class skills — knows %d of %d"
 
+#: scripts/autoload/bug_report.gd:24
+msgid "de una versión más nueva"
+msgstr ""
+
 #: scripts/domain/skill_ranks.gd:184
 msgid "de velocidad"
 msgstr "speed"
@@ -2752,6 +2785,11 @@ msgstr "Leaves them "
 #: scripts/hacienda/hacienda_hub.gd:2146
 msgid "Deja exactamente esa cantidad de colones (apaga la plata infinita)."
 msgstr "Sets exactly that amount of colones (turns infinite money off)."
+
+#: scripts/bootstrap/title_screen.gd:287
+#, c-format
+msgid "Deja libre este espacio. La partida se guarda aparte (save_%d.newer-v%d.json), por si instala la versión más nueva."
+msgstr ""
 
 #: scripts/expedition/expedition_screen.gd:1374 scripts/expedition/expedition_screen.gd:1390
 msgid "Dejarlo"
@@ -2929,6 +2967,14 @@ msgstr ""
 msgid "Efectos de sonido de paquetes CC0 (dominio público) de OpenGameArt."
 msgstr "Sound effects from CC0 (public domain) packs on OpenGameArt."
 
+#: scripts/ui/slot_card.gd:75
+msgid "El archivo principal está dañado: se abre su respaldo."
+msgstr ""
+
+#: scripts/ui/slot_card.gd:70
+msgid "El archivo y su respaldo están dañados: no se puede abrir."
+msgstr ""
+
 #: scripts/state/hacienda_state.gd:339
 msgid "el arma"
 msgstr "the weapon"
@@ -3053,14 +3099,6 @@ msgstr "Choose a hero on the right."
 msgid "emboscadas: %d"
 msgstr "ambushes: %d"
 
-#: scripts/bootstrap/title_screen.gd:205
-msgid "Empezar de cero"
-msgstr "Start from scratch"
-
-#: scripts/ui/report_card.gd:93
-msgid "Empezar otra campaña"
-msgstr "Start another campaign"
-
 #: scripts/hacienda/hacienda_hub.gd:953
 msgid "empeña algo"
 msgstr "pawns something"
@@ -3070,9 +3108,10 @@ msgstr "pawns something"
 msgid "Empieza cada pelea: %s"
 msgstr "Starts every fight: %s"
 
-#: scripts/bootstrap/title_screen.gd:161
-msgid "Empieza de cero. La partida guardada se pierde."
-msgstr "Start from scratch. The saved game is lost."
+#: scripts/bootstrap/title_screen.gd:230
+#, c-format
+msgid "Empieza de cero en la partida %d."
+msgstr ""
 
 #: scripts/expedition/expedition_screen.gd:733
 #, c-format
@@ -3177,7 +3216,7 @@ msgstr "Illness"
 msgid "Enfermedades"
 msgstr "Illnesses"
 
-#: scripts/hacienda/hacienda_hub.gd:2390 scripts/ui/hint_card.gd:206
+#: scripts/hacienda/hacienda_hub.gd:2390 scripts/ui/hint_card.gd:206 scripts/ui/report_card.gd:93
 msgid "Entendido"
 msgstr "Got it"
 
@@ -3222,7 +3261,7 @@ msgstr "That upgrade doesn't exist."
 msgid "Esa oferta ya no está."
 msgstr "That offer is gone."
 
-#: scripts/autoload/game_state.gd:512
+#: scripts/autoload/game_state.gd:518
 msgid "Esa región no existe."
 msgstr "That region doesn't exist."
 
@@ -3278,11 +3317,6 @@ msgstr "Dodge"
 #: scripts/domain/camping_system.gd:294 scripts/domain/quirks.gd:206
 msgid "esquiva"
 msgstr "dodge"
-
-#: scripts/ui/report_card.gd:96
-#, c-format
-msgid "Esta partida es de una versión más nueva del juego (partida v%d; esta versión lee hasta la v%d). Si la abre aquí, se puede dañar."
-msgstr "This save comes from a newer version of the game (save v%d; this version reads up to v%d). Opening it here could damage it."
 
 #: scripts/domain/region_progress.gd:93
 msgid "Esta región está cerrada."
@@ -3342,6 +3376,10 @@ msgstr "Expedition stress: %s"
 #: scripts/ui/tooltip_card.gd:115
 msgid "estrés recibido"
 msgstr "stress taken"
+
+#: scripts/ui/slot_card.gd:72
+msgid "Está a salvo, pero esta versión del juego no la puede abrir."
+msgstr ""
 
 #: scripts/state/hacienda_state.gd:828
 #, c-format
@@ -3421,7 +3459,7 @@ msgstr "Family"
 msgid "Fatalismo"
 msgstr "Fatalism"
 
-#: scripts/autoload/bug_report.gd:138
+#: scripts/autoload/bug_report.gd:150
 #, c-format
 msgid "Fecha: %s"
 msgstr "Date: %s"
@@ -3625,6 +3663,10 @@ msgstr "Hunger"
 msgid "Hasta %d rasgos malos y %d buenos por semana (Sala de Pacientes)"
 msgstr "Up to %d bad and %d good traits a week (Patients' Ward)"
 
+#: scripts/bootstrap/title_screen.gd:197
+msgid "Hay otra partida en save.json, de una versión anterior. Al liberar un espacio, entra ahí la próxima vez que se abra el juego."
+msgstr ""
+
 #: scripts/state/hacienda_state.gd:1254
 msgid "Hecho"
 msgstr "Done"
@@ -3707,7 +3749,7 @@ msgstr ""
 "Language\n"
 "For now the game is only in Spanish."
 
-#: scripts/autoload/bug_report.gd:142
+#: scripts/autoload/bug_report.gd:154
 #, c-format
 msgid "Idioma: %s"
 msgstr "Language: %s"
@@ -3753,11 +3795,6 @@ msgstr "immune to"
 msgid "Inmune: %s"
 msgstr "Immune: %s"
 
-#: scripts/ui/report_card.gd:97
-#, c-format
-msgid "Instale la versión más nueva para seguir con ella. Si empieza otra campaña, esta partida se guarda aparte (save.newer-v%d.json) y no se borra."
-msgstr "Install the newest version to carry on with it. If you start another campaign, this save is set aside (save.newer-v%d.json), not deleted."
-
 #: scripts/domain/stress_system.gd:81
 msgid "Ira ciega"
 msgstr "Blind Rage"
@@ -3790,6 +3827,10 @@ msgstr "Set: %s (%d/%d)"
 #, c-format
 msgid "Juego: %s (%s)"
 msgstr "Set: %s (%s)"
+
+#: scripts/ui/slot_card.gd:88
+msgid "Jugada en esta sesión"
+msgstr ""
 
 #: scripts/autoload/game_state.gd:397
 msgid "La alforja está llena."
@@ -3893,11 +3934,7 @@ msgstr "the Night Market"
 msgid "La Feria Nocturna no trae %s esta semana."
 msgstr "The Night Market has no %s this week."
 
-#: scripts/bootstrap/title_screen.gd:161
-msgid "La hacienda del abuelo espera a su heredero."
-msgstr "Grandfather's hacienda is waiting for its heir."
-
-#: scripts/bootstrap/title_screen.gd:110
+#: scripts/bootstrap/title_screen.gd:137
 msgid "La hacienda del abuelo, los espantos de los cuentos y una deuda que no se paga sola."
 msgstr "Grandfather's hacienda, the ghosts of the old stories and a debt that won't pay itself."
 
@@ -3980,6 +4017,11 @@ msgstr "The night passes quietly. Day breaks and the Light is back to %d."
 msgid "la oscuridad"
 msgstr "the darkness"
 
+#: scripts/ui/report_card.gd:96
+#, c-format
+msgid "La partida %d es de una versión más nueva del juego (partida v%d; esta versión lee hasta la v%d). Si se abriera aquí, se podría dañar."
+msgstr ""
+
 #: scripts/hacienda/hacienda_hub.gd:1743
 msgid "La partida se guarda sola."
 msgstr "The game saves itself."
@@ -4009,7 +4051,7 @@ msgstr "the previous room"
 msgid "La sala queda en silencio."
 msgstr "The room falls silent."
 
-#: scripts/autoload/bug_report.gd:148
+#: scripts/autoload/bug_report.gd:163
 #, c-format
 msgid "La sesión anterior se cerró de golpe: versión %s, empezó %s"
 msgstr "The last session shut down unexpectedly: version %s, started %s"
@@ -4028,6 +4070,10 @@ msgstr "The terminal is closed this week."
 msgid "la tiene %s; sale al vencer a ese jefe en %s o más difícil."
 msgstr "%s has it; it drops when you beat that boss on %s or harder."
 
+#: scripts/ui/slot_card.gd:102
+msgid "La última"
+msgstr ""
+
 #: scripts/ui/report_card.gd:37
 msgid "La última vez el juego se cerró de golpe. ¿Quiere guardar un reporte?"
 msgstr "The game shut down unexpectedly last time. Save a report?"
@@ -4035,6 +4081,14 @@ msgstr "The game shut down unexpectedly last time. Save a report?"
 #: scripts/state/hacienda_state.gd:223
 msgid "las armas y armaduras"
 msgstr "weapons and armor"
+
+#: scripts/bootstrap/title_screen.gd:264
+msgid "Las tres partidas están ocupadas"
+msgstr ""
+
+#: scripts/bootstrap/title_screen.gd:230
+msgid "Las tres partidas están ocupadas."
+msgstr ""
 
 #: scripts/expedition/victory_screen.gd:89
 msgid "Las tres piezas encajan: la Llave del Portón está completa."
@@ -4062,7 +4116,7 @@ msgstr "Done"
 msgid "llama refuerzos"
 msgstr "calls for reinforcements"
 
-#: scripts/autoload/game_state.gd:519
+#: scripts/autoload/game_state.gd:525
 msgid "llave"
 msgstr "key"
 
@@ -4114,6 +4168,11 @@ msgstr "What was stolen turns up when the next expedition is completed"
 #: scripts/state/hacienda_state.gd:223
 msgid "los accesorios"
 msgstr "accessories"
+
+#: scripts/bootstrap/title_screen.gd:319
+#, c-format
+msgid "Los archivos de la partida %d no se pudieron borrar o guardar aparte. Revise que haya espacio en el disco y que ningún otro programa los esté usando."
+msgstr ""
 
 #: scripts/domain/modifiers.gd:143
 #, c-format
@@ -4535,9 +4594,17 @@ msgstr "Not going on an expedition this week"
 msgid "No se encontró."
 msgstr "Not found."
 
+#: scripts/bootstrap/title_screen.gd:317
+msgid "No se pudo borrar"
+msgstr ""
+
 #: scripts/ui/report_card.gd:58
 msgid "No se pudo guardar el reporte. Revise que haya espacio en el disco e inténtelo de nuevo."
 msgstr "The report could not be saved. Check that there is room on the disk and try again."
+
+#: scripts/bootstrap/title_screen.gd:281
+msgid "No se puede abrir, pero los archivos dañados se guardan aparte en la carpeta del juego, por si se pueden rescatar."
+msgstr ""
 
 #: scripts/state/hacienda_state.gd:445
 msgid "No se puede cambiar."
@@ -4564,15 +4631,22 @@ msgstr "Normal"
 msgid "Nueva "
 msgstr "New "
 
-#: scripts/bootstrap/title_screen.gd:160
+#: scripts/bootstrap/title_screen.gd:229 scripts/ui/slot_card.gd:56
 msgid "Nueva campaña"
 msgstr "New campaign"
 
-#: scripts/bootstrap/title_screen.gd:161
+#: scripts/bootstrap/title_screen.gd:230
 msgid ""
 "Nueva campaña\n"
 msgstr ""
 "New campaign\n"
+
+#: scripts/ui/slot_card.gd:56
+#, c-format
+msgid ""
+"Nueva campaña en la partida %d\n"
+"La hacienda del abuelo espera a su heredero."
+msgstr ""
 
 #: scripts/hacienda/hacienda_hub.gd:2311
 msgid "NUEVO"
@@ -4639,15 +4713,23 @@ msgstr ""
 "Fullscreen\n"
 "The game fills the whole screen; otherwise it runs in a window."
 
-#: scripts/autoload/bug_report.gd:143
+#: scripts/autoload/bug_report.gd:155
 #, c-format
 msgid "Pantalla: %s"
 msgstr "Screen: %s"
+
+#: scripts/bootstrap/title_screen.gd:266
+msgid "Para empezar otra campaña hay que liberar un espacio: use Borrar en la partida que ya no quiera."
+msgstr ""
 
 #: scripts/ui/glossary_card.gd:277
 #, c-format
 msgid "Para héroes de resolución %d a %d (%s a %s), antes de sumar el nivel de la región."
 msgstr "For heroes of resolve %d to %d (%s to %s), before adding the region's level."
+
+#: scripts/ui/report_card.gd:97
+msgid "Para seguir con ella, instale la versión más nueva. Mientras tanto no se toca, y puede jugar en otra partida."
+msgstr ""
 
 #: scripts/domain/stress_system.gd:77
 msgid "Paranoia"
@@ -4661,9 +4743,35 @@ msgstr "The share of incoming damage they are spared."
 msgid "Parte del estrés que se ahorra."
 msgstr "The share of incoming stress they are spared."
 
+#: scripts/ui/slot_card.gd:38
+#, c-format
+msgid "Partida %d"
+msgstr ""
+
+#: scripts/autoload/bug_report.gd:172
+#, c-format
+msgid "Partida %d: %s"
+msgstr ""
+
+#: scripts/autoload/bug_report.gd:173
+#, c-format
+msgid "Partida %d: %s, semana %d, %d colones, versión %d"
+msgstr ""
+
+#: scripts/autoload/bug_report.gd:159
+#, c-format
+msgid "Partida abierta: %d"
+msgstr ""
+
 #: scripts/ui/report_card.gd:93
 msgid "Partida de una versión más nueva"
 msgstr "Save from a newer version"
+
+#: scripts/ui/slot_card.gd:54
+msgid ""
+"Partida de una versión más nueva\n"
+"Cómo volver a jugarla."
+msgstr ""
 
 #: scripts/hacienda/hacienda_hub.gd:732
 #, c-format
@@ -4750,6 +4858,10 @@ msgstr[1] "For %d fights: %s"
 #: scripts/hacienda/hacienda_hub.gd:797
 msgid "Por semana: un tratamiento de rasgos malos y uno de rasgos buenos; las enfermedades, cuando sea. Precios según la resolución."
 msgstr "Each week: one treatment for bad traits and one for good traits; illnesses, whenever you like. Prices depend on resolve."
+
+#: scripts/ui/slot_card.gd:112
+msgid "Portón abierto"
+msgstr ""
 
 #: scripts/hacienda/hacienda_hub.gd:1360
 #, c-format
@@ -5328,11 +5440,11 @@ msgstr "Shake on hits"
 msgid "Sagrado"
 msgstr "Holy"
 
-#: scripts/bootstrap/title_screen.gd:172 scripts/ui/report_card.gd:93
+#: scripts/bootstrap/title_screen.gd:241
 msgid "Salir"
 msgstr "Quit"
 
-#: scripts/bootstrap/title_screen.gd:173
+#: scripts/bootstrap/title_screen.gd:242
 msgid ""
 "Salir\n"
 "Cierra el juego."
@@ -5353,7 +5465,7 @@ msgstr "Set out with the crew (%d heroes)."
 msgid "Salir de expedición"
 msgstr "Set out on an expedition"
 
-#: scripts/hacienda/hacienda_hub.gd:1754
+#: scripts/hacienda/hacienda_hub.gd:1754 scripts/ui/report_card.gd:93
 msgid "Salir del juego"
 msgstr "Quit the game"
 
@@ -5379,7 +5491,7 @@ msgstr "Bleeding, Light, Relics…"
 msgid "Se abre al %s."
 msgstr "Opens when you %s."
 
-#: scripts/autoload/game_state.gd:519
+#: scripts/autoload/game_state.gd:525
 #, c-format
 msgid "Se abre con la %s completa y %d jefes vencidos."
 msgstr "Opens with the %s complete and %d bosses beaten."
@@ -5402,14 +5514,13 @@ msgstr "Stacks: each new application adds to the last."
 msgid "Se aprende en la Casa Comunal: %s"
 msgstr "Learned at the Trades Hall: %s"
 
-#: scripts/bootstrap/title_screen.gd:203
-#, c-format
-msgid "Se borra la partida guardada (%s) y la hacienda empieza como la primera vez. No se puede deshacer."
-msgstr "The save (%s) is deleted and the hacienda starts as if for the first time. This can't be undone."
-
 #: scripts/hacienda/hacienda_hub.gd:2218
 msgid "Se borra la partida guardada (y su respaldo) y el juego empieza como la primera vez. No se puede deshacer."
 msgstr "The save (and its backup) is deleted and the game starts as if for the first time. This can't be undone."
+
+#: scripts/bootstrap/title_screen.gd:285
+msgid "Se borran la campaña y su respaldo. No se puede deshacer. Las otras partidas no se tocan."
+msgstr ""
 
 #: scripts/expedition/expedition_screen.gd:1765
 msgid "Se cubre: recibe la mitad del daño físico hasta su próximo turno."
@@ -5504,17 +5615,17 @@ msgstr "Go on without camping"
 msgid "Semana %d"
 msgstr "Week %d"
 
-#: scripts/bootstrap/title_screen.gd:183
+#: scripts/ui/slot_card.gd:81
 #, c-format
-msgid "Semana %d · %d héroes en la cuadrilla · %d ₡"
-msgstr "Week %d · %d heroes in the crew · %d ₡"
+msgid "Semana %d · %d ₡ · %d de %d regiones limpiadas"
+msgstr ""
 
 #: scripts/state/hacienda_state.gd:697
 #, c-format
 msgid "Semana %d."
 msgstr "Week %d."
 
-#: scripts/autoload/bug_report.gd:146
+#: scripts/autoload/bug_report.gd:158
 #, c-format
 msgid "Semana de la campaña: %d"
 msgstr "Campaign week: %d"
@@ -5595,7 +5706,7 @@ msgstr "No XP"
 msgid "Sirve en: %s"
 msgstr "Useful at: %s"
 
-#: scripts/autoload/bug_report.gd:141
+#: scripts/autoload/bug_report.gd:153
 #, c-format
 msgid "Sistema: %s %s"
 msgstr "System: %s %s"
@@ -5890,6 +6001,14 @@ msgstr "Using it takes the turn."
 msgid "Usarlo gasta el turno. Tecla: %d"
 msgstr "Using it takes the turn. Key: %d"
 
+#: scripts/autoload/bug_report.gd:24
+msgid "vacía"
+msgstr ""
+
+#: scripts/ui/slot_card.gd:68
+msgid "Vacía."
+msgstr ""
+
 #: scripts/domain/stress_system.gd:101
 msgid "Valentía"
 msgstr "Courage"
@@ -5957,7 +6076,7 @@ msgstr "You sold %s (+%d ₡)."
 msgid "Venta %d ₡"
 msgstr "Sell %d ₡"
 
-#: scripts/autoload/bug_report.gd:144
+#: scripts/autoload/bug_report.gd:156
 #, c-format
 msgid "Ventana: %s"
 msgstr "Window: %s"
@@ -5975,12 +6094,12 @@ msgstr "See also"
 msgid "Versión %s"
 msgstr "Version %s"
 
-#: scripts/autoload/bug_report.gd:140
+#: scripts/autoload/bug_report.gd:152
 #, c-format
 msgid "Versión de la partida (SAVE_VERSION): %d"
 msgstr "Save version (SAVE_VERSION): %d"
 
-#: scripts/bootstrap/title_screen.gd:132
+#: scripts/bootstrap/title_screen.gd:161
 msgid ""
 "Versión del juego\n"
 "Beta: el contenido está completo; falta pulir y balancear."
@@ -5988,10 +6107,14 @@ msgstr ""
 "Game version\n"
 "Beta: the content is complete; polish and balance are still to come."
 
-#: scripts/autoload/bug_report.gd:139
+#: scripts/autoload/bug_report.gd:151
 #, c-format
 msgid "Versión del juego: %s"
 msgstr "Game version: %s"
+
+#: scripts/ui/slot_card.gd:107
+msgid "Versión más nueva"
+msgstr ""
 
 #: scripts/domain/boss_tiers.gd:12
 msgid "Veterano"
@@ -6005,7 +6128,7 @@ msgstr "Victory"
 msgid "Victoria. Cae el último enemigo."
 msgstr "Victory. The last enemy falls."
 
-#: scripts/autoload/bug_report.gd:145
+#: scripts/autoload/bug_report.gd:157
 #, c-format
 msgid "Video: %s"
 msgstr "Video: %s"
@@ -6229,14 +6352,19 @@ msgstr "Reaches Resolve %d: %s!"
 msgid "¡Victoria!"
 msgstr "Victory!"
 
+#: scripts/bootstrap/title_screen.gd:277
+#, c-format
+msgid "¿Borrar la partida %d?"
+msgstr ""
+
 #: scripts/expedition/expedition_screen.gd:1457
 #, c-format
 msgid "¿Cuánto comen? Tienen %d gallo pinto. La cuenta es para 4 héroes; baja si son menos."
 msgstr "How much do they eat? You have %d gallo pinto. The prices are for 4 heroes; fewer heroes eat less."
 
-#: scripts/bootstrap/title_screen.gd:200
-msgid "¿Nueva campaña?"
-msgstr "New campaign?"
+#: scripts/ui/slot_card.gd:54
+msgid "¿Por qué no abre?"
+msgstr ""
 
 #: scripts/expedition/ending_screen.gd:74
 msgid "¿Qué hace con el contrato del abuelo?"
@@ -6254,6 +6382,11 @@ msgstr "elites: %d"
 #: scripts/domain/modifiers.gd:164
 msgid "Última semana"
 msgstr "Last week"
+
+#: scripts/ui/slot_card.gd:89
+#, c-format
+msgid "Última vez: %s"
+msgstr ""
 
 #: scripts/combat/combat_controller.gd:432
 #, c-format
