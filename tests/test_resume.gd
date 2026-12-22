@@ -192,6 +192,18 @@ func _test_round_trips() -> void:
 			if bad != "":
 				break
 		_check(bad == "" and trips == 30, "%s: %d saves%s" % [type, trips, bad])
+	# The alforja at home, with the Pulpería's Despensa Central full of things.
+	_start("jefe")
+	gs.end_mission_abandon()
+	gs.building_levels = {"pulperia": {"despensa_central": 1}}
+	gs.inventory.clear()
+	for e in gs._items_by_id.keys().slice(0, gs.inventory_slots()):
+		gs.add_item(str(e), 1)
+	var stacks: int = gs.inventory.size()
+	svc.save_game()
+	_reopen()
+	_check(stacks == gs.inventory_slots() and gs.inventory.size() == stacks, "a full alforja with Despensa Central comes back whole (%d of %d)" % [gs.inventory.size(), stacks])
+	_start("jefe")
 	_check(gs.party.all(func(h): return gs.roster.any(func(r): return is_same(r, h))), "the party is the roster's heroes, not copies")
 	_check(is_same(gs.mission_nodes_index[gs.current_node_id], gs.mission_region_data["nodes"].filter(func(n): return str(n["id"]) == gs.current_node_id)[0]),
 		"the rooms by id are the map's own rooms")
