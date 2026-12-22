@@ -148,7 +148,15 @@ func _run() -> void:
 	e["speed"] = 90
 	cc._round = 4
 	cc._roll_initiative_queue()
-	_check(is_same(cc._turn_queue[-1]["actor"], e), "it lands last, however fast the enemy is")
+	_check(is_same(cc._turn_queue[0]["actor"], e), "a blow on the whole party keeps the enemy's initiative")
+	var aimed: Dictionary = cc.party[2]
+	TelegraphScript.prepare(e, e["skills"][0], aimed)
+	cc._roll_initiative_queue()
+	var at := func(u): return cc._turn_queue.find_custom(func(x): return is_same(x["actor"], u))
+	_check(at.call(e) == at.call(aimed) + 1, "an aimed one lands right after its hero plays, however fast the enemy is")
+	TelegraphScript.clear(e)
+	cc._round = 3
+	cc._announce_next(e)
 	var badge: Control = BadgeScript.for_enemy(e)
 	_check(badge != null and badge.tooltip_text.contains("Pulso de oscuridad") and badge.tooltip_text.contains("toda la cuadrilla"), "the danger sign names the attack and whom it hits")
 	badge.free()

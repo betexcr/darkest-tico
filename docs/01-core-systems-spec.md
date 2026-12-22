@@ -77,6 +77,7 @@ Implemented (P1-03a). Rules: `scripts/domain/formation.gd`; combat: `combat_cont
   1. Higher base speed
   2. Higher resolve level
   3. Random
+- **Announced attacks** (P9-21, doc 05 §2.8): a hero that a boss or elite is aiming its announced attack at always plays before it lands.
 
 ### 2.3 Hit, Crit, and Damage
 
@@ -95,6 +96,8 @@ Implemented (P1-05) in `scripts/domain/combat_resolver.gd`:
 - **Crits** (owner 2026-11-11, Darkest Dungeon style):
   - A hero's crit relieves 3 stress for every living hero.
   - Enemies crit too: 5% base, or `crit` in `enemies.json` (bosses 8). An enemy crit deals ×1.5 damage and +10 stress to the hero hit (after stress resist and stress mods).
+
+- **Guard** halves physical damage until the hero's next turn; magic goes through it, except an announced attack (P9-21), whose damage and stress it halves either way.
 
 ### 2.4 Death's Door Equivalent
 

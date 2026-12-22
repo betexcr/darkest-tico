@@ -145,7 +145,7 @@
       "id": "ataque_anunciado",
       "category": "combate",
       "title": "Ataques anunciados",
-      "text": "Los jefes y los élites avisan su ataque más fuerte un turno antes: al terminar su turno les sale encima una señal de peligro con un «!». El golpe cae al final de la ronda siguiente, cuando ya todos los héroes jugaron, y pega un {telegraph.power_pct}% más.",
+      "text": "Los jefes y los élites avisan su ataque más fuerte un turno antes: al terminar su turno les sale encima una señal de peligro con un «!». El golpe cae en su turno siguiente y pega un {telegraph.power_pct}% más; si va para un solo héroe, ese héroe siempre alcanza a jugar antes.",
       "bullets": [
         "Guardia: recibe solo el {combat.guard_mult%} del daño y del estrés, aunque el ataque sea mágico.",
         "Atarantarlo o tumbarlo antes lo cancela.",

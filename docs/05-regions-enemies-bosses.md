@@ -234,6 +234,20 @@ Authored squads (`generator.squads`, used for 50% of regular fights): Portón (P
 - Ability names are Costa Rican and specific to the monster (folklore, hacienda work, Church, pulpería life), following [08-content-standards-satire.md](08-content-standards-satire.md).
 - Data lives in `data/enemies.json` → `skills`; the AI picks by `weight`.
 
+## 2.8 Announced Attacks (P9-21)
+
+Bosses and elites show their strongest special one turn ahead. Ordinary enemies never do.
+
+- **Data:** `telegraph` {skill, text, power_pct?} on the enemy in `data/enemies.json`; `skill` is one of its own specials, `text` one Spanish line of what it is doing. A boss tier may override it (the Segua at Campeón announces *Galope de Niebla*). The validator asks for one on every apex boss, every elite of a region pool and every roaming mini-boss.
+- **Who announces:** in a boss room, everyone with a `telegraph`; in an elite room, only the elite itself (the one with the most PV); in any other fight, nobody.
+- **When:** at the end of its turn the enemy rolls its next skill with the usual weights (and `cycle` beats). If the roll is the big one it is announced: a line in the log, a floating text and a danger triangle with "!" on the unit, whose tooltip and enemy panel say what comes, for whom and how to answer. The big one never comes unannounced, and never on the enemy's first turn.
+- **The blow:** it lands on the enemy's next turn with `telegraph.power_pct` % more damage (`data/balance.json`). Aimed at one hero, it lands after that hero has played, whatever the initiative.
+- **Answers:**
+  - *Guardia* cuts its damage and stress in half even if it is magical (the only magic Guard stops).
+  - Stunning or killing the enemy cancels it.
+  - A hero who leaves the skill's `target_ranks` (or hides) makes it miss; if the hero died, it picks another. *Al cuido* still puts the guardian in front.
+- Rules: `scripts/domain/telegraph.gd`; badge: `scripts/ui/intent_badge.gd`; tests: `tests/test_telegraph.gd`.
+
 ## 3) Boss Ladder
 
 Each region includes:

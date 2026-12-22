@@ -93,7 +93,7 @@
       "id": "ataque_anunciado",
       "trigger": "announce",
       "title": "¡Viene un golpe grande!",
-      "text": "La señal de peligro sobre el enemigo avisa que prepara su ataque más fuerte: cae al final de la próxima ronda, después de todos los héroes. Póngase en Guardia (aquí también frena la magia), atarántelo, túmbelo o saque al blanco de donde alcanza.",
+      "text": "La señal de peligro sobre el enemigo avisa que prepara su ataque más fuerte para su próximo turno. Póngase en Guardia (aquí también frena la magia), atarántelo, túmbelo o saque al blanco de donde alcanza.",
       "glossary": "ataque_anunciado"
     },
     {

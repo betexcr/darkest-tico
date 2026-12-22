@@ -431,7 +431,7 @@ func _roll_initiative_queue() -> void:
 		var heroes2: Array = entries.filter(func(x): return x["kind"] == "hero")
 		var foes2: Array = entries.filter(func(x): return x["kind"] == "enemy")
 		entries = heroes2 + foes2
-	# P9-21: an enemy with an announced attack goes last, so every hero can answer it.
+	# P9-21: the hero an announced attack is aimed at always plays before it lands.
 	_turn_queue = TelegraphScript.order_queue(entries)
 	_log(tr("— Ronda %d —") % _round, "888888")
 

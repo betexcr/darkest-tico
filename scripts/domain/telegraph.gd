@@ -90,11 +90,20 @@ static func resolve_target(prep: Dictionary, party: Array) -> Dictionary:
 	return {"hero": {}, "whiff": false}
 
 
-## Queue entries with every enemy that has an attack ready moved to the end (order kept), so
-## each hero gets a turn to answer it.
+## The round's queue with every aimed enemy placed after the hero it aims at, so that hero
+## always gets a turn to answer. Blows on the whole party keep their initiative.
 static func order_queue(entries: Array) -> Array:
-	var ready := func(x): return str(x["kind"]) == "enemy" and not prepared(x["actor"]).is_empty()
-	return entries.filter(func(x): return not ready.call(x)) + entries.filter(ready)
+	var out: Array = entries.duplicate()
+	for x in entries:
+		if str(x["kind"]) != "enemy" or is_party_wide(prepared(x["actor"])):
+			continue
+		var uid: int = int(prepared(x["actor"]).get("target_uid", -1))
+		var from: int = out.find_custom(func(y): return is_same(y, x))
+		var aim: int = out.find_custom(func(y): return str(y["kind"]) == "hero" and int(y["actor"].get("uid", -2)) == uid)  # structural: no uid
+		if uid >= 0 and aim > from:
+			out.remove_at(from)
+			out.insert(aim, x)
+	return out
 
 
 ## Rough damage of a prepared attack on one hero (the sim policy uses it).
@@ -117,9 +126,9 @@ static func lines(enemy: Dictionary) -> PackedStringArray:
 	if p.is_empty():
 		return out
 	if is_party_wide(p):
-		out.append(I18n.t("Le cae a toda la cuadrilla en su próximo turno, el último de la ronda (+%d%% de daño).") % power_pct(enemy))
+		out.append(I18n.t("Le cae a toda la cuadrilla en su próximo turno (+%d%% de daño).") % power_pct(enemy))
 	else:
-		out.append(I18n.t("Va para %s en su próximo turno, el último de la ronda (+%d%% de daño).") % [p.get("target_name", "?"), power_pct(enemy)])
+		out.append(I18n.t("Va para %s en su próximo turno (+%d%% de daño); %s siempre juega antes.") % [p.get("target_name", "?"), power_pct(enemy), p.get("target_name", "?")])
 	out.append(I18n.t("Guardia: mitad de daño y de estrés, aunque sea magia."))
 	if not is_party_wide(p):
 		var ranks: Array = FormationScript.target_ranks(p["skill"])
