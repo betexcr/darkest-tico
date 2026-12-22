@@ -7,7 +7,7 @@ extends Button
 const C := preload("res://scripts/ui/tooltip_card.gd")
 const ResidentCardScript := preload("res://scripts/hacienda/resident_card.gd")
 
-const FACE := 44
+const FACE := 36
 
 ## scripts/hacienda/hacienda_hub.gd.
 var hub
@@ -19,7 +19,7 @@ func _init() -> void:
 	visible = false
 	size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	add_theme_constant_override("icon_max_width", FACE)
-	C.set_font_size(self, 14)
+	C.set_font_size(self, 13)
 	C.small_picture(self)
 	pressed.connect(func(): ResidentCardScript.open(hub, str(resident["id"])))
 

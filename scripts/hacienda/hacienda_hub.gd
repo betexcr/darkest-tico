@@ -168,6 +168,7 @@ func _ready() -> void:
 	# P9-41: whoever runs the building, under the way out.
 	_resident_btn.hub = self
 	var side := VBoxContainer.new()
+	side.add_theme_constant_override("separation", 2)
 	$Building/VBox/Head.add_child(side)
 	$Building/VBox/Head/Close.reparent(side, false)
 	side.add_child(_resident_btn)
