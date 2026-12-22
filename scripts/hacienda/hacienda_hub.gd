@@ -221,6 +221,9 @@ func _ready() -> void:
 		dev.pressed.connect(_show_dev_menu)
 		$Banner/Row.add_child(dev)
 	_refresh()
+	if GameState.run_lost:  # P9-13
+		GameState.run_lost = false
+		_say(tr("La expedición guardada no se pudo recuperar. La cuadrilla está de vuelta en la hacienda."))
 	if not GameState.event_seen and GameState.active_event_id != "":
 		_show_event_card.call_deferred()
 	# P7-02: tutorial hints (the town, a week change, the first Reliquias).

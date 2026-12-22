@@ -120,14 +120,14 @@ static func tense(hero: Dictionary) -> bool:
 ## After a won fight ("fight") or a quiet night at the fogata ("camp"): maybe one pair of the
 ## party bonds. A tense one is more likely to end in a pleito. {} or {a, b, kind, line}.
 static func form(bonds: Dictionary, party: Array, where: String) -> Dictionary:
-	if randf() >= (BalanceScript.num("bonds.camp_chance") if where == "camp" else BalanceScript.num("bonds.fight_chance")):
+	if Dice.randf() >= (BalanceScript.num("bonds.camp_chance") if where == "camp" else BalanceScript.num("bonds.fight_chance")):
 		return {}
 	var pairs: Array = open_pairs(bonds, party)
 	if pairs.is_empty():
 		return {}
-	var p: Array = pairs[randi() % pairs.size()]
+	var p: Array = pairs[Dice.randi() % pairs.size()]
 	var sour: float = BalanceScript.num("bonds.pleito_chance_tense") if tense(p[0]) or tense(p[1]) else BalanceScript.num("bonds.pleito_chance")
-	return _bind(bonds, p[0], p[1], PLEITO if randf() < sour else COMPADRES)
+	return _bind(bonds, p[0], p[1], PLEITO if Dice.randf() < sour else COMPADRES)
 
 
 static func _bind(bonds: Dictionary, a: Dictionary, b: Dictionary, kind: String) -> Dictionary:
@@ -226,7 +226,7 @@ static func night(bonds: Dictionary, party: Array) -> PackedStringArray:
 ## One hero looked after another at the fogata: a pleito between them may end there. "" or
 ## the line that says so.
 static func care(bonds: Dictionary, a: Dictionary, b: Dictionary) -> String:
-	if a.is_empty() or b.is_empty() or between(bonds, a, b) != PLEITO or randf() >= BalanceScript.num("bonds.care_ease_chance"):
+	if a.is_empty() or b.is_empty() or between(bonds, a, b) != PLEITO or Dice.randf() >= BalanceScript.num("bonds.care_ease_chance"):
 		return ""
 	return _make_peace(bonds, a, b)
 
@@ -254,10 +254,10 @@ static func week(bonds: Dictionary, roster: Array) -> PackedStringArray:
 			var where: Array = [_spending(a), _spending(b)]
 			if between(bonds, a, b) != PLEITO:
 				continue
-			if (where[0] != "" and where[1] != "") or ((where[0] != "" or where[1] != "") and randf() < BalanceScript.num("bonds.ease_one_chance")):
+			if (where[0] != "" and where[1] != "") or ((where[0] != "" or where[1] != "") and Dice.randf() < BalanceScript.num("bonds.ease_one_chance")):
 				out.append(_make_peace(bonds, a, b))
 	var drinkers: Array = open_pairs(bonds, roster.filter(func(h): return _spending(h) == "cantina"))
-	if not drinkers.is_empty() and randf() < BalanceScript.num("bonds.cantina_chance"):
-		var p: Array = drinkers[randi() % drinkers.size()]
+	if not drinkers.is_empty() and Dice.randf() < BalanceScript.num("bonds.cantina_chance"):
+		var p: Array = drinkers[Dice.randi() % drinkers.size()]
 		out.append(str(_bind(bonds, p[0], p[1], COMPADRES)["line"]))
 	return out

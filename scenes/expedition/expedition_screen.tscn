@@ -94,7 +94,7 @@ layout_mode = 2
 text = "Luz 100"
 
 [node name="LightBar" type="ProgressBar" parent="Stage/TopBar"]
-custom_minimum_size = Vector2(200, 14)
+custom_minimum_size = Vector2(130, 14)
 layout_mode = 2
 size_flags_vertical = 4
 mouse_filter = 2

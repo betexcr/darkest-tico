@@ -30,11 +30,17 @@ static func _dialog(host: Node, node_name: String, title: String, ok: String, ca
 	return [dlg, col]
 
 
-## "La última vez el juego se cerró de golpe…": Guardar reporte / Ahora no.
-static func crash_prompt(host: Node) -> ConfirmationDialog:
+## "La última vez el juego se cerró de golpe…": Guardar reporte / Ahora no. `info` = the slot played last
+## (SaveService.slot_info): with an expedition in it, the card says that it is safe (P9-13).
+static func crash_prompt(host: Node, info: Dictionary = {}) -> ConfirmationDialog:
 	var made: Array = _dialog(host, "CrashCard", I18n.t("El juego se cerró de golpe"), I18n.t("Guardar reporte"), I18n.t("Ahora no"))
 	var col: VBoxContainer = made[1]
 	col.add_child(CardScript.label(I18n.t("La última vez el juego se cerró de golpe. ¿Quiere guardar un reporte?"), 15, CardScript.TEXT, true, WIDTH))
+	if str(info.get("expedition", "")) != "":
+		var safe := CardScript.label(I18n.t("La expedición (%s) quedó guardada: con Continuar, la cuadrilla sigue donde estaba.") % GameState.region_name(str(info["expedition"]))
+			+ (" " + I18n.t("La pelea empieza de nuevo desde la primera ronda.") if bool(info.get("fighting", false)) else ""), 14, CardScript.GOOD, true, WIDTH)
+		safe.name = "SavedExpedition"
+		col.add_child(safe)
 	col.add_child(CardScript.label(I18n.t("El reporte es un .zip con la partida, el registro del juego y la versión. No se envía nada solo: usted decide si lo adjunta en la página de reportes."), 13, CardScript.MUTED, true, WIDTH))
 	made[0].confirmed.connect(func(): save_report(host))
 	SettingsCardScript.popup(made[0])

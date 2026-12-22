@@ -75,7 +75,7 @@ static func draw(deck: Array, ctx: Dictionary, roll: int) -> String:
 		if deck.is_empty():
 			for e in all():
 				deck.append(str(e.get("id", "")))
-			deck.shuffle()
+			Dice.shuffle(deck)
 		while not deck.is_empty():
 			var id: String = str(deck.pop_front())
 			if eligible(get_event(id), ctx):
