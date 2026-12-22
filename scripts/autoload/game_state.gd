@@ -1,10 +1,10 @@
-extends "res://scripts/state/campaign_save.gd"
+extends "res://scripts/state/run_state.gd"
 
 ## Party, currencies, JSON catalogs, expedition mission (in-memory only during play).
 ## P9-02 (doc 13 §1): this autoload is the top of a chain of scripts, one per part of the game, so every
 ## caller keeps using `GameState.x`:
 ##   scripts/state/state_core.gd → hacienda_state.gd → expedition_state.gd → mission_state.gd → quest_state.gd →
-##   campaign_save.gd → this file.
+##   campaign_save.gd → run_state.gd → this file.
 ## Here: boot, item and hero cards, equipment, story, hints, the dev menu.
 
 
@@ -487,6 +487,7 @@ func clear_campaign() -> void:
 		if int(p.get("usage", 0)) & PROPERTY_USAGE_SCRIPT_VARIABLE:
 			set(str(p["name"]), fresh.get(str(p["name"])))
 	fresh.free()
+	Dice.stop()
 	_load_registries()
 	reset_inventory_to_starter()
 

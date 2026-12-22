@@ -218,6 +218,7 @@ func _run() -> void:
 	gs.apply_save_data(data)
 	_check(gs.bonds.size() == 2 and gs.bond_between(gs.roster[0], gs.roster[1]) != "", "and loaded back")
 	data.erase("bonds")
+	data.erase("run")  # an expedition is on: it keeps its own copy (P9-13)
 	gs.apply_save_data(data)
 	_check(gs.bonds.is_empty(), "a save without them loads with none")
 	gs.reset_party_from_catalog()
@@ -262,6 +263,7 @@ func _run() -> void:
 	_check(gs.hero_busy(r1) and gs.hero_busy(r2), "both booked")
 	Bal.override("bonds.cantina_chance", 0.0)  # or they may leave as compadres
 	gs.end_of_expedition_week(false)
+	Bal.reset()
 	_check(gs.bond_between(r1, r2) == "" and str(gs.last_week_report).contains("hicieron las paces"), "the week's report says they made peace")
 	hub.queue_free()
 	await process_frame

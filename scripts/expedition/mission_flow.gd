@@ -37,6 +37,7 @@ func open_room() -> void:
 	if bool(GameState.mission.get("done", false)) or bool(GameState.mission.get("failed", false)):
 		screen._narrate(screen.tr("Lo del encargo ya no hace falta aquí."))
 		GameState.mark_node_cleared(GameState.current_node_id)
+		screen._run.mark("idle")
 		screen._refresh_all()
 		return
 	Sfx.play("curio")
@@ -67,6 +68,7 @@ func _make_room() -> void:
 		var index: int = int(s["index"])
 		_button(screen.tr("Dejar %d × %s") % [int(s["qty"]), str(GameState.get_item(str(s["id"])).get("name", s["id"]))], func():
 			GameState.mission_leave_stack(index)
+			screen._run.touch()
 			screen._refresh_all()
 			if GameState.mission_slots_short() > 0:
 				_make_room()
@@ -91,6 +93,7 @@ func _leave_room() -> void:
 	screen._close_event()
 	screen._mode = screen.Mode.EXPLORE
 	screen._narrate(screen.tr("Lo dejan como está. Ya saben dónde queda."))
+	screen._run.mark("idle")
 	screen._refresh_all()
 
 
@@ -112,9 +115,7 @@ func _show(res: Dictionary) -> void:
 	screen._mode = screen.Mode.EXPLORE
 	screen._narrate(str(res["text"]))
 	screen._refresh_all()
-	var node: String = GameState.current_node_id
-	screen._show_result(title, str(res["text"]), res["lines"],
-		(func(): screen._start_combat_from_context(node)) if bool(res["fight"]) else after_room)
+	screen._run.show_result(title, str(res["text"]), res["lines"], "fight" if bool(res["fight"]) else "after_room")
 
 
 ## After the battle card: the option that started the fight does its thing.
@@ -134,8 +135,9 @@ func after_room() -> void:
 		return
 	var met: bool = GameState.mission_update()
 	refresh()
+	screen._run.mark("idle")
 	if bool(GameState.mission.get("failed", false)) and not bool(GameState.mission.get("told", false)):
-		_open_failed()
+		open_failed()
 	elif GameState.guest_needs_carrier():
 		open_guest()
 	if met:
@@ -146,6 +148,7 @@ func after_room() -> void:
 ## staying is a real bet.
 func open_done(text: String) -> void:
 	Sfx.play("loot")
+	screen._run.mark("done", {"text": text})
 	screen._clear_skills()
 	var stay: bool = GameState.can_keep_exploring()
 	screen._open_event(screen.tr("Encargo cumplido"), text + ("\n\n" + screen.tr("La paga, la experiencia y lo ganado se cobran al volver a la hacienda. Pueden seguir explorando, pero si la cuadrilla cae, se pierde el encargo.") if stay else ""))
@@ -157,8 +160,9 @@ func open_done(text: String) -> void:
 
 
 ## The mission can't be met any more (P9-10d: the neighbour died): home with what they found, or on.
-func _open_failed() -> void:
+func open_failed() -> void:
 	GameState.mission["told"] = true
+	screen._run.mark("failed")
 	screen._open_event(screen.tr("El encargo se perdió"), GameState.mission_fail_text())
 	screen._mode = screen.Mode.ENDED
 	screen._event_button(screen.tr("Volver a la hacienda"), func():
@@ -167,6 +171,7 @@ func _open_failed() -> void:
 		screen.expedition_finished.emit("flee"))
 	screen._event_button(screen.tr("Seguir explorando"), func():
 		screen._close_event()
+		screen._run.mark("idle")
 		screen._leave_fight())
 
 
@@ -199,6 +204,7 @@ func open_guest() -> void:
 		var item: String = str(GameState.get_item(GameState.guest_heal_item()).get("name", ""))
 		_button(screen.tr("Curar (gasta %s)") % item, func():
 			screen._log_line(screen.tr("%s: +%d PV.") % [GameState.guest_name(), GameState.heal_guest_with_item()], "66aa66")
+			screen._run.touch()
 			open_guest(), "" if GameState.guest_can_heal() else screen.tr("No llevan %s.") % item)
 	if not GameState.guest_needs_carrier():
 		_button(screen.tr("Seguir"), _close_guest)
@@ -206,6 +212,7 @@ func open_guest() -> void:
 
 func _set_carrier(uid: int) -> void:
 	GameState.set_guest_carrier(uid)
+	screen._run.touch()
 	_close_guest()
 
 
@@ -218,6 +225,7 @@ func _close_guest() -> void:
 
 func _stay() -> void:
 	GameState.mission["stay"] = true
+	screen._run.mark("idle")
 	screen._close_event()
 	screen._leave_fight()
 	screen._narrate(screen.tr("El encargo está cumplido. Se quedan un rato más."))
@@ -229,6 +237,7 @@ func go_home() -> void:
 	GameState.complete_mission()
 	GameState.log_mission_end("objective")
 	GameState.end_mission_abandon()
+	SaveService.save_game()  # P9-13: paid; closing the game now comes back to the victory screen
 	screen.expedition_finished.emit("objective")
 
 

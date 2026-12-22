@@ -1,6 +1,6 @@
 extends "res://scripts/state/expedition_state.gd"
 
-## GameState, layer 4 of 7 (P9-10, doc 13 §3.9): what the party is sent to do. This week's offers and the one
+## GameState, layer 4 of 8 (P9-10, doc 13 §3.9): what the party is sent to do. This week's offers and the one
 ## picked in the hub, and the running mission (`mission`, plain data): its goal, its rooms and what each choice
 ## there does. The rules and the numbers are data/missions.json and scripts/domain/missions.gd; the expedition
 ## screen's side is scripts/expedition/mission_flow.gd. A type hooks into an expedition by overriding a function
@@ -341,7 +341,7 @@ func _prepare_prey(gen: Dictionary) -> void:
 	var pool: Array = gen.get("enemy_pool", ["espanto"])
 	var escort: Array = []
 	for _k in int(p["escort"].get(str(mission["length"]), 0)):
-		escort.append(str(pool[randi() % pool.size()]))
+		escort.append(str(pool[Dice.randi() % pool.size()]))
 	mission["prey"] = {"enemy_id": str(mission_flavor(mission, "presa").get("enemy_id", "")), "escort": escort, "clues": 0,
 		"need": int(p["clues"].get(str(mission["length"]), 1)), "hint": "", "tracked": false, "alert": false, "lured": false, "called": false, "hurt": 0}
 
@@ -618,7 +618,7 @@ func mission_camped() -> String:
 
 ## In a fight: whether this single-target attack goes for the neighbour instead of a hero. No dice without one.
 func guest_draws_attack() -> bool:
-	return mission_active and guest_alive() and randi() % 100 < int(_guest_rules()["hit_pct"])
+	return mission_active and guest_alive() and Dice.randi() % 100 < int(_guest_rules()["hit_pct"])
 
 
 ## The neighbour takes a hit (half of it if carried). {dmg, dead, lines}.
@@ -701,7 +701,7 @@ func mission_chase_pct() -> int:
 ## what the log says; "" otherwise.
 func mission_chase() -> String:
 	var pct: int = mission_chase_pct()
-	if pct <= 0 or current_node_id == str(mission_region_data.get("start_node", "")) or randi() % 100 >= pct:
+	if pct <= 0 or current_node_id == str(mission_region_data.get("start_node", "")) or Dice.randi() % 100 >= pct:
 		return ""
 	var c: Dictionary = _mission_type()["chase"]
 	mission["chased"] = int(mission.get("chased", 0)) + 1
@@ -784,7 +784,7 @@ func mission_fight_won() -> Dictionary:
 func _resolve_option(o: Dictionary) -> Dictionary:
 	var lines := PackedStringArray()
 	var risk: Dictionary = o.get("risk", {})
-	var wrong: bool = not risk.is_empty() and randi() % 100 < int(BalanceScript.req(risk, "pct", "mission option risk"))
+	var wrong: bool = not risk.is_empty() and Dice.randi() % 100 < int(BalanceScript.req(risk, "pct", "mission option risk"))
 	var src: Dictionary = o.duplicate()
 	RecordsScript.blame("mission", str(mission.get("type", "")), str(current_node().get("mission_kind", "")))  # P9-40
 	if wrong:
@@ -849,13 +849,13 @@ func _build_mission_fight(spec: Dictionary, option_id: String) -> void:
 	var ids: Array = spec.get("enemy_ids", []).duplicate()
 	var pool: Array = gen.get(str(spec.get("pool", "enemy_pool")), gen.get("enemy_pool", []))
 	for _k in (int(spec.get("count", 1)) if ids.is_empty() else 0):
-		ids.append(str(pool[randi() % pool.size()]))
+		ids.append(str(pool[Dice.randi() % pool.size()]))
 	for _k in int(spec.get("extra", 0)):
-		ids.append(str(gen["enemy_pool"][randi() % gen["enemy_pool"].size()]))
+		ids.append(str(gen["enemy_pool"][Dice.randi() % gen["enemy_pool"].size()]))
 	nd["enemy_ids"] = ids
 	nd["is_elite"] = elite
 	var pay: Array = gen.get("elite_reward_colones" if elite else "reward_colones", [0, 0])
-	nd["reward_colones"] = randi_range(int(pay[0]), int(pay[1]))
+	nd["reward_colones"] = Dice.randi_range(int(pay[0]), int(pay[1]))
 	build_combat_context_for_node(current_node_id)
 	combat_context["mission_option"] = option_id
 	if spec.has("name"):

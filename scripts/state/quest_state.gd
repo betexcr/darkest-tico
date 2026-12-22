@@ -1,6 +1,6 @@
 extends "res://scripts/state/mission_state.gd"
 
-## GameState, layer 5 of 7 (P9-30, doc 13 §3.10): the heroes' personal quests while the game runs. The rules
+## GameState, layer 5 of 8 (P9-30, doc 13 §3.10): the heroes' personal quests while the game runs. The rules
 ## and data are scripts/domain/class_quests.gd and data/class_quests.json; a quest runs as a mission, so this
 ## layer only overrides what a story changes: its offer, its rooms (in order, and some depending on the choices
 ## before), its ending, its reward and what happens when the hero dies or it is left unfinished.

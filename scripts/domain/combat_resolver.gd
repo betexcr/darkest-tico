@@ -10,7 +10,7 @@ const BalanceScript := preload("res://scripts/domain/balance.gd")
 
 static func roll_initiative(speed: int, _resolve_level: int = 0) -> int:
 	var j: int = BalanceScript.int_of("combat.initiative_jitter")
-	return speed + randi_range(-j, j)
+	return speed + Dice.randi_range(-j, j)
 
 
 ## Doc 01 §2.3: hit = base + (accuracy + skill accuracy − dodge) × per point, clamped.
@@ -24,7 +24,7 @@ static func roll_damage(skill: Dictionary) -> int:
 	var mx: int = int(skill.get("damage_max", mn))
 	if mx < mn:
 		mx = mn
-	return randi_range(mn, mx)
+	return Dice.randi_range(mn, mx)
 
 
 ## Doc 01 §2.3: critChance = attacker crit (base + skill + buffs) − target crit resist, capped.
@@ -33,7 +33,7 @@ static func crit_chance(attacker_crit: int, target_crit_resist: int = 0) -> floa
 
 
 static func roll_crit(attacker_crit: int, target_crit_resist: int = 0) -> bool:
-	return randf() < crit_chance(attacker_crit, target_crit_resist)
+	return Dice.randf() < crit_chance(attacker_crit, target_crit_resist)
 
 
 static func resolve_attack_damage(raw: int, crit: bool) -> int:
@@ -78,8 +78,8 @@ static func death_save_chance(hero: Dictionary, collapse: bool = false) -> float
 
 ## Retreat from a fight (P5-04): true when the party gets away this try.
 static func roll_retreat() -> bool:
-	return randf() < BalanceScript.num("combat.retreat_chance")
+	return Dice.randf() < BalanceScript.num("combat.retreat_chance")
 
 
 static func roll_death_save(chance: float) -> bool:
-	return randf() < chance
+	return Dice.randf() < chance
