@@ -33,7 +33,7 @@ func show_hero(h: Dictionary) -> void:
 		var panel := PanelContainer.new()
 		panel.add_theme_stylebox_override("panel", C.flat(Color(0.1, 0.075, 0.06), Color(HUE, 0.75), 1, 4, 8))
 		panel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		var body: VBoxContainer = path_card(h, p)
+		var body: VBoxContainer = path_card(h, p, true)
 		if mine.is_empty():
 			body.add_child(_button(h, p))
 		panel.add_child(body)
@@ -49,19 +49,25 @@ func _button(h: Dictionary, p: Dictionary) -> Button:
 	b.disabled = why != ""
 	b.text = tr("Tomar este camino") if int(h.get("resolve_level", 0)) >= SpecializationsScript.min_level() \
 		else tr("Con Resolución %d") % SpecializationsScript.min_level()
-	b.tooltip_text = tr("Tomar el camino: %s\n%s") % [p.get("name", ""), why if why != "" else tr("Gratis y para siempre: el otro camino se cierra.")]
+	b.tooltip_text = tr("Tomar el camino: %s\n%s\n%s") % [p.get("name", ""), p.get("desc", ""), why if why != "" else tr("Gratis y para siempre: el otro camino se cierra.")]
 	b.pressed.connect(func(): picked.emit(p))
 	return b
 
 
 ## Name, flavour, the stats it gives, and the skills it changes (icon with the full card of the
-## changed skill on hover).
-static func path_card(h: Dictionary, p: Dictionary) -> VBoxContainer:
+## changed skill on hover). `compact` (the Casa Comunal page) leaves out what each skill does:
+## the hover card and the confirmation have it.
+static func path_card(h: Dictionary, p: Dictionary, compact: bool = false) -> VBoxContainer:
 	var col := VBoxContainer.new()
 	col.add_theme_constant_override("separation", 3)
 	col.add_child(C.label(str(p.get("name", "")), 15, C.GOLD, false))
-	col.add_child(_wrapped(str(p.get("desc", "")), C.MUTED))
+	if not compact or Settings.text_scale() <= 1.0:  # with bigger text the page has no room for it
+		col.add_child(_wrapped(str(p.get("desc", "")), C.MUTED))
 	col.add_child(_wrapped(" · ".join(GameState.set_bonus_lines(p)), C.GOOD))
+	var side := HBoxContainer.new()
+	side.add_theme_constant_override("separation", 10)
+	if compact:
+		col.add_child(side)
 	for sid in SpecializationsScript.skill_ids(p):
 		var sk: Dictionary = SkillRanksScript.ranked(SpecializationsScript.changed(GameState.get_skill(str(sid)), p), SkillRanksScript.rank(h, str(sid)))
 		var row := HBoxContainer.new()
@@ -76,9 +82,16 @@ static func path_card(h: Dictionary, p: Dictionary) -> VBoxContainer:
 		txt.add_theme_constant_override("separation", 0)
 		txt.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		txt.add_child(C.label(str(sk.get("name", sid)), 12, C.TEXT, false))
-		txt.add_child(_wrapped(str(sk.get("description", "")), C.MUTED))
 		row.add_child(txt)
-		col.add_child(row)
+		if compact:
+			txt.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+			txt.add_child(C.label(I18n.t("cambia"), 11, C.HINT, false))
+			side.add_child(row)
+		else:
+			txt.add_child(_wrapped(str(sk.get("description", "")), C.MUTED))
+			col.add_child(row)
+	if not compact:
+		side.free()
 	return col
 
 

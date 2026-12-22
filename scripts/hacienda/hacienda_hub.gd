@@ -1006,6 +1006,7 @@ func _refresh_skills() -> void:
 		c.queue_free()
 	var more: VBoxContainer = _skills_more_box()
 	for c in more.get_children():
+		c.name = "Gone%d" % c.get_index()  # so the new box can take its name this frame
 		c.queue_free()
 	if _selected.is_empty():
 		_skills_title.text = tr("Casa Comunal de Oficios")
@@ -1610,8 +1611,8 @@ func _roster_row(h: Dictionary) -> Control:
 	info.clip_text = true
 	# P7-04: at a large text size the lines shrink a little to fit the column first.
 	# P9-32: down to 9 for the longest name next to the longest class, which only "Muy grande"
-	# needs; a line with a Quebranto or a booking clips instead of getting tiny.
-	var smallest: int = 9 if extra == "" else 11  # structural: font sizes
+	# needs; a line with a Quebranto, a booking or a warning clips instead of getting tiny.
+	var smallest: int = 9 if extra == "" and warn == "" else 11  # structural: font sizes
 	info.resized.connect(func(): CardScript.fit_font_size(info, 13, smallest))
 	var ranks: PackedStringArray = PackedStringArray()
 	for sid in h.get("skill_ids", []):
