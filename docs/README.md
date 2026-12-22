@@ -18,6 +18,7 @@ Index of design documents implementing the Tico Gothic Roguelike plan. Do not ed
 | [13-architecture.md](13-architecture.md) | Code layers, save system, encounter flow, status engine, data file schemas |
 | [14-release-process.md](14-release-process.md) | Versions, changelog, release candidate, 72-hour hotfix, save compatibility, rollback, content patches |
 | [15-feedback-triage.md](15-feedback-triage.md) | Player reports, issue forms, severity S1–S4, labels, weekly triage, reports → plan tasks |
+| [16-english-glossary.md](16-english-glossary.md) | English translation: fixed terms, what stays in Spanish, voice, how to fill `locale/en.po` |
 | [12-phase-plan.md](12-phase-plan.md) | **Working backlog**: agent-sized tasks per phase, status, acceptance |
 | [HANDOFF.md](HANDOFF.md) | **Handoff log**: newest entry = current state + next step |
 

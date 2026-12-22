@@ -167,7 +167,7 @@ static func body_for(sk: Dictionary) -> String:
 			if ap.get("mods") is Dictionary:
 				for m in ap["mods"]:
 					if ap["mods"][m] is float or ap["mods"][m] is int:
-						parts.append("%s: %+d %s" % [nm, int(ap["mods"][m]), I18n.t(str(SkillRanksScript.MOD_NAMES.get(str(m), str(m))))])
+						parts.append(I18n.percents("%s: %+d %s" % [nm, int(ap["mods"][m]), I18n.t(str(SkillRanksScript.MOD_NAMES.get(str(m), str(m))))]))
 	var who: String = {"self": I18n.t("a sí mismo"), "ally": I18n.t("al aliado elegido"), "party": I18n.t("a toda la cuadrilla"),
 		"enemies": I18n.t("todos los enemigos a su alcance")}.get(str(sk.get("target", "")), "")
 	if who != "":
@@ -188,7 +188,7 @@ static func body_for(sk: Dictionary) -> String:
 	if am is Dictionary:
 		var bits: PackedStringArray = PackedStringArray()
 		for k in am:
-			bits.append("%+d %s" % [int(am[k]), I18n.t(str(SkillRanksScript.MOD_NAMES.get(str(k), str(k))))])
+			bits.append(I18n.percents("%+d %s" % [int(am[k]), I18n.t(str(SkillRanksScript.MOD_NAMES.get(str(k), str(k))))]))
 		parts.append(I18n.t("Si se movió: %s") % [", ".join(bits)])
 	if int(sk.get("pierce_pct", 0)) > 0:
 		parts.append(I18n.t("Ignora %d%% de protección") % int(sk["pierce_pct"]))
