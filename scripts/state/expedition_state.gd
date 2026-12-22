@@ -1,6 +1,6 @@
 extends "res://scripts/state/hacienda_state.gd"
 
-## GameState, layer 3 of 6 (P9-02, doc 13 §1): one expedition from start_mission to complete_mission.
+## GameState, layer 3 of 7 (P9-02, doc 13 §1): one expedition from start_mission to complete_mission.
 ## Rooms, Luz, hunger, curios, hazards, the roaming mini-boss, fight set-up, rewards. New mission rules are
 ## pure functions in scripts/domain/; this file holds the running mission and applies them.
 
@@ -557,11 +557,16 @@ func _prepare_party_for_mission() -> void:
 			h["underlevel_stress_pct"] = ResolveSystemScript.underlevel_stress_pct(short)
 
 
+## The stress rules' own copy of the event's and the season's modifiers, for the whole expedition
+## (P9-13: set again when one is resumed).
+func _arm_stress_rules() -> void:
+	StressSystemScript.virtue_bonus = float(mission_event.get("virtue_pct", 0)) / 100.0
+	StressSystemScript.season_mult = ModifiersScript.mult(active_modifier(), "stress_pct")
+
+
 ## Folds the event's XP / tough-mission / virtue modifiers into this mission.
 func _apply_mission_event_to_difficulty() -> void:
-	StressSystemScript.virtue_bonus = float(mission_event.get("virtue_pct", 0)) / 100.0
-	# P8-06: the season's stress_pct holds for the whole expedition.
-	StressSystemScript.season_mult = ModifiersScript.mult(active_modifier(), "stress_pct")
+	_arm_stress_rules()
 	var xp: float = float(mission_difficulty.get("xp", 2)) * (1.0 + float(mission_event.get("xp_pct", 0)) / 100.0)
 	var tough = mission_event.get("tough", null)
 	if tough is Dictionary:

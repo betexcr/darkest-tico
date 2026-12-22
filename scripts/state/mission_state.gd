@@ -1,6 +1,6 @@
 extends "res://scripts/state/expedition_state.gd"
 
-## GameState, layer 4 of 6 (P9-10, doc 13 §3.9): what the party is sent to do. This week's offers and the one
+## GameState, layer 4 of 7 (P9-10, doc 13 §3.9): what the party is sent to do. This week's offers and the one
 ## picked in the hub, and the running mission (`mission`, plain data): its goal, its rooms and what each choice
 ## there does. The rules and the numbers are data/missions.json and scripts/domain/missions.gd; the expedition
 ## screen's side is scripts/expedition/mission_flow.gd. A type hooks into an expedition by overriding a function

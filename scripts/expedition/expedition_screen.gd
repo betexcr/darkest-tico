@@ -6,6 +6,8 @@ extends Control
 ## inventory, switched with the side tabs.
 
 signal expedition_finished(reason: String)
+## P9-13: "Volver al título" from the menu; the expedition stays saved where it is.
+signal title_requested
 
 ## The action row holds this many full-size icons; with more they shrink to ACTION_ICON_SMALL.
 const ACTION_ROW_FULL := 9
@@ -33,6 +35,8 @@ const ItemHoverScript := preload("res://scripts/ui/item_hover.gd")
 const ModifiersScript := preload("res://scripts/domain/modifiers.gd")
 const ContrastScript := preload("res://scripts/ui/contrast.gd")
 const MissionFlowScript := preload("res://scripts/expedition/mission_flow.gd")
+const ExpeditionMenuScript := preload("res://scripts/ui/expedition_menu.gd")
+const RunKeeperScript := preload("res://scripts/expedition/run_keeper.gd")
 const CombatFxScript := preload("res://scripts/combat/combat_fx.gd")
 const AtmosphereScript := preload("res://scripts/ui/atmosphere.gd")
 const CombatCameraScript := preload("res://scripts/combat/combat_camera.gd")
@@ -87,6 +91,9 @@ var _battle_start: Dictionary = {}
 var _mode: int = Mode.EXPLORE
 ## P9-10: the mission's rooms, tracker and end (scripts/expedition/mission_flow.gd).
 var _mission: MissionFlowScript = null
+## P9-13: saves where the party is and comes back to it (scripts/expedition/run_keeper.gd).
+var _run: RunKeeperScript = null
+var _menu: ExpeditionMenuScript = null
 ## P9-72: the light and the weather over the backdrop (scripts/ui/atmosphere.gd).
 var _atmosphere
 ## P9-11: what the heroes say, in bubbles over them.
@@ -140,7 +147,10 @@ func _ready() -> void:
 	glossary.context = func(): return "estados" if _mode == Mode.COMBAT else ""
 	$Stage/TopBar.add_child(glossary)
 	$Stage/TopBar.add_child(VolumeButtonScript.new())
+	_menu = ExpeditionMenuScript.new(self)
+	$Stage/TopBar.add_child(_menu)
 	_mission = MissionFlowScript.new(self)
+	_run = RunKeeperScript.new(self)
 	_build_party()
 	_map_view.room_clicked.connect(_on_room_clicked)
 	_btn_map.pressed.connect(_show_page.bind(false))
@@ -164,6 +174,12 @@ func _ready() -> void:
 	_fit_layout()
 	_show_page(false)
 	_view_hero(_first_living_hero())
+	_start_light_min = int(LightSystemScript.tier(mini(int(GameState.mission_region_data.get("initial_light", GameState.light_max())), GameState.light_max())).get("min", 0))
+	if not GameState.run_point.is_empty():
+		_log_line(tr("La cuadrilla sigue donde quedó: %s (%s).") % [GameState.mission_region_data.get("name", tr("la oscuridad")),
+			GameState.mission_difficulty.get("name", "")], "dddddd")
+		_run.resume.call_deferred()
+		return
 	_log_line(tr("La cuadrilla entra a %s (%s).") % [GameState.mission_region_data.get("name", tr("la oscuridad")),
 		GameState.mission_difficulty.get("name", "")], "dddddd")
 	# P6-02: the region's own dangers.
@@ -172,8 +188,8 @@ func _ready() -> void:
 	for l in GameState.mission_start_logs:
 		_log_line(l, "cc7744")
 	GameState.mission_start_logs = PackedStringArray()
-	_start_light_min = int(LightSystemScript.tier(GameState.mission_light).get("min", 0))
 	HintCardScript.fire(self, "map")  # P7-02
+	_run.mark("enter")
 	_enter_room()
 
 
@@ -283,6 +299,9 @@ func _keyboard(key: InputEventKey) -> bool:
 			if skill_bar and key.keycode in [KEY_LEFT, KEY_RIGHT]:
 				_cycle_target(-1 if key.keycode == KEY_LEFT else 1)
 				return true
+	if key.keycode == KEY_ESCAPE:
+		_menu.open()
+		return true
 	return false
 
 
@@ -868,6 +887,7 @@ func _reorder_party(hero: Dictionary, delta: int) -> void:
 	var after: int = FormationScript.position_of(hero, GameState.party)
 	if after != before:
 		_log_line(tr("%s pasa a la posición %d.") % [hero.get("name", "?"), after], "88aacc")
+		_run.touch()
 	_refresh_all()
 
 
@@ -882,6 +902,7 @@ func _on_equipment_changed(message: String) -> void:
 		_refresh_all()
 		_combat.spend_turn_on_equipment()
 		return
+	_run.touch()
 	_refresh_all()
 
 
@@ -1019,6 +1040,7 @@ func _on_item_pressed(item_id: String) -> void:
 			Sfx.play("item_use")
 			for l in GameState.use_item_outside_combat(item_id, target):
 				_log_line(l, "")
+			_run.touch()
 			_refresh_all()
 		_:
 			_log_line(tr("Ahora no."), "888888")
@@ -1041,10 +1063,12 @@ func _on_room_clicked(node_id: String) -> void:
 	if not GameState.move_to_node(node_id):
 		return
 	Sfx.play("footstep")
+	_run.mark("enter")
 	_enter_room()
 
 
-func _enter_room() -> void:
+## The room the party stands in, with the map's actions and nothing pending.
+func _show_room() -> void:
 	_set_background(_region_bg("background", BG_EXPLORE))
 	_close_event()
 	_clear_skills()
@@ -1055,6 +1079,10 @@ func _enter_room() -> void:
 	_mode = Mode.EXPLORE
 	_refresh_all()
 	_show_explore_actions()
+
+
+func _enter_room() -> void:
+	_show_room()
 	if GameState.pending_scout_note != "":
 		_log_line(GameState.pending_scout_note, "88aacc")
 		GameState.pending_scout_note = ""
@@ -1073,6 +1101,7 @@ func _enter_room() -> void:
 		_show_result(str(first["name"]), str(first["text"]), lines, func():
 			_refresh_all()
 			if not _check_wipe():
+				_run.mark("entered")
 				_after_room_entry())
 		return
 	_after_room_entry()
@@ -1156,6 +1185,7 @@ func _on_snuff_pressed() -> void:
 	if lost > 0:
 		Sfx.play("light")
 		_narrate(tr("Bajan la mecha de la candela (-%d Luz). Ahora: %s.") % [lost, LightSystemScript.tier_name(GameState.mission_light)])
+		_run.touch()
 	_refresh_all()
 	_show_explore_actions()
 
@@ -1189,6 +1219,7 @@ func _hunger_meal(fed: int) -> void:
 		Sfx.play("eat")
 	for l in GameState.travel_meal(fed):
 		_log_line(l, "cc7744" if fed < CampingSystemScript.travel_meal_cost(GameState.party) else "ffd27a")
+	_run.mark("entered")
 	_close_event()
 	_mode = Mode.EXPLORE
 	_refresh_all()
@@ -1236,7 +1267,7 @@ func _resolve_event(text: String, lines: PackedStringArray = PackedStringArray()
 	_narrate(text)
 	_refresh_all()
 	if not _check_wipe():
-		_show_result(title, text, lines, _mission.after_room)
+		_run.show_result(title, text, lines, "after_room")
 
 
 ## Good (1), bad (-1) or neutral (0) for one result line: what the code that wrote it said
@@ -1480,7 +1511,7 @@ func _apply_outcome(text: String, outcome: Dictionary) -> void:
 		GameState.ledger_add("ambushes")
 		GameState.build_ambush_context(GameState.current_node_id, amb if amb is Array else [])
 		lines.append(ResultTone.bad(tr("¡Emboscada!")))
-		_show_result(title, text, lines, func(): _start_combat_from_context(GameState.current_node_id))
+		_run.show_result(title, text, lines, "fight")
 		return
 	_resolve_event(text, lines)
 
@@ -1520,9 +1551,26 @@ func _camp_begin() -> void:
 	_camp_hands = {}
 	for h in CampingSystemScript.living(GameState.party):
 		_camp_hands[int(h.get("uid", 0))] = CampingSystemScript.deal_hand(h, GameState.camp_extra_class_skills())
+	_mark_camp("meal")
 	_log_line(tr("Encienden la fogata (-1 leña)."), "ffd27a")
 	_barks.say("camp")
 	_camp_meal()
+
+
+## P9-13: the camp as it is, in the save.
+func _mark_camp(phase: String) -> void:
+	_run.mark("camp", {"phase": phase, "respite": _camp_respite, "used": _camp_used, "watch": _camp_watch, "hands": _camp_hands})
+
+
+func _camp_resume(p: Dictionary) -> void:
+	_camp_respite = int(p["respite"])
+	_camp_used = p["used"].duplicate()
+	_camp_watch = bool(p["watch"])
+	_camp_hands = p["hands"].duplicate(true)
+	if str(p["phase"]) == "meal":
+		_camp_meal()
+	else:
+		_camp_respite_menu()
 
 
 func _camp_meal() -> void:
@@ -1542,6 +1590,7 @@ func _camp_meal() -> void:
 			_log_line("%s. %s" % [meal.get("name", ""), meal.get("text", "")], "ffd27a")
 			for l in CampingSystemScript.apply_meal(meal, GameState.party):
 				_log_line(l, "cc7744")
+			_mark_camp("respite")
 			_refresh_all()
 			_camp_respite_menu()
 		)
@@ -1614,6 +1663,7 @@ func _camp_use(user: Dictionary, sk: Dictionary, ally: Dictionary) -> void:
 	var peace: String = BondsScript.care(GameState.bonds, user, ally)  # P9-11c
 	if peace != "":
 		_log_line(peace, "66aa66")
+	_mark_camp("respite")
 	_refresh_all()
 	_camp_respite_menu()
 
@@ -1677,6 +1727,7 @@ func _start_combat_from_context(node_id: String) -> void:
 	var squad: Array = ctx.get("enemies", [])
 	if squad.is_empty():
 		return
+	_run.mark("fight")  # P9-13: closing the game starts this fight over, with the same dice
 	_mode = Mode.COMBAT
 	_combat_node_id = node_id
 	# For the battle result card (P5-10): how each hero walked in.
@@ -2014,6 +2065,7 @@ func _on_combat_fled() -> void:
 	_show_explore_actions()
 	_narrate(tr("La cuadrilla retrocede a %s. Lo que dejaron atrás sigue ahí.") % nd.get("label", tr("la sala anterior")))
 	_view_hero(_viewed_hero if not _viewed_hero.get("dead", false) else _first_living_hero())
+	_run.mark("idle")
 	_refresh_all()
 
 
@@ -2072,16 +2124,10 @@ func _on_combat_over(victory: bool) -> void:
 		GameState.mission_boss_down()
 		_mission.open_done(tr("%s ha caído. La corrupción del sótano retrocede… por ahora.") % GameState.combat_context.get("enemies", [{}])[0].get("name", tr("El jefe")))
 		return
-	await get_tree().create_timer(0.6).timeout
-	_leave_fight()
 	# The battle card (P5-10); after a roaming mini-boss in a curio or trap room, the room's
 	# own event is still there once it is closed.
-	var after := func():
-		if roaming and not GameState.is_node_cleared(_combat_node_id):
-			_resolve_room()
-		else:
-			_mission.after_fight()
-	_show_battle_result(tr("¡Victoria!"), won_pay, drops, after)
+	_run.show_battle({"pay": won_pay, "drops": drops, "start": _battle_start,
+		"then": "room" if roaming and not GameState.is_node_cleared(_combat_node_id) else "after_fight"}, 0.6)
 
 
 ## The stage after a won fight: the enemies gone, the party exploring again.
@@ -2100,6 +2146,11 @@ func _leave_fight() -> void:
 
 func _end_expedition(reason: String, text: String) -> void:
 	GameState.log_mission_end(reason)
+	_run.mark("end", {"reason": reason, "text": text})
+	_show_end(reason, text)
+
+
+func _show_end(reason: String, text: String) -> void:
 	_mode = Mode.ENDED
 	_clear_skills()
 	_open_event(tr("Fin de la expedición"), text)

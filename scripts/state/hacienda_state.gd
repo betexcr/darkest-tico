@@ -1,6 +1,6 @@
 extends "res://scripts/state/state_core.gd"
 
-## GameState, layer 2 of 6 (P9-02, doc 13 §1): the hacienda between expeditions. Shops and their weekly
+## GameState, layer 2 of 7 (P9-02, doc 13 §1): the hacienda between expeditions. Shops and their weekly
 ## stock, skills and gear ranks, recruits, the party, EBAIS, bookings, building upgrades, the week, town events.
 
 
@@ -643,14 +643,8 @@ func heal_hero(hero: Dictionary) -> String:
 	return tr("En el EBAIS atienden a %s: PV al máximo (-%d ₡).") % [hero.get("name", "?"), cost]
 
 
-## One week passes after every expedition (doc 02 §1): the fallen leave the roster,
-## survivors leave Al Borde, recruits rotate.
-## `went_out` false: the dev menu's "next week" with no expedition (everyone stayed home, no
-## expedition quirks); everything else is the same week change.
-func end_of_expedition_week(went_out: bool = true) -> void:
-	# P5-02: who stayed home this week without a booking (decided before the week turns).
-	var rested: Array = roster.filter(func(h): return h is Dictionary and not h.get("dead", false) and (not went_out or not is_in_party(h)) and not hero_busy(h))
-	week += 1
+## The fallen go to the graveyard; survivors shake off what the expedition put on them. Returns the fallen's names.
+func _party_comes_home() -> PackedStringArray:
 	var fallen: PackedStringArray = PackedStringArray()
 	for k in range(roster.size() - 1, -1, -1):
 		var h: Dictionary = roster[k]
@@ -670,6 +664,18 @@ func end_of_expedition_week(went_out: bool = true) -> void:
 	for k in range(party.size() - 1, -1, -1):
 		if bool(party[k].get("dead", false)):
 			party.remove_at(k)
+	return fallen
+
+
+## One week passes after every expedition (doc 02 §1): the fallen leave the roster,
+## survivors leave Al Borde, recruits rotate.
+## `went_out` false: the dev menu's "next week" with no expedition (everyone stayed home, no
+## expedition quirks); everything else is the same week change.
+func end_of_expedition_week(went_out: bool = true) -> void:
+	# P5-02: who stayed home this week without a booking (decided before the week turns).
+	var rested: Array = roster.filter(func(h): return h is Dictionary and not h.get("dead", false) and (not went_out or not is_in_party(h)) and not hero_busy(h))
+	week += 1
+	var fallen: PackedStringArray = _party_comes_home()
 	var quirk_lines: PackedStringArray = _roll_expedition_quirks() if went_out else PackedStringArray()
 	# P5-02: a week at home without a booking takes the edge off (no money needed, so a
 	# broke hacienda can still recover). The Iglesia/Cantina do much more.
