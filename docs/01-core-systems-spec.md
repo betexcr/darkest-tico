@@ -284,22 +284,36 @@ Implemented (P2-01, P2-09). Data: `data/traps.json`, `data/curios.json`. Both us
 
 ## 5) Mission and Objective System
 
+Built in P9-10 (2026-12-22). Numbers and texts: `data/missions.json`; rules: `scripts/domain/missions.gd`; the code's shape: doc 13 §3.9.
+
+**The week's offers.** Every week the hacienda gets 3 *encargos* (`offers.per_week`) spread over the open regions, each with a type and a length, and the player picks one on the board ("Encargo:" in the hub's bar). Next to them there is always one **boss hunt** per open region, cleared or not. A card says what to do, how many rooms, the pay, the experience, the Reliquias, an item when there is one, and the provisions it takes.
+
+**Only the boss hunt** clears a region, opens the next ones, and gives the grandfather's memories, the pieces of the portal key and Fragmentos Infernales. The Portón offers only its acts.
+
+**When the objective is met** the party chooses: go home and get paid, or keep exploring. Nothing is paid until they go home, so if they fall while staying, the mission is lost. "Abandonar expedición" becomes "Volver a la hacienda".
+
+**A room of the mission** (marked **E** on the map) offers 2–4 choices. A choice's cost is always on its button (an item, Luz, part of the pay); what may go wrong never is (owner 2026-11-22). Every room has a choice that costs neither an item nor Luz, so nobody gets stuck, and "Dejarlo para después" leaves the room as it is.
+
 ### 5.1 Mission Types
 
-- Explore X% of map.
-- Purge corrupted altar.
-- Recover relic set.
-- Defeat roaming elite.
-- Kill regional boss.
-- Escort survivor to exit.
+| Type | What the party does | What makes it different |
+|---|---|---|
+| **Vencer al jefe** (`jefe`) | Reach the boss and beat it | The region's fixed map size (10–13 rooms), as before P9-10 |
+| **Reconocer el terreno** (`explorar`) | Map 85 / 80 / 75% of the rooms | A cleared room counts, and so does one seen from a *mirador* (1 / 2 / 3 on the map): draw it with care (−15 Luz, 2 rooms around), climb higher (3 rooms around, may end in a fall) or take a look (the rooms next door). It trades Luz and risk for fewer rooms to walk |
+| **Limpiar los altares** (`altares`) | Clean 1 / 2 / 3 altars, far from the entrance and on the map from the start | A race against the Luz: each altar still standing takes 3 / 2 / 1 more Luz on every move. Holy water cleans one at once; breaking it wakes an elite; praying it backwards costs stress and may leave a curse for 3 fights |
+| **Los santos robados** (`santos`) | Pick up 3 / 4 / 6 wooden saints spread over the map | Each one takes 2 alforja spaces until they go home (with no room, the party leaves things behind). In rooms already cleared, 4% per saint carried that something catches up with them (at most 1 / 2 / 3 times). Wrapping costs Luz or a bandage; carrying it as it is may chip it (−10% pay) |
+| **Espanto suelto** (`caza`) | Find and beat a named elite (two per region, 120% of an elite's PV; alone on short missions, with one companion on the others) | It walks from room to room and is not on the map. 2 / 3 / 4 trails say which way and how far it is; with 2 / 2 / 3 read it is on the map. Read one (−12 Luz), leave bait (2 gallo pinto: it also comes near) or shout (stress; it attacks here and now). Whoever knows more strikes first: tracked or baited, the party; with no trail read or after shouting, the beast. After 5 rounds it runs far away, keeps its wounds (up to 70%) and stays on the map. It replaces the region's roaming mini-boss and gives no Fragmentos |
+| **Sacar a un vecino** (`vecino`) | Find a named neighbour in a far room and bring them back to the entrance alive | They have PV (26 × the difficulty's enemy damage) and never fight. Getting them out: beat 3 guards, sneak (−20 Luz, may end in a surprise fight and a wound) or sign a voucher (−35% pay). Then they walk, or a hero carries them: half the damage, but −2 speed and −4 dodge for that hero. In fights, 22% of the enemies' single-target attacks go to them unless a hero is on Guard. On the way back the guards come after them: +7% per move, in rooms already cleared, at most 1 / 2 / 3 times. A bandage heals 35%, a night at the fogata 50%. Arriving with 75% of their PV pays 15% more. If they die the mission is lost and everyone gains 15 stress; going home without them, once found, costs 10 |
 
 ### 5.2 Mission Length Tiers
 
-- Short: 8-12 nodes
-- Medium: 13-18 nodes
-- Long: 19-26 nodes
+| Length | Rooms | Camps / firewood | Elites | Pay | XP | Extra Reliquias | Extra item |
+|---|---|---|---|---|---|---|---|
+| Corta | 8–12 | 0 / 0 | 1 | ×0.7 | ×0.5 | 0 | no |
+| Media | 13–18 | 1 / 1 | 1 | ×1.2 | ×1 (the difficulty's XP, as a boss hunt) | +1 | 40% |
+| Larga (from week 3) | 19–26 | 2 / 2 | 2 | ×1.8 | ×1.5 | +2 | always |
 
-Longer missions increase reward multipliers and roster fatigue.
+The pay is the region's objective pay × the length × the type (`reward_mult`) × the difficulty. The recommended provisions scale with the length too (×0.75 / ×1.2 / ×1.8), plus what the type needs.
 
 ### 5.3 Failure/Retreat
 

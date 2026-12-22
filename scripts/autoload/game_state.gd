@@ -3,7 +3,7 @@ extends "res://scripts/state/campaign_save.gd"
 ## Party, currencies, JSON catalogs, expedition mission (in-memory only during play).
 ## P9-02 (doc 13 §1): this autoload is the top of a chain of scripts, one per part of the game, so every
 ## caller keeps using `GameState.x`:
-##   scripts/state/state_core.gd → hacienda_state.gd → expedition_state.gd → campaign_save.gd → this file.
+##   scripts/state/state_core.gd → hacienda_state.gd → expedition_state.gd → mission_state.gd → campaign_save.gd → this file.
 ## Here: boot, item and hero cards, equipment, story, hints, the dev menu.
 
 
@@ -120,6 +120,7 @@ func reset_party_from_catalog(random_classes: bool = false) -> void:
 	refresh_recruits()
 	refresh_feria()
 	refresh_taller()
+	refresh_mission_offers()
 	reset_week_counters()
 
 

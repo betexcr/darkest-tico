@@ -51,6 +51,8 @@ const SETTLE_FRAMES := 12
 const FIGHT_FRAMES := 240
 ## With --textures, the fight is sampled every this many frames.
 const SAMPLE_EVERY := 15
+## The symbols the game shows and its font lacks (see _load_symbol_fonts).
+const SYMBOLS := "₡⚠✔✕✗←→↑↓↔▲▼▸▾◆◇○●"
 
 var _opts := {"expeditions": -1, "warmup": -1, "skip-imports": false, "budget": BUDGET_PATH, "report": "", "json": "", "textures": "",
 	"seed": 7, "pck": "", "no-fail": false, "orphans": false, "state-sizes": false}
@@ -104,6 +106,7 @@ func _run() -> void:
 	print("perf_probe: Godot %s, %s, renderer %s, %d expeditions" % [Engine.get_version_info().get("string", "?"),
 		OS.get_name(), _renderer, int(_opts["expeditions"])])
 	await process_frame
+	_load_symbol_fonts()
 	_gs = root.get_node("GameState")
 	_res["counts"]["boot"] = _snap()
 
@@ -185,6 +188,15 @@ func _run() -> void:
 	_main.queue_free()
 	await process_frame
 	quit(0 if _fails.is_empty() or bool(_opts["no-fail"]) else 1)
+
+
+## The game's font lacks these symbols, so the system lends its own fonts the first time one is
+## drawn and keeps them (Windows: Segoe UI Emoji and Symbol, 17 MB, once). Loaded here, before
+## any count, or the leak check takes them for growth when a symbol first shows late (P8-10).
+func _load_symbol_fonts() -> void:
+	var line := TextLine.new()
+	line.add_string(SYMBOLS, root.get_theme_default_font() if root.get_theme_default_font() != null else ThemeDB.fallback_font, 16)
+	line.get_size()
 
 
 func _abort(why: String) -> void:
@@ -629,7 +641,9 @@ func _over(what: String, value: float, limit, unit: String = "") -> void:
 
 
 func _check_budget() -> void:
-	var lb: Dictionary = _budget.get("load_ms", {})
+	var lb: Dictionary = _budget.get("load_ms", {}).duplicate()
+	if OS.get_name() == "Windows":
+		lb.merge(_budget.get("load_ms_windows", {}), true)
 	for k in ["title", "hub", "map", "fight"]:
 		if not _res["load_ms"].has(k):
 			_fails.append("no %s load time (the %s was never reached)" % [k, k])

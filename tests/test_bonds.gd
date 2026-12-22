@@ -210,7 +210,7 @@ func _run() -> void:
 
 	print("Save")
 	var data: Dictionary = JSON.parse_string(JSON.stringify(gs.to_save_dict()))
-	_check(int(data["version"]) == 24 and data["bonds"].size() == 2, "saved per pair in v24")
+	_check(int(data["version"]) >= 24 and data["bonds"].size() == 2, "saved per pair since v24")
 	gs.bonds = {}
 	gs.apply_save_data(data)
 	_check(gs.bonds.size() == 2 and gs.bond_between(gs.roster[0], gs.roster[1]) != "", "and loaded back")

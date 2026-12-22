@@ -6,6 +6,12 @@ const BalanceScript := preload("res://scripts/domain/balance.gd")
 ## up/down/left/right. The room farthest from the entrance (a dead end) is the boss room.
 ## Output uses the region JSON shape (nodes, edges, start_node, objective_node) plus
 ## "pos": [x, y] on each node and "undirected": true.
+##
+## Missions other than the boss hunt (P9-10, scripts/domain/missions.gd generator()) add two keys:
+## no_boss (no boss room, objective_node ""; min_boss_distance then asks how far the farthest dead
+## end must be) and mission_spots [{kind, count, min_share, far, labels}]: rooms of type "mission"
+## with a "mission_kind", placed as far from each other as the map allows. Without them nothing
+## changes, down to the order of the dice, so a seed still gives the same boss hunt.
 
 const DIRS := [Vector2i(1, 0), Vector2i(-1, 0), Vector2i(0, 1), Vector2i(0, -1)]
 
@@ -88,7 +94,10 @@ static func _generate_once(gen: Dictionary, seed_value: int) -> Dictionary:
 	types.resize(cells.size())
 	types.fill("")
 	types[0] = "safe"
-	types[boss] = "boss"
+	var no_boss: bool = bool(gen.get("no_boss", false))
+	if not no_boss:
+		types[boss] = "boss"
+	var kinds: Dictionary = _place_spots(gen.get("mission_spots", []), types, adj, dist, boss)
 	var pool: Array = []
 	for k in cells.size():
 		if types[k] == "":
@@ -161,6 +170,12 @@ static func _generate_once(gen: Dictionary, seed_value: int) -> Dictionary:
 			"trap":
 				if not Array(gen.get("traps", [])).is_empty():
 					nd["trap_id"] = _pick(gen.get("traps", []), rng)
+			"mission":
+				var spot: Dictionary = kinds[k]
+				nd["mission_kind"] = str(spot.get("kind", ""))
+				var names: Array = spot.get("labels", [])
+				if not names.is_empty():
+					nd["label"] = str(names[int(spot["nth"]) % names.size()])
 			"boss":
 				nd["is_boss"] = true
 				nd["enemy_id"] = str(gen.get("boss_enemy_id", "espanto"))
@@ -176,11 +191,45 @@ static func _generate_once(gen: Dictionary, seed_value: int) -> Dictionary:
 		"nodes": nodes,
 		"edges": edges,
 		"start_node": "r0",
-		"objective_node": "r%d" % boss,
+		"objective_node": "" if no_boss else "r%d" % boss,
 		"undirected": true,
 		"seed": seed_value,
 		"boss_distance": max_d,
 	}
+
+
+## Marks the rooms a mission needs (P9-10) as type "mission" in `types`; returns {room index:
+## {kind, labels, nth}}. Each spot goes to the free room farthest from the entrance and from the
+## spots already placed, so they spread over the map; `far` sends the first one to the farthest
+## dead end. A small map that has no room far enough takes the best there is: every spot is placed.
+static func _place_spots(spots: Array, types: Array, adj: Array, dist: Array, farthest: int) -> Dictionary:
+	var out: Dictionary = {}
+	# Steps from each room to the nearest of the entrance and the spots placed so far.
+	var near: Array = dist.duplicate()
+	for s in spots:
+		var need: float = float(s.get("min_share", 0.0)) * int(dist[farthest])
+		for n in int(s.get("count", 0)):
+			var best: int = -1
+			var best_score: float = -1.0
+			for k in types.size():
+				if types[k] != "":
+					continue
+				var score: float = float(near[k])
+				if int(dist[k]) < need:
+					score /= types.size()
+				if bool(s.get("far", false)) and n == 0 and k == farthest:
+					score = INF
+				if score > best_score:
+					best = k
+					best_score = score
+			if best < 0:
+				break
+			types[best] = "mission"
+			var from_here: Array = _bfs(adj, best)
+			for k in near.size():
+				near[k] = mini(int(near[k]), int(from_here[k]))
+			out[best] = {"kind": str(s.get("kind", "")), "labels": s.get("labels", []), "nth": n}
+	return out
 
 
 ## Leader first (front rank), then 0..n extra members from the normal pool (P1-02).
