@@ -1,5 +1,5 @@
 {
-  "_doc": "Mission types and lengths (P9-10, doc 01 §5, doc 13 §3.9). Rules: scripts/domain/missions.gd (pure) and scripts/state/mission_state.gd (the running mission); screens: scripts/hacienda/mission_board.gd, scripts/expedition/mission_flow.gd, scripts/expedition/mission_tracker.gd. offers: how many a week (never for a `final` region; the boss hunt `jefe` is always on offer apart from these). lengths: rooms [min, max], camps, firewood, elites, min_combat, extra_links and min_far (least distance to the farthest dead end) replace the region generator's; xp_mult on the difficulty's XP, reward_mult on the region's objective_reward_colones, reliquias added to the difficulty's, provisions_mult on the region's kits, item_pct = chance that the pay includes a piece of equipment (picked and shown when the offer is made), weight and min_week for the weekly draw. types: name, text (the hub card), objective (with the number that has to be done), tracker (short line on the expedition screen), done_text, goal {length: N} or goal_pct {length: % of the rooms}, provisions (extra items per goal step), reward_mult, spots (rooms the map keeps for the mission: kind, count {length: N} or 'goal', min_share = least distance from the entrance as a share of the farthest room, far = the first one is the farthest dead end, shown = on the map from the start), rooms {kind: {name, text, options}}. Room options (also for class quests and the descent): id, label, text, optional item + qty and light (what it costs), effect {survey: N steps seen from here | ...}, outcome (curio vocabulary, GameState.apply_event_outcome), risk {pct, text, outcome, effect, pay_pct, fight} (what may go wrong instead of the option's own result: text and effect replace it when given, the rest is added), fight {pool: enemy_pool | elite_pool, count, extra, surprise} (won first, then the option counts), advance (a step of the objective), pay_pct (changes the objective's pay), tally (the line on the victory screen). Every room needs one option without item or Luz cost, so no mission can get stuck. regions: names per region. Player texts in Tico Spanish, doc 08 tone.",
+  "_doc": "Mission types and lengths (P9-10, doc 01 §5, doc 13 §3.9). Rules: scripts/domain/missions.gd (pure) and scripts/state/mission_state.gd (the running mission); screens: scripts/hacienda/mission_board.gd, scripts/expedition/mission_flow.gd, scripts/expedition/mission_tracker.gd. offers: how many a week (never for a `final` region; the boss hunt `jefe` is always on offer apart from these). lengths: rooms [min, max], camps, firewood, elites, min_combat, extra_links and min_far (least distance to the farthest dead end) replace the region generator's; xp_mult on the difficulty's XP, reward_mult on the region's objective_reward_colones, reliquias added to the difficulty's, provisions_mult on the region's kits, item_pct = chance that the pay includes a piece of equipment (picked and shown when the offer is made), weight and min_week for the weekly draw. types: name, text (the hub card), objective (with the number that has to be done), tracker (short line on the expedition screen), done_text, goal {length: N} or goal_pct {length: % of the rooms}, provisions (extra items per goal step), reward_mult, spots (rooms the map keeps for the mission: kind, count {length: N} or 'goal', min_share = least distance from the entrance as a share of the farthest room, far = the first one is the farthest dead end, shown = on the map from the start), rooms {kind: {name, text, options}}; light_tax {length: Luz that each step still to do takes on every move}, carry_slots (alforja spaces each step done takes until they go home), chase (something catches up in cleared rooms: per_carried % each, max {length: times}, count [min, max] enemies, text). Room options (also for class quests and the descent): id, label, text, optional item + qty and light (what it costs), effect {survey: N steps seen from here | ...}, outcome (curio vocabulary, GameState.apply_event_outcome), risk {pct, text, outcome, effect, pay_pct, fight} (what may go wrong instead of the option's own result: text and effect replace it when given, the rest is added), fight {pool: enemy_pool | elite_pool, count, extra, surprise} (won first, then the option counts), advance (a step of the objective), pay_pct (changes the objective's pay), tally (the line on the victory screen). Every room needs one option without item or Luz cost, so no mission can get stuck. regions: names per region. Player texts in Tico Spanish, doc 08 tone.",
   "offers": {
     "per_week": 3
   },
@@ -148,6 +148,172 @@
           ]
         }
       }
+    },
+    {
+      "id": "altares",
+      "name": "Limpiar los altares",
+      "text": "Alguien anda levantando altares a quien no se le reza, y mientras estén en pie la candela se cansa más rápido. Hay que ir y dejarlos en cero.",
+      "objective": "Limpiar los altares profanados: %d. Ya están marcados en el mapa. Cada uno en pie gasta más Luz por paso.",
+      "tracker": "Altares limpios",
+      "done_text": "No queda un altar en pie. La candela, por fin, alumbra como la gente.",
+      "goal": {
+        "corta": 1,
+        "media": 2,
+        "larga": 3
+      },
+      "reward_mult": 1.0,
+      "light_tax": {
+        "corta": 3,
+        "media": 2,
+        "larga": 1
+      },
+      "provisions": {
+        "agua_bendita": 1,
+        "candela_sebo": 0.5
+      },
+      "spots": [
+        {
+          "kind": "altar",
+          "count": "goal",
+          "min_share": 0.6,
+          "far": true,
+          "shown": true
+        }
+      ],
+      "rooms": {
+        "altar": {
+          "name": "Altar profanado",
+          "text": "Piedra negra, monedas ajenas y una lista de nombres. Alguno conocido. La candela se inclina hacia el altar como si la llamaran.",
+          "options": [
+            {
+              "id": "agua",
+              "label": "Lavarlo con agua bendita",
+              "item": "agua_bendita",
+              "advance": true,
+              "outcome": {
+                "stress_party": -6
+              },
+              "text": "El agua hierve al caer, chilla y se va por las ranuras con todo y nombres. Queda una piedra. Una piedra cualquiera.",
+              "tally": "Altares lavados con agua bendita: %d"
+            },
+            {
+              "id": "quebrar",
+              "label": "Quebrarlo a golpes",
+              "advance": true,
+              "fight": {
+                "pool": "elite_pool",
+                "count": 1,
+                "extra": 1,
+                "text": "Al primer golpe el altar se raja. Al segundo, alguien pregunta quién va a pagar eso."
+              },
+              "text": "Con el dueño fuera de discusión, el resto fue puro mazo.",
+              "tally": "Altares quebrados a golpes: %d"
+            },
+            {
+              "id": "desrezar",
+              "label": "Rezarle al revés",
+              "advance": true,
+              "outcome": {
+                "stress_party": 8
+              },
+              "text": "Van diciendo el rezo de atrás para adelante. La última palabra, que era la primera, apaga la piedra.",
+              "tally": "Altares rezados al revés: %d",
+              "risk": {
+                "pct": 45,
+                "text": "Alguien se equivoca en un amén y tienen que empezar otra vez, con el altar corrigiéndoles la pronunciación. Se apaga, pero algo se les queda pegado.",
+                "outcome": {
+                  "debuff": {
+                    "name": "Rezo torcido",
+                    "mods": {
+                      "accuracy": -4,
+                      "stress_pct": 10
+                    },
+                    "fights": 3,
+                    "party": true
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "santos",
+      "name": "Los santos robados",
+      "text": "De la ermita se llevaron los santos de madera, uno por uno. Pesan, estorban y no se pueden echar en cualquier lado; pero el pueblo los quiere de vuelta.",
+      "objective": "Recoger los santos de madera: %d. Cada uno ocupa 2 espacios de la alforja, y cargarlos atrae visitas en los cuartos ya despejados.",
+      "tracker": "Santos en la alforja",
+      "done_text": "Los santos van para la ermita. Uno que otro con una historia nueva que contar.",
+      "goal": {
+        "corta": 3,
+        "media": 4,
+        "larga": 6
+      },
+      "reward_mult": 1.05,
+      "carry_slots": 2,
+      "chase": {
+        "per_carried": 4,
+        "max": {
+          "corta": 1,
+          "media": 2,
+          "larga": 3
+        },
+        "count": [
+          2,
+          2
+        ],
+        "text": "Algo venía siguiendo el olor a cedro. Quiere el santo de vuelta, y no lo pide con buenos modos."
+      },
+      "spots": [
+        {
+          "kind": "santo",
+          "count": "goal",
+          "min_share": 0.25
+        }
+      ],
+      "rooms": {
+        "santo": {
+          "name": "Santo de madera",
+          "text": "Ahí está, de pie entre la mugre, con cara de llevar rato esperando. Es más pesado de lo que parece y tiene los dedos finos.",
+          "options": [
+            {
+              "id": "envolver",
+              "label": "Envolverlo con calma",
+              "light": 12,
+              "advance": true,
+              "text": "Mantas, mecate y paciencia. Queda como para mandarlo por encomienda.",
+              "tally": "Santos envueltos con calma: %d"
+            },
+            {
+              "id": "vendar",
+              "label": "Forrarlo con vendas",
+              "item": "venda_manta",
+              "advance": true,
+              "outcome": {
+                "stress_party": -3
+              },
+              "text": "Lo dejan como momia de velorio, pero entero. Hasta parece que respira mejor.",
+              "tally": "Santos forrados con vendas: %d"
+            },
+            {
+              "id": "al_hombro",
+              "label": "Echárselo al hombro y ya",
+              "advance": true,
+              "text": "Al hombro y para adelante. El santo no dijo nada, que es lo que se espera de un santo.",
+              "tally": "Santos al hombro: %d",
+              "risk": {
+                "pct": 40,
+                "text": "Un marco de puerta, un mal cálculo y un dedo menos. Del santo. En la ermita lo van a notar.",
+                "pay_pct": -10,
+                "outcome": {
+                  "stress_party": 4
+                }
+              }
+            }
+          ]
+        }
+      }
     }
   ],
   "regions": {
@@ -157,6 +323,19 @@
           "Respiradero alto",
           "Escalera de caracol",
           "Balcón de la cava"
+        ],
+        "altar": [
+          "Altar de sebo negro",
+          "Altar entre barriles",
+          "Altar de la libreta"
+        ],
+        "santo": [
+          "San Isidro entre costales",
+          "San Blas en un barril",
+          "San Roque sin el perro",
+          "Santa Bárbara bajo la escalera",
+          "San Cayetano empeñado",
+          "San Judas en la alacena"
         ]
       }
     },
@@ -166,6 +345,19 @@
           "Roble caído sobre la loma",
           "Peña sin neblina",
           "Copa de la ceiba"
+        ],
+        "altar": [
+          "Altar de musgo",
+          "Altar bajo la ceiba",
+          "Altar de huesos de danta"
+        ],
+        "santo": [
+          "San Isidro en el barreal",
+          "San Blas colgado de un bejuco",
+          "San Roque con un perro ajeno",
+          "Santa Bárbara en el tronco hueco",
+          "San Cayetano entre helechos",
+          "San Judas a media quebrada"
         ]
       }
     },
@@ -175,6 +367,19 @@
           "Torre del ingenio",
           "Loma del lindero",
           "Carreta sobre la loma"
+        ],
+        "altar": [
+          "Altar de bagazo",
+          "Altar de machetes clavados",
+          "Altar del trapiche viejo"
+        ],
+        "santo": [
+          "San Isidro de espantapájaros",
+          "San Blas en la paila",
+          "San Roque entre la caña",
+          "Santa Bárbara en la carreta",
+          "San Cayetano en la romana",
+          "San Judas al pie del ingenio"
         ]
       }
     },
@@ -184,6 +389,19 @@
           "Muro alto de la parroquia",
           "Balcón del cabildo",
           "Tejado sin tejas"
+        ],
+        "altar": [
+          "Altar en media calle",
+          "Altar de la casa cural",
+          "Altar de los avisos fúnebres"
+        ],
+        "santo": [
+          "San Isidro en el corredor",
+          "San Blas en la pulpería cerrada",
+          "San Roque en la plaza",
+          "Santa Bárbara en el campanario",
+          "San Cayetano en la ventanilla",
+          "San Judas en la escuela"
         ]
       }
     },
@@ -193,6 +411,19 @@
           "Labio del cráter",
           "Roca del vigía",
           "Cornisa de basalto"
+        ],
+        "altar": [
+          "Altar de azufre",
+          "Altar de piedra caliente",
+          "Altar al borde del cráter"
+        ],
+        "santo": [
+          "San Isidro chamuscado",
+          "San Blas en la grieta",
+          "San Roque entre piedra pómez",
+          "Santa Bárbara bajo la ceniza",
+          "San Cayetano junto a la fumarola",
+          "San Judas en la lava seca"
         ]
       }
     }

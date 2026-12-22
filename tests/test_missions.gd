@@ -129,6 +129,8 @@ func _run() -> void:
 	_offers()
 	_reachable()
 	_pay()
+	_altars()
+	_saints()
 	_abandon()
 	_saved()
 	_boss_hunt()
@@ -203,9 +205,13 @@ func _reachable() -> void:
 
 func _pay() -> void:
 	print("Pay, experience and what only the boss gives")
+	_fresh()
 	var before_clears: Dictionary = gs.regions_cleared.duplicate(true)
 	for type in _types():
 		var seen: Array = []
+		for h in gs.party:  # or they outgrow Aprendiz
+			h["resolve_xp"] = 0
+			h["resolve_level"] = 0
 		for length in _lengths():
 			seed(7)
 			_heal()
@@ -230,8 +236,70 @@ func _pay() -> void:
 	_check(gs.regions_cleared == before_clears and gs.fragmentos == 0, "none of them clears a region or gives Fragmentos")
 
 
+func _altars() -> void:
+	print("Limpiar los altares (P9-10b)")
+	_fresh()
+	seed(21)
+	_start("altares", "media", "bosque")
+	var altars: Array = gs.mission_rooms("altar")
+	_check(altars.size() == 2 and altars.all(func(a): return gs.scouted_node_ids.has(a)), "the altars are on the map from the start")
+	var decay: int = int(gs.mission_params["light_decay"])
+	var luz: int = gs.mission_light
+	gs.move_to_node(_toward(altars))
+	_check(luz - gs.mission_light == decay + 4 and not gs.mission_tracker()["notes"].is_empty(), "two standing altars take 4 more Luz on a move, and the tracker says so")
+	gs.current_node_id = altars[0]
+	var water: Array = gs.mission_options().filter(func(o): return o["id"] == "agua")
+	_check(not water[0]["enabled"] and water[0]["reason"] != "", "no holy water: that choice is blocked and says why")
+	gs.add_item("agua_bendita", 1)
+	var res: Dictionary = gs.mission_choose("agua")
+	_check(gs.item_count("agua_bendita") == 0 and int(gs.mission["have"]) == 1 and not res["fight"] and gs.is_node_cleared(altars[0]), "holy water cleans it and is spent")
+	gs.mission_update()
+	_check(int(gs.mission_params["light_tax"]) == 2, "one altar less, less Luz lost")
+	gs.current_node_id = altars[1]
+	res = gs.mission_choose("quebrar")
+	_check(bool(res["fight"]) and bool(gs.combat_context["is_elite"]) and int(gs.mission["have"]) == 1, "breaking it wakes an elite; nothing is done yet")
+	gs.mission_fight_won()
+	_check(gs.mission_update() and bool(gs.mission["done"]), "…and winning the fight cleans it")
+	gs.end_mission_abandon()
+
+
+func _saints() -> void:
+	print("Los santos robados (P9-10b)")
+	_fresh()
+	seed(22)
+	_start("santos", "media", "sotanos")
+	var saints: Array = gs.mission_rooms("santo")
+	var free: int = gs.inventory_slots()
+	gs.current_node_id = saints[0]
+	gs.mission_choose("al_hombro")
+	_check(int(gs.mission["carried"]) == 1 and gs.inventory_slots() == free - 2, "a saint takes 2 spaces")
+	_check(gs.mission_chase_pct() > 0, "…and draws what lives there")
+	gs.current_node_id = saints[1]
+	while gs.inventory.size() < gs.inventory_slots():
+		gs.inventory.append({"id": "gallo_pinto", "qty": 1})
+	gs.inventory[3] = {"id": "agua_bendita", "qty": 4}
+	_check(gs.mission_slots_short() == 2 and gs.mission_options().all(func(o): return not o["enabled"]), "a full alforja: it does not fit")
+	var leave: Array = gs.mission_leavable()
+	_check(str(leave[0]["id"]) == "gallo_pinto" and str(leave[-1]["id"]) == "agua_bendita", "what is worth least is offered first")
+	gs.mission_leave_stack(int(leave[0]["index"]))
+	gs.mission_leave_stack(int(gs.mission_leavable()[0]["index"]))
+	_check(gs.mission_slots_short() == 0 and bool(gs.mission_options()[-1]["enabled"]), "leaving two things behind makes room")
+	gs.mission_choose("al_hombro")
+	var hits: int = 0
+	gs.current_node_id = saints[0]
+	for _k in 400:
+		if gs.mission_chase() != "":
+			hits += 1
+	_check(hits == 2 and bool(gs.combat_context["is_ambush"]), "being followed stops at the length's limit (%d)" % hits)
+	gs.apply_objective_rewards()
+	_check(gs.inventory_slots() == free, "handing them over gives the spaces back")
+	gs.end_mission_abandon()
+	_check(gs.inventory_slots() == free, "…and so does giving up")
+
+
 func _abandon() -> void:
 	print("Abandoning and losing")
+	_fresh()
 	for type in _types():
 		seed(3)
 		_heal()
@@ -246,6 +314,7 @@ func _abandon() -> void:
 
 func _saved() -> void:
 	print("Plain data")
+	_fresh()
 	for type in _types():
 		seed(11)
 		_heal()

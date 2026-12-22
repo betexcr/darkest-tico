@@ -57,6 +57,16 @@ func setup(id: String, amount: int) -> void:
 	pressed.connect(func(): used.emit(item_id))
 
 
+## A space taken by something that is not an item (P9-10b: the saints the party carries).
+func setup_load(picture: String, tip: String) -> void:
+	setup("", 0)
+	icon = load(picture if ResourceLoader.exists(picture) else "res://assets/map_nodes/curio.png") as Texture2D
+	expand_icon = true
+	mouse_filter = Control.MOUSE_FILTER_STOP
+	tooltip_text = tip
+	add_theme_color_override("icon_disabled_color", Color(1.0, 0.95, 0.85))
+
+
 func _make_custom_tooltip(_for_text: String) -> Object:
 	if item_id == "":
 		return null

@@ -105,12 +105,17 @@ func _mission(type: String) -> void:
 		_gs.visited_node_ids.append(id)
 		ex._enter_room()
 		await _shot("%s_%s" % [type, kind])
-		ex._event_actions.get_child(0).pressed.emit()
+		var acts: Array = ex._event_actions.get_children().filter(func(b): return b is Button and not b.disabled and not b.is_queued_for_deletion())
+		acts[0].pressed.emit()
 		await _shot("%s_%s_after" % [type, kind])
 		await _close(ex)
 		if int(ex._mode) != 0:
 			ex._close_event()
 			ex._mode = 0
+	if _gs.mission_carry_slots() > 0:
+		ex._show_page(true)
+		await _shot(type + "_alforja")
+		ex._show_page(false)
 	_gs.mission["have"] = _gs.mission["need"]
 	_gs.mission["done"] = true
 	ex._mission.open_done(str(_gs.mission_summary()["done_text"]))

@@ -223,6 +223,8 @@ What the party is sent to do. Four pieces:
 
 **An option:** `id`, `label`, `text`, `tally` ("Altares: %d", for the victory screen); its cost: `item` + `qty`, `light`; what it does: `outcome` (the curios' vocabulary), `effect` (`survey: N` = map the rooms within N steps), `pay_pct`, `advance` (one step of the goal), `stay` (the room is not used up); `fight` {pool: enemy_pool / elite_pool, count, extra, surprise, text} is fought first, and the option happens once it is won; `risk` {pct, text, outcome, effect, pay_pct, fight} replaces the good ending that often.
 
+**Type keys that bend the expedition** (each one an override or a hook in `mission_state.gd`): `light_tax` {length: Luz per open step on every move, `mission_params["light_tax"]`}; `carry_slots` (alforja spaces per step done: `inventory_slots()` shrinks by `mission_carry_slots()`, `mission["carried"]`); `chase` {per_carried, max {length: times}, count, text} (`mission_chase()` when the party walks into a cleared room: a fight like an ambush, no pay).
+
 **Flow:** `mission_choose(id)` pays and resolves (or builds the fight: `combat_context["mission_option"]`, then `mission_fight_won()`); `mission_update()` recounts and returns true the one time the goal is met; `mission_goal_rooms()` lists rooms worth walking to (tests, bots). `is_boss_hunt()` guards everything only a boss gives.
 
 **Adding a type:** a row in `types`, its labels in every region, and, if it bends the expedition, an override in `mission_state.gd`. The validator (`check_missions`) and `tests/test_missions.gd` pick it up by themselves.

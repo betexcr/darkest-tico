@@ -942,6 +942,10 @@ func _refresh_inventory() -> void:
 		else:
 			b.setup("", 0)
 		_inventory.add_child(b)
+	for _k in GameState.mission_carry_slots():  # P9-10b: spaces the mission's load takes
+		var load_cell = InventorySlotScript.new()
+		load_cell.setup_load("res://assets/map_nodes/santo.png", tr("Santo de madera\nCada uno ocupa 2 espacios. Se entrega al volver a la hacienda."))
+		_inventory.add_child(load_cell)
 
 
 func _on_item_pressed(item_id: String) -> void:
@@ -1054,7 +1058,8 @@ func _resolve_room() -> void:
 		return
 	if GameState.is_node_cleared(nid):
 		_narrate(tr("%s (despejado).") % nd.get("label", nid))
-		_mission.after_room()
+		if not _mission.caught():
+			_mission.after_room()
 		return
 	Sfx.play("door")
 	match str(nd.get("type", "")):

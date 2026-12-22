@@ -172,7 +172,7 @@ func _mission_region(r: Dictionary) -> Dictionary:
 	var o: Dictionary = _starting_offer
 	mission = {"id": str(o.get("id", "")), "type": str(o.get("type", MissionsScript.BOSS)), "length": str(o.get("length", "")),
 		"region": str(r.get("region_id", "")), "pick": int(o.get("pick", 0)), "reward_item": str(o.get("reward_item", "")),
-		"reliquias": 0, "need": 1, "have": 0, "done": false, "failed": false, "stay": false, "pay_pct": 0, "tally": {}, "seen": []}
+		"reliquias": 0, "need": 1, "have": 0, "done": false, "failed": false, "stay": false, "pay_pct": 0, "tally": {}, "seen": [], "carried": 0, "chased": 0, "chase_moves": 0}
 	if o.is_empty():
 		return r
 	var type: Dictionary = _mission_type()
@@ -236,6 +236,7 @@ func mission_update() -> bool:
 		return false
 	if mission_counts_rooms():
 		mission["have"] = mission_nodes_index.keys().filter(func(id): return is_room_explored(str(id))).size()
+	_apply_light_tax()
 	if int(mission["have"]) < int(mission["need"]):
 		return false
 	mission["done"] = true
@@ -278,7 +279,95 @@ func mission_tracker() -> Dictionary:
 		if boss == "":
 			boss = str(_enemies_by_id.get(str(mission_region_data.get("generator", {}).get("boss_enemy_id", "")), {}).get("name", ""))
 		out["line"] = str(type.get("tracker", "")).replace("%s", boss)
+	elif not bool(mission["done"]):
+		out["notes"] = _mission_notes()
 	return out
+
+
+## The tracker's extra lines, each with its tone (ResultTone).
+func _mission_notes() -> Array:
+	var out: Array = []
+	var tax: int = int(mission_params.get("light_tax", 0))
+	if tax > 0:
+		out.append(ResultTone.bad(tr("Los altares en pie gastan %d de Luz más por paso.") % tax))
+	if mission_carry_slots() > 0:
+		out.append(tr("Los santos ocupan %d espacios de la alforja.") % mission_carry_slots())
+	return out
+
+
+# --- P9-10b: altars that eat the Luz, saints that fill the alforja ----------------------
+
+## Each altar still standing takes some Luz on every move (type `light_tax`, by length).
+func _apply_light_tax() -> void:
+	var tax = _mission_type().get("light_tax", null)
+	if tax is Dictionary:
+		mission_params["light_tax"] = int(tax.get(str(mission["length"]), 0)) * maxi(int(mission["need"]) - int(mission["have"]), 0)
+
+
+## Alforja spaces taken by what the mission has the party carry (type `carry_slots` each).
+func mission_carry_slots() -> int:
+	return int(mission.get("carried", 0)) * int(_mission_type().get("carry_slots", 0)) if mission_active else 0
+
+
+func inventory_slots() -> int:
+	return super.inventory_slots() - mission_carry_slots()
+
+
+## Spaces missing to pick up what is in this room (0 = it fits, or there is nothing to carry).
+func mission_slots_short() -> int:
+	return maxi(int(_mission_type().get("carry_slots", 0)) - (inventory_slots() - inventory.size()), 0) if not mission_room().is_empty() else 0
+
+
+## Stacks the party could leave behind to make room, the cheapest first: [{index, id, qty}].
+func mission_leavable() -> Array:
+	var out: Array = []
+	for k in inventory.size():
+		out.append({"index": k, "id": str(inventory[k]["id"]), "qty": int(inventory[k]["qty"])})
+	out.sort_custom(func(a, b): return _stack_worth(a) < _stack_worth(b))
+	return out
+
+
+func _stack_worth(s: Dictionary) -> int:
+	return int(get_item(str(s["id"])).get("price", 0)) * int(s["qty"])
+
+
+## Leaves a whole stack on the ground, for good.
+func mission_leave_stack(index: int) -> void:
+	if index >= 0 and index < inventory.size():
+		inventory.remove_at(index)
+
+
+# --- Being followed (type `chase`) ------------------------------------------------------
+
+func move_to_node(target_id: String) -> bool:
+	if not super.move_to_node(target_id):
+		return false
+	if not mission.is_empty():
+		mission["chase_moves"] = int(mission.get("chase_moves", 0)) + 1
+	return true
+
+
+## Chance in % that something catches up with the party in a room already cleared.
+func mission_chase_pct() -> int:
+	var c = _mission_type().get("chase", null)
+	if not c is Dictionary or bool(mission.get("done", false)) or bool(mission.get("failed", false)) \
+			or int(mission.get("chased", 0)) >= int(c.get("max", {}).get(str(mission.get("length", "")), 0)):
+		return 0
+	return int(c.get("per_carried", 0)) * int(mission.get("carried", 0))
+
+
+## Walking into a cleared room: rolls the chase. If it catches them, the fight is ready and this returns
+## what the log says; "" otherwise.
+func mission_chase() -> String:
+	var pct: int = mission_chase_pct()
+	if pct <= 0 or current_node_id == str(mission_region_data.get("start_node", "")) or randi() % 100 >= pct:
+		return ""
+	var c: Dictionary = _mission_type()["chase"]
+	mission["chased"] = int(mission.get("chased", 0)) + 1
+	mission["chase_moves"] = 0
+	ledger_add("ambushes")
+	build_ambush_context(current_node_id, c["count"])
+	return str(c.get("text", ""))
 
 
 # --- The mission's rooms ----------------------------------------------------------------
@@ -315,6 +404,8 @@ func _option_block(o: Dictionary) -> String:
 		return tr("No llevan %s.") % get_item(item).get("name", item)
 	if mission_light < int(o.get("light", 0)):
 		return tr("No les alcanza la Luz.")
+	if bool(o.get("advance", false)) and mission_slots_short() > 0:
+		return tr("No cabe en la alforja: ocupa %d espacios.") % int(_mission_type().get("carry_slots", 0))
 	return ""
 
 
@@ -367,6 +458,8 @@ func _resolve_option(o: Dictionary) -> Dictionary:
 	mission["tally"][id] = int(mission["tally"].get(id, 0)) + 1
 	if bool(src.get("advance", false)):
 		mission["have"] = int(mission["have"]) + 1
+		if _mission_type().has("carry_slots"):
+			mission["carried"] = int(mission.get("carried", 0)) + 1
 	if not bool(src.get("stay", false)):
 		mark_node_cleared(current_node_id)
 	var out: Dictionary = {"text": str(src.get("text", "")), "lines": lines, "fight": false}
@@ -416,6 +509,7 @@ func _build_mission_fight(spec: Dictionary, option_id: String) -> void:
 # --- The end ----------------------------------------------------------------------------
 
 func apply_objective_rewards() -> void:
+	mission["carried"] = 0  # handed over: the alforja has its spaces back
 	mission_params["objective_reward"] = int(round(int(mission_params.get("objective_reward", 0)) * maxf(100.0 + int(mission.get("pay_pct", 0)), 0.0) / 100.0))
 	super.apply_objective_rewards()
 	var item: String = str(mission.get("reward_item", ""))

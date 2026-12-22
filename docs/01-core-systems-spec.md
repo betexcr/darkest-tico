@@ -286,7 +286,8 @@ Built in P9-10 (2026-12-22). Numbers and texts: `data/missions.json`; rules: `sc
 |---|---|---|
 | **Vencer al jefe** (`jefe`) | Reach the boss and beat it | The region's fixed map size (10–13 rooms), as before P9-10 |
 | **Reconocer el terreno** (`explorar`) | Map 85 / 80 / 75% of the rooms | A cleared room counts, and so does one seen from a *mirador* (1 / 2 / 3 on the map): draw it with care (−15 Luz, 2 rooms around), climb higher (3 rooms around, may end in a fall) or take a look (the rooms next door). It trades Luz and risk for fewer rooms to walk |
-<!-- P9-10b -->
+| **Limpiar los altares** (`altares`) | Clean 1 / 2 / 3 altars, far from the entrance and on the map from the start | A race against the Luz: each altar still standing takes 3 / 2 / 1 more Luz on every move. Holy water cleans one at once; breaking it wakes an elite; praying it backwards costs stress and may leave a curse for 3 fights |
+| **Los santos robados** (`santos`) | Pick up 3 / 4 / 6 wooden saints spread over the map | Each one takes 2 alforja spaces until they go home (with no room, the party leaves things behind). In rooms already cleared, 4% per saint carried that something catches up with them (at most 1 / 2 / 3 times). Wrapping costs Luz or a bandage; carrying it as it is may chip it (−10% pay) |
 <!-- P9-10c -->
 <!-- P9-10d -->
 

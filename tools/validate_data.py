@@ -1430,6 +1430,16 @@ def check_missions(errors: list, items: dict, enemies: set, check_outcome) -> No
         per_length(f"{where} goal", t.get("goal", t.get("goal_pct")))
         if "goal_pct" in t and not all(whole(v, 1) and v <= 90 for v in t["goal_pct"].values()):
             errors.append(f"{where}: goal_pct may ask for at most 90% of the rooms")
+        if "light_tax" in t:
+            per_length(f"{where} light_tax", t["light_tax"])
+        if "carry_slots" in t and not (whole(t["carry_slots"], 1) and t["carry_slots"] * max(t["goal"].values()) <= 12):
+            errors.append(f"{where}: carry_slots must be >= 1 and leave half of the alforja free")
+        ch = t.get("chase")
+        if ch is not None:
+            per_length(f"{where} chase max", ch.get("max"))
+            if not any(whole(ch.get(k), 1) for k in ("per_carried", "per_move")) or not ch.get("text") \
+                    or not (isinstance(ch.get("count"), list) and len(ch["count"]) == 2 and 1 <= ch["count"][0] <= ch["count"][1] <= 4):
+                errors.append(f"{where}: chase needs per_carried or per_move, max, count [min, max] and text")
         kinds = {s.get("kind") for s in t.get("spots", [])}
         if kinds != set(t.get("rooms", {})):
             errors.append(f"{where}: every spot kind needs its rooms entry and the other way round")
