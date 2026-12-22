@@ -15106,7 +15106,7 @@ msgstr ""
 
 #: data/items.json
 msgctxt "data:items:items.pulsera_de_azabache:description"
-msgid "Contra el mal de ojo, como la de los chiquitos. La del mal de ojo, como a los chiquitos."
+msgid "Contra el mal de ojo, como la que les ponen a los chiquitos. Para esto nadie está muy viejo."
 msgstr ""
 
 #: data/items.json
@@ -17141,7 +17141,7 @@ msgstr ""
 
 #: data/statuses.json
 msgctxt "data:statuses:statuses.quemado:description"
-msgid "Pierde PV al inicio de cada turno por las quemaduras; atraviesa la protección. Se cura con sábila o ungüento (P6-13)."
+msgid "Pierde PV al inicio de cada turno por las quemaduras; atraviesa la protección. Se cura con sábila o ungüento."
 msgstr ""
 
 #: data/statuses.json

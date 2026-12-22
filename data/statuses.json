@@ -17,7 +17,7 @@
       "stacks": true,
       "color": "#e0701c",
       "letter": "Q",
-      "description": "Pierde PV al inicio de cada turno por las quemaduras; atraviesa la protección. Se cura con sábila o ungüento (P6-13)."
+      "description": "Pierde PV al inicio de cada turno por las quemaduras; atraviesa la protección. Se cura con sábila o ungüento."
     },
     "veneno": {
       "name": "Envenenado",
