@@ -1353,6 +1353,7 @@ def main() -> int:
     check_barks(errors, set(classes_of_heroes()))
     check_modifiers(errors)
     check_curse_rules(errors)
+    check_clauses(errors)
     check_item_sets(errors, items_raw, statuses_raw)
     check_missions(errors, items, set(enemies), check_outcome)
     check_i18n(errors, warnings)
@@ -2220,6 +2221,60 @@ def check_curse_rules(errors: list) -> None:
         known |= set(re.findall(r'"([a-z_]+)"', m.group(1))) if m else set()
     if known != set(CURSE_RULE_KEYS):
         errors.append("curse_rules.gd: FLAGS + NUMBERS must match CURSE_RULE_KEYS in tools/validate_data.py")
+
+
+# P9-12a, Otra vuelta: data/clauses.json. Keys match scripts/domain/clauses.gd EFFECT_KEYS. Every
+# value is a loss for the player, so it is always > 0; the ones that take a share stay under 100.
+CLAUSE_EFFECT_KEYS = {"foe_hp_pct", "foe_dmg_pct", "cost_pct", "light_decay_pct", "stress_pct", "beds",
+                      "reliquias_pct", "pay_pct", "hunger_moves", "death_pct"}
+CLAUSE_SHARES = {"reliquias_pct", "pay_pct", "death_pct"}
+
+
+def check_clauses(errors: list) -> None:
+    d = load(DATA / "clauses.json")
+    if not isinstance(d, dict) or not isinstance(d.get("clauses"), list) or not d["clauses"]:
+        errors.append("clauses.json: missing or invalid (needs a clauses list)")
+        return
+    src = (ROOT / "scripts/domain/clauses.gd").read_text(encoding="utf-8")
+    m = re.search(r"const EFFECT_KEYS := \[(.*?)\]", src, re.S)
+    if not m or set(re.findall(r'"([a-z_]+)"', m.group(1))) != CLAUSE_EFFECT_KEYS:
+        errors.append("clauses.gd: EFFECT_KEYS must match CLAUSE_EFFECT_KEYS in tools/validate_data.py")
+    seen, sums, last = set(), {}, 0
+    for c in d["clauses"]:
+        if not isinstance(c, dict) or not c.get("id"):
+            errors.append(f"clauses.json: clause without id: {c!r}"[:160])
+            continue
+        cid = c["id"]
+        if cid in seen:
+            errors.append(f"clauses.json: duplicate id '{cid}'")
+        seen.add(cid)
+        if set(c) != {"id", "name", "desc", "level", "effects"}:
+            errors.append(f"clauses.json: '{cid}' needs exactly id, name, desc, level, effects")
+            continue
+        for k in ("name", "desc"):
+            if not isinstance(c[k], str) or not c[k].strip():
+                errors.append(f"clauses.json: '{cid}' needs a Spanish {k}")
+        if re.search("maldici", f"{c['name']} {c['desc']}", re.I):
+            errors.append(f"clauses.json: '{cid}' says 'maldición', which is what a cursed trinket has")
+        if not _is_int(c["level"]) or not 1 <= c["level"] <= 5:
+            errors.append(f"clauses.json: '{cid}' level must be 1-5")
+        elif c["level"] < last:
+            errors.append(f"clauses.json: '{cid}': clauses go from the easiest to the hardest")
+        else:
+            last = c["level"]
+        if not isinstance(c["effects"], dict) or not c["effects"]:
+            errors.append(f"clauses.json: '{cid}' needs effects")
+            continue
+        for k, v in c["effects"].items():
+            if k not in CLAUSE_EFFECT_KEYS:
+                errors.append(f"clauses.json: '{cid}' unknown effect '{k}' (known: {sorted(CLAUSE_EFFECT_KEYS)})")
+            elif not _is_int(v) or v < 1:
+                errors.append(f"clauses.json: '{cid}' {k} must be a whole number >= 1")
+            else:
+                sums[k] = sums.get(k, 0) + v
+    for k in CLAUSE_SHARES:
+        if sums.get(k, 0) >= 100:
+            errors.append(f"clauses.json: all the clauses together take {sums[k]}% of {k}")
 
 
 def check_modifiers(errors: list) -> None:

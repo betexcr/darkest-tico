@@ -9,6 +9,7 @@ extends RefCounted
 ## "delete" (unreadable), "new" (empty).
 
 const CardScript := preload("res://scripts/ui/tooltip_card.gd")
+const ClausesScript := preload("res://scripts/domain/clauses.gd")
 
 const WIDTH := 700.0
 const BUTTON_WIDTH := 170.0
@@ -110,7 +111,18 @@ static func _chips(info: Dictionary, is_last: bool) -> Array:
 				out.append(CardScript.chip(I18n.t("Campaña ganada"), CardScript.GOOD, 10, CardScript.MARK_GOOD))
 			elif bool(info.get("final_arc", false)):
 				out.append(CardScript.chip(I18n.t("Portón abierto"), CardScript.HINT))
+			if ClausesScript.condena(info.get("clauses", [])) > 0:
+				out.append(clauses_chip(info["clauses"], 10))
 	return out
+
+
+## P9-12a: "Condena 7", with the signed clauses in its tooltip (also in the hub's banner).
+static func clauses_chip(ids: Array, size: int) -> Control:
+	var chip: Control = CardScript.chip(I18n.t("Condena %d") % ClausesScript.condena(ids), CardScript.BAD, size)
+	chip.name = "ClausesChip"
+	chip.tooltip_text = ClausesScript.tooltip(ids)
+	chip.mouse_filter = Control.MOUSE_FILTER_STOP
+	return chip
 
 
 static func _button(side: Control, node_name: String, text: String, tip: String) -> Button:

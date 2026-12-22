@@ -14,6 +14,7 @@ const FormationScript := preload("res://scripts/domain/formation.gd")
 const HeroDamageScript := preload("res://scripts/domain/hero_damage.gd")
 const StatusEffectsScript := preload("res://scripts/domain/status_effects.gd")
 const TrapRulesScript := preload("res://scripts/domain/trap_rules.gd")
+const CombatResolverScript := preload("res://scripts/domain/combat_resolver.gd")
 const LightSystemScript := preload("res://scripts/domain/light_system.gd")
 
 
@@ -484,6 +485,7 @@ func start_mission(region_path: String = "") -> bool:
 	mission_active = true
 	mission_difficulty = ResolveSystemScript.expedition(selected_difficulty_id, int(r.get("region_level", 0)), r.get("difficulty_mods", {}))
 	mission_event = TownEventsScript.mission_mods(active_event(), current_region_id)
+	_apply_campaign_rules()
 	_apply_mission_event_to_difficulty()
 	_place_roaming()
 	mission_firewood = int(r.get("firewood", CampingSystemScript.data().get("firewood_per_expedition", 1))) + int(mission_event.get("firewood", 0))
@@ -493,7 +495,7 @@ func start_mission(region_path: String = "") -> bool:
 	_prepare_party_for_mission()
 	mission_params = {
 		"light_decay": maxi(int(round(int(r.get("light_decay_per_move", 5)) * (1.0 + int(mission_event.get("light_decay_pct", 0)) / 100.0) \
-			* ModifiersScript.mult(active_modifier(), "light_decay_pct"))), 1),
+			* ModifiersScript.mult(active_modifier(), "light_decay_pct") * ClausesScript.up(clauses, "light_decay_pct"))), 1),
 		"objective_reward": int(r.get("objective_reward_colones", 0)),
 	}
 	combat_context.clear()
@@ -557,11 +559,17 @@ func _prepare_party_for_mission() -> void:
 			h["underlevel_stress_pct"] = ResolveSystemScript.underlevel_stress_pct(short)
 
 
-## Folds the event's XP / tough-mission / virtue modifiers into this mission.
-func _apply_mission_event_to_difficulty() -> void:
+## What the event, the season (P8-06) and the clauses (P9-12a) change in the pure rules while an
+## expedition runs. It lives in static variables, so a loaded expedition calls this again;
+## end_mission_abandon() puts them back.
+func _apply_campaign_rules() -> void:
 	StressSystemScript.virtue_bonus = float(mission_event.get("virtue_pct", 0)) / 100.0
-	# P8-06: the season's stress_pct holds for the whole expedition.
-	StressSystemScript.season_mult = ModifiersScript.mult(active_modifier(), "stress_pct")
+	StressSystemScript.season_mult = ModifiersScript.mult(active_modifier(), "stress_pct") * ClausesScript.up(clauses, "stress_pct")
+	CombatResolverScript.death_penalty = ClausesScript.total(clauses, "death_pct")
+
+
+## Folds the event's XP / tough-mission modifiers into this mission.
+func _apply_mission_event_to_difficulty() -> void:
 	var xp: float = float(mission_difficulty.get("xp", 2)) * (1.0 + float(mission_event.get("xp_pct", 0)) / 100.0)
 	var tough = mission_event.get("tough", null)
 	if tough is Dictionary:
@@ -653,7 +661,12 @@ func loot_mult() -> float:
 	# Town event bonus, times the Luz tier's loot bonus (darker pays more, P1-17).
 	# P8-06: and the season's loot_pct.
 	return (1.0 + float(mission_event.get("loot_pct", 0)) / 100.0) * LightSystemScript.loot_mult(mission_light) \
-		* ModifiersScript.mult(active_modifier(), "loot_pct")
+		* ModifiersScript.mult(active_modifier(), "loot_pct") * pay_mult()
+
+
+## P9-12a: the share of every colón the clauses leave (objective, fights, curios, bounties).
+func pay_mult() -> float:
+	return ClausesScript.down(clauses, "pay_pct")
 
 
 func items_mult() -> int:
@@ -669,6 +682,7 @@ func end_mission_abandon() -> void:
 	mission_event = {}
 	StressSystemScript.virtue_bonus = 0.0
 	StressSystemScript.season_mult = 1.0
+	CombatResolverScript.death_penalty = 0
 	for h in party:
 		if h is Dictionary:
 			h["camp_buffs"] = []
@@ -886,7 +900,12 @@ func _apply_low_light_stress_on_travel() -> void:
 
 ## Travel hunger (P1-18): time to stop and eat.
 func hunger_due() -> bool:
-	return moves_since_meal >= BalanceScript.int_of("hunger.every_moves")
+	return moves_since_meal >= hunger_every()
+
+
+## Moves between meals: the balance number less what a clause takes (P9-12a).
+func hunger_every() -> int:
+	return maxi(BalanceScript.int_of("hunger.every_moves") - ClausesScript.total(clauses, "hunger_moves"), 1)
 
 
 ## A hunger stop: `fed` gallo pinto are shared, one per hero (capped by what the party carries),
@@ -916,10 +935,25 @@ func missing_provisions(region_path: String = "", kit: String = "short") -> Arra
 		return out
 	if region_path == "":
 		prov = _mission_kit(prov)
+	prov = kit_under_clauses(prov)
 	for iid in prov:
 		var miss: int = int(prov[iid]) - item_count(str(iid))
 		if miss > 0:
 			out.append({"id": str(iid), "name": str(get_item(str(iid)).get("name", iid)), "missing": miss, "price": miss * item_price(str(iid))})
+	return out
+
+
+## P9-12a: a kit for this campaign's rules: more food when hunger comes sooner, more candles when
+## the Luz burns faster.
+func kit_under_clauses(kit: Dictionary) -> Dictionary:
+	if clauses.is_empty():
+		return kit
+	var out: Dictionary = kit.duplicate()
+	var more: Dictionary = {"gallo_pinto": BalanceScript.num("hunger.every_moves") / hunger_every(),
+		"candela_sebo": ClausesScript.up(clauses, "light_decay_pct")}
+	for id in more:
+		if out.has(id):
+			out[id] = ceili(int(out[id]) * float(more[id]) - 0.001)  # structural: float noise
 	return out
 
 
@@ -1081,12 +1115,12 @@ func make_enemy(enemy_id: String, squad_size: int, hp_mult: float = 1.0) -> Dict
 		hp *= float(scales[mini(squad_size, scales.size() - 1)])
 	hp *= float(mission_difficulty.get("enemy_hp", 1.0))
 	# P8-06: the season's enemy_hp_pct by family.
-	hp *= ModifiersScript.enemy_hp_mult(active_modifier(), str(en.get("family", "")))
+	hp *= ModifiersScript.enemy_hp_mult(active_modifier(), str(en.get("family", ""))) * ClausesScript.up(clauses, "foe_hp_pct")
 	en["hp_max"] = maxi(int(ceil(hp)), 1)
 	en["hp"] = en["hp_max"]
 	en["dead"] = false
 	en["accuracy"] = int(en.get("accuracy", 8)) + int(mission_difficulty.get("enemy_accuracy", 0))
-	en["dmg_mult"] = float(mission_difficulty.get("enemy_dmg", 1.0))
+	en["dmg_mult"] = float(mission_difficulty.get("enemy_dmg", 1.0)) * ClausesScript.up(clauses, "foe_dmg_pct")
 	en["stress_mult"] = float(mission_difficulty.get("enemy_stress", 1.0))
 	# Tougher tiers resist ailments more (doc 05 §4: +10% Veterano, +20% Campeón).
 	var er: int = int(mission_difficulty.get("enemy_resist", 0))
@@ -1169,7 +1203,7 @@ func clear_combat_return_flags() -> void:
 # --- Objective and end of the expedition ------------------------------------------------
 
 func apply_objective_rewards() -> void:
-	var rew: int = int(round(int(mission_params.get("objective_reward", 0)) * float(mission_difficulty.get("reward", 1.0))))
+	var rew: int = int(round(int(mission_params.get("objective_reward", 0)) * float(mission_difficulty.get("reward", 1.0)) * pay_mult()))
 	colones += rew
 	ledger_add("objective_colones", rew)
 	# P3-16: Reliquias del Abuelo for clearing the objective, by difficulty.

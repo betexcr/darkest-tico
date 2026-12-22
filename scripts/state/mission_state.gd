@@ -116,14 +116,14 @@ func mission_info(offer: Dictionary, path: String = "") -> Dictionary:
 		gen = r.get("generator", {})
 		var boss: String = str(r.get("boss_name", ""))
 		out.merge({"objective": str(type.get("objective", "")) % boss, "length": "", "rooms": gen.get("rooms", [0, 0]),
-			"colones": int(round(int(r.get("objective_reward_colones", 0)) * float(diff.get("reward", 1.0)))), "xp": int(diff.get("xp", 0)),
+			"colones": int(round(int(r.get("objective_reward_colones", 0)) * float(diff.get("reward", 1.0)) * pay_mult())), "xp": int(diff.get("xp", 0)),
 			"reliquias": int(diff.get("reliquias", 0)), "fragmentos": int(diff.get("fragmentos", 0)),
 			"boss": boss, "act": str(act.get("title", ""))})
 		out["picture"] = "res://assets/enemies/%s.png" % str(gen.get("boss_enemy_id", ""))
 		return out
 	out["text"] = str(mission_flavor(offer, str(type.get("flavor", ""))).get("text", out["text"]))
 	out.merge({"objective": mission_objective_text(offer), "length": str(length.get("name", "")), "rooms": length.get("rooms", [0, 0]),
-		"colones": int(round(MissionsScript.pay(type, length, int(r.get("objective_reward_colones", 0))) * float(diff.get("reward", 1.0)))),
+		"colones": int(round(MissionsScript.pay(type, length, int(r.get("objective_reward_colones", 0))) * float(diff.get("reward", 1.0)) * pay_mult())),
 		"xp": MissionsScript.xp(length, int(diff.get("xp", 1))), "reliquias": int(diff.get("reliquias", 0)) + int(length.get("reliquias", 0)),
 		"fragmentos": 0})
 	return out
@@ -152,7 +152,7 @@ func _mission_kit(region_kit: Dictionary) -> Dictionary:
 func mission_provisions(offer: Dictionary, path: String = "", kit: String = "short") -> Dictionary:
 	var where: String = region_path_of(str(offer["region"])) if not offer.is_empty() else path
 	var base: Dictionary = ExpeditionLoaderScript.load_region(where).get("provisions", {}).get(kit, {})
-	return base if offer.is_empty() else MissionsScript.kit(base, MissionsScript.type_of(str(offer["type"])), str(offer["length"]))
+	return kit_under_clauses(base if offer.is_empty() else MissionsScript.kit(base, MissionsScript.type_of(str(offer["type"])), str(offer["length"])))
 
 
 func is_region_cleared(region_id: String) -> bool:

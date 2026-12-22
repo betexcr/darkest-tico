@@ -351,6 +351,21 @@
       "see": ["tiendas", "reclutas"]
     },
     {
+      "id": "condena",
+      "category": "hacienda",
+      "title": "Otra vuelta y condena",
+      "text": "Al ganar una campaña se puede empezar Otra vuelta, desde el final o desde el inicio del juego. Es una campaña nueva en una partida vacía: no pasan ni héroes, ni colones, ni mejoras. Antes de empezar se escogen, una por una, las cláusulas que los notarios le agregan al contrato. Cada una hace la campaña más dura y suma puntos a la condena.",
+      "bullets": [
+        "Las cláusulas valen toda la campaña y no se cambian. En el pueblo están en la etiqueta de la condena, arriba.",
+        "Si firma cláusulas de precios, hambre o Luz, mandan ellas: los números de este Glosario son los de una campaña sin cláusulas.",
+        "Al ganar queda anotada la condena más alta, aunque después borre la partida."
+      ],
+      "see": [
+        "dificultad",
+        "temporadas"
+      ]
+    },
+    {
       "id": "reclutas",
       "category": "hacienda",
       "title": "Reclutas y camas",

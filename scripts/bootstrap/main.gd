@@ -23,6 +23,7 @@ func open_title() -> void:
 	var title := TitleScreenScene.instantiate() as Control
 	title.continue_requested.connect(_on_continue, CONNECT_ONE_SHOT)
 	title.new_campaign_requested.connect(_on_new_campaign, CONNECT_ONE_SHOT)
+	title.another_round_requested.connect(_on_another_round, CONNECT_ONE_SHOT)
 	add_child(title)
 
 
@@ -43,6 +44,16 @@ func _on_new_campaign(slot: int) -> void:
 	await _open_hub()
 
 
+## P9-12a: Otra vuelta, a new campaign in an empty slot with its clauses signed.
+func _on_another_round(slot: int, clauses: Array) -> void:
+	if not SaveService.start_slot(slot):
+		await open_title()
+		return
+	GameState.sign_clauses(clauses)
+	SaveService.save_game()
+	await _open_hub()
+
+
 func _clear() -> void:
 	for c in get_children():
 		c.queue_free()
@@ -55,6 +66,7 @@ func _open_hub() -> void:
 	if GameState.finale_pending():
 		var ending := EndingScreenScript.new()
 		ending.finished.connect(_open_hub, CONNECT_ONE_SHOT)
+		ending.another_round.connect(_on_another_round, CONNECT_ONE_SHOT)
 		add_child(ending)
 		return
 	SaveService.campaign_started = true

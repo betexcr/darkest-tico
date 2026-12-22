@@ -18,6 +18,7 @@ const ModifiersScript := preload("res://scripts/domain/modifiers.gd")
 const ItemSetsScript := preload("res://scripts/domain/item_sets.gd")
 const CurseRulesScript := preload("res://scripts/domain/curse_rules.gd")
 const BondsScript := preload("res://scripts/domain/bonds.gd")
+const ClausesScript := preload("res://scripts/domain/clauses.gd")
 
 
 const EQUIP_SLOTS := ["weapon", "armor", "accessory1", "accessory2"]
@@ -57,6 +58,9 @@ func light_max() -> int:
 # --- Campaign state ---------------------------------------------------------------------
 
 var week: int = 1
+## P9-12a, Otra vuelta: ids of the clauses signed when this campaign started ([] = a first round;
+## saved). Rules: scripts/domain/clauses.gd.
+var clauses: Array = []
 
 
 var _heroes_by_id: Dictionary = {}
@@ -218,7 +222,7 @@ func item_price(item_id: String) -> int:
 	# cost_discount is for ranks, not its shelf.
 	var shop: String = shop_of(item_id)
 	var up: float = 1.0 - upgrade_effect(shop, "cost_discount") if shop in ["feria", "pulperia"] else 1.0
-	return maxi(int(round(int(item.get("price", 0)) * (1.0 + pct / 100.0) * up)), 0)
+	return maxi(int(round(int(item.get("price", 0)) * (1.0 + pct / 100.0) * up * ClausesScript.up(clauses, "cost_pct"))), 0)
 
 
 ## Which hub shop sells an item (P4-18, owner 2026-11-17; P3-05a, owner 2026-11-20): the
@@ -541,6 +545,11 @@ func active_event() -> Dictionary:
 ## follows `week` only, so it needs nothing in the save.
 func active_modifier() -> Dictionary:
 	return ModifiersScript.active(week)
+
+
+## What a service of the town costs this week, as a multiplier: the town event times the clauses.
+func service_mult(service: String) -> float:
+	return TownEventsScript.service_mult(active_event(), service) * ClausesScript.up(clauses, "cost_pct")
 
 
 # --- Bonds between heroes (P9-11c, scripts/domain/bonds.gd) ------------------------------

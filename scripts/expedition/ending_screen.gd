@@ -7,10 +7,14 @@ extends Control
 ## Built in code; main.gd shows it whenever GameState.finale_pending() is true.
 
 signal finished
+## P9-12a: Otra vuelta, from the last page: an empty slot and the clauses signed.
+signal another_round(slot: int, clauses: Array)
 
 const CardScript := preload("res://scripts/ui/tooltip_card.gd")
 const StoryScript := preload("res://scripts/domain/story.gd")
 const RegionProgressScript := preload("res://scripts/domain/region_progress.gd")
+const ClausesScript := preload("res://scripts/domain/clauses.gd")
+const RoundCardScript := preload("res://scripts/ui/round_card.gd")
 
 const GOLD := Color(0.95, 0.82, 0.55)
 const DIM := Color(0.62, 0.58, 0.52)
@@ -129,14 +133,34 @@ func _show_ending(e: Dictionary) -> void:
 	_body.add_child(_label(_effect_line(e), 14, DIM))
 	_body.add_child(_label(" · ".join(stats_lines()), 14, DIM))
 	_body.add_child(_label(tr("La hacienda sigue: puede seguir jugando con su cuadrilla."), 13, DIM))
+	var row := HBoxContainer.new()
+	row.alignment = BoxContainer.ALIGNMENT_CENTER
+	row.add_theme_constant_override("separation", 14)
+	_body.add_child(row)
 	var b := Button.new()
 	b.text = tr("Volver a la hacienda")
 	b.custom_minimum_size = Vector2(260, 42)
 	b.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	CardScript.set_font_size(b, 18)
 	b.pressed.connect(func(): finished.emit())
-	_body.add_child(b)
+	row.add_child(b)
+	var again := Button.new()
+	again.name = "AnotherRound"
+	again.text = tr("Otra vuelta…")
+	again.tooltip_text = tr("Otra vuelta\nUna campaña nueva, en otra partida, con cláusulas que la hacen más dura. Esta queda guardada.")
+	again.custom_minimum_size = Vector2(200, 42)
+	CardScript.set_font_size(again, 18)
+	again.pressed.connect(show_round)
+	row.add_child(again)
 	_fit_picture.call_deferred()
+
+
+## P9-12a: the clauses of an Otra vuelta, or the notice that the three slots are taken.
+func show_round() -> AcceptDialog:
+	var slot: int = SaveService.free_slot()
+	if slot == 0:
+		return RoundCardScript.no_room(self)
+	return RoundCardScript.open(self, slot, func(ids): another_round.emit(slot, ids))
 
 
 ## P7-08 (found by tools/ui_audit.gd): at a big "Tamaño del texto" the page outgrew the screen
@@ -157,6 +181,11 @@ static func stats_lines() -> PackedStringArray:
 	out.append(I18n.t("Regiones limpiadas: %d") % RegionProgressScript.cleared_count(GameState.regions_cleared))
 	out.append(I18n.t("Héroes en la hacienda: %d") % GameState.roster.filter(func(h): return not bool(h.get("dead", false))).size())
 	out.append(I18n.t("Caídos: %d") % GameState.graveyard.size())
+	if not GameState.clauses.is_empty():
+		var wins: Array = Records.get_record("wins", [])
+		var now: int = ClausesScript.condena(GameState.clauses)
+		var record: bool = not wins.is_empty() and now > int(ClausesScript.best_win(wins.slice(0, -1)).get("condena", 0))
+		out.append((I18n.t("Condena: %d (¡récord!)") if record else I18n.t("Condena: %d")) % now)
 	return out
 
 
@@ -164,6 +193,7 @@ static func stats_lines() -> PackedStringArray:
 
 func _clear() -> void:
 	for c in _body.get_children():
+		_body.remove_child(c)  # out at once, or _fit_picture measures both pages
 		c.queue_free()
 
 

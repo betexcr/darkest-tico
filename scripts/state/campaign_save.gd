@@ -18,6 +18,8 @@ func apply_save_data(data: Dictionary) -> void:
 	colones = int(data.get("colones", colones))
 	week = int(data.get("week", week))
 	selected_mission_region_path = str(data.get("selected_mission_region_path", DEFAULT_REGION_PATH))
+	# v25 (P9-12a): the clauses of an Otra vuelta (older saves: a first round, none).
+	clauses = ClausesScript.clean(data.get("clauses", []))
 	# v6: expedition difficulty.
 	selected_difficulty_id = str(ResolveSystemScript.difficulty(str(data.get("selected_difficulty_id", "aprendiz"))).get("id", "aprendiz"))
 	# v7: Modo Pura Vida and town events (older saves: off / no event).
@@ -297,6 +299,7 @@ func to_save_dict() -> Dictionary:
 		"version": SAVE_VERSION,
 		"colones": colones,
 		"week": week,
+		"clauses": clauses.duplicate(),
 		"roster": roster.duplicate(true),
 		"party_uids": party.map(func(h): return int(h["uid"])),
 		"recruit_pool": recruit_pool.duplicate(true),
