@@ -26,6 +26,7 @@ const StatusEffectsScript := preload("res://scripts/domain/status_effects.gd")
 const ItemEffectsScript := preload("res://scripts/domain/item_effects.gd")
 const StressSystemScript := preload("res://scripts/domain/stress_system.gd")
 const FormationScript := preload("res://scripts/domain/formation.gd")
+const CombosScript := preload("res://scripts/domain/combos.gd")
 const TelegraphScript := preload("res://scripts/domain/telegraph.gd")
 
 ## Smart policy: heal an ally below this share of PV (or Al Borde)…
@@ -36,6 +37,8 @@ const CALM_AT := 50
 const BRACE_LETHAL := 1.15
 ## …and is at least this share of their full PV.
 const BRACE_SHARE := 0.2
+## An opening for a companion's combo (P9-20) is worth this much damage.
+const OPENING_VALUE := 1.0
 ## In a dragging fight, a hero at this stress or more is reason to leave.
 const RETREAT_STRESS := 150
 ## Once the fight drags: heal only below this share of PV (or Al Borde).
@@ -358,11 +361,31 @@ func attack_score(hero: Dictionary, sk: Dictionary, t: Dictionary) -> float:
 	var dod: int = int(t.get("dodge", 0)) + StatusEffectsScript.stat(t, "dodge")
 	var sk_acc: int = int(sk.get("skill_accuracy", 0)) + (int(am.get("accuracy", 0)) if moved else 0)
 	var exp_dmg: float = avg * CombatResolverScript.hit_chance(acc, sk_acc, dod)
+	# P9-20: a ready combo hits harder; leaving an opening a companion can use is worth a bit.
+	var combo: Dictionary = CombosScript.ready(hero, sk, t)
+	exp_dmg = exp_dmg * (1.0 + CombosScript.effect(combo, "dmg_pct") / 100.0 + CombosScript.effect(combo, "crit") / 200.0)
+	exp_dmg += _opening_value(hero, sk, t)
 	var kill: float = 100.0 if avg >= float(t.get("hp", 0)) else 0.0
 	# An on_kill skill (Aguas Tranquilas) is the one to finish a marked enemy with.
 	if kill > 0.0 and sk.get("on_kill", null) is Dictionary and (not bool(sk["on_kill"].get("marked_only", false)) or StatusEffectsScript.has(t, "fichado")):
 		kill += 10.0
 	return exp_dmg + kill + _cancel_value(sk, t) - float(t.get("hp", 0)) * 0.01
+
+
+## P9-20: what the openings `sk` may leave on `t` are worth: OPENING_VALUE per status that a
+## living companion brought a finisher for and that isn't open yet.
+func _opening_value(hero: Dictionary, sk: Dictionary, t: Dictionary) -> float:
+	var v: float = 0.0
+	var aps = sk.get("applies", null)
+	for ap in (aps if aps is Array else [aps]):
+		if not ap is Dictionary:
+			continue
+		var st: String = str(ap.get("status", ""))
+		var mates: Array = cc.party.filter(func(h): return not is_same(h, hero) and not h.get("dead", false))
+		if not (t.get("_openings", {}) as Dictionary).has(st) and CombosScript.all().any(func(c): return str(c["opening"]) == st \
+				and mates.any(func(h): return (h.get("skill_ids", []) as Array).has(c["skill"]))):
+			v += OPENING_VALUE * float(ap.get("chance", 1.0)) * (1.0 - StatusEffectsScript.resist_chance(t, st) / 100.0)
+	return v
 
 
 ## P6-51: a rough worth of a skill to a hero of this class, for the campaign bot's loadout

@@ -8,6 +8,7 @@ const TooltipCardScript := preload("res://scripts/ui/tooltip_card.gd")
 const SkillRanksScript := preload("res://scripts/domain/skill_ranks.gd")
 const StatusEffectsScript := preload("res://scripts/domain/status_effects.gd")
 const FormationScript := preload("res://scripts/domain/formation.gd")
+const CombosScript := preload("res://scripts/domain/combos.gd")
 const CampingSystemScript := preload("res://scripts/domain/camping_system.gd")
 const SIZE := Vector2(52, 52)
 ## How an effects line starts (see `body_for`).
@@ -21,6 +22,10 @@ var action: Callable = Callable()
 ## P7-10: the key that presses it in a fight ("1"–"9", "" none), drawn in the top-right corner
 ## and named in the tooltip. The expedition screen sets it and handles the key.
 var hotkey: String = ""
+## P9-20: "¡Combo listo: X, contra Y!" when this skill can finish a combo now ("" none): a gold
+## frame and a linked-rings mark on the button, and the first row of the tooltip.
+var combo_note: String = ""
+var _combo_mark: Control = null
 var _icon: Control = null
 var _pips: Control = null
 var _key_label: Label = null
@@ -92,6 +97,30 @@ func set_hotkey(key: String) -> void:
 	_key_label.text = key
 	_key_label.visible = key != ""
 	tooltip_text = "%s\n%s" % [title, body] + (("\n" + key_hint()) if key != "" else "")
+
+
+## Shows or hides the combo mark (call it after `setup`).
+func set_combo(note: String) -> void:
+	combo_note = note
+	if _combo_mark == null:
+		_combo_mark = Control.new()
+		_combo_mark.name = "ComboMark"
+		_combo_mark.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		_combo_mark.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+		_combo_mark.draw.connect(_draw_combo_mark)
+		add_child(_combo_mark)
+	move_child(_combo_mark, -1)
+	_combo_mark.visible = note != ""
+	if note != "":
+		tooltip_text = "%s\n%s" % [note, tooltip_text]
+
+
+func _draw_combo_mark() -> void:
+	_combo_mark.draw_rect(Rect2(Vector2.ONE, _combo_mark.size - Vector2(2, 2)), PIP_ON, false, 3.0)
+	# Two linked rings on a dark plate, top left.
+	_combo_mark.draw_rect(Rect2(2, 2, 25, 16), Color(0.08, 0.06, 0.04, 0.95))
+	for x in [10.0, 18.0]:
+		_combo_mark.draw_arc(Vector2(x, 10), 5.0, 0.0, TAU, 20, PIP_ON, 2.0, true)
 
 
 func _add_pips(rank: int, max_rank: int) -> void:
@@ -179,6 +208,7 @@ static func body_for(sk: Dictionary) -> String:
 	if eb is Dictionary:
 		parts.append(I18n.tn("Por %d pelea: %s", "Por %d peleas: %s", int(eb.get("fights", 1))) % [int(eb.get("fights", 1)),
 			CampingSystemScript.mods_text(eb.get("mods", {}))])
+	parts.append_array(CombosScript.skill_lines(str(sk.get("id", ""))))  # P9-20
 	# P6-03: more damage against one enemy family.
 	var vf = sk.get("vs_family", null)
 	if vf is Dictionary:
@@ -202,6 +232,8 @@ func _make_custom_tooltip(_for_text: String) -> Object:
 	var last: String = str(lines[-1]) if not lines.is_empty() else ""
 	if lines.size() > 1 or last.contains(" · ") or EFFECT_PREFIXES.any(func(p): return last.begins_with(I18n.t(p))):
 		bullets = Array(str(lines.pop_back()).split(" · ", false))
+	if combo_note != "":
+		bullets.push_front(combo_note)
 	return TooltipCardScript.text_card(title, lines, bullets, key_hint())
 
 

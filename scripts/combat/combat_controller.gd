@@ -20,6 +20,7 @@ const HeroDamageScript := preload("res://scripts/domain/hero_damage.gd")
 const LightSystemScript := preload("res://scripts/domain/light_system.gd")
 const HintCardScript := preload("res://scripts/ui/hint_card.gd")
 const TelegraphScript := preload("res://scripts/domain/telegraph.gd")
+const CombosScript := preload("res://scripts/domain/combos.gd")
 
 ## A hero is waiting for the player's choice.
 signal hero_turn_started(hero: Dictionary)
@@ -556,6 +557,7 @@ func _close_fight() -> void:
 	for e in enemies:
 		StatusEffectsScript.clear(e)
 		TelegraphScript.clear(e)
+		CombosScript.clear(e)
 	for u in hero_units:
 		u.set_active(false)
 		u.refresh()
@@ -691,12 +693,15 @@ func _strike(hero: Dictionary, skill: Dictionary, enemy: Dictionary, am: Diction
 		_log_all(StressSystemScript.add_stress(hero, BalanceScript.int_of("combat.miss_stress")))
 		_enemy_riposte(enemy, hero)
 		return false
+	# P9-20: a companion left an opening this skill makes the most of.
+	var combo: Dictionary = CombosScript.ready(hero, skill, enemy)
 	var raw: int = CombatResolverScript.roll_damage(skill) + int(hero.get("dmg_bonus", 0))
-	var crit: bool = CombatResolverScript.roll_crit(int(hero.get("crit", 5)) + StatusEffectsScript.stat(hero, "crit") + int(skill.get("skill_crit", 0)) + int(am.get("crit", 0)), 0)
+	var crit: bool = CombatResolverScript.roll_crit(int(hero.get("crit", 5)) + StatusEffectsScript.stat(hero, "crit") + int(skill.get("skill_crit", 0)) + int(am.get("crit", 0)) + CombosScript.effect(combo, "crit"), 0)
 	var dmg: int = CombatResolverScript.resolve_attack_damage(maxi(raw, 1), crit)
 	dmg = _scaled_damage(dmg, hero, enemy, skill)
 	if int(am.get("dmg_pct", 0)) != 0:
 		dmg = maxi(int(round(dmg * (1.0 + int(am["dmg_pct"]) / 100.0))), 1)
+	dmg = CombosScript.boosted(dmg, combo)
 	# A skill's own element (P3-17, e.g. Agua Bendita del Tubo) beats the weapon's.
 	dmg = _elemental(dmg, str(skill.get("element", hero.get("element", ""))), enemy)
 	var eprot: int = int(enemy.get("prot", 0)) + StatusEffectsScript.stat(enemy, "prot")
@@ -714,12 +719,16 @@ func _strike(hero: Dictionary, skill: Dictionary, enemy: Dictionary, am: Diction
 		_apply_damage_to_enemy(enemy, dmg)
 	if crit:
 		StatusEffectsScript.apply(hero, "encarrerado", BalanceScript.int_of("combat.encarrerado_turns"), 0)
+	_combo_payoff(hero, enemy, combo, crit)
 	if not enemy.get("dead", false):
-		for ap in _applies_list(skill.get("applies", null)):
-			_try_apply(enemy, ap, crit, "")
-		# Weapon effects (items.json "on_hit").
-		for ap in hero.get("on_hit", []):
-			_try_apply(enemy, ap, crit, "")
+		# The skill's statuses, then the weapon's (items.json "on_hit").
+		for ap in _applies_list(skill.get("applies", null)) + Array(hero.get("on_hit", [])):
+			var st: String = str(ap.get("status", ""))
+			var had: bool = StatusEffectsScript.has(enemy, st)
+			if _try_apply(enemy, ap, crit, ""):
+				CombosScript.note_opening(enemy, st, int(hero.get("uid", -1)), not had)
+				if CombosScript.waiting(enemy, st, party):
+					_hint("combo")
 		_queue_move(enemy, skill)
 	_enemy_riposte(enemy, hero)
 	# P6-03: striking a mirror image unsettles the hero (illusion punish).
@@ -734,6 +743,32 @@ func _strike(hero: Dictionary, skill: Dictionary, enemy: Dictionary, am: Diction
 	if bool(enemy.get("dead", false)):
 		_on_kill(hero, skill, was_marked)
 	return true
+
+
+## A combo's name in the log and its extra effects (P9-20, data/combos.json); its damage and
+## crit are already in the hit.
+func _combo_payoff(hero: Dictionary, enemy: Dictionary, combo: Dictionary, crit: bool) -> void:
+	if combo.is_empty():
+		return
+	CombosScript.spend(enemy, combo)
+	_log(tr("¡Combo! %s: %s.") % [combo.get("name", "?"), CombosScript.effect_text(combo)], "e8c65a")
+	var u = _unit_for_enemy(enemy)
+	if u != null:
+		u.float_text(tr("¡Combo! %s") % combo.get("name", "?"), COLOR_CRIT)
+	var ap = combo.get("effect", {}).get("applies", null)
+	if ap is Dictionary and not enemy.get("dead", false):
+		_try_apply(enemy, ap, crit, "  ")
+	var hurt: Dictionary = CombosScript.worst_hurt(party)
+	var heal: int = randi_range(CombosScript.effect(combo, "heal_min"), CombosScript.effect(combo, "heal_max"))
+	if heal > 0 and not hurt.is_empty():
+		if _heal(hurt, heal):
+			_log(tr("  %s +%d PV") % [hurt.get("name", "?"), heal], "88bb88")
+			_on_hero_healed(hero)
+	var relief: int = CombosScript.effect(combo, "party_relief")
+	if relief > 0:
+		for h in FormationScript.living(party):
+			if int(h.get("stress", 0)) > 0:
+				_log_all(StressSystemScript.add_stress(h, -relief))
 
 
 ## Chiva mods for Pulido de Reliquia: `pct`% of the combat bonuses on the hero's accessories
@@ -919,7 +954,7 @@ func _spawn_clones(enemy: Dictionary, spec: Dictionary) -> void:
 		if not enemy_spawner.is_valid() or FormationScript.slots_used(enemies) + FormationScript.size_of(enemy) > 4:
 			break
 		var c: Dictionary = enemy.duplicate(true)
-		for key in ["phases", "_phases_done", "summon", "cycle", "reinforce", "flee_after", "statuses", "grudge_uid", "grudge_stacks", "council", "ends_fight", "telegraph", "_prepared", "_announces"]:
+		for key in ["phases", "_phases_done", "summon", "cycle", "reinforce", "flee_after", "statuses", "grudge_uid", "grudge_stacks", "council", "ends_fight", "telegraph", "_prepared", "_announces", "_openings"]:
 			c.erase(key)
 		# An image only copies the basic attack: the real one keeps its special tricks.
 		c["skills"] = (c.get("skills", []) as Array).filter(func(sk): return bool(sk.get("basic", false)))
@@ -1314,9 +1349,10 @@ func _applies_list(v) -> Array:
 	return []
 
 
-func _try_apply(unit: Dictionary, ap: Dictionary, crit: bool, indent: String) -> void:
+## Whether it took.
+func _try_apply(unit: Dictionary, ap: Dictionary, crit: bool, indent: String) -> bool:
 	if unit.get("dead", false) or randf() >= float(ap.get("chance", 1.0)):
-		return
+		return false
 	var opts: Dictionary = {"crit": crit}
 	if ap.has("mods"):
 		opts["mods"] = ap["mods"]
@@ -1325,6 +1361,8 @@ func _try_apply(unit: Dictionary, ap: Dictionary, crit: bool, indent: String) ->
 		var sid: String = str(ap.get("status", ""))
 		_sfx("stun" if sid == "aturdido" else ("debuff" if StatusEffectsScript.is_negative(sid) else "buff"))
 		_log(indent + msg, "cc9944" if StatusEffectsScript.is_negative(sid) else "88bbdd")
+	# A resisted or immune status comes back with the opposite tone.
+	return msg != "" and (ResultTone.of(msg) < 0) == StatusEffectsScript.is_negative(str(ap.get("status", "")))
 
 
 ## Respondón (riposte) on an enemy: it hits back the hero that attacked it.

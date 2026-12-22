@@ -19,6 +19,7 @@
     "fight_start": "a fight starts (combat_controller.gd start)",
     "boss": "a boss fight starts",
     "hero_turn": "a hero's turn starts",
+    "combo": "a hero leaves a status a companion's combo can use (combat_controller.gd _strike)",
     "announce": "a boss or elite announces its big attack (combat_controller.gd _announce_next)",
     "stress": "a hero gains stress in a fight",
     "al_borde": "a hero falls Al Borde (combat, or a trap / curio on the map)",
@@ -88,6 +89,13 @@
       "title": "Su turno",
       "text": "Escoja una habilidad y después el blanco. «Guardia» gasta el turno: hasta el próximo, el héroe recibe solo el {combat.guard_mult%} del daño físico (la magia pasa igual). «Moverse» lo cambia de lugar con un vecino. Usar un objeto también gasta el turno.",
       "glossary": "guardia"
+    },
+    {
+      "id": "combo_listo",
+      "trigger": "combo",
+      "title": "Combo de cuadrilla",
+      "text": "Ese estado le abre la puerta a un compañero. En su turno, la habilidad con marco dorado y dos aros enlazados remata el combo: pega más fuerte y a veces cura, calma o ataranta.",
+      "glossary": "combos"
     },
     {
       "id": "ataque_anunciado",

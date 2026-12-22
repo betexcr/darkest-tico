@@ -1331,6 +1331,7 @@ def main() -> int:
     glossary_ids = check_glossary(errors)
     check_hints(errors, glossary_ids)
     check_telegraphs(errors, enemies, merged_skills)
+    check_combos(errors)
     check_modifiers(errors)
     check_item_sets(errors, items_raw, statuses_raw)
     check_i18n(errors, warnings)
@@ -1898,6 +1899,61 @@ SET_KEYS = {"id", "name", "desc", "pieces", "bonus", "status_resist", "resist"}
 
 # P9-21: every boss, elite and roaming mini-boss announces one special (`telegraph`), which must
 # exist, not be the basic attack, and hit the heroes, at every difficulty.
+# Class combos (P9-20): data/combos.json, rules in scripts/domain/combos.gd.
+COMBO_EFFECTS = {"dmg_pct": (1, 100), "crit": (1, 50), "party_relief": (1, 10), "heal_min": (1, 20), "heal_max": (1, 20)}
+
+
+def check_combos(errors: list) -> None:
+    combos = (load(DATA / "combos.json") or {}).get("combos", [])
+    skills = load(DATA / "skills.json")["skills"]
+    skills = {s["id"]: s for s in skills} if isinstance(skills, list) else skills
+    heroes = load(DATA / "heroes.json")
+    classes = heroes.get("classes", heroes.get("heroes", []))
+    classes = list(classes.values()) if isinstance(classes, dict) else classes
+    statuses = load(DATA / "statuses.json")["statuses"]
+    if len(combos) < 12:
+        errors.append(f"combos.json: {len(combos)} combos, at least 12 needed (P9-20)")
+    for field in ("id", "name"):
+        vals = [c.get(field) for c in combos]
+        if len(set(vals)) != len(vals) or not all(vals):
+            errors.append(f"combos.json: every combo needs its own {field}")
+    hire = {s for c in classes for s in c.get("skill_ids", [])}
+    pairs = set()
+    for c in combos:
+        where = f"combos.json: '{c.get('id')}'"
+        if set(c) != {"id", "name", "opening", "skill", "text", "effect"} or not c.get("text"):
+            errors.append(f"{where} must have exactly id, name, opening, skill, text, effect")
+            continue
+        if not statuses.get(c["opening"], {}).get("kind") == "negative":
+            errors.append(f"{where}: opening '{c['opening']}' is not a negative status")
+        if c["skill"] not in hire or skills.get(c["skill"], {}).get("kind") != "attack":
+            errors.append(f"{where}: '{c['skill']}' must be an attack some class knows at hire")
+        if (c["opening"], c["skill"]) in pairs:
+            errors.append(f"{where}: another combo already pairs {c['opening']} with {c['skill']}")
+        pairs.add((c["opening"], c["skill"]))
+        fx = c["effect"]
+        if not fx or set(fx) - set(COMBO_EFFECTS) - {"applies"} or ("heal_min" in fx) != ("heal_max" in fx):
+            errors.append(f"{where}: effect must use {sorted(COMBO_EFFECTS)} (heal_min with heal_max) or applies")
+            continue
+        for k, (lo, hi) in COMBO_EFFECTS.items():
+            if k in fx and not (_is_int(fx[k]) and lo <= fx[k] <= hi):
+                errors.append(f"{where}: {k} must be a whole number {lo}-{hi}")
+        if fx.get("heal_min", 0) > fx.get("heal_max", 0):
+            errors.append(f"{where}: heal_min is above heal_max")
+        ap = fx.get("applies")
+        if ap is not None and not (isinstance(ap, dict) and statuses.get(ap.get("status"), {}).get("kind") == "negative" and 0 < ap.get("chance", 0) <= 1):
+            errors.append(f"{where}: applies needs a negative status and a chance up to 1")
+    openings = {c.get("opening") for c in combos}
+    for cl in classes:
+        kit = cl.get("skill_ids", [])
+        if not any(c.get("skill") in kit for c in combos):
+            errors.append(f"combos.json: class '{cl['id']}' finishes no combo with a skill it knows at hire")
+        aps = [a for s in kit for a in (lambda x: x if isinstance(x, list) else [x] if x else [])(skills.get(s, {}).get("applies"))
+               if skills.get(s, {}).get("kind") == "attack"]
+        if not any(a.get("status") in openings for a in aps):
+            errors.append(f"combos.json: class '{cl['id']}' opens no combo for a companion with a skill it knows at hire")
+
+
 def check_telegraphs(errors: list, enemies: dict, merged_skills) -> None:
     need = {}
     for rp in sorted((DATA / "regions").glob("*.json")):

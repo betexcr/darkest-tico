@@ -155,6 +155,17 @@
       "see": ["guardia", "jefes", "status_aturdido"]
     },
     {
+      "id": "combos",
+      "category": "combate",
+      "title": "Combos de cuadrilla",
+      "text": "Cuando un héroe le deja un estado a un enemigo, le abre la puerta a un compañero: ciertas habilidades aprovechan ese estado y pegan más fuerte. El combo lo tiene que rematar otro héroe, y cada vez que se deja el estado sirve para un combo; el estado no se quita.",
+      "bullets": [
+        "La habilidad con un combo listo sale con marco dorado y dos aros enlazados; el mensaje al pasar el mouse dice cuál es y contra quién.",
+        "El que falla el golpe no gasta el combo."
+      ],
+      "see": ["status_fichado", "status_sangrado", "status_salado", "status_aturdido", "status_amarrado"]
+    },
+    {
       "id": "retirada",
       "category": "combate",
       "title": "Retirada",

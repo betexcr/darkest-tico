@@ -29,6 +29,7 @@ const BalanceScript := preload("res://scripts/domain/balance.gd")
 const TrapRulesScript := preload("res://scripts/domain/trap_rules.gd")
 const CardScript := preload("res://scripts/ui/tooltip_card.gd")
 const CombatControllerScript := preload("res://scripts/combat/combat_controller.gd")
+const CombosScript := preload("res://scripts/domain/combos.gd")
 const TelegraphScript := preload("res://scripts/domain/telegraph.gd")
 const ItemHoverScript := preload("res://scripts/ui/item_hover.gd")
 const ModifiersScript := preload("res://scripts/domain/modifiers.gd")
@@ -1755,7 +1756,8 @@ func _on_hero_turn(hero: Dictionary) -> void:
 		var side: String = {"enemy": "enemy", "ally": "ally"}.get(str(sk.get("target", "enemy" if str(sk.get("kind", "")) == "attack" else "self")), "")
 		var usable: bool = _combat.skill_usable(hero, sk)
 		_bar_button(str(sid), str(sk.get("kind", "attack")), tr("%s (rango %d)") % [sk.get("name", sid), rank], _skill_tooltip(sk),
-			func(): _begin_pending({"side": side, "skill": sk}), usable, rank, SkillRanksScript.max_rank(), str(_bar_slot + 1))
+			func(): _begin_pending({"side": side, "skill": sk}), usable, rank, SkillRanksScript.max_rank(), str(_bar_slot + 1),
+			CombosScript.ready_note(hero, sk, _combat.targets_for(sk)) if usable and str(sk.get("kind", "")) == "attack" else "")
 		if not usable:
 			blocked += 1
 	_bar_button("_items", "item", tr("Alforja"), tr("Usar un artículo (agua de pipa, venda, café...). Usarlo gasta el turno."),
@@ -1799,7 +1801,7 @@ func _bar_begin() -> void:
 
 
 func _bar_button(icon_id: String, kind: String, title: String, body: String, action: Callable,
-		enabled: bool = true, rank: int = 0, max_rank: int = 5, key: String = "") -> void:
+		enabled: bool = true, rank: int = 0, max_rank: int = 5, key: String = "", combo: String = "") -> void:
 	var kids: Array = _bar_kids()
 	var b
 	if _bar_slot < kids.size():
@@ -1810,6 +1812,7 @@ func _bar_button(icon_id: String, kind: String, title: String, body: String, act
 	_bar_slot += 1
 	b.setup(icon_id, kind, title, body, rank, max_rank)
 	b.set_hotkey(key if key != "" else str(BAR_KEYS.get(icon_id, "")))
+	b.set_combo(combo)
 	b.action = action
 	b.disabled = not enabled
 	b.modulate = Color.WHITE if enabled else Color(1, 1, 1, 0.35)
