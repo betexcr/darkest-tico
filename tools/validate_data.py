@@ -1621,6 +1621,10 @@ def check_class_quests(errors: list, items: dict, heroes: dict, enemies: set, ch
         if len(option_ids) != sum(len(r.get("options", [])) for r in kinds.values()):
             errors.append(f"{where}: option ids must be unique in the whole quest")
         found = {}
+        # What the event panel and the card hold at the biggest text size (P7-04).
+        for what, text, most in [("text", q.get("text", ""), 520)] + [(f"room '{k}'", r.get("text", ""), 420) for k, r in kinds.items()]:
+            if len(text) > most:
+                errors.append(f"{where}: {what} is {len(text)} characters long (at most {most})")
         for kind, r in kinds.items():
             if r.get("opens_at", 0) and not r.get("sealed_text"):
                 errors.append(f"{where} room '{kind}': opens_at needs a sealed_text")
