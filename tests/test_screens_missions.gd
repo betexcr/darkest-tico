@@ -156,6 +156,7 @@ func _run() -> void:
 	for r in MissionsScript.data()["regions"]:
 		gs.regions_cleared[r] = {"aprendiz": 1}
 	await _whole_missions()
+	await _defeat()
 	await _runaway()
 	await _full_alforja()
 	await _neighbour()
@@ -184,6 +185,22 @@ func _whole_missions() -> void:
 		await ui.settle()
 		_check(_finished == "objective" and str(gs.last_expedition_summary.get("mission", {}).get("type", "")) == type, "…and home, with the summary of the mission")
 		stay = not stay
+		await _shut()
+
+
+func _defeat() -> void:
+	print("Every type, lost")
+	for type in MissionsScript.offer_types():
+		await _open(type, "media")
+		gs.mission["done"] = true  # even with the objective met: they stayed too long
+		for h in gs.party:
+			h["hp"] = 0
+			h["dead"] = true
+		var money: int = gs.colones
+		_check(ex._check_wipe() and int(ex._mode) == Mode.ENDED, "%s: with nobody standing it is over" % type)
+		_acts()[0].pressed.emit()
+		await ui.settle()
+		_check(_finished == "defeat" and gs.colones == money and gs.last_expedition_summary.is_empty() and gs.mission.is_empty(), "…with no pay")
 		await _shut()
 
 

@@ -17,10 +17,11 @@ const PICKED := Color(0.62, 0.86, 0.52)
 const MAX_HEIGHT := 560.0
 
 
-## The hub's button: what is picked now, whole on hover.
+## The hub's button: what is picked now and where, in two lines; everything else on hover. The hub fits
+## the font to the width the bar leaves it (_fit_bars).
 static func label_button(b: Button) -> void:
 	var info: Dictionary = GameState.mission_info(GameState.selected_offer())
-	b.text = "%s · %s" % [headline(info), info["region"]]
+	b.text = "%s\n%s" % [headline(info), info["region"]]
 	var tip: PackedStringArray = PackedStringArray([I18n.t("El encargo de la próxima expedición"), "%s — %s" % [headline(info), info["region"]],
 		str(info["objective"]), rewards_text(info)])
 	for d in GameState.RegionHazardsScript.describe(GameState.ExpeditionLoaderScript.load_region(str(info["path"]))):

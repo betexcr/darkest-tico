@@ -358,6 +358,8 @@ func _fit_bars() -> void:
 			_gold.text = (tr("%d ₡ · %d R · %d F") if _gold_compact else tr("%d ₡ · %d Reliq. · %d Frag.")) % [GameState.colones, GameState.reliquias, GameState.fragmentos]
 		if row.get_combined_minimum_size().x <= room:
 			break
+	_btn_mission.size.x = _btn_mission.custom_minimum_size.x
+	CardScript.fit_font_size(_btn_mission, 13, 10)
 	var banner: Control = $Banner
 	var title: Control = $Banner/Row/Title
 	title.visible = true
