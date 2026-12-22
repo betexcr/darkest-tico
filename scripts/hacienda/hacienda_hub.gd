@@ -53,6 +53,7 @@ const VolumeButtonScript := preload("res://scripts/ui/volume_button.gd")
 const GlossaryButtonScript := preload("res://scripts/ui/glossary_button.gd")
 const ArchiveButtonScript := preload("res://scripts/ui/archive_button.gd")
 const CemeteryPageScript := preload("res://scripts/hacienda/cemetery_page.gd")
+const ResidentButtonScript := preload("res://scripts/hacienda/resident_button.gd")
 const HintCardScript := preload("res://scripts/ui/hint_card.gd")
 const SettingsCardScript := preload("res://scripts/ui/settings_card.gd")
 const MissionBoardScript := preload("res://scripts/hacienda/mission_board.gd")
@@ -139,6 +140,7 @@ var _open_building: String = ""
 const PAINTED_PATH := "res://assets/town/town_painted.png"
 const PAINTED_LAYOUT := "res://assets/town/painted/layout.json"
 var _painted: Texture2D = null
+var _resident_btn := ResidentButtonScript.new()
 ## Taller (owner 2026-11-19): the equipment section folds away so the shop has room. It
 ## starts closed; clicking a hero opens it for that hero, clicking the same hero closes it.
 var _equip_open: bool = false
@@ -167,6 +169,13 @@ func _ready() -> void:
 	var cemetery := CemeteryPageScript.new()  # P9-40
 	cemetery.flowers.connect(func(uid: int): _act("stress_relief", GameState.leave_flowers.bind(uid)))
 	_pages.add_child(cemetery)
+	# P9-41: whoever runs the building, under the way out.
+	_resident_btn.hub = self
+	var side := VBoxContainer.new()
+	side.add_theme_constant_override("separation", 2)
+	$Building/VBox/Head.add_child(side)
+	$Building/VBox/Head/Close.reparent(side, false)
+	side.add_child(_resident_btn)
 	_try_load_hub_background()
 	_build_town()
 	# P9-72: rain in town while the Temporada de lluvias is on.
@@ -229,6 +238,8 @@ func _ready() -> void:
 		HintCardScript.fire(self, "reliquias")
 	if not GameState.active_modifier().is_empty():
 		HintCardScript.fire(self, "season")
+	if not GameState.resident_offers().is_empty():
+		HintCardScript.fire(self, "resident")
 
 
 ## P9-10: the mission board opened from the bottom bar picked something.
@@ -2006,7 +2017,12 @@ func _refresh_town() -> void:
 		for c in note_by:
 			if TownEventsScript.is_closed(ev, str(c)):
 				notes.append(str(note_by[c]))
+		var sale: int = GameState.ResidentsScript.sale_pct(GameState.residents, bid, GameState.week)
+		if sale != 0:
+			notes.append(tr("Rebaja esta semana: %d%%") % sale)
 		b.set_closed(closed, " · ".join(notes))
+		b.set_news(ResidentButtonScript.news_at(bid))
+	_resident_btn.show_for(_open_building)
 
 
 ## Opens a building's window (its page of the hub). Clicking the same one again closes it.
@@ -2023,6 +2039,7 @@ func open_building(bid: String) -> void:
 	for page in _pages.get_children():
 		page.visible = page.name == bid
 	_window.visible = true
+	_resident_btn.show_for(bid)
 	if bid in EQUIP_PAGES:
 		_equip_open = false
 		_move_equip_to(bid)

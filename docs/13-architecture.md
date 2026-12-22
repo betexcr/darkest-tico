@@ -88,6 +88,7 @@ Units are plain dictionaries everywhere. A hero is one dictionary that lives in 
 | `bonds` | `{"<uid>:<uid>": "compadres" \| "pleito"}`, lower uid first (P9-11c, doc 01 §3.5). Empty when missing; pairs with an unknown hero or kind are dropped on load |
 | `inventory` | `[{id, qty}]`, the shared alforja |
 | `records` | What the hacienda remembers (P9, `scripts/domain/records.gd`): `log` and `totals` of the Bitácora, `since_week`, `fallen` and `flowers` of the Cementerio, `bestiary` (what is known of each enemy). Missing parts load empty |
+| `residents` | The town's residents (P9-41, `scripts/domain/residents.gd`): `heard`, `chose`, `last`, this week's `offers` and `sales`. Missing: every story starts from the beginning, two conversations a week |
 | `week_colones` | `{in, out}`: colones gained and spent since the last week ended (telemetry) |
 
 Two more keys in the file belong to `SaveService`, not to `GameState`: `saved_at` (unix time) and `opened` (above).

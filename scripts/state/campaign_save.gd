@@ -76,6 +76,7 @@ func apply_save_data(data: Dictionary) -> void:
 		hints_seen = HintsScript.hints().map(func(h): return str(h.get("id", "")))
 	# v25 (P9): the hacienda's records. Older saves start theirs this week.
 	records = RecordsScript.sanitize(data.get("records", null), week)
+	residents = ResidentsScript.sanitize(data.get("residents", null))
 	# v4: inventory. Older saves keep the starter pack and convert hub purchases to items.
 	var raw_inv = data.get("inventory", null)
 	if raw_inv is Array:
@@ -320,6 +321,7 @@ func to_save_dict() -> Dictionary:
 		"journal_read": journal_read.duplicate(),
 		"hints_seen": hints_seen.duplicate(),
 		"records": records.duplicate(true),
+		"residents": residents.duplicate(true),
 		"selected_difficulty_id": selected_difficulty_id,
 		"radiant_mode": radiant_mode,
 		"active_event_id": active_event_id,

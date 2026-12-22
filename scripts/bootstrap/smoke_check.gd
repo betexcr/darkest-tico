@@ -18,6 +18,7 @@ const FILE_CONSTS := {
 	"res://scripts/domain/region_progress.gd": ["DATA_PATH"],
 	"res://scripts/domain/town_events.gd": ["DATA_PATH"],
 	"res://scripts/domain/missions.gd": ["DATA_PATH"],
+	"res://scripts/domain/class_quests.gd": ["DATA_PATH"],
 	"res://scripts/domain/class_unlocks.gd": ["TOWN_PATH"],
 	"res://scripts/domain/resolve_system.gd": ["DATA_PATH"],
 	"res://scripts/domain/building_upgrades.gd": ["PATH"],
