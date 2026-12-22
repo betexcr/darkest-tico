@@ -34,6 +34,9 @@ const CombatControllerScript := preload("res://scripts/combat/combat_controller.
 const ItemHoverScript := preload("res://scripts/ui/item_hover.gd")
 const ModifiersScript := preload("res://scripts/domain/modifiers.gd")
 const ContrastScript := preload("res://scripts/ui/contrast.gd")
+const CombatFxScript := preload("res://scripts/combat/combat_fx.gd")
+const AtmosphereScript := preload("res://scripts/ui/atmosphere.gd")
+const CombatCameraScript := preload("res://scripts/combat/combat_camera.gd")
 
 const BG_EXPLORE := "res://assets/ui_bg/expedition_bg.png"
 const BG_COMBAT := "res://assets/ui_bg/combat_bg.png"
@@ -80,6 +83,8 @@ var _battle_start: Dictionary = {}
 @onready var _enemy_info_body: RichTextLabel = $Stage/EnemyInfo/VBox/Body
 
 var _mode: int = Mode.EXPLORE
+## P9-72: the light and the weather over the backdrop (scripts/ui/atmosphere.gd).
+var _atmosphere
 var _hero_units: Array = []
 var _enemy_units: Array = []
 var _viewed_hero: Dictionary = {}
@@ -144,6 +149,7 @@ func _ready() -> void:
 	_combat.enemy_changed.connect(_refresh_all)
 	_combat.combat_over.connect(_on_combat_over)
 	_combat.combat_fled.connect(_on_combat_fled)
+	_build_effects()
 	_build_equip_row()
 	_build_formation_row()
 	$Stage/EnemyInfo/VBox/Head/Close.pressed.connect(_hide_enemy_info)
@@ -348,6 +354,25 @@ func _end_cursor() -> void:
 
 # --- Stage ------------------------------------------------------------------------
 
+## P9-70: the combat effects are drawn over both rows and under the text and the cards.
+func _build_effects() -> void:
+	_combat.fx = CombatFxScript.new()
+	_combat.fx.name = "CombatFx"
+	$Stage.add_child(_combat.fx)
+	$Stage.move_child(_combat.fx, _enemy_row.get_index() + 1)
+	# P9-72: candlelight, mist and weather.
+	_atmosphere = AtmosphereScript.new()
+	add_child(_atmosphere)
+	_atmosphere.setup(self, _bg, $Darken, $Stage, _enemy_row, func(): return _hero_units + _enemy_units,
+		func(): return $Stage.size.y)
+	_atmosphere.set_region(str(GameState.mission_region_data.get("region_id", "")))
+	# P9-71: the camera on crits, Al Borde and phase changes.
+	_combat.camera = CombatCameraScript.new()
+	add_child(_combat.camera)
+	_combat.camera.setup(self, [_bg] + _atmosphere.scenery(), func(): return _hero_units + _enemy_units,
+		func(): return Rect2(0, 0, size.x, $Stage.size.y))
+
+
 func _build_party() -> void:
 	# Party order = ranks 1..4. The party stands on the RIGHT half facing left (owner 2026-11-08:
 	# attack sprites face left so the weapon is in the right arm); rank 1 nearest the middle = first child.
@@ -452,6 +477,8 @@ func _refresh_all() -> void:
 	_light_bar.value = GameState.mission_light
 	var lux: int = GameState.mission_light
 	_style_light_bar(lux)
+	_atmosphere.set_luz(lux)
+	_atmosphere.set_fight(_mode == Mode.COMBAT)
 	_light_label.text = tr("Luz %d · %s") % [lux, LightSystemScript.tier_name(lux)]
 	var light_tip: String = tr("Luz %d · %s
 %s") % [lux, LightSystemScript.tier_name(lux), LightSystemScript.effects_text(lux)]

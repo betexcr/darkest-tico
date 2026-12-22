@@ -1,0 +1,74 @@
+{
+  "_doc": "Candlelight and weather (P9-72), look only: scripts/ui/atmosphere.gd (expedition backdrop and light on the fighters) and scripts/ui/weather_layer.gd (falling and floating things); checked by tools/validate_fx.py. light.tiers: one row per Luz tier of data/balance.json (same ids): reach = how far the candle lights, in stage heights; glow = extra warm light at its heart; dark = how much of the scenery is left beyond it (0-1); fighters = the same for the fighters' pictures (never below light.min_fighters, so they stay readable); flicker 0-1; warm = the flame's colour. light.candle: where it stands, as a fraction of the stage: with the party on the map, between both sides in a fight. regions: grade = colour the scenery is multiplied by, mist {color with alpha = density, low = 0 everywhere .. 1 only near the ground, speed}, floor = light rising from the ground (html with alpha), weather = layers. town.seasons: what a live-ops season (data/modifiers.json) does to the town: tint (multiplied) and weather. Weather layers use the particle keys of data/combat_fx.json plus place (top = born above the picture, full = anywhere, floor = along the ground) and front (over the fighters). `Reducir movimiento` keeps the light and the colours but stops the flicker, the mist's drift and every particle.",
+  "light": {
+    "min_fighters": 0.55,
+    "candle": { "map": [0.76, 0.62], "fight": [0.55, 0.66] },
+    "tiers": {
+      "radiante": { "reach": 1.55, "glow": 0.75, "dark": 0.7, "fighters": 1.0, "flicker": 0.35, "warm": "#ffb45a" },
+      "tenue": { "reach": 1.2, "glow": 0.6, "dark": 0.42, "fighters": 0.9, "flicker": 0.5, "warm": "#ffa648" },
+      "penumbra": { "reach": 0.92, "glow": 0.46, "dark": 0.27, "fighters": 0.78, "flicker": 0.7, "warm": "#f58a34" },
+      "oscuro": { "reach": 0.68, "glow": 0.34, "dark": 0.17, "fighters": 0.66, "flicker": 0.9, "warm": "#d8602a" },
+      "negro": { "reach": 0.56, "glow": 0.0, "dark": 0.1, "fighters": 0.56, "flicker": 0.25, "warm": "#5a70a0" }
+    }
+  },
+  "regions": {
+    "sotanos": {
+      "grade": "#fff6e6", "mist": { "color": "#6c7a6a26", "low": 0.7, "speed": [0.006, 0.0] },
+      "weather": [
+        { "tex": "soft", "place": "full", "n": 46, "life": 9, "dir": -60, "spread": 180, "speed": [3, 14], "swirl": 1, "size": [4, 11], "grow": "pop", "colors": ["#ffdc9aa0", "#e8b87070"], "add": true },
+        { "tex": "drop", "place": "top", "n": 3, "life": 1.3, "dir": 90, "spread": 0, "speed": [20, 60], "grav": [0, 700], "size": [8, 13], "grow": "flat", "colors": ["#b8ccc890", "#8aa09c60"] }
+      ]
+    },
+    "bosque": {
+      "grade": "#dcfff0", "mist": { "color": "#b4c8c06a", "low": 0.35, "speed": [0.016, 0.002] },
+      "weather": [
+        { "tex": "rain", "vary": 0, "place": "top", "n": 60, "life": 1.1, "dir": 97, "spread": 1, "speed": [560, 760], "size": [24, 46], "align": true, "grow": "flat", "colors": ["#cfe4dc70", "#cfe4dc50"] },
+        { "tex": "leaf", "place": "top", "n": 7, "life": 9, "dir": 105, "spread": 25, "speed": [40, 80], "swirl": 5, "size": [8, 15], "grow": "flat", "spin": 90, "colors": ["#7c8c50c0", "#5c6838b0"] }
+      ]
+    },
+    "canaverales": {
+      "grade": "#ffeccc", "mist": { "color": "#9a703c48", "low": 0.2, "speed": [0.02, -0.004] }, "floor": "#ff8a3018",
+      "weather": [
+        { "tex": "flake", "place": "top", "n": 46, "life": 9, "dir": 100, "spread": 30, "speed": [40, 90], "swirl": 6, "size": [6, 14], "grow": "flat", "spin": 80, "colors": ["#b0a698b8", "#6c645cb0"] },
+        { "tex": "flake", "place": "top", "front": true, "n": 7, "life": 7, "dir": 105, "spread": 25, "speed": [60, 120], "swirl": 8, "size": [8, 15], "grow": "flat", "spin": 90, "colors": ["#a49c9080", "#6c665e80"] },
+        { "tex": "soft", "place": "floor", "n": 24, "life": 4.5, "dir": -75, "spread": 25, "speed": [50, 150], "swirl": 10, "size": [6, 13], "colors": ["#ffd080", "#ff8428", "#a02c08"], "add": true }
+      ]
+    },
+    "pueblo_fantasma": {
+      "grade": "#d2e0ff", "mist": { "color": "#8c9cc050", "low": 0.6, "speed": [-0.012, 0.0] },
+      "weather": [
+        { "tex": "rain", "vary": 0, "place": "top", "n": 110, "life": 0.85, "dir": 101, "spread": 1, "speed": [820, 1080], "size": [44, 84], "align": true, "grow": "flat", "colors": ["#c4d4f080", "#c4d4f060"] },
+        { "tex": "rain", "vary": 0, "place": "top", "front": true, "n": 14, "life": 0.7, "dir": 101, "spread": 1, "speed": [1100, 1350], "size": [90, 150], "align": true, "grow": "flat", "colors": ["#d4e0f860", "#d4e0f848"] },
+        { "tex": "ripple", "place": "floor", "n": 26, "life": 0.6, "speed": [0, 0], "size": [6, 13], "grow": "grow", "colors": ["#c4d4f070", "#c4d4f030"] }
+      ]
+    },
+    "ruinas_volcanicas": {
+      "grade": "#ffe2d2", "mist": { "color": "#6c4a4448", "low": 0.0, "speed": [0.01, -0.012] }, "floor": "#ff4a1040",
+      "weather": [
+        { "tex": "soft", "place": "floor", "n": 60, "life": 4.5, "dir": -85, "spread": 22, "speed": [60, 190], "swirl": 14, "size": [6, 16], "colors": ["#fff0b0", "#ff9a30", "#c82c08"], "add": true },
+        { "tex": "soft", "place": "floor", "front": true, "n": 7, "life": 4, "dir": -80, "spread": 25, "speed": [90, 220], "swirl": 18, "size": [12, 22], "colors": ["#ffe0a0", "#ff8420", "#a82008"], "add": true },
+        { "tex": "flake", "place": "top", "n": 30, "life": 8, "dir": 92, "spread": 25, "speed": [50, 100], "swirl": 5, "size": [3, 8], "grow": "flat", "spin": 70, "colors": ["#94888080", "#5c545080"] }
+      ]
+    },
+    "porton": {
+      "grade": "#ffdcee", "mist": { "color": "#6a285460", "low": 0.25, "speed": [-0.02, -0.016] }, "floor": "#c8143448",
+      "weather": [
+        { "tex": "flake", "place": "floor", "n": 34, "life": 7, "dir": -90, "spread": 10, "speed": [40, 100], "swirl": -10, "size": [4, 11], "grow": "pop", "spin": 60, "colors": ["#2c1822", "#5c2838", "#1c0c14"] },
+        { "tex": "soft", "place": "floor", "n": 30, "life": 6, "dir": -90, "spread": 16, "speed": [40, 130], "swirl": -20, "size": [6, 14], "colors": ["#ffb8b0", "#f03c50", "#6c0c30"], "add": true },
+        { "tex": "star", "place": "full", "n": 6, "life": 2.4, "speed": [0, 4], "size": [10, 24], "grow": "pop", "colors": ["#ffc8d060", "#e0406080"], "add": true }
+      ]
+    }
+  },
+  "town": {
+    "seasons": {
+      "temporada_de_lluvias": {
+        "tint": "#b4c0d8", "mist": { "color": "#94a4bc40", "low": 0.5, "speed": [0.014, 0.0] },
+        "weather": [
+          { "tex": "rain", "vary": 0, "place": "top", "n": 150, "life": 0.95, "dir": 99, "spread": 1, "speed": [820, 1100], "size": [40, 76], "align": true, "grow": "flat", "colors": ["#ccdaf488", "#ccdaf468"] },
+          { "tex": "rain", "vary": 0, "place": "top", "n": 18, "life": 0.75, "dir": 99, "spread": 1, "speed": [1150, 1400], "size": [90, 150], "align": true, "grow": "flat", "colors": ["#dce6fa68", "#dce6fa50"] },
+          { "tex": "ripple", "place": "floor", "n": 34, "life": 0.6, "speed": [0, 0], "size": [5, 11], "grow": "grow", "colors": ["#ccdaf480", "#ccdaf430"] }
+        ]
+      }
+    }
+  }
+}

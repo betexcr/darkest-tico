@@ -37,8 +37,16 @@ Add your lines under `## [Sin publicar]` in the same commit as the change.
 - Una partida dañada o de una versión más nueva se muestra como tal y no afecta a las otras.
 - El reporte de problemas incluye las tres partidas.
 - Inglés: las curiosidades, trampas, eventos del pueblo, regiones, la historia del abuelo, los consejos y el Glosario ya están traducidos.
+- **Nuevo: efectos de combate.** Cada elemento (fuego, hielo, rayo, agua, tierra, viento, sagrado y oscuridad) y cada tipo de habilidad tiene su propio efecto; también los estados, los críticos, las curas y las muertes. Con *Reducir movimiento* queda solo un brillo quieto.
+- **Nuevo: cámara en los momentos fuertes.** La cámara se acerca y la pelea se detiene un instante con los golpes críticos, cuando un héroe cae Al Borde y cuando un jefe cambia de fase. Sigue la *velocidad de combate* y se apaga con *Reducir movimiento*.
+- **Nuevo: la candela alumbra de verdad.** La luz titila y se va cerrando sobre la cuadrilla conforme baja la Luz: cada nivel se ve distinto.
+- **Nuevo: clima en cada región.** Polvo en los Sótanos, neblina y garúa en el Bosque, ceniza en los Cañaverales, aguacero en el Pueblo Fantasma, chispas en las Ruinas y bruma roja en el Portón. En la *Temporada de lluvias* también llueve en el pueblo. *Reducir movimiento* lo deja todo quieto.
+- **Mejorado:** los nombres y los textos sobre el fondo de la expedición se leen bien aunque el dibujo sea claro.
 
 ### Dev notes
+- P9-70: data-driven combat effects (`data/combat_fx.json`, `scripts/combat/combat_fx.gd`, code-painted textures in `scripts/ui/fx_textures.gd`), checked by `tools/validate_fx.py`.
+- P9-71: combat camera (`scripts/combat/combat_camera.gd`, numbers in `data/combat_fx.json` `camera`).
+- P9-72: candlelight and weather (`data/atmosphere.json`, `scripts/ui/atmosphere.gd`, `scripts/ui/weather_layer.gd`, `scripts/hacienda/town_weather.gd`), contrast over the scenery tested in `tests/test_atmosphere.gd`; `tools/screens.gd` runs with reduced motion.
 - P9-90c: English for curios, traps, town events, regions, story, hints and glossary (1,295 entries); world and story terms in doc 16 §11.
 - P9-80: three save slots (`save_1.json` to `save_3.json`), crash-safe move of `save.json`, `SafeFile`, `Records` autoload, `slot` in telemetry. Save version 24 (unchanged by this task).
 - P9-90b: English for nine data files (1,427 texts) and 18 more glossary rows in doc 16.

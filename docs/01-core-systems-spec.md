@@ -245,6 +245,8 @@ Hero accuracy is in points (owner 2026-11-12); each point is 2% to hit (`combat.
 - **Loot** multiplies the colones from fights and curios.
 - **Penumbra and darker** count as low light for the camp ambush.
 
+Each tier also looks different: the candlelight on the scenery and the fighters closes in and cools as the Luz drops (P9-72, look only; doc 10 "Candlelight and weather").
+
 ### 4.6 Travel hunger
 
 Implemented (P1-18, owner 2026-11-12: DD hunger checks). Data: `data/balance.json` `hunger`, region `provisions`; rules: `scripts/domain/camping_system.gd` (`travel_meal`).

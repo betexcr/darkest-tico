@@ -17,6 +17,26 @@ Newest entry first. Every agent session ends by adding an entry here (rules: [..
 
 ---
 
+## 2026-12-22 (104) — P9-70, P9-71, P9-72 — combat effects, camera, candlelight and weather
+- **Agent / branch:** Claude Code (orchestrator + task agent) / `betomm/kind-shannon-q7eqk0`
+- **Status after session:** P9-70 review; P9-71 review; P9-72 review.
+- **P9-70:**
+  - Changed: files above, `battle_unit.gd` (`art_rect()`, floating numbers above the effects), `tools/extract_strings.py` skips the look-only data.
+  - Verified: validator 0 errors; test_combat_fx 0 failures; mid-effect screenshots of every element, hit, status and moment reviewed. Perf and suite numbers in P9-72.
+  - Not verified: motion and frame time on a real GPU (only the llvmpipe software renderer here).
+  - Decided for the owner: particles are painted by code instead of new art; each class hits with its own weapon mark.
+- **P9-71:**
+  - Changed: `combat_controller.gd` (small hooks), `battle_unit.gd` (`hold_hit()`), `expedition_screen.gd` (setup).
+  - Verified: test_combat_camera 0 failures; screenshots at text size 1.0 and 1.3.
+  - Not verified: the feel in real play.
+  - Decided for the owner: the fighter moves with a Control offset transform instead of zooming the whole stage, so the top bar and the narration stay put. "Reducir movimiento" turns it off.
+- **P9-72:**
+  - Changed: small hooks in `expedition_screen.gd`, `hacienda_hub.gd`, `battle_unit.gd` (`set_ambient`); `tools/screens.gd` now runs with reduced motion so its pictures can be compared.
+  - Verified: validator 0 errors; test_atmosphere 0 failures; ui_audit 68 screens, 0 findings; screenshots of every region and tier and of the town, dry and raining. suite.sh on the merged branch 52/52. Fight frame time (software renderer, shared busy machine, base and branch run alternately): base p50 104 / 105 ms, p95 178 / 167; with P9-70–72 p50 112 / 75, p95 177 / 135 (budget 250). Town in the software renderer, two runs each: dry p50 127–147 / p95 160–195 ms, raining p50 165–216 / p95 199–270 (about a third slower; no budget number covers the town's frame time). At the town 674 nodes (base 677).
+  - Not verified: frame time on a real GPU.
+  - Decided for the owner: the season is still `enabled: false` in the repo, so players see rain in town only once it is turned on. A new region needs its row in `data/atmosphere.json` or the validator fails.
+- **Next step:** Owner: look at a fight in each region on a real GPU, and at the pauses on crits. Agents: the English top-up and the remaining P9 tasks in the plan.
+
 ## 2026-12-22 (103) — P9-90c — English: events, regions, story, hints, Glosario
 - **Agent / branch:** Claude Code (orchestrator + task agent) / `betomm/kind-shannon-q7eqk0`
 - **Status after session:** P9-90c done.
