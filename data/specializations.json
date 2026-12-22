@@ -235,12 +235,11 @@
           ],
           "description": "Cobra la deuda con intereses. Le cuesta un poquito de estrés; si con eso lo tumba, se cura y se calma. Lo puede dejar envenenado y salado (menos precisión y daño)."
         },
-        "humo_de_hierbas": {
-          "heal_min": 2,
-          "heal_max": 4,
-          "stress_relief": 5,
-          "applies": {"status": "chiva", "turns": 3, "mods": {"dodge": 8, "dmg_pct": 20}},
-          "description": "Humo espeso de copal y hierbas, y lo cobrado se reparte: cura un poco y calma a toda la cuadrilla. Todos quedan chivas: +20% de daño y +8 esquiva por 3 turnos."
+        "rezo_de_nicoya": {
+          "heal_min": 3,
+          "heal_max": 6,
+          "stress_relief": 3,
+          "description": "Reza rapidito y con el cuaderno de cuentas abierto: lo que le cobró al espanto se reparte. Cura a toda la cuadrilla y la calma un poco."
         }
       }
     },
@@ -546,7 +545,7 @@
       "class": "cafetalera",
       "name": "La cosecha grande",
       "desc": "Diciembre, el cafetal rojo y nadie descansa: podadera en mano hasta la última mata.",
-      "bonus": {"crit": 5, "damage": 3},
+      "bonus": {"crit": 5, "damage": 3, "hp_max": 3},
       "skills": {
         "tajo_de_podadera": {
           "damage_min": 6,
