@@ -64,7 +64,7 @@ const StatusEffectsScript := preload("res://scripts/domain/status_effects.gd")
 const CampingSystemScript := preload("res://scripts/domain/camping_system.gd")
 const UpgradesScript := preload("res://scripts/domain/building_upgrades.gd")
 ## Pages with a "Mejoras" section (P3-16/P3-18/P3-21) and the container it goes in.
-const UPGRADE_PAGES := {"casa_comunal": "", "iglesia": "Box", "cantina": "Box", "guardabosques": "Box", "feria": "", "taller": "",
+const UPGRADE_PAGES := {"casa_comunal": "Box", "iglesia": "Box", "cantina": "Box", "guardabosques": "Box", "feria": "", "taller": "",
 	"terminal": "Col", "clinica": "Box", "pulperia": ""}
 const GearRanksScript := preload("res://scripts/domain/gear_ranks.gd")
 const ModifiersScript := preload("res://scripts/domain/modifiers.gd")
@@ -107,8 +107,8 @@ var _shop_filter: String = "todo"
 @onready var _roster_title: Label = $Right/VBox/RosterTitle
 @onready var _roster_list: VBoxContainer = $Right/VBox/Scroll/RosterList
 @onready var _btn_start: Button = $BottomBar/Row/BtnStart
-@onready var _skills_title: Label = $Building/VBox/Pages/casa_comunal/SkillsTitle
-@onready var _skills_row: HBoxContainer = $Building/VBox/Pages/casa_comunal/SkillsRow
+@onready var _skills_title: Label = $Building/VBox/Pages/casa_comunal/Box/SkillsTitle
+@onready var _skills_row: HBoxContainer = $Building/VBox/Pages/casa_comunal/Box/SkillsRow
 @onready var _clinic_box: VBoxContainer = $Building/VBox/Pages/clinica/Box
 @onready var _ranger_box: VBoxContainer = $Building/VBox/Pages/guardabosques/Box
 
@@ -978,7 +978,8 @@ static func _side_effect_name(s: Dictionary) -> String:
 func _refresh_equipment() -> void:
 	if _selected.is_empty() or not GameState.roster.has(_selected):
 		_selected = GameState.roster[0] if not GameState.roster.is_empty() else {}
-	_equip_title.text = tr("Arrastre armas, armaduras y accesorios desde la alforja (a la derecha) hasta un espacio, o haga clic en la pieza en la alforja. Clic en un espacio para quitarla. En expedición no se cambia el equipo en plena pelea.")
+	_equip_title.text = Gamepad.say(tr("Arrastre armas, armaduras y accesorios desde la alforja (a la derecha) hasta un espacio, o haga clic en la pieza en la alforja. Clic en un espacio para quitarla. En expedición no se cambia el equipo en plena pelea."),
+		tr("A en un espacio vacío escoge de la alforja lo que le sirve; A en una pieza la quita, y X deja cambiarla. En expedición no se cambia el equipo en plena pelea."))
 	var pack_title: Label = $Right/VBox/PackTitle
 	if _selling():
 		pack_title.text = Gamepad.say(tr("Vendiendo: clic en un artículo (mitad de precio)"), tr("Vendiendo: A en un artículo (mitad de precio)"))
@@ -1023,8 +1024,7 @@ func _refresh_skills() -> void:
 	if _selected.is_empty():
 		_skills_title.text = tr("Casa Comunal de Oficios")
 		return
-	_skills_title.text = tr("Casa Comunal de Oficios — habilidades de %s (Resolución %d)") % [
-		_selected.get("name", "—"), int(_selected.get("resolve_level", 0))]
+	_skills_title.text = tr("Las 4 habilidades que lleva")
 	var h: Dictionary = _selected
 	var ids: Array = h.get("skill_ids", [])
 	for k in ids.size():
@@ -1105,6 +1105,7 @@ func _skill_column(h: Dictionary, sid: String, known: bool) -> VBoxContainer:
 	if not known:
 		icon.modulate = Color(1, 1, 1, 0.45)
 	top.add_child(icon)
+	icon.size_flags_vertical = Control.SIZE_SHRINK_BEGIN  # a name on three lines must not stretch it
 	var nm := Label.new()
 	var slot: int = (h.get("skill_ids", []) as Array).find(sid)
 	nm.text = str(sk.get("name", sid)) + (tr("\n(básico, siempre va)") if slot == 0 else "")
