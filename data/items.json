@@ -3321,7 +3321,7 @@
     {
       "id": "expediente_de_don_rafael",
       "name": "Expediente de don Rafael",
-      "description": "Nunca más un «mañana»: +3 velocidad y +5% de resistencia al estrés.",
+      "description": "Nunca más un «mañana»: +3 velocidad, +3 PV y +5% de resistencia al estrés.",
       "price": 0,
       "max_stack": 1,
       "uses_per_node": 1,
@@ -3332,6 +3332,7 @@
       "effects": {},
       "bonus": {
         "speed": 3,
+        "hp_max": 3,
         "stress_resist": 5
       }
     },
