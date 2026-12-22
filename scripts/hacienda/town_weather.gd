@@ -75,7 +75,7 @@ func _build() -> void:
 		_fill(mist)
 	var rain := WeatherLayer.new()
 	rain.name = "Weather"
-	rain.ground = 0.1
+	rain.ground = 0.16
 	_fill(rain)
 	rain.set_layers(d.get("weather", []))
 
