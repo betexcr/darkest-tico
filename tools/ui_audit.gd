@@ -141,7 +141,9 @@ func _hub(gs) -> void:
 	hub._show_journal()
 	await _audit("Diario del abuelo")
 	await _close_windows(hub)
-	# P9: the Archivo Familiar, every book.
+	# P9: the Archivo Familiar, every book (the Bestiario at an enemy that is known).
+	for i in 9:
+		gs.bestiary_note("seen" if i < 4 else "killed", gs.enemy_data("mayordomo_hundido"))
 	var archive = load("res://scripts/ui/archive_card.gd")
 	for t in archive.TABS:
 		archive.open(hub, t[0])

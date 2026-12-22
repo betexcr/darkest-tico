@@ -478,6 +478,11 @@ func enemy_data(id: String) -> Dictionary:
 	return e if e is Dictionary else {}
 
 
+## Every enemy, in the catalog's order (don't write to it).
+func enemy_catalog() -> Dictionary:
+	return _enemies_by_id
+
+
 func region_boss_name(id: String) -> String:
 	var e: Dictionary = RegionProgressScript.entry_by_id(id)
 	return str(ExpeditionLoaderScript.load_region(str(e.get("path", ""))).get("boss_name", tr("su jefe"))) if not e.is_empty() else tr("su jefe")

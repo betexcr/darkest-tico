@@ -44,6 +44,23 @@ func seed_history(gs) -> void:
 			gs.party.append(gs.recruit_pool.pop_front())
 
 
+## Half the enemies met, some of them often.
+func seed_bestiary(gs) -> void:
+	var b = load("res://scripts/domain/bestiary.gd")
+	var n: int = 0
+	for id in gs.enemy_catalog():
+		n += 1
+		var e: Dictionary = gs.enemy_data(id)
+		if n % 2 == 0 and not id in ["peon_penado", "segua_boss"]:
+			continue
+		b.note(gs.records, "seen", e, null, "bosque" if n % 3 == 0 else "sotanos")
+		b.note(gs.records, "phase", e, 0)
+		for s in e["skills"].slice(0, 1 + n % 4):
+			b.note(gs.records, "skill", e, s["id"])
+		for k in n % 10:
+			b.note(gs.records, "killed", e)
+
+
 func _run() -> void:
 	_out = OS.get_cmdline_user_args()[0] if not OS.get_cmdline_user_args().is_empty() else "user://"
 	await process_frame
@@ -63,10 +80,28 @@ func _run() -> void:
 		dlg.find_child("ArchiveCard", true, false).show_tab("bitacora", "2")
 		dlg.find_child("ArchiveCard", true, false).focus_page()
 		await _snap("bitacora")
+		seed_bestiary(gs)
+		dlg.hide()
+		dlg = archive.open(hub, "bestiario", "segua_boss")
+		await _snap("bestiario_jefe")
+		dlg.find_child("ArchiveCard", true, false).show_tab("bestiario", "peon_penado")
+		dlg.find_child("ArchiveCard", true, false).focus_page()
+		await _snap("bestiario")
 		dlg.hide()
 		hub._buildings["cementerio"].grab_focus()
 		await _snap("cementerio_pueblo")
 		hub.open_building("cementerio")
 		await _snap("cementerio")
 		hub.queue_free()
+		await process_frame
+		gs.start_mission("res://data/regions/sotanos.json")
+		var ex = load("res://scenes/expedition/expedition_screen.tscn").instantiate()
+		root.add_child(ex)
+		await process_frame
+		ex._start_combat(gs.objective_node_id)
+		await create_timer(1.0).timeout
+		ex._show_enemy_info(ex._combat.enemies[0])
+		await _snap("pelea_panel")
+		ex.queue_free()
+		gs.end_mission_abandon()
 	quit(0)

@@ -7,6 +7,7 @@ extends RefCounted
 ##   totals      campaign counters since since_week; they keep counting after the log is trimmed
 ##   fallen      Cementerio (P9-40): one short row per dead hero, oldest first, never trimmed
 ##   flowers     {week, uid}: the last flowers left on a grave
+##   bestiary    {enemy id: what is known}; Bestiario (P9-60), scripts/domain/bestiary.gd
 ## Older saves: sanitize() fills whatever is missing.
 
 const BalanceScript := preload("res://scripts/domain/balance.gd")
@@ -18,7 +19,7 @@ const ROW_SUMS := ["fights", "elites", "bosses", "colones", "reliquias", "fragme
 
 
 static func fresh() -> Dictionary:
-	return {"since_week": 1, "log": [], "totals": {}, "fallen": [], "flowers": {}}
+	return {"since_week": 1, "log": [], "totals": {}, "fallen": [], "flowers": {}, "bestiary": {}}
 
 
 ## The saved records with today's shape: whole numbers as ints (JSON gives floats), wrong or

@@ -1,5 +1,7 @@
 """Checks for what the hacienda remembers (P9), called by tools/validate_data.py:
   - data/epitaphs.json (Cementerio, P9-40): a line per class, per region and per way to die.
+  - data/bestiary.json (Bestiario, P9-60): lore for every enemy, the kills that open each part,
+    and every boss and roaming mini-boss listed as rare.
 """
 import json
 import re
@@ -28,6 +30,7 @@ def check(errors: list) -> None:
     heroes = _ids(_load("heroes.json"), "heroes")
     regions = {r.get("id") for r in _load("regions.json").get("regions", [])}
     check_epitaphs(errors, enemies, heroes, regions)
+    check_bestiary(errors, enemies)
 
 
 def _check_text(errors: list, where: str, text) -> None:
@@ -53,3 +56,36 @@ def check_epitaphs(errors: list, enemies: dict, heroes: dict, regions: set) -> N
                 errors.append(f"epitaphs.json: {part} '{k}' is empty")
             for i, line in enumerate(lines):
                 _check_text(errors, f"epitaphs.json: {part} '{k}' line {i + 1}", line.get("text"))
+
+
+def _boss_ids() -> set:
+    out = set()
+    for path in (DATA / "regions").glob("*.json"):
+        gen = json.loads(path.read_text(encoding="utf-8")).get("generator", {})
+        out |= {gen.get("boss_enemy_id"), (gen.get("roaming") or {}).get("enemy_id")}
+    for act in (_load("story.json").get("finale") or {}).get("acts", []):
+        out.add(act.get("boss_enemy_id"))
+        out |= {i for i in act.get("boss_escort", []) if isinstance(i, str) and i.startswith("notario_")}
+    return out - {None, ""}
+
+
+def check_bestiary(errors: list, enemies: dict) -> None:
+    data = _load("bestiary.json")
+    lore = data.get("lore", {})
+    for i in sorted(set(enemies) - set(lore)):
+        errors.append(f"bestiary.json: enemy '{i}' has no lore")
+    for i in sorted((set(lore) | set(data.get("rare", []))) - set(enemies)):
+        errors.append(f"bestiary.json: '{i}' is not an enemy")
+    for i, row in lore.items():
+        text = row.get("text", "") if isinstance(row, dict) else ""
+        if not text.strip():
+            errors.append(f"bestiary.json: lore '{i}' needs a text")
+        elif len(text) > 260:
+            errors.append(f"bestiary.json: lore '{i}' is too long for its page ({len(text)} > 260 characters)")
+    for kind in ("normal", "rare"):
+        row = data.get("reveal", {}).get(kind, {})
+        for part in ("elements", "lore", "drops"):
+            if not isinstance(row.get(part), int) or row[part] < 1:
+                errors.append(f"bestiary.json: reveal.{kind}.{part} must be a whole number of kills")
+    for i in sorted(_boss_ids() - set(data.get("rare", []))):
+        errors.append(f"bestiary.json: '{i}' is a boss or a roaming mini-boss, list it in rare")

@@ -74,7 +74,7 @@ Units are plain dictionaries everywhere. A hero is one dictionary that lives in 
 | `active_event_id`, `event_seen`, `event_deck`, `events_done_once`, `event_flags` | Town events (doc 02 §12) |
 | `graveyard`, `stolen_items` | The fallen (for resurrection) and items a town event took |
 | `inventory` | `[{id, qty}]`, the shared alforja |
-| `records` | What the hacienda remembers (P9, `scripts/domain/records.gd`): `log` and `totals` of the Bitácora, `since_week`, `fallen` and `flowers` of the Cementerio. Missing parts load empty |
+| `records` | What the hacienda remembers (P9, `scripts/domain/records.gd`): `log` and `totals` of the Bitácora, `since_week`, `fallen` and `flowers` of the Cementerio, `bestiary` (what is known of each enemy). Missing parts load empty |
 | `week_colones` | `{in, out}`: colones gained and spent since the last week ended (telemetry) |
 
 **Not saved:** the expedition in progress. Loading always calls `end_mission_abandon()`, so quitting mid-expedition abandons it. Mission state (map, Luz, hunger count, firewood, ledger) lives only in `GameState` while the expedition runs.

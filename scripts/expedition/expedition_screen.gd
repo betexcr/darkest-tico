@@ -14,6 +14,7 @@ const StatusEffectsScript := preload("res://scripts/domain/status_effects.gd")
 const BattleUnitScript := preload("res://scripts/combat/battle_unit.gd")
 const VolumeButtonScript := preload("res://scripts/ui/volume_button.gd")
 const GlossaryButtonScript := preload("res://scripts/ui/glossary_button.gd")
+const ArchiveCardScript := preload("res://scripts/ui/archive_card.gd")
 const StressSystemScript := preload("res://scripts/domain/stress_system.gd")
 const ItemEffectsScript := preload("res://scripts/domain/item_effects.gd")
 const ResolveSystemScript := preload("res://scripts/domain/resolve_system.gd")
@@ -105,6 +106,7 @@ var _combat_is_ambush: bool = false
 var _fight_party: Array = []
 ## Enemy the player clicked during a fight: single-target attacks/items go straight to it.
 var _selected_enemy: Dictionary = {}
+var _btn_bestiary: Button
 ## Active hero's equipment when their turn began; a change spends the turn.
 var _turn_equipment: Dictionary = {}
 
@@ -145,6 +147,15 @@ func _ready() -> void:
 	_build_equip_row()
 	_build_formation_row()
 	$Stage/EnemyInfo/VBox/Head/Close.pressed.connect(_hide_enemy_info)
+	_btn_bestiary = Button.new()  # P9-60
+	_btn_bestiary.name = "Bestiary"
+	_btn_bestiary.text = tr("Bestiario (B)")
+	_btn_bestiary.tooltip_text = tr("Bestiario (B)\nLo que la hacienda sabe de este enemigo hasta hoy.")
+	CardScript.set_font_size(_btn_bestiary, 13)
+	_btn_bestiary.pressed.connect(_open_bestiary)
+	$Stage/EnemyInfo/VBox.add_child(_btn_bestiary)
+	$Stage/EnemyInfo/VBox.move_child(_btn_bestiary, _enemy_info_body.get_index())
+	_enemy_info_body.custom_minimum_size.y = 180.0  # it scrolls; the panel gives it the rest
 	_fit_layout()
 	_show_page(false)
 	_view_hero(_first_living_hero())
@@ -197,6 +208,8 @@ func _unhandled_input(event: InputEvent) -> void:
 			_show_page(false)
 		elif key.keycode == KEY_I:
 			_show_page(true)
+		elif key.keycode == KEY_B:
+			_open_bestiary()
 
 
 # --- Keyboard (P7-10) ---------------------------------------------------------------
@@ -470,6 +483,12 @@ func _state_hints() -> void:
 				HintCardScript.fire(self, "quebranto")
 
 
+## P9-60: the Bestiario at the enemy being looked at, else at the current target.
+func _open_bestiary() -> void:
+	var e: Dictionary = _inspected if _enemy_info.visible and not _inspected_is_hero else _selected_enemy
+	ArchiveCardScript.open(self, "bestiario", str(e.get("id", "")) if _mode == Mode.COMBAT else "")
+
+
 # --- Enemy info (click an enemy): health %, or everything with the Lentes del abuelo --
 
 func _hide_enemy_info() -> void:
@@ -480,7 +499,7 @@ func _hide_enemy_info() -> void:
 ## The info panel opens on the side away from the clicked unit (party right, enemies left).
 func _place_info_panel(on_left: bool) -> void:
 	_enemy_info.offset_top = 36.0
-	_enemy_info.offset_bottom = 462.0
+	_enemy_info.offset_bottom = minf(462.0, $Stage.size.y - 4.0)  # inside the stage at every text size
 	_enemy_info.anchor_left = 0.0 if on_left else 1.0
 	_enemy_info.anchor_right = 0.0 if on_left else 1.0
 	_enemy_info.offset_left = 12.0 if on_left else -342.0
@@ -499,6 +518,7 @@ func _show_enemy_info(e: Dictionary) -> void:
 	var hp: int = int(e.get("hp", 0))
 	var hp_max: int = maxi(int(e.get("hp_max", 1)), 1)
 	var pct: int = int(round(100.0 * hp / hp_max))
+	_btn_bestiary.visible = true
 	_enemy_info_name.text = str(e.get("name", "?"))
 	_set_info_portrait("res://assets/enemies/%s.png" % str(e.get("id", "")))
 	_enemy_info_health.max_value = 100
@@ -552,6 +572,7 @@ func _show_hero_info(h: Dictionary) -> void:
 	_place_info_panel(true)
 	var hp: int = int(h.get("hp", 0))
 	var hp_max: int = maxi(int(h.get("hp_max", 1)), 1)
+	_btn_bestiary.visible = false
 	_enemy_info_name.text = "%s — %s" % [h.get("name", "?"), h.get("class_name", "")]
 	_set_info_portrait(GameState.portrait_path(h))
 	_enemy_info_health.max_value = 100

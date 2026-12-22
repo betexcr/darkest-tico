@@ -367,6 +367,10 @@ One dialog holds the hacienda's books, so the hub needs only one more button: *A
 - Older saves start an empty Bitácora in the week they are loaded, and the page says so.
 - The ending screen shows the expeditions and the fights won among its totals.
 
+### 13.2 Bestiario (P9-60)
+
+A page per enemy that fills in as the party fights it: doc 05 §2.8.
+
 ## 14) Cementerio de la Hacienda (P9-40)
 
 A building of the town (`cementerio` in `data/town.json`) with a gravestone per hero who died. It has no upgrades and no prices.

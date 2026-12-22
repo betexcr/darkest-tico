@@ -148,6 +148,7 @@ func start(p_party: Array, p_enemies: Array, p_hero_units: Array, p_enemy_units:
 	var names: PackedStringArray = PackedStringArray()
 	for e in enemies:
 		names.append(str(e.get("name", "?")))
+		GameState.bestiary_note("seen", e)  # P9-60
 	_log(tr("%s%s bloquean el paso.") % [tier, ", ".join(names)] if enemies.size() > 1 else tr("%s%s bloquea el paso.") % [tier, names[0]], "dd8866")
 	# P6-06: a boss's Veterano / Campeón variant says how it changed.
 	for e in enemies:
@@ -829,6 +830,7 @@ func _apply_damage_to_enemy(enemy: Dictionary, dmg: int) -> void:
 	if int(enemy["hp"]) <= 0 and not bool(enemy.get("dead", false)):
 		enemy["hp"] = 0
 		enemy["dead"] = true
+		GameState.bestiary_note("killed", enemy)
 		# A thief that dies drops what it stole (Duende del sótano, P2-04).
 		var stolen: int = int(enemy.get("stolen", 0))
 		if stolen > 0:
@@ -879,6 +881,7 @@ func _check_phases(enemy: Dictionary) -> void:
 		if done.has(k) or pct > float(ph.get("at_hp_pct", 0)):
 			continue
 		done.append(k)
+		GameState.bestiary_note("phase", enemy, k)
 		enemy["_phases_done"] = done
 		if str(ph.get("text", "")) != "":
 			_log(str(ph["text"]), "dd8844")
@@ -1092,6 +1095,7 @@ func _enemy_turn(enemy: Dictionary) -> void:
 	if eu != null:
 		await eu.play_action("cast" if magical else "attack")
 	RecordsScript.blame("enemy", str(enemy.get("id", "")), str(skill.get("id", "")))
+	GameState.bestiary_note("skill", enemy, skill.get("id", ""))
 	_log(tr("%s usa %s%s.") % [enemy.get("name", "?"), skill.get("name", "?"), tr(" (mágico)") if magical else ""], "cc6655")
 	var dmg_range: Array = skill.get("damage", [4, 9])
 	var physical: bool = not magical and not bool(skill.get("ignores_guard", false))
@@ -1317,6 +1321,7 @@ func _enemy_support(enemy: Dictionary, skill: Dictionary) -> void:
 	var eu = _unit_for_enemy(enemy)
 	if eu != null:
 		await eu.play_action("cast")
+	GameState.bestiary_note("skill", enemy, skill.get("id", ""))
 	_log(tr("%s usa %s → %s.") % [enemy.get("name", "?"), skill.get("name", "?"), ", ".join(targets.map(func(e): return str(e.get("name", "?"))))], "cc6655")
 	for e in targets:
 		for ap in _applies_list(skill.get("applies", null)):
@@ -1413,6 +1418,7 @@ func _add_enemy(e: Dictionary) -> Dictionary:
 		return {}
 	enemies.append(e)
 	enemy_units.append(u)
+	GameState.bestiary_note("seen", e)
 	_collapse_ranks()
 	_sync_rows()
 	_refresh_units()

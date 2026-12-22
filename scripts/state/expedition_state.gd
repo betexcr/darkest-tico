@@ -15,6 +15,7 @@ const HeroDamageScript := preload("res://scripts/domain/hero_damage.gd")
 const StatusEffectsScript := preload("res://scripts/domain/status_effects.gd")
 const TrapRulesScript := preload("res://scripts/domain/trap_rules.gd")
 const LightSystemScript := preload("res://scripts/domain/light_system.gd")
+const BestiaryScript := preload("res://scripts/domain/bestiary.gd")
 
 
 ## Regions, their order and unlocks are data (P6-01): data/regions.json, rules in
@@ -94,6 +95,11 @@ var mission_event: Dictionary = {}
 
 
 # --- Telemetry (P5-01; scripts/autoload/telemetry.gd) ----------------------------------------
+
+## The fight tells the Bestiario (P9-60) what the party saw: seen | killed | skill | phase.
+func bestiary_note(what: String, enemy: Dictionary, detail: Variant = null) -> void:
+	BestiaryScript.note(records, what, enemy, detail, current_region_id)
+
 
 ## The expedition is over (the screen calls this once): result objective | defeat | flee.
 func log_mission_end(result: String) -> void:
