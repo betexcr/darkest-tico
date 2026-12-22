@@ -39,6 +39,7 @@ var _scroll: float = 0.0
 var _memory: Dictionary = {}
 var _zone_memory: Dictionary = {}
 var _lost: int = 0
+var _last_frame: int = 0
 var _mark: Control = null
 var _card := FocusCardScript.new()
 
@@ -46,6 +47,8 @@ var _card := FocusCardScript.new()
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	get_tree().node_added.connect(_on_node_added)
+	# A Deck that sleeps loses its pad with the stick still held, and never hears it let go.
+	Input.joy_connection_changed.connect(func(_device, _on): _release_all())
 	# Godot closes a dialog with an action of its own, which has no gamepad button and differs per system.
 	var b := InputEventJoypadButton.new()
 	b.device = -1
@@ -407,6 +410,10 @@ func _remember(win: Window, c: Control) -> void:
 func _process(delta: float) -> void:
 	if not active:
 		return
+	var now: int = Time.get_ticks_msec()
+	if delta > 1.0 or now - _last_frame > 1000:
+		_release_all()  # back from a pause of the whole machine: nothing is held any more
+	_last_frame = now
 	var win: Window = top_window()
 	if win is PopupMenu:
 		_card.close()

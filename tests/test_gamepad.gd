@@ -256,10 +256,44 @@ func _run() -> void:
 	root.push_input(mm)
 	await process_frame
 	_check(not pad.active, "and the mouse switches back")
+	await _sleep_and_deck(st)
 	st.reset_to_defaults()
 	main.queue_free()
 	await _settle(4)
 	_end()
+
+
+## P9-91: a Deck that goes to sleep with the stick held, and the text it starts with.
+func _sleep_and_deck(st: Node) -> void:
+	print("Steam Deck")
+	var e := InputEventJoypadMotion.new()
+	e.axis = JOY_AXIS_LEFT_Y
+	e.axis_value = 1.0
+	Input.parse_input_event(e)
+	await _settle(2)
+	_check(not pad._held.is_empty(), "the stick is held")
+	OS.delay_msec(1300)  # the whole game stops, as when the machine sleeps
+	await _settle(3)
+	_check(pad._held.is_empty() and pad._dir == Vector2i.ZERO, "after a long pause nothing is held: the focus does not run away")
+	var back: InputEventJoypadMotion = e.duplicate()
+	back.axis_value = 0.0
+	Input.parse_input_event(back)
+	await _settle(2)
+	var path: String = st.settings_path
+	st.settings_path = "user://test_deck_settings.cfg"
+	st.persist = true
+	OS.set_environment("SteamDeck", "1")
+	st._values = st.DEFAULTS.duplicate()
+	st.load_settings()
+	_check(is_equal_approx(st.text_scale(), st.DECK_TEXT_SCALE), "a Deck starts with the bigger text")
+	st.set_value("text_scale", 1.0)
+	st._values = st.DEFAULTS.duplicate()
+	st.load_settings()
+	_check(is_equal_approx(st.text_scale(), 1.0), "and keeps the size the player picks")
+	OS.set_environment("SteamDeck", "0")
+	DirAccess.remove_absolute(ProjectSettings.globalize_path("user://test_deck_settings.cfg"))
+	st.persist = false
+	st.settings_path = path
 
 
 func _end() -> void:

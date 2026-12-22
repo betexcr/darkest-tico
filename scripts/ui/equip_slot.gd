@@ -44,8 +44,8 @@ static func _slot_theme() -> Theme:
 		"disabled": [UiThemeScript.FILL_DISABLED, UiThemeScript.EDGE_DISABLED, 1]}
 	for st in looks:
 		var sb: StyleBoxFlat = UiThemeScript.button_box(looks[st][0], looks[st][1], looks[st][2])
-		sb.content_margin_left = 2
-		sb.content_margin_right = 2
+		sb.content_margin_left = 0  # (P9-91: "Armad." keeps capitals of 9 px on the Deck)
+		sb.content_margin_right = 0
 		th.set_stylebox(st, "Button", sb)
 	th.set_stylebox("panel", "TooltipPanel", StyleBoxEmpty.new())
 	_theme_cache = th

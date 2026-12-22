@@ -62,6 +62,7 @@ class Card extends VBoxContainer:
 			var b := Button.new()
 			b.custom_minimum_size = Vector2(44, 38)
 			b.set_meta("letter", ch)
+			b.set_meta("audit_ok", "a letter to pick: it says what it is")
 			C.set_font_size(b, 17)
 			b.pressed.connect(func(): put(b.text))
 			grid.add_child(b)
