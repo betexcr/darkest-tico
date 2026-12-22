@@ -18,8 +18,14 @@ Add your lines under `## [Sin publicar]` in the same commit as the change.
 - **Bestiario:** una página por enemigo que se llena peleando: el retrato, las habilidades que ha usado, sus debilidades, lo que se cuenta de él y lo que suelta. Los jefes esconden sus mañas hasta que las muestran. Se abre en el Archivo o en plena pelea con B.
 - El panel del enemigo ya no se sale de la escena con el texto grande.
 - **Logros:** 37 cosas que vale la pena contar, 7 de ellas secretas. Valen para todas las partidas y se ven en el Archivo Familiar. Lo que una partida ya se había ganado se apunta al abrirla.
+- **Póngale nombre a su gente:** el lápiz de la ficha del héroe le cambia el nombre, gratis y en el pueblo. El nombre nuevo sale en todo lado.
+- **Caminos del oficio:** con Resolución 4, cada héroe escoge en la Casa Comunal uno de los dos caminos de su oficio. Es gratis y para siempre: cambia una o dos de sus habilidades y le mejora los números.
+- **Treinta y dos caminos**, dos por oficio: la Abuela escoge entre *La olla grande* y *La chancleta*; el Montador, entre *Ocho segundos* y *Toro suelto*.
 
 ### Dev notes
+- Hero renaming (P9-32): `hero_names.gd`, `hero_name_row.gd`, `GameState.rename_hero`, `limits.hero_name_max`.
+- Specializations (P9-31a): `data/specializations.json`, `specializations.gd`, `spec_box.gd`, hero key `spec`, `sim_combat.gd --spec`.
+- The 32 paths balanced with `sim_combat.gd --spec` (P9-31b, `docs/playtests/2026-12-21-p9-31.md`).
 - P9-83: `GameState.records` (saved in v25) and the Archivo Familiar dialog, one tab per book.
 - P9-40: Cementerio building, causes of death (`RecordsScript.blame`), epitaphs in `data/epitaphs.json`, `art_fallback` in `data/town.json`.
 - P9-60: Bestiario (`scripts/domain/bestiary.gd`, `data/bestiary.json`), saved in `records.bestiary`; enemies need a lore text.
