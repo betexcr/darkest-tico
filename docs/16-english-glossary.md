@@ -155,3 +155,26 @@ Upgrades named in UI text: Maestría de Oficio Trade Mastery · Forja de Machete
 - **Curio choices** are short imperatives ("Drink from it", "Leave it alone"); outcomes are past or present to match the Spanish.
 - **Real saints and prayers:** the usual English names (Saint Isidore, Our Father, rosary, novena).
 - **Money:** "250 ₡", number first, as in Spanish.
+
+## 10. Terms added while translating the data (P9-90b)
+
+| Spanish | English | Notes |
+|---|---|---|
+| mandador / capataz | overseer / foreman | Mandador en pena → Restless Overseer; El Capataz de Ceniza → The Ash Foreman. *Mandador* as an object is a whip |
+| peón, penado (enemy name) | peon, Condemned … | Peón penado → Condemned Peon; class names say Farmhand |
+| … del Portón (enemies) | Gate … | Gate Altar Boy, Gate Lookout, Gate Prayer Leader, Gate Brother, Gate Warden; but The Heart of the Gate |
+| Enemies named in the plural | a singular group | Granary Rat Pack, Cane Rat Pack, May Leafcutter Swarm, Belfry Bat Swarm, Crater Imp Gang, Ash Vulture Flock, so "%s uses %s." reads right |
+| los de adelante | the front row | |
+| queda chiva / sangrando / fichado… | leaves them fired up / bleeding / marked… | statuses are lower case inside sentences, except On the Brink |
+| … a fichados | … to marked enemies | |
+| Un compañero / Compañeros / Cuadrilla / Propio (camp skills) | One crewmate / Crewmates / Crew / Self | |
+| quita todo mal | removes every ailment | |
+| embargo, embargar | repossession, repossess | |
+| la romería | the pilgrimage | to the Basilica in Cartago |
+| ruda / sábila / guayabo / pejibaye | rue / aloe / guava wood / peach palm | |
+| boyero, chuzo | oxherd, goad | |
+| ánimas | souls | Procession of Souls, Brotherhood of Souls |
+| cupo (activities) | place | |
+| chances, pegar el chance | the numbers, hit the numbers | the illegal lottery |
+| cimarrona | brass band | |
+| danta / mono congo / zompopa | tapir / howler monkey / leafcutter ant | *tigrillo* stays |
