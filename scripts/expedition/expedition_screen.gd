@@ -51,7 +51,7 @@ const BondsScript := preload("res://scripts/domain/bonds.gd")
 const HeroCardScript := preload("res://scripts/ui/hero_card.gd")
 
 ## Characters from which an event's text counts as long (P9-30).
-const LONG_EVENT_TEXT := 200
+const LONG_EVENT_TEXT := 180
 const BG_EXPLORE := "res://assets/ui_bg/expedition_bg.png"
 const BG_COMBAT := "res://assets/ui_bg/combat_bg.png"
 const DIRS := {"ui_up": Vector2i.UP, "ui_down": Vector2i.DOWN, "ui_left": Vector2i.LEFT, "ui_right": Vector2i.RIGHT}

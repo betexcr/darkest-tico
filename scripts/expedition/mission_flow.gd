@@ -193,7 +193,7 @@ func add_guest_button(box: Container) -> void:
 ## Who carries the neighbour, and their bandages. Without a decision yet there is no way out but taking one.
 func open_guest() -> void:
 	var g: Dictionary = GameState.mission["guest"]
-	screen._open_event(GameState.guest_name(), screen.tr("PV %d de %d. No pelea, y los espantos le tiran igual. A cuestas recibe la mitad de cada golpe, pero quien carga anda más lento y esquiva menos. Un héroe en Guardia le tapa los golpes.") % [int(g["hp"]), int(g["hp_max"])])
+	screen._open_event(GameState.guest_name().left(1).to_upper() + GameState.guest_name().substr(1), screen.tr("PV %d de %d. No pelea, y los espantos le tiran igual. A cuestas recibe la mitad de cada golpe, pero quien carga anda más lento y esquiva menos. Un héroe en Guardia le tapa los golpes.") % [int(g["hp"]), int(g["hp_max"])])
 	for h in GameState.party:
 		var uid: int = int(h.get("uid", 0))
 		if not bool(h.get("dead", false)) and not GameState.is_lost(h) and uid != int(g["carrier"]):
