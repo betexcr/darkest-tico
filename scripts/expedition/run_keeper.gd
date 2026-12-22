@@ -14,7 +14,8 @@ extends RefCounted
 ##   battle   {pay, drops, start, then}: a won fight's card is open
 ##   camp     {phase, respite, used, watch, hands}: at the fogata
 ##   done     {text}: "Encargo cumplido", home or stay;  failed: "El encargo se perdió"
-##   end      {reason, text}: "Fin de la expedición"
+##   end      {reason, text}: "Fin de la expedición"; with `unlogged`, saved with the last blow, before
+##            the Bitácora had its row (GameState.log_mission_end)
 
 var screen
 
@@ -94,7 +95,10 @@ func resume() -> void:
 		"failed":
 			screen._mission.open_failed()
 		"end":
-			screen._show_end(str(p["reason"]), str(p["text"]))
+			if p.has("unlogged"):
+				screen._end_expedition(str(p["reason"]), str(p["text"]))
+			else:
+				screen._show_end(str(p["reason"]), str(p["text"]))
 		_:
 			if GameState.guest_needs_carrier():
 				screen._mission.open_guest()

@@ -44,10 +44,15 @@ const STAT_TIPS := {  # i18n
 const RegionProgressScript := preload("res://scripts/domain/region_progress.gd")
 const StoryScript := preload("res://scripts/domain/story.gd")
 const HeroCardScript := preload("res://scripts/ui/hero_card.gd")
+const HeroNameRowScript := preload("res://scripts/ui/hero_name_row.gd")
+const SpecBoxScript := preload("res://scripts/ui/spec_box.gd")
+const SpecializationsScript := preload("res://scripts/domain/specializations.gd")
 const BalanceScript := preload("res://scripts/domain/balance.gd")
 const CardButtonScript := preload("res://scripts/ui/card_button.gd")
 const VolumeButtonScript := preload("res://scripts/ui/volume_button.gd")
 const GlossaryButtonScript := preload("res://scripts/ui/glossary_button.gd")
+const ArchiveButtonScript := preload("res://scripts/ui/archive_button.gd")
+const CemeteryPageScript := preload("res://scripts/hacienda/cemetery_page.gd")
 const HintCardScript := preload("res://scripts/ui/hint_card.gd")
 const SettingsCardScript := preload("res://scripts/ui/settings_card.gd")
 const MissionBoardScript := preload("res://scripts/hacienda/mission_board.gd")
@@ -155,6 +160,9 @@ func _ready() -> void:
 	for bid in ["iglesia", "cantina"]:
 		_relief_boxes[bid] = _pages.get_node("%s/Box" % bid)
 	$Building/VBox/Head/Close.pressed.connect(close_building)
+	var cemetery := CemeteryPageScript.new()  # P9-40
+	cemetery.flowers.connect(func(uid: int): _act("stress_relief", GameState.leave_flowers.bind(uid)))
+	_pages.add_child(cemetery)
 	_try_load_hub_background()
 	_build_town()
 	# P9-72: rain in town while the Temporada de lluvias is on.
@@ -185,6 +193,10 @@ func _ready() -> void:
 		Sfx.play("week")
 	_build_event_button()
 	_build_journal_button()
+	# P9: the Archivo Familiar (Bitácora…).
+	var archive := ArchiveButtonScript.new()
+	archive.host = self
+	$Banner/Row.add_child(archive)
 	_build_season_chip()
 	# P7-03: the Glosario ("?" button, F1).
 	var glossary := GlossaryButtonScript.new()
@@ -211,6 +223,8 @@ func _ready() -> void:
 		HintCardScript.fire(self, "week")
 	if GameState.reliquias > 0:
 		HintCardScript.fire(self, "reliquias")
+	if not GameState.active_modifier().is_empty():
+		HintCardScript.fire(self, "season")
 
 
 ## P9-10: the mission board opened from the bottom bar picked something.
@@ -307,7 +321,8 @@ func _act(sound: String, action: Callable) -> void:
 func _state_sig() -> String:
 	return var_to_str([GameState.colones, GameState.reliquias, GameState.fragmentos, GameState.inventory, GameState.roster.map(func(h): return [
 		h.get("uid"), h.get("hp"), h.get("stress"), h.get("busy"), h.get("equipment"), h.get("skill_ids"), h.get("skill_known"),
-		h.get("skill_ranks"), h.get("gear_ranks"), h.get("quirks"), h.get("camp_skill_ids"), h.get("camp_known"), h.get("camp_fixed")]),
+		h.get("skill_ranks"), h.get("gear_ranks"), h.get("quirks"), h.get("camp_skill_ids"), h.get("camp_known"), h.get("camp_fixed"),
+		h.get("name"), h.get("spec")]),
 		GameState.building_levels])
 
 
@@ -318,6 +333,7 @@ func _say(msg: String) -> void:
 
 
 func _refresh() -> void:
+	Achievements.check_soon()  # P9-82: what the town just changed may unlock one
 	_gold.text = (tr("%d ₡ · %d R · %d F") if _gold_compact else tr("%d ₡ · %d Reliq. · %d Frag.")) % [GameState.colones, GameState.reliquias, GameState.fragmentos]
 	_gold.tooltip_text = tr("Colones, Reliquias del Abuelo y Fragmentos Infernales\nLas Reliquias salen de los objetivos cumplidos, de las peleas de élite y de algunas curiosidades. Con colones, pagan las mejoras de los edificios.\nLos Fragmentos Infernales salen de los jefes vencidos en Veterano (1) y Campeón (2) y del mini-jefe errante cazado. Pagan el último rango del Taller, el último nivel de varias mejoras y el equipo infernal de la Fragua Infernal y el Puesto de Medianoche.")
 	_week.text = tr("Semana %d") % GameState.week
@@ -379,6 +395,10 @@ func _fit_bars() -> void:
 	var banner_room: float = $Right.get_global_rect().position.x - 8.0 - banner.position.x
 	if banner.get_combined_minimum_size().x > banner_room:
 		title.visible = false
+	# Still too wide (big text): the event button clips its text, so it gives up the rest.
+	var over: float = banner.get_combined_minimum_size().x - banner_room
+	if over > 0.0 and _event_btn != null:
+		_event_btn.custom_minimum_size.x = maxf(_event_btn.custom_minimum_size.x - over, CardScript.scaled(120))
 	banner.size = banner.get_combined_minimum_size()
 
 
@@ -986,6 +1006,7 @@ func _refresh_skills() -> void:
 		c.queue_free()
 	var more: VBoxContainer = _skills_more_box()
 	for c in more.get_children():
+		c.name = "Gone%d" % c.get_index()  # so the new box can take its name this frame
 		c.queue_free()
 	if _selected.is_empty():
 		_skills_title.text = tr("Casa Comunal de Oficios")
@@ -1002,6 +1023,7 @@ func _refresh_skills() -> void:
 		_skills_row.add_child(col)
 	var t: Dictionary = GameState.hero_template(h)
 	var others: Array = SkillLoadoutScript.class_skills(t).filter(func(sid): return not ids.has(sid))
+	_add_spec_box(more, h)
 	if others.is_empty():
 		return
 	more.add_child(CardScript.section(tr("Otras habilidades del oficio — lleva 4; cambiarlas es gratis en el pueblo")))
@@ -1019,6 +1041,25 @@ func _refresh_skills() -> void:
 		else:
 			col.add_child(_skill_learn_button(h, str(sid)))
 		row.add_child(col)
+
+
+## P9-31: the class's two paths, under the skills; choosing one asks first.
+func _add_spec_box(more: VBoxContainer, h: Dictionary) -> void:
+	var box = SpecBoxScript.new()
+	box.name = "SpecBox"
+	more.add_child(box)
+	box.show_hero(h)
+	box.picked.connect(func(p: Dictionary):
+		var made: Array = _card_dialog(tr("El camino de %s") % h.get("name", "?"), 460.0, true)
+		var dlg: ConfirmationDialog = made[0]
+		made[1].add_child(SpecBoxScript.confirm_body(h, p))
+		dlg.name = "SpecConfirm"
+		dlg.ok_button_text = tr("Tomar este camino")
+		dlg.cancel_button_text = tr("Cancelar")
+		dlg.confirmed.connect(func(): _act("skill_learn", func(): return GameState.choose_spec(h, str(p["id"]))))
+		add_child(dlg)
+		_popup_card(dlg)
+	)
 
 
 ## The Casa Comunal box under the 4 brought skills (made once, kept above the Mejoras).
@@ -1088,7 +1129,7 @@ func _skill_rank_button(h: Dictionary, sid: String) -> Button:
 	else:
 		buy.text = tr("Rango %d — %s") % [rank + 1, tr("gratis") if cost == 0 else "%d ₡" % cost]
 	buy.disabled = why != ""
-	var gain: PackedStringArray = SkillRanksScript.preview_lines(GameState.get_skill(sid), rank)
+	var gain: PackedStringArray = SkillRanksScript.preview_lines(GameState.base_skill(h, sid), rank)
 	var lines: PackedStringArray = PackedStringArray([tr("Entrenar %s al rango %d") % [sk.get("name", sid), rank + 1]])
 	if not gain.is_empty():
 		lines.append(tr("Al subir: %s") % [", ".join(gain)])
@@ -1321,7 +1362,13 @@ func _show_hero_sheet(h: Dictionary) -> void:
 	var titles := VBoxContainer.new()
 	titles.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	titles.add_theme_constant_override("separation", 4)
-	titles.add_child(CardScript.title_label(str(h.get("name", "?")), 22, 0.0))
+	var nm = HeroNameRowScript.new()  # P9-32: the name, with a pencil to change it
+	nm.setup(h, 22)
+	nm.name_changed.connect(func(msg: String):
+		dlg.title = tr("Ficha de %s") % h.get("name", "?")
+		_say(msg)
+	)
+	titles.add_child(nm)
 	titles.add_child(CardScript.label(str(h.get("class_name", "")), 15, CardScript.MUTED, false))
 	var lvl: int = int(h.get("resolve_level", 0))
 	var pr: Dictionary = ResolveSystemScript.progress(h)
@@ -1337,6 +1384,9 @@ func _show_hero_sheet(h: Dictionary) -> void:
 		chips.add_child(CardScript.chip(tr("Virtud: %s") % StressSystemScript.virtud_name(str(h["virtud_id"])), Color(0.45, 0.72, 0.4), 11))
 	if GameState.is_in_party(h):
 		chips.add_child(CardScript.chip(tr("Cuadrilla · posición %d") % (GameState.party.find(h) + 1), Color(0.72, 0.56, 0.3), 11))
+	var path_chip: Control = SpecBoxScript.chip(h)
+	if path_chip != null:
+		chips.add_child(path_chip)
 	if GameState.busy_place(h) != "":
 		chips.add_child(CardScript.chip(tr("Esta semana en %s") % GameState.busy_place(h), Color(0.5, 0.55, 0.7), 11))
 	titles.add_child(chips)
@@ -1438,6 +1488,11 @@ func _show_hero_sheet(h: Dictionary) -> void:
 		col.add_child(CardScript.label(tr("También sabe (no la lleva): %s") % ", ".join(home), 12, CardScript.TEXT, true, 560.0))
 	if not to_learn.is_empty():
 		col.add_child(CardScript.label(tr("Se aprende en la Casa Comunal: %s") % ", ".join(to_learn), 12, CardScript.MUTED, true, 560.0))
+	# P9-31: the path of their class.
+	var spec: Dictionary = SpecializationsScript.of(h)
+	if not spec.is_empty():
+		col.add_child(CardScript.section(tr("Camino del oficio")))
+		col.add_child(SpecBoxScript.path_card(h, spec))
 	col.add_child(CardScript.rule())
 	# Quirks: badge (tooltip) and the flavour + effect written out.
 	col.add_child(CardScript.section(tr("Rasgos y enfermedades")))
@@ -1564,7 +1619,10 @@ func _roster_row(h: Dictionary) -> Control:
 	# Long lines clip instead of pushing the buttons off-screen; the tooltip has everything.
 	info.clip_text = true
 	# P7-04: at a large text size the lines shrink a little to fit the column first.
-	info.resized.connect(func(): CardScript.fit_font_size(info, 13, 11))
+	# P9-32: down to 9 for the longest name next to the longest class, which only "Muy grande"
+	# needs; a line with a Quebranto, a booking or a warning clips instead of getting tiny.
+	var smallest: int = 9 if extra == "" and warn == "" else 11  # structural: font sizes
+	info.resized.connect(func(): CardScript.fit_font_size(info, 13, smallest))
 	var ranks: PackedStringArray = PackedStringArray()
 	for sid in h.get("skill_ids", []):
 		ranks.append("%s %d" % [GameState.get_skill(str(sid)).get("name", sid), SkillRanksScript.rank(h, str(sid))])
@@ -1843,7 +1901,9 @@ func _build_town() -> void:
 		if _painted_rects.has(bid):
 			tex = _load_texture("%s/%s.png" % [PAINTED_PATH.get_base_dir().path_join("painted"), bid])
 		if tex == null:
-			tex = _load_texture(art)
+			# P9-40: a building whose picture isn't painted yet shows its drawn stand-in.
+			var drawn: String = str(row.get("art_fallback", ""))
+			tex = _load_texture(drawn if drawn != "" and not (ResourceLoader.exists(art) or FileAccess.file_exists(art)) else art)
 		if tex == null:
 			continue
 		var b = TownBuildingScript.new()

@@ -93,10 +93,11 @@ func reset_inventory_to_starter() -> void:
 
 # --- Skills -----------------------------------------------------------------------------
 
-## The skill as this hero uses it: data from skills.json at the hero's Casa Comunal rank.
+## The skill as this hero uses it: data from skills.json, their path's changes (P9-31) and
+## their Casa Comunal rank.
 ## Combat and the action bar read skills through this, never get_skill() directly.
 func hero_skill(hero: Dictionary, skill_id: String) -> Dictionary:
-	return SkillRanksScript.ranked(get_skill(skill_id), SkillRanksScript.rank(hero, skill_id))
+	return SkillRanksScript.ranked(base_skill(hero, skill_id), SkillRanksScript.rank(hero, skill_id))
 
 
 # --- Heroes: catalog, creation, names, art ----------------------------------------------
@@ -243,6 +244,8 @@ func item_tooltip_parts(item_id: String) -> Dictionary:
 	var parts: PackedStringArray = PackedStringArray()
 	if bool(it.get("cursed", false)):
 		parts.append(tr("Maldito: mucho poder, con su precio"))
+	if it.get("curse", null) is Dictionary:  # P9-51: drawbacks that change a rule
+		parts.append_array(CurseRulesScript.lines(it["curse"]))
 	if is_infernal(item_id):
 		parts.append(tr_n("Infernal: cuesta también %d Fragmento Infernal", "Infernal: cuesta también %d Fragmentos Infernales", item_fragmentos(item_id)) % item_fragmentos(item_id))
 	var slot_names := {"weapon": tr("Arma"), "armor": tr("Armadura"), "accessory": tr("Accesorio")}

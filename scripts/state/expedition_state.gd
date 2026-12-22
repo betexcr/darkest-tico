@@ -15,6 +15,7 @@ const HeroDamageScript := preload("res://scripts/domain/hero_damage.gd")
 const StatusEffectsScript := preload("res://scripts/domain/status_effects.gd")
 const TrapRulesScript := preload("res://scripts/domain/trap_rules.gd")
 const LightSystemScript := preload("res://scripts/domain/light_system.gd")
+const BestiaryScript := preload("res://scripts/domain/bestiary.gd")
 
 
 ## Regions, their order and unlocks are data (P6-01): data/regions.json, rules in
@@ -98,8 +99,18 @@ var mission_event: Dictionary = {}
 
 # --- Telemetry (P5-01; scripts/autoload/telemetry.gd) ----------------------------------------
 
+## The fight tells the Bestiario (P9-60) what the party saw: seen | killed | skill | phase.
+func bestiary_note(what: String, enemy: Dictionary, detail: Variant = null) -> void:
+	BestiaryScript.note(records, what, enemy, detail, current_region_id)
+
+
 ## The expedition is over (the screen calls this once): result objective | defeat | flee.
 func log_mission_end(result: String) -> void:
+	# P9-83: its row in the Bitácora (saved with the campaign; telemetry is only for balance work).
+	RecordsScript.log_expedition(records, RecordsScript.expedition_row({"week": week, "region": current_region_id,
+		"difficulty": str(mission_difficulty.get("id", "")), "level": int(mission_difficulty.get("level", 1)), "result": result,
+		"mission": str(mission.get("type", "")), "length": str(mission.get("length", "")),
+		"rooms": visited_node_ids.size(), "rooms_total": mission_nodes_index.size()}, mission_ledger, party))
 	Telemetry.log_event("mission_end", {
 		"result": result,
 		"region": current_region_id,
@@ -119,6 +130,7 @@ func log_mission_end(result: String) -> void:
 			"hp": int(h.get("hp", 0)), "hp_max": int(h.get("hp_max", 1)), "stress": int(h.get("stress", 0)),
 			"affliction": str(h.get("affliction_id", "")), "virtud": str(h.get("virtud_id", "")), "dead": bool(h.get("dead", false))}),
 	})
+	Achievements.check("expedition", Achievements.expedition_facts(result))  # P9-82
 
 
 # --- Curios and event outcomes (doc 01 §4) ----------------------------------------------
@@ -211,6 +223,7 @@ func pick_curio_option(option: Dictionary) -> Dictionary:
 	if not bool(option.get("enabled", false)):
 		return {}
 	ledger_add("curios")
+	RecordsScript.blame("curio", str(current_node().get("curio_id", "")))
 	var item: String = str(option.get("item", ""))
 	if item != "":
 		remove_item(item, 1)
@@ -240,7 +253,7 @@ func apply_event_outcome(outcome: Dictionary) -> PackedStringArray:
 	var victim: Dictionary = living[Dice.randi() % living.size()] if not living.is_empty() else {}
 	if outcome.has("heal_party"):
 		for h in living:
-			h["hp"] = mini(int(h["hp"]) + int(outcome["heal_party"]), int(h["hp_max"]))
+			h["hp"] = mini(int(h["hp"]) + CurseRulesScript.healed(h, int(outcome["heal_party"])), int(h["hp_max"]))
 			if bool(h.get("al_borde", false)):
 				h["al_borde"] = false
 				h["convaleciente"] = true
@@ -738,6 +751,7 @@ func scout_chance() -> int:
 func _roll_move_hazards() -> void:
 	for h in RegionHazardsScript.for_trigger(mission_region_data, "move", mission_light):
 		if RegionHazardsScript.fires(h, Dice.randf()):
+			RecordsScript.blame("hazard", str(h.get("id", "")))
 			pending_hazards.append({"name": str(h.get("name", "")), "text": str(h.get("text", "")),
 				"lines": apply_event_outcome(h.get("outcome", {}))})
 
@@ -894,10 +908,11 @@ func hunger_due() -> bool:
 	return moves_since_meal >= BalanceScript.int_of("hunger.every_moves")
 
 
-## A hunger stop: `fed` heroes eat one gallo pinto each (capped by what the party carries),
+## A hunger stop: `fed` gallo pinto are shared, one per hero (capped by what the party carries),
 ## the rest go hungry. Resets the count. Returns log lines.
 func travel_meal(fed: int) -> PackedStringArray:
 	var n: int = clampi(fed, 0, mini(item_count("gallo_pinto"), CampingSystemScript.travel_meal_cost(party)))
+	n = CampingSystemScript.travel_rations_eaten(party, n)
 	if n > 0:
 		remove_item("gallo_pinto", n)
 	moves_since_meal = 0

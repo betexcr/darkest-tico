@@ -517,14 +517,20 @@ func _test_moments() -> void:
 	_in_room("jefe", "combat")
 	await _open_screen()
 	await _until(_my_turn)
+	gs.records["log"] = []
 	for h in gs.party:
 		h["hp"] = 0
 		h["dead"] = true
 	ex._combat._finish(false)
 	_check(str(_disk_run()["at"]) == "end", "a lost party is saved with the last blow, before the pause")
+	await _close_screen()
+	_reopen()
+	await _open_screen()
 	_check(await _until(func(): return ex._mode == Mode.ENDED), "then the last screen")
 	await ui.settle(2)
+	_check(gs.records["log"].size() == 1, "the Bitácora has its row")
 	await _same_after("the end of the expedition")
+	_check(gs.records["log"].size() == 1, "…and only one")
 	_finished = ""
 	_buttons(ex._event_actions)[0].pressed.emit()
 	_check(_finished == "defeat" and not gs.mission_active, "…and there is only the way home")

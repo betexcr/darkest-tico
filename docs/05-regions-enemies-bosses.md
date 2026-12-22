@@ -103,6 +103,9 @@ Squads: the zafra crew (Machetero, Boyero, Quemador), the swarm (Zompopas + Rata
 | `toro_de_magma` | Toro de magma | Bestias | 1–2, **large** | Armored (25); charge pushes the front hero to the back; steam (party burn) (elite) |
 | `boticario_del_azufre` | Boticario del azufre | Culto | 3–4 | Boiling flasks (burn), sulfur fumes (party Envenenado), *Elixir* buffs allies (elite) |
 | `coloso_de_basalto` | Coloso de basalto | Infernales | 1–2 | Armored (35); quake (party stun); at 50% it cracks: −20 protection, +damage (elite) |
+| `fogon_endemoniado` | Fogón endemoniado | Infernales | 1–2 | P9-61. Armored (20); *Rescoldo*: Quemado that adds up over the fight; green-wood smoke (party, Luz −5) |
+| `bailarin_de_cascos` | Bailarín de cascos | Infernales | 2–3 | P9-61. *¿Me concede esta pieza?* leaves its partner in any position; *Media vuelta* stuns. Also in the Portón |
+| `mico_malo` | El Mico Malo | Infernales | 1–2 | P9-61. The folk tale's monkey that comes where people quarrel. Pulls the back hero to the front (bleed); *Pleito en la casa* (party Susto); at 50% Luz −8, party shuffled, +3 stress (elite; also in the Portón) |
 | `herrero_del_crater` | **El Herrero del Cráter** | Infernales | 1–2 | Apex boss (78 PV, 35 protection): armor phases — at 66% and 33% his plates crack (−15 each), and at 33% he hits harder; *Detonación de la fragua* every 4th round (party fire + Quemado). Veterano: +5 protection. Campeón: *Lluvia de escoria* (party burn) replaces the sparks. No escort |
 
 Hazards: *Pulso de calor* (8%/move, +3 stress), *Erupción* (12% of fights start with party damage and Quemado), *Derrumbe* (4%/move, a hero hit and maybe stunned). Events: 15 new curios (obsidian altar, lava tube, abandoned forge, acid lake, ash niche, melted statue, volcanologist's camp, fumarole, sulfur mine, beating stone, crater cross, slag cart, volcano chapel, bones in the ash, glowing crack; four give **Fragmentos Infernales**) + 4 shared ones; 6 new traps (rockfall stun, steam vent, lava crust, sulfur cloud, volcanic glass, hot ash) + 2 shared. Sim (1000 fights; levels 3 / 6 / 6): regular 99.4–100%, elite 94–99.8%, boss 99.9 / 99.9 / 94.3%.
@@ -184,6 +187,18 @@ Hazards: *Salida falsa* (6%/move, back to the room before), *Niebla que separa* 
   - Forced rank shifts
   - Corruption stacks over time
 
+**Five more (P9-61, 2026-12-21).** They carry the three hooks above into ordinary fights:
+
+| id | Where | Hook |
+|---|---|---|
+| `fogon_endemoniado` | Ruinas | Burn that stacks; smoke that eats Luz |
+| `bailarin_de_cascos` | Ruinas, Portón | Shuffles one hero |
+| `cachudo_de_la_reja` | Portón | The gatekeeper: armored front (20), *Hoy no hay paso* swaps the front hero with the one behind |
+| `testaferro_del_pacto` | Portón | The front man in the back row: *Traspaso de deuda* stacks Salado, *Sociedad anónima* hides him (Agazapado) |
+| `mico_malo` | Ruinas, Portón (elite) | Pulls the back hero forward; at half PV it takes light and shuffles the party |
+
+Authored squads: Fogón + Bailarín + Salamandra and Guardián + Bailarín + Diablillo (Ruinas); Cachudo + Bailarín + Testaferro and Cachudo + Cofrade + Testaferro (Portón). Sims: `docs/playtests/2026-12-21-p9-items.md`.
+
 ## 2.6 Sotanos Enemy Roster (approved 2026-11-06)
 
 Vertical slice roster. `id` is the key used in `data/enemies.json` and `assets/enemies/<id>.png`. Ranks follow `03` notation (1 = front). In data: each enemy's `ranks` and each single-target skill's `target_ranks` in `data/enemies.json` (P1-03a; rules in doc 01 §2.1).
@@ -233,6 +248,22 @@ Authored squads (`generator.squads`, used for 50% of regular fights): Portón (P
 - Every enemy: one **basic attack** + **1–3 specials**. At least one special is **magical** (ignores Guard) or **inflicts an ailment** (`sangrado` bleed, `veneno` poison, `aturdido` stun).
 - Ability names are Costa Rican and specific to the monster (folklore, hacienda work, Church, pulpería life), following [08-content-standards-satire.md](08-content-standards-satire.md).
 - Data lives in `data/enemies.json` → `skills`; the AI picks by `weight`.
+
+## 2.8 Bestiario (P9-60)
+
+The *Bestiario* (Archivo Familiar, tab 2; in a fight, B or the button on an enemy's panel) has a page per enemy, by family. It only adds: the enemy panel and its tooltips show what they showed before, Lentes included.
+
+| Part of the page | Opens |
+|---|---|
+| Name, portrait, family, regions | the first time the party meets it |
+| Each skill | once that enemy uses it |
+| Each phase of a boss | once it happens; until then the page only says how many are missing |
+| Elements and resistances / lore / drops | after 3 / 5 / 8 kills; bosses and roaming mini-bosses after 1 / 1 / 2 (`data/bestiary.json` `reveal`, `rare`) |
+
+- Counts are per enemy. Mirror images don't count, and one that runs away was seen, not killed.
+- A boss's page follows the hardest variant met (P6-06).
+- Every enemy needs a short `lore` text in `data/bestiary.json`; the validator asks for it. The page copes with a missing one.
+- Rules in `scripts/domain/bestiary.gd`, saved in `GameState.records.bestiary`; older saves start empty.
 
 ## 3) Boss Ladder
 

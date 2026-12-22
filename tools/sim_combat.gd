@@ -33,9 +33,17 @@ extends SceneTree
 ##   --ranks R           every skill at Casa Comunal rank R (default 1)
 ##   --gear              every hero wears the dearest weapon and armor the Taller sells (not
 ##                       infernal, no element)
+##   --wear id=a+b       the hero with that id wears those accessories (repeatable; "all=a+b" for the
+##                       whole party; P9-50/51: trinket sets and cursed trinkets)
+##   --reform            chains: the party lines up again between fights, as a player does for free
+##                       on the map (P9-61; without it, a shuffled party fights the next one as it stands)
+##   --season ID         with this season of data/modifiers.json on (P9-03; default: a normal week)
 ##   --no-retreat        the smart policy fights to the end (it retreats by default, P5-05)
 ##   --bring a,b,...     skill ids (P3-17): each hero learns and brings the listed skills of its
 ##                       own class, filling its loadout from the last slot (the basic stays)
+##   --spec a,b,...      path ids (P9-31, data/specializations.json): each hero whose class has one
+##                       of them takes it, at any --level
+##   --spec auto         every hero takes the path the campaign bot would (sim_policy best_path)
 ##   --bonds K           P9-11c: compadres | pleito between heroes 1-2 and 3-4 (default none);
 ##                       with a 2 at the end (compadres2, pleito2) in a ring, two for each hero, the most
 ##
@@ -65,7 +73,7 @@ var _light0: int = 0
 var _rng := RandomNumberGenerator.new()
 var _opts := {"runs": 10000, "node": "all", "policy": "smart", "seed": 1, "chain": 0,
 	"region": "res://data/regions/sotanos.json", "difficulty": "aprendiz", "light": -1, "set": [], "log": false, "log-long": 0, "party": [],
-	"level": 0, "ranks": 1, "gear": false, "no-retreat": false, "bring": [], "act": 1, "bonds": ""}
+	"level": 0, "ranks": 1, "gear": false, "no-retreat": false, "reform": false, "bring": [], "act": 1, "wear": [], "spec": [], "bonds": ""}
 var _log_on: bool = false
 ## --log-long: the current fight's log, printed once if the fight runs long.
 var _buffer: PackedStringArray = PackedStringArray()
@@ -170,6 +178,19 @@ func _run() -> void:
 						best = str(id)
 				if best != "" and _gs.add_item(best, 1) > 0:
 					_gs.equip(h, best, slot)
+		for p in _gs.SpecializationsScript.paths_for(str(h.get("hero_id", ""))):
+			if _opts["spec"].has(str(p["id"])):
+				h["spec"] = str(p["id"])
+		if _opts["spec"] == ["auto"]:
+			h["spec"] = SimPolicyScript.best_path(_gs, h, _gs.party)
+		for w in _opts["wear"]:
+			var kv: PackedStringArray = str(w).split("=", true, 1)
+			if kv.size() == 2 and (kv[0] == "all" or kv[0] == str(h.get("hero_id", ""))):
+				for iid in kv[1].split("+", false):
+					if _gs.add_item(iid, 1) <= 0 or _gs.equip(h, iid) != "":
+						push_error("sim_combat: --wear can't put '%s' on %s" % [iid, h.get("hero_id", "?")])
+						quit(1)
+						return
 		_gs.recompute_stats(h)
 		h["hp"] = int(h["hp_max"])
 	_gs.selected_difficulty_id = str(_opts["difficulty"])
@@ -215,7 +236,7 @@ func _run() -> void:
 		(", overrides " + ", ".join(PackedStringArray(_opts["set"]))) if not _opts["set"].is_empty() else ""])
 	print("Party (formation order): %s. Level %d, skill rank %d%s. Difficulty: %s. Luz %d (%s).\n" % [
 		", ".join(PackedStringArray(_template.map(func(h): return str(h.get("class_name", "?"))))),
-		int(_opts["level"]), int(_opts["ranks"]), ", best weapon and armor" if bool(_opts["gear"]) else "", _gs.selected_difficulty_id,
+		int(_opts["level"]), int(_opts["ranks"]), (", best weapon and armor" if bool(_opts["gear"]) else "") + "".join(PackedStringArray(_opts["wear"].map(func(x): return "; wears " + str(x)))), _gs.selected_difficulty_id,
 		_light0, load("res://scripts/domain/light_system.gd").tier_name(_light0)])
 	var t0: int = Time.get_ticks_msec()
 	if chain > 0:
@@ -275,6 +296,8 @@ func _run_chains(n: int) -> void:
 			_log_on = bool(_opts["log"]) and i == 0
 			if _log_on:
 				print("### First chain, fight %d (%s)\n" % [k + 1, steps[k]])
+			if k > 0 and bool(_opts["reform"]):
+				_line_up(party)
 			var r: Dictionary = _fight(steps[k], party)
 			_add(rows[k], r)
 			if not r["won"]:
@@ -287,6 +310,15 @@ func _run_chains(n: int) -> void:
 	var runs: float = float(maxi(int(_opts["runs"]), 1))
 	print("**Cleared the boss: %.1f%%** of %d chains (heroes lost on a clear: %.2f).\n" % [
 		100.0 * cleared / runs, int(_opts["runs"]), float(deaths_on_clear) / float(maxi(cleared, 1))])
+
+
+## The chain's starting order again, the fallen at the back.
+func _line_up(party: Array) -> void:
+	var order: Array = _template.map(func(h): return int(h["uid"]))
+	party.sort_custom(func(a, b):
+		if bool(a.get("dead", false)) != bool(b.get("dead", false)):
+			return not bool(a.get("dead", false))
+		return order.find(int(a["uid"])) < order.find(int(b["uid"])))
 
 
 func _parse_args() -> void:
@@ -302,18 +334,26 @@ func _parse_args() -> void:
 			"--bring":
 				_opts["bring"] = Array(val.split(",", false)).map(func(x): return str(x).strip_edges())
 				k += 1
+			"--spec":
+				_opts["spec"] = Array(val.split(",", false)).map(func(x): return str(x).strip_edges())
+				k += 1
 			"--gear":
 				_opts["gear"] = true
+			"--season":
+				load("res://scripts/domain/modifiers.gd").set_override([val])
+				k += 1
 			"--no-retreat":
 				_opts["no-retreat"] = true
+			"--reform":
+				_opts["reform"] = true
 			"--runs", "--seed", "--chain", "--light", "--log-long", "--level", "--ranks", "--act":
 				_opts[flag.trim_prefix("--")] = int(val)
 				k += 1
 			"--node", "--policy", "--region", "--difficulty", "--bonds":
 				_opts[flag.trim_prefix("--")] = val
 				k += 1
-			"--set":
-				_opts["set"].append(val)
+			"--set", "--wear":
+				_opts[flag.trim_prefix("--")].append(val)
 				k += 1
 			"--log":
 				_opts["log"] = true

@@ -4,10 +4,12 @@
     "town": "the hub opens (hacienda_hub.gd _ready)",
     "week": "the hub opens after a week change (last_week_report)",
     "reliquias": "the hub opens with Reliquias in the purse",
+    "season": "the hub opens while a season is on (data/modifiers.json)",
     "building_terminal": "the Terminal de Buses opens (open_building)",
     "building_pulperia": "the Pulpería opens (open_building)",
     "building_casa_comunal": "the Casa Comunal opens (open_building)",
     "building_taller": "the Taller opens (open_building)",
+    "building_cementerio": "the Cementerio opens (open_building)",
     "building_feria": "the Feria Nocturna opens (open_building)",
     "provisions": "the provisions prompt before leaving (inline in that card)",
     "missions": "the mission board opens (inline, scripts/hacienda/mission_board.gd)",
@@ -176,6 +178,13 @@
       "glossary": "reliquias"
     },
     {
+      "id": "temporada",
+      "trigger": "season",
+      "title": "Llegó una temporada",
+      "text": "Por unas semanas algo cambia en todo el pueblo y en las expediciones. Arriba, junto al evento de la semana, está el nombre: pásele el mouse por encima para ver qué cambia y cuántas semanas quedan. Después vienen semanas normales, y luego otra temporada.",
+      "glossary": "temporadas"
+    },
+    {
       "id": "casa_comunal",
       "trigger": "building_casa_comunal",
       "title": "Casa Comunal de Oficios",
@@ -202,6 +211,13 @@
       "title": "La Feria Nocturna",
       "text": "Unos pocos accesorios por semana, uno de cada uno. A veces aparece un amuleto maldito: bono fuerte, defecto de verdad. Lo que no compre esta semana tal vez no vuelva.",
       "glossary": "malditos"
+    },
+    {
+      "id": "cementerio",
+      "trigger": "building_cementerio",
+      "title": "El Cementerio",
+      "text": "Aquí queda una lápida por cada uno que no vuelva. Una vez por semana, dejarle flores a alguien no cuesta nada y le quita {cemetery.flowers_stress} de estrés a cada héroe de la hacienda.",
+      "glossary": "cementerio"
     }
   ]
 }

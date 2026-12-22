@@ -767,6 +767,7 @@ func _resolve_option(o: Dictionary) -> Dictionary:
 	var risk: Dictionary = o.get("risk", {})
 	var wrong: bool = not risk.is_empty() and Dice.randi() % 100 < int(BalanceScript.req(risk, "pct", "mission option risk"))
 	var src: Dictionary = o.duplicate()
+	RecordsScript.blame("mission", str(mission.get("type", "")), str(current_node().get("mission_kind", "")))  # P9-40
 	if wrong:
 		src.merge(risk, true)
 	if o.get("outcome", null) is Dictionary:

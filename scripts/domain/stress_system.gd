@@ -5,6 +5,7 @@ extends RefCounted
 const CombatResolverScript := preload("res://scripts/domain/combat_resolver.gd")
 const StatusEffectsScript := preload("res://scripts/domain/status_effects.gd")
 const BalanceScript := preload("res://scripts/domain/balance.gd")
+const RecordsScript := preload("res://scripts/domain/records.gd")
 
 
 ## Town events shift the Virtud chance for one expedition (+0.15 Fiesta patronal, -0.15 Se viene
@@ -140,6 +141,7 @@ static func _apply_colapso(hero: Dictionary) -> PackedStringArray:
 		_spike(hero, "colapso_sobrevive")
 	else:
 		hero["dead"] = true
+		RecordsScript.stamp_death(hero, true)
 		hero["hp"] = 0
 		logs.append(ResultTone.bad(I18n.t("%s no sobrevive el colapso.") % hero.get("name", "?")))
 		_spike(hero, "colapso_muere")

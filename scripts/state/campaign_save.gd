@@ -77,6 +77,8 @@ func apply_save_data(data: Dictionary) -> void:
 	# Before the inventory: the Pulpería's Despensa Central decides how much of it fits.
 	if data.get("building_levels", null) is Dictionary:
 		building_levels = BuildingUpgradesScript.sanitize(data["building_levels"])
+	# v25 (P9): the hacienda's records. Older saves start theirs this week.
+	records = RecordsScript.sanitize(data.get("records", null), week)
 	# v4: inventory. Older saves keep the starter pack and convert hub purchases to items.
 	var raw_inv = data.get("inventory", null)
 	if raw_inv is Array:
@@ -122,6 +124,7 @@ func apply_save_data(data: Dictionary) -> void:
 		for e in raw_grave:
 			if e is Dictionary:
 				graveyard.append(_sanitize_runtime_hero(e))
+	RecordsScript.adopt_graveyard(records, graveyard)
 	recruit_pool.clear()
 	var raw_pool = data.get("recruit_pool", null)
 	if raw_pool is Array and not raw_pool.is_empty():
@@ -235,6 +238,9 @@ func _sanitize_runtime_hero(e: Dictionary) -> Dictionary:
 					moved[str(sid)] = old_ranks[sid]
 			out["skill_ranks"] = moved
 		out["skill_ids"] = class_skills.duplicate()
+	# v25 (P9-31): the path chosen at the Casa Comunal (older saves, or a path that is not of
+	# the class: none yet).
+	out["spec"] = str(out.get("spec", "")) if not SpecializationsScript.of(out).is_empty() else ""
 	if not out.has("affliction_id"):
 		out["affliction_id"] = ""
 	if not out.has("virtud_id"):
@@ -312,6 +318,7 @@ func to_save_dict() -> Dictionary:
 		"story_flags": story_flags.duplicate(),
 		"journal_read": journal_read.duplicate(),
 		"hints_seen": hints_seen.duplicate(),
+		"records": records.duplicate(true),
 		"selected_difficulty_id": selected_difficulty_id,
 		"radiant_mode": radiant_mode,
 		"active_event_id": active_event_id,

@@ -1,5 +1,5 @@
 {
-  "_doc": "Trinket sets (P8-06, doc 06 §5: the 'trinket set' of each content patch). An accessory in data/items.json joins a set with `set: \"<id>\"`. A hero who wears `pieces` different accessories of the same set gets its bonus, summed with the gear's in GameState.recompute_stats: `bonus` uses the item bonus keys (damage, accuracy, crit, dodge, speed, hp_max, prot, stress_resist), `status_resist` the resist categories of data/statuses.json, `resist` {element: mult}. Rules: scripts/domain/item_sets.gd. Set pieces are sold where accessories are (the Feria Nocturna) and follow the accessory rules (AGENTS §4). The example numbers are modest; P7-07 (final balance) may retune them.",
+  "_doc": "Trinket sets (P8-06, doc 06 §5: the 'trinket set' of each content patch). An accessory in data/items.json joins a set with `set: \"<id>\"`. A hero who wears `pieces` different accessories of the same set gets its bonus, summed with the gear's in GameState.recompute_stats: `bonus` uses the item bonus keys (damage, accuracy, crit, dodge, speed, hp_max, prot, stress_resist), `status_resist` the resist categories of data/statuses.json, `resist` {element: mult}. Rules: scripts/domain/item_sets.gd. Set pieces are sold where accessories are (the Feria Nocturna) and follow the accessory rules (AGENTS §4). P9-50: eight sets, each aimed at a role; a full set takes both accessory slots, so its bonus is about one ordinary accessory's worth (measured in docs/playtests/2026-12-21-p9-items.md).",
   "sets": [
     {
       "id": "sabanero",
@@ -7,6 +7,58 @@
       "desc": "Faja bien amarrada y pañuelo rojo al cuello: así se arriaba ganado en Guanacaste, y así se aguanta lo que venga.",
       "pieces": 2,
       "bonus": { "speed": 1, "accuracy": 2 },
+      "status_resist": { "aturdido": 10 }
+    },
+    {
+      "id": "contra_mal_de_ojo",
+      "name": "Contra el mal de ojo",
+      "desc": "Azabache en la muñeca y ojo de venado en la bolsa: el que mire feo se queda con las ganas.",
+      "pieces": 2,
+      "bonus": { "dodge": 2, "stress_resist": 5 },
+      "status_resist": { "susto": 10 }
+    },
+    {
+      "id": "herencia_de_la_abuela",
+      "name": "La herencia de la abuela",
+      "desc": "Un pañuelo, un anillo y un consejo que nadie siguió. Era todo lo que tenía, y lo dejó repartido.",
+      "pieces": 2,
+      "bonus": { "hp_max": 3 },
+      "status_resist": { "golpe_de_gracia": 5 }
+    },
+    {
+      "id": "promesa_de_romero",
+      "name": "Promesa de romero",
+      "desc": "Medalla al cuello y tenis gastadas: el que llegó a pie hasta Cartago ya no se asusta con cualquier cosa.",
+      "pieces": 2,
+      "bonus": { "stress_resist": 10, "hp_max": 2 }
+    },
+    {
+      "id": "lagartero",
+      "name": "Lagartero del Tárcoles",
+      "desc": "Dientes al cuello y foco en la frente: así se iba al río de noche, sin preguntar qué era lo que flotaba.",
+      "pieces": 2,
+      "bonus": { "crit": 2, "accuracy": 1 }
+    },
+    {
+      "id": "domingo_de_estadio",
+      "name": "Domingo de estadio",
+      "desc": "Gorra puesta y radio en la oreja: se grita, se sufre y el lunes se amanece sin voz.",
+      "pieces": 2,
+      "bonus": { "speed": 1, "damage": 1 }
+    },
+    {
+      "id": "cogida_de_cafe",
+      "name": "Cogida de café",
+      "desc": "Chonete en la cabeza y canasto en la cintura: de sol a sol, una cajuela a la vez.",
+      "pieces": 2,
+      "bonus": { "hp_max": 3, "prot": 3 }
+    },
+    {
+      "id": "turno_de_la_noche",
+      "name": "Turno de la noche",
+      "desc": "Silbato y llavero: quien hace doce horas en la caseta ya no se despinta por un ruido.",
+      "pieces": 2,
+      "bonus": { "prot": 4, "stress_resist": 5 },
       "status_resist": { "aturdido": 10 }
     }
   ]

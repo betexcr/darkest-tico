@@ -65,6 +65,7 @@ static func apply(enemy: Dictionary, difficulty_id: String) -> Dictionary:
 			en["status_resist"] = sr
 		if b.has("prot"):
 			en["prot"] = int(en.get("prot", 0)) + int(b["prot"])
+	en["tier_id"] = difficulty_id
 	en["tier_label"] = I18n.t(str(LABELS.get(difficulty_id, difficulty_id)))
 	en["tier_text"] = " ".join(texts)
 	return en

@@ -135,7 +135,7 @@ func apply_save_data(data: Dictionary) -> void:
 		return
 	push_warning("GameState: the expedition in the save can't be resumed; the party is back in the hacienda")
 	run_lost = true
-	_party_comes_home()
+	_party_comes_home(week)
 
 
 ## Puts a saved expedition back as it was. False, with nothing changed, when it can't be.

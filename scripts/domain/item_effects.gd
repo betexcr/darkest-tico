@@ -4,6 +4,7 @@ extends RefCounted
 
 const StressSystemScript := preload("res://scripts/domain/stress_system.gd")
 const StatusEffectsScript := preload("res://scripts/domain/status_effects.gd")
+const CurseRulesScript := preload("res://scripts/domain/curse_rules.gd")
 
 
 static func is_usable(item: Dictionary, in_combat: bool) -> bool:
@@ -35,7 +36,7 @@ static func apply_to_hero(item: Dictionary, hero: Dictionary) -> PackedStringArr
 		logs.append(I18n.t("%s está embargado: no se cura.") % who)
 	elif fx.has("heal"):
 		var before: int = int(hero.get("hp", 0))
-		hero["hp"] = mini(before + int(fx["heal"]), int(hero.get("hp_max", 1)))
+		hero["hp"] = mini(before + CurseRulesScript.healed(hero, int(fx["heal"])), int(hero.get("hp_max", 1)))
 		if int(hero["hp"]) > 0 and bool(hero.get("al_borde", false)):
 			hero["al_borde"] = false
 			hero["convaleciente"] = true   # Death's Door recovery: lasts the expedition

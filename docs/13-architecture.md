@@ -14,6 +14,7 @@ Written 2026-11-12 (P1-08), against save version 9.
 | Save | `scripts/autoload/save_service.gd` (`SaveService`) | The three save slots, `user://save_1.json` to `save_3.json` (§2). |
 | Records | `scripts/autoload/records.gd` (`Records`) | `user://records.json`: what outlives a campaign, shared by the slots (§2.1). |
 | Safe files | `scripts/data/safe_file.gd` | The crash-safe JSON files both of them use (§2). |
+| Achievements | `scripts/autoload/achievements.gd` (`Achievements`) | Logros (P9-82): gathers the facts of the campaign, a fight or an expedition, asks `scripts/domain/achievements.gd` which ones they unlock, keeps them in `Records` and shows the notice. Off in `-s` runs. |
 | Telemetry | `scripts/autoload/telemetry.gd` (`Telemetry`) | Appends JSON lines to `user://telemetry.jsonl` (P5-01): `session`, `mission_end` (the screen's `_end_expedition` → `GameState.log_mission_end`), `stress_spike` (StressSystem's `spike_hook`), `week` (`end_of_expedition_week`; money in/out via the `colones` setter). Off in `-s` runs; rotates to `.1` past 2 MB. |
 | Screens | `scripts/bootstrap/`, `scripts/hacienda/`, `scripts/expedition/`, `scripts/combat/`, `scripts/ui/` | UI and flow. `CombatController` runs a fight; the screens own the nodes. |
 | Tests and tools | `tests/*.gd`, `tools/*.gd`, `tools/*.py` | Headless Godot `-s` scripts and Python checks. |
@@ -78,7 +79,7 @@ Units are plain dictionaries everywhere. A hero is one dictionary that lives in 
 |---|---|
 | `version` | `GameState.SAVE_VERSION` (25) |
 | `colones`, `week` | Campaign money and week |
-| `roster` | Every hired hero dictionary (stats, PV, stress, equipment, skill ranks, Quebranto/Virtud, Resolve XP, `uid`; `busy` = Iglesia/Cantina booking, `town_buffs` = side-effect buffs waiting for the next expedition, `quirks` = quirks and diseases) |
+| `roster` | Every hired hero dictionary (stats, PV, stress, equipment, skill ranks, `spec` = the path chosen (P9-31), Quebranto/Virtud, Resolve XP, `uid`; `busy` = Iglesia/Cantina booking, `town_buffs` = side-effect buffs waiting for the next expedition, `quirks` = quirks and diseases) |
 | `party_uids` | The expedition party in formation order (position 1 first) |
 | `recruit_pool`, `next_uid` | Candidates at the terminal; next hero uid |
 | `selected_mission_region_path`, `selected_difficulty_id` | The last expedition choice in the hub |
@@ -88,6 +89,7 @@ Units are plain dictionaries everywhere. A hero is one dictionary that lives in 
 | `graveyard`, `stolen_items` | The fallen (for resurrection) and items a town event took |
 | `bonds` | `{"<uid>:<uid>": "compadres" \| "pleito"}`, lower uid first (P9-11c, doc 01 §3.5). Empty when missing; pairs with an unknown hero or kind are dropped on load |
 | `inventory` | `[{id, qty}]`, the shared alforja |
+| `records` | What the hacienda remembers (P9, `scripts/domain/records.gd`): `log` and `totals` of the Bitácora, `since_week`, `fallen` and `flowers` of the Cementerio, `bestiary` (what is known of each enemy). Missing parts load empty |
 | `week_colones` | `{in, out}`: colones gained and spent since the last week ended (telemetry) |
 | `run` | The expedition in progress (§2.2); missing in the hacienda and in saves from 0.8.0-beta or older |
 | `run_over` | The victory screen's summary while it is open, packed like `run`; missing otherwise |
@@ -118,7 +120,7 @@ JSON numbers load as floats: compare uids and counts with `int()`.
 
 ### 2.1 Records (P9-80)
 
-`Records` (`scripts/autoload/records.gd`) keeps `user://records.json`, `{version, records: {key: value}}`: what outlives a campaign and is shared by the three slots. Nothing writes to it yet; New game+ (P9-12a) will. `Records.get_record(key, fallback)` returns a copy, `Records.set_record(key, value)` writes at once with the same safe writes as the saves. Off in `-s` runs: a test sets `path` and `enabled`, then calls `load_records()`.
+`Records` (`scripts/autoload/records.gd`) keeps `user://records.json`, `{version, records: {key: value}}`: what outlives a campaign and is shared by the three slots. The Logros write to it (P9-82, key `achievements`); New game+ (P9-12a) will. `Records.get_record(key, fallback)` returns a copy, `Records.set_record(key, value)` writes at once with the same safe writes as the saves. Off in `-s` runs: a test sets `path` and `enabled`, then calls `load_records()`.
 
 ### 2.2 The expedition in progress (P9-13)
 

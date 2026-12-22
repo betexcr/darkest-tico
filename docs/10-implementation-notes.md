@@ -154,6 +154,8 @@ With hero accuracy in the dark (owner 2026-11-12: Penumbra −3, Oscuro −6, Ne
 
 ### Bonds between heroes (2026-12-22, P9-11c)
 
+`--wear class=item+item` puts accessories on a class (P9-50), `--season id` turns a season on (P9-03) and `--reform` lines the party up again between the fights of a chain, as a player does on the map (P9-61: use it when enemies move heroes around).
+
 `--bonds compadres|pleito` bonds positions 1–2 and 3–4; `compadres2|pleito2` is the extreme, a ring where every hero has two. Smart policy, chains of 3 fights + elite + boss. Campeón (level 4, rank 4, gear) is 900 chains per cell, 300 on each of seeds 5, 6 and 7:
 
 | Bond effect | No bonds | Compadres | Pleitos | Ring of compadres | Ring of pleitos |
@@ -183,6 +185,10 @@ With hero accuracy in the dark (owner 2026-11-12: Penumbra −3, Oscuro −6, Ne
 - **A healer-only party now loses most chains.** It can't kill fast enough, so the dragging stress gets it. That is the stall penalty doing its job.
 
 
+
+### Paths (P9-31, 2026-12-21)
+
+`--spec <path id>[,<path id>…]` gives those paths of `data/specializations.json` to the heroes of the party whose class they belong to; `--spec auto` gives each hero the one the campaign bot would take (`best_path` in `tools/sim_policy.gd`). The bot picks attacks by damage only, so the sim understates paths built on statuses. Results: `docs/playtests/2026-12-21-p9-31.md`.
 
 ## Campaign bot and crash soak (P6-51, 2026-12-19)
 

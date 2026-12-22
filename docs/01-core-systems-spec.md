@@ -420,6 +420,14 @@ Implemented (P3-04). Data: `data/progression.json` `skill_ranks` (and an optiona
 - **Rank cap (P3-16, owner 2026-11-20):** the Casa Comunal teaches up to rank 3 at first. Its upgrade *Maestría de Oficio* raises the cap to 4 and then 5 (`data/upgrades.json`, `GameState.skill_rank_cap()`); *Plan de Formación* takes up to 50% off rank prices. A hero already above the cap (a town-event veteran, a save from before v15) keeps their ranks but can't buy more until the cap catches up. Saves before v15 get the Maestría levels their best trained skill already needs.
 - **Skills to learn (P3-17, owner 2026-11-23):** every class has 7 skills: the 4 a recruit knows (`skill_ids`, basic attack first) and 3 more (`extra_skill_ids`) learned once per hero at the Casa Comunal for `hub.skill_learn_cost` (1,000 ₡) × the hero's resolve-tier price × *Plan de Formación* × the town event's Casa Comunal price (`GameState.skill_learn_cost`). A hero brings 4 of the skills they know (`hero.skill_ids`; all of them in `hero.skill_known`). Swapping is free in town (Casa Comunal "Llevar…"), never on an expedition, and slot 1 always holds the basic attack. A loadout must still hit enemy position 1 from one of the class's positions (every basic attack already does). Ranks belong to the skill: a skill left at home keeps its rank and can still be trained. Rules: `scripts/domain/skill_loadout.gd`. A hero attack's own `element` (e.g. *Agua Bendita del Tubo*, sagrado) replaces the weapon's. Save v19 stores `skill_known`; older saves know and bring the class's 4.
 
+### 6.4 Paths of the trade (P9-31, "Caminos del oficio")
+
+From Resolución 4 (`balance.json` `specializations.min_level`) a hero picks one of the two paths of their class at the Casa Comunal: free, asked once in a confirmation, and for good. A path changes one or two of the class's 7 skills and adds a small stat bonus; it never adds a skill. The list is in doc 03 ("Los caminos").
+
+- Data: `data/specializations.json`; rules: `scripts/domain/specializations.gd`; `hero.spec` holds the path id ("" = none yet).
+- A path's skill fields are written over `data/skills.json` before the rank bonus (`GameState.base_skill` → `SkillRanks.ranked`), so ranks bought before or after keep counting. The changes apply only while the hero brings that skill.
+- The bonus is summed in `GameState.recompute_stats` with equipment and quirks.
+
 ## 7) Balancing Guardrails (Initial)
 
 - Average mission win rate target: 60-70% for equal-level parties.
