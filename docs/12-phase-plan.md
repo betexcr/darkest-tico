@@ -1522,7 +1522,7 @@ Every P9 task follows AGENTS §2 and §4, and also:
 - Done when: [ ] each story has at least 4 steps and one choice with an effect; [ ] portraits with metadata; [ ] owner reads the texts
 
 ### P9-42 · M · The town changes as you improve it
-- Status: `todo` · Depends: — · Spec: `02` §1, `11`
+- Status: `in-progress (Claude Code, betomm/kind-shannon-q7eqk0, 2026-12-22)` · Depends: — · Spec: `02` §1, `11`
 - Buildings look the same at every upgrade level. Paint three states of each (run-down, repaired, thriving) with `tools/town_paint.py`, chosen by how much of the building's upgrades are bought. Region clears also show in town (lights, people, papel picado).
 - Done when: [ ] 3 states per upgradable building, with metadata; [ ] seams invisible next to neighbours in any state; [ ] texture budget holds (`data/perf_budget.json`); [ ] owner look
 
