@@ -7,8 +7,17 @@ Add your lines under `## [Sin publicar]` in the same commit as the change.
 ## [Sin publicar]
 
 ### Para jugadores
+- **Nuevo:** ocho juegos de accesorios (antes había uno). Dos piezas distintas del mismo juego en un héroe dan un bono extra: Lagartero, Domingo de estadio, Cogida de café, Promesa de romero y más. Llegan cinco accesorios nuevos a la Feria Nocturna.
+- **Nuevo:** diez accesorios malditos en la Feria Nocturna, con maldiciones que cambian las reglas: quien los lleva no puede ponerse en guardia, come por dos, no deja que la cuadrilla se retire o le pasa la factura al que ande cerca. La ficha dice exactamente qué hace cada una.
+- **Nuevo:** cinco entes infernales en las Ruinas Volcánicas y el Portón: el Fogón endemoniado, el Bailarín de cascos, el Cachudo de la reja, el Testaferro del Pacto y El Mico Malo, que llega donde hay pleito y revuelca a la cuadrilla.
+- **Nuevo:** las temporadas llegan al pueblo. Desde la semana 9 se turnan la Temporada de lluvias, la Feria de la calle y el Mes de los difuntos, cuatro semanas cada una y cuatro normales entre una y otra. El nombre sale arriba; pase el mouse por encima para ver qué cambia.
+- **Arreglado:** los títulos largos en la expedición ya no empujan los botones fuera de la pantalla.
 
 ### Dev notes
+- P9-50: eight trinket sets, five accessories, `sim_combat.gd --wear class=item+item`.
+- P9-51: ten cursed trinkets with rule-changing `curse` keys (`scripts/domain/curse_rules.gd`, validator `CURSE_RULE_KEYS`).
+- P9-61: five `infernales`, four authored squads, `sim_combat.gd --reform`.
+- P9-03: seasons on in rotation (`rotation_gap_weeks`), Mes de los difuntos halved, `--season` / `--no-seasons` in the sim and the bot.
 - Save v25: opened after 0.8.0-beta closed v24 (fixture `save_v24.json`).
 
 ## [0.8.0-beta] — 2026-12-22

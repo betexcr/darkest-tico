@@ -1341,7 +1341,12 @@ Every P9 task follows AGENTS §2 and §4, and also:
 - Done when (each): [x] full test suite passes unchanged; [x] every save fixture loads the same; [x] doc 13 updated
 
 ### P9-03 · S · Turn the seasons on
-- Status: `in-progress (Claude Code, betomm/kind-shannon-q7eqk0, 2026-12-21)` · Depends: P8-06 · Spec: `04` §9, `14`
+- Status: `review` (Claude Code, `betomm/kind-shannon-q7eqk0`, 2026-12-22: the seasons rotate with normal weeks between. Open: the owner reads the Spanish texts; AGENTS §4 needs the line below. The bot soak is short and almost all Aprendiz, so it doesn't prove the Veterano and Campeón bands; for those there are only sims of Mes de los difuntos.) · Depends: P8-06 · Spec: `04` §9, `14`
+- Built:
+  - `data/modifiers.json`: all three on, `selection: "rotation"`, from week 9, 4 weeks each, new `rotation_gap_weeks: 4` (lluvias 9–12, feria 17–20, difuntos 25–28, again from 33).
+  - One-time hint the first time a season is on; Glosario "temporadas"; validator, tests, docs 04 §9 and 14 §6.1.
+  - The expedition's top bar no longer pushes its buttons off the screen when a long title (the Portón) meets the season chip.
+  - `playtest_campaign.gd --no-seasons`, `sim_combat.gd --season id`.
 - Three seasons are built in `data/modifiers.json`, all `enabled: false`. Turn them on in `rotation`. Default: leave normal weeks between seasons, and none in the first weeks while the player learns. `rotation` has no pause today, so it needs one.
 - Done when: [ ] the seasons rotate with normal weeks between them; [ ] AGENTS §4's "all `enabled: false`" line updated; [ ] a bot soak shows the difficulty bands hold; [ ] owner reads the Spanish texts
 
@@ -1472,12 +1477,18 @@ Every P9 task follows AGENTS §2 and §4, and also:
 ### Items and enemies
 
 ### P9-50 · M · More trinket sets
-- Status: `in-progress (Claude Code, betomm/kind-shannon-q7eqk0, 2026-12-21)` · Depends: P8-06 · Spec: `04` §9
+- Status: `review` (Claude Code, `betomm/kind-shannon-q7eqk0`, 2026-12-22: 8 sets built and measured. Met: 8 sets. Not met: the five new icons (art queue). Partly met: no set moves a class out of ±8, except that Pistero (84.9, 85.5) and Campesino (85.0) end up to 0.8 over the 84.7 edge, inside the noise and like ordinary pairs do on the Pistero.) · Depends: P8-06 · Spec: `04` §9
+- Built:
+  - 8 trinket sets in `data/item_sets.json` (sabanero, contra mal de ojo, herencia de la abuela, promesa de romero, lagartero, domingo de estadio, cogida de café, turno de la noche): existing accessories plus 5 new ones (450–550 ₡).
+  - `tools/sim_combat.gd --wear class=item+item`; `tests/test_trinkets.gd`; doc 04 §9 table.
 - One set exists (*Atuendo de sabanero*). Bring it to 8, mixing existing accessories with new ones and aimed at different roles. Both pieces fill both accessory slots, so a set must beat two good single trinkets for some builds, but not for all.
 - Done when: [ ] 8 sets; [ ] new icons with metadata; [ ] sim: no set moves a class out of the ±8 band
 
 ### P9-51 · S · More cursed trinkets
-- Status: `in-progress (Claude Code, betomm/kind-shannon-q7eqk0, 2026-12-21)` · Depends: P3-05b · Spec: `02` §8
+- Status: `review` (Claude Code, `betomm/kind-shannon-q7eqk0`, 2026-12-22: 15 cursed trinkets, 10 of them with a rule-changing drawback (5 asked), validator clean. Not met: the ten icons (art queue).) · Depends: P3-05b · Spec: `02` §8
+- Built:
+  - 10 cursed trinkets whose `curse` changes a rule: no Guardia, attack skills only, no retreat, one position forward each fight, eats for two, Luz / colones / party stress per fight, weaker healing, starts Fichado.
+  - Rules in `scripts/domain/curse_rules.gd`, small hooks in the state layers, the combat controller, camping and items; buttons a curse turns off say why; Glosario "malditos"; doc 02 §8 table; validator `CURSE_RULE_KEYS`.
 - From 5 to 15, still sold only at the Feria. Favour drawbacks that change how you play (no Guard, always drawn to position 1, eats double) over plain stat losses.
 - Done when: [ ] 15 cursed accessories; [ ] at least 5 with a rule-changing drawback; [ ] icons with metadata; [ ] validator clean
 
@@ -1488,7 +1499,11 @@ Every P9 task follows AGENTS §2 and §4, and also:
 - Done when: [ ] all 64 enemies; [ ] a short lore text for each; [ ] keyboard use; [ ] older saves start empty; [ ] tests
 
 ### P9-61 · M · More infernales
-- Status: `in-progress (Claude Code, betomm/kind-shannon-q7eqk0, 2026-12-21)` · Depends: — · Spec: `05` §2.5, §2.7
+- Status: `review` (Claude Code, `betomm/kind-shannon-q7eqk0`, 2026-12-22: 5 enemies in the pools and in 4 authored squads (2 asked). Not met: portraits (art queue). Partly met: Portón Campeón is in band; Ruinas Campeón is in band (64.3) only when the party lines up between fights, and 49.7 (band 55–70) in the plain P7-07 frame.) · Depends: — · Spec: `05` §2.5, §2.7
+- Built:
+  - Ruinas: Fogón endemoniado, Bailarín de cascos, El Mico Malo (elite). Portón: Cachudo de la reja, Testaferro del Pacto, and the Bailarín and the Mico too.
+  - They bring doc 05 §2.5's hooks to ordinary fights: burn and Salado that pile up, forced moves, Luz taken away.
+  - `sim_combat.gd --reform`; doc 05 tables; test in `tests/test_enemies.gd`.
 - 9 infernales against 11 to 15 in the other families. Add 5 ordinary or elite ones for the Ruinas and the Portón: one basic attack + 1–3 specials, elements, 3 drops, Tico names, framed portraits.
 - Done when: [ ] 5 enemies with portraits and metadata; [ ] in the pools and at least 2 authored squads; [ ] Ruinas and Portón sims in band
 
