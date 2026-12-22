@@ -8,6 +8,7 @@ const COLOR_MISS := Color(0.85, 0.85, 0.85)
 const COLOR_CRIT := Color(1.0, 0.82, 0.3)
 const COLOR_MOVE := Color(0.55, 0.75, 0.9)
 const COLOR_HEAL := Color(0.45, 1.0, 0.5)
+const COLOR_WARN := Color(1.0, 0.72, 0.3)
 const CombatResolverScript := preload("res://scripts/domain/combat_resolver.gd")
 const StressSystemScript := preload("res://scripts/domain/stress_system.gd")
 const ItemEffectsScript := preload("res://scripts/domain/item_effects.gd")
@@ -18,6 +19,7 @@ const BalanceScript := preload("res://scripts/domain/balance.gd")
 const HeroDamageScript := preload("res://scripts/domain/hero_damage.gd")
 const LightSystemScript := preload("res://scripts/domain/light_system.gd")
 const HintCardScript := preload("res://scripts/ui/hint_card.gd")
+const TelegraphScript := preload("res://scripts/domain/telegraph.gd")
 
 ## A hero is waiting for the player's choice.
 signal hero_turn_started(hero: Dictionary)
@@ -128,6 +130,7 @@ func start(p_party: Array, p_enemies: Array, p_hero_units: Array, p_enemy_units:
 	is_ambush = ambush
 	enemies_surprised = surprised_enemies and not ambush
 	_round = 0
+	TelegraphScript.arm(enemies, is_elite, is_boss)
 	_ended = false
 	_busy = false
 	for h in party:
@@ -428,7 +431,8 @@ func _roll_initiative_queue() -> void:
 		var heroes2: Array = entries.filter(func(x): return x["kind"] == "hero")
 		var foes2: Array = entries.filter(func(x): return x["kind"] == "enemy")
 		entries = heroes2 + foes2
-	_turn_queue = entries
+	# P9-21: an enemy with an announced attack goes last, so every hero can answer it.
+	_turn_queue = TelegraphScript.order_queue(entries)
 	_log(tr("— Ronda %d —") % _round, "888888")
 
 
@@ -457,7 +461,8 @@ func _process_turn() -> void:
 				actor_changed.emit(tr("Turno: %s") % foe.get("name", "?"))
 				_set_active(foe)
 				await _pause(0.35)
-				await _enemy_turn(foe)
+				if await _enemy_turn(foe):
+					_announce_next(foe)
 				_turn_index += 1
 				if _check_end():
 					return
@@ -550,6 +555,7 @@ func _close_fight() -> void:
 			CampingSystemScript.tick_fight(h)
 	for e in enemies:
 		StatusEffectsScript.clear(e)
+		TelegraphScript.clear(e)
 	for u in hero_units:
 		u.set_active(false)
 		u.refresh()
@@ -913,7 +919,7 @@ func _spawn_clones(enemy: Dictionary, spec: Dictionary) -> void:
 		if not enemy_spawner.is_valid() or FormationScript.slots_used(enemies) + FormationScript.size_of(enemy) > 4:
 			break
 		var c: Dictionary = enemy.duplicate(true)
-		for key in ["phases", "_phases_done", "summon", "cycle", "reinforce", "flee_after", "statuses", "grudge_uid", "grudge_stacks", "council", "ends_fight"]:
+		for key in ["phases", "_phases_done", "summon", "cycle", "reinforce", "flee_after", "statuses", "grudge_uid", "grudge_stacks", "council", "ends_fight", "telegraph", "_prepared", "_announces"]:
 			c.erase(key)
 		# An image only copies the basic attack: the real one keeps its special tricks.
 		c["skills"] = (c.get("skills", []) as Array).filter(func(sk): return bool(sk.get("basic", false)))
@@ -980,13 +986,18 @@ func _elemental(dmg: int, element: String, target: Dictionary) -> int:
 
 ## Basic attack or a special, chosen by "weight" (data/enemies.json), among the skills
 ## usable from the enemy's position with a hero in reach. {} when none is.
-func _pick_enemy_skill(enemy: Dictionary) -> Dictionary:
+## `next`: the roll for its following turn (P9-21); a boss or elite's announced skill only
+## comes from that one.
+func _pick_enemy_skill(enemy: Dictionary, next: bool = false) -> Dictionary:
 	var all: Array = enemy.get("skills", [])
+	var rnd: int = _round + (1 if next else 0)
+	if not next and TelegraphScript.reserved_id(enemy) != "":
+		all = all.filter(func(s): return str(s.get("id", "")) != TelegraphScript.reserved_id(enemy))
 	if all.is_empty():
 		all = [{"name": tr("Zarpazo"), "type": "physical", "damage": [4, 9], "target": "single", "stress": 5}]
 	# El Mayordomo (P2-05): some skills come on a beat ("cycle": every N rounds).
 	var cyc = enemy.get("cycle", null)
-	if cyc is Dictionary and _round > 0 and _round % maxi(int(cyc.get("every", 1)), 1) == 0:
+	if cyc is Dictionary and rnd > 0 and rnd % maxi(int(cyc.get("every", 1)), 1) == 0:
 		for s in all:
 			if str(s.get("id", "")) == str(cyc.get("skill", "")) and FormationScript.can_use(s, enemy, enemies, party, str(s.get("target", "single")) != "party"):
 				return s
@@ -1021,7 +1032,8 @@ func _enemy_reposition(enemy: Dictionary) -> void:
 	await _pause(0.3)
 
 
-func _enemy_turn(enemy: Dictionary) -> void:
+## True when it acted (a stunned or dead enemy announces nothing afterwards).
+func _enemy_turn(enemy: Dictionary) -> bool:
 	# Ailments tick first; a stunned enemy loses its turn.
 	var tk: Dictionary = StatusEffectsScript.tick(enemy)
 	_log_all(tk["logs"])
@@ -1034,36 +1046,42 @@ func _enemy_turn(enemy: Dictionary) -> void:
 		var before: Array = _enemy_snapshot()
 		_apply_damage_to_enemy(enemy, int(tk["damage"]))
 		await _animate_enemy_changes(before)
+	var prep: Dictionary = TelegraphScript.prepared(enemy)
+	TelegraphScript.clear(enemy)
 	if enemy.get("dead", false) or bool(tk["skip"]):
-		return
+		if not prep.is_empty() and not enemy.get("dead", false):
+			_log(tr("  %s pierde el hilo: no hay %s.") % [enemy.get("name", "?"), prep["skill"].get("name", "?")], "88bb88")
+		return false
 	var living: Array = []
 	for h in party:
 		if h is Dictionary and not h.get("dead", false):
 			living.append(h)
 	if living.is_empty():
-		return
-	var skill: Dictionary = _pick_enemy_skill(enemy)
+		return false
+	var skill: Dictionary = _pick_enemy_skill(enemy) if prep.is_empty() else prep["skill"]
 	if skill.is_empty():
 		await _enemy_reposition(enemy)
-		return
+		return true
 	if str(skill.get("target", "")) == "allies":
 		await _enemy_support(enemy, skill)
-		return
+		return true
 	var magical: bool = str(skill.get("type", "physical")) == "magical"
 	var single: bool = str(skill.get("target", "single")) != "party"
 	var targets: Array = living
 	if single:
-		# Only heroes in the skill's reach (target_ranks); Fichado preferred, Agazapado avoided.
-		var reach: Array = FormationScript.at_positions(party, FormationScript.target_ranks(skill))
-		var pick: Dictionary = StatusEffectsScript.pick_target(reach)
-		# Rencor (P2-04): goes for the healer it holds a grudge against, if in reach and not hidden.
-		var held: Array = reach.filter(func(h): return int(h.get("uid", -1)) == int(enemy.get("grudge_uid", -2)) and not StatusEffectsScript.has(h, "agazapado"))
-		if int(enemy.get("grudge_stacks", 0)) > 0 and not held.is_empty():
-			pick = held[0]
-		# Anti-guard (Mayordomo's Golpe al escudo, P2-05): goes for a hero who is guarding.
-		var guarding: Array = reach.filter(func(h): return bool(h.get("guarding", false)) and not StatusEffectsScript.has(h, "agazapado"))
-		if int(skill.get("vs_guard_pct", 0)) > 0 and not guarding.is_empty():
-			pick = guarding[randi() % guarding.size()]
+		var pick: Dictionary = {}
+		if not prep.is_empty():
+			# P9-21: the announced hit is aimed at one hero; if they left its reach, it misses.
+			var aim: Dictionary = TelegraphScript.resolve_target(prep, party)
+			if bool(aim["whiff"]):
+				await _announced_whiff(enemy, prep)
+				return true
+			pick = aim["hero"]
+		if pick.is_empty():
+			pick = _pick_single_target(enemy, skill)
+		if pick.is_empty():
+			await _enemy_reposition(enemy)
+			return true
 		# Al cuido: the guardian steps in front of single-target attacks.
 		var guard: Dictionary = StatusEffectsScript.guardian_of(pick, party)
 		if not guard.is_empty():
@@ -1110,6 +1128,10 @@ func _enemy_turn(enemy: Dictionary) -> void:
 		# Expedition difficulty (data/progression.json enemy_dmg) and the Luz tier.
 		dmg = int(round(dmg * float(enemy.get("dmg_mult", 1.0)) * (1.0 + LightSystemScript.val(lux, "enemy_dmg_pct") / 100.0)))
 		dmg = _scaled_damage(dmg, enemy, t, skill)
+		if not prep.is_empty():
+			dmg = int(round(dmg * (1.0 + TelegraphScript.power_pct(enemy) / 100.0)))
+			if not physical and bool(t.get("guarding", false)):
+				dmg = TelegraphScript.guarded(dmg)  # seen coming: Guard works even against magic
 		dmg = _elemental(dmg, str(skill.get("element", "")), t)
 		if crit:
 			_log(tr("  ¡CRÍTICO de %s!") % enemy.get("name", "?"), "ddbb55")
@@ -1129,6 +1151,8 @@ func _enemy_turn(enemy: Dictionary) -> void:
 		var base_stress: int = int(round(int(skill.get("stress", 0)) * float(enemy.get("stress_mult", 1.0)))) + (BalanceScript.int_of("crits.enemy_crit_stress") if crit else 0)
 		var stress: int = int(round(base_stress * (1.0 - int(t.get("stress_resist", 0)) / 100.0)))
 		stress = _stress_after_mods(t, stress)
+		if not prep.is_empty() and bool(t.get("guarding", false)):
+			stress = TelegraphScript.guarded(stress)
 		if stress > 0 and not t.get("dead", false):
 			_log_all(StressSystemScript.add_stress(t, stress))
 			_log(tr("  %s: estrés +%d") % [t.get("name", "?"), stress], "aa88cc")
@@ -1155,6 +1179,54 @@ func _enemy_turn(enemy: Dictionary) -> void:
 		_log(tr("Se llevó %d colones.") % taken, "aa8866")
 	await _animate_party_changes(party_before)
 	await _apply_queued_moves()
+	return true
+
+
+## The hero a single-target enemy skill goes for, among those in its reach.
+func _pick_single_target(enemy: Dictionary, skill: Dictionary) -> Dictionary:
+	# Only heroes in the skill's reach (target_ranks); Fichado preferred, Agazapado avoided.
+	var reach: Array = FormationScript.at_positions(party, FormationScript.target_ranks(skill))
+	var pick: Dictionary = StatusEffectsScript.pick_target(reach)
+	# Rencor (P2-04): goes for the healer it holds a grudge against, if in reach and not hidden.
+	var held: Array = reach.filter(func(h): return int(h.get("uid", -1)) == int(enemy.get("grudge_uid", -2)) and not StatusEffectsScript.has(h, "agazapado"))
+	if int(enemy.get("grudge_stacks", 0)) > 0 and not held.is_empty():
+		pick = held[0]
+	# Anti-guard (Mayordomo's Golpe al escudo, P2-05): goes for a hero who is guarding.
+	var guarding: Array = reach.filter(func(h): return bool(h.get("guarding", false)) and not StatusEffectsScript.has(h, "agazapado"))
+	if int(skill.get("vs_guard_pct", 0)) > 0 and not guarding.is_empty():
+		pick = guarding[randi() % guarding.size()]
+	return pick
+
+
+## End of a boss's or elite's turn: it rolls its next skill, and if that is the big one it
+## shows it now (P9-21).
+func _announce_next(enemy: Dictionary) -> void:
+	var rid: String = TelegraphScript.reserved_id(enemy)
+	if rid == "" or enemy.get("dead", false) or _living_heroes() <= 0:
+		return
+	var skill: Dictionary = _pick_enemy_skill(enemy, true)
+	if str(skill.get("id", "")) != rid:
+		return
+	TelegraphScript.prepare(enemy, skill, {} if str(skill.get("target", "single")) == "party" else _pick_single_target(enemy, skill))
+	_log("%s: %s" % [enemy.get("name", "?"), str(enemy["telegraph"].get("text", ""))], "ffb050")
+	_log(tr("¡%s prepara %s! %s") % [enemy.get("name", "?"), skill.get("name", "?"), TelegraphScript.lines(enemy)[0]], "ffb050")
+	_sfx("debuff")
+	var u = _unit_for_enemy(enemy)
+	if u != null:
+		u.refresh()
+		u.float_text(tr("¡Prepara algo!"), COLOR_WARN)
+	_hint("announce")
+
+
+## An announced attack whose target stepped out of its reach (or hid).
+func _announced_whiff(enemy: Dictionary, prep: Dictionary) -> void:
+	var eu = _unit_for_enemy(enemy)
+	if eu != null:
+		await eu.play_action("cast" if str(prep["skill"].get("type", "")) == "magical" else "attack")
+	_log(tr("%s suelta %s, pero %s ya no está ahí.") % [enemy.get("name", "?"), prep["skill"].get("name", "?"), prep.get("target_name", "?")], "88bb88")
+	if eu != null:
+		eu.float_text(tr("Falla"), COLOR_MISS)
+	_sfx("miss")
 
 
 ## `physical`: protection and Guard apply. `direct`: a hit from an attack (Santiguado can

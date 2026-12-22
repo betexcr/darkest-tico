@@ -634,7 +634,7 @@ def main() -> int:
             errors.append(f"enemies.json: '{eid}' tiers keys must be veterano / campeon")
             continue
         for tier, b in tiers.items():
-            if not isinstance(b, dict) or set(b) - {"text", "add_skills", "replace_skills", "phases", "summon", "cycle", "status_resist", "prot"}:
+            if not isinstance(b, dict) or set(b) - {"text", "add_skills", "replace_skills", "phases", "summon", "cycle", "telegraph", "status_resist", "prot"}:
                 errors.append(f"enemies.json: '{eid}' tiers.{tier} has unknown keys")
                 continue
             before = merged_skills(en, "veterano") if tier == "campeon" else en.get("skills", [])
@@ -1330,6 +1330,7 @@ def main() -> int:
     check_story(errors)
     glossary_ids = check_glossary(errors)
     check_hints(errors, glossary_ids)
+    check_telegraphs(errors, enemies, merged_skills)
     check_modifiers(errors)
     check_item_sets(errors, items_raw, statuses_raw)
     check_i18n(errors, warnings)
@@ -1362,6 +1363,7 @@ BALANCE_KEYS = {
     "combat.miss_stress": "int>=0", "combat.encarrerado_turns": "int>=0", "combat.enemy_base_crit": "pct",
     "combat.drag_round": "pos", "combat.drag_round_boss": "pos", "combat.drag_stress": "int>=0",
     "combat.drag_stress_step": "int>=0", "combat.retreat_chance": "chance", "combat.retreat_stress": "int>=0",
+    "telegraph.power_pct": "int>=0",
     "crits.party_relief": "int>=0", "crits.enemy_crit_stress": "int>=0",
     "death.base": "pct", "death.check_penalty": "int>=0", "death.collapse_penalty": "int>=0",
     "stress.resolve_threshold": "pos", "stress.colapso": "pos", "stress.colapso_survive": "int>=0",
@@ -1892,6 +1894,49 @@ MODIFIER_KEYS = {"id", "name", "desc", "enabled", "weeks", "start_week", "effect
 # P8-06 trinket sets: data/item_sets.json; bonus keys are the gear bonus keys.
 SET_BONUS_KEYS = {"damage", "accuracy", "crit", "dodge", "speed", "hp_max", "prot", "stress_resist"}
 SET_KEYS = {"id", "name", "desc", "pieces", "bonus", "status_resist", "resist"}
+
+
+# P9-21: every boss, elite and roaming mini-boss announces one special (`telegraph`), which must
+# exist, not be the basic attack, and hit the heroes, at every difficulty.
+def check_telegraphs(errors: list, enemies: dict, merged_skills) -> None:
+    need = {}
+    for rp in sorted((DATA / "regions").glob("*.json")):
+        gen = (load(rp) or {}).get("generator") or {}
+        need[gen.get("boss_enemy_id")] = f"the boss of {rp.stem}"
+        for eid in gen.get("elite_pool", []):
+            need.setdefault(eid, f"an elite of {rp.stem}")
+        if gen.get("roaming"):
+            need.setdefault(gen["roaming"].get("enemy_id"), f"the roaming mini-boss of {rp.stem}")
+    for act in ((load(DATA / "story.json") or {}).get("finale") or {}).get("acts", []):
+        need[act.get("boss_enemy_id")] = f"the boss of {act.get('id')}"
+    for eid, why in need.items():
+        if eid in enemies and not enemies[eid].get("telegraph"):
+            errors.append(f"enemies.json: '{eid}' needs a telegraph ({why}; P9-21)")
+    for eid, en in enemies.items():
+        base = en.get("telegraph")
+        if base is None:
+            if any((b or {}).get("telegraph") for b in (en.get("tiers") or {}).values()):
+                errors.append(f"enemies.json: '{eid}' tiers change a telegraph it doesn't have")
+            continue
+        spec = dict(base) if isinstance(base, dict) else {}
+        views = [("", en.get("skills", []), {})]
+        for tier in ("veterano", "campeon"):
+            if tier in (en.get("tiers") or {}):
+                views.append((f" ({tier})", merged_skills(en, tier), (en["tiers"][tier] or {}).get("telegraph") or {}))
+        for label, skills, over in views:
+            spec.update(over)
+            where = f"enemies.json: '{eid}'{label} telegraph"
+            if set(spec) - {"skill", "text", "power_pct"} or not spec.get("skill") or not spec.get("text"):
+                errors.append(f"{where} must be {{skill, text, power_pct?}}")
+                continue
+            sk = next((x for x in skills if x.get("id") == spec["skill"]), None)
+            if sk is None:
+                errors.append(f"{where}: '{spec['skill']}' is not one of its skills")
+            elif sk.get("basic") or sk.get("target") not in ("single", "party"):
+                errors.append(f"{where}: '{spec['skill']}' must be a special that hits the heroes")
+            pw = spec.get("power_pct", 0)
+            if not _is_int(pw) or not 0 <= pw <= 200:
+                errors.append(f"{where}: power_pct must be a whole number 0-200")
 
 
 def _is_int(v) -> bool:

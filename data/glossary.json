@@ -142,6 +142,19 @@
       "see": ["status_guardia", "status_cuidando"]
     },
     {
+      "id": "ataque_anunciado",
+      "category": "combate",
+      "title": "Ataques anunciados",
+      "text": "Los jefes y los élites avisan su ataque más fuerte un turno antes: al terminar su turno les sale encima una señal de peligro con un «!». El golpe cae al final de la ronda siguiente, cuando ya todos los héroes jugaron, y pega un {telegraph.power_pct}% más.",
+      "bullets": [
+        "Guardia: recibe solo el {combat.guard_mult%} del daño y del estrés, aunque el ataque sea mágico.",
+        "Atarantarlo o tumbarlo antes lo cancela.",
+        "Si va para un solo héroe y él se sale de las posiciones que alcanza, falla.",
+        "Pase el mouse por la señal para ver qué viene y para quién."
+      ],
+      "see": ["guardia", "jefes", "status_aturdido"]
+    },
+    {
       "id": "retirada",
       "category": "combate",
       "title": "Retirada",

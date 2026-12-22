@@ -14,6 +14,8 @@ extends RefCounted
 ##          It calls a retreat (P5-04) when the fight has gone wrong: a hero died in it,
 ##          two heroes are Al Borde, or it is dragging with someone at RETREAT_STRESS or more.
 ##          Set `retreats` to false to make it fight to the end.
+##          P9-21: it guards against an announced attack that would hurt this hero badly and
+##          values a stun that cancels one.
 ##   basic: the first usable attack on the current target.
 ## Nothing to hit: smart first steps back into a position where one of its attacks works
 ## (after a push or a shuffle), else uses any support skill that helps, then Moverse, then
@@ -24,11 +26,16 @@ const StatusEffectsScript := preload("res://scripts/domain/status_effects.gd")
 const ItemEffectsScript := preload("res://scripts/domain/item_effects.gd")
 const StressSystemScript := preload("res://scripts/domain/stress_system.gd")
 const FormationScript := preload("res://scripts/domain/formation.gd")
+const TelegraphScript := preload("res://scripts/domain/telegraph.gd")
 
 ## Smart policy: heal an ally below this share of PV (or Al Borde)…
 const HEAL_BELOW := 0.4
 ## …and calm one at or above this stress.
 const CALM_AT := 50
+## Announced attacks (P9-21): brace when the hit, times this, would drop the hero…
+const BRACE_LETHAL := 1.15
+## …and is at least this share of their full PV.
+const BRACE_SHARE := 0.2
 ## In a dragging fight, a hero at this stress or more is reason to leave.
 const RETREAT_STRESS := 150
 ## Once the fight drags: heal only below this share of PV (or Al Borde).
@@ -71,6 +78,10 @@ func act(hero: Dictionary) -> void:
 		var sk: Dictionary = gs.hero_skill(hero, str(sid))
 		if not sk.is_empty() and cc.skill_usable(hero, sk):
 			usable.append(sk)
+	if mode == "smart" and _should_brace(hero):
+		_count(hero, "Guardia (ataque anunciado)")
+		cc.guard()
+		return
 	if mode == "smart" and _smart_support(hero, usable):
 		return
 	var best: Dictionary = {}
@@ -125,6 +136,37 @@ func act(hero: Dictionary) -> void:
 			return
 	_count(hero, "Guardia")
 	cc.guard()
+
+
+## P9-21: whether to Guard against an announced attack: only when the blow could drop a
+## hero who is still standing and is big for them (a guard spends the turn).
+func _should_brace(hero: Dictionary) -> bool:
+	var hp: float = float(hero.get("hp", 0))
+	for e in cc.enemies:
+		var p: Dictionary = TelegraphScript.prepared(e)
+		if p.is_empty() or hp <= 0.0 or StatusEffectsScript.has(e, "aturdido"):
+			continue
+		if not TelegraphScript.is_party_wide(p) and int(p.get("target_uid", -1)) != int(hero.get("uid", -2)):
+			continue
+		var d: float = TelegraphScript.expected_damage(e)
+		if d * BRACE_LETHAL >= hp and d >= BRACE_SHARE * float(hero.get("hp_max", 1)):
+			return true
+	return false
+
+
+## P9-21: what stunning `t` now saves, in expected damage: its announced attack, times the
+## chance that `sk` stuns it.
+func _cancel_value(sk: Dictionary, t: Dictionary) -> float:
+	var p: Dictionary = TelegraphScript.prepared(t)
+	if p.is_empty() or StatusEffectsScript.has(t, "aturdido"):
+		return 0.0
+	var chance: float = 0.0
+	var aps = sk.get("applies", null)
+	for ap in (aps if aps is Array else [aps]):
+		if ap is Dictionary and str(ap.get("status", "")) == "aturdido":
+			chance = float(ap.get("chance", 1.0)) * (1.0 - StatusEffectsScript.resist_chance(t, "aturdido") / 100.0)
+	var heads: int = FormationScript.living(cc.party).size() if TelegraphScript.is_party_wide(p) else 1
+	return chance * heads * TelegraphScript.expected_damage(t) * 0.8
 
 
 ## Heal the worst-hurt ally, calm the most stressed one, or open with a buff. True if acted.
@@ -320,7 +362,7 @@ func attack_score(hero: Dictionary, sk: Dictionary, t: Dictionary) -> float:
 	# An on_kill skill (Aguas Tranquilas) is the one to finish a marked enemy with.
 	if kill > 0.0 and sk.get("on_kill", null) is Dictionary and (not bool(sk["on_kill"].get("marked_only", false)) or StatusEffectsScript.has(t, "fichado")):
 		kill += 10.0
-	return exp_dmg + kill - float(t.get("hp", 0)) * 0.01
+	return exp_dmg + kill + _cancel_value(sk, t) - float(t.get("hp", 0)) * 0.01
 
 
 ## P6-51: a rough worth of a skill to a hero of this class, for the campaign bot's loadout

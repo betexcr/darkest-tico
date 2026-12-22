@@ -29,6 +29,7 @@ const BalanceScript := preload("res://scripts/domain/balance.gd")
 const TrapRulesScript := preload("res://scripts/domain/trap_rules.gd")
 const CardScript := preload("res://scripts/ui/tooltip_card.gd")
 const CombatControllerScript := preload("res://scripts/combat/combat_controller.gd")
+const TelegraphScript := preload("res://scripts/domain/telegraph.gd")
 const ItemHoverScript := preload("res://scripts/ui/item_hover.gd")
 const ModifiersScript := preload("res://scripts/domain/modifiers.gd")
 const ContrastScript := preload("res://scripts/ui/contrast.gd")
@@ -518,6 +519,10 @@ func _show_enemy_info(e: Dictionary) -> void:
 		kind.append(tr("mutación: %s") % mname)
 	if not kind.is_empty():
 		lines.append("[color=#c9b98f]%s[/color]" % " · ".join(kind))
+	# P9-21: what it announced, with the ways out.
+	var intent: PackedStringArray = TelegraphScript.lines(e)
+	if not intent.is_empty():
+		lines.append("[color=#ffb050][b]! %s[/b][/color]\n%s" % [TelegraphScript.title(e["_prepared"]), "\n".join(intent)])
 	if bool(e.get("dead", false)):
 		lines.append(tr("Derrotado."))
 	elif not GameState.party_can_scout():
