@@ -386,7 +386,7 @@ static func loadout_value(sk: Dictionary, template: Dictionary) -> float:
 ## What a point of each path stat is worth next to loadout_value's scale (rough).
 const PATH_STAT_VALUE := {"damage": 1.5, "crit": 0.3, "accuracy": 0.3, "speed": 0.4, "dodge": 0.3, "hp_max": 0.35, "prot": 0.25, "stress_resist": 0.12}
 ## A path another hero of the class already took: the cuadrilla would rather have both.
-const PATH_TAKEN := 6.0
+const PATH_TAKEN := 1000.0
 
 
 ## The path the campaign bot takes for this hero ("" when their class has none): the one that
