@@ -10,6 +10,7 @@ const StressSystemScript := preload("res://scripts/domain/stress_system.gd")
 const ResolveSystemScript := preload("res://scripts/domain/resolve_system.gd")
 const SkillRanksScript := preload("res://scripts/domain/skill_ranks.gd")
 const ItemSetsScript := preload("res://scripts/domain/item_sets.gd")
+const SpecBoxScript := preload("res://scripts/ui/spec_box.gd")
 const BondsScript := preload("res://scripts/domain/bonds.gd")
 
 const QUIRK_COLORS := {
@@ -52,6 +53,10 @@ static func header(h: Dictionary, side: float = 56.0) -> Control:
 		chips.add_child(C.chip(I18n.t("Quebranto: %s") % StressSystemScript.affliction_name(aff), Color(0.82, 0.32, 0.28)))
 	elif str(h.get("virtud_id", "")) != "":
 		chips.add_child(C.chip(I18n.t("Virtud: %s") % StressSystemScript.virtud_name(str(h["virtud_id"])), Color(0.45, 0.72, 0.4)))
+	# P9-31: the path of their class.
+	var path_chip: Control = SpecBoxScript.chip(h)
+	if path_chip != null:
+		chips.add_child(path_chip)
 	# P8-06: trinket sets ("Juego: X (2/2)"), green once the bonus is on.
 	for st in GameState.hero_sets(h):
 		var sc: Control = C.chip(I18n.t("Juego: %s (%d/%d)") % [st["name"], int(st["worn"]), int(st["pieces"])], C.GOOD if bool(st["on"]) else C.MUTED)

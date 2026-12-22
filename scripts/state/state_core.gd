@@ -16,7 +16,9 @@ const BuildingUpgradesScript := preload("res://scripts/domain/building_upgrades.
 const GearRanksScript := preload("res://scripts/domain/gear_ranks.gd")
 const ModifiersScript := preload("res://scripts/domain/modifiers.gd")
 const ItemSetsScript := preload("res://scripts/domain/item_sets.gd")
+const SpecializationsScript := preload("res://scripts/domain/specializations.gd")
 const RecordsScript := preload("res://scripts/domain/records.gd")
+const ResidentsScript := preload("res://scripts/domain/residents.gd")
 const CurseRulesScript := preload("res://scripts/domain/curse_rules.gd")
 const BondsScript := preload("res://scripts/domain/bonds.gd")
 const ClausesScript := preload("res://scripts/domain/clauses.gd")
@@ -108,6 +110,8 @@ var journal_read: Dictionary = {}
 var hints_seen: Array = []
 ## P9: what the hacienda remembers (Bitácora, Cementerio, Bestiario); scripts/domain/records.gd.
 var records: Dictionary = RecordsScript.fresh()
+## P9-41: what the town's residents have told and been answered; scripts/domain/residents.gd.
+var residents: Dictionary = ResidentsScript.fresh()
 
 
 # --- Catalogs and inventory -------------------------------------------------------------
@@ -218,6 +222,7 @@ func item_price(item_id: String) -> int:
 	var ev: Dictionary = active_event()
 	# P8-06: the season's price_pct adds to the town event's.
 	var pct: int = TownEventsScript.price_pct(ev, item) + ModifiersScript.price_pct(active_modifier(), item)
+	pct = ResidentsScript.with_sale(pct, ResidentsScript.sale_pct(residents, shop_of(item_id), week))  # P9-41
 	var fb: int = TownEventsScript.first_buy_pct(ev, item)
 	if fb != 0 and not bool(event_flags.get("first_buy_used", false)):
 		pct += fb
@@ -250,6 +255,11 @@ func is_cursed(item_id: String) -> bool:
 
 func get_skill(skill_id: String) -> Dictionary:
 	return _skills_by_id.get(skill_id, {})
+
+
+## The skill as this hero knows it at rank 1: the data, with their path's changes (P9-31).
+func base_skill(hero: Dictionary, skill_id: String) -> Dictionary:
+	return SpecializationsScript.changed(get_skill(skill_id), SpecializationsScript.of(hero))
 
 
 # --- Heroes: catalog, creation, names, art ----------------------------------------------
@@ -320,6 +330,7 @@ func _instantiate_hero(template: Dictionary, sex: String = "") -> Dictionary:
 		# P3-17: a recruit knows the class's 4; the other 3 are learned at the Casa Comunal.
 		"skill_known": template.get("skill_ids", []).duplicate(),
 		"skill_ranks": {},
+		"spec": "",  # P9-31: the path chosen at the Casa Comunal
 		"camp_skill_ids": template.get("camp_skill_ids", []).duplicate(),
 		# P3-13: 3 of the 6 class camp skills; the Guardabosques teaches the rest.
 		"camp_known": CampingSystemScript.starting_known(str(template.get("class_id", ""))),
@@ -359,7 +370,7 @@ func worn_items(hero: Dictionary) -> Array:
 	return out
 
 
-## Rebuilds a hero's combat stats from the class template plus equipment.
+## Rebuilds a hero's combat stats from the class template plus equipment and path (P9-31).
 ## Sets accuracy, crit, dodge, speed, hp_max (HP clamped), prot (%), dmg_bonus,
 ## stress_resist (%), element (weapon), resist {element: mult}, immune [ailments].
 func recompute_stats(hero: Dictionary) -> void:
@@ -422,6 +433,12 @@ func recompute_stats(hero: Dictionary) -> void:
 				var gb: Dictionary = GearRanksScript.bonus(kind, GearRanksScript.rank(hero, kind))
 				for k in gb:
 					stats[k] = int(stats.get(k, 0)) + int(gb[k])
+	# P9-31: the path the hero chose at the Casa Comunal.
+	var spec: Dictionary = SpecializationsScript.of(hero)
+	for k in spec.get("bonus", {}):
+		stats[k] = int(stats.get(k, 0)) + int(spec["bonus"][k])
+	for k in spec.get("status_resist", {}):
+		sres[k] = int(sres.get(k, 0)) + int(spec["status_resist"][k])
 	for k in ["accuracy", "crit", "dodge", "speed", "hp_max"]:
 		hero[k] = stats[k]
 	hero["hp_max"] = maxi(int(hero["hp_max"]), 1)

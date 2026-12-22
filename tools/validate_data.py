@@ -38,6 +38,7 @@ from collections import deque
 from pathlib import Path
 
 import validate_records  # tools/validate_records.py (P9)
+import validate_residents  # tools/validate_residents.py (P9-41)
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
@@ -103,6 +104,8 @@ def main() -> int:
                     errors.append(f"{where}: unknown stat '{mk}' in mods")
 
     skills = as_id_map(load(skills_path), "skills", skills_path)
+    # P9-31: a path's version of a skill obeys every rule the skill itself does.
+    skill_views = [(f"skills.json: '{sid}'", sk) for sid, sk in skills.items()] + spec_skill_views(errors, skills)
     camp_raw = load(DATA / "camp_skills.json") or {}
     camp_skills = {c.get("id"): c for c in camp_raw.get("skills", [])}
     neg_or_all = set(ailments) | {"all_negative"}
@@ -352,11 +355,10 @@ def main() -> int:
             errors.append(f"{where}: the three chances add up to more than 0.8")
     # Long-range hero skills (owner 2026-11-19): a skill used from position 3 or 4 that reaches
     # position 3 or 4 is ranged, and ranged skills reach every enemy position (1-4).
-    sk_all = (load(DATA / "skills.json") or {}).get("skills", {})
-    for sid, sk in (sk_all.items() if isinstance(sk_all, dict) else [(x.get("id"), x) for x in sk_all]):
+    for where, sk in skill_views:
         use, tgt = sk.get("use_ranks") or [], sk.get("target_ranks") or []
         if any(r in (3, 4) for r in use) and any(r in (3, 4) for r in tgt) and sorted(tgt) != [1, 2, 3, 4]:
-            errors.append(f"skills.json: '{sid}' is long-range (used from and reaching position 3/4) but target_ranks is {tgt}, not 1-4")
+            errors.append(f"{where} is long-range (used from and reaching position 3/4) but target_ranks is {tgt}, not 1-4")
     # Town view (P4-17): one building per hub service, with its cut-out picture.
     town = load(DATA / "town.json") or {}
     town_ids = set()
@@ -640,7 +642,7 @@ def main() -> int:
             errors.append(f"enemies.json: '{eid}' tiers keys must be veterano / campeon")
             continue
         for tier, b in tiers.items():
-            if not isinstance(b, dict) or set(b) - {"text", "add_skills", "replace_skills", "phases", "summon", "cycle", "status_resist", "prot"}:
+            if not isinstance(b, dict) or set(b) - {"text", "add_skills", "replace_skills", "phases", "summon", "cycle", "telegraph", "status_resist", "prot"}:
                 errors.append(f"enemies.json: '{eid}' tiers.{tier} has unknown keys")
                 continue
             before = merged_skills(en, "veterano") if tier == "campeon" else en.get("skills", [])
@@ -731,25 +733,25 @@ def main() -> int:
                     if mk not in buff_keys or not is_int(mv):
                         errors.append(f"{where}: expedition_buff unknown stat or non-integer '{mk}'")
 
-    for sid, sk in skills.items():
+    for where, sk in skill_views:
         if sk.get("kind") not in ("attack", "heal", "buff"):
-            errors.append(f"skills.json: '{sid}' has invalid kind '{sk.get('kind')}'")
+            errors.append(f"{where} has invalid kind '{sk.get('kind')}'")
         if sk.get("target", "self") not in ("enemy", "enemies", "self", "ally", "party"):
-            errors.append(f"skills.json: '{sid}' has invalid target '{sk.get('target')}'")
-        check_applies(f"skills.json: '{sid}'", sk.get("applies"))
-        check_applies(f"skills.json: '{sid}' self", sk.get("self_applies"))
+            errors.append(f"{where} has invalid target '{sk.get('target')}'")
+        check_applies(where, sk.get("applies"))
+        check_applies(f"{where} self", sk.get("self_applies"))
         for c in sk.get("cure", []):
             if c not in status_defs:
-                errors.append(f"skills.json: '{sid}' cures unknown status '{c}'")
+                errors.append(f"{where} cures unknown status '{c}'")
         vf = sk.get("vs_family")
         if vf is not None and not (isinstance(vf, dict) and vf and all(f in ENEMY_FAMILIES and isinstance(v, int) and v > 0 for f, v in vf.items())):
-            errors.append(f"skills.json: '{sid}' vs_family must be {{family: pct > 0}} with known families")
+            errors.append(f"{where} vs_family must be {{family: pct > 0}} with known families")
         if vf is not None and sk.get("kind") != "attack":
-            errors.append(f"skills.json: '{sid}' vs_family only on attacks")
-        check_engine_keys(f"skills.json: '{sid}'", sk)
+            errors.append(f"{where} vs_family only on attacks")
+        check_engine_keys(where, sk)
         for k in sk.get("rank_bonus", {}):
             if k not in rank_keys:
-                errors.append(f"skills.json: '{sid}' rank_bonus unknown key '{k}'")
+                errors.append(f"{where} rank_bonus unknown key '{k}'")
     res_ids = {c["id"] for c in statuses_raw.get("resist_categories", [])}
     # Owner rule (2026-11-11): every class has its own skills, starting with its own basic
     # attack (the first skill, kind attack). No skill id is shared by two classes.
@@ -774,11 +776,11 @@ def main() -> int:
     for sid in skills:
         if sid not in skill_owner:
             errors.append(f"skills.json: '{sid}' belongs to no class (skill_ids or extra_skill_ids)")
-    for sid, sk in skills.items():
+    for where, sk in skill_views:
         if sk.get("element") and sk["element"] not in known_el:
-            errors.append(f"skills.json: '{sid}' has unknown element '{sk['element']}'")
+            errors.append(f"{where} has unknown element '{sk['element']}'")
         if sk.get("element") and sk.get("kind") != "attack":
-            errors.append(f"skills.json: '{sid}' element only on attacks")
+            errors.append(f"{where} element only on attacks")
         first = hero.get("skill_ids", [None])[0] if hero.get("skill_ids") else None
         if skills.get(first, {}).get("kind") != "attack":
             errors.append(f"heroes.json: hero '{hid}' must start with its basic attack (first skill, kind attack)")
@@ -800,8 +802,8 @@ def main() -> int:
         if ("move_target" in x or x.get("shuffle_target")) and not single:
             errors.append(f"{where}: move_target/shuffle_target only on single-target skills that hit the other side")
 
-    for sid_, sk_ in skills.items():
-        check_moves(f"skills.json: '{sid_}'", sk_, sk_.get("target") == "enemy")
+    for where_, sk_ in skill_views:
+        check_moves(where_, sk_, sk_.get("target") == "enemy")
     for eid_, en_ in enemies.items():
         for x in en_.get("skills", []):
             check_moves(f"enemies.json: '{eid_}.{x.get('id')}'", x, x.get("target", "single") not in ("party", "allies"))
@@ -811,13 +813,13 @@ def main() -> int:
         return isinstance(v, list) and len(v) > 0 and all(isinstance(p, int) and 1 <= p <= 4 for p in v) \
             and len(set(v)) == len(v)
 
-    for sid, sk in skills.items():
+    for where, sk in skill_views:
         if not positions_ok(sk.get("use_ranks")):
-            errors.append(f"skills.json: '{sid}' needs use_ranks (positions 1-4)")
+            errors.append(f"{where} needs use_ranks (positions 1-4)")
         if sk.get("target") in ("enemy", "enemies") and not positions_ok(sk.get("target_ranks")):
-            errors.append(f"skills.json: '{sid}' (enemy target) needs target_ranks (positions 1-4)")
+            errors.append(f"{where} (enemy target) needs target_ranks (positions 1-4)")
         if sk.get("target") not in ("enemy", "enemies") and "target_ranks" in sk:
-            errors.append(f"skills.json: '{sid}' has target_ranks but does not target an enemy")
+            errors.append(f"{where} has target_ranks but does not target an enemy")
     for hid, hero in heroes.items():
         if not positions_ok(hero.get("ranks")):
             errors.append(f"heroes.json: '{hid}' needs ranks (preferred positions 1-4)")
@@ -1353,13 +1355,18 @@ def main() -> int:
     check_region_list(errors)
     check_story(errors)
     validate_records.check(errors)
+    validate_residents.check(errors)
     glossary_ids = check_glossary(errors)
     check_hints(errors, glossary_ids)
+    check_telegraphs(errors, enemies, merged_skills)
+    check_combos(errors)
+    check_arenas(errors)
     check_barks(errors, set(classes_of_heroes()))
     check_modifiers(errors)
     check_curse_rules(errors)
     check_clauses(errors)
     check_item_sets(errors, items_raw, statuses_raw)
+    check_specializations(errors, heroes, skills, statuses_raw)
     check_missions(errors, items, set(enemies), check_outcome)
     check_descent(errors, items)
     check_i18n(errors, warnings)
@@ -1558,6 +1565,8 @@ BALANCE_KEYS = {
     "combat.miss_stress": "int>=0", "combat.encarrerado_turns": "int>=0", "combat.enemy_base_crit": "pct",
     "combat.drag_round": "pos", "combat.drag_round_boss": "pos", "combat.drag_stress": "int>=0",
     "combat.drag_stress_step": "int>=0", "combat.retreat_chance": "chance", "combat.retreat_stress": "int>=0",
+    "telegraph.power_pct": "int>=0",
+    "arenas.chance": "chance",
     "crits.party_relief": "int>=0", "crits.enemy_crit_stress": "int>=0",
     "death.base": "pct", "death.check_penalty": "int>=0", "death.collapse_penalty": "int>=0",
     "stress.resolve_threshold": "pos", "stress.colapso": "pos", "stress.colapso_survive": "int>=0",
@@ -1577,7 +1586,8 @@ BALANCE_KEYS = {
     "camp.known_at_hire": "pos", "camp.learn_price": "int>=0", "camp.fix_price": "int>=0",
     "camp.shared_swap_price": "int>=0",
     "limits.inventory_slots": "pos", "limits.recruit_pool": "pos",
-    "limits.graveyard_cap": "pos", "limits.expedition_log": "pos", "cemetery.flowers_stress": "pos", "light.max": "pos", "light.snuff": "int>=0",
+    "limits.graveyard_cap": "pos", "limits.expedition_log": "pos", "limits.hero_name_max": "pos", "specializations.min_level": "pos", "cemetery.flowers_stress": "pos", "light.max": "pos", "light.snuff": "int>=0",
+    "residents.new_per_week": "pos", "residents.wait_weeks": "pos",
     "hunger.every_moves": "pos", "hunger.hp_pct": "pct", "hunger.stress": "int>=0",
     "quirks.positive_chance": "chance", "quirks.negative_chance": "chance", "quirks.disease_chance": "chance",
     "quirks.max_positive": "pos", "quirks.max_negative": "pos",
@@ -2207,6 +2217,158 @@ SET_BONUS_KEYS = {"damage", "accuracy", "crit", "dodge", "speed", "hp_max", "pro
 SET_KEYS = {"id", "name", "desc", "pieces", "bonus", "status_resist", "resist"}
 
 
+# P9-21: every boss, elite and roaming mini-boss announces one special (`telegraph`), which must
+# exist, not be the basic attack, and hit the heroes, at every difficulty.
+# Class combos (P9-20): data/combos.json, rules in scripts/domain/combos.gd.
+COMBO_EFFECTS = {"dmg_pct": (1, 100), "crit": (1, 50), "party_relief": (1, 10), "heal_min": (1, 20), "heal_max": (1, 20)}
+
+
+def check_combos(errors: list) -> None:
+    combos = (load(DATA / "combos.json") or {}).get("combos", [])
+    skills = load(DATA / "skills.json")["skills"]
+    skills = {s["id"]: s for s in skills} if isinstance(skills, list) else skills
+    heroes = load(DATA / "heroes.json")
+    classes = heroes.get("classes", heroes.get("heroes", []))
+    classes = list(classes.values()) if isinstance(classes, dict) else classes
+    statuses = load(DATA / "statuses.json")["statuses"]
+    if len(combos) < 12:
+        errors.append(f"combos.json: {len(combos)} combos, at least 12 needed (P9-20)")
+    for field in ("id", "name"):
+        vals = [c.get(field) for c in combos]
+        if len(set(vals)) != len(vals) or not all(vals):
+            errors.append(f"combos.json: every combo needs its own {field}")
+    hire = {s for c in classes for s in c.get("skill_ids", [])}
+    pairs = set()
+    for c in combos:
+        where = f"combos.json: '{c.get('id')}'"
+        if set(c) != {"id", "name", "opening", "skill", "text", "effect"} or not c.get("text"):
+            errors.append(f"{where} must have exactly id, name, opening, skill, text, effect")
+            continue
+        if not statuses.get(c["opening"], {}).get("kind") == "negative":
+            errors.append(f"{where}: opening '{c['opening']}' is not a negative status")
+        if c["skill"] not in hire or skills.get(c["skill"], {}).get("kind") != "attack":
+            errors.append(f"{where}: '{c['skill']}' must be an attack some class knows at hire")
+        if (c["opening"], c["skill"]) in pairs:
+            errors.append(f"{where}: another combo already pairs {c['opening']} with {c['skill']}")
+        pairs.add((c["opening"], c["skill"]))
+        fx = c["effect"]
+        if not fx or set(fx) - set(COMBO_EFFECTS) - {"applies"} or ("heal_min" in fx) != ("heal_max" in fx):
+            errors.append(f"{where}: effect must use {sorted(COMBO_EFFECTS)} (heal_min with heal_max) or applies")
+            continue
+        for k, (lo, hi) in COMBO_EFFECTS.items():
+            if k in fx and not (_is_int(fx[k]) and lo <= fx[k] <= hi):
+                errors.append(f"{where}: {k} must be a whole number {lo}-{hi}")
+        if fx.get("heal_min", 0) > fx.get("heal_max", 0):
+            errors.append(f"{where}: heal_min is above heal_max")
+        ap = fx.get("applies")
+        if ap is not None and not (isinstance(ap, dict) and statuses.get(ap.get("status"), {}).get("kind") == "negative" and 0 < ap.get("chance", 0) <= 1):
+            errors.append(f"{where}: applies needs a negative status and a chance up to 1")
+    openings = {c.get("opening") for c in combos}
+    for cl in classes:
+        kit = cl.get("skill_ids", [])
+        if not any(c.get("skill") in kit for c in combos):
+            errors.append(f"combos.json: class '{cl['id']}' finishes no combo with a skill it knows at hire")
+        aps = [a for s in kit for a in (lambda x: x if isinstance(x, list) else [x] if x else [])(skills.get(s, {}).get("applies"))
+               if skills.get(s, {}).get("kind") == "attack"]
+        if not any(a.get("status") in openings for a in aps):
+            errors.append(f"combos.json: class '{cl['id']}' opens no combo for a companion with a skill it knows at hire")
+
+
+# Fights where the place matters (P9-22): data/arenas.json, rules in scripts/domain/arena.gd.
+ARENA_MODS = {"accuracy", "dodge", "speed", "crit", "prot", "dmg_pct"}
+
+
+def check_arenas(errors: list) -> None:
+    arenas = (load(DATA / "arenas.json") or {}).get("arenas", [])
+    regions = [r["id"] for r in load(DATA / "regions.json")["regions"] if not r.get("final")]
+    statuses = load(DATA / "statuses.json")["statuses"]
+    for field in ("id", "name"):
+        vals = [a.get(field) for a in arenas]
+        if len(set(vals)) != len(vals) or not all(vals):
+            errors.append(f"arenas.json: every place needs its own {field}")
+    for r in regions:
+        n = sum(a.get("region") == r for a in arenas)
+        if n < 2:
+            errors.append(f"arenas.json: region '{r}' has {n} places, 2 needed (P9-22)")
+
+    def pos_ok(p) -> bool:
+        return p is None or p == "last" or (isinstance(p, list) and p and set(p) <= {1, 2, 3, 4})
+
+    def harm_ok(where: str, h: dict, extra: set) -> None:
+        if set(h) - {"damage", "element", "applies", "text"} - extra or not h.get("text") or not ({"damage", "stress", "applies"} & set(h)):
+            errors.append(f"{where} needs a text and damage, stress or applies")
+        d = h.get("damage")
+        if d is not None and not (isinstance(d, list) and len(d) == 2 and all(_is_int(x) for x in d) and 0 < d[0] <= d[1] <= 12):
+            errors.append(f"{where}: damage must be [min, max], at most 12")
+        if h.get("element") and h["element"] not in GLOSSARY_ELEMENTS:
+            errors.append(f"{where}: unknown element '{h['element']}'")
+        ap = h.get("applies")
+        if ap is not None and not (statuses.get(ap.get("status"), {}).get("kind") == "negative" and 0 < ap.get("chance", 0) <= 1):
+            errors.append(f"{where}: applies needs a negative status and a chance up to 1")
+
+    for a in arenas:
+        where = f"arenas.json: '{a.get('id')}'"
+        if set(a) - {"id", "name", "region", "text", "hint", "mods", "elements", "round", "on_move"} or not a.get("text") or not a.get("hint"):
+            errors.append(f"{where}: unknown key, or no text or hint")
+        if a.get("region") not in regions:
+            errors.append(f"{where}: unknown regular region '{a.get('region')}'")
+        if not ({"mods", "elements", "round", "on_move"} & set(a)):
+            errors.append(f"{where} has no rule")
+        for m in a.get("mods", []):
+            if not pos_ok(m.get("positions")) or not m.get("mods") or set(m["mods"]) - ARENA_MODS or not all(_is_int(v) and v for v in m["mods"].values()):
+                errors.append(f"{where}: mods need positions 1-4, \"last\" or none, and whole numbers of {sorted(ARENA_MODS)}")
+        for el, v in a.get("elements", {}).items():
+            if el not in GLOSSARY_ELEMENTS or not 0.5 <= v <= 1.5:
+                errors.append(f"{where}: elements needs known elements and multipliers 0.5-1.5")
+        if "round" in a:
+            harm_ok(f"{where} round", a["round"], {"every", "positions", "stress"})
+            if not _is_int(a["round"].get("every")) or a["round"]["every"] < 1 or not pos_ok(a["round"].get("positions")):
+                errors.append(f"{where} round: every must be at least 1 and positions 1-4 or \"last\"")
+        if "on_move" in a:
+            harm_ok(f"{where} on_move", a["on_move"], set())
+
+
+def check_telegraphs(errors: list, enemies: dict, merged_skills) -> None:
+    need = {}
+    for rp in sorted((DATA / "regions").glob("*.json")):
+        gen = (load(rp) or {}).get("generator") or {}
+        need[gen.get("boss_enemy_id")] = f"the boss of {rp.stem}"
+        for eid in gen.get("elite_pool", []):
+            need.setdefault(eid, f"an elite of {rp.stem}")
+        if gen.get("roaming"):
+            need.setdefault(gen["roaming"].get("enemy_id"), f"the roaming mini-boss of {rp.stem}")
+    for act in ((load(DATA / "story.json") or {}).get("finale") or {}).get("acts", []):
+        need[act.get("boss_enemy_id")] = f"the boss of {act.get('id')}"
+    for eid, why in need.items():
+        if eid in enemies and not enemies[eid].get("telegraph"):
+            errors.append(f"enemies.json: '{eid}' needs a telegraph ({why}; P9-21)")
+    for eid, en in enemies.items():
+        base = en.get("telegraph")
+        if base is None:
+            if any((b or {}).get("telegraph") for b in (en.get("tiers") or {}).values()):
+                errors.append(f"enemies.json: '{eid}' tiers change a telegraph it doesn't have")
+            continue
+        spec = dict(base) if isinstance(base, dict) else {}
+        views = [("", en.get("skills", []), {})]
+        for tier in ("veterano", "campeon"):
+            if tier in (en.get("tiers") or {}):
+                views.append((f" ({tier})", merged_skills(en, tier), (en["tiers"][tier] or {}).get("telegraph") or {}))
+        for label, skills, over in views:
+            spec.update(over)
+            where = f"enemies.json: '{eid}'{label} telegraph"
+            if set(spec) - {"skill", "text", "power_pct"} or not spec.get("skill") or not spec.get("text"):
+                errors.append(f"{where} must be {{skill, text, power_pct?}}")
+                continue
+            sk = next((x for x in skills if x.get("id") == spec["skill"]), None)
+            if sk is None:
+                errors.append(f"{where}: '{spec['skill']}' is not one of its skills")
+            elif sk.get("basic") or sk.get("target") not in ("single", "party"):
+                errors.append(f"{where}: '{spec['skill']}' must be a special that hits the heroes")
+            pw = spec.get("power_pct", 0)
+            if not _is_int(pw) or not 0 <= pw <= 200:
+                errors.append(f"{where}: power_pct must be a whole number 0-200")
+
+
 def _is_int(v) -> bool:
     return isinstance(v, int) and not isinstance(v, bool)
 
@@ -2419,6 +2581,90 @@ def check_modifiers(errors: list) -> None:
                     errors.append(f"modifiers.json: '{mid}' reliquias_bonus must be a whole number >= 1")
             elif not _is_int(v) or v < -100:
                 errors.append(f"modifiers.json: '{mid}' {k} must be a whole % >= -100")
+
+
+SPEC_KEYS = {"id", "class", "name", "desc", "bonus", "status_resist", "skills"}
+
+
+def _spec_paths() -> list:
+    d = load(DATA / "specializations.json")
+    return [p for p in d.get("paths", []) if isinstance(p, dict)] if isinstance(d, dict) else []
+
+
+def spec_skill_views(errors: list, skills: dict) -> list:
+    """(label, skill) for every skill a path changes, merged as specializations.gd does."""
+    out = []
+    for p in _spec_paths():
+        for sid, over in (p.get("skills") or {}).items():
+            where = f"specializations.json: '{p.get('id')}' {sid}"
+            if sid not in skills or not isinstance(over, dict):
+                errors.append(f"{where}: unknown skill or not an object")
+                continue
+            if set(over) & {"id", "name"}:
+                errors.append(f"{where}: a path never renames a skill")
+            out.append((where, {k: v for k, v in {**skills[sid], **over}.items() if v is not None}))
+    return out
+
+
+def check_specializations(errors: list, heroes: dict, skills: dict, statuses_raw) -> None:
+    """P9-31: two paths per class; each changes 1-2 of the class's own skills (one of them known
+    at hire) and a stat, and leaves the class able to fight and to help someone."""
+    paths = _spec_paths()
+    if not paths:
+        errors.append("specializations.json: missing or invalid (needs a paths list)")
+        return
+    res_cats = {c["id"] for c in (statuses_raw or {}).get("resist_categories", [])}
+    seen, names, by_class = set(), set(), {}
+    for p in paths:
+        pid, cls = p.get("id"), p.get("class")
+        where = f"specializations.json: '{pid}'"
+        if not pid or pid in seen:
+            errors.append(f"{where}: missing or duplicate id")
+        seen.add(pid)
+        if set(p) - SPEC_KEYS:
+            errors.append(f"{where}: unknown keys {sorted(set(p) - SPEC_KEYS)}")
+        for k in ("name", "desc"):
+            if not isinstance(p.get(k), str) or not p[k].strip():
+                errors.append(f"{where}: needs a Spanish {k}")
+        if p.get("name") in names:
+            errors.append(f"{where}: two paths are called '{p.get('name')}'")
+        names.add(p.get("name"))
+        hero = heroes.get(cls)
+        if hero is None:
+            errors.append(f"{where}: unknown class '{cls}'")
+            continue
+        by_class.setdefault(cls, []).append(p)
+        changed = p.get("skills") or {}
+        starters, mine = hero.get("skill_ids", []), hero.get("skill_ids", []) + hero.get("extra_skill_ids", [])
+        if not 1 <= len(changed) <= 2:
+            errors.append(f"{where}: changes {len(changed)} skills (1 or 2)")
+        for sid, over in changed.items():
+            if sid not in mine:
+                errors.append(f"{where}: '{sid}' is not one of the class's 7 skills")
+            if isinstance(over, dict) and not str(over.get("description", "")).strip():
+                errors.append(f"{where}: '{sid}' needs its own description")
+        if not any(sid in starters for sid in changed):
+            errors.append(f"{where}: must change at least one of the 4 skills known at hire")
+        if not (p.get("bonus") or p.get("status_resist")):
+            errors.append(f"{where}: needs a bonus or status_resist")
+        for k, v in (p.get("bonus") or {}).items():
+            if k not in SET_BONUS_KEYS or not _is_int(v):
+                errors.append(f"{where}: bonus.{k} must be a whole number of {sorted(SET_BONUS_KEYS)}")
+        for k, v in (p.get("status_resist") or {}).items():
+            if k not in res_cats or not _is_int(v):
+                errors.append(f"{where}: status_resist.{k} must be a whole number of a known category")
+        kit = [{**skills.get(s, {}), **(changed.get(s) or {})} for s in starters]
+        if not any(k.get("kind") == "attack" and set(k.get("use_ranks") or []) & set(hero.get("ranks", []))
+                   and 1 in (k.get("target_ranks") or []) for k in kit):
+            errors.append(f"{where}: leaves the class with no attack that reaches enemy position 1")
+        if kit and kit[0].get("kind") != "attack":
+            errors.append(f"{where}: the basic attack must stay an attack")
+        if not any(k.get("target") in ("ally", "party") for k in kit):
+            errors.append(f"{where}: leaves the class with no ally or party skill")
+    for hid in heroes:
+        got = by_class.get(hid, [])
+        if len(got) != 2:
+            errors.append(f"specializations.json: class '{hid}' needs 2 paths (has {len(got)})")
 
 
 def check_item_sets(errors: list, items_raw, statuses_raw) -> None:

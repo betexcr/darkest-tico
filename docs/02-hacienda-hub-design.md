@@ -74,6 +74,13 @@ The EBAIS stays a button on each roster row. Mejoras de Hacienda has no picture 
 - Ensure steady hero replacement due to death, stress lockout, and diseases.
 - Encourage bench depth and role redundancy.
 
+### Renaming heroes (P9-32, 2026-12-21)
+
+- The hero sheet (a click on a roster row) has a pencil next to the name. Free, in town only.
+- Up to 16 characters (`limits.hero_name_max`: the longest class name, and it fits every card at "Muy grande"): letters, digits, spaces, `'`, `.` and `-`. Refused: empty, no letters, or the name of another hero of the hacienda or of a candidate at the terminal.
+- The name lives only in the hero, so fights, bookings, the diary cards and the graveyard follow. The reports of the current week are rewritten. Recruits still skip names in use (`GameState._names_in_use`).
+- Rules `scripts/domain/hero_names.gd`, field `scripts/ui/hero_name_row.gd`, `GameState.rename_hero`.
+
 ## 4) Casa Comunal de Oficios (Skill Training)
 
 ### Upgrade Tracks
@@ -92,6 +99,12 @@ The EBAIS stays a button on each roster row. Mejoras de Hacienda has no picture 
 
 - Rank purchase is in the hub: a row for the selected hero, with ranks 1–5 gated by resolve level and doc 04 §3.3 prices. Rules are in doc 01 §6.3.
 - Skill unlocks built (P3-17, 2026-11-24): under the 4 skills the hero brings, the class's other 3 with "Aprender — N ₡" (once per hero) or, once learned, "Llevar…" (a menu of the 3 skills it can replace; free, in town only) and their own rank button. The hero sheet lists what the hero knows but left at home and what is still to learn. Rules in doc 01 §6.3.
+
+### Paths of the trade (P9-31, 2026-12-21)
+
+- Between the skills and "Otras habilidades" the page shows the class's two paths (`scripts/ui/spec_box.gd`): name, stat bonus, the skills it changes (the changed card on hover) and "Tomar este camino". Below Resolución 4 the buttons are off and say what is missing. A click asks first, with the full text and "Es para siempre"; after that only the chosen path shows.
+- It is free: reaching that resolve is the price. Closed with the Casa Comunal and on an expedition.
+- The hero card and sheet carry a chip: "Puede escoger camino", then "Camino: …". Rules in doc 01 §6.4.
 
 ### Upgrades built (P3-16, 2026-11-20)
 
@@ -371,6 +384,18 @@ Each region boss opens one more town event, with `requires: {"cleared": "<region
 | Ruinas | *El yunque frío* | weapons and armor −30% at the Taller |
 
 The validator wants one such event for every region.
+
+### 12.3 Town residents (P9-41)
+
+The person who runs each building, with a portrait, a voice and a small story told over the campaign. Data `data/residents.json`; rules `scripts/domain/residents.gd` (pure, on the dictionary `GameState.residents`); state and effects `GameState.resident_*` (`scripts/state/hacienda_state.gd`); card `scripts/hacienda/resident_card.gd`; checks `tools/validate_residents.py`.
+
+- **Where:** a speech bubble with "!" over the building when its resident has something new (its name plate says so too), and a button with their portrait in the head of the building's window. It opens a card: portrait, words, one button per answer with what it does written on it. With nothing new, the same button gives a line about how the campaign goes.
+- **How often:** at most `residents.new_per_week` (2) of them have something new each week, drawn the first time the hub asks. Whoever wasn't heard goes on waiting; then come the ones silent for longest. The same one waits `residents.wait_weeks` (2) weeks, or the step's own `wait`. So an older save meets them two a week too.
+- **Steps** go in order and wait for the campaign week, region clears, story flags, or something heard or answered before (their own or another resident's). `optional` steps wait for things that may never happen (a death) and hold nobody up; a step that hangs on an answer that wasn't given is skipped. Single lines inside a step have their own `when`, so a story mentions deaths, clears and earlier answers.
+- **Answers:** closing the card without answering loses nothing. One answer is always free. Effects are favours, not income: up to 400 ₡ either way, 1 Reliquia, a consumable of up to 450 ₡, 5 stress for every hero, or a discount of up to 20% at one building for that week only (it doesn't add up with an event's or a season's discount: the better one counts).
+- **A closed building** (town event) has nobody to talk to that week.
+- **Portraits:** `portrait_<id>` in the art manifest, `assets/portraits/<id>.png`. Until one exists the card shows the building (`art_fallback`).
+- **Writing:** `voice` in the data says how each one speaks (usted or vos, length, tics) and `summary` tells the story in a line. The heir's sex is never given away. Nobody contradicts the Diario (doc 05 §5): what a resident knows about the abuelo is what they saw.
 
 ## 13) Archivo Familiar (P9)
 

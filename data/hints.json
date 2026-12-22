@@ -6,6 +6,7 @@
     "reliquias": "the hub opens with Reliquias in the purse",
     "clauses": "the hub opens in a campaign with signed clauses (Otra vuelta, data/clauses.json)",
     "descent": "the hub opens with El Pozo sin Fondo open (the campaign is won, data/descent.json)",
+    "resident": "the hub opens and a resident has something new to say (data/residents.json)",
     "season": "the hub opens while a season is on (data/modifiers.json)",
     "building_terminal": "the Terminal de Buses opens (open_building)",
     "building_pulperia": "the Pulpería opens (open_building)",
@@ -25,6 +26,9 @@
     "fight_start": "a fight starts (combat_controller.gd start)",
     "boss": "a boss fight starts",
     "hero_turn": "a hero's turn starts",
+    "arena": "a fight starts in one of the region's special places (combat_controller.gd start)",
+    "combo": "a hero leaves a status a companion's combo can use (combat_controller.gd _strike)",
+    "announce": "a boss or elite announces its big attack (combat_controller.gd _announce_next)",
     "stress": "a hero gains stress in a fight",
     "al_borde": "a hero falls Al Borde (combat, or a trap / curio on the map)",
     "quebranto": "a hero's resolve test ends in a Quebranto",
@@ -108,6 +112,27 @@
       "title": "Su turno",
       "text": "Escoja una habilidad y después el blanco. «Guardia» gasta el turno: hasta el próximo, el héroe recibe solo el {combat.guard_mult%} del daño físico (la magia pasa igual). «Moverse» lo cambia de lugar con un vecino. Usar un objeto también gasta el turno.",
       "glossary": "guardia"
+    },
+    {
+      "id": "lugar_con_mana",
+      "trigger": "arena",
+      "title": "Un lugar con maña",
+      "text": "Esta pelea pasa en un lugar con su propia regla, y vale igual para ellos que para ustedes. Pase el mouse por el letrero de arriba para ver qué hace y cómo sacarle provecho.",
+      "glossary": "lugares"
+    },
+    {
+      "id": "combo_listo",
+      "trigger": "combo",
+      "title": "Combo de cuadrilla",
+      "text": "Ese estado le abre la puerta a un compañero. En su turno, la habilidad con marco dorado y dos aros enlazados remata el combo: pega más fuerte y a veces cura, calma o ataranta.",
+      "glossary": "combos"
+    },
+    {
+      "id": "ataque_anunciado",
+      "trigger": "announce",
+      "title": "¡Viene un golpe grande!",
+      "text": "La señal de peligro sobre el enemigo avisa que prepara su ataque más fuerte para su próximo turno. Póngase en Guardia (aquí también frena la magia), atarántelo, túmbelo o saque al blanco de donde alcanza.",
+      "glossary": "ataque_anunciado"
     },
     {
       "id": "estres",
@@ -227,6 +252,13 @@
       "title": "La Feria Nocturna",
       "text": "Unos pocos accesorios por semana, uno de cada uno. A veces aparece un amuleto maldito: bono fuerte, defecto de verdad. Lo que no compre esta semana tal vez no vuelva.",
       "glossary": "malditos"
+    },
+    {
+      "id": "vecinos",
+      "trigger": "resident",
+      "title": "Alguien quiere conversar",
+      "text": "El globito con «!» sobre un edificio dice que quien lo atiende tiene algo que contarle. Entre y toque su retrato, junto al nombre del edificio. No hay prisa: si no va hoy, ahí lo esperan.",
+      "glossary": "vecinos"
     },
     {
       "id": "cementerio",

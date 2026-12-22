@@ -60,6 +60,7 @@ const ContrastScript := preload("res://scripts/ui/contrast.gd")
 
 const StatusEffectsScript := preload("res://scripts/domain/status_effects.gd")
 const CampingSystemScript := preload("res://scripts/domain/camping_system.gd")
+const IntentBadgeScript := preload("res://scripts/ui/intent_badge.gd")
 ## Status icons come from data/statuses.json (name, description, colour, letter); art in
 ## res://assets/status/<id>.png, or a coloured letter badge until it exists.
 ## Some effects share art: id -> icon file id.
@@ -312,6 +313,10 @@ func _refresh_status_icons() -> void:
 		c.queue_free()
 	if is_dead():
 		return
+	# P9-21: the danger sign of an announced attack goes first.
+	var badge: Control = IntentBadgeScript.for_enemy(data)
+	if badge != null:
+		_status_row.add_child(badge)
 	for e in StatusEffectsScript.entries(data):
 		_status_row.add_child(_make_status_icon(str(e["id"]), int(e["turns"]), int(e["value"]), int(e["stacks"])))
 	# Buffs and curses that last N fights (camp skills, curios, town events) show too, the whole

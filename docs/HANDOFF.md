@@ -17,6 +17,65 @@ Newest entry first. Every agent session ends by adding an entry here (rules: [..
 
 ---
 
+## 2026-12-22 (113) — P9-41a, P9-41b — ten town residents
+- **Agent / branch:** Claude Code (orchestrator + task agent) / `betomm/kind-shannon-q7eqk0`
+- **Status after session:** P9-41a review; P9-41b review.
+- **P9-41a:**
+  - Changed: small hooks in `hacienda_state.gd` (prices, `resident_*`), `state_core.gd` (`item_price`), `campaign_save.gd`, `hacienda_hub.gd`; "Volver al pueblo" now sits in a small column with the resident's button under it; the building's title may wrap.
+  - Verified: see P9-41b (one suite for both).
+  - Not verified: a real portrait in the card; a human playing it.
+  - Decided for the owner: two a week; closing the card without answering loses nothing; a building closed by an event has nobody to talk to.
+- **P9-41b:**
+  - Changed: `data/residents.json`, `tools/art_manifest.json` (10 portraits, 71–77 CLIP tokens), the validator now wants a resident for every building.
+  - Verified: full suite on the clean merged head `fce9ee7`: 66 of 66 (22+22+22). `validate_data.py` 0 errors. `test_residents` plays four 120-week campaigns (first / last answers, with and without deaths): never more than 2 a week, every story ends (week 28 with a region cleared every 5 weeks), and all of it together leaves −900 to −950 ₡, 2 to 6 Reliquias and 64 to 105 stress less per hero. Cards looked at on screenshots at text size 1.3 (all seven new residents' steps, first-visit variants) and a sample at 1.0; everything fits.
+  - Not verified: Nury's new fifth step on a screenshot (the tool visits her before Quincho, so it shows her idle line; the test does play it); the cards after an answer beyond a sample; the texts in English (locale/ not committed); real portraits (until then the card shows the building).
+  - Known: with the new "Caminos del oficio" box the Casa Comunal's window is taller than its place even without the resident's button (619 of 570 px at text size 1.0, 700 at 1.3). It fits on a 720 px screen but covers part of the bars.
+  - For New game+ (P9-12): `GameState.residents` is per campaign; a new round should reset it (`ResidentsScript.fresh()`) unless the stories are meant to carry over.
+  - Decided for the owner: names and voices of the ten; the abuelo's grave (standing up) and the fire of the cañal in 1962.
+- **Next step:** P9-81 (gamepad) and P9-42 (town art): the Casa Comunal window is taller than its place since the paths box (619 of 570 px); fixed in P9-81.
+
+## 2026-12-22 (112) — P9-20, P9-21, P9-22 — combos, announced attacks, special places
+- **Agent / branch:** Claude Code (orchestrator + task agent) / `betomm/kind-shannon-q7eqk0`
+- **Status after session:** P9-20 done; P9-21 review; P9-22 review.
+- **P9-20:**
+  - Changed: also tools/sim_policy.gd (the bot uses ready combos and opens for companions). tests/test_bonds.gd got a missing stub function and a fixed chance: it only passed with a lucky roll.
+  - Verified: `validate_data.py` 0 errors. Full suite on the final merge with betomm/kind-shannon-q7eqk0 (0a22700): 65/65 pass. Sims (300 chains per boss row, 200 per class cell) in docs/playtests/2026-12-21-p9-combat.md. Screenshot looked at.
+  - Not verified: a human playing it. The new texts are not in English yet.
+  - Decided for the owner: only another hero can finish a combo; thrown items don't open one. *Pieza Marcada* is +8% crit, down from +12%, to keep the Pistero inside ±8.
+- **P9-21:**
+  - Changed: also tools/sim_policy.gd (the bot guards or stuns against an announced attack) and the enemy panel.
+  - Verified: `validate_data.py` 0 errors. Full suite on the final merge with betomm/kind-shannon-q7eqk0 (0a22700): 65/65 pass. Sims (300 chains per boss row, 200 per class cell) in docs/playtests/2026-12-21-p9-combat.md. Screenshots looked at (tools/screens/fight_systems_screenshot.gd).
+  - Not verified: whole campaigns (soak), a human playing it, and any boss sim after the last two merges (new enemies, trinkets, class paths). El Mico Malo (P9-51) got its announced attack, *Jalón de cola*, in the merge: tested by the suite, not simmed. The new texts are not in English yet (locale/ not committed).
+  - Decided for the owner: +10%, not +25% (+25% dropped Ruinas Campeón from 58% to 27%). The usual initiative stays: moving the enemy to the end of the round made bosses harder. An announced attack is never redirected to the rescued neighbour.
+- **P9-22:**
+  - Changed: eight older combat tests set `arenas.chance` to 0 so a drawn place can't upset their numbers.
+  - Verified: `validate_data.py` 0 errors. Full suite on the final merge with betomm/kind-shannon-q7eqk0 (0a22700): 65/65 pass. Sims (300 chains per boss row, 200 per class cell) in docs/playtests/2026-12-21-p9-combat.md. Screenshot looked at.
+  - Not verified: a human playing it. The bot doesn't push enemies onto the bad spot on purpose. The new texts are not in English yet.
+  - Decided for the owner: a place never drops a hero below 1 PV but can kill an enemy; a hero on Guard is spared from its round damage; the Portón has none.
+- **Next step:** P9-10e (mission balance and the bot), then P9-98; watch Cañaverales Campeón (54%, band 55-70) there.
+
+## 2026-12-22 (111) — P9-32, P9-31a, P9-31b — renaming; two paths per class
+- **Agent / branch:** Claude Code (orchestrator + task agent) / `betomm/kind-shannon-q7eqk0`
+- **Status after session:** P9-32 done; P9-31a done; P9-31b review.
+- **P9-32:**
+  - Changed: the files above, `hacienda_hub.gd` (`_show_hero_sheet`, roster row), `hacienda_state.gd`, `data/balance.json`, doc 02 "Renaming heroes", `tests/test_rename.gd`, `tools/screens/heroes_p9_screenshot.gd`.
+  - Verified: suite 62/62 on the merged branch; `test_rename` covers roster, party, bookings, reports, a fight, the save, and clipping at text size "Muy grande". Screenshots looked at (text 1.0 and 1.3).
+  - Not verified: typing with a real keyboard or an on-screen one.
+  - Decided for the owner: 16 characters at most; two heroes (or a Terminal candidate) can't share a name; renaming is free, in town only.
+- **P9-31a:**
+  - Changed: the files above, `state_core.gd`, `hacienda_state.gd`, `campaign_save.gd`, `game_state.gd`, `hero_card.gd`, `hacienda_hub.gd`, `validate_data.py`, `sim_combat.gd`, `sim_policy.gd`, `playtest_campaign.gd`, docs 01 §6.4, 02 §4, 10, 13, `tests/test_specializations.gd`.
+  - Verified: suite 62/62 on the merged branch, validator 0 errors. Screenshots of the page, confirmation and sheet looked at (text 1.0 and 1.3, 1280x720). A bot run of 2 campaigns x 6 weeks took 8 paths without errors.
+  - Not verified: English on screen; the new texts are not translated yet (`extract_strings.py` to be run at the merge; locale/ is not in this branch).
+  - Decided for the owner: paths open at Resolución 4 (`specializations.min_level`), are free and permanent. `spec` is a v25 save key, "" by default, so beta saves load with no path chosen.
+- **P9-31b:**
+  - Changed: `data/specializations.json`, doc 03, the playtest report.
+  - Verified: P7-07's parity frame at Campeón, Bosque and Pueblo, 200 chains each, seeds 1 and 2. Pooled (800 chains per path), all 32 are within ±8 of the median 76.9; the farthest is 7.6. The numbers were tuned on seed 1. On seed 2 alone three fall just outside: Monte cerrado +9.8, La palabra de los mayores +8.5, Cobros del más allá −9.5. Suite 62/62.
+  - Not verified: the 32 were not re-measured one by one after the merges with P9-10, P9-40/60/82/83, P9-50/51/61 and P9-80; no campaign soak; class combos (`data/combos.json`) were not in the tree.
+  - **Decision needed:** Campeón with no paths 71.5 (Bosque) / 65.0 (Pueblo); with the four heroes on the bot's paths 96.5 / 95.5; four damage paths 78.5 and four support paths 95.0 (Bosque). Support paths stack. Recommended: raise Campeón (`progression.json`) with a campaign soak once combos are in, because cutting the support paths breaks the parity.
+  - The bot picks attacks by damage only, so control paths are probably better in a player's hands than the sim says.
+  - Seen, not touched: `loadout_value` in `tools/sim_policy.gd` looks for status ids "atarantado" / "envenenado", but the real ids are "aturdido" / "veneno".
+- **Next step:** P9-98 (balance pass over all of P9): Campeón is far too easy for a party where all four heroes have a path (96%, band 55-70%). Next task to start: P9-30a (class quests), which only needs P9-10b.
+
 ## 2026-12-22 (110) — P9-83, P9-40, P9-60, P9-82 — Archivo Familiar: Bitácora, Bestiario, Logros; Cementerio
 - **Agent / branch:** Claude Code (orchestrator + task agent) / `betomm/kind-shannon-q7eqk0`
 - **Status after session:** P9-83 done; P9-40 review; P9-60 done; P9-82 done.

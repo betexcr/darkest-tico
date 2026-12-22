@@ -1,5 +1,5 @@
 {
-  "_doc": "tiers (optional, P6-06, doc 05 §3): {veterano, campeon} blocks a boss adds at that difficulty (Campeón also takes the Veterano block): text, add_skills, replace_skills ({id: skill}), phases, summon / cycle (keys override), status_resist (added), prot (added); rules scripts/domain/boss_tiers.gd. family (P6-03, doc 05 §2): espantos | culto | bestias | penados | infernales; hero skills may do more damage to a family (vs_family). size (optional, P6-03): 2 = a large enemy that takes two positions. phases (optional): [{at_hp_pct, text, self_applies, prot, clones, light, shuffle_party, stress_party, spawn}] (light: Luz change; shuffle_party: the heroes are shuffled; stress_party: stress on every hero; spawn: [enemy ids] that join now, P6-42) that trigger once when its PV falls to at_hp_pct. clones (optional, on a phase or a skill): {count, hp_pct, stress_on_hit} mirror images with few PV that pay nothing and vanish when the real ones are gone. Enemy skills: exactly one basic attack (basic: true) plus 1-3 specials; every enemy has at least one magical or ailment special; Tico names fitting the monster (AGENTS.md content rules). type: physical (Guard halves it) | magical (ignores Guard). target: single | party. applies: {status: sangrado|veneno|aturdido, chance, turns, value}. Extras: light, steal_colones, ignores_guard. weight: AI pick weight. elements: {element: damage multiplier} (>1 weak, <1 resists, 0 immune); element on a skill makes its damage that element (hero armour resists apply). ranks: preferred battlefield positions (1 = front, doc 05 §2.6); squads are sorted by them and an enemy with nothing in reach steps toward them. Skill target_ranks (single-target skills): hero positions it can reach; optional use_ranks limits where it can be used from (default: anywhere). Optional crit (default 5, CombatResolver.ENEMY_BASE_CRIT: x1.5 damage and +10 stress on the hero hit) and prot (protection %, default 0). Single-target skills may move the hero hit: move_target N (negative = toward the front, positive = toward the back) or shuffle_target true (random position); resisted with status_resist.movimiento. P2-04 gimmicks: riposte_when_marked (Respondón while Fichado), grudge {dmg_pct, max} (stacks against the hero who heals; prefers that hero), pack N (comes in groups of N), on_hit_light (Luz change per hit), reinforce {after_round, ids, count} (calls help at the start of the round after `after_round` if alive and there's room; once). Skill target 'allies' + ally_ranks: applies its `applies` to living allies in those positions (no damage). Stolen colones come back if the thief dies. P2-05 bosses: summon {id, every, max_alive, max_total, text} (from round every+1, every `every` rounds, rings for one more while fewer than max_alive are standing; at most max_total per fight, so the fight can end), cycle {skill, every} (that skill on every Nth round), flee_after N (alive when round N+1 starts: escapes; no bounty). Skill vs_guard_pct: extra damage against a guarding hero, who it prefers. P5-10 drops: exactly 3 {item, chance}; when the enemy dies (not when it flees) at most one of them drops (one roll), chances × balance drops.chance_mult[difficulty] × the Luz/event loot multiplier, capped at drops.max_total_chance. Stronger enemies: bigger chances and better items (bosses ~70%, vermin ~15%). P6-42 final arc: council {id, heal_pct, text, self_applies}: when an enemy with the same council id dies, each living member heals heal_pct % of its PV and applies self_applies (Los Tres Notarios). ends_fight true: when it dies the rest of its side gives up and the fight is won (El Corazón del Portón).",
+  "_doc": "tiers (optional, P6-06, doc 05 §3): {veterano, campeon} blocks a boss adds at that difficulty (Campeón also takes the Veterano block): text, add_skills, replace_skills ({id: skill}), phases, summon / cycle (keys override), status_resist (added), prot (added); rules scripts/domain/boss_tiers.gd. family (P6-03, doc 05 §2): espantos | culto | bestias | penados | infernales; hero skills may do more damage to a family (vs_family). size (optional, P6-03): 2 = a large enemy that takes two positions. phases (optional): [{at_hp_pct, text, self_applies, prot, clones, light, shuffle_party, stress_party, spawn}] (light: Luz change; shuffle_party: the heroes are shuffled; stress_party: stress on every hero; spawn: [enemy ids] that join now, P6-42) that trigger once when its PV falls to at_hp_pct. clones (optional, on a phase or a skill): {count, hp_pct, stress_on_hit} mirror images with few PV that pay nothing and vanish when the real ones are gone. Enemy skills: exactly one basic attack (basic: true) plus 1-3 specials; every enemy has at least one magical or ailment special; Tico names fitting the monster (AGENTS.md content rules). type: physical (Guard halves it) | magical (ignores Guard). target: single | party. applies: {status: sangrado|veneno|aturdido, chance, turns, value}. Extras: light, steal_colones, ignores_guard. weight: AI pick weight. elements: {element: damage multiplier} (>1 weak, <1 resists, 0 immune); element on a skill makes its damage that element (hero armour resists apply). ranks: preferred battlefield positions (1 = front, doc 05 §2.6); squads are sorted by them and an enemy with nothing in reach steps toward them. Skill target_ranks (single-target skills): hero positions it can reach; optional use_ranks limits where it can be used from (default: anywhere). Optional crit (default 5, CombatResolver.ENEMY_BASE_CRIT: x1.5 damage and +10 stress on the hero hit) and prot (protection %, default 0). Single-target skills may move the hero hit: move_target N (negative = toward the front, positive = toward the back) or shuffle_target true (random position); resisted with status_resist.movimiento. P2-04 gimmicks: riposte_when_marked (Respondón while Fichado), grudge {dmg_pct, max} (stacks against the hero who heals; prefers that hero), pack N (comes in groups of N), on_hit_light (Luz change per hit), reinforce {after_round, ids, count} (calls help at the start of the round after `after_round` if alive and there's room; once). Skill target 'allies' + ally_ranks: applies its `applies` to living allies in those positions (no damage). Stolen colones come back if the thief dies. P2-05 bosses: summon {id, every, max_alive, max_total, text} (from round every+1, every `every` rounds, rings for one more while fewer than max_alive are standing; at most max_total per fight, so the fight can end), cycle {skill, every} (that skill on every Nth round), flee_after N (alive when round N+1 starts: escapes; no bounty). Skill vs_guard_pct: extra damage against a guarding hero, who it prefers. P5-10 drops: exactly 3 {item, chance}; when the enemy dies (not when it flees) at most one of them drops (one roll), chances × balance drops.chance_mult[difficulty] × the Luz/event loot multiplier, capped at drops.max_total_chance. Stronger enemies: bigger chances and better items (bosses ~70%, vermin ~15%). P6-42 final arc: council {id, heal_pct, text, self_applies}: when an enemy with the same council id dies, each living member heals heal_pct % of its PV and applies self_applies (Los Tres Notarios). P9-21 telegraph {skill, text, power_pct?} (doc 05 §2.9): a boss, or the elite of an elite room, announces that special at the end of its turn and uses it at the end of the next round, with power_pct % more damage (default balance telegraph.power_pct); in ordinary fights it is used unannounced. ends_fight true: when it dies the rest of its side gives up and the fight is won (El Corazón del Portón).",
   "families": {
     "espantos": "Espanto folclórico",
     "culto": "Culto del Portón",
@@ -109,6 +109,7 @@
       "id": "sombra_cuadrilla",
       "name": "Sombra de cuadrilla",
       "family": "penados",
+      "telegraph": {"skill": "jornal_maldito", "text": "Levanta el azadón y se escupe las manos, como hace sesenta años."},
       "ranks": [
         1,
         2
@@ -223,6 +224,7 @@
       "id": "mayordomo_hundido",
       "name": "El Mayordomo Hundido",
       "family": "penados",
+      "telegraph": {"skill": "pulso_de_oscuridad", "text": "Levanta la campanita y el agua del sótano se queda quieta."},
       "tiers": {
           "veterano": {
             "text": "El agua del sótano le llega a la cintura: a media pelea se endurece.",
@@ -515,6 +517,7 @@
       "id": "cadejo_negro",
       "name": "Cadejo negro",
       "family": "bestias",
+      "telegraph": {"skill": "aullido_de_medianoche", "text": "Se sienta, levanta el hocico y se le para el pelo del lomo."},
       "ranks": [
         1,
         2
@@ -615,6 +618,7 @@
       "id": "segua_boss",
       "name": "La Segua de Niebla",
       "family": "espantos",
+      "telegraph": {"skill": "relincho", "text": "Echa la cabeza para atrás y agarra aire: le tiembla toda la crin."},
       "phases": [
           {
             "at_hp_pct": 60,
@@ -650,6 +654,7 @@
           },
           "campeon": {
             "text": "La Segua ya no anda sola: su relincho llama a toda la montaña.",
+            "telegraph": {"skill": "galope_de_niebla", "text": "Rasca la niebla con el casco y le tiembla toda la crin: va a galopar por encima de todos."},
             "summon": {"id": "nuboso_spectre", "every": 3, "max_alive": 1, "max_total": 2, "text": "relincha y la niebla escupe otro espectro"},
             "replace_skills": {
               "relincho": {
@@ -863,6 +868,7 @@
       "id": "mandador_en_pena",
       "name": "Mandador en pena",
       "family": "penados",
+      "telegraph": {"skill": "rebajo_del_jornal", "text": "Abre la libreta, se moja el dedo y busca un nombre."},
       "ranks": [
         2,
         3
@@ -1784,6 +1790,7 @@
       "id": "danta_embrujada",
       "name": "Danta embrujada",
       "family": "bestias",
+      "telegraph": {"skill": "embestida_de_monte", "text": "Rasca el suelo con la pata y baja la trompa."},
       "size": 2,
       "ranks": [
         1,
@@ -2059,6 +2066,7 @@
       "id": "llorona_del_rio",
       "name": "La Llorona del río",
       "family": "espantos",
+      "telegraph": {"skill": "ay_mis_hijos", "text": "Se tapa la cara y empieza a agarrar aire."},
       "ranks": [
         3,
         4
@@ -2171,6 +2179,7 @@
       "id": "viejo_del_monte",
       "name": "Viejo del Monte",
       "family": "espantos",
+      "telegraph": {"skill": "bejucos_que_amarran", "text": "Silba bajito y los bejucos del suelo se empiezan a mover."},
       "ranks": [
         2,
         3
@@ -3061,6 +3070,7 @@
       "id": "buey_de_ceniza",
       "name": "Buey de ceniza",
       "family": "bestias",
+      "telegraph": {"skill": "arrastre_de_carreta", "text": "Agacha los cuernos y la carreta cruje detrás."},
       "size": 2,
       "ranks": [
         1,
@@ -3172,6 +3182,7 @@
       "id": "rezadora_del_porton",
       "name": "Rezadora del Portón",
       "family": "culto",
+      "telegraph": {"skill": "novena_al_porton", "text": "Se hinca y le da vuelta al rosario: va por el último misterio."},
       "ranks": [
         3,
         4
@@ -3279,6 +3290,7 @@
       "id": "tulevieja",
       "name": "La Tulevieja",
       "family": "espantos",
+      "telegraph": {"skill": "cascabeleo", "text": "Se acomoda el sombrero y las patas le empiezan a sonar."},
       "ranks": [
         3,
         4
@@ -3390,6 +3402,7 @@
       "id": "capataz_de_ceniza",
       "name": "El Capataz de Ceniza",
       "family": "penados",
+      "telegraph": {"skill": "quema_del_canal", "text": "Se agacha y le arrima el tizón al surco."},
       "ranks": [
         1,
         2
@@ -4224,6 +4237,7 @@
       "id": "carreta_sin_bueyes",
       "name": "La Carreta sin Bueyes",
       "family": "espantos",
+      "telegraph": {"skill": "carga_sin_boyero", "text": "Las ruedas giran para atrás, agarrando impulso."},
       "size": 2,
       "ranks": [
         1,
@@ -4326,6 +4340,7 @@
       "id": "padre_sin_cabeza",
       "name": "El Padre sin Cabeza",
       "family": "espantos",
+      "telegraph": {"skill": "responso_al_reves", "text": "Abre el misal por detrás y levanta una mano."},
       "ranks": [
         2,
         3
@@ -4431,6 +4446,7 @@
       "id": "santo_poseido",
       "name": "Santo de madera poseído",
       "family": "culto",
+      "telegraph": {"skill": "lagrimas_de_cera", "text": "Los ojos de madera se le llenan de cera caliente."},
       "ranks": [
         1,
         2
@@ -4514,6 +4530,7 @@
       "id": "campanera_sin_rostro",
       "name": "La Campanera Sin Rostro",
       "family": "espantos",
+      "telegraph": {"skill": "repique_de_difuntos", "text": "Jala el mecate con las dos manos y la campana empieza a subir."},
       "ranks": [
         1,
         2
@@ -5770,7 +5787,7 @@
       "id": "mico_malo",
       "name": "El Mico Malo",
       "family": "infernales",
-      "ranks": [
+      "telegraph": {"skill": "jalon_de_cola", "text": "Se guinda de la viga y va desenrollando la cola, viendo a quién se trae."}, "ranks": [
         1,
         2
       ],
@@ -5977,6 +5994,7 @@
       "id": "toro_de_magma",
       "name": "Toro de magma",
       "family": "bestias",
+      "telegraph": {"skill": "embestida_de_lava", "text": "Escarba la piedra y le corre lava por el lomo."},
       "size": 2,
       "ranks": [
         1,
@@ -6085,6 +6103,7 @@
       "id": "boticario_del_azufre",
       "name": "Boticario del azufre",
       "family": "culto",
+      "telegraph": {"skill": "vapores_de_azufre", "text": "Destapa el frasco grande, el que huele a huevo podrido."},
       "ranks": [
         3,
         4
@@ -6199,6 +6218,7 @@
       "id": "coloso_de_basalto",
       "name": "Coloso de basalto",
       "family": "infernales",
+      "telegraph": {"skill": "temblor_de_tierra", "text": "Levanta los dos puños por encima de la cabeza."},
       "ranks": [
         1,
         2
@@ -6297,6 +6317,7 @@
       "id": "herrero_del_crater",
       "name": "El Herrero del Cráter",
       "family": "infernales",
+      "telegraph": {"skill": "detonacion_de_la_fragua", "text": "Le mete fuelle a la fragua hasta que se pone blanca."},
       "ranks": [
         1,
         2
@@ -6465,6 +6486,7 @@
       "id": "monje_del_filo",
       "name": "Monje del Filo",
       "family": "culto",
+      "telegraph": {"skill": "rosario_de_navajas", "text": "Pasa las cuentas del rosario una por una; cada cuenta corta."},
       "ranks": [
         1,
         2
@@ -6579,6 +6601,7 @@
       "id": "recolector_de_diezmos",
       "name": "Recolector de Diezmos",
       "family": "penados",
+      "telegraph": {"skill": "embargo_de_salud", "text": "Moja el lápiz con la lengua y apunta un nombre en la libreta."},
       "ranks": [
         1,
         2
@@ -6691,6 +6714,7 @@
       "id": "notario_de_la_tinta",
       "name": "El Notario de la Tinta",
       "family": "infernales",
+      "telegraph": {"skill": "tinta_que_no_seca", "text": "Moja la pluma hasta el fondo y se queda mirando a uno solo."},
       "ranks": [
         1,
         2
@@ -6836,6 +6860,7 @@
       "id": "notario_del_sello",
       "name": "El Notario del Sello",
       "family": "infernales",
+      "telegraph": {"skill": "timbre_fiscal", "text": "Le echa el aliento al sello, despacio, para que marque bien."},
       "ranks": [
         2,
         3
@@ -6966,6 +6991,7 @@
       "id": "notario_de_la_firma",
       "name": "El Notario de la Firma",
       "family": "infernales",
+      "telegraph": {"skill": "autenticacion_de_firma", "text": "Alisa el papel y empieza a escribir el nombre de todos."},
       "ranks": [
         3,
         4
@@ -7185,6 +7211,7 @@
       "id": "corazon_del_porton",
       "name": "El Corazón del Portón",
       "family": "infernales",
+      "telegraph": {"skill": "bombeo_de_ceniza", "text": "Se hincha hasta el doble y aguanta el latido."},
       "ranks": [
         3,
         4
@@ -7331,6 +7358,7 @@
       "id": "pacto_del_abuelo",
       "name": "El Pacto del Abuelo",
       "family": "infernales",
+      "telegraph": {"skill": "cobro_de_la_deuda", "text": "Desenrolla el contrato hasta el último renglón y saca la cuenta."},
       "ranks": [
         1,
         2

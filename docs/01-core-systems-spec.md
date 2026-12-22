@@ -77,6 +77,7 @@ Implemented (P1-03a). Rules: `scripts/domain/formation.gd`; combat: `combat_cont
   1. Higher base speed
   2. Higher resolve level
   3. Random
+- **Announced attacks** (P9-21, doc 05 §2.9): a hero that a boss or elite is aiming its announced attack at always plays before it lands.
 
 ### 2.3 Hit, Crit, and Damage
 
@@ -95,6 +96,8 @@ Implemented (P1-05) in `scripts/domain/combat_resolver.gd`:
 - **Crits** (owner 2026-11-11, Darkest Dungeon style):
   - A hero's crit relieves 3 stress for every living hero.
   - Enemies crit too: 5% base, or `crit` in `enemies.json` (bosses 8). An enemy crit deals ×1.5 damage and +10 stress to the hero hit (after stress resist and stress mods).
+
+- **Guard** halves physical damage until the hero's next turn; magic goes through it, except an announced attack (P9-21), whose damage and stress it halves either way.
 
 ### 2.4 Death's Door Equivalent
 
@@ -119,6 +122,16 @@ Implemented (P1-05, `CombatResolver.death_save_chance`):
 - Control: stun, pull, push, root. (Stun: Atarantado. Pull, push and shuffle: `move_target` / `shuffle_target`. Root: Amarrado. See §2.1.)
 - Utility: mark, guard, riposte, stealth, taunt.
 - Mental: fear, paranoia, panic spikes.
+
+### 2.6 Class Combos (P9-20)
+
+Two heroes working together: one leaves a status on an enemy (the **opening**), another uses a skill that makes the most of it (the **finisher**).
+
+- The finisher must be a different hero from the one who left the status. Any hero's skill or weapon effect can open, not items or curios.
+- One opening pays one combo. The status stays on the enemy, but it has to be left again to open another. A missed finisher doesn't spend it; a resisted status opens nothing.
+- Effects: more damage, more crit chance, a small heal for the worst-hurt hero, a little stress off the party, or one more status.
+- The action bar marks a skill with a combo ready (gold frame, two linked rings, first line of the tooltip); every finisher's tooltip explains its combo at all times; the log and a floating text name it when it lands. The Glosario lists them all.
+- Rules `scripts/domain/combos.gd`, data `data/combos.json` (table in doc 03), tests `tests/test_combos.gd`.
 
 ## 3) Stress and Affliction Model
 
@@ -413,6 +426,14 @@ Implemented (P3-04). Data: `data/progression.json` `skill_ranks` (and an optiona
 - Save v8 stores `skill_ranks` per hero. Older saves load at rank 1.
 - **Rank cap (P3-16, owner 2026-11-20):** the Casa Comunal teaches up to rank 3 at first. Its upgrade *Maestría de Oficio* raises the cap to 4 and then 5 (`data/upgrades.json`, `GameState.skill_rank_cap()`); *Plan de Formación* takes up to 50% off rank prices. A hero already above the cap (a town-event veteran, a save from before v15) keeps their ranks but can't buy more until the cap catches up. Saves before v15 get the Maestría levels their best trained skill already needs.
 - **Skills to learn (P3-17, owner 2026-11-23):** every class has 7 skills: the 4 a recruit knows (`skill_ids`, basic attack first) and 3 more (`extra_skill_ids`) learned once per hero at the Casa Comunal for `hub.skill_learn_cost` (1,000 ₡) × the hero's resolve-tier price × *Plan de Formación* × the town event's Casa Comunal price (`GameState.skill_learn_cost`). A hero brings 4 of the skills they know (`hero.skill_ids`; all of them in `hero.skill_known`). Swapping is free in town (Casa Comunal "Llevar…"), never on an expedition, and slot 1 always holds the basic attack. A loadout must still hit enemy position 1 from one of the class's positions (every basic attack already does). Ranks belong to the skill: a skill left at home keeps its rank and can still be trained. Rules: `scripts/domain/skill_loadout.gd`. A hero attack's own `element` (e.g. *Agua Bendita del Tubo*, sagrado) replaces the weapon's. Save v19 stores `skill_known`; older saves know and bring the class's 4.
+
+### 6.4 Paths of the trade (P9-31, "Caminos del oficio")
+
+From Resolución 4 (`balance.json` `specializations.min_level`) a hero picks one of the two paths of their class at the Casa Comunal: free, asked once in a confirmation, and for good. A path changes one or two of the class's 7 skills and adds a small stat bonus; it never adds a skill. The list is in doc 03 ("Los caminos").
+
+- Data: `data/specializations.json`; rules: `scripts/domain/specializations.gd`; `hero.spec` holds the path id ("" = none yet).
+- A path's skill fields are written over `data/skills.json` before the rank bonus (`GameState.base_skill` → `SkillRanks.ranked`), so ranks bought before or after keep counting. The changes apply only while the hero brings that skill.
+- The bonus is summed in `GameState.recompute_stats` with equipment and quirks.
 
 ## 7) Balancing Guardrails (Initial)
 

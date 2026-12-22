@@ -21,6 +21,14 @@
     "retreat_chance": 0.75,
     "retreat_stress": 10
   },
+  "telegraph": {
+    "_doc": "Announced attacks (P9-21, doc 05 §2.9): a boss or elite shows its strongest special one turn ahead and uses it on its next turn with power_pct % more damage (an enemy may set its own). Guard cuts its damage and stress by combat.guard_mult even if it is magical; stun or death cancels it; a hero who leaves its reach makes it miss.",
+    "power_pct": 10
+  },
+  "arenas": {
+    "_doc": "Fights where the place matters (P9-22, data/arenas.json): share of ordinary fights that happen in one of the region's special places.",
+    "chance": 0.3
+  },
   "crits": {
     "_doc": "Doc 01 §2.3 stress shock (owner 2026-11-11, Darkest Dungeon style): a hero's crit relieves party_relief stress for every living hero; an enemy crit adds enemy_crit_stress to the hero hit.",
     "party_relief": 3,
@@ -100,6 +108,11 @@
     "_doc": "Cementerio (P9-40, doc 02 §14). Once a week, flowers on a grave take flowers_stress stress off every hero in the hacienda. Free.",
     "flowers_stress": 4
   },
+  "residents": {
+    "_doc": "Town residents (P9-41, doc 02 §12.3, data/residents.json). new_per_week: how many of them have something new to say in one week. wait_weeks: weeks between two conversations with the same one, unless the step sets its own wait.",
+    "new_per_week": 2,
+    "wait_weeks": 2
+  },
   "camp": {
     "_doc": "Guardabosques del Arenal (P3-13, doc 02 §9, owner 2026-11-19). A new hero knows known_at_hire of their class's 6 camp skills (at random); learn_price teaches one more. fix_price makes one known class skill come up at every fogata (letting it go is free). shared_swap_price swaps one of the hero's 2 shared camp skills for the third. Each fogata draws camp_skills.json class_skills_per_camp of the known class skills.",
     "known_at_hire": 3,
@@ -126,7 +139,12 @@
     "inventory_slots": 24,
     "recruit_pool": 3,
     "graveyard_cap": 12,
+    "hero_name_max": 16,
     "expedition_log": 100
+  },
+  "specializations": {
+    "_doc": "P9-31: the resolve level at which a hero picks one of the two paths of their class at the Casa Comunal (data/specializations.json).",
+    "min_level": 4
   },
   "hunger": {
     "_doc": "Travel hunger (P1-18, DD hunger checks). Every every_moves moves the party stops to eat: 1 gallo pinto per living hero. A hero who doesn't eat loses hp_pct of max PV (never below 1) and gains stress. A camp meal resets the count.",

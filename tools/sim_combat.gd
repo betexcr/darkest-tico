@@ -41,6 +41,9 @@ extends SceneTree
 ##   --no-retreat        the smart policy fights to the end (it retreats by default, P5-05)
 ##   --bring a,b,...     skill ids (P3-17): each hero learns and brings the listed skills of its
 ##                       own class, filling its loadout from the last slot (the basic stays)
+##   --spec a,b,...      path ids (P9-31, data/specializations.json): each hero whose class has one
+##                       of them takes it, at any --level
+##   --spec auto         every hero takes the path the campaign bot would (sim_policy best_path)
 ##   --bonds K           P9-11c: compadres | pleito between heroes 1-2 and 3-4 (default none);
 ##                       with a 2 at the end (compadres2, pleito2) in a ring, two for each hero, the most
 ##
@@ -70,7 +73,7 @@ var _light0: int = 0
 var _rng := RandomNumberGenerator.new()
 var _opts := {"runs": 10000, "node": "all", "policy": "smart", "seed": 1, "chain": 0,
 	"region": "res://data/regions/sotanos.json", "difficulty": "aprendiz", "light": -1, "set": [], "log": false, "log-long": 0, "party": [],
-	"level": 0, "ranks": 1, "gear": false, "no-retreat": false, "reform": false, "bring": [], "act": 1, "wear": [], "bonds": ""}
+	"level": 0, "ranks": 1, "gear": false, "no-retreat": false, "reform": false, "bring": [], "act": 1, "wear": [], "spec": [], "bonds": ""}
 var _log_on: bool = false
 ## --log-long: the current fight's log, printed once if the fight runs long.
 var _buffer: PackedStringArray = PackedStringArray()
@@ -175,6 +178,11 @@ func _run() -> void:
 						best = str(id)
 				if best != "" and _gs.add_item(best, 1) > 0:
 					_gs.equip(h, best, slot)
+		for p in _gs.SpecializationsScript.paths_for(str(h.get("hero_id", ""))):
+			if _opts["spec"].has(str(p["id"])):
+				h["spec"] = str(p["id"])
+		if _opts["spec"] == ["auto"]:
+			h["spec"] = SimPolicyScript.best_path(_gs, h, _gs.party)
 		for w in _opts["wear"]:
 			var kv: PackedStringArray = str(w).split("=", true, 1)
 			if kv.size() == 2 and (kv[0] == "all" or kv[0] == str(h.get("hero_id", ""))):
@@ -325,6 +333,9 @@ func _parse_args() -> void:
 				k += 1
 			"--bring":
 				_opts["bring"] = Array(val.split(",", false)).map(func(x): return str(x).strip_edges())
+				k += 1
+			"--spec":
+				_opts["spec"] = Array(val.split(",", false)).map(func(x): return str(x).strip_edges())
 				k += 1
 			"--gear":
 				_opts["gear"] = true

@@ -128,6 +128,7 @@ func _run() -> void:
 	loader = load("res://scripts/domain/expedition_loader.gd")
 	var Balance = load("res://scripts/domain/balance.gd")
 	gs.reset_party_from_catalog()
+	load("res://scripts/domain/balance.gd").override("arenas.chance", 0.0)  # P9-22 has its own test
 	gs.reset_inventory_to_starter()
 	gs.colones = 5000
 	var base: int = ui.orphans()
@@ -199,6 +200,7 @@ func _run() -> void:
 				break
 	_check(int(ex._mode) == Mode.EXPLORE and gs.current_node_id == before, "Retirada takes the party back to the room it came from")
 	Balance.reset()
+	Balance.override("arenas.chance", 0.0)
 
 	print("A fight won, to its battle card")
 	ex._on_room_clicked(fight)

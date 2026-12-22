@@ -8,6 +8,7 @@ extends SceneTree
 const DescentScript := preload("res://scripts/domain/descent.gd")
 const MissionsScript := preload("res://scripts/domain/missions.gd")
 const RegionProgressScript := preload("res://scripts/domain/region_progress.gd")
+const ArenaScript := preload("res://scripts/domain/arena.gd")
 const DEEP := 16
 
 var _fail: int = 0
@@ -133,12 +134,13 @@ func _floors() -> void:
 	var met: Dictionary = {}
 	var guards: Dictionary = {}
 	var strangers: int = 0
-	var ok: Dictionary = {"reach": true, "camp": true, "guardian": true, "harder": true, "json": true, "roam": true, "size": true}
+	var ok: Dictionary = {"reach": true, "camp": true, "guardian": true, "harder": true, "json": true, "told": true, "roam": true, "size": true}
 	var hp: float = 0.0
 	for n in range(1, DEEP + 1):
 		ok["harder"] = ok["harder"] and float(gs.mission_difficulty["enemy_hp"]) > hp and int(gs.mission_difficulty["level"]) == n
 		hp = float(gs.mission_difficulty["enemy_hp"])
 		regions[gs.current_region_id] = true
+		ok["told"] = ok["told"] and str(gs.mission_region_data["region_id"]) == gs.current_region_id and ArenaScript.for_region(gs.current_region_id).size() >= 2
 		var stairs: String = gs.descent_stairs()
 		var dist: Dictionary = MissionsScript.distances(gs.room_links(), gs.current_node_id)
 		ok["reach"] = ok["reach"] and dist.size() == gs.mission_nodes_index.size() and int(dist.get(stairs, 0)) >= int(DescentScript.data()["floor"]["min_far"])
@@ -161,6 +163,7 @@ func _floors() -> void:
 		_reach_stairs()
 		if DescentScript.has_guardian(n):
 			gs.build_combat_context_for_node(stairs)
+			ok["told"] = ok["told"] and gs.combat_context["enemies"].any(func(e): return e.has("telegraph"))
 			guards[gs.combat_context["enemy"]["name"]] = true
 			_check(bool(gs.combat_context["is_boss"]), "floor %d: %s holds the stairs" % [n, gs.combat_context["enemy"]["name"]])
 		gs.finish_floor()
@@ -175,6 +178,7 @@ func _floors() -> void:
 	_check(ok["json"], "the running descent is plain data")
 	_check(ok["roam"] and ok["size"], "no roaming mini-boss, and small maps")
 	_check(guards.size() == 3, "the guardians change: %s" % [guards.keys()])
+	_check(ok["told"], "each floor's fights may be in its region's own places; the guardians announce their big attack")
 	_check(regions.size() == 5 and strangers > DEEP, "it goes through the %d regions and mixes them (%d enemies, %d out of place)" % [regions.size(), met.size(), strangers])
 	_check(met.keys().any(func(e): return homes.get(str(e), []) == ["porton"]), "deep down, the Portón's come up too")
 	gs.end_mission_abandon()
