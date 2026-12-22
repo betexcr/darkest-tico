@@ -43,6 +43,8 @@ const BarkLayerScript := preload("res://scripts/ui/bark_layer.gd")
 const BondsScript := preload("res://scripts/domain/bonds.gd")
 const HeroCardScript := preload("res://scripts/ui/hero_card.gd")
 
+## Characters from which an event's text counts as long (P9-30).
+const LONG_EVENT_TEXT := 260
 const BG_EXPLORE := "res://assets/ui_bg/expedition_bg.png"
 const BG_COMBAT := "res://assets/ui_bg/combat_bg.png"
 const DIRS := {"ui_up": Vector2i.UP, "ui_down": Vector2i.DOWN, "ui_left": Vector2i.LEFT, "ui_right": Vector2i.RIGHT}
@@ -1237,6 +1239,11 @@ func _open_event(title: String, text: String) -> void:
 	_mode = Mode.EVENT
 	_event_title.text = title
 	_event_text.text = text
+	# P9-30: a long text gets a wider panel (toward the empty side of the stage) and smaller letters.
+	var long: bool = text.length() > LONG_EVENT_TEXT
+	CardScript.set_font_size(_event_text, 14 if long else 16)
+	_event_panel.offset_left = -400.0 if long else -260.0
+	_event_panel.offset_right = 250.0 if long else 260.0
 	for c in _event_actions.get_children():
 		c.queue_free()
 	_event_panel.visible = true

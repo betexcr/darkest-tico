@@ -388,6 +388,22 @@
       "see": ["archivo", "bestiario"]
     },
     {
+      "id": "historias",
+      "category": "hacienda",
+      "title": "Historias de los héroes",
+      "text": "Con Resolución {quests.min_level}, cada héroe tiene una historia de su oficio que contar. Se lee en su ficha o en los encargos, y se vive como un encargo propio: el héroe tiene que ir en la cuadrilla y al final hay que escoger.",
+      "bullets": [
+        "Cada final deja un recuerdo: un accesorio que solo su oficio puede llevar, uno por héroe a la vez. No se vende ni se encuentra.",
+        "Dos héroes del mismo oficio viven la historia cada uno por su lado, y pueden escoger distinto.",
+        "Si la dejan a medias, se vuelve a intentar {quests.retry_weeks} semanas después.",
+        "Si el héroe muere, la historia muere también."
+      ],
+      "see": [
+        "encargos",
+        "resolucion"
+      ]
+    },
+    {
       "id": "cementerio",
       "category": "hacienda",
       "title": "Lápidas y flores",

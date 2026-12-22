@@ -1236,9 +1236,10 @@ func _apply_event_now(ev: Dictionary) -> PackedStringArray:
 		out.append(tr("%s (%s) se une a la hacienda.") % [fr.get("name", "?"), fr.get("class_name", "")])
 	var steal: int = int(fx.get("steal_items", 0))
 	for _k in steal:
-		if inventory.is_empty():
+		var loose: Array = inventory.filter(func(s): return not get_item(str(s["id"])).has("class_only"))  # P9-30: nobody steals a story
+		if loose.is_empty():
 			break
-		var slot_d: Dictionary = inventory[randi() % inventory.size()]
+		var slot_d: Dictionary = loose[randi() % loose.size()]
 		var sid: String = str(slot_d["id"])
 		remove_item(sid, 1)
 		stolen_items.append(sid)

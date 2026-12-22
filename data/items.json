@@ -3229,7 +3229,7 @@
     {
       "id": "telefono_de_disco",
       "name": "Teléfono de disco",
-      "description": "Siempre hay alguien del otro lado que avisa: +2 precisión y +8% de resistencia al estrés; muestra los cuartos de al lado.",
+      "description": "Siempre hay alguien del otro lado que avisa: +2 precisión y +8% de resistencia al estrés; le cuenta los secretos de los enemigos.",
       "price": 0,
       "max_stack": 1,
       "uses_per_node": 1,
