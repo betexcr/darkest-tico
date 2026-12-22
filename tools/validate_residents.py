@@ -158,6 +158,8 @@ def check(errors: list) -> None:
         if not any((l.get("when") or {}).get("story") == ["campaign_won"] for l in idle) \
                 or not any((l.get("when") or {}).get("fallen_last_week") for l in idle):
             err(rid, "needs an idle line for campaign_won and one for fallen_last_week")
+    for b in sorted(set(town) - set(seen)):
+        errors.append(f"residents.json: building '{b}' has no resident")
     met = (ROOT / "scripts/domain/residents.gd").read_text(encoding="utf-8")
     for k in CONDITIONS:
         if f'"{k}"' not in met:

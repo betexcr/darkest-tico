@@ -95,7 +95,7 @@
       "id": "nury", "building": "cantina", "name": "Nury", "sex": "f", "label": "Cantinera de la Cantina del Centro",
       "art_fallback": "res://assets/town/cantina.png", "closed_by": ["cantina"],
       "voice": "Voseo and «mi amor». Loud, quick, never sits down; goes quiet for one sentence and covers it with a joke.",
-      "summary": "Every night she pours a drink for the stool at the end of the bar: her brother Chemo, who went to the zafra with the abuelo's new foreman and never came back. When the cañal is freed his hat comes home, and one night so does his singing.",
+      "summary": "Every night she pours a drink for the stool at the end of the bar: her brother Chemo, who went to the zafra with the abuelo's new foreman and never came back. When the cañal is freed his hat comes home, and one night so does his singing. Years of free ice finally get an answer.",
       "steps": [
         {
           "id": "banco", "title": "El banco del fondo", "requires": {"week": 2},
@@ -151,6 +151,18 @@
             {"id": "servir", "choice": "Servir otro, por si vuelve", "effects": {"item": "guaro_contrabando"},
               "after": "«No, mi amor. Ya llegó. Ahora la que se va a acostar temprano soy yo». Cerró a las nueve, por primera vez desde que hay cantina, y al otro día amaneció una botella en la puerta de la hacienda."}
           ]
+        },
+        {
+          "id": "hielo", "title": "Promoción de la fábrica", "wait": 3, "requires": {"heard": ["don_quincho.domingo"]},
+          "lines": [
+            {"text": "¿Vos sabías lo del hielo? Claro que sabías. Todo el mundo sabía. Veintidós años de «promoción», mi amor, y yo haciéndome la sorda, porque el día que le diera las gracias iba a dejar de traerlo."},
+            {"text": "El domingo fuimos al parque. Los dos, en una banca, viendo cómo se derretía. Le conté de Chemo. No dijo nada. Quincho, callado. ¿Vos te imaginás el susto?"},
+            {"text": "Después dijo: «Yo a él le habría fiado». Y ya. Ahí quedé."}
+          ],
+          "choices": [
+            {"id": "brindar", "choice": "Brindar por la fábrica", "effects": {"stress": -4},
+              "after": "Con hielo, por supuesto. En forma de corazón, por supuesto. Nury mandó a decir que el que haga un chiste paga la ronda, y la ronda la pagó ella."}
+          ]
         }
       ],
       "idle": [
@@ -163,6 +175,155 @@
         {"text": "¿Vos cantás? Todos dicen que no. A las once les tengo que quitar el micrófono."},
         {"text": "La regla de la casa: de política, de fútbol y de la ex se habla afuera."},
         {"text": "Si los tuyos toman de más yo te los mando caminando. Derecho no te prometo."}
+      ]
+    },
+    {
+      "id": "don_quincho", "building": "pulperia", "name": "Don Quincho", "sex": "m", "label": "Pulpero de la Pulpería La Hacienda",
+      "art_fallback": "res://assets/town/pulperia.png", "closed_by": ["pulperia_compra"],
+      "voice": "Usted. Long sentences that run into each other, prices and gossip mixed; «no es por contar» before every secret.",
+      "summary": "The abuelo owes his shop 3.25 colones since 1957, and that same winter he secretly paid everybody else's bills with money nobody can explain. Meanwhile a «friend» of Quincho's has been taking free ice to the cantina for twenty-two years.",
+      "steps": [
+        {
+          "id": "cuenta", "title": "La cuenta del abuelo", "requires": {"week": 3},
+          "lines": [
+            {"text": "¡Pero si es de la hacienda! Pase, pase, que tengo tortillas, natilla, jabón azul y un chisme que no es por contar, pero ya se lo cuento. Quincho, para servirle. Quincho mi papá, Quincho mi abuelo: ya somos como una marca."},
+            {"text": "Vea que su abuelo dejó una cuenta abierta. Tres colones con veinticinco, de 1957. Mi papá la fue pasando de cuaderno en cuaderno y yo también. Con intereses serían... deje, que se me acabó el lápiz."}
+          ],
+          "choices": [
+            {"id": "pagar", "choice": "Pagarla, con todo y propina", "effects": {"colones": -50, "sale": {"at": "pulperia", "pct": -10}},
+              "after": "Sopló el cuaderno, tachó la línea con regla y se le aguaron los ojos. «Más de sesenta años», dijo. «¿Y ahora yo con qué le abro conversación a la gente?». De la pura emoción, esa semana cobró menos."},
+            {"id": "fiado", "choice": "Pedirle que la siga apuntando", "effects": {"stress": -3},
+              "after": "«Así me gusta», dijo, aliviadísimo. «Una cuenta es como un parentesco: si se arregla del todo, la gente deja de venir»."}
+          ]
+        },
+        {
+          "id": "pagina", "title": "La página pegada", "wait": 3, "requires": {"clears": 1},
+          "lines": [
+            {"text": "Fíjese que despegando una página, por la humedad, que de la humedad no le he contado, me hallo esto: el invierno del 57. Medio pueblo debiendo arroz, frijoles, candelas. Y todas las cuentas tachadas con la misma letra."},
+            {"text": "La de su abuelo. Pagó las de todos y no le dijo a nadie. Las de todos menos la de él. Yo creo que esa la dejó para que mi papá tuviera de qué reclamarle y no le preguntara por las otras."},
+            {"text": "Porque ese año no había plata, ¿me entiende? Ni aquí ni en la hacienda. No es por contar. Pero no había."}
+          ],
+          "choices": [
+            {"id": "callar", "choice": "Pedirle que no lo cuente", "effects": {"item": "tapa_de_dulce"},
+              "after": "«Una tumba», dijo, con la mano en el pecho. A las cuatro lo sabía el pueblo entero. A las cinco alguien dejó una tapa de dulce en la puerta de la hacienda, sin nombre, como quien paga algo viejo."},
+            {"id": "contar", "choice": "Darle permiso de contarlo", "effects": {"sale": {"at": "pulperia", "pct": -10}},
+              "after": "Se quedó mudo. Nunca nadie le había dado permiso. Tardó dos días en empezar y le salió tan mal que una clienta tuvo que ayudarle con el final."}
+          ]
+        },
+        {
+          "id": "hielo", "title": "El hielo de un amigo", "wait": 3, "requires": {"clears": 2},
+          "lines": [
+            {"text": "Le voy a hacer una consulta de parte de un amigo. Este amigo mío le lleva el hielo a una cantina, no importa cuál. Hay una sola. Veintidós años llevándolo, de gratis. A la señora le dice que es promoción de la fábrica."},
+            {"text": "La fábrica cerró en el 2004. El hielo lo hace mi amigo en la refri de la casa, de noche, en moldecitos. No es por contar. ¿Usted qué le diría a ese amigo?"}
+          ],
+          "choices": [
+            {"id": "decirle", "choice": "Que vaya y se lo diga", "effects": {"stress": -3},
+              "after": "Se puso blanco, después rojo, y después le cobró dos veces la misma natilla a una señora. «Mi amigo lo va a pensar», dijo."},
+            {"id": "seguir", "choice": "Que siga llevando hielo", "effects": {"sale": {"at": "pulperia", "pct": -10}},
+              "after": "«Eso mismo pienso yo. Piensa él», dijo, y le rebajó lo que llevaba sin darse cuenta. «El hielo también habla, si la persona sabe oírlo»."}
+          ]
+        },
+        {
+          "id": "domingo", "title": "La fábrica cerró en el 2004", "wait": 4, "requires": {"clears": 3},
+          "lines": [
+            {"text": "Mi amigo fue. Con camisa planchada. Se paró en la barra, se le olvidó el discurso y lo único que le salió fue: «La fábrica cerró en el 2004». Y ella le dijo: «Ya sé, Quincho. Yo fui al cierre».", "when": {"chose": {"don_quincho.hielo": "decirle"}}},
+            {"text": "Ayer recogí la bolsa vacía y venía un papelito: «Dígale a la fábrica que el hielo en forma de corazón se derrite más rápido». Es que los moldecitos, ¿sabe?, eran los únicos que había en el bazar.", "when": {"chose": {"don_quincho.hielo": "seguir"}}},
+            {"text": "El domingo cierra temprano y vamos a salir. Bueno, vamos a pie hasta el parque. Yo llevo hielo. No me pregunte para qué."}
+          ],
+          "choices": [
+            {"id": "flores", "choice": "Pagarle unas flores para que no lleve hielo", "effects": {"colones": -100, "stress": -4},
+              "after": "Llevó las flores. También llevó el hielo, para las flores. Dicen que no se marchitaron en toda la tarde y que Nury se rió hasta en la misa."},
+            {"id": "atender", "choice": "Cuidarle la pulpería el domingo", "effects": {"sale": {"at": "pulperia", "pct": -10}},
+              "after": "Se vendieron once confites, un jabón y un gallo que no estaba a la venta. Quincho volvió a las diez, silbando, y no contó nada. Nada. El pueblo está preocupado."}
+          ]
+        }
+      ],
+      "idle": [
+        {"now": true, "when": {"fallen_last_week": true}, "text": "De {fallen} quedó una cuentita. Ya la taché. No me diga nada, que esa no se cobra."},
+        {"now": true, "when": {"event": ["huelga_de_transportistas", "asalto_a_la_pulperia", "corte_de_luz"]}, "text": "No me pregunte por los precios, que me duele a mí primero. Y si le contaron lo que pasó, se lo contaron mal: siéntese."},
+        {"when": {"story": ["campaign_won"]}, "text": "Dicen que ustedes cerraron un portón enorme allá abajo. Y yo aquí peleando treinta años con la bisagra de la bodega."},
+        {"when": {"heard": ["don_quincho.domingo"]}, "text": "De los domingos no cuento. Pregúnteme de cualquier otro día. ¿Por qué me mira así?"},
+        {"when": {"heard": ["don_quincho.domingo"], "clears": 5}, "text": "Ya vienen buses con gente que pregunta por la hacienda. Les vendo un mapa. Está malo, pero es a colores."},
+        {"when": {"colones_under": 300}, "text": "Si anda corto de plata no se preocupe. En esta casa su apellido tiene crédito desde 1957."},
+        {"text": "La candela está cara, la venda está carísima y el chisme de hoy es regalado."},
+        {"text": "No es por contar, pero al herrero lo oyeron decir una frase completa."},
+        {"text": "¿Lleva gallo pinto? Lleve gallo pinto. Nadie ha vuelto de un hueco de esos diciendo «me sobró comida»."}
+      ]
+    },
+    {
+      "id": "dona_zulay", "building": "terminal", "name": "Doña Zulay", "sex": "f", "label": "Despachadora de la Terminal de Buses",
+      "art_fallback": "res://assets/town/terminal.png", "closed_by": ["terminal"],
+      "voice": "Usted. Everything sounds announced over a microphone («estimados usuarios»), exact times, impeccable manners; the guilt comes out between two notices.",
+      "summary": "On her first day, in 1987, she called the 3:15 bus ten minutes late; the driver took a shortcut through Cartago Viejo and never arrived. She has kept platform four free for it ever since. When the bell of Cartago Viejo stops, the bus comes in.",
+      "steps": [
+        {
+          "id": "anden", "title": "El andén cuatro", "requires": {"week": 3},
+          "lines": [
+            {"text": "Estimados usuarios, muy buenas tardes. Perdone, es la costumbre: tantos años con este micrófono y ya no sé hablar bajito. Zulay, para servirle."},
+            {"text": "Andén uno, San José. Andén dos, Grecia. Andén tres, lo que vaya llegando. En el cuatro no me ponga las maletas, por favor, que está ocupado."},
+            {"text": "Ya sé que no hay nada. Está ocupado."}
+          ],
+          "choices": [
+            {"id": "maletas", "choice": "Correr las maletas sin discutir", "effects": {"stress": -3},
+              "after": "«A la persona que acaba de correr sus maletas: la terminal se lo agradece», dijo por el micrófono, para todo el pueblo. Hubo quien aplaudió."},
+            {"id": "cual", "choice": "Preguntar cuál bus espera", "effects": {},
+              "after": "«El de Cartago. El que salió a las tres y quince», contestó. «Viene con un poquito de atraso». Miró el reloj. El calendario de al lado es de 1987."}
+          ]
+        },
+        {
+          "id": "tres_quince", "title": "El de las tres y quince", "wait": 3, "requires": {"clears": 1},
+          "lines": [
+            {"text": "Era mi primer día. Catorce de agosto. Me puse tan nerviosa que anuncié la salida diez minutos tarde. Don Nautilio, el chofer, para reponerlos cortó camino por Cartago Viejo. Por ahí ya no pasaba nadie."},
+            {"text": "Once pasajeros y un gallo. No llegaron. En la empresa los apuntaron como «retrasados», y así siguen en el sistema."},
+            {"text": "Una muchacha se arrepintió a última hora y se bajó. Todos los catorces de agosto me trae un queque para darme las gracias. Yo no me lo puedo comer."}
+          ],
+          "choices": [
+            {"id": "culpa", "choice": "Decirle que no fue culpa suya", "effects": {"stress": -3},
+              "after": "«Eso dice ella», contestó, y acomodó el micrófono, que no estaba torcido. «Es de zanahoria. Dicen que es buenísimo. Eso es lo peor»."},
+            {"id": "lista", "choice": "Pedirle la lista de pasajeros", "effects": {"item": "vela_de_la_negrita"},
+              "after": "Se la sabe de memoria, pero le dejó copiarla: once nombres y «gallo, medio pasaje». Le dio también una vela. «Por si andan por allá y alguien contesta», dijo."}
+          ]
+        },
+        {
+          "id": "llegada", "title": "Con un poquito de atraso", "requires": {"cleared": ["pueblo_fantasma"]},
+          "lines": [
+            {"text": "Estimados usuarios: el servicio de Cartago, salida de las tres y quince, está entrando por el andén cuatro. Lo dije. Anoche. Por el micrófono."},
+            {"text": "Entró con las luces puestas y lleno de tierra. Vivos no venían, eso se nota. Pero venían bien. Una señora me preguntó si todavía alcanzaba el de Grecia."},
+            {"text": "Los llamé uno por uno con la lista, la misma que usted copió. Todos dijeron «presente». El gallo también.", "when": {"chose": {"dona_zulay.tres_quince": "lista"}}},
+            {"text": "Don Nautilio se quitó la gorra. «Perdone el atraso, muchacha», me dijo. Usted tenía razón: él tampoco me echaba la culpa.", "when": {"chose": {"dona_zulay.tres_quince": "culpa"}}}
+          ],
+          "choices": [
+            {"id": "caja", "choice": "Ayudarle a cuadrar la caja del bus", "effects": {"colones": 300},
+              "after": "Don Nautilio la entregó completa, en billetes que ya no circulan. Un coleccionista los pagó bien, y Zulay insistió en que la mitad era de la hacienda. «Por el aviso», dijo."},
+            {"id": "despedir", "choice": "Quedarse con ella hasta que salga el bus", "effects": {"stress": -5},
+              "after": "Salió a las tres y quince en punto. Lo anunció ni un segundo tarde. Después apagó el micrófono y dijo, bajito, que sí sabía: «Buen viaje»."}
+          ]
+        },
+        {
+          "id": "queque", "title": "Andén cuatro, libre", "wait": 3, "requires": {"clears": 4},
+          "lines": [
+            {"text": "Vino la muchacha del queque. Ya es abuela. La senté en el andén cuatro y le conté. Se quedó callada un rato y me dijo: «Entonces ya me puedo volver a montar en un bus»."},
+            {"text": "Desde el 87 andaba a pie. A Alajuela, a pie. Tiene unas pantorrillas que da gusto."},
+            {"text": "Me comí dos tajadas. Después, para qué le miento, fueron cuatro."}
+          ],
+          "choices": [
+            {"id": "tajada", "choice": "Aceptar la quinta tajada", "effects": {"stress": -4},
+              "after": "Es el mejor queque de zanahoria del cantón y llevaba más de treinta años sin que nadie se lo dijera a la señora. Se lo dijeron por el micrófono."},
+            {"id": "banca", "choice": "Pagar una banca para el andén cuatro", "effects": {"colones": -200, "reliquias": 1},
+              "after": "Lleva una placa: «Para los que llegan tarde». Al anclarla apareció, debajo del andén, una encomienda sin reclamar a nombre de su abuelo. Zulay la hizo firmar tres papeles antes de soltarla."}
+          ]
+        }
+      ],
+      "idle": [
+        {"now": true, "when": {"fallen_last_week": true}, "text": "Un minuto de silencio por {fallen}. Ya lo di por el micrófono. Sí, sé que es raro un silencio por micrófono, pero se oyó."},
+        {"now": true, "when": {"event": ["llego_el_bus_de_la_frontera", "huelga_de_transportistas"]}, "text": "Estimados usuarios, se les ruega paciencia. A mí también se me ruega. Hoy llevo ruegos desde las cuatro."},
+        {"when": {"story": ["campaign_won"]}, "text": "Atención: el servicio de la hacienda hacia abajo queda suspendido hasta nuevo aviso. Qué gusto me dio decir eso."},
+        {"when": {"heard": ["dona_zulay.queque"]}, "text": "El andén cuatro es ahora el de Guápiles. Ese también es un milagro cuando llega, pero uno más corriente."},
+        {"when": {"deaths": 5}, "text": "Los que se bajan preguntan cuántos han vuelto. Yo les digo la verdad: que el bus de regreso siempre lleva campo."},
+        {"when": {"clears": 2}, "text": "Se está corriendo la voz, ¿sabe? Antes se bajaban aquí por error. Ahora algunos preguntan por ustedes."},
+        {"text": "Tenga a mano su cédula, su tiquete y su paciencia."},
+        {"text": "El de las cinco salió a las cinco. Se lo cuento porque nadie me lo cree."},
+        {"text": "Se le recuerda al señor del saco que las gallinas viajan, pero pagan."}
       ]
     },
     {
@@ -253,6 +414,390 @@
         {"text": "Hierro frío no miente. La gente, vaya a ver."},
         {"text": "No toque eso. Ni eso. Eso tampoco."},
         {"text": "Mm."}
+      ]
+    },
+    {
+      "id": "dona_auristela", "building": "casa_comunal", "name": "Doña Auristela", "sex": "f", "label": "Presidenta de la Asociación de Desarrollo, en la Casa Comunal",
+      "art_fallback": "res://assets/town/casa_comunal.png", "closed_by": [],
+      "voice": "Usted. Speaks as if dictating minutes: points, motions, «consta en actas». Softness has to be moved, seconded and left off the record.",
+      "summary": "Her committee can't reach a quorum because two members died and still attend. An open minute says the abuelo, as treasurer, lost the money for the bridge; the receipts turn up, and so does the bridge.",
+      "steps": [
+        {
+          "id": "quorum", "title": "Falta de quórum", "requires": {"week": 4},
+          "lines": [
+            {"text": "Buenas tardes. Se abre la sesión. Auristela, presidenta de la Asociación de Desarrollo. Primer punto: comprobación del quórum."},
+            {"text": "Somos siete en la junta. Presentes, tres. Fallecidos, dos: don Nemo y doña Pura, que llegan igual, siempre puntuales. Los estatutos no dicen si su voto vale. Llevamos desde marzo discutiéndolo. Ellos se abstienen."}
+          ],
+          "choices": [
+            {"id": "valen", "choice": "Mocionar para que su voto valga", "effects": {"stress": -3},
+              "after": "Se aprobó por unanimidad, con dos aplausos muy fríos desde el fondo. Era lo primero que esa junta aprobaba en nueve años. Doña Auristela salió un momento al corredor y pidió que eso no constara en actas."},
+            {"id": "cafe", "choice": "Mocionar un receso con café", "effects": {"colones": -100, "stress": -5},
+              "after": "Aprobado por aclamación: ninguna junta de este país ha votado jamás contra el café. Las dos tazas del fondo amanecieron vacías y lavadas."}
+          ]
+        },
+        {
+          "id": "puente", "title": "El acta 115", "wait": 3, "requires": {"clears": 1},
+          "lines": [
+            {"text": "Segundo punto: el puente. El acta 114 dice que en 1962 se juntó la plata para hacerlo de cemento. La cuidaba el tesorero. El tesorero era su abuelo."},
+            {"text": "El acta 115 dice, y leo: «No hay plata ni hay puente. El tesorero pide la palabra y no la usa»."},
+            {"text": "No se lo digo por cobrar. Se lo digo porque esa acta sigue abierta, y a mí las actas abiertas no me dejan dormir."}
+          ],
+          "choices": [
+            {"id": "asumir", "choice": "Poner algo para el puente", "effects": {"colones": -300},
+              "after": "Usted firmó y ella selló. Al fondo alguien corrió una silla. «Consta», dictó, «que la hacienda volvió a pedir la palabra, y que esta vez la usó»."},
+            {"id": "plazo", "choice": "Pedir tiempo para averiguar", "effects": {"stress": -2},
+              "after": "Se concedieron treinta días prorrogables, que es como se mide el tiempo en una junta. Doña Auristela apuntó: «La hacienda no lo negó». Lo subrayó."}
+          ]
+        },
+        {
+          "id": "recibos", "title": "Fe de erratas", "wait": 3, "requires": {"cleared": ["canaverales"]},
+          "lines": [
+            {"text": "Apareció la plata. Los recibos, digo. Estaban en el acta 116, que nadie abrió porque esa noche había partido."},
+            {"text": "Nueve entierros sin cuerpo, un médico para los quemados del cañal y una pensión que le pagó veinte años a una señora. La mamá de Nury, la de la cantina."},
+            {"text": "Su abuelo se gastó el puente en la gente de la quema y se dejó decir ladrón, el muy terco, con tal de no explicar por qué se sentía en deuda. Solicito un receso. Se me metió algo en el ojo. Que conste que fue polvo."}
+          ],
+          "choices": [
+            {"id": "leer", "choice": "Que se lea en voz alta en la próxima sesión", "effects": {"stress": -5},
+              "after": "Se leyó completa. Nury la oyó desde la puerta, con el limpión en la mano. «Mamá siempre creyó que se la había pegado», dijo, «y compró lotería hasta el último día»."},
+            {"id": "archivar", "choice": "Que quede en el acta y nada más", "effects": {"reliquias": 1},
+              "after": "Se cerró el acta con llave y se dejó la llave puesta, que en esta junta equivale a publicarla. Entre los recibos venía un pañuelo del abuelo. Se lo entregaron a usted contra firma."}
+          ]
+        },
+        {
+          "id": "inauguracion", "title": "Se levanta la sesión", "wait": 3, "requires": {"clears": 4},
+          "lines": [
+            {"text": "Punto único: el puente. Con lo que usted puso se compró el cemento, y lo demás se juntó solo.", "when": {"chose": {"dona_auristela.puente": "asumir"}}},
+            {"text": "Punto único: el puente. Resulta que cuando no hay ladrón se acaban las excusas, y sin excusas la plata aparece.", "when": {"chose": {"dona_auristela.puente": "plazo"}}},
+            {"text": "Lo hicimos en tres domingos. Doscientas personas, una cimarrona y un ingeniero que vino a explicarnos por qué no se podía."},
+            {"text": "Don Nemo y doña Pura lo cruzaron de primeros. Hoy no llegaron a la sesión. Es la primera vez que faltan. Consta en actas que se les guarda el campo."}
+          ],
+          "choices": [
+            {"id": "cinta", "choice": "Cortar la cinta", "effects": {"stress": -5},
+              "after": "La tijera no cortaba. La cinta la terminó de arrancar un güila en bicicleta. Doña Auristela dictó: «Inaugurado», y por esa vez no pidió que alguien la secundara."},
+            {"id": "cuentas", "choice": "Pedir que se lean las cuentas", "effects": {"colones": 250},
+              "after": "Sobró plata. Hubo que leerlo dos veces, porque en la historia de las juntas eso no tenía precedente ni casilla. Se acordó devolverle una parte a la hacienda. Consta."}
+          ]
+        }
+      ],
+      "idle": [
+        {"now": true, "when": {"fallen_last_week": true}, "text": "Se guarda un minuto de silencio por {fallen}. Aprobado sin discusión. Ojalá todo se aprobara así, y ojalá esto nunca."},
+        {"now": true, "when": {"event": ["bono_municipal", "primera_piedra", "mano_vuelta"]}, "text": "Consta en actas que esta semana algo salió bien. Se solicita no tocarlo."},
+        {"when": {"story": ["campaign_won"]}, "text": "Punto de asuntos varios: el Portón. Se da por cerrado. ¿Alguien se opone? Nadie se opone."},
+        {"when": {"heard": ["dona_auristela.inauguracion"]}, "text": "Todo el que cruza el puente dice que lo hizo. Es la primera obra pública con doscientos dueños."},
+        {"when": {"heard": ["dona_auristela.inauguracion"], "clears": 5}, "text": "Ayer hubo dos sillas corridas al fondo. Vacías. Bueno, usted me entiende. Vinieron a ver cómo íbamos."},
+        {"when": {"deaths": 6}, "text": "He empezado a dejar dos sillas más. Nadie las pidió. Las dejo."},
+        {"text": "Se le concede la palabra. Tres minutos. Ya va uno."},
+        {"text": "La Casa Comunal abre a las ocho, cierra a las cinco y discute a cualquier hora."},
+        {"text": "Aquí se enseña de todo menos a hacer fila. Eso se intentó. Consta el fracaso."}
+      ]
+    },
+    {
+      "id": "dra_sibaja", "building": "clinica", "name": "Dra. Sibaja", "sex": "f", "label": "Médica del EBAIS y de la Clínica de Espantos",
+      "art_fallback": "res://assets/town/clinica.png", "closed_by": ["ebais"],
+      "voice": "Usted. Fast, clinical, sarcastic about codes and requisitions; tenderness disguised as a procedure.",
+      "summary": "She came for one year of social service, six years ago, and codes the bites of the Cadejo as «dog, black, large». The transfer to the big hospital finally arrives. A dead man comes every Thursday to have his pressure taken.",
+      "steps": [
+        {
+          "id": "codigos", "title": "Perro, negro, grande", "requires": {"week": 4},
+          "lines": [
+            {"text": "Doctora Sibaja, mucho gusto. Vine por un año de servicio social. De eso hace seis. ¿Alergias? ¿Medicamentos? ¿Ha tenido contacto con aparecidos en los últimos quince días?"},
+            {"text": "Todo lo que entra por esa puerta lleva un código. Mordedura de perro tiene código. Mordedura de Cadejo, no. Entonces pongo «perro, negro, grande», y en observaciones, «no insistir»."},
+            {"text": "La otra vez mandé una referencia a psiquiatría. Al paciente se la rechazaron. A mí me dieron cita."}
+          ],
+          "choices": [
+            {"id": "inventar", "choice": "Ayudarle a inventar los códigos que faltan", "effects": {"stress": -3},
+              "after": "Se quedaron hasta las diez y salieron cuarenta y dos. El favorito de la doctora: «Contacto con aparición que pide aventón, primera vez». Hay otro para la segunda."},
+            {"id": "insumos", "choice": "Donarle unos insumos", "effects": {"colones": -200, "sale": {"at": "clinica", "pct": -20}},
+              "after": "Contó las gasas dos veces, como si se fueran a arrepentir. «Se acusa recibo», dijo, y esa semana a los de la cuadrilla les hizo precio de gente con seguro."}
+          ]
+        },
+        {
+          "id": "jueves", "title": "El señor de los jueves", "wait": 3, "requires": {"clears": 1},
+          "lines": [
+            {"text": "Hay un señor que viene todos los jueves, a las cuatro. Se sienta, se quita el sombrero, le tomo la presión y no tiene. Según el expediente falleció antes de que existiera este EBAIS."},
+            {"text": "Yo se la tomo igual. Le digo que está muy bien y me da las gracias. Es el único paciente que me da las gracias."},
+            {"text": "Las actas de su cuadrilla también las firmo yo. La de {fallen} la hice con letra bonita. Nadie la va a leer, pero me pareció lo correcto.", "when": {"deaths": 1}}
+          ],
+          "choices": [
+            {"id": "gracias", "choice": "Darle las gracias", "effects": {"stress": -4},
+              "after": "Se puso a buscar algo en una gaveta que estaba vacía. «De nada», le dijo a la gaveta."},
+            {"id": "acompanar", "choice": "Llegar el jueves a las cuatro", "effects": {"item": "te_de_tilo"},
+              "after": "El señor llegó puntual y preguntó si había que sacar cita. Le dieron una para el otro jueves. A usted, la doctora le dio un té de tilo. «Por si le cuesta dormir después de esto. A mí ya no me cuesta. Bueno, un poco»."}
+          ]
+        },
+        {
+          "id": "traslado", "title": "El traslado", "wait": 3, "requires": {"clears": 2},
+          "lines": [
+            {"text": "Me salió el traslado. Seis años pidiéndolo. Hospital grande, en San José, con aire acondicionado y una máquina que hace el café sola. Tengo hasta el viernes para firmar."},
+            {"text": "Pensé que iba a brincar. Me quedé viendo el papel como veinte minutos. Dígame usted qué haría. Y no me conteste por la hacienda: contésteme como paciente."}
+          ],
+          "choices": [
+            {"id": "irse", "choice": "Decirle que se lo ganó, que se vaya", "effects": {"item": "venda_manta"},
+              "after": "Le dio un abrazo rápido, de médica, de esos que de paso revisan la espalda. Dejó las llaves, una lista de quién miente sobre la sal y una venda, «por mientras»."},
+            {"id": "quedarse", "choice": "Decirle que aquí hace falta", "effects": {"stress": -4},
+              "after": "«Eso no se vale», dijo. «En seis años nadie me lo había dicho». Dobló el papel en cuatro y calzó con él la camilla, que cojeaba."}
+          ]
+        },
+        {
+          "id": "seis_dias", "title": "Seis días", "wait": 3, "requires": {"clears": 3},
+          "lines": [
+            {"text": "Duré seis días. Tres horas de presa para llegar y tres para volver. Al sexto entró un señor con un Cadejo prendido del ruedo y el sistema pidió un código. Yo lo tenía. En todo ese hospital, solo yo. Y ya ve, aquí estoy, desempacando.", "when": {"chose": {"dra_sibaja.traslado": "irse"}}},
+            {"text": "Le dieron el campo a un compañero. Me llamó al sexto día: tres horas de presa y la máquina del café mala. Y le había entrado un señor con un Cadejo prendido del ruedo. Le dicté el código por teléfono. Se quedó callado y me preguntó si aquí había plaza.", "when": {"chose": {"dra_sibaja.traslado": "quedarse"}}},
+            {"text": "El señor de los jueves trajo mangos. No sé de qué año serán, pero están buenísimos."}
+          ],
+          "choices": [
+            {"id": "mango", "choice": "Comerse un mango con sal", "effects": {"stress": -5},
+              "after": "Comieron de pie, inclinados sobre la pila, como se debe. La doctora buscó el código para eso y no lo halló. Lo inventó: «Tarde buena, sin complicaciones»."},
+            {"id": "rotulo", "choice": "Pagarle un rótulo nuevo", "effects": {"colones": -150, "sale": {"at": "clinica", "pct": -20}},
+              "after": "«Se atiende lo que venga». Lo clavó ella misma y le quedó chueco. El jueves, a las cuatro, amaneció derecho. Nadie lo tocó."}
+          ]
+        }
+      ],
+      "idle": [
+        {"now": true, "when": {"fallen_last_week": true}, "text": "Hora de la muerte de {fallen}: la dije en voz alta, como me enseñaron. Para que no pase sin que alguien se dé cuenta."},
+        {"now": true, "when": {"event": ["feria_de_la_salud", "donacion_de_la_caja", "taller_de_bienestar"]}, "text": "Tengo insumos. Tengo guantes de las dos manos. No me hable, que me despierto."},
+        {"when": {"story": ["campaign_won"]}, "text": "Bajaron las consultas por espanto. Subieron las de gastritis. Se llama volver a la normalidad."},
+        {"when": {"heard": ["dra_sibaja.seis_dias"], "chose": {"dra_sibaja.traslado": "quedarse"}}, "text": "Mi compañero llega el lunes, por un año de servicio. Le guardé una silla y no le dije nada más."},
+        {"when": {"heard": ["dra_sibaja.seis_dias"]}, "text": "Me preguntan si me arrepiento de haber vuelto. En horas de consulta, no."},
+        {"when": {"deaths": 5}, "text": "Me tienen gastado el formulario. Vengan antes. Vengan aunque sea por un dolor de muela."},
+        {"text": "Respire hondo. No, en serio, respire. Mucha gente llega aquí sin haberlo hecho."},
+        {"text": "Tome agua. Casi todo empieza por no tomar agua. Lo otro son los espantos."},
+        {"text": "Próxima cita disponible: marzo. De cuál año, no me presione."}
+      ]
+    },
+    {
+      "id": "danilo", "building": "guardabosques", "name": "Danilo", "sex": "m", "label": "Guardabosques del puesto Arenal",
+      "art_fallback": "res://assets/town/guardabosques.png", "closed_by": ["guardabosques"],
+      "voice": "Vos. Quiet, precise, counts everything; the reports of the capital are his only quarrel. Wonder said flatly.",
+      "summary": "His partner Víquez went into the cloud forest nine years ago to look for some tourists, and still calls in on the radio at 5:40 every morning. When the Segua's fog lifts, someone has to tell him the shift is over.",
+      "steps": [
+        {
+          "id": "censo", "title": "Catorce pizotes", "requires": {"week": 4},
+          "lines": [
+            {"text": "Danilo. Pasá, pero no movás la libreta, que voy contando. Dos dantas, un tepezcuintle, catorce pizotes y un perro negro, grande, con cadena. Salud: regular. Ánimo: malo."},
+            {"text": "En la capital me devolvieron el informe. Que ese perro no es fauna silvestre y que le busque dueño. Buscáselo vos, a ver."}
+          ],
+          "choices": [
+            {"id": "contar", "choice": "Quedarse a contar con él", "effects": {"stress": -4},
+              "after": "Contaron hasta que se hizo oscuro. Veintidós especies y una que Danilo no quiso apuntar. «Esa nos estaba contando a nosotros»."},
+            {"id": "firmar", "choice": "Firmar como responsable del perro", "effects": {"item": "caja_de_fosforos"},
+              "after": "Quedó inscrito a nombre de la hacienda, con las vacunas pendientes. Danilo le dio una caja de fósforos para la vuelta. «Si lo ves, recordale lo de la rabia»."}
+          ]
+        },
+        {
+          "id": "radio", "title": "Cinco y cuarenta", "wait": 3, "requires": {"clears": 1},
+          "lines": [
+            {"text": "Todas las mañanas, a las cinco y cuarenta, me llaman por el radio. «Puesto Arenal, aquí Víquez, sendero dos, sin novedad». Yo le contesto: «Recibido»."},
+            {"text": "Víquez era mi compañero. Se metió a la niebla a buscar a unos turistas, hace nueve años. Los turistas salieron solos. Estaban en el hotel."},
+            {"text": "La doctora Sibaja dijo que era falta de sueño. Entonces le puse el radio. Ahora somos dos los que no dormimos."}
+          ],
+          "choices": [
+            {"id": "contestar", "choice": "Contestar usted, una mañana", "effects": {"stress": -3},
+              "after": "«Recibido, Víquez», dijo usted. Hubo un silencio largo, con pájaros. «¿Hay gente nueva?», preguntó la voz. «Qué dicha. Danilo solo es malísimo para el café»."},
+            {"id": "donde", "choice": "Preguntarle a Víquez dónde está", "effects": {"item": "bateria_radio"},
+              "after": "«No se ve nada», contestó la voz, muy tranquila. «Sigo caminando». Danilo apagó el radio, lo volvió a prender y le dio a usted una batería de repuesto, por si algún día se oye mejor desde allá."}
+          ]
+        },
+        {
+          "id": "despejado", "title": "Despejado", "requires": {"cleared": ["bosque"]},
+          "lines": [
+            {"text": "Despejó. El sendero dos se ve completo, hasta el mirador. Nueve años sin verlo. Había una danta echada en medio, como si fuera la que cobra la entrada."},
+            {"text": "Hoy a las cinco y cuarenta llamó. «Puesto Arenal, aquí Víquez. Ya veo la caseta». Salí en medias. No había nadie. Pero el portoncito estaba abierto, y adentro olía a café recién hecho. Bueno. Café de verdad."}
+          ],
+          "choices": [
+            {"id": "relevo", "choice": "Decirle que le dé el relevo por radio", "effects": {"stress": -5},
+              "after": "«Víquez, aquí Arenal. Turno cumplido. Vaya a dormir. Cambio y fuera». Del otro lado apretaron el botón dos veces, que es como se dice gracias cuando no sale la voz."},
+            {"id": "sendero", "choice": "Pagar un rótulo: Sendero Víquez", "effects": {"colones": -150, "reliquias": 1},
+              "after": "Un kilómetro ochocientos, dificultad media. Al abrir el hueco para el poste salió una cajita con las iniciales de su abuelo. «Él siempre escogía bien dónde cavar», dijo Danilo."}
+          ]
+        },
+        {
+          "id": "informe", "title": "El informe anual", "wait": 3, "requires": {"clears": 3},
+          "lines": [
+            {"text": "Terminé el informe. Volvieron los yigüirros, hay dos quetzales y un señor con una mula que vende queso. No sé en cuál casilla va él."},
+            {"text": "Del perro negro puse: «Se observa menos. Cuando se observa, mueve la cola»."},
+            {"text": "A las cinco y cuarenta ahora canta un pájaro. Siempre el mismo. Yo le contesto «recibido». Uno no sabe."}
+          ],
+          "choices": [
+            {"id": "testigo", "choice": "Firmar el informe como testigo", "effects": {"item": "cafe_chorreado"},
+              "after": "La capital contestó en dos días, que es un récord: «Aprobado. Favor ampliar lo del perro». Danilo enmarcó la carta y le regaló un café. De los de Víquez. Se nota la diferencia."},
+            {"id": "quetzal", "choice": "Pedirle que le enseñe los quetzales", "effects": {"stress": -5},
+              "after": "Salieron a las cuatro, sin hablar. A las seis y doce, uno. Duró lo que dura. Danilo cerró la libreta sin apuntarlo. «Ese no es para la capital», dijo."}
+          ]
+        }
+      ],
+      "idle": [
+        {"now": true, "when": {"fallen_last_week": true}, "text": "Puse a {fallen} en la libreta. No como fauna. En la página de atrás, donde está Víquez."},
+        {"now": true, "when": {"event": ["dia_de_los_parques", "club_de_excursionistas", "sol_en_la_neblina"]}, "text": "Hoy hay gente en los senderos. Todos en chancletas. Rezá vos, que yo voy por el botiquín."},
+        {"when": {"story": ["campaign_won"]}, "text": "Los animales volvieron a pasar por el bajo de la hacienda. Ellos saben antes que uno. Felicidades, supongo."},
+        {"when": {"heard": ["danilo.informe"]}, "text": "El pájaro de las cinco y cuarenta trajo pareja. Ahora me reportan en estéreo."},
+        {"when": {"cleared": ["bosque"]}, "text": "Se ve hasta el lago. Me asomo cada rato, por si lo quitan."},
+        {"when": {"deaths": 5}, "text": "Si te metés al monte y no ves nada, pará. Lo que se perdió caminando no se halla caminando más rápido."},
+        {"text": "Van quince pizotes. Uno es nuevo o uno es muy rápido."},
+        {"text": "Si ves una huella más grande que tu zapato, no te probés el zapato."},
+        {"text": "Shh. Escuchá. ...Nada. Eso es bueno. Hoy no hay nada."}
+      ]
+    },
+    {
+      "id": "dona_zobeida", "building": "feria", "name": "Doña Zobeida", "sex": "f", "label": "Vendedora de la Feria Nocturna",
+      "art_fallback": "res://assets/town/feria.png", "closed_by": ["feria_compra"],
+      "voice": "Usted. Slow, bargaining, calls things people («este reloj se cansó de un señor»); never answers the question that was asked.",
+      "summary": "She keeps a little box that isn't for sale: in 1957 the abuelo pawned his whistling to her. She signed with the notaries too, which is why she may only sell at night and has to sell the cursed trinkets.",
+      "steps": [
+        {
+          "id": "cajita", "title": "Lo que no se vende", "requires": {"week": 5},
+          "lines": [
+            {"text": "Mire sin miedo, que por mirar cobro aparte. Zobeida. Este anillo perdió a su dueña en un río. Este reloj se cansó de un señor puntual. Yo no vendo cosas: les busco con quién."},
+            {"text": "Esa cajita no. La cerradura es de Arcadio, que no pregunta. Y sí, el apellido de la tapa es el suyo. ¿Nadie se la había venido a reclamar?"}
+          ],
+          "choices": [
+            {"id": "oir", "choice": "Preguntar qué hay adentro", "effects": {},
+              "after": "«Algo que empeñó su abuelo. No pesa». Se la acercó al oído. No se oía nada, pero era un nada muy particular, como cuando alguien agarra aire para empezar una canción."},
+            {"id": "ruda", "choice": "Comprarle otra cosa y no preguntar", "effects": {"colones": -150, "item": "ramo_ruda"},
+              "after": "Le envolvió un ramo de ruda en papel periódico de un país que ya no existe. «Usted sabe comprar», dijo. «Su abuelo también sabía. Lo que no sabía era vender»."}
+          ]
+        },
+        {
+          "id": "empeno", "title": "La prenda", "wait": 3, "requires": {"clears": 1},
+          "lines": [
+            {"text": "Su abuelo silbaba. ¿No se lo contaron? Desde el portón hasta el corral, y las vacas se venían solas. En el 57 le faltaba un poquito para completar un pago, y me dejó el silbido en prenda."},
+            {"text": "Nunca más silbó. Dijo que volvía por él. Todos dicen. Le puse fecha larga, porque me caía bien."}
+          ],
+          "choices": [
+            {"id": "pagar", "choice": "Sacarlo del empeño", "effects": {"colones": -400},
+              "after": "Contó los billetes sin verlos y le entregó la cajita. «No la abra aquí», dijo. «Aquí hay mucho ruido y se asusta»."},
+            {"id": "cambio", "choice": "Ofrecerle algo suyo a cambio", "effects": {"stress": 2},
+              "after": "«No me diga qué», dijo, y le puso un dedo en la frente. «Ya. No le va a hacer falta». Desde entonces usted trata de acordarse de un olor. Era de una cocina. Esa noche en la hacienda nadie durmió bien."},
+            {"id": "dejar", "choice": "Dejarlo ahí por ahora", "effects": {"sale": {"at": "feria", "pct": -10}},
+              "after": "«Bien», dijo. «Lo que se compra con prisa se devuelve con prisa». Y le hizo precio en lo demás, que es como ella dice que alguien le cae bien."}
+          ]
+        },
+        {
+          "id": "letra_chica", "title": "Letra chica", "wait": 3, "requires": {"clears": 3},
+          "lines": [
+            {"text": "¿Nunca se preguntó por qué ando de noche? Es el permiso. Quise vender lo que otros pierden y firmé con tres señores muy finos. De día no me dejan. Y por cada amuleto limpio, uno de los otros."},
+            {"text": "Los malditos del puesto son de ellos. Yo nada más los cargo. Por eso le digo a la gente que lea la etiqueta. Nadie la lee. Yo tampoco leí la mía."}
+          ],
+          "choices": [
+            {"id": "leer", "choice": "Leerle el contrato en voz alta", "effects": {"sale": {"at": "feria", "pct": -15}},
+              "after": "Eran once páginas. En la nueve, en letra de hormiga: «o hasta que alguien le compre sin miedo a plena luz». Se lo hizo leer dos veces. Después guardó los lentes que no había querido confesar que usaba."},
+            {"id": "acompanar", "choice": "Quedarse hasta que recoja el puesto", "effects": {"stress": -4},
+              "after": "Dobló los manteles, apagó el farol y contó los amuletos por el nombre. «Nadie se queda a esta parte», dijo. «A esta hora ya compraron»."}
+          ]
+        },
+        {
+          "id": "de_dia", "title": "Las diez de la mañana", "wait": 4, "requires": {"clears": 4},
+          "lines": [
+            {"text": "Hoy abrí a las diez de la mañana. ¡Qué luz más metiche! A todo se le ve el polvo. Vino una güila, me compró un escapulario y ni parpadeó. Oí que algo se rompía, allá lejos, como un sello."},
+            {"text": "¿Y la cajita, ya la abrió? Hágalo en el portón, viendo para el corral.", "when": {"chose": {"dona_zobeida.empeno": "pagar"}}},
+            {"text": "Tenga la cajita. Y tenga lo suyo también: olía a tortilla recién palmeada. No tengo corazón para eso, ni dónde ponerlo.", "when": {"chose": {"dona_zobeida.empeno": "cambio"}}},
+            {"text": "Tenga la cajita. Sin cobro. Voy a empezar cuentas nuevas y no quiero dejar viejas.", "when": {"chose": {"dona_zobeida.empeno": "dejar"}}}
+          ],
+          "choices": [
+            {"id": "abrir", "choice": "Abrirla en el portón", "effects": {"stress": -5},
+              "after": "Fue un silbido de nada, medio desafinado, de los que uno hace sin pensar. Duró del portón al corral. Las vacas del vecino, que nunca conocieron a su abuelo, se vinieron solas."},
+            {"id": "guardar", "choice": "Guardarla sin abrir", "effects": {"reliquias": 1},
+              "after": "La puso en la repisa, junto a la carta. Algunas noches, si no hay viento, la cajita agarra aire. Todavía no se decide. No hay prisa."}
+          ]
+        }
+      ],
+      "idle": [
+        {"now": true, "when": {"fallen_last_week": true}, "text": "Me ofrecieron algo de {fallen}. No lo compré. Hay cosas que se devuelven a la casa."},
+        {"now": true, "when": {"event": ["feria_de_artesania", "guino_de_la_pulpera", "camion_de_la_feria"]}, "text": "Hoy amanecí generosa. Aproveche, que se me quita."},
+        {"when": {"story": ["campaign_won"]}, "text": "A los tres señores finos no los he vuelto a ver. Me quedaron debiendo un paraguas. Que se lo queden."},
+        {"when": {"heard": ["dona_zobeida.de_dia"]}, "text": "De noche vengo por costumbre. De día, por gusto. Se ve más gente y menos dientes."},
+        {"when": {"deaths": 5}, "text": "Usted compra mucho amuleto. Le voy a decir algo contra mi negocio: también sirve devolverse a tiempo."},
+        {"when": {"clears": 3}, "text": "Antes me preguntaban si esto protege. Ahora me preguntan si esto combina. Ustedes me cambiaron la clientela."},
+        {"text": "Ese no es para usted. Ese tampoco. Ese lo está viendo a usted desde que llegó."},
+        {"text": "¿Garantía? Corazón, si yo diera garantías no andaría de noche."},
+        {"text": "Regatee, regatee. Si no regatea se me ofenden las cosas."}
+      ]
+    },
+    {
+      "id": "don_delfin", "building": "cementerio", "name": "Don Delfín", "sex": "m", "label": "Sepulturero del Cementerio de la Hacienda",
+      "art_fallback": "res://assets/town/fallback/cementerio.svg", "closed_by": [],
+      "voice": "Usted. Whispers, diminutives, talks of the dead as tenants who sleep badly; a gardener first.",
+      "summary": "He looks after the dead as if they were neighbours. The abuelo is buried standing up, facing the hacienda, and bought the plot beside his in 1962 «for the first one who comes back».",
+      "steps": [
+        {
+          "id": "inquilinos", "title": "Los inquilinos", "requires": {"week": 5},
+          "lines": [
+            {"text": "Shh, pasito, que están dormidos. Delfín, el que cuida. Aquella es doña Eduviges, que no perdona. Aquel, don Cheo, que debe. Yo los riego a todos por igual."},
+            {"text": "¿Ve la mata de chayote? Nació sola encima de un avaro. Da dos por semana, ni uno más."}
+          ],
+          "choices": [
+            {"id": "regar", "choice": "Ayudarle a regar", "effects": {"stress": -3},
+              "after": "Le tocó la fila de los maestros. Hay que echarles despacio y sin hacer charco, porque corrigen."},
+            {"id": "pinto", "choice": "Compartirle un gallo pinto", "effects": {"give": "gallo_pinto", "item": "tierra_de_camposanto"},
+              "after": "Comieron en el murito. «De los cuatro mejores que he probado», dijo, «y las otras tres cocineras ya viven aquí». Le regaló una bolsita de tierra de la buena, de la del fondo."}
+          ]
+        },
+        {
+          "id": "maleza", "title": "Donde da el sol", "optional": true, "wait": 1, "requires": {"deaths": 1},
+          "lines": [
+            {"text": "A {fallen} {lo|la} puse donde da el sol de la mañana. Como no {lo|la} conocí, le fui preguntando: cómo tomaba el café, si roncaba, a quién había que avisarle. Uno pregunta igual."},
+            {"text": "Si viene y no sabe qué decir, no diga nada. Traiga algo que hacer con las manos. Yo siempre tengo maleza."}
+          ],
+          "choices": [
+            {"id": "arrancar", "choice": "Quedarse a arrancar maleza", "effects": {"stress": -4},
+              "after": "Media hora después, sin levantar la vista del zacate, usted ya estaba hablando. Delfín hizo como que no oía. Es buenísimo haciendo como que no oye."},
+            {"id": "contarle", "choice": "Contarle cómo era", "effects": {"stress": -4},
+              "after": "Escuchó con el sombrero en la mano y repitió el nombre dos veces, para aprendérselo. «Listo», dijo. «Ahora ya somos dos los que nos acordamos»."}
+          ]
+        },
+        {
+          "id": "de_pie", "title": "Enterrado de pie", "wait": 3, "requires": {"clears": 1},
+          "lines": [
+            {"text": "La de su abuelo es aquella, la del fondo. ¿Le extraña que sea tan angosta? Es que está de pie. Así lo pidió, viendo para la hacienda y con los zapatos puestos. Tuve que cavar para abajo lo que nunca he cavado para el lado."},
+            {"text": "«Delfín», me dijo, «si un día se abre aquello, quiero que me agarre parado»."},
+            {"text": "El campo de al lado también lo compró él. Normalito, acostado. Sin nombre. No dijo para quién. Yo le corto el zacate, por si acaso."}
+          ],
+          "choices": [
+            {"id": "mio", "choice": "Preguntarle si es para usted", "effects": {"stress": -3},
+              "after": "«Ay, no», se rió, bajito. «A la gente de esa casa se le nota cuando va a durar». Y después, más serio: «Si fuera el suyo, yo no se lo enseñaba»."},
+            {"id": "flores", "choice": "Dejarle unas flores al abuelo", "effects": {"colones": -50, "stress": -4},
+              "after": "Las puso paradas, para que hicieran juego. Desde ahí se ve la hacienda completa. Se ve también su ventana, la de usted. El abuelo escogió bien."}
+          ]
+        },
+        {
+          "id": "sin_nombre", "title": "El campo sin nombre", "wait": 3, "requires": {"cleared": ["canaverales"]},
+          "lines": [
+            {"text": "Busqué el recibo de aquel campo. Dice: «Pagado, 1962. Para el primero que vuelva». La quema del cañal fue ese año. De aquella cuadrilla no volvió ninguno."},
+            {"text": "Hasta ahora. Ahí quedó el sombrero de Chemo, el de Nury. Le queda grandecito el campo, pero dicen que él dormía atravesado.", "when": {"chose": {"nury.sombrero": "enterrar"}}},
+            {"text": "Nury vino a preguntar si ahí cabía un sombrero. Le dije que cabe y sobra. Lo pensó y dijo que no, que en la cantina tiene mejor música.", "when": {"chose": {"nury.sombrero": "colgar"}}},
+            {"text": "Desde que se apagó el cañal, el zacate de ahí amanece aplastado. Como si alguien llegara muy cansado y se echara un ratito.", "when": {"not_heard": ["nury.sombrero"]}}
+          ],
+          "choices": [
+            {"id": "lapida", "choice": "Pagarle una lápida para los de la quema", "effects": {"colones": -200, "reliquias": 1},
+              "after": "«Los que ya venían». Delfín la limpió con la manga. Debajo del recibo, su abuelo había dejado algo envuelto para quien preguntara. Usted preguntó."},
+            {"id": "zacate", "choice": "Cortarle usted el zacate esta vez", "effects": {"stress": -4},
+              "after": "Quedó disparejo. Delfín lo miró con la cabeza de lado y dijo que así estaba bien, que se veía que lo había cortado alguien de la familia."}
+          ]
+        },
+        {
+          "id": "culantro", "title": "El que cuida", "wait": 3, "requires": {"clears": 4},
+          "lines": [
+            {"text": "Le voy a enseñar el mío. Allá, contra la tapia, donde corre airecito. Ya lo tengo cavado, para no darle trabajo a nadie. Mientras tanto le sembré culantro."},
+            {"text": "Los de su cuadrilla se portan muy bien. De noche conversan. A veces se ríen. Eso antes, aquí, no se oía.", "when": {"deaths": 1}},
+            {"text": "Ustedes no me han traído a nadie. No sabe cuánto se lo agradezco. Se lo digo también de parte de los de aquí, que ya están apretados.", "when": {"no_deaths": true}},
+            {"text": "Cuando me toque, no me ponga «descansó». Póngame «anda regando»."}
+          ],
+          "choices": [
+            {"id": "llevar", "choice": "Llevarse un rollito de culantro", "effects": {"stress": -5},
+              "after": "Esa noche la olla de carne de la hacienda supo mejor que nunca. Nadie preguntó de dónde era el culantro. Mejor."}
+          ]
+        }
+      ],
+      "idle": [
+        {"now": true, "when": {"fallen_last_week": true}, "text": "Ya acomodé a {fallen}. Le tocó buena vecindad. Le dejé la candela prendida, por ser la primera noche."},
+        {"now": true, "when": {"event": ["dia_de_difuntos"]}, "text": "Hoy hay visita. Vienen con flores, con café, con reclamos. A los de abajo les encanta."},
+        {"when": {"story": ["campaign_won"]}, "text": "Su abuelo se acostó. No me pregunte cómo lo sé. Son cosas que uno siente en el zacho."},
+        {"when": {"heard": ["don_delfin.culantro"]}, "text": "El culantro va por el tercer corte. Si me descuido me muero y no quedo ni con hueco."},
+        {"when": {"deaths": 8}, "text": "Me están llenando la fila del sol. No se lo digo como reclamo. Se lo digo para que coman bien y se amarren los zapatos."},
+        {"when": {"no_deaths": true, "clears": 2}, "text": "Todavía no me ha dado trabajo. Siga así, que yo prefiero las matas."},
+        {"text": "Pise por el caminito, por favorcito. Ahí no, que ese es quisquilloso."},
+        {"text": "Los vivos dejan flores. A los difuntos lo que les gusta es que les cuenten."},
+        {"text": "Hoy amanecieron tranquilitos. Fue que llovió."}
       ]
     }
   ]
