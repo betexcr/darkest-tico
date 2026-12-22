@@ -380,6 +380,7 @@ static func open(host: Node, start: String = "") -> AcceptDialog:
 func _init() -> void:
 	name = "GlossaryCard"
 	add_theme_stylebox_override("panel", StyleBoxEmpty.new())
+	add_to_group("pad_tabs")  # P9-81: LB / RB change the category
 	var col := VBoxContainer.new()
 	col.add_theme_constant_override("separation", 8)
 	add_child(col)
@@ -474,7 +475,23 @@ func _shortcut_input(event: InputEvent) -> void:
 			get_viewport().set_input_as_handled()
 
 
+func pad_tab(step: int) -> void:
+	var cids: Array = _cat_buttons.keys()
+	_pick_category(str(cids[posmod(cids.find(_category) + step, cids.size())]))
+	_focus_entry()
+
+
+## The pad starts on the shown entry (the search field is for typing).
+func _focus_entry() -> void:
+	for b in _list_box.get_children():
+		if b is Button and str(b.get_meta("entry_id", "")) == _selected:
+			b.grab_focus()
+
+
 func focus_search() -> void:
+	if Gamepad.active and is_inside_tree():
+		_focus_entry()
+		return
 	if is_instance_valid(_search) and _search.is_inside_tree():
 		_search.grab_focus()
 
@@ -529,6 +546,8 @@ func _refresh_list(select: String = "") -> void:
 		if q != "":
 			b.tooltip_text = category_name(str(e["category"]))
 		b.pressed.connect(func(): show_entry(eid))
+		# P9-81: with the pad, moving through the list reads it (as the Archivo does).
+		b.focus_entered.connect(func(): if Gamepad.active: show_entry(eid))
 		b.set_meta("entry_id", eid)
 		_list_box.add_child(b)
 	if list.is_empty():

@@ -221,6 +221,7 @@ func _ready() -> void:
 		dev.pressed.connect(_show_dev_menu)
 		$Banner/Row.add_child(dev)
 	_refresh()
+	add_child(preload("res://scripts/hacienda/hub_pad.gd").new(self))  # P9-81: the gamepad
 	if not GameState.event_seen and GameState.active_event_id != "":
 		_show_event_card.call_deferred()
 	# P7-02: tutorial hints (the town, a week change, the first Reliquias).
@@ -1549,6 +1550,7 @@ func _show_hero_sheet(h: Dictionary) -> void:
 
 func _roster_row(h: Dictionary) -> Control:
 	var outer := VBoxContainer.new()
+	outer.set_meta("hero_uid", int(h.get("uid", 0)))
 	outer.add_theme_constant_override("separation", 2)
 	var row := HBoxContainer.new()
 	row.add_theme_constant_override("separation", 6)
