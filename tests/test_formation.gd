@@ -95,6 +95,7 @@ func _test_combat(fm) -> void:
 	print("Combat (controller + stage)")
 	var gs = root.get_node("GameState")
 	gs.reset_party_from_catalog()
+	load("res://scripts/domain/balance.gd").override("arenas.chance", 0.0)  # P9-22 has its own test
 	gs.start_mission()
 	_check(gs.party.map(func(h): return str(h["hero_id"])) == ["campesino", "montador", "abuela", "tecnologo"], "starting party stands in its classes' positions")
 	var node_id: String = ""
@@ -241,6 +242,7 @@ func _test_forced_moves(fm, gs, screen, cc) -> void:
 	bal.override("combat.hit_max", 1.0)
 	cc._resolve_hero_attack(mont, patada, [e1])
 	bal.reset()
+	bal.override("arenas.chance", 0.0)
 	await cc._apply_queued_moves()
 	_check(fm.position_of(e1, cc.enemies) == 2, "Patada de Corral pushes the enemy it hits back one position")
 	var body: String = load("res://scripts/ui/skill_button.gd").body_for(gs.hero_skill(mont, "patada_de_corral"))

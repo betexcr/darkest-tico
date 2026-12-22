@@ -158,6 +158,40 @@
       "see": ["status_guardia", "status_cuidando"]
     },
     {
+      "id": "ataque_anunciado",
+      "category": "combate",
+      "title": "Ataques anunciados",
+      "text": "Los jefes y los élites avisan su ataque más fuerte un turno antes: al terminar su turno les sale encima una señal de peligro con un «!». El golpe cae en su turno siguiente y pega un {telegraph.power_pct}% más; si va para un solo héroe, ese héroe siempre alcanza a jugar antes.",
+      "bullets": [
+        "Guardia: recibe solo el {combat.guard_mult%} del daño y del estrés, aunque el ataque sea mágico.",
+        "Atarantarlo o tumbarlo antes lo cancela.",
+        "Si va para un solo héroe y él se sale de las posiciones que alcanza, falla.",
+        "Pase el mouse por la señal para ver qué viene y para quién."
+      ],
+      "see": ["guardia", "jefes", "status_aturdido"]
+    },
+    {
+      "id": "lugares",
+      "category": "combate",
+      "title": "Lugares con maña",
+      "text": "Algunas peleas corrientes (más o menos {arenas.chance%} de ellas) pasan en un lugar con su propia regla, igual para los dos bandos: ni los jefes, ni los élites, ni las emboscadas. El letrero arriba de la pelea dice cuál es, y al pasarle el mouse, qué hace.",
+      "bullets": [
+        "El lugar nunca baja a un héroe de 1 PV, pero a un enemigo sí lo puede tumbar."
+      ],
+      "see": ["posicion", "guardia"]
+    },
+    {
+      "id": "combos",
+      "category": "combate",
+      "title": "Combos de cuadrilla",
+      "text": "Cuando un héroe le deja un estado a un enemigo, le abre la puerta a un compañero: ciertas habilidades aprovechan ese estado y pegan más fuerte. El combo lo tiene que rematar otro héroe, y cada vez que se deja el estado sirve para un combo; el estado no se quita.",
+      "bullets": [
+        "La habilidad con un combo listo sale con marco dorado y dos aros enlazados; el mensaje al pasar el mouse dice cuál es y contra quién.",
+        "El que falla el golpe no gasta el combo."
+      ],
+      "see": ["status_fichado", "status_sangrado", "status_salado", "status_aturdido", "status_amarrado"]
+    },
+    {
       "id": "retirada",
       "category": "combate",
       "title": "Retirada",

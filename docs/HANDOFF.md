@@ -17,6 +17,26 @@ Newest entry first. Every agent session ends by adding an entry here (rules: [..
 
 ---
 
+## 2026-12-22 (112) — P9-20, P9-21, P9-22 — combos, announced attacks, special places
+- **Agent / branch:** Claude Code (orchestrator + task agent) / `betomm/kind-shannon-q7eqk0`
+- **Status after session:** P9-20 done; P9-21 review; P9-22 review.
+- **P9-20:**
+  - Changed: also tools/sim_policy.gd (the bot uses ready combos and opens for companions). tests/test_bonds.gd got a missing stub function and a fixed chance: it only passed with a lucky roll.
+  - Verified: `validate_data.py` 0 errors. Full suite on the final merge with betomm/kind-shannon-q7eqk0 (0a22700): 65/65 pass. Sims (300 chains per boss row, 200 per class cell) in docs/playtests/2026-12-21-p9-combat.md. Screenshot looked at.
+  - Not verified: a human playing it. The new texts are not in English yet.
+  - Decided for the owner: only another hero can finish a combo; thrown items don't open one. *Pieza Marcada* is +8% crit, down from +12%, to keep the Pistero inside ±8.
+- **P9-21:**
+  - Changed: also tools/sim_policy.gd (the bot guards or stuns against an announced attack) and the enemy panel.
+  - Verified: `validate_data.py` 0 errors. Full suite on the final merge with betomm/kind-shannon-q7eqk0 (0a22700): 65/65 pass. Sims (300 chains per boss row, 200 per class cell) in docs/playtests/2026-12-21-p9-combat.md. Screenshots looked at (tools/screens/fight_systems_screenshot.gd).
+  - Not verified: whole campaigns (soak), a human playing it, and any boss sim after the last two merges (new enemies, trinkets, class paths). El Mico Malo (P9-51) got its announced attack, *Jalón de cola*, in the merge: tested by the suite, not simmed. The new texts are not in English yet (locale/ not committed).
+  - Decided for the owner: +10%, not +25% (+25% dropped Ruinas Campeón from 58% to 27%). The usual initiative stays: moving the enemy to the end of the round made bosses harder. An announced attack is never redirected to the rescued neighbour.
+- **P9-22:**
+  - Changed: eight older combat tests set `arenas.chance` to 0 so a drawn place can't upset their numbers.
+  - Verified: `validate_data.py` 0 errors. Full suite on the final merge with betomm/kind-shannon-q7eqk0 (0a22700): 65/65 pass. Sims (300 chains per boss row, 200 per class cell) in docs/playtests/2026-12-21-p9-combat.md. Screenshot looked at.
+  - Not verified: a human playing it. The bot doesn't push enemies onto the bad spot on purpose. The new texts are not in English yet.
+  - Decided for the owner: a place never drops a hero below 1 PV but can kill an enemy; a hero on Guard is spared from its round damage; the Portón has none.
+- **Next step:** P9-10e (mission balance and the bot), then P9-98; watch Cañaverales Campeón (54%, band 55-70) there.
+
 ## 2026-12-22 (111) — P9-32, P9-31a, P9-31b — renaming; two paths per class
 - **Agent / branch:** Claude Code (orchestrator + task agent) / `betomm/kind-shannon-q7eqk0`
 - **Status after session:** P9-32 done; P9-31a done; P9-31b review.

@@ -24,6 +24,9 @@
     "fight_start": "a fight starts (combat_controller.gd start)",
     "boss": "a boss fight starts",
     "hero_turn": "a hero's turn starts",
+    "arena": "a fight starts in one of the region's special places (combat_controller.gd start)",
+    "combo": "a hero leaves a status a companion's combo can use (combat_controller.gd _strike)",
+    "announce": "a boss or elite announces its big attack (combat_controller.gd _announce_next)",
     "stress": "a hero gains stress in a fight",
     "al_borde": "a hero falls Al Borde (combat, or a trap / curio on the map)",
     "quebranto": "a hero's resolve test ends in a Quebranto",
@@ -107,6 +110,27 @@
       "title": "Su turno",
       "text": "Escoja una habilidad y después el blanco. «Guardia» gasta el turno: hasta el próximo, el héroe recibe solo el {combat.guard_mult%} del daño físico (la magia pasa igual). «Moverse» lo cambia de lugar con un vecino. Usar un objeto también gasta el turno.",
       "glossary": "guardia"
+    },
+    {
+      "id": "lugar_con_mana",
+      "trigger": "arena",
+      "title": "Un lugar con maña",
+      "text": "Esta pelea pasa en un lugar con su propia regla, y vale igual para ellos que para ustedes. Pase el mouse por el letrero de arriba para ver qué hace y cómo sacarle provecho.",
+      "glossary": "lugares"
+    },
+    {
+      "id": "combo_listo",
+      "trigger": "combo",
+      "title": "Combo de cuadrilla",
+      "text": "Ese estado le abre la puerta a un compañero. En su turno, la habilidad con marco dorado y dos aros enlazados remata el combo: pega más fuerte y a veces cura, calma o ataranta.",
+      "glossary": "combos"
+    },
+    {
+      "id": "ataque_anunciado",
+      "trigger": "announce",
+      "title": "¡Viene un golpe grande!",
+      "text": "La señal de peligro sobre el enemigo avisa que prepara su ataque más fuerte para su próximo turno. Póngase en Guardia (aquí también frena la magia), atarántelo, túmbelo o saque al blanco de donde alcanza.",
+      "glossary": "ataque_anunciado"
     },
     {
       "id": "estres",

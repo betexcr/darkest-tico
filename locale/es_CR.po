@@ -10,7 +10,7 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: tools/extract_strings.py\n"
 
-#: scripts/ui/glossary_card.gd:262
+#: scripts/ui/glossary_card.gd:269
 #, c-format
 msgid ""
 "\n"
@@ -55,7 +55,7 @@ msgstr ""
 msgid "  %s %+d PV."
 msgstr ""
 
-#: scripts/combat/combat_controller.gd:860
+#: scripts/combat/combat_controller.gd:954
 #, c-format
 msgid "  %s %s a la posición %d."
 msgstr ""
@@ -70,67 +70,72 @@ msgstr ""
 msgid "  %s (paranoia) no se deja ayudar."
 msgstr ""
 
-#: scripts/combat/combat_controller.gd:640
+#: scripts/combat/combat_controller.gd:701 scripts/combat/combat_controller.gd:874
 #, c-format
 msgid "  %s +%d PV"
 msgstr ""
 
-#: scripts/combat/combat_controller.gd:1577
+#: scripts/combat/combat_controller.gd:1747
 #, c-format
 msgid "  %s aguanta el empujón y no se mueve."
 msgstr ""
 
-#: scripts/combat/combat_controller.gd:652
+#: scripts/combat/combat_controller.gd:713
 #, c-format
 msgid "  %s cuida a %s (recibe sus golpes)."
 msgstr ""
 
-#: scripts/combat/combat_controller.gd:1032
+#: scripts/combat/combat_controller.gd:1126
 #, c-format
 msgid "  %s es inmune a %s."
 msgstr ""
 
-#: scripts/combat/combat_controller.gd:1184
+#: scripts/combat/combat_controller.gd:1292
 #, c-format
 msgid "  %s esquiva."
 msgstr ""
 
-#: scripts/combat/combat_controller.gd:656 scripts/combat/combat_controller.gd:840
+#: scripts/combat/combat_controller.gd:717 scripts/combat/combat_controller.gd:934
 #, c-format
 msgid "  %s estrés -%d"
 msgstr ""
 
-#: scripts/combat/combat_controller.gd:855 scripts/combat/combat_controller.gd:1573
+#: scripts/combat/combat_controller.gd:949 scripts/combat/combat_controller.gd:1743
 #, c-format
 msgid "  %s está amarrado: no se mueve."
 msgstr ""
 
-#: scripts/combat/combat_controller.gd:1277
+#: scripts/combat/combat_controller.gd:1444
 #, c-format
 msgid "  %s está embargado: no se cura."
 msgstr ""
 
-#: scripts/combat/combat_controller.gd:672
+#: scripts/combat/combat_controller.gd:733
 #, c-format
 msgid "  %s no lleva accesorios que pulir."
 msgstr ""
 
-#: scripts/combat/combat_controller.gd:1585
+#: scripts/combat/combat_controller.gd:1755
 #, c-format
 msgid "  %s pasa a la posición %d (%s)."
 msgstr ""
 
-#: scripts/combat/combat_controller.gd:948
+#: scripts/combat/combat_controller.gd:1042
 #, c-format
 msgid "  %s pierde %d%% de protección."
 msgstr ""
 
-#: scripts/combat/combat_controller.gd:667
+#: scripts/combat/combat_controller.gd:1218
+#, c-format
+msgid "  %s pierde el hilo: no hay %s."
+msgstr ""
+
+#: scripts/combat/combat_controller.gd:728
 #, c-format
 msgid "  %s queda en guardia"
 msgstr ""
 
-#: scripts/combat/combat_controller.gd:664
+#: scripts/combat/combat_controller.gd:725
 #, c-format
 msgid "  %s queda limpio: %s"
 msgstr ""
@@ -140,32 +145,37 @@ msgstr ""
 msgid "  %s queda limpio: %s."
 msgstr ""
 
-#: scripts/combat/combat_controller.gd:1210
+#: scripts/combat/combat_controller.gd:1322
 #, c-format
 msgid "  %s recibe %d."
 msgstr ""
 
-#: scripts/combat/combat_controller.gd:1036
+#: scripts/combat/combat_controller.gd:1130
 #, c-format
 msgid "  %s resiste %s."
 msgstr ""
 
-#: scripts/combat/combat_controller.gd:946
+#: scripts/combat/combat_controller.gd:476
+#, c-format
+msgid "  %s se cubre y no le pasa nada."
+msgstr ""
+
+#: scripts/combat/combat_controller.gd:1040
 #, c-format
 msgid "  %s se endurece: +%d%% protección."
 msgstr ""
 
-#: scripts/combat/combat_controller.gd:836
+#: scripts/combat/combat_controller.gd:930
 #, c-format
 msgid "  %s se repone: +%d PV"
 msgstr ""
 
-#: scripts/combat/combat_controller.gd:712
+#: scripts/combat/combat_controller.gd:773
 #, c-format
 msgid "  %s viene en movimiento: %s."
 msgstr ""
 
-#: scripts/combat/combat_controller.gd:660
+#: scripts/combat/combat_controller.gd:721
 #, c-format
 msgid "  %s ya no está %s"
 msgstr ""
@@ -180,52 +190,57 @@ msgstr ""
 msgid "  %s: %s por %d peleas."
 msgstr ""
 
-#: scripts/combat/combat_controller.gd:675
+#: scripts/combat/combat_controller.gd:497
+#, c-format
+msgid "  %s: -%d PV"
+msgstr ""
+
+#: scripts/combat/combat_controller.gd:736
 #, c-format
 msgid "  %s: accesorios pulidos (%s)"
 msgstr ""
 
-#: scripts/combat/combat_controller.gd:336 scripts/combat/combat_controller.gd:446 scripts/combat/combat_controller.gd:1226
+#: scripts/combat/combat_controller.gd:349 scripts/combat/combat_controller.gd:461 scripts/combat/combat_controller.gd:1340
 #, c-format
 msgid "  %s: estrés +%d"
 msgstr ""
 
-#: scripts/combat/combat_controller.gd:721
+#: scripts/combat/combat_controller.gd:782
 #, c-format
 msgid "  %s: estrés +%d (costo)"
 msgstr ""
 
-#: scripts/combat/combat_controller.gd:986
+#: scripts/combat/combat_controller.gd:1080
 #, c-format
 msgid "  Aparece %s."
 msgstr ""
 
-#: scripts/combat/combat_controller.gd:1317
+#: scripts/combat/combat_controller.gd:1484
 #, c-format
 msgid "  El crítico anima a la cuadrilla: estrés -%d a todos."
 msgstr ""
 
-#: scripts/combat/combat_controller.gd:1218
+#: scripts/combat/combat_controller.gd:1330
 #, c-format
 msgid "  Las alas apagan un poco la luz (%d)."
 msgstr ""
 
-#: scripts/combat/combat_controller.gd:965
+#: scripts/combat/combat_controller.gd:1059
 #, c-format
 msgid "  Llega %s."
 msgstr ""
 
-#: scripts/combat/combat_controller.gd:1034
+#: scripts/combat/combat_controller.gd:1128
 #, c-format
 msgid "  ¡%s es débil a %s!"
 msgstr ""
 
-#: scripts/combat/combat_controller.gd:1203
+#: scripts/combat/combat_controller.gd:1315
 #, c-format
 msgid "  ¡CRÍTICO de %s!"
 msgstr ""
 
-#: scripts/combat/combat_controller.gd:776
+#: scripts/combat/combat_controller.gd:844
 #, c-format
 msgid "  ¡Era un reflejo! %s se asusta."
 msgstr ""
@@ -235,7 +250,7 @@ msgctxt "i18n:percent"
 msgid " %"
 msgstr ""
 
-#: scripts/combat/battle_unit.gd:370
+#: scripts/combat/battle_unit.gd:375
 #, c-format
 msgid " (%d golpe)"
 msgid_plural " (%d golpes)"
@@ -249,7 +264,7 @@ msgid_plural " (%d nuevos)"
 msgstr[0] ""
 msgstr[1] ""
 
-#: scripts/combat/battle_unit.gd:364
+#: scripts/combat/battle_unit.gd:369
 #, c-format
 msgid " (%d PV por turno)"
 msgstr ""
@@ -261,12 +276,12 @@ msgid_plural " (%d turnos)"
 msgstr[0] ""
 msgstr[1] ""
 
-#: scripts/combat/battle_unit.gd:368
+#: scripts/combat/battle_unit.gd:373
 #, c-format
 msgid " (+%d estrés por turno)"
 msgstr ""
 
-#: scripts/combat/battle_unit.gd:366
+#: scripts/combat/battle_unit.gd:371
 #, c-format
 msgid " (+%d PV por turno)"
 msgstr ""
@@ -294,12 +309,12 @@ msgstr ""
 msgid " (gasta %s)"
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:966
+#: scripts/expedition/expedition_screen.gd:973
 #, c-format
 msgid " (ideal %s)"
 msgstr ""
 
-#: scripts/combat/combat_controller.gd:1176
+#: scripts/combat/combat_controller.gd:1284
 msgid " (mágico)"
 msgstr ""
 
@@ -322,20 +337,20 @@ msgstr ""
 msgid " a %s"
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:1593
+#: scripts/expedition/expedition_screen.gd:1600
 msgid " Alguien hace guardia: no habrá emboscada."
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:2097
+#: scripts/expedition/expedition_screen.gd:2108
 msgid " Amanece."
 msgstr ""
 
-#: scripts/autoload/game_state.gd:290 scripts/expedition/expedition_screen.gd:788
+#: scripts/autoload/game_state.gd:290 scripts/expedition/expedition_screen.gd:795
 #, c-format
 msgid " de %s"
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:1926
+#: scripts/expedition/expedition_screen.gd:1935
 msgid " De una emboscada no hay retirada."
 msgstr ""
 
@@ -344,12 +359,12 @@ msgstr ""
 msgid " Descansen en paz: %s."
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:1916
+#: scripts/expedition/expedition_screen.gd:1925
 #, c-format
 msgid " Desde la posición %d, %s."
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:1925
+#: scripts/expedition/expedition_screen.gd:1934
 #, c-format
 msgid " La maldición de %s no los deja salir."
 msgstr ""
@@ -429,7 +444,7 @@ msgstr ""
 msgid " · Virtud: %s"
 msgstr ""
 
-#: scripts/combat/battle_unit.gd:374
+#: scripts/combat/battle_unit.gd:379
 #, c-format
 msgid " — %d turno"
 msgid_plural " — %d turnos"
@@ -503,12 +518,12 @@ msgstr ""
 msgid "%% de crítico"
 msgstr ""
 
-#: scripts/ui/glossary_card.gd:306
+#: scripts/ui/glossary_card.gd:313
 #, c-format
 msgid "%+d de crítico de los enemigos"
 msgstr ""
 
-#: scripts/ui/glossary_card.gd:304
+#: scripts/ui/glossary_card.gd:311
 #, c-format
 msgid "%+d de precisión de los héroes"
 msgstr ""
@@ -518,7 +533,7 @@ msgstr ""
 msgid "%+d estrés"
 msgstr ""
 
-#: scripts/ui/glossary_card.gd:311
+#: scripts/ui/glossary_card.gd:318
 #, c-format
 msgid "%+d para desarmar trampas"
 msgstr ""
@@ -528,17 +543,17 @@ msgstr ""
 msgid "%+d ₡ para la hacienda"
 msgstr ""
 
-#: scripts/ui/glossary_card.gd:305
+#: scripts/ui/glossary_card.gd:312
 #, c-format
 msgid "%+d%% de daño de los enemigos"
 msgstr ""
 
-#: scripts/ui/glossary_card.gd:307
+#: scripts/ui/glossary_card.gd:314
 #, c-format
 msgid "%+d%% de estrés en las peleas"
 msgstr ""
 
-#: scripts/ui/glossary_card.gd:308
+#: scripts/ui/glossary_card.gd:315
 #, c-format
 msgid "%+d%% de plata en peleas y curiosidades"
 msgstr ""
@@ -584,26 +599,26 @@ msgid_plural "%d Fragmentos Infernales"
 msgstr[0] ""
 msgstr[1] ""
 
-#: scripts/expedition/expedition_screen.gd:738
+#: scripts/expedition/expedition_screen.gd:745
 #, c-format
 msgid "%d golpe"
 msgid_plural "%d golpes"
 msgstr[0] ""
 msgstr[1] ""
 
-#: scripts/expedition/expedition_screen.gd:1917
+#: scripts/expedition/expedition_screen.gd:1926
 #, c-format
 msgid "%d habilidades no alcanzan"
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:720
+#: scripts/expedition/expedition_screen.gd:727
 #, c-format
 msgid "%d pelea"
 msgid_plural "%d peleas"
 msgstr[0] ""
 msgstr[1] ""
 
-#: scripts/combat/battle_unit.gd:334
+#: scripts/combat/battle_unit.gd:339
 #, c-format
 msgid "%d pelea más"
 msgid_plural "%d peleas más"
@@ -617,7 +632,7 @@ msgid_plural "%d piezas infernales por semana"
 msgstr[0] ""
 msgstr[1] ""
 
-#: scripts/expedition/expedition_screen.gd:732
+#: scripts/expedition/expedition_screen.gd:739
 #, c-format
 msgid "%d PV/turno"
 msgstr ""
@@ -629,14 +644,14 @@ msgid_plural "%d Reliquias"
 msgstr[0] ""
 msgstr[1] ""
 
-#: scripts/ui/glossary_card.gd:509
+#: scripts/ui/glossary_card.gd:516
 #, c-format
 msgid "%d resultado"
 msgid_plural "%d resultados"
 msgstr[0] ""
 msgstr[1] ""
 
-#: scripts/expedition/expedition_screen.gd:742
+#: scripts/expedition/expedition_screen.gd:749
 #, c-format
 msgid "%d turno"
 msgid_plural "%d turnos"
@@ -663,6 +678,11 @@ msgstr ""
 msgid "%d%% de %s"
 msgstr ""
 
+#: scripts/domain/combos.gd:135
+#, c-format
+msgid "%d%% de dejarlo %s"
+msgstr ""
+
 #: scripts/state/mission_state.gd:720
 #, c-format
 msgid "%d%% de la paga"
@@ -673,12 +693,17 @@ msgstr ""
 msgid "%d%% de que le dé la goma: −%d PV"
 msgstr ""
 
-#: scripts/ui/glossary_card.gd:309
+#: scripts/ui/glossary_card.gd:316
 #, c-format
 msgid "%d%% de que sorprendan a la cuadrilla"
 msgstr ""
 
-#: scripts/ui/glossary_card.gd:310
+#: scripts/domain/arena.gd:113
+#, c-format
+msgid "%d%% de quedar %s"
+msgstr ""
+
+#: scripts/ui/glossary_card.gd:317
 #, c-format
 msgid "%d%% de sorprender a los enemigos"
 msgstr ""
@@ -693,7 +718,7 @@ msgstr ""
 msgid "%d%% más"
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:707 scripts/expedition/victory_screen.gd:329 scripts/hacienda/hacienda_hub.gd:1599
+#: scripts/expedition/expedition_screen.gd:714 scripts/expedition/victory_screen.gd:329 scripts/hacienda/hacienda_hub.gd:1599
 #, c-format
 msgid "%d/%d XP"
 msgstr ""
@@ -708,12 +733,12 @@ msgstr ""
 msgid "%d–%d cuartos · nivel %d · %s"
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:792
+#: scripts/expedition/expedition_screen.gd:799
 #, c-format
 msgid "%d–%d daño"
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:1440
+#: scripts/expedition/expedition_screen.gd:1447
 #, c-format
 msgid ""
 "%s\n"
@@ -757,12 +782,12 @@ msgstr ""
 msgid "%s %s (%d pts.)%s — %s"
 msgstr ""
 
-#: scripts/combat/combat_controller.gd:1481
+#: scripts/combat/combat_controller.gd:1651
 #, c-format
 msgid "%s %s: llega %s."
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:1570
+#: scripts/expedition/expedition_screen.gd:1577
 #, c-format
 msgid "%s (%d gallo pinto): %s"
 msgstr ""
@@ -792,12 +817,12 @@ msgstr ""
 msgid "%s (%s, Resolución %d) espera en la terminal."
 msgstr ""
 
-#: scripts/combat/combat_controller.gd:1153
+#: scripts/combat/combat_controller.gd:1259
 #, c-format
 msgid "%s (abnegación) se interpone por %s."
 msgstr ""
 
-#: scripts/combat/combat_controller.gd:707
+#: scripts/combat/combat_controller.gd:768
 #, c-format
 msgid "%s (bravata) agita la candela para lucirse: Luz -%d."
 msgstr ""
@@ -812,7 +837,7 @@ msgstr ""
 msgid "%s (desesperanza): «¡Aquí nos morimos todos!»"
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:1133
+#: scripts/expedition/expedition_screen.gd:1140
 #, c-format
 msgid "%s (despejado)."
 msgstr ""
@@ -822,7 +847,7 @@ msgstr ""
 msgid "%s (esperanza) anima a la cuadrilla: -%d estrés."
 msgstr ""
 
-#: scripts/combat/combat_controller.gd:701
+#: scripts/combat/combat_controller.gd:762
 #, c-format
 msgid "%s (ira ciega) hiere a %s por %d"
 msgstr ""
@@ -837,23 +862,23 @@ msgstr ""
 msgid "%s (nivel %d)"
 msgstr ""
 
-#: scripts/combat/combat_controller.gd:222
+#: scripts/combat/combat_controller.gd:235
 #, c-format
 msgid "%s (paranoia) desconfía y no usa %s."
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:1636
+#: scripts/expedition/expedition_screen.gd:1643
 #, c-format
 msgid "%s (PV %d/%d, estrés %d)"
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:1892 scripts/hacienda/hacienda_hub.gd:1088 scripts/hacienda/hacienda_hub.gd:1249 scripts/hacienda/hacienda_hub.gd:1468
+#: scripts/expedition/expedition_screen.gd:1900 scripts/hacienda/hacienda_hub.gd:1088 scripts/hacienda/hacienda_hub.gd:1249 scripts/hacienda/hacienda_hub.gd:1468
 #: scripts/ui/spec_box.gd:76
 #, c-format
 msgid "%s (rango %d)"
 msgstr ""
 
-#: scripts/combat/combat_controller.gd:983
+#: scripts/combat/combat_controller.gd:1077
 #, c-format
 msgid "%s (reflejo)"
 msgstr ""
@@ -873,12 +898,12 @@ msgstr ""
 msgid "%s Ahora: %s."
 msgstr ""
 
-#: scripts/combat/combat_controller.gd:1265
+#: scripts/combat/combat_controller.gd:1432
 #, c-format
 msgid "%s bloquea con su guardia: daño reducido a %d."
 msgstr ""
 
-#: scripts/combat/combat_controller.gd:324
+#: scripts/combat/combat_controller.gd:337
 #, c-format
 msgid "%s busca por dónde salir, pero les cierran el paso: no hay retirada este turno."
 msgstr ""
@@ -888,7 +913,7 @@ msgstr ""
 msgid "%s cae a Al Borde por el colapso."
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:1398
+#: scripts/expedition/expedition_screen.gd:1405
 #, c-format
 msgid "%s cae en la pelea"
 msgstr ""
@@ -913,7 +938,7 @@ msgstr ""
 msgid "%s compra %s al %d%% del precio"
 msgstr ""
 
-#: scripts/combat/combat_controller.gd:1161
+#: scripts/combat/combat_controller.gd:1269
 #, c-format
 msgid "%s cubre a %s."
 msgstr ""
@@ -923,7 +948,17 @@ msgstr ""
 msgid "%s de %s: rango %d %s — %s"
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:1451
+#: scripts/domain/arena.gd:108
+#, c-format
+msgid "%s de daño"
+msgstr ""
+
+#: scripts/domain/arena.gd:108
+#, c-format
+msgid "%s de daño (%s)"
+msgstr ""
+
+#: scripts/expedition/expedition_screen.gd:1458
 #, c-format
 msgid "%s desarma la trampa. ¡Qué nivel!"
 msgstr ""
@@ -948,7 +983,7 @@ msgstr ""
 msgid "%s escoge su camino: %s."
 msgstr ""
 
-#: scripts/combat/combat_controller.gd:351
+#: scripts/combat/combat_controller.gd:364
 #, c-format
 msgid "%s espera."
 msgstr ""
@@ -958,7 +993,7 @@ msgstr ""
 msgid "%s está Al Borde!"
 msgstr ""
 
-#: scripts/domain/status_effects.gd:321
+#: scripts/domain/status_effects.gd:323
 #, c-format
 msgid "%s está atarantado y pierde el turno."
 msgstr ""
@@ -983,7 +1018,7 @@ msgstr ""
 msgid "%s está ocupado en %s esta semana."
 msgstr ""
 
-#: scripts/combat/combat_controller.gd:733
+#: scripts/combat/combat_controller.gd:794
 #, c-format
 msgid "%s falla %s."
 msgstr ""
@@ -993,12 +1028,12 @@ msgstr ""
 msgid "%s ha caído."
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:2123
+#: scripts/expedition/expedition_screen.gd:2134
 #, c-format
 msgid "%s ha caído. La corrupción del sótano retrocede… por ahora."
 msgstr ""
 
-#: scripts/combat/combat_controller.gd:1426
+#: scripts/combat/combat_controller.gd:1596
 #, c-format
 msgid "%s le guarda rencor a %s por curar (+%d%% de daño contra él)."
 msgstr ""
@@ -1020,7 +1055,7 @@ msgid_plural "%s Mejoras del edificio (%d/%d) — %d Reliquias del Abuelo"
 msgstr[0] ""
 msgstr[1] ""
 
-#: scripts/combat/combat_controller.gd:538
+#: scripts/combat/combat_controller.gd:595
 #, c-format
 msgid "%s no actúa (cobardía)."
 msgstr ""
@@ -1030,17 +1065,17 @@ msgstr ""
 msgid "%s no aguantó. El encargo se perdió."
 msgstr ""
 
-#: scripts/combat/combat_controller.gd:1075
+#: scripts/combat/combat_controller.gd:1174
 #, c-format
 msgid "%s no alcanza a nadie y espera."
 msgstr ""
 
-#: scripts/combat/combat_controller.gd:1078
+#: scripts/combat/combat_controller.gd:1177
 #, c-format
 msgid "%s no alcanza a nadie y se reacomoda (posición %d)."
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:2120
+#: scripts/expedition/expedition_screen.gd:2131
 #, c-format
 msgid "%s no cabe en la alforja."
 msgstr ""
@@ -1060,7 +1095,7 @@ msgstr ""
 msgid "%s no quiere ir a una expedición tan fácil: suba la dificultad o cambie la cuadrilla."
 msgstr ""
 
-#: scripts/combat/combat_controller.gd:248 scripts/expedition/expedition_screen.gd:1044
+#: scripts/combat/combat_controller.gd:261 scripts/expedition/expedition_screen.gd:1051
 #, c-format
 msgid "%s no se usa en combate."
 msgstr ""
@@ -1100,12 +1135,12 @@ msgstr ""
 msgid "%s no va en ese espacio."
 msgstr ""
 
-#: scripts/combat/combat_controller.gd:373
+#: scripts/combat/combat_controller.gd:386
 #, c-format
 msgid "%s pasa a la posición %d (%s, a la %d)."
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:903
+#: scripts/expedition/expedition_screen.gd:910
 #, c-format
 msgid "%s pasa a la posición %d."
 msgstr ""
@@ -1135,7 +1170,7 @@ msgstr ""
 msgid "%s pasa la semana en la Clínica de Espantos. No sale de expedición."
 msgstr ""
 
-#: scripts/domain/status_effects.gd:314
+#: scripts/domain/status_effects.gd:316
 #, c-format
 msgid "%s pierde %d PV (%s)."
 msgstr ""
@@ -1150,7 +1185,7 @@ msgstr ""
 msgid "%s pierde a %s: estrés +%d."
 msgstr ""
 
-#: scripts/combat/combat_controller.gd:1447
+#: scripts/combat/combat_controller.gd:1617
 #, c-format
 msgid "%s pita, pero no cabe nadie más."
 msgstr ""
@@ -1165,12 +1200,12 @@ msgstr ""
 msgid "%s queda limpio de todo mal%s."
 msgstr ""
 
-#: scripts/combat/combat_controller.gd:268
+#: scripts/combat/combat_controller.gd:281
 #, c-format
 msgid "%s recibe %d de daño."
 msgstr ""
 
-#: scripts/domain/status_effects.gd:309
+#: scripts/domain/status_effects.gd:311
 #, c-format
 msgid "%s recupera %d PV (sobado)."
 msgstr ""
@@ -1190,22 +1225,22 @@ msgstr ""
 msgid "%s resiste: no queda %s."
 msgstr ""
 
-#: scripts/combat/combat_controller.gd:1363 scripts/combat/combat_controller.gd:1380
+#: scripts/combat/combat_controller.gd:1533 scripts/combat/combat_controller.gd:1550
 #, c-format
 msgid "%s responde el golpe: %d a %s."
 msgstr ""
 
-#: scripts/combat/combat_controller.gd:1283
+#: scripts/combat/combat_controller.gd:1450
 #, c-format
 msgid "%s sale de Al Borde, pero queda convaleciente."
 msgstr ""
 
-#: scripts/combat/combat_controller.gd:1168
+#: scripts/combat/combat_controller.gd:1276
 #, c-format
 msgid "%s sale de las sombras."
 msgstr ""
 
-#: scripts/combat/combat_controller.gd:695
+#: scripts/combat/combat_controller.gd:756
 #, c-format
 msgid "%s sale de su escondite."
 msgstr ""
@@ -1220,7 +1255,7 @@ msgstr ""
 msgid "%s se aferra a la vida tras el colapso (%d%%)."
 msgstr ""
 
-#: scripts/combat/combat_controller.gd:390
+#: scripts/combat/combat_controller.gd:403
 #, c-format
 msgid "%s se cambia el equipo y pierde el turno."
 msgstr ""
@@ -1235,12 +1270,12 @@ msgstr ""
 msgid "%s se escapó, pero va dejando rastro: quedó marcado en el mapa."
 msgstr ""
 
-#: scripts/combat/combat_controller.gd:1147
+#: scripts/combat/combat_controller.gd:1253
 #, c-format
 msgid "%s se interpone y recibe el golpe dirigido a %s."
 msgstr ""
 
-#: scripts/combat/combat_controller.gd:301
+#: scripts/combat/combat_controller.gd:314
 #, c-format
 msgid "%s se pone en guardia (mitad de daño físico hasta su próximo turno)."
 msgstr ""
@@ -1282,7 +1317,12 @@ msgstr ""
 msgid "%s sube a resolución %d."
 msgstr ""
 
-#: scripts/combat/combat_controller.gd:889
+#: scripts/combat/combat_controller.gd:1413
+#, c-format
+msgid "%s suelta %s, pero %s ya no está ahí."
+msgstr ""
+
+#: scripts/combat/combat_controller.gd:983
 #, c-format
 msgid "%s suelta los %d colones que se había robado."
 msgstr ""
@@ -1292,32 +1332,32 @@ msgstr ""
 msgid "%s sufre la goma (-%d PV)."
 msgstr ""
 
-#: scripts/domain/status_effects.gd:318
+#: scripts/domain/status_effects.gd:320
 #, c-format
 msgid "%s tiene susto: estrés +%d."
 msgstr ""
 
-#: scripts/combat/combat_controller.gd:1092
+#: scripts/combat/combat_controller.gd:1191
 #, c-format
 msgid "%s usa %s contra %s: -%d PV."
 msgstr ""
 
-#: scripts/combat/combat_controller.gd:634
+#: scripts/combat/combat_controller.gd:695
 #, c-format
 msgid "%s usa %s → %s"
 msgstr ""
 
-#: scripts/combat/combat_controller.gd:1409
+#: scripts/combat/combat_controller.gd:1579
 #, c-format
 msgid "%s usa %s → %s."
 msgstr ""
 
-#: scripts/combat/combat_controller.gd:1176
+#: scripts/combat/combat_controller.gd:1284
 #, c-format
 msgid "%s usa %s%s."
 msgstr ""
 
-#: scripts/combat/combat_controller.gd:256 scripts/domain/camping_system.gd:249
+#: scripts/combat/combat_controller.gd:269 scripts/domain/camping_system.gd:249
 #, c-format
 msgid "%s usa %s."
 msgstr ""
@@ -1437,9 +1477,14 @@ msgstr ""
 msgid "%s — %s (%s, OpenGameArt)"
 msgstr ""
 
-#: scripts/combat/combat_controller.gd:779
+#: scripts/combat/combat_controller.gd:847
 #, c-format
 msgid "%s — %s a %s ¡CRÍTICO! %d"
+msgstr ""
+
+#: scripts/domain/combos.gd:158
+#, c-format
+msgid "%s — %s contra un %s: %s"
 msgstr ""
 
 #: scripts/hacienda/hacienda_hub.gd:551
@@ -1452,22 +1497,22 @@ msgstr ""
 msgid "%s — %s, -%d–%d estrés"
 msgstr ""
 
-#: scripts/combat/battle_unit.gd:210
+#: scripts/combat/battle_unit.gd:211
 #, c-format
 msgid "%s — clic para ver"
 msgstr ""
 
-#: scripts/combat/combat_controller.gd:164
+#: scripts/combat/combat_controller.gd:173
 #, c-format
 msgid "%s%s bloquea el paso."
 msgstr ""
 
-#: scripts/combat/combat_controller.gd:164
+#: scripts/combat/combat_controller.gd:173
 #, c-format
 msgid "%s%s bloquean el paso."
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:1753
+#: scripts/expedition/expedition_screen.gd:1760
 #, c-format
 msgid "%s%s no está: se perdió en la niebla."
 msgstr ""
@@ -1477,6 +1522,16 @@ msgstr ""
 msgid ""
 "%s%s — %s%s\n"
 "PV %d/%d · Estrés %d · Res. %d%s"
+msgstr ""
+
+#: scripts/domain/arena.gd:125
+#, c-format
+msgid "%s, cada ronda desde la %d: %s. La Guardia libra al héroe."
+msgstr ""
+
+#: scripts/domain/arena.gd:124
+#, c-format
+msgid "%s, desde la ronda %d y cada %d rondas: %s. La Guardia libra al héroe."
 msgstr ""
 
 #: scripts/state/expedition_state.gd:1256 scripts/ui/archive_log_page.gd:71
@@ -1491,12 +1546,12 @@ msgid ""
 "%s"
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:1480
+#: scripts/expedition/expedition_screen.gd:1487
 #, c-format
 msgid "%s. Algo te llama."
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:1150
+#: scripts/expedition/expedition_screen.gd:1157
 #, c-format
 msgid "%s. Por ahora, silencio."
 msgstr ""
@@ -1526,17 +1581,17 @@ msgstr ""
 msgid "%s: +%d PV."
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:1415
+#: scripts/expedition/expedition_screen.gd:1422
 #, c-format
 msgid "%s: +Virtud — %s"
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:1446
+#: scripts/expedition/expedition_screen.gd:1453
 #, c-format
 msgid "%s: -%d estrés"
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:1820
+#: scripts/expedition/expedition_screen.gd:1828
 #, c-format
 msgid "%s: elige a quién %s (clic en %s, o flechas y Enter; Esc o Cancelar para volver)."
 msgstr ""
@@ -1551,7 +1606,7 @@ msgstr ""
 msgid "%s: estrés +%d (hambre)."
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:1386
+#: scripts/expedition/expedition_screen.gd:1393
 #, c-format
 msgid "%s: no cabe en la alforja"
 msgstr ""
@@ -1561,7 +1616,7 @@ msgstr ""
 msgid "%s: no quedan cupos esta semana."
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:1412
+#: scripts/expedition/expedition_screen.gd:1419
 #, c-format
 msgid "%s: Quebranto — %s"
 msgstr ""
@@ -1591,7 +1646,7 @@ msgstr ""
 msgid "%s: «%s»"
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:1632
+#: scripts/expedition/expedition_screen.gd:1639
 #, c-format
 msgid "%s: ¿a quién? %s"
 msgstr ""
@@ -1652,7 +1707,7 @@ msgstr ""
 msgid "+%d candidatos en la terminal."
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:1363
+#: scripts/expedition/expedition_screen.gd:1370
 #, c-format
 msgid "+%d colones"
 msgstr ""
@@ -1669,9 +1724,14 @@ msgid_plural "+%d cupos por actividad"
 msgstr[0] ""
 msgstr[1] ""
 
-#: scripts/ui/glossary_card.gd:318
+#: scripts/ui/glossary_card.gd:325
 #, c-format
 msgid "+%d de estrés %s en cada paso"
+msgstr ""
+
+#: scripts/domain/arena.gd:110
+#, c-format
+msgid "+%d de estrés a los héroes"
 msgstr ""
 
 #: scripts/domain/building_upgrades.gd:139
@@ -1681,12 +1741,12 @@ msgid_plural "+%d espacios en la alforja"
 msgstr[0] ""
 msgstr[1] ""
 
-#: scripts/combat/combat_controller.gd:448 scripts/combat/combat_controller.gd:1764 scripts/expedition/expedition_screen.gd:796
+#: scripts/combat/combat_controller.gd:463 scripts/combat/combat_controller.gd:1942 scripts/expedition/expedition_screen.gd:803
 #, c-format
 msgid "+%d estrés"
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:736
+#: scripts/expedition/expedition_screen.gd:743
 #, c-format
 msgid "+%d estrés/turno"
 msgstr ""
@@ -1710,12 +1770,12 @@ msgstr[1] ""
 msgid "+%d PV a la cuadrilla."
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:734
+#: scripts/expedition/expedition_screen.gd:741
 #, c-format
 msgid "+%d PV/turno"
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:1367
+#: scripts/expedition/expedition_screen.gd:1374
 #, c-format
 msgid "+%d Reliquia del Abuelo"
 msgstr ""
@@ -1756,7 +1816,7 @@ msgstr ""
 msgid "+%d ₡ para la hacienda."
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:803
+#: scripts/expedition/expedition_screen.gd:810
 #, c-format
 msgid "+%d%% a fichados"
 msgstr ""
@@ -1766,12 +1826,22 @@ msgstr ""
 msgid "+%d%% de alivio"
 msgstr ""
 
-#: scripts/ui/skill_button.gd:167
+#: scripts/domain/combos.gd:128
+#, c-format
+msgid "+%d%% de crítico"
+msgstr ""
+
+#: scripts/domain/combos.gd:126
+#, c-format
+msgid "+%d%% de daño"
+msgstr ""
+
+#: scripts/ui/skill_button.gd:196
 #, c-format
 msgid "+%d%% de daño a enemigos grandes"
 msgstr ""
 
-#: scripts/ui/skill_button.gd:186
+#: scripts/ui/skill_button.gd:216
 #, c-format
 msgid "+%d%% de daño a: %s"
 msgstr ""
@@ -1792,12 +1862,12 @@ msgid_plural ", -%d Fragmentos Infernales"
 msgstr[0] ""
 msgstr[1] ""
 
-#: scripts/ui/skill_button.gd:191
+#: scripts/ui/skill_button.gd:221
 #, c-format
 msgid ", alcanza %s"
 msgstr ""
 
-#: scripts/combat/battle_unit.gd:716
+#: scripts/combat/battle_unit.gd:721
 #, c-format
 msgid "-%d estrés"
 msgstr ""
@@ -1821,54 +1891,54 @@ msgstr ""
 msgid "; las enfermedades, cuando sea. Cada tratamiento deja al héroe aquí el resto de la semana."
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:849
+#: scripts/expedition/expedition_screen.gd:856
 #, c-format
 msgid "[color=#88aaff]Inmune:[/color] %s"
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:597
+#: scripts/expedition/expedition_screen.gd:604
 msgid "[color=#999999]Con los Lentes del abuelo verías su vida exacta, sus ataques y sus debilidades.[/color]"
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:717
+#: scripts/expedition/expedition_screen.gd:724
 msgid "[color=#999999]Ninguno.[/color]"
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:847
+#: scripts/expedition/expedition_screen.gd:854
 #, c-format
 msgid "[color=#aaaaaa]Resiste:[/color] %s"
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:644
+#: scripts/expedition/expedition_screen.gd:651
 #, c-format
 msgid "[color=#dd8844]Al Borde: sobrevive al próximo golpe con [b]%d%%[/b].[/color]"
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:604
+#: scripts/expedition/expedition_screen.gd:611
 msgid "[color=#e8d7a8]Afinidades[/color]"
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:601
+#: scripts/expedition/expedition_screen.gd:608
 msgid "[color=#e8d7a8]Ataques[/color]"
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:713
+#: scripts/expedition/expedition_screen.gd:720
 msgid "[color=#e8d7a8]Efectos[/color]"
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:611
+#: scripts/expedition/expedition_screen.gd:618
 msgid ""
 "[color=#e8d7a8]Resistencias[/color]\n"
 "[color=#999999]Con los Lentes del abuelo verías sus resistencias.[/color]"
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:772
+#: scripts/expedition/expedition_screen.gd:779
 msgid ""
 "[color=#e8d7a8]Resistencias[/color]\n"
 "[table=6]"
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:845
+#: scripts/expedition/expedition_screen.gd:852
 #, c-format
 msgid "[color=#ffcc55]Débil:[/color] %s"
 msgstr ""
@@ -1891,15 +1961,20 @@ msgstr ""
 msgid "A la venta: clic para comprar. El taller compra armas y armaduras usadas a la mitad del precio (arrastre aquí o use el modo vender). Los accesorios se compran y se venden en la Feria Nocturna."
 msgstr ""
 
-#: scripts/ui/skill_button.gd:142
+#: scripts/domain/arena.gd:128
+#, c-format
+msgid "A quien empujen, jalen o revuelvan: %s."
+msgstr ""
+
+#: scripts/ui/skill_button.gd:171
 msgid "a sí mismo"
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:794 scripts/ui/archive_bestiary_page.gd:113 scripts/ui/glossary_card.gd:317 scripts/ui/skill_button.gd:142
+#: scripts/expedition/expedition_screen.gd:801 scripts/ui/archive_bestiary_page.gd:113 scripts/ui/glossary_card.gd:324 scripts/ui/skill_button.gd:171
 msgid "a toda la cuadrilla"
 msgstr ""
 
-#: scripts/ui/glossary_card.gd:317
+#: scripts/ui/glossary_card.gd:324
 msgid "a un héroe al azar"
 msgstr ""
 
@@ -1911,7 +1986,7 @@ msgstr ""
 msgid "Abandonadas"
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:1166
+#: scripts/expedition/expedition_screen.gd:1173
 msgid "Abandonar expedición"
 msgstr ""
 
@@ -1941,7 +2016,7 @@ msgstr ""
 msgid "Abrir página de reportes"
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:1539
+#: scripts/expedition/expedition_screen.gd:1546
 msgid "Acampar"
 msgstr ""
 
@@ -1986,7 +2061,7 @@ msgstr ""
 msgid "Agua"
 msgstr ""
 
-#: scripts/combat/combat_controller.gd:1579
+#: scripts/combat/combat_controller.gd:1749
 msgid "Aguanta"
 msgstr ""
 
@@ -1995,7 +2070,7 @@ msgstr ""
 msgid "Aguanta: %s"
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:1220
+#: scripts/expedition/expedition_screen.gd:1227
 msgid "Aguantar el hambre"
 msgstr ""
 
@@ -2008,11 +2083,11 @@ msgstr ""
 msgid "Ahora no"
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:1057
+#: scripts/expedition/expedition_screen.gd:1064
 msgid "Ahora no."
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:1034
+#: scripts/expedition/expedition_screen.gd:1041
 msgid "Ahora no: espera el turno del héroe que se va a cambiar."
 msgstr ""
 
@@ -2041,11 +2116,11 @@ msgstr ""
 msgid "Al %d%% de PV: %s"
 msgstr ""
 
-#: scripts/ui/skill_button.gd:142
+#: scripts/ui/skill_button.gd:171
 msgid "al aliado elegido"
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:972
+#: scripts/expedition/expedition_screen.gd:979
 msgid "Al Borde"
 msgstr ""
 
@@ -2072,12 +2147,12 @@ msgstr ""
 msgid "Al subir: %s"
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:808
+#: scripts/expedition/expedition_screen.gd:815
 #, c-format
 msgid "alcanza %s"
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:1897 scenes/expedition/expedition_screen.tscn:353 scenes/hacienda/hacienda_hub.tscn:147
+#: scripts/expedition/expedition_screen.gd:1906 scenes/expedition/expedition_screen.tscn:353 scenes/hacienda/hacienda_hub.tscn:147
 msgid "Alforja"
 msgstr ""
 
@@ -2090,7 +2165,7 @@ msgstr ""
 msgid "Alforja (I)"
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:2011
+#: scripts/expedition/expedition_screen.gd:2021
 #, c-format
 msgid "Alforja de %s: elige un artículo (gasta el turno)."
 msgstr ""
@@ -2099,7 +2174,7 @@ msgstr ""
 msgid "Algo les cierra el paso."
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:1442 scripts/expedition/expedition_screen.gd:1446 scripts/expedition/expedition_screen.gd:1451
+#: scripts/expedition/expedition_screen.gd:1449 scripts/expedition/expedition_screen.gd:1453 scripts/expedition/expedition_screen.gd:1458
 msgid "Alguien"
 msgstr ""
 
@@ -2112,18 +2187,23 @@ msgstr ""
 msgid "Alguien tiene que salir de expedición: %s es el único libre."
 msgstr ""
 
-#: scripts/ui/skill_button.gd:14
+#: scripts/ui/skill_button.gd:15
 msgid "Alivia "
 msgstr ""
 
-#: scripts/ui/skill_button.gd:131
+#: scripts/ui/skill_button.gd:160
 #, c-format
 msgid "Alivia %d de estrés"
 msgstr ""
 
-#: scripts/ui/skill_button.gd:174
+#: scripts/ui/skill_button.gd:203
 #, c-format
 msgid "alivia %d de estrés"
+msgstr ""
+
+#: scripts/domain/combos.gd:132
+#, c-format
+msgid "alivia %d de estrés a la cuadrilla"
 msgstr ""
 
 #: scripts/state/mission_state.gd:458
@@ -2133,7 +2213,7 @@ msgid_plural "Anda hacia el %s, a %d cuartos de aquí."
 msgstr[0] ""
 msgstr[1] ""
 
-#: scripts/expedition/expedition_screen.gd:1178
+#: scripts/expedition/expedition_screen.gd:1185
 #, c-format
 msgid "Apagar la candela (-%d Luz)"
 msgstr ""
@@ -2188,7 +2268,7 @@ msgstr ""
 msgid "Arma de"
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:968
+#: scripts/expedition/expedition_screen.gd:975
 #, c-format
 msgid "Arma de %s"
 msgstr ""
@@ -2264,21 +2344,25 @@ msgstr ""
 msgid "Así no tendría con qué pegarle al enemigo de adelante."
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:1821
+#: scripts/expedition/expedition_screen.gd:1829
 msgid "atacar"
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:819
+#: scripts/expedition/expedition_screen.gd:826
 msgid "ataque básico"
 msgstr ""
 
-#: scripts/ui/skill_button.gd:14
+#: scripts/ui/skill_button.gd:15
 msgid "Ataque:"
 msgstr ""
 
-#: scripts/ui/skill_button.gd:122
+#: scripts/ui/skill_button.gd:151
 #, c-format
 msgid "Ataque: %d–%d de daño"
+msgstr ""
+
+#: scripts/domain/telegraph.gd:137
+msgid "Atarantarlo o tumbarlo lo cancela."
 msgstr ""
 
 #: scripts/expedition/mission_flow.gd:180
@@ -2286,15 +2370,15 @@ msgstr ""
 msgid "Atender a %s"
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:873
+#: scripts/expedition/expedition_screen.gd:880
 msgid "Atrás →"
 msgstr ""
 
-#: scripts/combat/combat_controller.gd:860
+#: scripts/combat/combat_controller.gd:954
 msgid "avanza"
 msgstr ""
 
-#: scripts/ui/skill_button.gd:157
+#: scripts/ui/skill_button.gd:186
 #, c-format
 msgid "Avanza %d posición"
 msgid_plural "Avanza %d posiciones"
@@ -2321,11 +2405,11 @@ msgstr ""
 msgid "Ayuda"
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:1821
+#: scripts/expedition/expedition_screen.gd:1829
 msgid "ayudar"
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:1191
+#: scripts/expedition/expedition_screen.gd:1198
 #, c-format
 msgid "Bajan la mecha de la candela (-%d Luz). Ahora: %s."
 msgstr ""
@@ -2334,11 +2418,11 @@ msgstr ""
 msgid "Bajar de rango (más atrás)"
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:1179
+#: scripts/expedition/expedition_screen.gd:1186
 msgid "Bajar la Luz a propósito: más botín, pero más peligro y más estrés."
 msgstr ""
 
-#: scripts/combat/battle_unit.gd:332
+#: scripts/combat/battle_unit.gd:337
 msgid "bendición"
 msgstr ""
 
@@ -2350,11 +2434,11 @@ msgstr ""
 msgid "bestiario"
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:174
+#: scripts/expedition/expedition_screen.gd:177
 msgid "Bestiario (B)"
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:175
+#: scripts/expedition/expedition_screen.gd:178
 msgid ""
 "Bestiario (B)\n"
 "Lo que la hacienda sabe de este enemigo hasta hoy."
@@ -2403,7 +2487,7 @@ msgstr ""
 msgid "Botija desenterrada"
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:1360
+#: scripts/expedition/expedition_screen.gd:1367
 msgid "Botín"
 msgstr ""
 
@@ -2416,12 +2500,12 @@ msgstr ""
 msgid "Botín: %+d%% colones."
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:2118
+#: scripts/expedition/expedition_screen.gd:2129
 #, c-format
 msgid "Botín: %s."
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:2107
+#: scripts/expedition/expedition_screen.gd:2118
 #, c-format
 msgid "Botín: +%d colones."
 msgstr ""
@@ -2434,11 +2518,11 @@ msgstr ""
 msgid "Buena noticia"
 msgstr ""
 
-#: scripts/ui/glossary_card.gd:229 scripts/ui/hero_card.gd:21
+#: scripts/ui/glossary_card.gd:236 scripts/ui/hero_card.gd:21
 msgid "Bueno"
 msgstr ""
 
-#: scripts/ui/glossary_card.gd:381
+#: scripts/ui/glossary_card.gd:388
 msgid "Buscar"
 msgstr ""
 
@@ -2447,7 +2531,7 @@ msgctxt "map_letter:curio"
 msgid "C"
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:1592
+#: scripts/expedition/expedition_screen.gd:1599
 #, c-format
 msgid "Cada héroe puede usar cada una de sus habilidades una vez. Las de su oficio cambian en cada fogata.%s Pasa el mouse por una habilidad para ver qué hace."
 msgstr ""
@@ -2457,7 +2541,7 @@ msgstr ""
 msgid "Cada tratamiento deja a %s en la Clínica el resto de la semana (no sale de expedición)."
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:1532
+#: scripts/expedition/expedition_screen.gd:1539
 msgid "Calentarse"
 msgstr ""
 
@@ -2465,7 +2549,7 @@ msgstr ""
 msgid "cambia"
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:1899
+#: scripts/expedition/expedition_screen.gd:1908
 msgid "Cambia de lugar con el héroe de al lado (adelante o atrás). Gasta el turno."
 msgstr ""
 
@@ -2518,12 +2602,12 @@ msgstr ""
 msgid "Campeón"
 msgstr ""
 
-#: scripts/bootstrap/title_screen.gd:291 scripts/expedition/expedition_screen.gd:1638 scripts/expedition/expedition_screen.gd:1830 scripts/hacienda/hacienda_hub.gd:1055
+#: scripts/bootstrap/title_screen.gd:291 scripts/expedition/expedition_screen.gd:1645 scripts/expedition/expedition_screen.gd:1838 scripts/hacienda/hacienda_hub.gd:1055
 #: scripts/hacienda/hacienda_hub.gd:1700 scripts/hacienda/hacienda_hub.gd:2272 scripts/ui/hero_name_row.gd:60
 msgid "Cancelar"
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:1831
+#: scripts/expedition/expedition_screen.gd:1839
 msgid ""
 "Cancelar\n"
 "Vuelve a elegir acción. Tecla: Esc"
@@ -2568,11 +2652,11 @@ msgstr ""
 msgid "Cayó en la expedición. Descanse en paz."
 msgstr ""
 
-#: scripts/combat/battle_unit.gd:466 scripts/expedition/expedition_screen.gd:970
+#: scripts/combat/battle_unit.gd:471 scripts/expedition/expedition_screen.gd:977
 msgid "Caído"
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:640
+#: scripts/expedition/expedition_screen.gd:647
 msgid "Caído."
 msgstr ""
 
@@ -2603,7 +2687,7 @@ msgid "Cerrado: %s"
 msgstr ""
 
 #: scripts/hacienda/hacienda_hub.gd:793 scripts/hacienda/hacienda_hub.gd:1342 scripts/hacienda/hacienda_hub.gd:2170 scripts/ui/archive_card.gd:33
-#: scripts/ui/glossary_card.gd:358
+#: scripts/ui/glossary_card.gd:365
 msgid "Cerrar"
 msgstr ""
 
@@ -2611,7 +2695,7 @@ msgstr ""
 msgid "cerrar"
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:671
+#: scripts/expedition/expedition_screen.gd:678
 msgid ""
 "Cerrar\n"
 "Cierra esta ficha."
@@ -2714,12 +2798,17 @@ msgstr ""
 msgid "Combate"
 msgstr ""
 
+#: scripts/domain/combos.gd:143
+#, c-format
+msgid "Combo «%s», si otro héroe lo dejó %s: %s"
+msgstr ""
+
 #: scripts/state/expedition_state.gd:916
 #, c-format
 msgid "Comen %d gallo pinto."
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:1217
+#: scripts/expedition/expedition_screen.gd:1224
 #, c-format
 msgid "Comer (%d gallo pinto)"
 msgstr ""
@@ -2837,7 +2926,7 @@ msgstr ""
 msgid "consumibles"
 msgstr ""
 
-#: scripts/bootstrap/title_screen.gd:225 scripts/expedition/expedition_screen.gd:1328 scripts/ui/slot_card.gd:52
+#: scripts/bootstrap/title_screen.gd:225 scripts/expedition/expedition_screen.gd:1335 scripts/ui/slot_card.gd:52
 msgid "Continuar"
 msgstr ""
 
@@ -2869,11 +2958,11 @@ msgid ""
 "Quién y qué hizo este juego."
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:761
+#: scripts/expedition/expedition_screen.gd:768
 msgid "Crít"
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:958
+#: scripts/expedition/expedition_screen.gd:965
 #, c-format
 msgid "Crít %d%%"
 msgstr ""
@@ -2886,7 +2975,7 @@ msgstr ""
 msgid "crítico"
 msgstr ""
 
-#: scripts/ui/skill_button.gd:126
+#: scripts/ui/skill_button.gd:155
 #, c-format
 msgid "Crítico +%d%%"
 msgstr ""
@@ -2917,7 +3006,7 @@ msgstr ""
 msgid "Cuartos recorridos: %d de %d"
 msgstr ""
 
-#: scripts/ui/glossary_card.gd:320
+#: scripts/ui/glossary_card.gd:327
 msgid "Cuenta como poca luz para la emboscada de la fogata"
 msgstr ""
 
@@ -2948,7 +3037,7 @@ msgstr ""
 msgid "Cupos: %d de %d ocupados"
 msgstr ""
 
-#: scripts/ui/skill_button.gd:14
+#: scripts/ui/skill_button.gd:15
 msgid "Cura "
 msgstr ""
 
@@ -2957,14 +3046,19 @@ msgstr ""
 msgid "Cura %d PV%s"
 msgstr ""
 
-#: scripts/ui/skill_button.gd:128
+#: scripts/ui/skill_button.gd:157
 #, c-format
 msgid "Cura %d–%d PV"
 msgstr ""
 
-#: scripts/ui/skill_button.gd:172
+#: scripts/ui/skill_button.gd:201
 #, c-format
 msgid "cura %d–%d PV"
+msgstr ""
+
+#: scripts/domain/combos.gd:130
+#, c-format
+msgid "cura %d–%d PV al más golpeado"
 msgstr ""
 
 #: scripts/state/hacienda_state.gd:814
@@ -3018,7 +3112,7 @@ msgstr ""
 msgid "dañada"
 msgstr ""
 
-#: scripts/autoload/game_state.gd:234 scripts/expedition/expedition_screen.gd:761
+#: scripts/autoload/game_state.gd:234 scripts/expedition/expedition_screen.gd:768
 msgid "Daño"
 msgstr ""
 
@@ -3026,7 +3120,7 @@ msgstr ""
 msgid "daño"
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:961
+#: scripts/expedition/expedition_screen.gd:968
 #, c-format
 msgid "Daño %+d"
 msgstr ""
@@ -3137,7 +3231,7 @@ msgstr ""
 msgid "Dejar flores (estrés -%d a todos)"
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:1481 scripts/expedition/expedition_screen.gd:1497
+#: scripts/expedition/expedition_screen.gd:1488 scripts/expedition/expedition_screen.gd:1504
 msgid "Dejarlo"
 msgstr ""
 
@@ -3149,15 +3243,15 @@ msgstr ""
 msgid "Dentro y fuera de combate (en combate gasta el turno)"
 msgstr ""
 
-#: scripts/combat/combat_controller.gd:578 scripts/domain/records.gd:111
+#: scripts/combat/combat_controller.gd:635 scripts/domain/records.gd:111
 msgid "Derrota"
 msgstr ""
 
-#: scripts/combat/combat_controller.gd:584
+#: scripts/combat/combat_controller.gd:641
 msgid "Derrota. La hacienda guarda silencio."
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:594
+#: scripts/expedition/expedition_screen.gd:601
 msgid "Derrotado."
 msgstr ""
 
@@ -3173,7 +3267,7 @@ msgstr ""
 msgid "desactivado"
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:1443
+#: scripts/expedition/expedition_screen.gd:1450
 msgid "Desarmar"
 msgstr ""
 
@@ -3202,11 +3296,11 @@ msgstr ""
 msgid "Desde aquí se ve más allá: se revelan las salas cercanas."
 msgstr ""
 
-#: scripts/ui/skill_button.gd:14
+#: scripts/ui/skill_button.gd:15
 msgid "Desde posición"
 msgstr ""
 
-#: scripts/ui/skill_button.gd:189
+#: scripts/ui/skill_button.gd:219
 #, c-format
 msgid "Desde posición %s"
 msgstr ""
@@ -3243,7 +3337,7 @@ msgid ""
 "%s"
 msgstr ""
 
-#: scripts/ui/glossary_card.gd:288
+#: scripts/ui/glossary_card.gd:295
 msgid "Dificultad"
 msgstr ""
 
@@ -3265,7 +3359,7 @@ msgstr ""
 msgid "dodge"
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:1595
+#: scripts/expedition/expedition_screen.gd:1602
 msgid "Dormir"
 msgstr ""
 
@@ -3304,7 +3398,7 @@ msgstr ""
 msgid "EBAIS gratis"
 msgstr ""
 
-#: scripts/ui/glossary_card.gd:342 scenes/hacienda/hacienda_hub.tscn:246
+#: scripts/ui/glossary_card.gd:349 scenes/hacienda/hacienda_hub.tscn:246
 msgid "Edificio"
 msgstr ""
 
@@ -3406,7 +3500,7 @@ msgstr ""
 msgid "El guardabosques le enseña a %s: %s (-%d ₡)."
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:2123
+#: scripts/expedition/expedition_screen.gd:2134
 msgid "El jefe"
 msgstr ""
 
@@ -3463,11 +3557,15 @@ msgctxt "i18n:articles"
 msgid "El |La |Los |Las "
 msgstr ""
 
+#: scripts/domain/arena.gd:100
+msgid "El último de cada fila"
+msgstr ""
+
 #: scripts/hacienda/mission_board.gd:185
 msgid "Elegido"
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:369
+#: scripts/expedition/expedition_screen.gd:372
 #, c-format
 msgid "Elegido: %s (Enter para confirmar)"
 msgstr ""
@@ -3476,7 +3574,7 @@ msgstr ""
 msgid "element"
 msgstr ""
 
-#: scripts/ui/glossary_card.gd:241
+#: scripts/ui/glossary_card.gd:248
 msgid "Elemento"
 msgstr ""
 
@@ -3529,7 +3627,7 @@ msgstr ""
 msgid "Empieza de cero en la partida %d."
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:811
+#: scripts/expedition/expedition_screen.gd:818
 #, c-format
 msgid "empuja %d atrás"
 msgstr ""
@@ -3631,7 +3729,7 @@ msgstr ""
 msgid "Encargos de esta semana"
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:1560
+#: scripts/expedition/expedition_screen.gd:1567
 msgid "Encienden la fogata (-1 leña)."
 msgstr ""
 
@@ -3640,7 +3738,7 @@ msgstr ""
 msgid "Encuentran: %s."
 msgstr ""
 
-#: scripts/combat/combat_controller.gd:159
+#: scripts/combat/combat_controller.gd:168
 msgid "Enemigo de élite. "
 msgstr ""
 
@@ -3649,7 +3747,7 @@ msgstr ""
 msgid "Enemigos: %+d%% daño, %+d crítico."
 msgstr ""
 
-#: scripts/ui/glossary_card.gd:280
+#: scripts/ui/glossary_card.gd:287
 #, c-format
 msgid "Enemigos: ×%s de vida y ×%s de daño"
 msgstr ""
@@ -3762,16 +3860,16 @@ msgstr ""
 msgid "Esperanza"
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:761
+#: scripts/expedition/expedition_screen.gd:768
 msgid "Esq"
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:959
+#: scripts/expedition/expedition_screen.gd:966
 #, c-format
 msgid "Esq %d"
 msgstr ""
 
-#: scripts/autoload/game_state.gd:234 scripts/combat/combat_controller.gd:1187 scripts/hacienda/hacienda_hub.gd:1406
+#: scripts/autoload/game_state.gd:234 scripts/combat/combat_controller.gd:1295 scripts/hacienda/hacienda_hub.gd:1406
 msgid "Esquiva"
 msgstr ""
 
@@ -3818,7 +3916,7 @@ msgstr ""
 msgid "Este no se cuenta. Se sabrá cuando pase."
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:761 scripts/hacienda/hacienda_hub.gd:1403
+#: scripts/expedition/expedition_screen.gd:768 scripts/hacienda/hacienda_hub.gd:1403
 msgid "Estrés"
 msgstr ""
 
@@ -3826,7 +3924,7 @@ msgstr ""
 msgid "estrés"
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:1406
+#: scripts/expedition/expedition_screen.gd:1413
 #, c-format
 msgid "estrés %+d"
 msgstr ""
@@ -3836,7 +3934,7 @@ msgstr ""
 msgid "Estrés %+d a la cuadrilla."
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:957 scripts/ui/hero_card.gd:137
+#: scripts/expedition/expedition_screen.gd:964 scripts/ui/hero_card.gd:137
 #, c-format
 msgid "Estrés %d"
 msgstr ""
@@ -3893,7 +3991,7 @@ msgstr ""
 msgid "Expedición"
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:1161
+#: scripts/expedition/expedition_screen.gd:1168
 msgid "Explorando: flechas o clic en una sala vecina. Clic en un héroe para verlo."
 msgstr ""
 
@@ -3911,7 +4009,7 @@ msgctxt "map_letter:camp"
 msgid "F"
 msgstr ""
 
-#: scripts/ui/glossary_card.gd:400
+#: scripts/ui/glossary_card.gd:407
 msgid "F1 abre y cierra"
 msgstr ""
 
@@ -3920,7 +4018,7 @@ msgstr ""
 msgid "F2 abre y cierra · 1–%d cambian de libro · flechas, la lista"
 msgstr ""
 
-#: scripts/combat/combat_controller.gd:736
+#: scripts/combat/combat_controller.gd:797 scripts/combat/combat_controller.gd:1415
 msgid "Falla"
 msgstr ""
 
@@ -3953,7 +4051,7 @@ msgstr ""
 msgid "Faltan Reliquias del Abuelo: cuesta %d (hay %d)."
 msgstr ""
 
-#: scripts/ui/glossary_card.gd:265
+#: scripts/ui/glossary_card.gd:272
 msgid "Familia"
 msgstr ""
 
@@ -4011,7 +4109,7 @@ msgstr ""
 msgid "Fijar — %d ₡"
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:2155
+#: scripts/expedition/expedition_screen.gd:2166
 msgid "Fin de la expedición"
 msgstr ""
 
@@ -4032,20 +4130,20 @@ msgstr ""
 msgid "Fogata"
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:1530 scripts/expedition/expedition_screen.gd:1537
+#: scripts/expedition/expedition_screen.gd:1537 scripts/expedition/expedition_screen.gd:1544
 msgid "Fogata de trocha"
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:1632
+#: scripts/expedition/expedition_screen.gd:1639
 #, c-format
 msgid "Fogata — %s"
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:1567
+#: scripts/expedition/expedition_screen.gd:1574
 msgid "Fogata — la comida"
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:1591
+#: scripts/expedition/expedition_screen.gd:1598
 #, c-format
 msgid "Fogata — respiro: %d puntos"
 msgstr ""
@@ -4063,7 +4161,7 @@ msgstr ""
 msgid "Fragmentos hallados"
 msgstr ""
 
-#: scripts/ui/glossary_card.gd:285
+#: scripts/ui/glossary_card.gd:292
 #, c-format
 msgid "Fragmentos Infernales del jefe: %d"
 msgstr ""
@@ -4100,7 +4198,7 @@ msgstr ""
 msgid "física de %s"
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:785
+#: scripts/expedition/expedition_screen.gd:792
 msgid "físico"
 msgstr ""
 
@@ -4117,7 +4215,7 @@ msgstr ""
 msgid "gasta %s"
 msgstr ""
 
-#: scripts/ui/glossary_card.gd:357
+#: scripts/ui/glossary_card.gd:364
 msgid "Glosario"
 msgstr ""
 
@@ -4137,11 +4235,16 @@ msgstr ""
 msgid "Godot Engine 4.7 (licencia MIT), godotengine.org."
 msgstr ""
 
+#: scripts/domain/arena.gd:131
+#, c-format
+msgid "Golpes de %s: %+d%% de daño"
+msgstr ""
+
 #: scripts/autoload/settings.gd:38 scripts/ui/archive_bestiary_page.gd:71
 msgid "Grande"
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:583
+#: scripts/expedition/expedition_screen.gd:586
 msgid "grande: ocupa dos posiciones"
 msgstr ""
 
@@ -4158,7 +4261,7 @@ msgstr ""
 msgid "Guardabosques"
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:1544
+#: scripts/expedition/expedition_screen.gd:1551
 msgid "Guardan la leña para más adelante."
 msgstr ""
 
@@ -4170,8 +4273,12 @@ msgstr ""
 msgid "Guardar reporte"
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:1906
+#: scripts/expedition/expedition_screen.gd:1915
 msgid "Guardia"
+msgstr ""
+
+#: scripts/domain/telegraph.gd:132
+msgid "Guardia: mitad de daño y de estrés, aunque sea magia."
 msgstr ""
 
 #: scripts/hacienda/hacienda_hub.gd:1459 scripts/ui/archive_bestiary_page.gd:91 scripts/ui/hero_card.gd:148
@@ -4195,7 +4302,7 @@ msgstr ""
 msgid "Hacienda del Abuelo"
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:1215
+#: scripts/expedition/expedition_screen.gd:1222
 msgid "Hambre"
 msgstr ""
 
@@ -4299,12 +4406,12 @@ msgstr ""
 msgid "Iglesia Vieja"
 msgstr ""
 
-#: scripts/ui/skill_button.gd:165
+#: scripts/ui/skill_button.gd:194
 #, c-format
 msgid "Ignora %d%% de protección"
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:805
+#: scripts/expedition/expedition_screen.gd:812
 msgid "ignora la guardia"
 msgstr ""
 
@@ -4319,7 +4426,7 @@ msgid_plural "Infernal: cuesta también %d Fragmentos Infernales"
 msgstr[0] ""
 msgstr[1] ""
 
-#: scripts/expedition/expedition_screen.gd:777 scripts/hacienda/hacienda_hub.gd:1313 scripts/hacienda/hacienda_hub.gd:1329
+#: scripts/expedition/expedition_screen.gd:784 scripts/hacienda/hacienda_hub.gd:1313 scripts/hacienda/hacienda_hub.gd:1329
 msgid "Inmune"
 msgstr ""
 
@@ -4350,7 +4457,7 @@ msgctxt "map_letter:boss"
 msgid "J"
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:811
+#: scripts/expedition/expedition_screen.gd:818
 #, c-format
 msgid "jala %d adelante"
 msgstr ""
@@ -4390,7 +4497,7 @@ msgstr ""
 msgid "La alforja está llena."
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:2005
+#: scripts/expedition/expedition_screen.gd:2015
 msgid "La alforja no tiene nada que sirva en combate."
 msgstr ""
 
@@ -4430,16 +4537,16 @@ msgstr ""
 msgid "La conoce"
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:1391 scripts/ui/archive_log_page.gd:77
+#: scripts/expedition/expedition_screen.gd:1398 scripts/ui/archive_log_page.gd:77
 msgid "La cuadrilla"
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:184
+#: scripts/expedition/expedition_screen.gd:187
 #, c-format
 msgid "La cuadrilla entra a %s (%s)."
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:1425 scripts/expedition/expedition_screen.gd:2078
+#: scripts/expedition/expedition_screen.gd:1432 scripts/expedition/expedition_screen.gd:2089
 msgid "La cuadrilla ha caído. La hacienda guarda silencio."
 msgstr ""
 
@@ -4452,22 +4559,22 @@ msgstr ""
 msgid "La cuadrilla recibe %+d%% de estrés en combate."
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:2063
+#: scripts/expedition/expedition_screen.gd:2073
 #, c-format
 msgid "La cuadrilla retrocede a %s. Lo que dejaron atrás sigue ahí."
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:1214
+#: scripts/expedition/expedition_screen.gd:1221
 #, c-format
 msgid "La cuadrilla tiene hambre. Comer cuesta %d gallo pinto (hay quien come por varios); llevan %d. Quien no come lo va a sentir."
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:1212
+#: scripts/expedition/expedition_screen.gd:1219
 #, c-format
 msgid "La cuadrilla tiene hambre. Comer cuesta %d gallo pinto (uno por héroe); llevan %d. Quien no come lo va a sentir."
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:1201
+#: scripts/expedition/expedition_screen.gd:1208
 msgid "La cuadrilla vuelve a la hacienda sin terminar el trabajo. Se llevan lo que ya habían encontrado; la paga del objetivo y la experiencia se quedan en el sótano."
 msgstr ""
 
@@ -4552,7 +4659,7 @@ msgstr ""
 msgid "La lleva"
 msgstr ""
 
-#: scripts/combat/combat_controller.gd:1241
+#: scripts/combat/combat_controller.gd:1355
 #, c-format
 msgid "La luz baja a %d."
 msgstr ""
@@ -4601,12 +4708,12 @@ msgstr ""
 msgid "La niebla se lleva a %s: se pierde de la cuadrilla y no estará en la próxima pelea."
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:1679
+#: scripts/expedition/expedition_screen.gd:1686
 #, c-format
 msgid "La noche pasa tranquila. Amanece y la Luz vuelve a %d."
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:184
+#: scripts/expedition/expedition_screen.gd:187
 msgid "la oscuridad"
 msgstr ""
 
@@ -4633,11 +4740,11 @@ msgstr ""
 msgid "La partida se guarda sola."
 msgstr ""
 
-#: scripts/combat/combat_controller.gd:437
+#: scripts/combat/combat_controller.gd:452
 msgid "La pelea se alarga y los nervios no dan más."
 msgstr ""
 
-#: scripts/combat/combat_controller.gd:435
+#: scripts/combat/combat_controller.gd:450
 msgid "La pelea se está alargando: la cuadrilla empieza a desesperarse."
 msgstr ""
 
@@ -4650,11 +4757,11 @@ msgstr ""
 msgid "La pulpería no compra equipo; %s se venden en %s."
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:2063
+#: scripts/expedition/expedition_screen.gd:2073
 msgid "la sala anterior"
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:2146
+#: scripts/expedition/expedition_screen.gd:2157
 msgid "La sala queda en silencio."
 msgstr ""
 
@@ -4710,6 +4817,11 @@ msgstr ""
 msgid "Las tres piezas encajan: la Llave del Portón está completa."
 msgstr ""
 
+#: scripts/domain/telegraph.gd:129
+#, c-format
+msgid "Le cae a toda la cuadrilla en su próximo turno (+%d%% de daño)."
+msgstr ""
+
 #: scripts/hacienda/hacienda_hub.gd:923
 msgid "Le quita el Quebranto"
 msgstr ""
@@ -4719,7 +4831,7 @@ msgstr ""
 msgid "Le sale en cada fogata%s."
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:1537
+#: scripts/expedition/expedition_screen.gd:1544
 #, c-format
 msgid "Leña: %d. Acampar gasta una: comen, usan habilidades de campamento (%d puntos de respiro) y duermen. La Luz vuelve a %d, pero la noche puede traer una emboscada."
 msgstr ""
@@ -4728,7 +4840,7 @@ msgstr ""
 msgid "Listo"
 msgstr ""
 
-#: scripts/combat/combat_controller.gd:1481
+#: scripts/combat/combat_controller.gd:1651
 msgid "llama refuerzos"
 msgstr ""
 
@@ -4767,14 +4879,14 @@ msgstr ""
 msgid "Lo del encargo ya no hace falta aquí."
 msgstr ""
 
-#: scripts/ui/skill_button.gd:151
+#: scripts/ui/skill_button.gd:180
 #, c-format
 msgid "Lo empuja %d posición hacia atrás"
 msgid_plural "Lo empuja %d posiciones hacia atrás"
 msgstr[0] ""
 msgstr[1] ""
 
-#: scripts/ui/skill_button.gd:149
+#: scripts/ui/skill_button.gd:178
 #, c-format
 msgid "Lo jala %d posición hacia adelante"
 msgid_plural "Lo jala %d posiciones hacia adelante"
@@ -4811,7 +4923,7 @@ msgstr ""
 msgid "Lo que trajeron"
 msgstr ""
 
-#: scripts/ui/skill_button.gd:153
+#: scripts/ui/skill_button.gd:182
 msgid "Lo revuelve a otra posición"
 msgstr ""
 
@@ -4860,7 +4972,7 @@ msgstr ""
 msgid "Los logros quedan guardados aparte: valen para todas las campañas."
 msgstr ""
 
-#: scripts/combat/combat_controller.gd:1020
+#: scripts/combat/combat_controller.gd:1114
 msgid "Los reflejos se deshacen en la niebla."
 msgstr ""
 
@@ -4869,7 +4981,7 @@ msgstr ""
 msgid "Los santos ocupan %d espacios de la alforja."
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:1480 scripts/expedition/expedition_screen.gd:1483
+#: scripts/expedition/expedition_screen.gd:1487 scripts/expedition/expedition_screen.gd:1490
 msgid "Lugar extraño"
 msgstr ""
 
@@ -4882,7 +4994,7 @@ msgstr ""
 msgid "Luz %+d"
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:815
+#: scripts/expedition/expedition_screen.gd:822
 #, c-format
 msgid "luz %+d"
 msgstr ""
@@ -4892,29 +5004,29 @@ msgstr ""
 msgid "Luz %+d."
 msgstr ""
 
-#: scripts/ui/glossary_card.gd:321
+#: scripts/ui/glossary_card.gd:328
 #, c-format
 msgid "Luz %d"
 msgstr ""
 
-#: scripts/ui/glossary_card.gd:321
+#: scripts/ui/glossary_card.gd:328
 #, c-format
 msgid "Luz %d a %d"
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:504
+#: scripts/expedition/expedition_screen.gd:507
 #, c-format
 msgid "Luz %d · %s"
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:505
+#: scripts/expedition/expedition_screen.gd:508
 #, c-format
 msgid ""
 "Luz %d · %s\n"
 "%s"
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:1460 scripts/state/mission_state.gd:747
+#: scripts/expedition/expedition_screen.gd:1467 scripts/state/mission_state.gd:747
 #, c-format
 msgid "Luz -%d"
 msgstr ""
@@ -4931,7 +5043,7 @@ msgstr ""
 msgid "Maldición"
 msgstr ""
 
-#: scripts/combat/battle_unit.gd:332
+#: scripts/combat/battle_unit.gd:337
 msgid "maldición"
 msgstr ""
 
@@ -4971,7 +5083,7 @@ msgstr ""
 msgid "Maldición: en expedición, lo que lo cura le da %d%% menos PV"
 msgstr ""
 
-#: scripts/domain/curse_rules.gd:110 scripts/expedition/expedition_screen.gd:1893
+#: scripts/domain/curse_rules.gd:110 scripts/expedition/expedition_screen.gd:1901
 msgid "Maldición: en pelea solo puede usar habilidades de ataque"
 msgstr ""
 
@@ -4979,7 +5091,7 @@ msgstr ""
 msgid "Maldición: mientras viva, la cuadrilla no puede retirarse de una pelea"
 msgstr ""
 
-#: scripts/domain/curse_rules.gd:108 scripts/expedition/expedition_screen.gd:1907
+#: scripts/domain/curse_rules.gd:108 scripts/expedition/expedition_screen.gd:1916
 msgid "Maldición: no puede ponerse en guardia"
 msgstr ""
 
@@ -4991,7 +5103,7 @@ msgstr ""
 msgid "Maldito: mucho poder, con su precio"
 msgstr ""
 
-#: scripts/ui/glossary_card.gd:229 scripts/ui/hero_card.gd:21
+#: scripts/ui/glossary_card.gd:236 scripts/ui/hero_card.gd:21
 msgid "Malo"
 msgstr ""
 
@@ -5016,7 +5128,7 @@ msgstr ""
 msgid "Mejor no"
 msgstr ""
 
-#: scripts/ui/glossary_card.gd:339
+#: scripts/ui/glossary_card.gd:346
 #, c-format
 msgid "Mejora · %s: %s"
 msgstr ""
@@ -5091,12 +5203,17 @@ msgstr ""
 msgid "Motor"
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:1899
+#: scripts/expedition/expedition_screen.gd:1908
 msgid "Moverse"
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:1817
+#: scripts/expedition/expedition_screen.gd:1825
 msgid "Moverse: elige con quién cambiar de lugar (clic en un héroe al lado, o flechas y Enter; Esc o Cancelar para volver)."
+msgstr ""
+
+#: scripts/domain/telegraph.gd:136
+#, c-format
+msgid "Moverse: solo alcanza la posición %s; si %s sale de ahí, falla."
 msgstr ""
 
 #: scripts/autoload/game_state.gd:319
@@ -5112,7 +5229,7 @@ msgstr ""
 msgid "Mutación en las regiones ya limpiadas: %s. %s"
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:590
+#: scripts/expedition/expedition_screen.gd:593
 #, c-format
 msgid "mutación: %s"
 msgstr ""
@@ -5139,7 +5256,7 @@ msgstr ""
 msgid "mágica de %s"
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:785
+#: scripts/expedition/expedition_screen.gd:792
 msgid "mágico"
 msgstr ""
 
@@ -5155,20 +5272,20 @@ msgstr ""
 msgid "máxima"
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:707 scripts/expedition/victory_screen.gd:329
+#: scripts/expedition/expedition_screen.gd:714 scripts/expedition/victory_screen.gd:329
 msgid "máximo"
 msgstr ""
 
-#: scripts/ui/glossary_card.gd:528
+#: scripts/ui/glossary_card.gd:535
 msgid "Nada aquí todavía."
 msgstr ""
 
-#: scripts/ui/glossary_card.gd:528
+#: scripts/ui/glossary_card.gd:535
 #, c-format
 msgid "Nada con «%s»."
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:1389
+#: scripts/expedition/expedition_screen.gd:1396
 msgid "Nada esta vez."
 msgstr ""
 
@@ -5176,7 +5293,7 @@ msgstr ""
 msgid "Nadie de la cuadrilla descansa aquí todavía. El zacate está recién cortado, por si acaso."
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:1804
+#: scripts/expedition/expedition_screen.gd:1812
 msgid "Nadie se puede curar: los heridos están embargados."
 msgstr ""
 
@@ -5196,7 +5313,7 @@ msgstr ""
 msgid "Nervios"
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:850
+#: scripts/expedition/expedition_screen.gd:857
 msgid "Ninguna"
 msgstr ""
 
@@ -5221,7 +5338,7 @@ msgstr ""
 msgid "Nivel %d"
 msgstr ""
 
-#: scripts/ui/glossary_card.gd:324
+#: scripts/ui/glossary_card.gd:331
 msgid "Nivel de Luz"
 msgstr ""
 
@@ -5297,7 +5414,7 @@ msgstr ""
 msgid "No es una habilidad de su oficio."
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:1913
+#: scripts/expedition/expedition_screen.gd:1922
 msgid "No hace nada este turno."
 msgstr ""
 
@@ -5344,11 +5461,11 @@ msgstr ""
 msgid "No llevan %s."
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:1488 scripts/state/expedition_state.gd:240
+#: scripts/expedition/expedition_screen.gd:1495 scripts/state/expedition_state.gd:240
 msgid "No pasa nada."
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:1530
+#: scripts/expedition/expedition_screen.gd:1537
 msgid "No queda leña para acampar. Solo pueden calentarse las manos."
 msgstr ""
 
@@ -5384,7 +5501,7 @@ msgstr ""
 msgid "No se puede cambiar."
 msgstr ""
 
-#: scripts/ui/glossary_card.gd:222
+#: scripts/ui/glossary_card.gd:229
 msgid "No se puede resistir."
 msgstr ""
 
@@ -5455,11 +5572,11 @@ msgstr ""
 msgid "Nuevos candidatos en la terminal."
 msgstr ""
 
-#: scripts/ui/skill_button.gd:14
+#: scripts/ui/skill_button.gd:15
 msgid "Objetivo:"
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:338 scripts/ui/skill_button.gd:145
+#: scripts/expedition/expedition_screen.gd:341 scripts/ui/skill_button.gd:174
 #, c-format
 msgid "Objetivo: %s"
 msgstr ""
@@ -5486,7 +5603,7 @@ msgctxt "map_letter:combat"
 msgid "P"
 msgstr ""
 
-#: scripts/ui/glossary_card.gd:281
+#: scripts/ui/glossary_card.gd:288
 #, c-format
 msgid "Paga: ×%s"
 msgstr ""
@@ -5514,7 +5631,7 @@ msgstr ""
 msgid "Para empezar otra campaña hay que liberar un espacio: use Borrar en la partida que ya no quiera."
 msgstr ""
 
-#: scripts/ui/glossary_card.gd:277
+#: scripts/ui/glossary_card.gd:284
 #, c-format
 msgid "Para héroes de resolución %d a %d (%s a %s), antes de sumar el nivel de la región."
 msgstr ""
@@ -5574,11 +5691,11 @@ msgstr ""
 msgid "Pasa a: %s."
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:1460
+#: scripts/expedition/expedition_screen.gd:1467
 msgid "Pasan despacio, tanteando cada paso. La trampa no salta."
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:1913
+#: scripts/expedition/expedition_screen.gd:1922
 msgid "Pasar"
 msgstr ""
 
@@ -5587,15 +5704,15 @@ msgstr ""
 msgid "Pasar a la semana %d ya (sin expedición)"
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:1455
+#: scripts/expedition/expedition_screen.gd:1462
 msgid "Pasar con cuidado"
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:872
+#: scripts/expedition/expedition_screen.gd:879
 msgid "Pasar una posición hacia adelante (más cerca de los enemigos)."
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:873
+#: scripts/expedition/expedition_screen.gd:880
 msgid "Pasar una posición hacia atrás."
 msgstr ""
 
@@ -5622,7 +5739,7 @@ msgstr ""
 msgid "Peleas ganadas: %d"
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:188
+#: scripts/expedition/expedition_screen.gd:191
 #, c-format
 msgid "Peligro de la región — %s"
 msgstr ""
@@ -5681,7 +5798,7 @@ msgstr ""
 msgid "Poner"
 msgstr ""
 
-#: scripts/ui/skill_button.gd:180
+#: scripts/ui/skill_button.gd:209
 #, c-format
 msgid "Por %d pelea: %s"
 msgid_plural "Por %d peleas: %s"
@@ -5710,26 +5827,33 @@ msgstr ""
 msgid "Posiciones ideales: %s"
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:966
+#: scripts/expedition/expedition_screen.gd:973
 #, c-format
 msgid "Posición %d%s"
 msgstr ""
 
-#: scripts/ui/skill_button.gd:177
+#: scripts/domain/arena.gd:99
+#, c-format
+msgid "Posición %s"
+msgid_plural "Posiciones %s"
+msgstr[0] ""
+msgstr[1] ""
+
+#: scripts/ui/skill_button.gd:206
 #, c-format
 msgid "Potencia los accesorios un %d%% (%d turnos)"
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:761
+#: scripts/expedition/expedition_screen.gd:768
 msgid "Prec"
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:958
+#: scripts/expedition/expedition_screen.gd:965
 #, c-format
 msgid "Prec %d"
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:635
+#: scripts/expedition/expedition_screen.gd:642
 #, c-format
 msgid "Prec %d · Esq %d · Vel %d · Crít %d%% · Prot %d%%"
 msgstr ""
@@ -5747,7 +5871,7 @@ msgstr ""
 msgid "precisión"
 msgstr ""
 
-#: scripts/ui/skill_button.gd:124
+#: scripts/ui/skill_button.gd:153
 #, c-format
 msgid "Precisión +%d"
 msgstr ""
@@ -5773,7 +5897,7 @@ msgstr ""
 msgid "Programado con ayuda de Claude Code (Anthropic)."
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:761
+#: scripts/expedition/expedition_screen.gd:768
 msgid "Prot"
 msgstr ""
 
@@ -5781,7 +5905,7 @@ msgstr ""
 msgid "prot"
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:960 scripts/ui/hero_card.gd:139
+#: scripts/expedition/expedition_screen.gd:967 scripts/ui/hero_card.gd:139
 #, c-format
 msgid "Prot %d%%"
 msgstr ""
@@ -5898,12 +6022,12 @@ msgstr ""
 msgid "PV %d · Vel %d · Prot %d%% · Posiciones %s"
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:1404
+#: scripts/expedition/expedition_screen.gd:1411
 #, c-format
 msgid "PV %d → %d"
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:956 scripts/expedition/mission_tracker.gd:104 scripts/ui/hero_card.gd:136
+#: scripts/expedition/expedition_screen.gd:963 scripts/expedition/mission_tracker.gd:104 scripts/ui/hero_card.gd:136
 #, c-format
 msgid "PV %d/%d"
 msgstr ""
@@ -5918,12 +6042,12 @@ msgstr ""
 msgid "PV %d/%d · Estrés %d%s"
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:599
+#: scripts/expedition/expedition_screen.gd:606
 #, c-format
 msgid "PV [b]%d/%d[/b] (%d%%) · Vel %d · Esq %d · Prec %d"
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:632
+#: scripts/expedition/expedition_screen.gd:639
 #, c-format
 msgid "PV [b]%d/%d[/b] · Estrés [b]%d[/b]/200"
 msgstr ""
@@ -5952,7 +6076,7 @@ msgstr ""
 msgid "Que cargue %s"
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:975 scripts/hacienda/hacienda_hub.gd:1379 scripts/ui/hero_card.gd:53
+#: scripts/expedition/expedition_screen.gd:982 scripts/hacienda/hacienda_hub.gd:1379 scripts/ui/hero_card.gd:53
 #, c-format
 msgid "Quebranto: %s"
 msgstr ""
@@ -6083,7 +6207,7 @@ msgid ""
 "Sin sacudidas ni respiración de los personajes; los destellos y los movimientos de la pelea son más cortos."
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:585
+#: scripts/expedition/expedition_screen.gd:588
 msgid "reflejo: si lo golpean, asusta"
 msgstr ""
 
@@ -6133,7 +6257,7 @@ msgstr ""
 msgid "Reiniciar el juego desde cero…"
 msgstr ""
 
-#: scripts/ui/glossary_card.gd:282
+#: scripts/ui/glossary_card.gd:289
 #, c-format
 msgid "Reliquias al cumplir el encargo: %d"
 msgstr ""
@@ -6155,12 +6279,12 @@ msgstr ""
 msgid "remedios y vendas"
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:1219
+#: scripts/expedition/expedition_screen.gd:1226
 #, c-format
 msgid "Repartir lo que hay (%d de %d gallo pinto)"
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:2097
+#: scripts/expedition/expedition_screen.gd:2108
 #, c-format
 msgid "Repelieron la emboscada.%s"
 msgstr ""
@@ -6222,7 +6346,7 @@ msgstr ""
 msgid "Resolución"
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:957 scripts/hacienda/cemetery_page.gd:164 scripts/ui/archive_log_page.gd:112
+#: scripts/expedition/expedition_screen.gd:964 scripts/hacienda/cemetery_page.gd:164 scripts/ui/archive_log_page.gd:112
 #, c-format
 msgid "Resolución %d"
 msgstr ""
@@ -6239,35 +6363,35 @@ msgid ""
 "Sube con la XP de resolución de cada expedición cumplida."
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:708
+#: scripts/expedition/expedition_screen.gd:715
 #, c-format
 msgid "Resolución [b]%d[/b] · %s (%s)"
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:1302 scripts/expedition/expedition_screen.gd:1306
+#: scripts/expedition/expedition_screen.gd:1309 scripts/expedition/expedition_screen.gd:1313
 msgid "Resultado"
 msgstr ""
 
-#: scripts/combat/combat_controller.gd:341 scripts/expedition/expedition_screen.gd:1909
+#: scripts/combat/combat_controller.gd:354 scripts/expedition/expedition_screen.gd:1918
 msgid "Retirada"
 msgstr ""
 
-#: scripts/combat/combat_controller.gd:860
+#: scripts/combat/combat_controller.gd:954
 msgid "retrocede"
 msgstr ""
 
-#: scripts/ui/skill_button.gd:157
+#: scripts/ui/skill_button.gd:186
 #, c-format
 msgid "Retrocede %d posición"
 msgid_plural "Retrocede %d posiciones"
 msgstr[0] ""
 msgstr[1] ""
 
-#: scripts/expedition/expedition_screen.gd:813
+#: scripts/expedition/expedition_screen.gd:820
 msgid "revuelve la posición"
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:817
+#: scripts/expedition/expedition_screen.gd:824
 msgid "roba colones"
 msgstr ""
 
@@ -6275,7 +6399,7 @@ msgstr ""
 msgid "Rápida (×1.5)"
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:1909
+#: scripts/expedition/expedition_screen.gd:1918
 #, c-format
 msgid "Sacar a la cuadrilla de la pelea: %d%% de salir (si falla, se pierde el turno). Todos ganan %d de estrés y vuelven a la sala anterior; los enemigos se quedan esperando.%s"
 msgstr ""
@@ -6327,16 +6451,16 @@ msgid ""
 "Guarda la partida y cierra el juego."
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:596
+#: scripts/expedition/expedition_screen.gd:603
 #, c-format
 msgid "Salud: [b]%d%%[/b]"
 msgstr ""
 
-#: scripts/ui/glossary_card.gd:384
+#: scripts/ui/glossary_card.gd:391
 msgid "Sangrado, Luz, Reliquias…"
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:1020
+#: scripts/expedition/expedition_screen.gd:1027
 msgid ""
 "Santo de madera\n"
 "Cada uno ocupa 2 espacios. Se entrega al volver a la hacienda."
@@ -6361,7 +6485,7 @@ msgstr ""
 msgid "se acaban las mutaciones en todas las regiones"
 msgstr ""
 
-#: scripts/ui/glossary_card.gd:220
+#: scripts/ui/glossary_card.gd:227
 msgid "Se acumula: cada aplicación nueva se suma a la anterior."
 msgstr ""
 
@@ -6378,7 +6502,7 @@ msgstr ""
 msgid "Se borran la campaña y su respaldo. No se puede deshacer. Las otras partidas no se tocan."
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:1906
+#: scripts/expedition/expedition_screen.gd:1915
 msgid "Se cubre: recibe la mitad del daño físico hasta su próximo turno."
 msgstr ""
 
@@ -6405,7 +6529,7 @@ msgstr[1] ""
 msgid "se le pegó"
 msgstr ""
 
-#: scripts/combat/combat_controller.gd:1247
+#: scripts/combat/combat_controller.gd:1361
 #, c-format
 msgid "Se llevó %d colones."
 msgstr ""
@@ -6414,7 +6538,7 @@ msgstr ""
 msgid "Se queda la semana en la Clínica."
 msgstr ""
 
-#: scripts/ui/glossary_card.gd:225
+#: scripts/ui/glossary_card.gd:232
 msgid "Se resiste con Empujones."
 msgstr ""
 
@@ -6465,7 +6589,7 @@ msgstr ""
 msgid "Se va de la hacienda y no vuelve."
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:801
+#: scripts/expedition/expedition_screen.gd:808
 #, c-format
 msgid "se vuelve %s"
 msgstr ""
@@ -6486,7 +6610,7 @@ msgstr ""
 msgid "Seguir jugando"
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:1540
+#: scripts/expedition/expedition_screen.gd:1547
 msgid "Seguir sin acampar"
 msgstr ""
 
@@ -6533,20 +6657,20 @@ msgstr ""
 msgid "Serenidad"
 msgstr ""
 
-#: scripts/ui/skill_button.gd:175
+#: scripts/ui/skill_button.gd:204
 msgid "Si mata"
 msgstr ""
 
-#: scripts/ui/skill_button.gd:175
+#: scripts/ui/skill_button.gd:204
 msgid "Si mata a un fichado"
 msgstr ""
 
-#: scripts/ui/skill_button.gd:163
+#: scripts/ui/skill_button.gd:192
 #, c-format
 msgid "Si se movió: %s"
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:1481 scripts/expedition/expedition_screen.gd:1497
+#: scripts/expedition/expedition_screen.gd:1488 scripts/expedition/expedition_screen.gd:1504
 msgid "Siguen adelante sin mirar atrás."
 msgstr ""
 
@@ -6558,7 +6682,7 @@ msgstr ""
 msgid "Silenciar"
 msgstr ""
 
-#: scripts/combat/combat_controller.gd:1002
+#: scripts/combat/combat_controller.gd:1096
 #, c-format
 msgid "Sin %s, los demás se deshacen en ceniza."
 msgstr ""
@@ -6583,7 +6707,7 @@ msgstr ""
 msgid "Sin rasgos ni enfermedades."
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:1407
+#: scripts/expedition/expedition_screen.gd:1414
 msgid "sin un rasguño"
 msgstr ""
 
@@ -6713,7 +6837,7 @@ msgstr ""
 msgid "También sabe (no la lleva): %s"
 msgstr ""
 
-#: scripts/ui/skill_button.gd:210
+#: scripts/ui/skill_button.gd:242
 #, c-format
 msgid "Tecla: %s (o Tab y Enter)"
 msgstr ""
@@ -6727,7 +6851,7 @@ msgstr ""
 msgid "Terminal de Buses"
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:1596
+#: scripts/expedition/expedition_screen.gd:1603
 msgid "Terminar el campamento (los puntos que sobren se pierden)."
 msgstr ""
 
@@ -6743,7 +6867,7 @@ msgstr ""
 msgid "toda la cuadrilla"
 msgstr ""
 
-#: scripts/combat/battle_unit.gd:334 scripts/expedition/expedition_screen.gd:720
+#: scripts/combat/battle_unit.gd:339 scripts/expedition/expedition_screen.gd:727
 msgid "toda la expedición"
 msgstr ""
 
@@ -6780,11 +6904,15 @@ msgstr ""
 msgid "Todo lo de un cambio de semana: descanso en la hacienda, fin de la Iglesia/Cantina y la Clínica, candidatos nuevos y el evento del pueblo."
 msgstr ""
 
+#: scripts/domain/arena.gd:100
+msgid "Todos"
+msgstr ""
+
 #: scripts/domain/light_system.gd:77
 msgid "todos"
 msgstr ""
 
-#: scripts/ui/skill_button.gd:143
+#: scripts/ui/skill_button.gd:172
 msgid "todos los enemigos a su alcance"
 msgstr ""
 
@@ -6822,7 +6950,7 @@ msgstr ""
 msgid "Traer de vuelta a uno"
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:1440 scripts/expedition/map_view.gd:35
+#: scripts/expedition/expedition_screen.gd:1447 scripts/expedition/map_view.gd:35
 msgid "Trampa"
 msgstr ""
 
@@ -6833,12 +6961,12 @@ msgid ""
 "(%d)"
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:1763
+#: scripts/expedition/expedition_screen.gd:1771
 #, c-format
 msgid "Turno de %s — habilidad, artículo de la alforja, o cambiar equipo (pierde el turno)."
 msgstr ""
 
-#: scripts/combat/combat_controller.gd:501 scripts/combat/combat_controller.gd:544
+#: scripts/combat/combat_controller.gd:557 scripts/combat/combat_controller.gd:601
 #, c-format
 msgid "Turno: %s"
 msgstr ""
@@ -6860,11 +6988,11 @@ msgstr ""
 msgid "Un colapso mental, frente a: %s"
 msgstr ""
 
-#: scripts/autoload/game_state.gd:281 scripts/autoload/game_state.gd:290 scripts/expedition/expedition_screen.gd:1821
+#: scripts/autoload/game_state.gd:281 scripts/autoload/game_state.gd:290 scripts/expedition/expedition_screen.gd:1829
 msgid "un enemigo"
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:1821
+#: scripts/expedition/expedition_screen.gd:1829
 msgid "un héroe"
 msgstr ""
 
@@ -6876,7 +7004,7 @@ msgstr ""
 msgid "Un rasgo malo y uno bueno por semana"
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:1534
+#: scripts/expedition/expedition_screen.gd:1541
 #, c-format
 msgid "Un respiro corto. -%d estrés."
 msgstr ""
@@ -6889,7 +7017,7 @@ msgstr ""
 msgid "una armadura"
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:1917
+#: scripts/expedition/expedition_screen.gd:1926
 msgid "una habilidad no alcanza"
 msgstr ""
 
@@ -6915,15 +7043,15 @@ msgstr ""
 msgid "Usar %s"
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:1897
+#: scripts/expedition/expedition_screen.gd:1906
 msgid "Usar un artículo (agua de pipa, venda, café...). Usarlo gasta el turno."
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:2000
+#: scripts/expedition/expedition_screen.gd:2010
 msgid "Usarlo gasta el turno."
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:2000
+#: scripts/expedition/expedition_screen.gd:2010
 #, c-format
 msgid "Usarlo gasta el turno. Tecla: %d"
 msgstr ""
@@ -6931,6 +7059,11 @@ msgstr ""
 #: scripts/state/mission_state.gd:333
 #, c-format
 msgid "Va herido: le falta el %d%% de los PV."
+msgstr ""
+
+#: scripts/domain/telegraph.gd:131
+#, c-format
+msgid "Va para %s en su próximo turno (+%d%% de daño); %s siempre juega antes."
 msgstr ""
 
 #: scripts/autoload/bug_report.gd:24
@@ -6945,16 +7078,16 @@ msgstr ""
 msgid "Valentía"
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:587
+#: scripts/expedition/expedition_screen.gd:590
 #, c-format
 msgid "variante %s"
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:761
+#: scripts/expedition/expedition_screen.gd:768
 msgid "Vel"
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:960 scripts/ui/hero_card.gd:138
+#: scripts/expedition/expedition_screen.gd:967 scripts/ui/hero_card.gd:138
 #, c-format
 msgid "Vel %d"
 msgstr ""
@@ -7020,7 +7153,7 @@ msgstr ""
 msgid "Ver en el Glosario"
 msgstr ""
 
-#: scripts/ui/glossary_card.gd:567
+#: scripts/ui/glossary_card.gd:574
 msgid "Ver también"
 msgstr ""
 
@@ -7053,17 +7186,22 @@ msgstr ""
 msgid "Veterano"
 msgstr ""
 
-#: scripts/combat/combat_controller.gd:578
+#: scripts/combat/combat_controller.gd:635
 msgid "Victoria"
 msgstr ""
 
-#: scripts/combat/combat_controller.gd:582
+#: scripts/combat/combat_controller.gd:639
 msgid "Victoria. Cae el último enemigo."
 msgstr ""
 
 #: scripts/autoload/bug_report.gd:157
 #, c-format
 msgid "Video: %s"
+msgstr ""
+
+#: scripts/domain/telegraph.gd:120
+#, c-format
+msgid "Viene: %s"
 msgstr ""
 
 #: scripts/autoload/game_state.gd:21
@@ -7074,7 +7212,7 @@ msgstr ""
 msgid "Vigor"
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:978 scripts/hacienda/hacienda_hub.gd:1381 scripts/ui/hero_card.gd:55
+#: scripts/expedition/expedition_screen.gd:985 scripts/hacienda/hacienda_hub.gd:1381 scripts/ui/hero_card.gd:55
 #, c-format
 msgid "Virtud: %s"
 msgstr ""
@@ -7094,22 +7232,22 @@ msgstr ""
 msgid "Vistos: %d · Vencidos: %d"
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:2007 scripts/hacienda/hacienda_hub.gd:1767 scripts/hacienda/mission_board.gd:80
+#: scripts/expedition/expedition_screen.gd:2017 scripts/hacienda/hacienda_hub.gd:1767 scripts/hacienda/mission_board.gd:80
 msgid "Volver"
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:2008
+#: scripts/expedition/expedition_screen.gd:2018
 msgid ""
 "Volver\n"
 "A las habilidades. Tecla: Esc"
 msgstr ""
 
-#: scripts/expedition/ending_screen.gd:135 scripts/expedition/expedition_screen.gd:2157 scripts/expedition/mission_flow.gd:153 scripts/expedition/mission_flow.gd:164
+#: scripts/expedition/ending_screen.gd:135 scripts/expedition/expedition_screen.gd:2168 scripts/expedition/mission_flow.gd:153 scripts/expedition/mission_flow.gd:164
 #: scripts/expedition/mission_flow.gd:241 scripts/expedition/victory_screen.gd:141
 msgid "Volver a la hacienda"
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:1167
+#: scripts/expedition/expedition_screen.gd:1174
 msgid "Volver a la hacienda sin completar el objetivo. La cuadrilla se lleva los colones y artículos que ya encontró; no hay paga del objetivo ni experiencia de resolución."
 msgstr ""
 
@@ -7227,45 +7365,50 @@ msgstr ""
 msgid "Ya sobrevivió %d golpe(s) de gracia en esta expedición."
 msgstr ""
 
-#: scripts/combat/combat_controller.gd:1045
+#: scripts/combat/combat_controller.gd:1144
 msgid "Zarpazo"
 msgstr ""
 
-#: scripts/combat/combat_controller.gd:1258
+#: scripts/combat/combat_controller.gd:1425
 #, c-format
 msgid "¡%s estaba santiguado: el golpe no le hace nada!"
 msgstr ""
 
-#: scripts/combat/combat_controller.gd:1449
+#: scripts/combat/combat_controller.gd:1619
 #, c-format
 msgid "¡%s pitó: llegan refuerzos! %s."
 msgstr ""
 
-#: scripts/combat/combat_controller.gd:1463
+#: scripts/combat/combat_controller.gd:1399
+#, c-format
+msgid "¡%s prepara %s! %s"
+msgstr ""
+
+#: scripts/combat/combat_controller.gd:1633
 #, c-format
 msgid "¡%s se escapa! Ya no lo van a alcanzar."
 msgstr ""
 
-#: scripts/combat/combat_controller.gd:760
+#: scripts/combat/combat_controller.gd:824
 #, c-format
 msgid "¡%s se santiguó: el golpe no le hace nada!"
 msgstr ""
 
-#: scripts/combat/combat_controller.gd:263
+#: scripts/combat/combat_controller.gd:276
 #, c-format
 msgid "¡%s se santiguó: no le hace nada!"
 msgstr ""
 
-#: scripts/combat/combat_controller.gd:1094
+#: scripts/combat/combat_controller.gd:1193
 #, c-format
 msgid "¡A %s!"
 msgstr ""
 
-#: scripts/combat/combat_controller.gd:863
+#: scripts/combat/combat_controller.gd:957
 msgid "¡Atrás!"
 msgstr ""
 
-#: scripts/combat/combat_controller.gd:863
+#: scripts/combat/combat_controller.gd:957
 msgid "¡Avanza!"
 msgstr ""
 
@@ -7279,56 +7422,75 @@ msgstr ""
 msgid "¡Cazaron al %s!"
 msgstr ""
 
-#: scripts/combat/combat_controller.gd:1207
+#: scripts/domain/combos.gd:78
+#, c-format
+msgid "¡Combo listo! «%s» contra %s."
+msgstr ""
+
+#: scripts/combat/combat_controller.gd:866
+#, c-format
+msgid "¡Combo! %s"
+msgstr ""
+
+#: scripts/combat/combat_controller.gd:863
+#, c-format
+msgid "¡Combo! %s: %s."
+msgstr ""
+
+#: scripts/combat/combat_controller.gd:1319
 msgid "¡Crítico!"
 msgstr ""
 
-#: scripts/combat/combat_controller.gd:155
+#: scripts/combat/combat_controller.gd:164
 msgid "¡Emboscada nocturna! "
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:1667
+#: scripts/expedition/expedition_screen.gd:1674
 msgid "¡Emboscada nocturna! Algo sale de la oscuridad."
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:1519
+#: scripts/expedition/expedition_screen.gd:1526
 msgid "¡Emboscada!"
 msgstr ""
 
-#: scripts/combat/combat_controller.gd:1584
+#: scripts/combat/combat_controller.gd:1754
 msgid "¡Empujado!"
 msgstr ""
 
-#: scripts/combat/combat_controller.gd:1584
+#: scripts/combat/combat_controller.gd:1754
 msgid "¡Jalado!"
 msgstr ""
 
-#: scripts/combat/combat_controller.gd:157
+#: scripts/combat/combat_controller.gd:166
 msgid "¡Jefe! "
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:1739
+#: scripts/expedition/expedition_screen.gd:1746
 msgid "¡La cuadrilla los agarra desprevenidos!"
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:1467
+#: scripts/expedition/expedition_screen.gd:1474
 msgid "¡La trampa salta!"
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:1737
+#: scripts/expedition/expedition_screen.gd:1744
 #, c-format
 msgid "¡Los agarraron desprevenidos en la %s!"
 msgstr ""
 
-#: scripts/combat/combat_controller.gd:328
+#: scripts/combat/combat_controller.gd:1404
+msgid "¡Prepara algo!"
+msgstr ""
+
+#: scripts/combat/combat_controller.gd:341
 msgid "¡Retirada! La cuadrilla sale de la pelea como puede."
 msgstr ""
 
-#: scripts/combat/combat_controller.gd:1584
+#: scripts/combat/combat_controller.gd:1754
 msgid "¡Revuelto!"
 msgstr ""
 
-#: scripts/combat/combat_controller.gd:1466
+#: scripts/combat/combat_controller.gd:1636
 msgid "¡Se escapó!"
 msgstr ""
 
@@ -7337,7 +7499,7 @@ msgstr ""
 msgid "¡Sube a Resolución %d: %s!"
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:2134 scripts/expedition/victory_screen.gd:59
+#: scripts/expedition/expedition_screen.gd:2145 scripts/expedition/victory_screen.gd:59
 msgid "¡Victoria!"
 msgstr ""
 
@@ -7346,7 +7508,7 @@ msgstr ""
 msgid "¿Borrar la partida %d?"
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:1567
+#: scripts/expedition/expedition_screen.gd:1574
 #, c-format
 msgid "¿Cuánto comen? Tienen %d gallo pinto. La cuenta es para 4 héroes; baja si son menos."
 msgstr ""
@@ -7386,7 +7548,7 @@ msgstr ""
 msgid "Últimas flores: semana %d."
 msgstr ""
 
-#: scripts/combat/combat_controller.gd:475
+#: scripts/combat/combat_controller.gd:530
 #, c-format
 msgid "— Ronda %d —"
 msgstr ""
@@ -7395,7 +7557,7 @@ msgstr ""
 msgid "— vacío —"
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:872
+#: scripts/expedition/expedition_screen.gd:879
 msgid "← Adelante"
 msgstr ""
 
@@ -7782,6 +7944,176 @@ msgstr ""
 #: data/achievements.json
 msgctxt "data:achievements:achievements.de_tal_palo:text"
 msgid "Firmen el contrato, como lo firmó el abuelo."
+msgstr ""
+
+#: data/arenas.json
+msgctxt "data:arenas:arenas.piso_podrido:name"
+msgid "Piso podrido"
+msgstr ""
+
+#: data/arenas.json
+msgctxt "data:arenas:arenas.piso_podrido:text"
+msgid "Las tablas del sótano crujen con cada paso: al que lo muevan, se le va el pie."
+msgstr ""
+
+#: data/arenas.json
+msgctxt "data:arenas:arenas.piso_podrido:hint"
+msgid "Empuje o jale a los enemigos: las tablas hacen el resto."
+msgstr ""
+
+#: data/arenas.json
+msgctxt "data:arenas:arenas.piso_podrido.on_move:text"
+msgid "Se le quiebra una tabla"
+msgstr ""
+
+#: data/arenas.json
+msgctxt "data:arenas:arenas.agua_a_la_rodilla:name"
+msgid "Agua a la rodilla"
+msgstr ""
+
+#: data/arenas.json
+msgctxt "data:arenas:arenas.agua_a_la_rodilla:text"
+msgid "El aljibe se rebalsó: pelean con el agua por la rodilla."
+msgstr ""
+
+#: data/arenas.json
+msgctxt "data:arenas:arenas.agua_a_la_rodilla:hint"
+msgid "El rayo corre por el agua; el fuego se apaga."
+msgstr ""
+
+#: data/arenas.json
+msgctxt "data:arenas:arenas.neblina:name"
+msgid "Neblina"
+msgstr ""
+
+#: data/arenas.json
+msgctxt "data:arenas:arenas.neblina:text"
+msgid "La neblina baja de golpe y se traga a los de atrás."
+msgstr ""
+
+#: data/arenas.json
+msgctxt "data:arenas:arenas.neblina:hint"
+msgid "Traiga al frente al que se esconde atrás, o ponga atrás al más golpeado."
+msgstr ""
+
+#: data/arenas.json
+msgctxt "data:arenas:arenas.suelo_de_barro:name"
+msgid "Suelo de barro"
+msgstr ""
+
+#: data/arenas.json
+msgctxt "data:arenas:arenas.suelo_de_barro:text"
+msgid "El sendero es puro barro: nadie se planta bien."
+msgstr ""
+
+#: data/arenas.json
+msgctxt "data:arenas:arenas.suelo_de_barro:hint"
+msgid "Al frente se esquiva mal: pegue ahí, y no deje de último al que ocupa afirmarse."
+msgstr ""
+
+#: data/arenas.json
+msgctxt "data:arenas:arenas.canal_en_llamas:name"
+msgid "Cañal en llamas"
+msgstr ""
+
+#: data/arenas.json
+msgctxt "data:arenas:arenas.canal_en_llamas:text"
+msgid "La quema los agarró en medio surco: el fuego corre entre las dos filas."
+msgstr ""
+
+#: data/arenas.json
+msgctxt "data:arenas:arenas.canal_en_llamas:hint"
+msgid "Los de adelante se queman: rote el frente o cúbralo con Guardia."
+msgstr ""
+
+#: data/arenas.json
+msgctxt "data:arenas:arenas.canal_en_llamas.round:text"
+msgid "Una llamarada cruza el surco."
+msgstr ""
+
+#: data/arenas.json
+msgctxt "data:arenas:arenas.viento_en_el_canal:name"
+msgid "Viento en el cañal"
+msgstr ""
+
+#: data/arenas.json
+msgctxt "data:arenas:arenas.viento_en_el_canal:text"
+msgid "El viento acuesta la caña y se lleva lo que uno tire de lejos."
+msgstr ""
+
+#: data/arenas.json
+msgctxt "data:arenas:arenas.viento_en_el_canal:hint"
+msgid "De atrás se falla más: acerque a los que pegan de lejos."
+msgstr ""
+
+#: data/arenas.json
+msgctxt "data:arenas:arenas.campanadas:name"
+msgid "Campanadas"
+msgstr ""
+
+#: data/arenas.json
+msgctxt "data:arenas:arenas.campanadas:text"
+msgid "Las campanas de la iglesia caída empiezan a tocar solas."
+msgstr ""
+
+#: data/arenas.json
+msgctxt "data:arenas:arenas.campanadas:hint"
+msgid "Antes de cada campanada, el que ya no aguante el estrés se pone en Guardia."
+msgstr ""
+
+#: data/arenas.json
+msgctxt "data:arenas:arenas.campanadas.round:text"
+msgid "Suena la campana y a todos les tiembla el pulso."
+msgstr ""
+
+#: data/arenas.json
+msgctxt "data:arenas:arenas.eco_de_la_plaza:name"
+msgid "Eco de la plaza"
+msgstr ""
+
+#: data/arenas.json
+msgctxt "data:arenas:arenas.eco_de_la_plaza:text"
+msgid "En la plaza vacía cada golpe suena dos veces, y el segundo también duele."
+msgstr ""
+
+#: data/arenas.json
+msgctxt "data:arenas:arenas.eco_de_la_plaza:hint"
+msgid "Hay más críticos para todos: remate rápido."
+msgstr ""
+
+#: data/arenas.json
+msgctxt "data:arenas:arenas.lava_cerca:name"
+msgid "Lava cerca"
+msgstr ""
+
+#: data/arenas.json
+msgctxt "data:arenas:arenas.lava_cerca:text"
+msgid "Una lengua de lava corre detrás de cada fila."
+msgstr ""
+
+#: data/arenas.json
+msgctxt "data:arenas:arenas.lava_cerca:hint"
+msgid "No deje de último al más golpeado, y mande para atrás al que sufra el fuego."
+msgstr ""
+
+#: data/arenas.json
+msgctxt "data:arenas:arenas.lava_cerca.round:text"
+msgid "La lava salpica al que quedó atrás."
+msgstr ""
+
+#: data/arenas.json
+msgctxt "data:arenas:arenas.lluvia_de_ceniza:name"
+msgid "Lluvia de ceniza"
+msgstr ""
+
+#: data/arenas.json
+msgctxt "data:arenas:arenas.lluvia_de_ceniza:text"
+msgid "Cae ceniza del cráter: arden los ojos y no se ve ni la mano."
+msgstr ""
+
+#: data/arenas.json
+msgctxt "data:arenas:arenas.lluvia_de_ceniza:hint"
+msgid "Todos fallan más: use lo que nunca falla, como curar y animar, mientras despeja."
 msgstr ""
 
 #: data/balance.json
@@ -11064,6 +11396,206 @@ msgctxt "data:camp_skills:skills.ensillar_al_alba:desc"
 msgid "Cuadrilla: +5% daño por 4 peleas."
 msgstr ""
 
+#: data/combos.json
+msgctxt "data:combos:combos.machete_al_senalado:name"
+msgid "Machete al Señalado"
+msgstr ""
+
+#: data/combos.json
+msgctxt "data:combos:combos.machete_al_senalado:text"
+msgid "Uno lo apunta y el machete llega sin preguntar."
+msgstr ""
+
+#: data/combos.json
+msgctxt "data:combos:combos.cana_amarrada:name"
+msgid "Caña Amarrada"
+msgstr ""
+
+#: data/combos.json
+msgctxt "data:combos:combos.cana_amarrada:text"
+msgid "Lo que está amarrado se corta parejo."
+msgstr ""
+
+#: data/combos.json
+msgctxt "data:combos:combos.sal_al_gusto:name"
+msgid "Sal al Gusto"
+msgstr ""
+
+#: data/combos.json
+msgctxt "data:combos:combos.sal_al_gusto:text"
+msgid "«A esto lo que le faltaba era sal». La cuadrilla se ríe y se afloja un poco."
+msgstr ""
+
+#: data/combos.json
+msgctxt "data:combos:combos.corriente_con_sal:name"
+msgid "Corriente con Sal"
+msgstr ""
+
+#: data/combos.json
+msgctxt "data:combos:combos.corriente_con_sal:text"
+msgid "La sal conduce: el chispazo le entra hasta los huesos."
+msgstr ""
+
+#: data/combos.json
+msgctxt "data:combos:combos.toro_mareado:name"
+msgid "Al Toro Mareado"
+msgstr ""
+
+#: data/combos.json
+msgctxt "data:combos:combos.toro_mareado:text"
+msgid "Se le entra cuando no sabe ni para dónde queda la barrera."
+msgstr ""
+
+#: data/combos.json
+msgctxt "data:combos:combos.sospechoso_habitual:name"
+msgid "Sospechoso de Siempre"
+msgstr ""
+
+#: data/combos.json
+msgctxt "data:combos:combos.sospechoso_habitual:text"
+msgid "Ya estaba en la libreta: el foco va directo a la cara."
+msgstr ""
+
+#: data/combos.json
+msgctxt "data:combos:combos.cirugia_de_campana:name"
+msgid "Cirugía de Campaña"
+msgstr ""
+
+#: data/combos.json
+msgctxt "data:combos:combos.cirugia_de_campana:text"
+msgid "Donde ya hay herida se trabaja rápido, y sobra venda para el que la ocupe."
+msgstr ""
+
+#: data/combos.json
+msgctxt "data:combos:combos.deuda_de_sangre:name"
+msgid "Deuda de Sangre"
+msgstr ""
+
+#: data/combos.json
+msgctxt "data:combos:combos.deuda_de_sangre:text"
+msgid "Lo que el enemigo pierde se lo cobra el rezo para el más golpeado."
+msgstr ""
+
+#: data/combos.json
+msgctxt "data:combos:combos.sal_bendita:name"
+msgid "Sal Bendita"
+msgstr ""
+
+#: data/combos.json
+msgctxt "data:combos:combos.sal_bendita:text"
+msgid "La sal ya estaba puesta: solo faltaba el amén."
+msgstr ""
+
+#: data/combos.json
+msgctxt "data:combos:combos.la_montana_responde:name"
+msgid "La Montaña Responde"
+msgstr ""
+
+#: data/combos.json
+msgctxt "data:combos:combos.la_montana_responde:text"
+msgid "El monte reconoce al herido, y la cuadrilla se siente acompañada."
+msgstr ""
+
+#: data/combos.json
+msgctxt "data:combos:combos.no_puso_atencion:name"
+msgid "No Puso Atención"
+msgstr ""
+
+#: data/combos.json
+msgctxt "data:combos:combos.no_puso_atencion:text"
+msgid "Se quedó viendo para el ventanal y le cayó la tarea completa."
+msgstr ""
+
+#: data/combos.json
+msgctxt "data:combos:combos.a_la_direccion:name"
+msgid "A la Dirección"
+msgstr ""
+
+#: data/combos.json
+msgctxt "data:combos:combos.a_la_direccion:text"
+msgid "Con nombre y apellido, directo a la dirección."
+msgstr ""
+
+#: data/combos.json
+msgctxt "data:combos:combos.pieza_marcada:name"
+msgid "Pieza Marcada"
+msgstr ""
+
+#: data/combos.json
+msgctxt "data:combos:combos.pieza_marcada:text"
+msgid "Con la pieza marcada se sabe dónde apretar."
+msgstr ""
+
+#: data/combos.json
+msgctxt "data:combos:combos.blanco_quieto:name"
+msgid "Blanco Quieto"
+msgstr ""
+
+#: data/combos.json
+msgctxt "data:combos:combos.blanco_quieto:text"
+msgid "No se mueve ni la hoja: tiro limpio."
+msgstr ""
+
+#: data/combos.json
+msgctxt "data:combos:combos.madera_curada:name"
+msgid "Madera Curada"
+msgstr ""
+
+#: data/combos.json
+msgctxt "data:combos:combos.madera_curada:text"
+msgid "La madera con sal se raja por la veta."
+msgstr ""
+
+#: data/combos.json
+msgctxt "data:combos:combos.poda_de_raiz:name"
+msgid "Poda de Raíz"
+msgstr ""
+
+#: data/combos.json
+msgctxt "data:combos:combos.poda_de_raiz:text"
+msgid "Donde ya hay corte, la podadera termina el trabajo."
+msgstr ""
+
+#: data/combos.json
+msgctxt "data:combos:combos.pez_en_la_red:name"
+msgid "Pez en la Red"
+msgstr ""
+
+#: data/combos.json
+msgctxt "data:combos:combos.pez_en_la_red:text"
+msgid "Enredado no se va para ningún lado."
+msgstr ""
+
+#: data/combos.json
+msgctxt "data:combos:combos.olor_a_carnada:name"
+msgid "Olor a Carnada"
+msgstr ""
+
+#: data/combos.json
+msgctxt "data:combos:combos.olor_a_carnada:text"
+msgid "Con sangre en el agua, la mano ya sabe dónde cortar."
+msgstr ""
+
+#: data/combos.json
+msgctxt "data:combos:combos.res_enlazada:name"
+msgid "Res Enlazada"
+msgstr ""
+
+#: data/combos.json
+msgctxt "data:combos:combos.res_enlazada:text"
+msgid "Enlazada la res, la garrocha entra donde tiene que entrar."
+msgstr ""
+
+#: data/combos.json
+msgctxt "data:combos:combos.toro_vencido:name"
+msgid "Toro Vencido"
+msgstr ""
+
+#: data/combos.json
+msgctxt "data:combos:combos.toro_vencido:text"
+msgid "Cuando afloja las patas, se le clava la espuela."
+msgstr ""
+
 #: data/curios.json
 msgctxt "data:curios:curios.altar_roto:name"
 msgid "Altar roto"
@@ -14305,6 +14837,11 @@ msgid "Sombra de cuadrilla"
 msgstr ""
 
 #: data/enemies.json
+msgctxt "data:enemies:enemies.sombra_cuadrilla.telegraph:text"
+msgid "Levanta el azadón y se escupe las manos, como hace sesenta años."
+msgstr ""
+
+#: data/enemies.json
 msgctxt "data:enemies:enemies.sombra_cuadrilla.skills.azadonazo:name"
 msgid "Azadonazo"
 msgstr ""
@@ -14337,6 +14874,11 @@ msgstr ""
 #: data/enemies.json
 msgctxt "data:enemies:enemies.mayordomo_hundido:name"
 msgid "El Mayordomo Hundido"
+msgstr ""
+
+#: data/enemies.json
+msgctxt "data:enemies:enemies.mayordomo_hundido.telegraph:text"
+msgid "Levanta la campanita y el agua del sótano se queda quieta."
 msgstr ""
 
 #: data/enemies.json
@@ -14445,6 +14987,11 @@ msgid "Cadejo negro"
 msgstr ""
 
 #: data/enemies.json
+msgctxt "data:enemies:enemies.cadejo_negro.telegraph:text"
+msgid "Se sienta, levanta el hocico y se le para el pelo del lomo."
+msgstr ""
+
+#: data/enemies.json
 msgctxt "data:enemies:enemies.cadejo_negro.skills.mordida_de_cadejo:name"
 msgid "Mordida de cadejo"
 msgstr ""
@@ -14480,6 +15027,11 @@ msgid "La Segua de Niebla"
 msgstr ""
 
 #: data/enemies.json
+msgctxt "data:enemies:enemies.segua_boss.telegraph:text"
+msgid "Echa la cabeza para atrás y agarra aire: le tiembla toda la crin."
+msgstr ""
+
+#: data/enemies.json
 msgctxt "data:enemies:enemies.segua_boss.phases.0:text"
 msgid "La Segua se ríe y se desdobla en la niebla: ¿cuál de las dos es la de verdad?"
 msgstr ""
@@ -14497,6 +15049,11 @@ msgstr ""
 #: data/enemies.json
 msgctxt "data:enemies:enemies.segua_boss.tiers.campeon:text"
 msgid "La Segua ya no anda sola: su relincho llama a toda la montaña."
+msgstr ""
+
+#: data/enemies.json
+msgctxt "data:enemies:enemies.segua_boss.tiers.campeon.telegraph:text"
+msgid "Rasca la niebla con el casco y le tiembla toda la crin: va a galopar por encima de todos."
 msgstr ""
 
 #: data/enemies.json
@@ -14572,6 +15129,11 @@ msgstr ""
 #: data/enemies.json
 msgctxt "data:enemies:enemies.mandador_en_pena:name"
 msgid "Mandador en pena"
+msgstr ""
+
+#: data/enemies.json
+msgctxt "data:enemies:enemies.mandador_en_pena.telegraph:text"
+msgid "Abre la libreta, se moja el dedo y busca un nombre."
 msgstr ""
 
 #: data/enemies.json
@@ -14880,6 +15442,11 @@ msgid "Danta embrujada"
 msgstr ""
 
 #: data/enemies.json
+msgctxt "data:enemies:enemies.danta_embrujada.telegraph:text"
+msgid "Rasca el suelo con la pata y baja la trompa."
+msgstr ""
+
+#: data/enemies.json
 msgctxt "data:enemies:enemies.danta_embrujada.skills.trompazo:name"
 msgid "Trompazo"
 msgstr ""
@@ -14965,6 +15532,11 @@ msgid "La Llorona del río"
 msgstr ""
 
 #: data/enemies.json
+msgctxt "data:enemies:enemies.llorona_del_rio.telegraph:text"
+msgid "Se tapa la cara y empieza a agarrar aire."
+msgstr ""
+
+#: data/enemies.json
 msgctxt "data:enemies:enemies.llorona_del_rio.skills.mano_helada:name"
 msgid "Mano helada"
 msgstr ""
@@ -14997,6 +15569,11 @@ msgstr ""
 #: data/enemies.json
 msgctxt "data:enemies:enemies.viejo_del_monte:name"
 msgid "Viejo del Monte"
+msgstr ""
+
+#: data/enemies.json
+msgctxt "data:enemies:enemies.viejo_del_monte.telegraph:text"
+msgid "Silba bajito y los bejucos del suelo se empiezan a mover."
 msgstr ""
 
 #: data/enemies.json
@@ -15265,6 +15842,11 @@ msgid "Buey de ceniza"
 msgstr ""
 
 #: data/enemies.json
+msgctxt "data:enemies:enemies.buey_de_ceniza.telegraph:text"
+msgid "Agacha los cuernos y la carreta cruje detrás."
+msgstr ""
+
+#: data/enemies.json
 msgctxt "data:enemies:enemies.buey_de_ceniza.skills.cornada:name"
 msgid "Cornada"
 msgstr ""
@@ -15297,6 +15879,11 @@ msgstr ""
 #: data/enemies.json
 msgctxt "data:enemies:enemies.rezadora_del_porton:name"
 msgid "Rezadora del Portón"
+msgstr ""
+
+#: data/enemies.json
+msgctxt "data:enemies:enemies.rezadora_del_porton.telegraph:text"
+msgid "Se hinca y le da vuelta al rosario: va por el último misterio."
 msgstr ""
 
 #: data/enemies.json
@@ -15335,6 +15922,11 @@ msgid "La Tulevieja"
 msgstr ""
 
 #: data/enemies.json
+msgctxt "data:enemies:enemies.tulevieja.telegraph:text"
+msgid "Se acomoda el sombrero y las patas le empiezan a sonar."
+msgstr ""
+
+#: data/enemies.json
 msgctxt "data:enemies:enemies.tulevieja.skills.garra_de_pajaro:name"
 msgid "Garra de pájaro"
 msgstr ""
@@ -15367,6 +15959,11 @@ msgstr ""
 #: data/enemies.json
 msgctxt "data:enemies:enemies.capataz_de_ceniza:name"
 msgid "El Capataz de Ceniza"
+msgstr ""
+
+#: data/enemies.json
+msgctxt "data:enemies:enemies.capataz_de_ceniza.telegraph:text"
+msgid "Se agacha y le arrima el tizón al surco."
 msgstr ""
 
 #: data/enemies.json
@@ -15640,6 +16237,11 @@ msgid "La Carreta sin Bueyes"
 msgstr ""
 
 #: data/enemies.json
+msgctxt "data:enemies:enemies.carreta_sin_bueyes.telegraph:text"
+msgid "Las ruedas giran para atrás, agarrando impulso."
+msgstr ""
+
+#: data/enemies.json
 msgctxt "data:enemies:enemies.carreta_sin_bueyes.skills.atropello:name"
 msgid "Atropello"
 msgstr ""
@@ -15672,6 +16274,11 @@ msgstr ""
 #: data/enemies.json
 msgctxt "data:enemies:enemies.padre_sin_cabeza:name"
 msgid "El Padre sin Cabeza"
+msgstr ""
+
+#: data/enemies.json
+msgctxt "data:enemies:enemies.padre_sin_cabeza.telegraph:text"
+msgid "Abre el misal por detrás y levanta una mano."
 msgstr ""
 
 #: data/enemies.json
@@ -15710,6 +16317,11 @@ msgid "Santo de madera poseído"
 msgstr ""
 
 #: data/enemies.json
+msgctxt "data:enemies:enemies.santo_poseido.telegraph:text"
+msgid "Los ojos de madera se le llenan de cera caliente."
+msgstr ""
+
+#: data/enemies.json
 msgctxt "data:enemies:enemies.santo_poseido.skills.golpe_de_anda:name"
 msgid "Golpe de anda"
 msgstr ""
@@ -15732,6 +16344,11 @@ msgstr ""
 #: data/enemies.json
 msgctxt "data:enemies:enemies.campanera_sin_rostro:name"
 msgid "La Campanera Sin Rostro"
+msgstr ""
+
+#: data/enemies.json
+msgctxt "data:enemies:enemies.campanera_sin_rostro.telegraph:text"
+msgid "Jala el mecate con las dos manos y la campana empieza a subir."
 msgstr ""
 
 #: data/enemies.json
@@ -16130,6 +16747,11 @@ msgid "El Mico Malo"
 msgstr ""
 
 #: data/enemies.json
+msgctxt "data:enemies:enemies.mico_malo.telegraph:text"
+msgid "Se guinda de la viga y va desenrollando la cola, viendo a quién se trae."
+msgstr ""
+
+#: data/enemies.json
 msgctxt "data:enemies:enemies.mico_malo.phases.0:text"
 msgid "El Mico Malo se cuelga de una viga, apaga lo que alcanza y revuelca a la cuadrilla entera."
 msgstr ""
@@ -16195,6 +16817,11 @@ msgid "Toro de magma"
 msgstr ""
 
 #: data/enemies.json
+msgctxt "data:enemies:enemies.toro_de_magma.telegraph:text"
+msgid "Escarba la piedra y le corre lava por el lomo."
+msgstr ""
+
+#: data/enemies.json
 msgctxt "data:enemies:enemies.toro_de_magma.skills.cornada_ardiente:name"
 msgid "Cornada ardiente"
 msgstr ""
@@ -16227,6 +16854,11 @@ msgstr ""
 #: data/enemies.json
 msgctxt "data:enemies:enemies.boticario_del_azufre:name"
 msgid "Boticario del azufre"
+msgstr ""
+
+#: data/enemies.json
+msgctxt "data:enemies:enemies.boticario_del_azufre.telegraph:text"
+msgid "Destapa el frasco grande, el que huele a huevo podrido."
 msgstr ""
 
 #: data/enemies.json
@@ -16265,6 +16897,11 @@ msgid "Coloso de basalto"
 msgstr ""
 
 #: data/enemies.json
+msgctxt "data:enemies:enemies.coloso_de_basalto.telegraph:text"
+msgid "Levanta los dos puños por encima de la cabeza."
+msgstr ""
+
+#: data/enemies.json
 msgctxt "data:enemies:enemies.coloso_de_basalto.phases.0:text"
 msgid "Al coloso se le abren grietas y por dentro brilla la lava."
 msgstr ""
@@ -16292,6 +16929,11 @@ msgstr ""
 #: data/enemies.json
 msgctxt "data:enemies:enemies.herrero_del_crater:name"
 msgid "El Herrero del Cráter"
+msgstr ""
+
+#: data/enemies.json
+msgctxt "data:enemies:enemies.herrero_del_crater.telegraph:text"
+msgid "Le mete fuelle a la fragua hasta que se pone blanca."
 msgstr ""
 
 #: data/enemies.json
@@ -16360,6 +17002,11 @@ msgid "Monje del Filo"
 msgstr ""
 
 #: data/enemies.json
+msgctxt "data:enemies:enemies.monje_del_filo.telegraph:text"
+msgid "Pasa las cuentas del rosario una por una; cada cuenta corta."
+msgstr ""
+
+#: data/enemies.json
 msgctxt "data:enemies:enemies.monje_del_filo.skills.tajo_de_penitencia:name"
 msgid "Tajo de penitencia"
 msgstr ""
@@ -16395,6 +17042,11 @@ msgid "Recolector de Diezmos"
 msgstr ""
 
 #: data/enemies.json
+msgctxt "data:enemies:enemies.recolector_de_diezmos.telegraph:text"
+msgid "Moja el lápiz con la lengua y apunta un nombre en la libreta."
+msgstr ""
+
+#: data/enemies.json
 msgctxt "data:enemies:enemies.recolector_de_diezmos.skills.cobro_a_la_puerta:name"
 msgid "Cobro a la puerta"
 msgstr ""
@@ -16427,6 +17079,11 @@ msgstr ""
 #: data/enemies.json
 msgctxt "data:enemies:enemies.notario_de_la_tinta:name"
 msgid "El Notario de la Tinta"
+msgstr ""
+
+#: data/enemies.json
+msgctxt "data:enemies:enemies.notario_de_la_tinta.telegraph:text"
+msgid "Moja la pluma hasta el fondo y se queda mirando a uno solo."
 msgstr ""
 
 #: data/enemies.json
@@ -16475,6 +17132,11 @@ msgid "El Notario del Sello"
 msgstr ""
 
 #: data/enemies.json
+msgctxt "data:enemies:enemies.notario_del_sello.telegraph:text"
+msgid "Le echa el aliento al sello, despacio, para que marque bien."
+msgstr ""
+
+#: data/enemies.json
 msgctxt "data:enemies:enemies.notario_del_sello.skills.sellazo:name"
 msgid "Sellazo"
 msgstr ""
@@ -16517,6 +17179,11 @@ msgstr ""
 #: data/enemies.json
 msgctxt "data:enemies:enemies.notario_de_la_firma:name"
 msgid "El Notario de la Firma"
+msgstr ""
+
+#: data/enemies.json
+msgctxt "data:enemies:enemies.notario_de_la_firma.telegraph:text"
+msgid "Alisa el papel y empieza a escribir el nombre de todos."
 msgstr ""
 
 #: data/enemies.json
@@ -16590,6 +17257,11 @@ msgid "El Corazón del Portón"
 msgstr ""
 
 #: data/enemies.json
+msgctxt "data:enemies:enemies.corazon_del_porton.telegraph:text"
+msgid "Se hincha hasta el doble y aguanta el latido."
+msgstr ""
+
+#: data/enemies.json
 msgctxt "data:enemies:enemies.corazon_del_porton.skills.latido:name"
 msgid "Latido"
 msgstr ""
@@ -16642,6 +17314,11 @@ msgstr ""
 #: data/enemies.json
 msgctxt "data:enemies:enemies.pacto_del_abuelo:name"
 msgid "El Pacto del Abuelo"
+msgstr ""
+
+#: data/enemies.json
+msgctxt "data:enemies:enemies.pacto_del_abuelo.telegraph:text"
+msgid "Desenrolla el contrato hasta el último renglón y saca la cuenta."
 msgstr ""
 
 #: data/enemies.json
@@ -17445,6 +18122,71 @@ msgid "Defenderse gasta el turno: hasta el próximo turno del héroe, recibe sol
 msgstr ""
 
 #: data/glossary.json
+msgctxt "data:glossary:entries.ataque_anunciado:title"
+msgid "Ataques anunciados"
+msgstr ""
+
+#: data/glossary.json
+msgctxt "data:glossary:entries.ataque_anunciado:text"
+msgid "Los jefes y los élites avisan su ataque más fuerte un turno antes: al terminar su turno les sale encima una señal de peligro con un «!». El golpe cae en su turno siguiente y pega un {telegraph.power_pct}% más; si va para un solo héroe, ese héroe siempre alcanza a jugar antes."
+msgstr ""
+
+#: data/glossary.json
+msgctxt "data:glossary:entries.ataque_anunciado:bullets.0"
+msgid "Guardia: recibe solo el {combat.guard_mult%} del daño y del estrés, aunque el ataque sea mágico."
+msgstr ""
+
+#: data/glossary.json
+msgctxt "data:glossary:entries.ataque_anunciado:bullets.1"
+msgid "Atarantarlo o tumbarlo antes lo cancela."
+msgstr ""
+
+#: data/glossary.json
+msgctxt "data:glossary:entries.ataque_anunciado:bullets.2"
+msgid "Si va para un solo héroe y él se sale de las posiciones que alcanza, falla."
+msgstr ""
+
+#: data/glossary.json
+msgctxt "data:glossary:entries.ataque_anunciado:bullets.3"
+msgid "Pase el mouse por la señal para ver qué viene y para quién."
+msgstr ""
+
+#: data/glossary.json
+msgctxt "data:glossary:entries.lugares:title"
+msgid "Lugares con maña"
+msgstr ""
+
+#: data/glossary.json
+msgctxt "data:glossary:entries.lugares:text"
+msgid "Algunas peleas corrientes (más o menos {arenas.chance%} de ellas) pasan en un lugar con su propia regla, igual para los dos bandos: ni los jefes, ni los élites, ni las emboscadas. El letrero arriba de la pelea dice cuál es, y al pasarle el mouse, qué hace."
+msgstr ""
+
+#: data/glossary.json
+msgctxt "data:glossary:entries.lugares:bullets.0"
+msgid "El lugar nunca baja a un héroe de 1 PV, pero a un enemigo sí lo puede tumbar."
+msgstr ""
+
+#: data/glossary.json
+msgctxt "data:glossary:entries.combos:title"
+msgid "Combos de cuadrilla"
+msgstr ""
+
+#: data/glossary.json
+msgctxt "data:glossary:entries.combos:text"
+msgid "Cuando un héroe le deja un estado a un enemigo, le abre la puerta a un compañero: ciertas habilidades aprovechan ese estado y pegan más fuerte. El combo lo tiene que rematar otro héroe, y cada vez que se deja el estado sirve para un combo; el estado no se quita."
+msgstr ""
+
+#: data/glossary.json
+msgctxt "data:glossary:entries.combos:bullets.0"
+msgid "La habilidad con un combo listo sale con marco dorado y dos aros enlazados; el mensaje al pasar el mouse dice cuál es y contra quién."
+msgstr ""
+
+#: data/glossary.json
+msgctxt "data:glossary:entries.combos:bullets.1"
+msgid "El que falla el golpe no gasta el combo."
+msgstr ""
+
+#: data/glossary.json
 msgctxt "data:glossary:entries.retirada:title"
 msgid "Retirada"
 msgstr ""
@@ -18192,6 +18934,36 @@ msgstr ""
 #: data/hints.json
 msgctxt "data:hints:hints.turno:text"
 msgid "Escoja una habilidad y después el blanco. «Guardia» gasta el turno: hasta el próximo, el héroe recibe solo el {combat.guard_mult%} del daño físico (la magia pasa igual). «Moverse» lo cambia de lugar con un vecino. Usar un objeto también gasta el turno."
+msgstr ""
+
+#: data/hints.json
+msgctxt "data:hints:hints.lugar_con_mana:title"
+msgid "Un lugar con maña"
+msgstr ""
+
+#: data/hints.json
+msgctxt "data:hints:hints.lugar_con_mana:text"
+msgid "Esta pelea pasa en un lugar con su propia regla, y vale igual para ellos que para ustedes. Pase el mouse por el letrero de arriba para ver qué hace y cómo sacarle provecho."
+msgstr ""
+
+#: data/hints.json
+msgctxt "data:hints:hints.combo_listo:title"
+msgid "Combo de cuadrilla"
+msgstr ""
+
+#: data/hints.json
+msgctxt "data:hints:hints.combo_listo:text"
+msgid "Ese estado le abre la puerta a un compañero. En su turno, la habilidad con marco dorado y dos aros enlazados remata el combo: pega más fuerte y a veces cura, calma o ataranta."
+msgstr ""
+
+#: data/hints.json
+msgctxt "data:hints:hints.ataque_anunciado:title"
+msgid "¡Viene un golpe grande!"
+msgstr ""
+
+#: data/hints.json
+msgctxt "data:hints:hints.ataque_anunciado:text"
+msgid "La señal de peligro sobre el enemigo avisa que prepara su ataque más fuerte para su próximo turno. Póngase en Guardia (aquí también frena la magia), atarántelo, túmbelo o saque al blanco de donde alcanza."
 msgstr ""
 
 #: data/hints.json

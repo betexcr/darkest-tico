@@ -1418,17 +1418,29 @@ Every P9 task follows AGENTS §2 and §4, and also:
 ### Combat
 
 ### P9-20 · M · Class combos
-- Status: `in-progress (Claude Code, betomm/kind-shannon-q7eqk0, 2026-12-21)` · Depends: — · Spec: `01` §2, `03`
+- Status: `done` (Claude Code, `betomm/kind-shannon-q7eqk0`, 2026-12-22: 20 combos in data with no class without one, shown on the button, its tooltip and the log, class parity within ±8 of the median (widest +7.5 Pistero, −6.2 Artesano), tests.) · Depends: — · Spec: `01` §2, `03`
+- Built:
+  - data/combos.json: one hero leaves a status, another hero's skill finishes the combo (more damage, crit, a small heal, stress relief or a stun). One opening pays one combo; the status stays.
+  - A skill with a combo ready has a gold frame and two linked rings; its tooltip says which combo and against whom.
+  - Rules scripts/domain/combos.gd, tests/test_combos.gd, hint, Glosario list, doc 01 §2.6 and the table in doc 03.
 - A skill leaves an opening that a companion's skill can use, building on the statuses that exist (Fichado, Amarrado, Atarantado, Quemado…). At least 12 pairs with their own names, so that no class is without one. The skill button shows when a combo is ready.
 - Done when: [ ] 12+ combos in data; [ ] shown on the skill button, its tooltip and the log; [ ] class parity stays within ±8 (P7-07's sim frame); [ ] tests
 
 ### P9-21 · M · Enemies announce their big attacks
-- Status: `in-progress (Claude Code, betomm/kind-shannon-q7eqk0, 2026-12-21)` · Depends: — · Spec: `01` §2, `05` §2.7
+- Status: `review` (Claude Code, `betomm/kind-shannon-q7eqk0`, 2026-12-22: every Done-when box is met except "boss sims back in band" for one row of 24: Cañaverales Campeón fell from about 60% to 54% (600 chains; band 55–70). Met: telegraph checked by the validator, every apex boss has one, a stun cancels it, the sign is a shape and not only a colour.) · Depends: — · Spec: `01` §2, `05` §2.7
+- Built:
+  - 28 enemies (all bosses, elites and roaming mini-bosses) have a `telegraph` in data/enemies.json. At the end of its turn the enemy shows a danger triangle with "!", and its next turn is that attack with +10% damage.
+  - Answers: Guardia halves it even if it is magical, a stun or a kill cancels it, a hero who leaves its reach makes it miss. The hero it aims at always plays first.
+  - Rules scripts/domain/telegraph.gd, badge scripts/ui/intent_badge.gd, tests/test_telegraph.gd, hint, Glosario, doc 05 §2.9.
 - Bosses and elites prepare their strongest skill one turn ahead, with an icon and a tooltip on the unit. Guarding, stunning, moving out of reach or killing the enemy answers it. Ordinary enemies stay unannounced.
 - Done when: [ ] `telegraph` in enemy data, checked by the validator; [ ] every apex boss has one; [ ] stunning cancels it; [ ] the icon doesn't rely on colour alone; [ ] boss sims back in band
 
 ### P9-22 · M · Fights where the place matters
-- Status: `in-progress (Claude Code, betomm/kind-shannon-q7eqk0, 2026-12-21)` · Depends: — · Spec: `05` §1, §3
+- Status: `review` (Claude Code, `betomm/kind-shannon-q7eqk0`, 2026-12-22: met: 2 places per regular region, both sides, shown before the first turn and in a tooltip, tests. "Sims in band": 23 of 24 boss rows; Cañaverales Campeón is about 54% (band 55–70), already so with the announced attacks alone (52.7% on seed 1, see P9-21).) · Depends: — · Spec: `05` §1, §3
+- Built:
+  - data/arenas.json: ten places (Piso podrido, Agua a la rodilla, Neblina, Suelo de barro, Cañal en llamas, Viento en el cañal, Campanadas, Eco de la plaza, Lava cerca, Lluvia de ceniza) on 30% of ordinary fights (`arenas.chance`); never elites, bosses or ambushes.
+  - A sign under the top bar with the rules and advice in its tooltip, plus a log line; hint, Glosario list.
+  - Rules scripts/domain/arena.gd, sign scripts/ui/arena_chip.gd, tests/test_arenas.gd, doc 05 §1.6.
 - Only a few bosses change the arena today. Add fight conditions per region (*Neblina*, *Cañal en llamas*, *Piso podrido*, *Campanadas*, *Lava cerca*) that affect both sides and that the player can use, on a share of regular fights.
 - Done when: [ ] 2 per regular region in data; [ ] shown before the first turn and in a tooltip; [ ] sims in band; [ ] tests
 

@@ -40,6 +40,9 @@ class SimUnit extends RefCounted:
 	func refresh() -> void:
 		pass
 
+	func get_parent():
+		return null
+
 	func set_active(_v: bool) -> void:
 		pass
 
@@ -257,6 +260,7 @@ func _run() -> void:
 	gs.send_to_activity(r1, "cantina", str(acts[0]["id"]))
 	gs.send_to_activity(r2, "cantina", str(acts[1]["id"]))
 	_check(gs.hero_busy(r1) and gs.hero_busy(r2), "both booked")
+	Bal.override("bonds.cantina_chance", 0.0)  # or they may leave as compadres
 	gs.end_of_expedition_week(false)
 	_check(gs.bond_between(r1, r2) == "" and str(gs.last_week_report).contains("hicieron las paces"), "the week's report says they made peace")
 	hub.queue_free()
