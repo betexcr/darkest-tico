@@ -219,7 +219,7 @@ func _curse_fights(gs) -> void:
 
 	var back: Dictionary = gs.party[3]
 	cc = _fight(gs, 3, "cencerro_de_la_carreta")
-	_check(FormationScript.position_of(back, cc.party) == 1, "Cencerro: the wearer starts in position 1")
+	_check(FormationScript.position_of(back, cc.party) == 3, "Cencerro: the wearer starts one position further forward (4 to 3)")
 	var aligned: bool = true
 	for k in cc.party.size():
 		aligned = aligned and is_same(cc.hero_units[k].data, cc.party[k])

@@ -248,15 +248,15 @@ Each branch has 3 activities with independent slots and upgrade levels.
   | Trinket | Bonus | Curse |
   |---|---|---|
   | *Herradura al revés* | +2 Daño, +2 Precisión | can't use Guardia (nor be put on guard by a skill) |
-  | *Cencerro de la Carreta* | +4 Esquiva, +2 Velocidad, +3 PV | starts every fight in position 1 |
+  | *Cencerro de la Carreta* | +4 Esquiva, +2 Velocidad, +3 PV, -10% Resist. estrés | starts every fight one position further forward |
   | *Cuchara del Duende* | +5 PV, +10% Resist. estrés | eats for two (hunger stops and camp meals) |
   | *As del tahúr* | +4 Crítico, +2 Precisión | the party can't retreat from a fight while the wearer lives |
   | *Linterna tragaluz* | +3 Esquiva, +2 Crítico | each fight starts with Luz −6 |
-  | *Pagaré del prestamista* | +4% Protección, +3 PV | each fight costs 60 ₡ |
-  | *Trapo de torear* | +7% Protección, +4 PV | starts every fight Fichado for 3 turns |
+  | *Pagaré del prestamista* | +6% Protección, +4 PV | each fight costs 60 ₡ |
+  | *Trapo de torear* | +10% Protección, +6 PV | starts every fight Fichado for 3 turns |
   | *Rencor embotellado* | +3 Daño, +2 Crítico | in a fight, only attack skills |
   | *Muñeca de la Llorona* | +25% Resist. estrés, +2 Esquiva | at the start of each fight, the others gain 3 stress |
-  | *Clavo de ataúd* | +7 PV, +3% Protección | heals on an expedition give half (skills, items, camp, curios) |
+  | *Clavo de ataúd* | +9 PV, +3% Protección | heals on an expedition give 35% less (skills, items, camp, curios) |
   The item card says each curse in red ("Maldición: …"); in a fight the buttons it blocks are off and their tooltip says why.
 - Art (P3-05c, 2026-11-21): the town wagon and the five icons were generated on CPU in a cloud container (dreamshaper-8, as the manifest says).
 

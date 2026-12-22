@@ -2543,7 +2543,8 @@
       "bonus": {
         "dodge": 4,
         "speed": 2,
-        "hp_max": 3
+        "hp_max": 3,
+        "stress_resist": -10
       }
     },
     {
@@ -2622,8 +2623,8 @@
       },
       "effects": {},
       "bonus": {
-        "prot": 4,
-        "hp_max": 3
+        "prot": 6,
+        "hp_max": 4
       }
     },
     {
@@ -2642,8 +2643,8 @@
       },
       "effects": {},
       "bonus": {
-        "prot": 7,
-        "hp_max": 4
+        "prot": 10,
+        "hp_max": 6
       }
     },
     {
@@ -2698,11 +2699,11 @@
       "slot": "accessory",
       "cursed": true,
       "curse": {
-        "heal_pct": -50
+        "heal_pct": -35
       },
       "effects": {},
       "bonus": {
-        "hp_max": 7,
+        "hp_max": 9,
         "prot": 3
       }
     },

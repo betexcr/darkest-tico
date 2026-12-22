@@ -193,7 +193,7 @@ Hazards: *Salida falsa* (6%/move, back to the room before), *Niebla que separa* 
 |---|---|---|
 | `fogon_endemoniado` | Ruinas | Burn that stacks; smoke that eats Luz |
 | `bailarin_de_cascos` | Ruinas, Portón | Shuffles one hero |
-| `cachudo_de_la_reja` | Portón | The gatekeeper: armored front (20), *Hoy no hay paso* pushes the front hero back 2 |
+| `cachudo_de_la_reja` | Portón | The gatekeeper: armored front (20), *Hoy no hay paso* swaps the front hero with the one behind |
 | `testaferro_del_pacto` | Portón | The front man in the back row: *Traspaso de deuda* stacks Salado, *Sociedad anónima* hides him (Agazapado) |
 | `mico_malo` | Ruinas, Portón (elite) | Pulls the back hero forward; at half PV it takes light and shuffles the party |
 

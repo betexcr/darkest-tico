@@ -7,6 +7,7 @@ extends RefCounted
 ## CURSE_RULE_KEYS in tools/validate_data.py.
 
 const StressSystemScript := preload("res://scripts/domain/stress_system.gd")
+const FormationScript := preload("res://scripts/domain/formation.gd")
 
 ## Yes/no rules.
 const FLAGS := ["no_guard", "no_support", "no_retreat", "pull_front"]
@@ -78,7 +79,7 @@ static func retreat_blocker(party: Array) -> Dictionary:
 
 ## What this hero's curse takes when a fight starts: {logs, light, colones, front}. The
 ## stress goes on the companions here; the caller pays the Luz and the colones and moves
-## the hero to position 1 if `front`.
+## the hero one position forward if `front`.
 static func fight_start(hero: Dictionary, party: Array) -> Dictionary:
 	var logs: PackedStringArray = PackedStringArray()
 	var who: String = str(hero.get("name", "?"))
@@ -94,9 +95,9 @@ static func fight_start(hero: Dictionary, party: Array) -> Dictionary:
 	var colones: int = num(hero, "colones_per_fight")
 	if colones > 0:
 		logs.append(I18n.t("La maldición de %s cobra lo suyo: -%d ₡.") % [who, colones])
-	var front: bool = flag(hero, "pull_front")
+	var front: bool = flag(hero, "pull_front") and FormationScript.position_of(hero, party) > 1
 	if front:
-		logs.append(I18n.t("La maldición arrastra a %s a la primera posición.") % who)
+		logs.append(I18n.t("La maldición empuja a %s una posición adelante.") % who)
 	return {"logs": logs, "light": light, "colones": colones, "front": front}
 
 
@@ -110,7 +111,7 @@ static func lines(curse: Dictionary) -> PackedStringArray:
 	if bool(curse.get("no_retreat", false)):
 		out.append(I18n.t("Maldición: mientras viva, la cuadrilla no puede retirarse de una pelea"))
 	if bool(curse.get("pull_front", false)):
-		out.append(I18n.t("Maldición: empieza cada pelea en la posición 1"))
+		out.append(I18n.t("Maldición: empieza cada pelea una posición más adelante"))
 	var n: int = int(curse.get("extra_rations", 0))
 	if n > 0:
 		out.append(I18n.t("Maldición: come por %d") % (n + 1))

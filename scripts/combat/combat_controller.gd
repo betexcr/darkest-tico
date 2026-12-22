@@ -186,7 +186,7 @@ func _curses_at_start() -> void:
 		GameState.mission_light = maxi(GameState.mission_light - int(c["light"]), 0)
 		GameState.colones = maxi(GameState.colones - int(c["colones"]), 0)
 		if bool(c["front"]):
-			_reorder_side(party, hero_units, FormationScript.move_to(party, h, 1))
+			_reorder_side(party, hero_units, FormationScript.move_to(party, h, FormationScript.position_of(h, party) - 1))
 
 
 # --- Player actions -------------------------------------------------------------

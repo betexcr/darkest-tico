@@ -5455,7 +5455,7 @@
             2,
             3
           ],
-          "weight": 50,
+          "weight": 60,
           "description": "Buen traje, buen porte y un casco de cabra donde debería ir el zapato."
         },
         {
@@ -5475,7 +5475,7 @@
             3,
             4
           ],
-          "weight": 25,
+          "weight": 15,
           "element": "oscuridad",
           "shuffle_target": true,
           "description": "Saca a bailar a alguien y lo suelta donde le da la gana."
@@ -5584,7 +5584,7 @@
             2
           ],
           "weight": 25,
-          "move_target": 2,
+          "move_target": 1,
           "description": "Lo saca de la fila y lo manda para atrás: «Vuelva mañana»."
         },
         {
@@ -5825,7 +5825,7 @@
             3,
             4
           ],
-          "weight": 25,
+          "weight": 15,
           "move_target": -3,
           "applies": {
             "status": "sangrado",
