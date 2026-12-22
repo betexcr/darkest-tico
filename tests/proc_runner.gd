@@ -8,7 +8,9 @@ extends RefCounted
 ##   {code: int, text: String, timed_out: bool, seconds: float}
 ## where `code` is the exit code (-1 when killed).
 
-const POLL_MS := 50  # structural: how often the child is checked
+## How often the child is checked. Keep it short: on Windows each line the child prints waits
+## until the pipe is read, so at 50 ms every print cost a test 50 ms (P8-10).
+const POLL_MS := 2  # structural
 const CHUNK := 65536  # structural: bytes read from a pipe per poll
 
 

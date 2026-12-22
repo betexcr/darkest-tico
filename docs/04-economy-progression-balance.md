@@ -71,6 +71,8 @@ Built (P6-05, 2026-11-29): a hacienda counter beside the colones and Reliquias (
 
 ## 2.1 Base Reward by Mission Length
 
+Built in P9-10 as multipliers of the region's objective pay (doc 01 §5.2, `data/missions.json` `lengths`: `reward_mult`, `xp_mult`, `reliquias`, `item_pct`); Fragmentos come only from bosses. The bands below are the first draft, kept for reference.
+
 | Length | Colones | Reliquias | Fragmentos |
 |---|---:|---:|---:|
 | Short | 3,500-6,000 | 8-14 | 0-2 |

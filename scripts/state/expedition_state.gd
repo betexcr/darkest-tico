@@ -1,6 +1,6 @@
 extends "res://scripts/state/hacienda_state.gd"
 
-## GameState, layer 3 of 5 (P9-02, doc 13 §1): one expedition from start_mission to complete_mission.
+## GameState, layer 3 of 6 (P9-02, doc 13 §1): one expedition from start_mission to complete_mission.
 ## Rooms, Luz, hunger, curios, hazards, the roaming mini-boss, fight set-up, rewards. New mission rules are
 ## pure functions in scripts/domain/; this file holds the running mission and applies them.
 
@@ -83,6 +83,9 @@ var mission_firewood: int = 0
 var camped_node_ids: Array = []
 ## Roaming mini-boss this expedition (P2-05, region generator "roaming"): {node, moves} or {}.
 var mission_roaming: Dictionary = {}
+## What the party was sent to do (P9-10): plain data, filled by mission_state.gd _mission_started().
+## {id, type ("jefe" = the boss hunt), length, region, pick, need, have, done, failed, …}; doc 13 §3.9.
+var mission: Dictionary = {}
 ## Per hero (by uid) at mission start: mental state, to spot new Quebrantos/Virtudes.
 var mission_start_snapshot: Dictionary = {}
 ## Lines from start_mission (under-leveled heroes) for the expedition log.
@@ -103,6 +106,10 @@ func log_mission_end(result: String) -> void:
 		"difficulty": str(mission_difficulty.get("id", "")),
 		"level": int(mission_difficulty.get("level", 1)),
 		"event": active_event_id,
+		"mission": str(mission.get("type", "")),
+		"length": str(mission.get("length", "")),
+		"mission_have": int(mission.get("have", 0)),
+		"mission_need": int(mission.get("need", 0)),
 		"rooms_visited": visited_node_ids.size(),
 		"rooms_total": mission_nodes_index.size(),
 		"light": mission_light,
@@ -451,7 +458,7 @@ func start_mission(region_path: String = "") -> bool:
 	if r.is_empty():
 		return false
 	# P6-42: in the Portón the boss room holds the next act's boss.
-	r = StoryScript.region_for_act(r, story_flags)
+	r = _mission_region(StoryScript.region_for_act(r, story_flags))
 	if r.has("generator"):
 		var g: Dictionary = MapGeneratorScript.generate(r, randi())
 		for k in ["nodes", "edges", "start_node", "objective_node", "undirected", "seed"]:
@@ -492,7 +499,23 @@ func start_mission(region_path: String = "") -> bool:
 	combat_context.clear()
 	combat_return_victory = false
 	combat_return_node_id = ""
+	_mission_started()
 	return true
+
+
+## P9-10 hooks, filled in by the layer above (mission_state.gd): the region as this mission needs
+## it (map size, its rooms, pay), and the last step of start_mission.
+func _mission_region(r: Dictionary) -> Dictionary:
+	return r
+
+
+func _mission_started() -> void:
+	pass
+
+
+## Only the boss hunt clears the region and gives memories, the key's pieces and Fragmentos.
+func is_boss_hunt() -> bool:
+	return str(mission.get("type", "jefe")) == "jefe"
 
 
 ## Snapshot each hero's mental state and apply the under-level penalty (docs/01 §6).
@@ -653,6 +676,7 @@ func end_mission_abandon() -> void:
 	mission_region_data.clear()
 	mission_nodes_index.clear()
 	mission_roaming = {}
+	mission = {}
 	combat_context.clear()
 	combat_return_node_id = ""
 	combat_return_victory = false
@@ -665,7 +689,8 @@ func mission_neighbors() -> Array:
 func move_to_node(target_id: String) -> bool:
 	if not target_id in mission_neighbors():
 		return false
-	var decay: int = int(mission_params.get("light_decay", 5))
+	# light_tax: what the mission adds (P9-10b: altars still standing).
+	var decay: int = int(mission_params.get("light_decay", 5)) + int(mission_params.get("light_tax", 0))
 	mission_light = maxi(mission_light - decay, 0)
 	previous_node_id = current_node_id
 	current_node_id = target_id
@@ -763,6 +788,16 @@ func _place_roaming() -> void:
 	if rooms.is_empty() or randi() % 100 >= pct:
 		return
 	mission_roaming = {"node": str(rooms[randi() % rooms.size()]), "moves": 0}
+
+
+## What the party sees when it walks into it.
+func roaming_text() -> String:
+	return str(_roaming_cfg().get("encounter_text", tr("Algo les cierra el paso.")))
+
+
+## The room the map marks as the mini-boss's ("" = nobody knows where it is).
+func roaming_seen_node() -> String:
+	return roaming_node()
 
 
 func roaming_node() -> String:
@@ -879,11 +914,18 @@ func missing_provisions(region_path: String = "", kit: String = "short") -> Arra
 	var prov = kits.get(kit, {}) if kits is Dictionary else {}
 	if not prov is Dictionary:
 		return out
+	if region_path == "":
+		prov = _mission_kit(prov)
 	for iid in prov:
 		var miss: int = int(prov[iid]) - item_count(str(iid))
 		if miss > 0:
 			out.append({"id": str(iid), "name": str(get_item(str(iid)).get("name", iid)), "missing": miss, "price": miss * item_price(str(iid))})
 	return out
+
+
+## P9-10: the kit for the mission picked in the hub (mission_state.gd); the region's own for the boss hunt.
+func _mission_kit(region_kit: Dictionary) -> Dictionary:
+	return region_kit
 
 
 ## Alforja slots the kit's missing provisions would need beyond the free ones (P6-52; 0 = it
@@ -1131,26 +1173,33 @@ func apply_objective_rewards() -> void:
 	colones += rew
 	ledger_add("objective_colones", rew)
 	# P3-16: Reliquias del Abuelo for clearing the objective, by difficulty.
-	var rq: int = int(ResolveSystemScript.difficulty(str(mission_difficulty.get("id", selected_difficulty_id))).get("reliquias", 0))
+	# P9-10: a longer mission adds its own.
+	var rq: int = int(ResolveSystemScript.difficulty(str(mission_difficulty.get("id", selected_difficulty_id))).get("reliquias", 0)) + int(mission.get("reliquias", 0))
 	if rq > 0:
 		grant_reliquias(rq)
 	# P6-05: Fragmentos Infernales for the boss, by difficulty.
 	var fq: int = int(ResolveSystemScript.difficulty(str(mission_difficulty.get("id", selected_difficulty_id))).get("fragmentos", 0))
-	if fq > 0:
+	if fq > 0 and is_boss_hunt():
 		grant_fragmentos(fq)
+
+
+## What the victory screen says about the mission (P9-10; mission_state.gd fills it in).
+func mission_summary() -> Dictionary:
+	return {}
 
 
 ## Objective done: pay out, give every survivor Resolve XP, build the victory summary.
 ## Call before end_mission_abandon(); returns last_expedition_summary.
 func complete_mission() -> Dictionary:
 	apply_objective_rewards()
-	# P6-01: the boss is beaten; record it and open the next regions.
+	# P6-01: the boss is beaten; record it and open the next regions (P9-10: the boss hunt only).
+	var hunt: bool = is_boss_hunt()
 	var classes_before: Array = unlocked_class_ids()
-	var first_clear: bool = not _region_is_cleared(current_region_id)
+	var first_clear: bool = hunt and not _region_is_cleared(current_region_id)
 	var chapter_before: Dictionary = current_chapter()
 	var flags_before: Dictionary = story_flags.duplicate()
-	var act_before: Dictionary = StoryScript.next_act(story_flags) if current_region_id == StoryScript.finale_region() else {}
-	var opened: PackedStringArray = record_region_clear(current_region_id, str(mission_difficulty.get("id", selected_difficulty_id)))
+	var act_before: Dictionary = StoryScript.next_act(story_flags) if hunt and current_region_id == StoryScript.finale_region() else {}
+	var opened: PackedStringArray = record_region_clear(current_region_id, str(mission_difficulty.get("id", selected_difficulty_id))) if hunt else PackedStringArray()
 	var classes_opened: PackedStringArray = _classes_opened_since(classes_before)
 	# Rumor de botija: the treasure is dug up at the end.
 	var tr = mission_event.get("treasure", null)
@@ -1209,6 +1258,7 @@ func complete_mission() -> Dictionary:
 		"act": str(act_before.get("title", "")),
 		"act_after": str(act_before.get("after", "")),
 		"finale": finale_pending(),
+		"mission": mission_summary(),
 	}
 	return last_expedition_summary
 
