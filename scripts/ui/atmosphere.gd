@@ -16,9 +16,10 @@ const LightSystemScript := preload("res://scripts/domain/light_system.gd")
 const DATA_PATH := "res://data/atmosphere.json"
 ## Seconds the light takes to change (a tier crossed, the fight's start).
 const CHANGE := 0.9
-## The scenery behind the top bar and behind the names and the narration is this dark, so
-## the text on it always reads (tests/test_atmosphere.gd).
-const TEXT_SHADE := 0.5
+## The scenery behind the top bar and behind the names and the narration never gets brighter
+## than this, so the text on it always reads (tests/test_atmosphere.gd). Dark pictures are
+## left as they are.
+const TEXT_CAP := 0.4
 
 const SHADER := """
 shader_type canvas_item;
@@ -30,7 +31,7 @@ uniform float glow = 0.5;
 uniform float dark = 0.6;
 uniform float flicker = 0.4;
 uniform float moving = 1.0;
-uniform float text_shade = 0.5;
+uniform float text_cap = 0.4;
 uniform vec4 warm : source_color = vec4(1.0, 0.7, 0.35, 1.0);
 uniform vec4 grade : source_color = vec4(1.0);
 uniform vec4 floor_light : source_color = vec4(0.0);
@@ -57,8 +58,9 @@ void fragment() {
 	// Mist is only seen where there is light to catch it.
 	vec3 lit = mist_color.rgb * mix(dark, 1.0, light) * mix(vec3(1.0), 0.6 + warm.rgb * 0.7, light * light * glow);
 	c = mix(c, lit, fog * mist_color.a);
-	float shade = smoothstep(0.0, 0.13, uv.y) * smoothstep(1.03, 0.84, uv.y);
-	COLOR = vec4(c * mix(text_shade, 1.0, shade), COLOR.a);
+	float strip = 1.0 - smoothstep(0.09, 0.24, uv.y) * smoothstep(0.9, 0.72, uv.y);
+	float over = sqrt(dot(c * c, vec3(0.2126, 0.7152, 0.0722))) / text_cap;
+	COLOR = vec4(c * mix(1.0, 1.0 / sqrt(sqrt(1.0 + over * over * over * over)), strip), COLOR.a);
 }
 """
 
@@ -133,7 +135,7 @@ static func make_material() -> ShaderMaterial:
 	var m := ShaderMaterial.new()
 	m.shader = _shader
 	m.set_shader_parameter("mist", FxTextures.get_tex("mist"))
-	m.set_shader_parameter("text_shade", TEXT_SHADE)
+	m.set_shader_parameter("text_cap", TEXT_CAP)
 	return m
 
 
@@ -258,7 +260,7 @@ static func shade(c: Color, uv: Vector2, light: Dictionary, region: Dictionary, 
 	var mc := Color.html(str(m.get("color", "#00000000")))
 	var fog: float = lerpf(1.0, smoothstep(0.25, 1.0, uv.y), float(m.get("low", 0.0))) * mc.a
 	var glow: float = float(light["glow"])
-	var strip: float = lerpf(TEXT_SHADE, 1.0, smoothstep(0.0, 0.13, uv.y) * smoothstep(1.03, 0.84, uv.y))
+	var strip: float = 1.0 - smoothstep(0.09, 0.24, uv.y) * smoothstep(0.9, 0.72, uv.y)
 	var out := Color.BLACK
 	for k in 3:
 		var v: float = c[k] * grade[k] * lerpf(float(light["dark"]), 1.0, l)
@@ -266,5 +268,7 @@ static func shade(c: Color, uv: Vector2, light: Dictionary, region: Dictionary, 
 		v += warm[k] * 0.085 * glow * l * l
 		v += fl[k] * fl.a * pow(clampf(uv.y, 0.0, 1.0), 3.0) * (0.35 + v * 3.0)
 		var lit: float = mc[k] * lerpf(float(light["dark"]), 1.0, l) * lerpf(1.0, 0.6 + warm[k] * 0.7, l * l * glow)
-		out[k] = clampf(lerpf(v, lit, fog) * strip, 0.0, 1.0)
-	return out
+		out[k] = lerpf(v, lit, fog)
+	var over: float = sqrt(out.r * out.r * 0.2126 + out.g * out.g * 0.7152 + out.b * out.b * 0.0722) / TEXT_CAP
+	out = out * lerpf(1.0, 1.0 / pow(1.0 + pow(over, 4.0), 0.25), strip)
+	return Color(minf(out.r, 1.0), minf(out.g, 1.0), minf(out.b, 1.0))

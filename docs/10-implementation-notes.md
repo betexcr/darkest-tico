@@ -282,6 +282,18 @@ python3 tools/telemetry_report.py <log>
 - **Camera (P9-71):** `scripts/combat/combat_camera.gd` zooms on a crit (either side), a hero falling to Al Borde and a phase change. The scenery grows toward the fighter, the fighter steps closer, the rest dims, and the fight waits for `in` + `hold` seconds (`camera` in `data/combat_fx.json`, 0.27–0.66 s at normal speed, divided by the combat speed). Then it eases back while the hurt motion plays. The fighter moves with a Control offset transform (not a zoom of the whole stage), so the top bar and the narration stay put, clicks follow the picture, and a fighter near an edge slides inward instead of leaving the screen. The controller asks for it with `await _moment(id, unit)`; "Reducir movimiento" and `instant` fights skip it. Screenshots: `tools/screens/camera_screenshot.gd`.
 - **Looking at them:** `tools/screens/fx_screenshot.gd -- --out <dir> [--effects fuego,hielo] [--reduced]` writes contact sheets with three moments of each effect.
 
+## Candlelight and weather (P9-72)
+
+Look only: no rule, no sound, nothing saved. Data in `data/atmosphere.json`, checked by `tools/validate_fx.py` (every Luz tier, every region of `regions.json`, darker tiers must be darker). A new region needs its row.
+
+- **Scenery** (`scripts/ui/atmosphere.gd`): one shader on `BgTexture` does the region's colour, two layers of drifting mist, light from the ground (Ruinas, Cañaverales, Portón) and the candle: a warm pool that flickers and closes in as the Luz drops, 5 looks plus a small shrink inside each tier, eased over 0.9 s. The candle stands with the party on the map and between both sides in a fight.
+- **Fighters:** their pictures darken with the distance to the candle (`self_modulate`, never below `min_fighters`); names, bars, badges and panels don't.
+- **Text:** behind the top bar and behind the names and the narration the shader caps how bright the scenery gets, so text there keeps 4.5:1 in every region at every tier. `tests/test_atmosphere.gd` checks it on the real pictures with a script copy of the formula (`shade()`): change both together.
+- **Weather** (`scripts/ui/weather_layer.gd`): Sótanos dust and drips, Bosque drizzle and leaves, Cañaverales ash and a few embers, Pueblo rain and ripples, Ruinas embers and ash, Portón dark flakes and red sparks. One layer behind the fighters, a sparse one in front (`front`), under the hit effects.
+- **Town** (`scripts/hacienda/town_weather.gd`): rain, ripples, mist and a cold tint while the *Temporada de lluvias* is the active season (`town.seasons`); nothing any other week.
+- **"Reducir movimiento":** no particles, no flicker, still mist, light changes at once. The tiers and regions still look different. `tools/screens.gd` turns it on so its pictures can be compared.
+- **Particles** come from `scripts/ui/fx_particles.gd`, shared with the combat effects. Screenshots: `tools/screens/atmosphere_screenshot.gd`.
+
 ## Builds (P8-01, 2026-12-19)
 
 - **Build:** `tools/build.sh [--templates-dir DIR] [--only linux|windows] [--godot PATH] [--no-smoke]` (Godot from `--godot`, `$GODOT` or `godot` on the PATH). It:

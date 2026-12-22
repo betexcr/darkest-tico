@@ -46,6 +46,94 @@ def textures(root: Path) -> set:
 
 def check(errors: list, root: Path) -> None:
     check_combat_fx(errors, root)
+    check_atmosphere(errors, root)
+
+
+# P9-72 data/atmosphere.json
+WEATHER_KEYS = (LAYER_KEYS["particles"] - {"type", "at", "delay", "burst", "ring", "area"}) | {"place", "front"}
+MAX_WEATHER = 220
+
+
+def check_atmosphere(errors: list, root: Path) -> None:
+    name = "atmosphere.json"
+    d = _load(root / "data" / name, errors)
+    if not d:
+        return
+    tex = textures(root)
+    light = d.get("light", {})
+
+    def num(v, lo: float, hi: float, where: str) -> None:
+        if not (_num(v) and lo <= v <= hi):
+            errors.append(f"{name}: {where} must be a number in {lo}-{hi}")
+
+    def color(v, where: str) -> None:
+        if not isinstance(v, str) or not re.match(r"^#[0-9a-fA-F]{6}([0-9a-fA-F]{2})?$", v):
+            errors.append(f"{name}: {where} is not a colour: {v!r}")
+
+    def pair(v, where: str) -> None:
+        if not (isinstance(v, list) and len(v) == 2 and all(_num(x) for x in v)):
+            errors.append(f"{name}: {where} must be two numbers")
+
+    num(light.get("min_fighters"), 0.5, 1, "light.min_fighters")
+    for at in ("map", "fight"):
+        pair(light.get("candle", {}).get(at), f"light.candle.{at}")
+    # One look per tier, and darker tiers really are darker.
+    order = [t["id"] for t in sorted(_load(root / "data/balance.json", errors)["light"]["tiers"], key=lambda t: -t["min"])]
+    rows = light.get("tiers", {})
+    if set(rows) != set(order):
+        errors.append(f"{name}: light.tiers must be exactly {order}")
+        return
+    for tid, row in rows.items():
+        for key, lo, hi in (("reach", 0.3, 3), ("glow", 0, 1.5), ("dark", 0.05, 1), ("fighters", 0.5, 1), ("flicker", 0, 1)):
+            num(row.get(key), lo, hi, f"light.tiers.{tid}.{key}")
+        color(row.get("warm"), f"light.tiers.{tid}.warm")
+    for a, b in zip(order, order[1:]):
+        for key in ("reach", "dark", "fighters"):
+            if not rows[a].get(key, 0) > rows[b].get(key, 0):
+                errors.append(f"{name}: light.tiers.{b}.{key} must be lower than in '{a}'")
+
+    def scene(row: dict, where: str, extra: set) -> None:
+        for key in set(row) - {"mist", "weather"} - extra:
+            errors.append(f"{name}: {where} has unknown key '{key}'")
+        for key in extra & set(row):
+            color(row[key], f"{where}.{key}")
+        mist = row.get("mist", {})
+        if mist:
+            color(mist.get("color"), f"{where}.mist.color")
+            pair(mist.get("speed"), f"{where}.mist.speed")
+            num(mist.get("low"), 0, 1, f"{where}.mist.low")
+        layers = row.get("weather", [])
+        if not layers:
+            errors.append(f"{name}: {where} has no weather")
+        if sum(int(x.get("n", 0)) for x in layers) > MAX_WEATHER:
+            errors.append(f"{name}: {where} has more than {MAX_WEATHER} particles")
+        for k, x in enumerate(layers):
+            at = f"{where}.weather[{k}]"
+            for key in set(x) - WEATHER_KEYS:
+                errors.append(f"{name}: {at} has unknown key '{key}'")
+            for key in PAIRS & set(x):
+                pair(x[key], f"{at}.{key}")
+            for c in x.get("colors", []):
+                color(c, f"{at}.colors")
+            if x.get("tex") not in tex:
+                errors.append(f"{name}: {at} names unknown texture '{x.get('tex')}'")
+            if x.get("place") not in {"top", "full", "floor"}:
+                errors.append(f"{name}: {at}.place must be top, full or floor")
+            if x.get("grow", "flat") not in GROW:
+                errors.append(f"{name}: {at}.grow must be one of {sorted(GROW)}")
+            num(x.get("life"), 0.2, 12, f"{at}.life")
+            num(x.get("n"), 1, MAX_WEATHER, f"{at}.n")
+
+    regions = {r["id"] for r in _load(root / "data/regions.json", errors).get("regions", [])}
+    for rid in sorted(regions ^ set(d.get("regions", {}))):
+        errors.append(f"{name}: regions must have exactly the regions of regions.json ('{rid}')")
+    for rid, row in d.get("regions", {}).items():
+        scene(row, f"regions.{rid}", {"grade", "floor"})
+    seasons = {m["id"] for m in _load(root / "data/modifiers.json", errors).get("modifiers", [])}
+    for sid, row in d.get("town", {}).get("seasons", {}).items():
+        if sid not in seasons:
+            errors.append(f"{name}: town.seasons has unknown season '{sid}'")
+        scene(row, f"town.seasons.{sid}", {"tint"})
 
 
 def check_combat_fx(errors: list, root: Path) -> None:
