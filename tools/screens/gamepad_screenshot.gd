@@ -35,7 +35,7 @@ func _b(button: int) -> void:
 		var e := InputEventJoypadButton.new()
 		e.button_index = button
 		e.pressed = on
-		root.push_input(e)
+		Input.parse_input_event(e)
 		await process_frame
 	await _wait(5)
 
@@ -45,7 +45,7 @@ func _axis(axis: int, value: float) -> void:
 		var e := InputEventJoypadMotion.new()
 		e.axis = axis
 		e.axis_value = v
-		root.push_input(e)
+		Input.parse_input_event(e)
 		await process_frame
 	await _wait(5)
 
@@ -153,7 +153,10 @@ func _run() -> void:
 	await _b(JOY_BUTTON_B)
 	await _b(JOY_BUTTON_X)
 	await _snap("map_bag")
-	await _b(JOY_BUTTON_X)
+	await _b(JOY_BUTTON_B)
+	await _b(JOY_BUTTON_START)
+	await _snap("map_menu")
+	await _b(JOY_BUTTON_B)
 	ex._open_curio()
 	await _wait()
 	await _snap("event")

@@ -37,7 +37,7 @@ func _button(button: int, on: bool) -> void:
 	e.button_index = button
 	e.pressed = on
 	e.pressure = 1.0 if on else 0.0
-	root.push_input(e)
+	Input.parse_input_event(e)  # as a real one: Godot's menus ask the Input singleton
 	await process_frame
 
 
@@ -52,7 +52,7 @@ func _axis(axis: int, value: float) -> void:
 		var e := InputEventJoypadMotion.new()
 		e.axis = axis
 		e.axis_value = v
-		root.push_input(e)
+		Input.parse_input_event(e)
 		await process_frame
 	await _settle()
 
@@ -320,7 +320,7 @@ func _town(hub: Control) -> void:
 				break
 			await _press(JOY_BUTTON_DPAD_DOWN)
 		await _press(JOY_BUTTON_A)
-	_check(gs.party[0].get("equipment", {}).values().has(bought), "and puts it on a hero (%s: %s)" % [bought, hub.get_node("Banner").find_child("LblMessage", true, false)])
+	_check(gs.party[0].get("equipment", {}).values().has(bought), "and puts it on a hero (%s)" % bought)
 	_check(_win() == root and _focus() != null, "the menu is gone and the focus is back (%s)" % _where())
 
 	# The sheet, renaming with the letters.
