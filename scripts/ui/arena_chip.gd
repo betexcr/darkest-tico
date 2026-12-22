@@ -26,7 +26,7 @@ static func show_on(stage: Control, arena: Dictionary) -> void:
 ## Tooltip: name, what it is, one line per rule, how to use it.
 static func tooltip_for(arena: Dictionary) -> String:
 	var rules: PackedStringArray = ArenaScript.lines(arena, func(el): return I18n.t(str(GameState.ELEMENT_NAMES.get(el, el))))
-	return "%s\n%s\n%s\n%s" % [arena.get("name", "?"), arena.get("text", ""), "\n".join(rules), arena.get("tip", "")]
+	return "%s\n%s\n%s\n%s" % [arena.get("name", "?"), arena.get("text", ""), "\n".join(rules), arena.get("hint", "")]
 
 
 func _fill(arena: Dictionary) -> void:

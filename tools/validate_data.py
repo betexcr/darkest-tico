@@ -1991,8 +1991,8 @@ def check_arenas(errors: list) -> None:
 
     for a in arenas:
         where = f"arenas.json: '{a.get('id')}'"
-        if set(a) - {"id", "name", "region", "text", "tip", "mods", "elements", "round", "on_move"} or not a.get("text") or not a.get("tip"):
-            errors.append(f"{where}: unknown key, or no text or tip")
+        if set(a) - {"id", "name", "region", "text", "hint", "mods", "elements", "round", "on_move"} or not a.get("text") or not a.get("hint"):
+            errors.append(f"{where}: unknown key, or no text or hint")
         if a.get("region") not in regions:
             errors.append(f"{where}: unknown regular region '{a.get('region')}'")
         if not ({"mods", "elements", "round", "on_move"} & set(a)):

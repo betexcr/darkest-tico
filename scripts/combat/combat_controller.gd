@@ -178,7 +178,7 @@ func start(p_party: Array, p_enemies: Array, p_hero_units: Array, p_enemy_units:
 	_refresh_markers()
 	_collapse_ranks()
 	if not arena.is_empty():
-		_log("%s: %s %s" % [arena.get("name", "?"), arena.get("text", ""), arena.get("tip", "")], "9fc4e0")
+		_log("%s: %s %s" % [arena.get("name", "?"), arena.get("text", ""), arena.get("hint", "")], "9fc4e0")
 	_hint("fight_start")
 	if not arena.is_empty():
 		_hint("arena")

@@ -3,7 +3,7 @@ extends RefCounted
 ## Fights where the place matters (P9-22, doc 05 §1): a share of a region's ordinary fights
 ## happens somewhere with its own rule (Neblina, Cañal en llamas…), the same for both sides.
 ## Pure rules, no nodes. Data: data/arenas.json, each
-##   {id, name, region, text, tip, mods?, elements?, round?, on_move?}
+##   {id, name, region, text, hint, mods?, elements?, round?, on_move?}
 ##   mods: [{positions?, mods}]  stats (accuracy, dodge, speed, crit, prot, dmg_pct) of whoever
 ##     stands there; `positions` is a list of 1-4, "last" (the rearmost standing) or absent (all)
 ##   elements: {element: multiplier} on every hit of that element

@@ -182,7 +182,7 @@ func _run() -> void:
 	root.add_child(stage)
 	for ar in ArenaScript.all():
 		var tip: String = Chip.tooltip_for(ar)
-		_check(tip.begins_with(str(ar["name"])) and tip.contains(str(ar["tip"])) and tip.split("\n").size() >= 4, "%s: %s" % [ar["name"], " / ".join(tip.split("\n").slice(2, -1))])
+		_check(tip.begins_with(str(ar["name"])) and tip.contains(str(ar["hint"])) and tip.split("\n").size() >= 4, "%s: %s" % [ar["name"], " / ".join(tip.split("\n").slice(2, -1))])
 	Chip.show_on(stage, ArenaScript.get_arena("neblina"))
 	_check(stage.get_node("ArenaChip").tooltip_text.contains("10 de esquiva") or stage.get_node("ArenaChip").tooltip_text.contains("squiva"), "the chip's tooltip has the numbers")
 	Chip.show_on(stage, {})
