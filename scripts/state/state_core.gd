@@ -17,6 +17,7 @@ const GearRanksScript := preload("res://scripts/domain/gear_ranks.gd")
 const ModifiersScript := preload("res://scripts/domain/modifiers.gd")
 const ItemSetsScript := preload("res://scripts/domain/item_sets.gd")
 const RecordsScript := preload("res://scripts/domain/records.gd")
+const ResidentsScript := preload("res://scripts/domain/residents.gd")
 const CurseRulesScript := preload("res://scripts/domain/curse_rules.gd")
 const BondsScript := preload("res://scripts/domain/bonds.gd")
 
@@ -104,6 +105,8 @@ var journal_read: Dictionary = {}
 var hints_seen: Array = []
 ## P9: what the hacienda remembers (Bitácora, Cementerio, Bestiario); scripts/domain/records.gd.
 var records: Dictionary = RecordsScript.fresh()
+## P9-41: what the town's residents have told and been answered; scripts/domain/residents.gd.
+var residents: Dictionary = ResidentsScript.fresh()
 
 
 # --- Catalogs and inventory -------------------------------------------------------------
@@ -214,6 +217,7 @@ func item_price(item_id: String) -> int:
 	var ev: Dictionary = active_event()
 	# P8-06: the season's price_pct adds to the town event's.
 	var pct: int = TownEventsScript.price_pct(ev, item) + ModifiersScript.price_pct(active_modifier(), item)
+	pct = ResidentsScript.with_sale(pct, ResidentsScript.sale_pct(residents, shop_of(item_id), week))  # P9-41
 	var fb: int = TownEventsScript.first_buy_pct(ev, item)
 	if fb != 0 and not bool(event_flags.get("first_buy_used", false)):
 		pct += fb

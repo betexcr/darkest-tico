@@ -1,0 +1,259 @@
+{
+  "_doc": "The people who run the town's buildings (P9-41, doc 02 §12.3). One per building; order = who speaks first when several have been silent as long. Rules and the list of conditions: scripts/domain/residents.gd `met`; card: scripts/hacienda/resident_card.gd; checks: tools/validate_residents.py. steps: the story, in order: wait = weeks since their last conversation (default balance.json residents.wait_weeks), requires = conditions, optional = a step that may never come and doesn't hold up the next ones; a step whose requires.chose names another answer than the one given is skipped. lines and idle: a text shows if its `when` holds ({fallen} = the last hero lost, only with deaths or fallen_last_week; {m|f} = the word for that hero's sex). choices: the button (choice), what happens (after) and effects: colones, reliquias, stress (every hero at home), give / item (one, from data/items.json), sale {at: building, pct}, this week only; one choice always has to be free. idle: `now` lines go first (what just happened), then the ones with a `when`, then the usual ones. The heir's sex is never said. Portrait: assets/portraits/<id>.png (art manifest portrait_<id>), art_fallback until it exists. Tone: doc 08.",
+  "residents": [
+    {
+      "id": "padre_abarca", "building": "iglesia", "name": "Padre Abarca", "sex": "m", "label": "Cura de la Iglesia Vieja",
+      "art_fallback": "res://assets/town/iglesia.png", "closed_by": ["iglesia"],
+      "voice": "Usted. Gentle and tired, jokes about the leaks and the paperwork, then says something true in passing.",
+      "summary": "He has begged the Curia for a roof for eleven years; he finds the dead of 1963 in a register nobody wrote, admits he believes in the devil more than in God, and the village ends up mending the roof.",
+      "steps": [
+        {
+          "id": "goteras", "title": "Dieciséis baldes", "requires": {"week": 2},
+          "lines": [
+            {"text": "Usted es de la hacienda. Se le nota en que miró primero la bodega y después el altar. Yo soy Abarca. Le enseño la iglesia en un momento: altar, confesionario y dieciséis baldes. Cuando llueve suena como una marimba."},
+            {"text": "Hace once años le pido un techo a la Curia. Contestan siempre, muy atentos: que está en trámite y que les mande otra vez el formulario. El formulario ya va por la versión nueve."},
+            {"text": "Su abuelo se sentaba en la última banca y se iba antes de dar la paz. Nunca le pregunté por qué. De lo que uno se arrepiente en este oficio es de eso, de las preguntas."}
+          ],
+          "choices": [
+            {"id": "techo", "choice": "Dar algo para el techo", "effects": {"colones": -200, "sale": {"at": "iglesia", "pct": -20}},
+              "after": "«Dios se lo pague», dijo, y miró los baldes. «Porque yo, ya ve». Esa semana les cobró menos a los de la cuadrilla y no quiso discutirlo."},
+            {"id": "baldes", "choice": "Quedarse a correr baldes", "effects": {"stress": -3},
+              "after": "Vaciaron baldes media tarde, oyendo el partido en un radio de pilas. Nadie rezó. Perdieron tres a uno y aun así algo se arregló."}
+          ]
+        },
+        {
+          "id": "libro", "title": "El libro de defunciones", "wait": 3,
+          "lines": [
+            {"text": "Buscando la copia del formulario di con el libro de defunciones del padre viejo. Mire el año 1963. Aquí hay nombres de gente que ese año estaba viva. A varios los enterré yo, mucho después, de viejitos."},
+            {"text": "La letra no es del padre viejo. Es muy bonita. Letra de notaría."},
+            {"text": "Perdone que se lo diga así: también están los suyos. {fallen}, con todo y fecha. Y la tinta se ve más vieja que {él|ella}.", "when": {"deaths": 1}},
+            {"text": "Al final hay renglones en blanco, ya numerados. Como quien deja campo. Yo, por si acaso, no los conté.", "when": {"no_deaths": true}}
+          ],
+          "choices": [
+            {"id": "quemar", "choice": "Quemar la página de 1963", "effects": {"stress": -3},
+              "after": "La quemaron en el incensario. El humo olía a timbre fiscal. Al otro día la página estaba otra vez en su lugar, un poco tibia. «Bueno», dijo el padre, «por lo menos ya sabe que no nos gustó»."},
+            {"id": "guardar", "choice": "Llevarse el libro a la hacienda", "effects": {"reliquias": 1},
+              "after": "«Envuélvalo en algo bendito y no lo lea de noche», dijo. Entre las páginas venía una estampita con las iniciales de su abuelo. Marcaba un renglón en blanco."}
+          ]
+        },
+        {
+          "id": "homilia", "title": "Lo que no dice en la homilía", "wait": 3, "requires": {"clears": 1},
+          "lines": [
+            {"text": "¿Le cuento algo que no digo en la homilía? En el diablo creo sin esfuerzo: lo tengo de vecino. El que me cuesta es el Otro. Treinta y ocho años conversándole, y las dos voces las pongo yo."},
+            {"text": "Cuando usted me trae un nombre para la misa de difuntos, ahí no dudo. Ahí me enojo. Y uno no se enoja con alguien que no existe, ¿verdad?", "when": {"deaths": 1}},
+            {"text": "No ponga esa cara. Mañana doy misa igual. La gente no viene a que yo sepa, viene a que alguien esté. Algunos días creo que ese es todo el trabajo."}
+          ],
+          "choices": [
+            {"id": "estar", "choice": "Decirle que con estar alcanza", "effects": {"stress": -3},
+              "after": "Se quedó viendo una gotera como si fuera la primera vez. «Eso se lo voy a robar para el domingo», dijo. El domingo lo dijo. No la citó como suya."},
+            {"id": "contar", "choice": "Contarle lo que hay allá abajo", "effects": {"item": "agua_bendita"},
+              "after": "Oyó todo sin interrumpir, que en un cura es milagro. Después le llenó una botella de la pila. «Llévesela. Si con esto retroceden, alguien tendrá que explicarme por qué»."}
+          ]
+        },
+        {
+          "id": "campana", "title": "La que no suena", "requires": {"cleared": ["pueblo_fantasma"]},
+          "lines": [
+            {"text": "¿Oyó anoche? Exacto: nada. En Cartago Viejo dejó de tocar aquella campana y yo dormí como no dormía desde el seminario."},
+            {"text": "Lo primero que hice fue ir a ver la página que quemamos. Ahí sigue, pero las fechas se borraron. Como debe ser: a uno no le toca saberlas.", "when": {"chose": {"padre_abarca.libro": "quemar"}}},
+            {"text": "Ábrame el libro, el que se llevó. Los nombres siguen, pero las fechas se borraron. Como debe ser: a uno no le toca saberlas.", "when": {"chose": {"padre_abarca.libro": "guardar"}}},
+            {"text": "Ahora extraño la nuestra. Lleva años muda: se le rajó el yugo. Con lo de la alcancía alcanza para arreglar la campana o para tres latas de zinc. Para las dos cosas no, y el formulario de campanas es aparte."}
+          ],
+          "choices": [
+            {"id": "campana", "choice": "Que arregle la campana", "effects": {"stress": -5},
+              "after": "Sonó el domingo a las seis, ronca y un poquito desafinada. Llegaron veintitrés personas y el perro. El padre dice que contó al perro porque fue el único que llegó temprano."},
+            {"id": "latas", "choice": "Que compre las latas", "effects": {"sale": {"at": "iglesia", "pct": -20}},
+              "after": "Quedan once baldes. El domingo dio la homilía sin gritar por encima de la lluvia, y la gente pudo dormirse mucho más a gusto."}
+          ]
+        },
+        {
+          "id": "techo", "title": "Carta de la Curia", "wait": 3, "requires": {"clears": 3},
+          "lines": [
+            {"text": "Llegó carta de la Curia. Me aprobaron el techo. El de la primera solicitud, que se cayó hace nueve años. Para el que está puesto hay que abrir otro expediente."},
+            {"text": "¿Sabe qué hice? Toqué la campana. Subieron con latas, clavos y una olla de tamales. En una tarde se hizo lo que no se hizo en once años.", "when": {"chose": {"padre_abarca.campana": "campana"}}},
+            {"text": "¿Sabe qué hice? Nada. Vieron las tres latas nuevas y les dio pena con las otras. Subieron con clavos, zinc y una olla de tamales. En una tarde se hizo lo que no se hizo en once años.", "when": {"chose": {"padre_abarca.campana": "latas"}}},
+            {"text": "Anoche, ya sin goteras, apagué todo y me quedé callado un rato, a ver. No le voy a decir que me contestaron. Pero esa vez la otra voz no la puse yo."}
+          ],
+          "choices": [
+            {"id": "tamal", "choice": "Quedarse a comer tamal", "effects": {"item": "tamal_de_cerdo"},
+              "after": "Le tocó un tamal de los que todavía estaban calientes y otro para el camino. En la puerta quedó un solo balde, por cariño. El perro duerme adentro."}
+          ]
+        }
+      ],
+      "idle": [
+        {"now": true, "when": {"fallen_last_week": true}, "text": "Hoy la misa es por {fallen}. Voy a decir el nombre completo y despacio, que no es lo mismo que leerlo."},
+        {"now": true, "when": {"event": ["romeria", "procesion_del_santo_entierro", "bendicion_del_obispo"]}, "text": "Esta semana hay más gente que bancas. Se me había olvidado cómo se oye una iglesia cuando contestan."},
+        {"when": {"story": ["campaign_won"]}, "text": "El perro ya cruza por el portón de la hacienda sin gruñir. Yo a ese perro le creo más que a la Curia."},
+        {"when": {"heard": ["padre_abarca.techo"], "clears": 5}, "text": "Me escribieron de la Curia para preguntar cómo hicimos el techo. Quieren que les llene un formulario."},
+        {"when": {"heard": ["padre_abarca.techo"]}, "text": "Ya no gotea. No se lo diga a nadie, pero a veces extraño la marimba."},
+        {"when": {"deaths": 8}, "text": "Tengo una lista de difuntos que ya no cabe en una sola misa. Los reparto por la semana, para que ninguno vaya de prisa."},
+        {"text": "Pase, pase. Siéntese donde no caiga gota. Le recomiendo la cuarta banca, lado izquierdo, hasta las tres."},
+        {"text": "Hoy vinieron seis a misa. Siete con el perro, que es el más puntual."},
+        {"text": "Si viene a confesarse, tengo campo. Si viene por el partido, también, pero baje la voz."}
+      ]
+    },
+    {
+      "id": "nury", "building": "cantina", "name": "Nury", "sex": "f", "label": "Cantinera de la Cantina del Centro",
+      "art_fallback": "res://assets/town/cantina.png", "closed_by": ["cantina"],
+      "voice": "Voseo and «mi amor». Loud, quick, never sits down; goes quiet for one sentence and covers it with a joke.",
+      "summary": "Every night she pours a drink for the stool at the end of the bar: her brother Chemo, who went to the zafra with the abuelo's new foreman and never came back. When the cañal is freed his hat comes home, and one night so does his singing.",
+      "steps": [
+        {
+          "id": "banco", "title": "El banco del fondo", "requires": {"week": 2},
+          "lines": [
+            {"text": "Vos sos de la hacienda, ¿verdad? Se te ve en los zapatos. Yo soy Nury. Aquí se toma, se canta y se paga, y el orden de las tres cosas no es asunto mío."},
+            {"text": "Sentate donde querás, menos en el banco del fondo. Ese tiene dueño. Todas las noches le sirvo un trago y todas las mañanas lo boto en el lavatorio. Es el cliente más serio que tengo: nunca ha pedido fiado."}
+          ],
+          "choices": [
+            {"id": "quien", "choice": "Preguntarle de quién es", "effects": {"item": "guaro_contrabando"},
+              "after": "«De mi hermano», dijo, y se puso a secar un vaso que ya estaba seco. «Otro día te cuento, que hoy hay karaoke y tengo que esconder el micrófono bueno». Y le dejó una botella, para que no se fuera con las manos vacías."},
+            {"id": "ronda", "choice": "Invitar una ronda y no preguntar", "effects": {"colones": -150, "stress": -4},
+              "after": "Brindaron todos, el banco del fondo incluido. Nury lo miró a usted un rato largo. «Mirá vos», dijo. «Alguien en esa casa sabe cuándo callarse»."}
+          ]
+        },
+        {
+          "id": "chemo", "title": "Chemo", "wait": 3, "requires": {"clears": 1},
+          "lines": [
+            {"text": "Se llamaba José María, pero quién le iba a decir así. Chemo. Dieciocho años, una risa que se oía desde el puente y cero oído para cantar. Cantaba igual."},
+            {"text": "Se fue a la zafra con el capataz nuevo de tu abuelo. Dijo que volvía el sábado. Hubo una quema y de esa cuadrilla no volvió ninguno. Yo tenía siete años. Mamá sirvió un trago porque Chemo iba a llegar con sed, y ninguna de las dos se animó nunca a quitarlo de ahí."},
+            {"text": "No te estoy cobrando nada, mi amor. Tu abuelo vino una vez, se sentó en la barra y no tomó. Dejó una propina que no supe dónde poner. Ahí está todavía, debajo del reloj."}
+          ],
+          "choices": [
+            {"id": "buscar", "choice": "Prometerle que va a buscarlo", "effects": {"stress": -2},
+              "after": "«No prometás», dijo, muy seria. Y después, ya sirviéndole a otro: «Pero si andás por el cañal, gritá el nombre. A él le encantaba que lo llamaran»."},
+            {"id": "cantar", "choice": "Cantar algo por Chemo, aunque salga feo", "effects": {"stress": -4},
+              "after": "Salió feísimo. Un perro se fue. Nury aplaudió con el limpión en la mano y dijo que así, exactamente así, cantaba él."}
+          ]
+        },
+        {
+          "id": "sombrero", "title": "Un sombrero de lona", "requires": {"cleared": ["canaverales"]},
+          "lines": [
+            {"text": "Anoche vinieron los peones del cañal. Los de antes. Entraron sin abrir la puerta, saludaron uno por uno, como gente educada, y dejaron esto en la barra."},
+            {"text": "Es un sombrero de lona con un ala quemada. Las iniciales se las bordó mamá. La M le quedó torcida y él nunca le dijo."},
+            {"text": "Dicen que oyeron a alguien gritar el nombre entre el humo. Y que Chemo levantó la mano, como cuando pasan lista, y esa vez sí lo dejaron salir.", "when": {"chose": {"nury.chemo": "buscar"}}},
+            {"text": "Les pregunté por él. Uno me dijo: «Ya viene, señora. Se quedó atrás porque venía cantando»."}
+          ],
+          "choices": [
+            {"id": "enterrar", "choice": "Acompañarla a enterrar el sombrero", "effects": {"stress": -4},
+              "after": "Fue un martes, con la cantina cerrada y todos los clientes de pie. Nury no lloró. Dijo: «Ya, Chemo, ya es sábado», y le echó encima la primera palada."},
+            {"id": "colgar", "choice": "Ayudarle a colgarlo detrás de la barra", "effects": {"sale": {"at": "cantina", "pct": -20}},
+              "after": "Quedó entre el calendario y la patente de licores. Nury dice que desde entonces la patente se ve menos vencida. Esa semana todo salió más barato, por si a Chemo le tocaba pagar."}
+          ]
+        },
+        {
+          "id": "karaoke", "title": "La última canción", "wait": 3, "requires": {"clears": 3},
+          "lines": [
+            {"text": "Sentate, que esto no lo cuento de pie. Anoche, ya cerrado, se prendió el karaoke solo. Puso una ranchera. Y alguien la cantó horrible, mi amor, pero horrible. Yo le hice la segunda voz desde la barra, llorando y muerta de risa."},
+            {"text": "Cuando terminó, el trago del banco estaba vacío. Toda una vida botándolo en el lavatorio y por fin alguien se lo tomó."}
+          ],
+          "choices": [
+            {"id": "sentarse", "choice": "Sentarse en el banco del fondo", "effects": {"stress": -5},
+              "after": "«Dale, estrenalo», dijo. «Dueño tiene. Lo que pasa es que ya no lo ocupa». Cojea un poco de una pata. Por lo demás, es el mejor banco de la cantina."},
+            {"id": "servir", "choice": "Servir otro, por si vuelve", "effects": {"item": "guaro_contrabando"},
+              "after": "«No, mi amor. Ya llegó. Ahora la que se va a acostar temprano soy yo». Cerró a las nueve, por primera vez desde que hay cantina, y al otro día amaneció una botella en la puerta de la hacienda."}
+          ]
+        }
+      ],
+      "idle": [
+        {"now": true, "when": {"fallen_last_week": true}, "text": "Aquí todavía hay un vaso con el nombre de {fallen}. No me lo pidás, que no lo voy a lavar."},
+        {"now": true, "when": {"event": ["fiestas_de_zapote", "fiestas_civicas", "fiesta_patronal"]}, "text": "Hoy no converso, hoy cobro. Agarrá un vaso y hacete a un lado."},
+        {"when": {"story": ["campaign_won"]}, "text": "Dicen que en la hacienda ya no se oyen pasos. Aquí tampoco, desde que subí el volumen. Pero salud por lo de ustedes."},
+        {"when": {"heard": ["nury.karaoke"]}, "text": "El banco del fondo ya se alquila por hora. Con cariño, pero se alquila."},
+        {"when": {"heard": ["nury.karaoke"], "clears": 4}, "text": "Cada vez vienen más caras de lejos, preguntando por la cuadrilla. Yo les digo que son altísimos. Con guaro me lo creen."},
+        {"when": {"colones_under": 300}, "text": "Con esa cara no me digás cuánto queda en la caja. Sentate. El agua es gratis y la lástima también."},
+        {"text": "¿Vos cantás? Todos dicen que no. A las once les tengo que quitar el micrófono."},
+        {"text": "La regla de la casa: de política, de fútbol y de la ex se habla afuera."},
+        {"text": "Si los tuyos toman de más yo te los mando caminando. Derecho no te prometo."}
+      ]
+    },
+    {
+      "id": "don_arcadio", "building": "taller", "name": "Don Arcadio", "sex": "m", "label": "Herrero del Taller de Herrería y Carretas",
+      "art_fallback": "res://assets/town/taller.png", "closed_by": [],
+      "voice": "Usted. As few words as possible, full stops everywhere. His wife is quoted for anything about feelings.",
+      "summary": "At twelve he worked the bellows of the crater's smith for the three nights the abuelo's key was made. He still keeps that hammer's time in his sleep, until it stops and he has to find out what silence is for.",
+      "steps": [
+        {
+          "id": "yunque", "title": "Un hombre de pocas palabras", "requires": {"week": 3},
+          "lines": [
+            {"text": "Arcadio. Herrero."},
+            {"text": "Ese machete corta de un solo lado. Se lo dejo bien."},
+            {"text": "Ahí no se siente. Está caliente."},
+            {"text": "Su abuelo tampoco miraba dónde se sentaba."}
+          ],
+          "choices": [
+            {"id": "callar", "choice": "Quedarse viéndolo trabajar, sin decir nada", "effects": {"sale": {"at": "taller", "pct": -10}},
+              "after": "Pasó una hora. Él martilló, usted miró. Al final le dio la mano, que en don Arcadio es un discurso, y borró un número de la pizarra para poner otro más chiquito."},
+            {"id": "abuelo", "choice": "Preguntarle por el abuelo", "effects": {"item": "mecate"},
+              "after": "«Buen cliente», dijo. «Mal encargo». Y siguió martillando más duro, para no oír la próxima pregunta. Después, con algo de pena, le regaló un mecate."}
+          ]
+        },
+        {
+          "id": "fuelle", "title": "Tres noches", "wait": 3, "requires": {"clears": 1},
+          "lines": [
+            {"text": "Le debo una respuesta. Mi señora dice que se la dé.", "when": {"chose": {"don_arcadio.yunque": "abuelo"}}},
+            {"text": "Usted no preguntó. Mi señora dice que por eso le cuente.", "when": {"chose": {"don_arcadio.yunque": "callar"}}},
+            {"text": "Yo tenía doce años. Halaba el fuelle. No aquí. Arriba, en el cráter. El maestro de allá pagaba bien y no preguntaba la edad."},
+            {"text": "Llegó su abuelo con un encargo. Fueron tres noches. No vi qué era. Vi la cara de él cuando se lo dieron."}
+          ],
+          "choices": [
+            {"id": "nino", "choice": "Decirle que era un niño", "effects": {"stress": -3},
+              "after": "Se quedó viendo la fragua un buen rato. «Eso dice mi señora», contestó. «Pero ella no lo vio irse»."},
+            {"id": "encargo", "choice": "Preguntarle qué se imagina que era", "effects": {"sale": {"at": "taller", "pct": -10}},
+              "after": "«Una llave», dijo. «Por el largo del golpe. Pero nunca oí la lima, y sin lima no hay dientes». Lo pensó. «Una llave sin dientes no es una llave. Es una disculpa»."}
+          ]
+        },
+        {
+          "id": "manos", "title": "Las manos", "wait": 3, "requires": {"clears": 2},
+          "lines": [
+            {"text": "Me tiemblan. Vea."},
+            {"text": "De viejo no es. Es cuando pega el martillo de allá arriba. De noche se oye. Yo todavía le llevo el compás, dormido. Mi señora duerme en la otra orilla de la cama desde 1988."},
+            {"text": "Si un día usted sube y lo para, no sé qué voy a hacer con el silencio."}
+          ],
+          "choices": [
+            {"id": "aprendiz", "choice": "Decirle que le enseñe a alguien", "effects": {},
+              "after": "«Hay una muchacha que mira por la ventana», dijo al rato. «Todos los días. Cree que no la veo». Volvió a la fragua. «El fuelle, no. Que empiece por el martillo»."},
+            {"id": "cafe", "choice": "Traerle un café y quedarse", "effects": {"stress": -3},
+              "after": "Se lo tomó de pie, hirviendo, en dos tragos. Después corrió unas tenazas del banco para hacerle campo a usted. Mi señora no va a creer esto, dijo la cara de él."}
+          ]
+        },
+        {
+          "id": "silencio", "title": "El martillo se calló", "requires": {"cleared": ["ruinas_volcanicas"]},
+          "lines": [
+            {"text": "Se calló. Toda la noche esperé el golpe que seguía."},
+            {"text": "La muchacha llegó a las seis y me vio sentado. No preguntó. Me puso un martillo en la mano y agarró el otro. Ahora el compás lo llevamos nosotros. Ella se adelanta. No se lo digo.", "when": {"chose": {"don_arcadio.manos": "aprendiz"}}},
+            {"text": "Entonces el golpe lo di yo. Y otro. Amanecí haciendo una herradura. No es para ningún caballo.", "when": {"chose": {"don_arcadio.manos": "cafe"}}},
+            {"text": "Tenga. Esto es del hierro de allá arriba. Lo guardé sesenta años en una lata de galletas. Ya no quema."}
+          ],
+          "choices": [
+            {"id": "clavos", "choice": "Pedirle que lo haga clavos", "effects": {"sale": {"at": "taller", "pct": -15}},
+              "after": "Salieron cuatrocientos. «Un clavo no le hace mal a nadie», dijo. Los regaló casi todos, y esa semana cobró menos por lo demás."},
+            {"id": "rio", "choice": "Tirarlo juntos al río", "effects": {"stress": -5},
+              "after": "No sonó casi nada. Don Arcadio esperó a que se fueran las ondas y se puso el sombrero. «La lata sí me la llevo», dijo. «Es de mi señora»."}
+          ]
+        },
+        {
+          "id": "discurso", "title": "Un discurso", "wait": 3, "requires": {"clears": 4},
+          "lines": [
+            {"text": "Esto lo practiqué con mi señora. No se ría."},
+            {"text": "Su abuelo volvió, años después. Solo. Me pidió perdón por haberme visto en aquel fuelle y no haber dicho nada. Le dije que no importaba. Sí importaba. Pero lo pidió, y yo he visto a muy poca gente hacer eso sin que la obliguen."},
+            {"text": "Ya. Eso era. Son más palabras de las que gasto en un año. No me hable hasta marzo."}
+          ],
+          "choices": [
+            {"id": "mano", "choice": "Darle la mano", "effects": {"reliquias": 1},
+              "after": "Apretó fuerte y le dejó algo en la palma: la moneda que el abuelo quiso darle aquel día. «Nunca hallé en qué gastarla», dijo. Y sí, ya eso contaba para el año entrante."}
+          ]
+        }
+      ],
+      "idle": [
+        {"now": true, "when": {"fallen_last_week": true}, "text": "El filo de {fallen} aguantó. Lo revisé. No fue el filo."},
+        {"now": true, "when": {"event": ["el_yunque_frio", "epoca_de_zafra", "trabajo_bien_hecho"]}, "text": "Hay trabajo. Mucho. Eso es bueno. Ya."},
+        {"when": {"story": ["campaign_won"]}, "text": "Las bisagras del Portón eran de allá arriba. Buen trabajo. Mala puerta. Bien cerrada está."},
+        {"when": {"heard": ["don_arcadio.discurso"], "chose": {"don_arcadio.manos": "aprendiz"}}, "text": "La muchacha ya firma lo que hace. La firma es más grande que la mía. Está bien."},
+        {"when": {"heard": ["don_arcadio.discurso"]}, "text": "Mi señora duerme otra vez de este lado. Eso."},
+        {"when": {"deaths": 5}, "text": "Traen mucho machete sin dueño. Yo los afilo igual."},
+        {"text": "Hierro frío no miente. La gente, vaya a ver."},
+        {"text": "No toque eso. Ni eso. Eso tampoco."},
+        {"text": "Mm."}
+      ]
+    }
+  ]
+}

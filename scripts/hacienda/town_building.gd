@@ -8,6 +8,7 @@ signal chosen(id: String)
 
 const CardScript := preload("res://scripts/ui/tooltip_card.gd")
 const PLATE_GAP := 6.0  # structural: pixels between the roof and the name plate
+const NEWS_SIDE := 26.0  # structural: the "something new" bubble
 const HIT_ALPHA := 0.35  # structural: a pixel at least this opaque counts as the building
 
 const OUTLINE_SHADER := """
@@ -39,6 +40,9 @@ var blurb: String = ""
 ## A short note on the plate ("Cerrada esta semana", "No compra"), "" for none.
 var note: String = ""
 var closed: bool = false
+## P9-41: who has something new to say here, "" for nobody.
+var news: String = ""
+var _news: PanelContainer = null
 var _mask: Image = null
 var _plate: PanelContainer = null
 var _plate_label: Label = null
@@ -79,6 +83,50 @@ func set_closed(on: bool, p_note: String = "") -> void:
 	note = p_note
 	(material as ShaderMaterial).set_shader_parameter("grey", 0.75 if on else 0.0)
 	_update_plate()
+
+
+## P9-41: a speech bubble with "!" over the building, with `text` on hover; "" takes it away.
+func set_news(text: String) -> void:
+	news = text
+	if _news == null and text != "":
+		_build_news()
+	if _news != null:
+		_news.visible = text != ""
+		_news.tooltip_text = "%s\n%s" % [title, text]
+		_place_news()
+	_update_plate()
+
+
+## Like the plate, it lives on the parent: over every picture, and not part of the clickable one.
+func _build_news() -> void:
+	_news = PanelContainer.new()
+	_news.name = "News_" + id
+	_news.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	var box := CardScript.flat(Color(0.98, 0.93, 0.8), Color(0.16, 0.1, 0.06), 2, 11, 0)
+	box.corner_radius_bottom_left = 0
+	_news.add_theme_stylebox_override("panel", box)
+	var l := CardScript.title_label("!", 17, 0.0)
+	l.add_theme_color_override("font_color", Color(0.16, 0.1, 0.06))
+	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	l.custom_minimum_size = Vector2(NEWS_SIDE, NEWS_SIDE)
+	l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	l.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_news.add_child(l)
+	_news.z_index = 9  # structural: under the name plate
+	_news.gui_input.connect(func(e: InputEvent):
+		if e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT:
+			chosen.emit(id))
+	if is_inside_tree():
+		get_parent().add_child.call_deferred(_news)
+	else:
+		ready.connect(func(): get_parent().add_child.call_deferred(_news))
+	item_rect_changed.connect(_place_news)
+
+
+## On the picture's upper right, off the middle where the name plate goes.
+func _place_news() -> void:
+	if _news != null:
+		_news.position = Vector2(position.x + size.x * 0.68, maxf(position.y + size.y * 0.12 - NEWS_SIDE / 2.0, 2.0))  # structural
 
 
 ## Only the painted pixels are the building: the corners of the picture let clicks through
@@ -155,7 +203,10 @@ func _build_plate() -> void:
 func _update_plate() -> void:
 	if _plate == null:
 		return
-	_plate_label.text = title if note == "" else "%s\n%s" % [title, note]
+	_plate_label.text = title
+	for extra in [note, news]:
+		if extra != "":
+			_plate_label.text += "\n" + extra
 	# P7-10: reached with Tab, the plate says how to go in.
 	if _focused and not _mouse_in:
 		_plate_label.text += "\n" + tr("Enter para entrar · Tab, el siguiente")
@@ -173,5 +224,6 @@ func _place_plate() -> void:
 
 
 func _exit_tree() -> void:
-	if is_instance_valid(_plate):
-		_plate.queue_free()
+	for n in [_plate, _news]:
+		if is_instance_valid(n):
+			n.queue_free()
