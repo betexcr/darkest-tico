@@ -282,6 +282,12 @@ Implemented (P2-01, P2-09). Data: `data/traps.json`, `data/curios.json`. Both us
   - **Desarmar:** chance = the party's best *trampa* value (each class's trap skill) + the Luz tier's bonus − the trap's difficulty, clamped 5–95%. Success clears the room and calms whoever spotted the trap. Failure springs it.
   - **Pasar con cuidado:** costs 10 Luz, and the trap still springs 30% of the time.
 
+### 4.8 Leaving and coming back (P9-13)
+- The expedition saves itself on entering a room and with every result. The player can close the game or go back to the title anywhere; *Continuar* brings the party back to the same room, card or camp.
+- Results are saved before they are shown, and the expedition has its own dice: closing the game doesn't change what a curio, a trap or a night brings.
+- A fight that was cut short starts over from round 1, with the party as it went in and the same dice. The same decisions bring the same fight.
+- Only "Abandonar expedición" (§5.3) gives an expedition up.
+
 ## 5) Mission and Objective System
 
 Built in P9-10 (2026-12-22). Numbers and texts: `data/missions.json`; rules: `scripts/domain/missions.gd`; the code's shape: doc 13 §3.9.

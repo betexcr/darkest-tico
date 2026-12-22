@@ -74,7 +74,7 @@
       "id": "mapa",
       "trigger": "map",
       "title": "El mapa",
-      "text": "Cada cuadro es un cuarto. Clic en uno de al lado, o las flechas, para avanzar; cada paso gasta Luz. El encargo y cuánto falta están arriba a la derecha. Si la cosa se pone fea, «Abandonar expedición» los trae de vuelta con lo que llevan.",
+      "text": "Cada cuadro es un cuarto. Clic en uno de al lado, o las flechas, para avanzar; cada paso gasta Luz. El encargo y cuánto falta están arriba a la derecha. Si la cosa se pone fea, «Abandonar expedición» los trae de vuelta con lo que llevan. Y si toca cerrar el juego, tranquilos: la expedición se guarda sola.",
       "glossary": "luz"
     },
     {

@@ -662,7 +662,7 @@ func _test_broken_runs() -> void:
 		"empty": func(s): return {},
 		"cut short": func(s): var r: Dictionary = good["run"].duplicate(); r["state"] = str(r["state"]).left(900); return r,
 		"a letter changed": func(s): var r: Dictionary = good["run"].duplicate(); r["state"] = "A" + str(r["state"]).substr(1); return r,
-		"nonsense that checks out": func(s): return {"size": 3, "state": "abcd", "check": "abcd".sha256_text()},
+		"nonsense that checks out": func(s): return {"size": 3, "state": "abcd", "check": gs._check_code(3, "abcd")},
 		"other data that checks out": func(s): return gs._pack({"hola": 1}),
 		"unknown region": func(s): s["vars"]["current_region_id"] = "limon"; return gs._pack(s),
 		"no map": func(s): s["vars"]["mission_region_data"] = {}; return gs._pack(s),

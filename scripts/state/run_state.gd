@@ -91,15 +91,19 @@ func _run_to_save() -> Dictionary:
 	return out
 
 
+static func _check_code(size: int, text: String) -> String:
+	return ("%d:%s" % [size, text]).sha256_text()
+
+
 static func _pack(state: Dictionary) -> Dictionary:
 	var bytes: PackedByteArray = var_to_bytes(state)
 	var text: String = Marshalls.raw_to_base64(bytes.compress(FileAccess.COMPRESSION_ZSTD))
-	return {"size": bytes.size(), "state": text, "check": text.sha256_text()}
+	return {"size": bytes.size(), "state": text, "check": _check_code(bytes.size(), text)}
 
 
 ## The state `_pack` made, or {} when it is not whole.
 static func unpack(raw: Variant) -> Dictionary:
-	if not raw is Dictionary or not raw.get("state", null) is String or str(raw["state"]).sha256_text() != str(raw.get("check", "")):
+	if not raw is Dictionary or not raw.get("state", null) is String or _check_code(int(raw.get("size", 0)), raw["state"]) != str(raw.get("check", "")):
 		return {}
 	var bytes: PackedByteArray = Marshalls.base64_to_raw(raw["state"]).decompress(int(raw.get("size", 0)), FileAccess.COMPRESSION_ZSTD)
 	var state: Variant = bytes_to_var(bytes) if not bytes.is_empty() else null
