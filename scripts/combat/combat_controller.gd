@@ -28,6 +28,8 @@ signal actor_changed(text: String)
 signal logged(text: String, color: String)
 signal enemy_changed
 signal combat_over(victory: bool)
+## The last blow has fallen; combat_over follows after the pause (P9-13: a defeat is saved right here).
+signal combat_decided(victory: bool)
 ## The party got away (retreat()): the fight is over, nobody won.
 signal combat_fled
 ## P9-11: something a hero may comment on (a trigger of data/barks.json); not in `instant` fights.
@@ -548,6 +550,7 @@ func _check_end() -> bool:
 
 func _finish(victory: bool) -> void:
 	_close_fight()
+	combat_decided.emit(victory)
 	actor_changed.emit(tr("Victoria") if victory else tr("Derrota"))
 	_sfx("victory" if victory else "defeat")
 	if victory:

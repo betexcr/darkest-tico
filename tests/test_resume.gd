@@ -58,6 +58,7 @@ func _run() -> void:
 	_test_every_variable()
 	_test_round_trips()
 	await _test_expeditions()
+	await _test_moments()
 	await _test_fight()
 	await _test_rerolls()
 	_test_broken_runs()
@@ -382,23 +383,421 @@ func _test_expeditions() -> void:
 	print("  closed at: ", _closed_at)
 
 
+# --- Moments that are hard to walk into ---------------------------------------------------
+
+## A run in the middle of `type`'s mission, its screen open in a room of that kind (made one if need be).
+func _in_room(mission: String, kind: String, region: String = "sotanos") -> void:
+	_start(mission, "corta", region)
+	var id: String = str(gs.mission_neighbors()[0])
+	gs.move_to_node(id)
+	gs.pending_hazards.clear()
+	gs.mission_roaming = {} if not gs.mission.has("prey") else gs.mission_roaming
+	var nd: Dictionary = gs.current_node()
+	for k in ["curio_id", "trap_id", "enemy_ids", "mission_kind"]:
+		nd.erase(k)
+	nd["type"] = kind
+	if kind == "curio":
+		nd["curio_id"] = "trapiche_viejo"
+	elif kind == "trap":
+		nd["trap_id"] = str(load("res://scripts/domain/trap_rules.gd").data()["traps"][0]["id"])
+	elif kind == "combat":
+		nd["enemy_ids"] = ["espanto", "espanto"]
+	gs.run_point = {"at": "enter"}
+	svc.save_game()
+
+
+func _until(done: Callable, frames: int = 3000) -> bool:
+	for i in frames:
+		if done.call():
+			return true
+		await process_frame
+	return false
+
+
+func _carded() -> bool:
+	return ex._result_dialog != null and is_instance_valid(ex._result_dialog) and ex._result_dialog.visible
+
+
+func _my_turn() -> bool:
+	return ex._mode == Mode.COMBAT and not ex._combat.active_hero().is_empty()
+
+
+func _same_after(what: String) -> void:
+	var bad: String = await _close_and_compare()
+	_check(bad == "", "%s: the same after closing the game%s" % [what, bad])
+
+
+func _test_moments() -> void:
+	print("Moments that are hard to walk into")
+	# A hazard on the way in: its card, and after it the room.
+	await _in_room("jefe", "curio")
+	var line: String = ResultTone.bad("Todos pierden 1 PV (prueba).")
+	gs.pending_hazards = [{"name": "Derrumbe", "text": "Cae una piedra.", "lines": [line]}]
+	svc.save_game()
+	await _open_screen()
+	_check(_carded(), "a hazard's card is open")
+	await _same_after("a hazard's card")
+	_check(_carded() and _texts(ex._result_dialog).has("▼ " + line), "…and bad news is still marked as bad")
+	ex._result_dialog.hide()
+	await ui.settle(2)
+	_check(ex._event_panel.visible and gs.pending_hazards.is_empty(), "then the room")
+	await _same_after("the room after it")
+	_check(not _carded(), "…without the hazard again")
+	await _close_screen()
+
+	# The roaming mini-boss in a curio room: after its card, the curio is still there.
+	_in_room("jefe", "curio")
+	gs.mission_roaming = {"node": gs.current_node_id, "moves": 0}
+	svc.save_game()
+	await _open_screen()
+	_check(await _until(_my_turn), "the roaming mini-boss is waiting in a curio room")
+	await _win()
+	_check(str(gs.run_point.get("then", "")) == "room" and gs.mission_roaming.is_empty(), "beaten; its bounty is already in the save")
+	await _same_after("its card")
+	ex._result_dialog.hide()
+	await ui.settle(2)
+	_check(ex._event_panel.visible and str(gs.run_point["at"]) == "entered", "then the curio of the room")
+	await _same_after("the curio")
+	await _close_screen()
+
+	# A night ambush: no way back to before sleeping.
+	_in_room("jefe", "camp")
+	gs.mission_firewood = 1
+	svc.save_game()
+	await _open_screen()
+	load("res://scripts/domain/balance.gd").override("light.max", 100)
+	while not (ex._mode == Mode.COMBAT or _carded()):
+		if ex._mode == Mode.EVENT:
+			gs.mission_light = 0
+			_buttons(ex._event_actions)[0].pressed.emit()
+		await process_frame
+	load("res://scripts/domain/balance.gd").reset()
+	_check(str(_disk_run()["at"]) in ["fight", "result"] and gs.mission_firewood == 0, "sleeping is settled before it shows (%s)" % _disk_run()["at"])
+	await _close_screen()
+
+	# Retreating: back in the room before, with the stress it cost.
+	_in_room("jefe", "combat")
+	await _open_screen()
+	await _until(_my_turn)
+	var fled: Array = [false]
+	ex._combat.combat_fled.connect(func(): fled[0] = true)
+	var left: String = gs.current_node_id
+	for k in 40:
+		if fled[0] or not await _until(func(): return _my_turn() or fled[0]):
+			break
+		if not fled[0]:
+			for e in ex._combat.enemies:
+				e["dmg_mult"] = 0.0
+			ex._combat.retreat()
+	_check(fled[0] and gs.current_node_id != left and str(_disk_run()["at"]) == "idle", "a retreat is saved at once")
+	await _same_after("after a retreat")
+	_check(not gs.is_node_cleared(left), "…and the fight they left is still there")
+	await _close_screen()
+
+	# The neighbour: who carries them, and the news that they died.
+	_in_room("vecino", "empty")
+	gs._rescue(20)
+	svc.save_game()
+	await _open_screen()
+	await ui.settle(3)
+	_check(ex._event_panel.visible and gs.guest_needs_carrier(), "somebody has to carry the neighbour")
+	await _same_after("who carries")
+	_buttons(ex._event_actions)[0].pressed.emit()
+	await ui.settle(2)
+	await _same_after("carrying them")
+	_check(int(gs.mission["guest"]["carrier"]) > 0 and gs.party.any(func(h): return h["camp_buffs"].any(func(b): return b["source"] == gs.GUEST_BUFF)), "…with the weight on the hero")
+	gs.hit_guest(9999)
+	ex._mission.after_room()
+	await ui.settle(2)
+	_check(str(gs.run_point["at"]) == "failed" and ex._event_panel.visible, "the neighbour dies: the mission is lost")
+	await _same_after("the news")
+	await _close_screen()
+
+	# Nobody left: closing the game on the last screen doesn't bring the fight back.
+	_in_room("jefe", "combat")
+	await _open_screen()
+	await _until(_my_turn)
+	for h in gs.party:
+		h["hp"] = 0
+		h["dead"] = true
+	ex._combat._finish(false)
+	_check(str(_disk_run()["at"]) == "end", "a lost party is saved with the last blow, before the pause")
+	_check(await _until(func(): return ex._mode == Mode.ENDED), "then the last screen")
+	await ui.settle(2)
+	await _same_after("the end of the expedition")
+	_finished = ""
+	_buttons(ex._event_actions)[0].pressed.emit()
+	_check(_finished == "defeat" and not gs.mission_active, "…and there is only the way home")
+	await _close_screen()
+
+
+## Wins the fight on screen (enemies with 1 PV), up to its card.
+func _win() -> void:
+	for k in 400:
+		if not await _until(func(): return _my_turn() or _carded()) or _carded():
+			break
+		for e in ex._combat.enemies:
+			e["hp"] = mini(int(e["hp"]), 1)
+			e["dmg_mult"] = 0.0
+			e.erase("flee_after")
+		_act()
+		await process_frame
+
+
 # --- Fights -------------------------------------------------------------------------------
 
+## Fights with the first skill every turn, from what is on disk, up to the card or the end; `noise` rolls the
+## global dice and plays sounds in between, as clicking around does. Returns [the log, the run afterwards].
+func _fight_from_disk(noise: bool, stop_after: int = 9999) -> Array:
+	_reopen()
+	var log: Array = []
+	await _open_screen_logged(log)
+	for k in stop_after:
+		if not await _until(func(): return _my_turn() or _carded() or ex._mode == Mode.ENDED) or not _my_turn():
+			break
+		if noise:
+			for x in 1 + k % 3:
+				randf()
+			root.get_node("Sfx").play("click")
+			svc.save_game()
+		_act()
+		await process_frame
+	return [log, _run_bytes()]
+
+
+func _open_screen_logged(log: Array) -> void:
+	ex = load("res://scenes/expedition/expedition_screen.tscn").instantiate()
+	ex.results_modal = true
+	ex.ready.connect(func(): ex._combat.logged.connect(func(t, _c): log.append(t)))
+	root.add_child(ex)
+	await ui.settle(3)
+
+
 func _test_fight() -> void:
-	pass
+	print("A fight starts over with the same dice")
+	for what in ["an ordinary fight", "the boss", "a night ambush"]:
+		_in_room("jefe", "combat", "bosque")
+		match what:
+			"the boss":
+				gs.build_combat_context_for_node(gs.objective_node_id)
+			"a night ambush":
+				gs.build_ambush_context(gs.current_node_id)
+			_:
+				gs.build_combat_context_for_node(gs.current_node_id)
+		gs.party[2]["hp"] = 3
+		gs.run_point = {"at": "fight"}
+		svc.save_game()
+		var start: String = FileAccess.get_file_as_string(svc.slot_path(1))
+		var some: Array = await _fight_from_disk(false, 6)
+		var state: Dictionary = JSON.parse_string(start)["run"]
+		_check(_disk_run()["state"] == state["state"], "%s: %d turns in, what is on disk is still its start" % [what, 6])
+		await _close_screen()
+		var one: Array = await _fight_from_disk(false)
+		_check(str(_disk_run()["at"]) in ["battle", "end", "done"], "…and once it is over (%s, %d lines) it is saved" % [_disk_run()["at"], one[0].size()])
+		await _close_screen()
+		var f := FileAccess.open(svc.slot_path(1), FileAccess.WRITE)
+		f.store_string(start)
+		f.close()
+		var two: Array = await _fight_from_disk(true)
+		await _close_screen()
+		var same: int = 0
+		while same < mini(one[0].size(), two[0].size()) and one[0][same] == two[0][same]:
+			same += 1
+		_check(one[0] == two[0], "the same choices bring the same fight, line by line%s" % (
+			"" if one[0] == two[0] else ": line %d of %d: %s → %s" % [same, one[0].size(), one[0].slice(same, same + 2), two[0].slice(same, same + 2)]))
+		_check(some[0] == one[0].slice(0, some[0].size()), "…also up to where it was closed the first time")
+		_check(one[1] == two[1], "…and the same party, loot and dice afterwards" + _diff(one[1], two[1]))
 
 
 func _test_rerolls() -> void:
-	pass
+	print("A result can't be rolled again")
+	for kind in ["curio", "trap", "camp"]:
+		_in_room("jefe", kind)
+		gs.mission_firewood = 0
+		svc.save_game()
+		await _open_screen()
+		_check(ex._event_panel.visible, "%s: the choice is open" % kind)
+		var untouched: String = FileAccess.get_file_as_string(svc.slot_path(1))
+		_buttons(ex._event_actions)[0].pressed.emit()
+		var disk: Dictionary = _disk_run()
+		_check(str(disk["at"]) in ["result", "end"], "it is on disk in the frame it was chosen")
+		await ui.settle(2)
+		var first: Dictionary = _sight()
+		for k in 3:
+			await _close_screen()
+			_reopen()
+			for x in 5:
+				randi()
+			await _open_screen()
+		_check(var_to_str(_sight()) == var_to_str(first), "three times opened, the same result: %s" % [first["card"].slice(0, 6)])
+		await _close_screen()
+		# Closed before choosing: the same choice, the same result.
+		var f := FileAccess.open(svc.slot_path(1), FileAccess.WRITE)
+		f.store_string(untouched)
+		f.close()
+		_reopen()
+		await _open_screen()
+		_buttons(ex._event_actions)[0].pressed.emit()
+		await ui.settle(2)
+		_check(var_to_str(_sight()) == var_to_str(first), "…and closing it before choosing doesn't change it either")
+		await _close_screen()
 
+
+# --- Runs that can't be resumed -----------------------------------------------------------
 
 func _test_broken_runs() -> void:
-	pass
+	print("A run that can't be resumed is abandoned, and the campaign is kept")
+	_start("caza", "media", "bosque")
+	gs.colones = 777
+	gs.party[1]["dead"] = true
+	gs.party[1]["hp"] = 0
+	var name: String = str(gs.party[1]["name"])
+	gs.build_combat_context_for_node(gs.current_node_id)
+	gs.run_point = {"at": "fight"}
+	var good: Dictionary = gs.to_save_dict()
+	var people: int = gs.roster.size()
+	var state: Dictionary = gs.unpack(good["run"])
+	var cases: Dictionary = {
+		"not a run": func(s): return "x",
+		"empty": func(s): return {},
+		"cut short": func(s): var r: Dictionary = good["run"].duplicate(); r["state"] = str(r["state"]).left(900); return r,
+		"a letter changed": func(s): var r: Dictionary = good["run"].duplicate(); r["state"] = "A" + str(r["state"]).substr(1); return r,
+		"nonsense that checks out": func(s): return {"size": 3, "state": "abcd", "check": "abcd".sha256_text()},
+		"other data that checks out": func(s): return gs._pack({"hola": 1}),
+		"unknown region": func(s): s["vars"]["current_region_id"] = "limon"; return gs._pack(s),
+		"no map": func(s): s["vars"]["mission_region_data"] = {}; return gs._pack(s),
+		"missing room": func(s): s["vars"]["current_node_id"] = "r999"; return gs._pack(s),
+		"a path to nowhere": func(s): s["vars"]["mission_region_data"]["edges"].append({"from": "r0", "to": "r999"}); return gs._pack(s),
+		"unknown item": func(s): s["vars"]["inventory"].append({"id": "motosierra", "qty": 1}); return gs._pack(s),
+		"unknown enemy": func(s): s["vars"]["combat_context"]["enemies"][0]["id"] = "chupacabras"; return gs._pack(s),
+		"unknown curio": func(s): s["vars"]["mission_region_data"]["nodes"][2]["curio_id"] = "nada"; return gs._pack(s),
+		"unknown mission": func(s): s["vars"]["mission"]["type"] = "turismo"; return gs._pack(s),
+		"unknown class": func(s): s["heroes"][0]["hero_id"] = "influencer"; return gs._pack(s),
+		"unknown skill": func(s): s["heroes"][0]["skill_ids"] = ["siesta"]; return gs._pack(s),
+		"somebody who isn't here": func(s): s["heroes"][0]["uid"] = 9999; return gs._pack(s),
+		"the same hero twice": func(s): s["heroes"][3] = s["heroes"][0]; return gs._pack(s),
+		"nobody alive": func(s): s["heroes"].map(func(h): h["dead"] = true); return gs._pack(s),
+		"unknown moment": func(s): s["point"]["at"] = "baile"; return gs._pack(s),
+		"a wrong kind of value": func(s): s["vars"]["mission_light"] = "mucha"; return gs._pack(s),
+		"a fight without enemies": func(s): s["vars"]["combat_context"] = {}; return gs._pack(s),
+	}
+	for what in cases:
+		var save: Dictionary = good.duplicate(true)
+		save["run"] = cases[what].call(state.duplicate(true))
+		save = JSON.parse_string(JSON.stringify(save))
+		gs.clear_campaign()
+		gs.apply_save_data(save)
+		_check(not gs.mission_active and gs.run_lost and gs.colones == 777 and gs.roster.size() == people - 1 and Dice.run == null
+			and gs.party.size() == 3 and gs.graveyard.any(func(h): return str(h["name"]) == name), what)
+	gs.clear_campaign()
+	gs.apply_save_data(JSON.parse_string(JSON.stringify(good)))
+	_check(gs.mission_active and not gs.run_lost, "(the same save untouched is resumed)")
+	good["run"]["build"] = "0.0.1"
+	gs.clear_campaign()
+	gs.apply_save_data(JSON.parse_string(JSON.stringify(good)))
+	_check(gs.mission_active and gs.party.size() == 4, "…also when another build of the game wrote it")
+	good.erase("run")
+	gs.clear_campaign()
+	gs.apply_save_data(JSON.parse_string(JSON.stringify(good)))
+	_check(not gs.mission_active and not gs.run_lost, "a save without one (0.8.0-beta) just loads")
 
+
+# --- Title, crash card, victory -----------------------------------------------------------
 
 func _test_title() -> void:
-	pass
+	print("Title, crash card and victory screen")
+	root.size = Vector2i(1280, 720)
+	_in_room("jefe", "combat", "bosque")
+	var main = load("res://scenes/bootstrap/main.tscn").instantiate()
+	root.add_child(main)
+	await ui.settle(4)
+	var title = main.get_child(0)
+	var region: String = gs.region_name("bosque")
+	_check(_texts(title.find_child("Slot1", true, false)).any(func(t): return t == "En expedición: " + region), "slot 1's card says where they are")
+	_check(title.button("continue").tooltip_text.contains(region), "…and so does Continuar's tooltip")
+	title.button("continue").pressed.emit()
+	await ui.settle(8)
+	ex = main.get_child(0)
+	_check(ex.has_signal("expedition_finished") and await _until(_my_turn), "Continuar goes straight to the fight")
+	_act()
+	await _until(_my_turn)
+	var key := InputEventKey.new()
+	key.keycode = KEY_ESCAPE
+	key.pressed = true
+	_check(ex._keyboard(key), "Esc opens the menu")
+	await ui.settle(3)
+	var menu: Window = ex.find_child("ExpeditionMenu", true, false)
+	_check(menu != null and _texts(menu).any(func(t): return t.contains("primera ronda")), "it says what happens to the fight")
+	var turn: Array = [gs.party.map(func(h): return [h["hp"], h["stress"]])]
+	menu.find_child("Title", true, false).pressed.emit()
+	await _until(func(): return main.get_child_count() > 0 and main.get_child(0).has_signal("continue_requested"))
+	await ui.settle(3)
+	title = main.get_child(0)
+	_check(gs.mission_active and not gs.saves_held and str(gs.run_point["at"]) == "fight" and title.button("open_1") != null, "back on the title, the expedition is still on")
+	root.get_node("BugReport").crash_detected = true
+	var card = title.show_start_card()
+	await ui.settle(2)
+	var said: Node = card.find_child("SavedExpedition", true, false)
+	_check(said != null and said.text.contains(region) and said.text.contains("primera ronda"), "the crash card says the expedition is safe")
+	card.hide()
+	title.button("open_1").pressed.emit()
+	await ui.settle(8)
+	ex = main.get_child(0)
+	_check(await _until(_my_turn), "and into the fight again")
+	for h in gs.party:
+		h["hp"] = h["hp_max"]
+	gs.mission_boss_down()
+	ex._combat._ended = true
+	ex._clear_enemies()
+	ex._mission.open_done("Listo.")
+	var before: int = gs.colones
+	_buttons(ex._event_actions)[0].pressed.emit()
+	await ui.settle(6)
+	var paid: int = gs.colones
+	_check(main.get_child(0).has_signal("continue_pressed") and paid > before, "home with the pay: the victory screen")
+	var shown: Array = _texts(main.get_child(0))
+	main.queue_free()
+	await ui.settle(2)
+	_reopen()
+	_check(not gs.mission_active and gs.colones == paid and gs.week == 5, "closed there: paid once, the week still to turn")
+	main = load("res://scenes/bootstrap/main.tscn").instantiate()
+	root.add_child(main)
+	await ui.settle(4)
+	main.get_child(0).button("continue").pressed.emit()
+	await ui.settle(8)
+	_check(main.get_child(0).has_signal("continue_pressed") and _texts(main.get_child(0)) == shown, "Continuar shows the same victory screen")
+	main.get_child(0).continue_pressed.emit()
+	await ui.settle(8)
+	_check(main.get_child(0).has_signal("start_mission_requested") and gs.week == 6 and gs.last_expedition_summary.is_empty(), "and then the town, a week later")
+	# A lost run says so in the town.
+	_in_room("jefe", "empty")
+	var save: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(svc.slot_path(1)))
+	save["run"]["check"] = "x"
+	svc.save_to(svc.slot_path(1), save)
+	main._on_continue(1)
+	await ui.settle(8)
+	_check(main.get_child(0).has_signal("start_mission_requested") and main.get_child(0)._hub_status.text.contains("no se pudo recuperar"), "a run that can't be resumed: the town says so")
+	main.queue_free()
+	await ui.settle(2)
 
+
+# --- Cost ---------------------------------------------------------------------------------
 
 func _test_cost() -> void:
-	pass
+	print("What saving costs")
+	_start("explorar", "larga", "pueblo_fantasma")
+	for k in 25:
+		var near: Array = gs.mission_neighbors()
+		gs.move_to_node(str(near[randi() % near.size()]))
+		gs.mark_node_cleared(gs.current_node_id)
+	gs.build_combat_context_for_node(gs.current_node_id)
+	gs.run_point = {"at": "fight"}
+	var times: Array = []
+	for k in 30:
+		var t0: int = Time.get_ticks_usec()
+		svc.save_game()
+		times.append((Time.get_ticks_usec() - t0) / 1000.0)
+	times.sort()
+	print("  one save in the middle of a long mission (%d rooms): %.1f ms (slowest of 30: %.1f), a file of %.0f kB" % [
+		gs.mission_nodes_index.size(), times[15], times[-1], FileAccess.get_file_as_bytes(svc.slot_path(1)).size() / 1024.0])
+	_check(times[15] < SAVE_MS, "under %.0f ms" % SAVE_MS)

@@ -193,6 +193,8 @@ func _run_problem(state: Dictionary) -> String:
 		return "unknown region '%s'" % vars.get("current_region_id", "")
 	if MissionsScript.type_of(str(vars.get("mission", {}).get("type", ""))).is_empty():
 		return "unknown mission '%s'" % vars.get("mission", {}).get("type", "")
+	if str(state["point"]["at"]) == "fight" and vars.get("combat_context", {}).get("enemies", []).is_empty():
+		return "a fight against nobody"
 	return _map_problem(vars, region) + _party_problem(state["heroes"], str(state["point"]["at"])) + _bag_problem(vars.get("inventory", []))
 
 

@@ -164,6 +164,10 @@ func _ready() -> void:
 	_combat.logged.connect(_log_line)
 	_combat.enemy_changed.connect(_refresh_all)
 	_combat.combat_over.connect(_on_combat_over)
+	_combat.combat_decided.connect(func(victory: bool):
+		if not victory:
+			_rejoin_lost()
+			_run.mark("end", {"reason": "defeat", "text": tr("La cuadrilla ha caído. La hacienda guarda silencio.")}))
 	_combat.combat_fled.connect(_on_combat_fled)
 	_build_effects()
 	_barks = BarkLayerScript.attach($Stage, func(): return _hero_units, _combat, _log, [_event_panel, _enemy_info])
