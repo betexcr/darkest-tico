@@ -381,6 +381,14 @@
       "see": ["archivo", "bestiario"]
     },
     {
+      "id": "vecinos",
+      "category": "hacienda",
+      "title": "La gente del pueblo",
+      "text": "Cada edificio lo atiende alguien con su propia historia, que va contando de a poquitos a lo largo de la campaña. Un globito con «!» sobre el edificio avisa que hay algo nuevo: a lo sumo {residents.new_per_week} conversaciones por semana. Lo que usted conteste cambia lo que cuentan después, y a veces deja un favor.",
+      "bullets": ["Se conversa desde la ventana del edificio, con el botón que lleva el retrato.", "Una rebaja vale solo para esa semana y no se suma a otra rebaja: cuenta la mejor.", "Cerrar sin contestar no pierde nada: esperan."],
+      "see": ["cementerio", "building_cantina"]
+    },
+    {
       "id": "cementerio",
       "category": "hacienda",
       "title": "Lápidas y flores",

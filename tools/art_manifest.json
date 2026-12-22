@@ -6554,6 +6554,39 @@
       "subject": "a lone Costa Rican farmer with lantern and machete at an old hacienda gate at night, a giant black ghost dog with red eyes behind the mist",
       "style": "dark gothic oil painting, folk horror, moonlight, deep shadows, painterly, game key art",
       "negative_extra": "text, logo, letters, watermark, signature, candle, close-up"
+    },
+    {
+      "id": "portrait_padre_abarca",
+      "out": "assets/portraits/padre_abarca.png",
+      "size": [
+        512,
+        512
+      ],
+      "seed": 9101,
+      "subject": "half-length portrait of an old Costa Rican village priest man, thin grey hair, black cassock, white collar, holding a tin bucket, old wooden church pews and rain leaking behind him, lantern light",
+      "negative_extra": "candle, candles, signature, text, letters, logo, watermark, frame, border, close-up, extreme close-up, face only, woman, beard"
+    },
+    {
+      "id": "portrait_nury",
+      "out": "assets/portraits/nury.png",
+      "size": [
+        512,
+        512
+      ],
+      "seed": 9102,
+      "subject": "half-length portrait of a Costa Rican tavern keeper woman of seventy, curly dyed red hair, big earrings, apron, drying a glass with a cloth, old wooden bar and bottles behind her, lantern light",
+      "negative_extra": "candle, candles, signature, text, letters, logo, watermark, frame, border, close-up, extreme close-up, face only, man, beard, young"
+    },
+    {
+      "id": "portrait_don_arcadio",
+      "out": "assets/portraits/don_arcadio.png",
+      "size": [
+        512,
+        512
+      ],
+      "seed": 9103,
+      "subject": "half-length portrait of an old Costa Rican blacksmith man, bald, white mustache, burn-scarred leather apron, holding a heavy hammer, glowing forge and iron tools behind him",
+      "negative_extra": "candle, candles, signature, text, letters, logo, watermark, frame, border, close-up, extreme close-up, face only, woman, long beard, sword"
     }
   ],
   "sprites": {

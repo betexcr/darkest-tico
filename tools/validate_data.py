@@ -38,6 +38,7 @@ from collections import deque
 from pathlib import Path
 
 import validate_records  # tools/validate_records.py (P9)
+import validate_residents  # tools/validate_residents.py (P9-41)
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
@@ -1353,6 +1354,7 @@ def main() -> int:
     check_region_list(errors)
     check_story(errors)
     validate_records.check(errors)
+    validate_residents.check(errors)
     glossary_ids = check_glossary(errors)
     check_hints(errors, glossary_ids)
     check_barks(errors, set(classes_of_heroes()))

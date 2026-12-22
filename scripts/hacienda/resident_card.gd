@@ -10,15 +10,19 @@ const EpitaphsScript := preload("res://scripts/domain/epitaphs.gd")
 const RecordsScript := preload("res://scripts/domain/records.gd")
 
 const FACE := 200.0
-const TEXT_W := 470.0
 ## The words scroll past this height (720 px screens, text size 1.3).
 const MAX_TEXT := 330.0
+
+
+## Wider with a bigger text size, so the words take about the same lines.
+static func text_w() -> float:
+	return 480.0 * C.text_scale  # structural
 
 
 static func open(hub, resident_id: String) -> AcceptDialog:
 	var r: Dictionary = GameState.ResidentsScript.get_resident(resident_id)
 	var step: Dictionary = GameState.resident_step(resident_id)
-	var made: Array = hub._card_dialog(str(r["name"]), FACE + TEXT_W + 24.0)
+	var made: Array = hub._card_dialog(str(r["name"]), FACE + text_w() + 24.0)
 	var dlg: AcceptDialog = made[0]
 	dlg.name = "ResidentCard"
 	var row := HBoxContainer.new()
@@ -27,7 +31,7 @@ static func open(hub, resident_id: String) -> AcceptDialog:
 	row.add_child(_who(r))
 	var right := VBoxContainer.new()
 	right.name = "Talk"
-	right.custom_minimum_size = Vector2(TEXT_W, 0)
+	right.custom_minimum_size = Vector2(text_w(), 0)
 	right.add_theme_constant_override("separation", 8)
 	row.add_child(right)
 	if step.is_empty():
@@ -64,7 +68,7 @@ static func _who(r: Dictionary) -> Control:
 ## The words, in a box that scrolls when they don't fit.
 static func _say(right: VBoxContainer, title: String, lines: PackedStringArray) -> void:
 	if title != "":
-		right.add_child(C.title_label(title, 20, TEXT_W))
+		right.add_child(C.title_label(title, 20, text_w()))
 		right.add_child(C.rule())
 	var scroll := ScrollContainer.new()
 	scroll.name = "Words"
@@ -75,7 +79,7 @@ static func _say(right: VBoxContainer, title: String, lines: PackedStringArray) 
 	scroll.add_child(col)
 	for l in lines:
 		if l != "":
-			col.add_child(C.label(with_fallen(l), 15, C.TEXT, true, TEXT_W - 14.0))
+			col.add_child(C.label(with_fallen(l), 15, C.TEXT, true, text_w() - 14.0))
 	_fit.call_deferred(scroll, col)
 
 
@@ -105,7 +109,7 @@ static func _choice(hub, dlg: AcceptDialog, right: VBoxContainer, resident_id: S
 	var b := Button.new()
 	b.name = "Choice_" + str(c["id"])
 	b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	b.custom_minimum_size = Vector2(TEXT_W, 0)
+	b.custom_minimum_size = Vector2(text_w(), 0)
 	C.set_font_size(b, 15)
 	var why: String = GameState.resident_choice_block(c)
 	var does: String = " · ".join(GameState.resident_effect_lines(c))
@@ -126,7 +130,7 @@ static func _answer(hub, dlg: AcceptDialog, right: VBoxContainer, resident_id: S
 		n.queue_free()
 	_say(right, str(c["choice"]), PackedStringArray([why if why != "" else str(c["after"])]))
 	if why == "" and not does.is_empty():
-		right.add_child(C.label(" · ".join(does), 14, C.GOLD, true, TEXT_W))
+		right.add_child(C.label(" · ".join(does), 14, C.GOLD, true, text_w()))
 	dlg.ok_button_text = I18n.t("Volver")
 	dlg.get_ok_button().grab_focus()
 	hub._say(I18n.t("Conversó con %s.") % GameState.ResidentsScript.get_resident(resident_id)["name"])

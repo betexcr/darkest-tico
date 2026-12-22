@@ -104,8 +104,8 @@
             {"text": "Sentate donde querás, menos en el banco del fondo. Ese tiene dueño. Todas las noches le sirvo un trago y todas las mañanas lo boto en el lavatorio. Es el cliente más serio que tengo: nunca ha pedido fiado."}
           ],
           "choices": [
-            {"id": "quien", "choice": "Preguntarle de quién es", "effects": {"item": "guaro_contrabando"},
-              "after": "«De mi hermano», dijo, y se puso a secar un vaso que ya estaba seco. «Otro día te cuento, que hoy hay karaoke y tengo que esconder el micrófono bueno». Y le dejó una botella, para que no se fuera con las manos vacías."},
+            {"id": "quien", "choice": "Preguntarle de quién es", "effects": {"stress": -2},
+              "after": "«De mi hermano», dijo, y se puso a secar un vaso que ya estaba seco. «Otro día te cuento, que hoy hay karaoke y tengo que esconder el micrófono bueno». Y le sirvió uno a usted, para tener las manos ocupadas."},
             {"id": "ronda", "choice": "Invitar una ronda y no preguntar", "effects": {"colones": -150, "stress": -4},
               "after": "Brindaron todos, el banco del fondo incluido. Nury lo miró a usted un rato largo. «Mirá vos», dijo. «Alguien en esa casa sabe cuándo callarse»."}
           ]
@@ -212,7 +212,7 @@
             {"id": "aprendiz", "choice": "Decirle que le enseñe a alguien", "effects": {},
               "after": "«Hay una muchacha que mira por la ventana», dijo al rato. «Todos los días. Cree que no la veo». Volvió a la fragua. «El fuelle, no. Que empiece por el martillo»."},
             {"id": "cafe", "choice": "Traerle un café y quedarse", "effects": {"stress": -3},
-              "after": "Se lo tomó de pie, hirviendo, en dos tragos. Después corrió unas tenazas del banco para hacerle campo a usted. Mi señora no va a creer esto, dijo la cara de él."}
+              "after": "Se lo tomó de pie, hirviendo, en dos tragos. Después corrió unas tenazas del banco para hacerle campo a usted. Por la cara que puso, su señora no se lo iba a creer."}
           ]
         },
         {

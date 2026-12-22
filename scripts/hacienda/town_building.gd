@@ -112,7 +112,6 @@ func _build_news() -> void:
 	l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	l.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_news.add_child(l)
-	_news.z_index = 9  # structural: under the name plate
 	_news.gui_input.connect(func(e: InputEvent):
 		if e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT:
 			chosen.emit(id))
@@ -126,7 +125,7 @@ func _build_news() -> void:
 ## On the picture's upper right, off the middle where the name plate goes.
 func _place_news() -> void:
 	if _news != null:
-		_news.position = Vector2(position.x + size.x * 0.68, maxf(position.y + size.y * 0.12 - NEWS_SIDE / 2.0, 2.0))  # structural
+		_news.position = Vector2(position.x + size.x * 0.62, maxf(position.y + size.y * 0.12 - NEWS_SIDE / 2.0, 2.0))  # structural
 
 
 ## Only the painted pixels are the building: the corners of the picture let clicks through
