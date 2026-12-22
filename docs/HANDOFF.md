@@ -17,6 +17,15 @@ Newest entry first. Every agent session ends by adding an entry here (rules: [..
 
 ---
 
+## 2026-12-22 (108) — P8-10 — the three tests that failed only on Windows
+- **Agent / branch:** Claude Code / `p8-10/windows-tests` (from `release/0.8.0-beta` 37473e7)
+- **Status after session:** P8-10 review; P8-11 added as `todo` (bundle a font with the game's symbols).
+- **Changed:** `tests/proc_runner.gd` (reads the child every 2 ms), `tests/test_sfx.gd`, `tests/test_ui.gd` (no timing), `tools/perf_probe.gd` (loads the system's symbol fonts before counting; `load_ms_windows`), `data/perf_budget.json`, docs 10 and 13. No game script changed. Causes and numbers are in the plan under P8-10.
+- **Verified:** on Windows 56 of 56 pass (the performance test alone, the other 55 in four groups at once); `test_sfx` and `test_ui` still fail when the cooldown or the frame size is broken on purpose; validator 0 errors. 10 expeditions in a row: the town stays at 114–119 MB.
+- **Not verified / risks:** memory was measured headless, so not video memory in a real window.
+- **Decisions needed:** none.
+- **Next step:** merge pull request 1 (the release) first, then this one. After that P8-11, or P9-10e as entry 107 says.
+
 ## 2026-12-22 (107) — P8-09 — 0.8.0-beta: release builds on GitHub
 - **Agent / branch:** Claude Code / `release/0.8.0-beta` (from `main` b4108b3)
 - **Status after session:** P8-09 review (the owner tries the build and publishes); P8-10 added as `todo`.

@@ -332,7 +332,7 @@ The second form adds texture and video memory, real draws and the `.pck` check.
 
 `--textures` also samples every picture drawn on each screen (every building page, the hero sheet, the info panels, the fight). It writes the texture audit: source pixels, file size, imported size and the largest size drawn. `--orphans` and `--state-sizes` are for hunting leaks.
 
-**Timings vary from machine to machine.** The cloud machine that set these numbers has 4 shared cores, and with xvfb it renders frames in software. So the `ms` budgets have about 3× headroom and are only a guard against big regressions. The machine-independent budgets are counts, bytes and growth.
+**Timings vary from machine to machine.** The cloud machine that set these numbers has 4 shared cores, and with xvfb it renders frames in software. So the `ms` budgets have about 3× headroom and are only a guard against big regressions. Windows has its own title limit (`load_ms_windows`, P8-10): from source the title took 2.4–4.0 s there (packed, the whole start is about 2.7 s). The machine-independent budgets are counts, bytes and growth.
 
 | Budget | Value | Measured 2026-12-19 |
 |---|---|---|
