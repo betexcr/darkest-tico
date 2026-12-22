@@ -18,6 +18,7 @@ Checks that JSON parses and that cross-references resolve:
   - data/modifiers.json (P8-06 live-ops seasons) and data/item_sets.json (trinket sets)
   - data/combat_fx.json, data/atmosphere.json: effects, weather and candlelight (tools/validate_fx.py)
   - UI text in scripts/ goes through tr()/I18n.t() and locale/messages.pot is current (P7-05a)
+  - locale/<lang>.po translations keep placeholders, tags, line breaks and plurals (P9-90a)
   - tools/art_manifest.json ids are unique, write under assets/, and have been generated (warning)
 
 Usage (from repo root):
@@ -2035,6 +2036,10 @@ def check_i18n(errors: list, warnings: list) -> None:
     extract_strings.check(errors, warnings)
     if not (ROOT / "locale" / "es_CR.po").exists():
         errors.append("locale/es_CR.po missing: run python3 tools/extract_strings.py")
+    # P9-90a: a broken translation (placeholders, tags, plurals) is an error; unfinished is not.
+    import check_translation  # noqa: E402
+
+    check_translation.check(errors, warnings)
 
 
 def check_domain_magic_numbers(errors: list) -> None:
