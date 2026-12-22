@@ -74,19 +74,30 @@ func _run() -> void:
 	await process_frame
 	var gs = root.get_node("GameState")
 
-	print("Data: three example seasons, all off by default")
+	print("Data: the three seasons take turns, with normal weeks between (P9-03)")
 	ModifiersScript.clear_override()
 	var ids: Array = ModifiersScript.all().map(func(m): return str(m.get("id", "")))
 	for want in ["temporada_de_lluvias", "feria_de_la_calle", "mes_de_los_difuntos"]:
 		_check(ids.has(want), "%s is in data/modifiers.json" % want)
-	_check(ModifiersScript.enabled().is_empty(), "no modifier is enabled in the shipped data")
-	var none_active: bool = true
-	for w in range(1, 60):
-		if not ModifiersScript.active(w).is_empty():
-			none_active = false
-	_check(none_active, "no season is active in any week of a default campaign")
+	_check(ModifiersScript.enabled().size() == 3 and ModifiersScript.selection() == "rotation", "all three are on, in rotation")
+	var start: int = int(ModifiersScript.data()["rotation_start_week"])
+	var gap: int = int(ModifiersScript.data()["rotation_gap_weeks"])
+	_check(start >= 8 and gap >= 1, "none before week 8, and normal weeks between (from week %d, %d normal)" % [start, gap])
+	var runs: Array = []  # [id, weeks] in a row over two whole turns
+	for w in range(1, start + 6 * (gap + 4)):
+		var id: String = str(ModifiersScript.active(w).get("id", ""))
+		if runs.is_empty() or str(runs[-1][0]) != id:
+			runs.append([id, 0])
+		runs[-1][1] += 1
+	var want_runs: Array = [["", start - 1]]
+	for turn in 2:
+		for id in ["temporada_de_lluvias", "feria_de_la_calle", "mes_de_los_difuntos"]:
+			want_runs.append([id, 4])
+			want_runs.append(["", gap])
+	_check(runs == want_runs, "rain, fair, difuntos, normal weeks after each, and again (got %s)" % str(runs))
+	_check(int(ModifiersScript.active_slot(start)["left"]) == 4 and int(ModifiersScript.active_slot(start + 3)["left"]) == 1, "the weeks left count down from 4 to 1")
 	_fresh(gs)
-	_check(gs.active_modifier().is_empty() and ModifiersScript.tooltip(gs.week) == "", "GameState.active_modifier() is empty by default")
+	_check(gs.active_modifier().is_empty() and ModifiersScript.tooltip(gs.week) == "", "a new campaign starts without a season")
 	var base: Dictionary = _measure(gs)
 
 	print("Temporada de lluvias: more Luz drain, more drops")
@@ -113,11 +124,11 @@ func _run() -> void:
 	print("Mes de los difuntos: tougher espantos, more Reliquias, more stress")
 	ModifiersScript.set_override(["mes_de_los_difuntos"])
 	var dif: Dictionary = _measure(gs)
-	_check(dif["espanto_hp"] > base["espanto_hp"] and dif["espanto_hp"] <= int(ceil(base["espanto_hp"] * 1.15)) + 1,
+	_check(dif["espanto_hp"] > base["espanto_hp"] and dif["espanto_hp"] <= int(ceil(base["espanto_hp"] * 1.08)) + 1,
 		"espantos have more PV (%d -> %d)" % [base["espanto_hp"], dif["espanto_hp"]])
 	_check(dif["penado_hp"] == base["penado_hp"], "other families keep their PV")
 	_check(base["reliquias"] == 1 and dif["reliquias"] == 2, "a Reliquia grant gives one more (1 -> 2)")
-	_check(base["stress"] == 20 and dif["stress"] == 22, "stress in an expedition +10%% (20 -> %d)" % dif["stress"])
+	_check(base["stress"] == 20 and dif["stress"] == 21, "stress in an expedition +5%% (20 -> %d)" % dif["stress"])
 	_check(is_equal_approx(dif["stress_mult_after"], 1.0), "…and back to normal after the expedition")
 
 	print("Selection: first enabled wins; rotation takes turns; start_week")
@@ -142,7 +153,7 @@ func _run() -> void:
 	_check(int(ModifiersScript.active_slot(9)["left"]) == -1 and ModifiersScript.left_text(-1) == "Toda la campaña", "…shown as 'Toda la campaña'")
 	ModifiersScript._data = saved
 	ModifiersScript.clear_override()
-	_check(ModifiersScript.enabled().is_empty(), "override cleared: back to the shipped data")
+	_check(ModifiersScript.selection() == "rotation" and ModifiersScript.active(1).is_empty(), "override cleared: back to the shipped data")
 
 	print("Trinket set: Atuendo de sabanero")
 	_fresh(gs)

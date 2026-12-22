@@ -17,6 +17,38 @@ Newest entry first. Every agent session ends by adding an entry here (rules: [..
 
 ---
 
+## 2026-12-22 (109) — P9-50, P9-51, P9-61, P9-03 — eight trinket sets, ten cursed trinkets, five infernales, seasons on
+- **Agent / branch:** Claude Code (orchestrator + task agent) / `betomm/kind-shannon-q7eqk0`
+- **Status after session:** P9-50 review; P9-51 review; P9-61 review; P9-03 review.
+- **P9-50:**
+  - Changed: `data/items.json`, `data/item_sets.json`, `tools/art_manifest.json`, `tools/sim_combat.gd`, `tests/test_trinkets.gd`, docs 04 and 10, `docs/playtests/2026-12-21-p9-items.md`.
+  - Verified: 148 sim rows of 200 chains (6 classes). A set is 5.4 points worse to 3.6 better than the better of two ordinary pairs, −1 on average.
+  - Not verified: the icons (cards show no picture until the PNGs exist); sets on the other 10 classes.
+  - Decided for the owner: sets are aimed at roles and are not stronger than two good single trinkets.
+  - Art: item_tenis_de_romero, item_foco_de_carburo, item_radio_de_transistores, item_canasto_de_cafe, item_llavero_de_guachiman.
+- **P9-51:**
+  - Changed: the files above, `data/items.json`, `expedition_screen.gd` (tooltips, hunger text), `tests/test_trinkets.gd`, `docs/playtests/2026-12-21-p9-items.md`.
+  - Verified: each new trinket on one suited class (4 × 200 chains). Four were retuned (Cencerro, Clavo, Trapo, Pagaré). Final means are 76.6–85.8 with one trinket, apart from the As.
+  - *As del tahúr* reads 95.0 in the plain frame, outside ±8, because the sim counts a retreat as a loss and the As forbids it. With `--no-retreat` for everybody it is 98.2 against 97.9.
+  - Not verified: the other classes; four of the five older cursed trinkets; what the Cuchara (food) and the Pagaré (colones) cost over a campaign.
+  - Decided for the owner: a cursed trinket is a gamble about as strong as an ordinary one in fights. The Cencerro moves the wearer one position, not to the front.
+  - Art: item_herradura_al_reves, item_cencerro_de_la_carreta, item_cuchara_del_duende, item_as_del_tahur, item_linterna_tragaluz, item_pagare_del_prestamista, item_trapo_de_torear, item_rencor_embotellado, item_muneca_de_la_llorona, item_clavo_de_ataud.
+- **P9-61:**
+  - Changed: `data/enemies.json`, `data/regions/ruinas_volcanicas.json`, `data/regions/porton.json`, `tools/art_manifest.json`, `tools/sim_combat.gd`, doc 05, `docs/playtests/2026-12-21-p9-items.md`.
+  - Verified: 24 region rows of 300 chains, plus old foes against new ones at Campeón with `--reform`: Ruinas 60.3 → 64.3, Portón 72.0/58.7/72.0 → 69.0/58.0/71.3. Screenshots of three fights with the empty frame.
+  - In the plain frame Portón Aprendiz acts II and III are at 84.7 and 82.0, a little under 85–90.
+  - Not verified: the portraits; a human playing against heroes being moved around every other fight.
+  - Decided for the owner: shuffles were made rarer after the first sims, not removed.
+  - Art: enemy_fogon_endemoniado, enemy_bailarin_de_cascos, enemy_cachudo_de_la_reja, enemy_testaferro_del_pacto, enemy_mico_malo.
+- **P9-03:**
+  - Changed: the files above, `scripts/domain/modifiers.gd`, `hacienda_hub.gd`, `expedition_screen.gd`, `data/hints.json`, `data/glossary.json`, `docs/playtests/2026-12-21-p9-items.md`.
+  - Mes de los difuntos was halved (espantos +15 → +8% PV, stress +10 → +5%): it took the Pueblo Fantasma at Campeón from 70.0 to 40.0; now 62.3 (Bosque 61.0, band 55–70; 300 chains each).
+  - Verified: 2 bot campaigns of 30 weeks with seasons and 2 without, plus two cut short by a restart: no crash or stall, all 5 regions cleared in the four complete ones; 31 of 32 missions in a season cleared their objective. Hub and expedition screenshots.
+  - Not verified: Temporada de lluvias at Veterano or Campeón; week 33 and after in play (the order is tested).
+  - Saves: nothing new is saved. A campaign already past week 9 may load into a season.
+  - Decided for the owner: first season in week 9, 4 weeks on and 4 off.
+- **Next step:** Art queue: the 20 item_/enemy_ ids in this entry. Final soak: watch Ruinas Volcánicas at Campeón and the seasons at Veterano and Campeón.
+
 ## 2026-12-22 (108) — P8-10 — the three tests that failed only on Windows
 - **Agent / branch:** Claude Code / `p8-10/windows-tests` (from `release/0.8.0-beta` 37473e7)
 - **Status after session:** P8-10 review; P8-11 added as `todo` (bundle a font with the game's symbols).

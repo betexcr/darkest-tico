@@ -1057,10 +1057,28 @@ def main() -> int:
             # P3-05b cursed trinkets: accessories with a strong bonus and a real drawback.
             if it.get("cursed"):
                 bad = any(v < 0 for v in it.get("bonus", {}).values()) or any(v < 0 for v in it.get("status_resist", {}).values()) \
-                    or any(v > 1 for v in it.get("resist", {}).values())
+                    or any(v > 1 for v in it.get("resist", {}).values()) or bool(it.get("curse"))
                 good = any(v > 0 for v in it.get("bonus", {}).values()) or any(v > 0 for v in it.get("status_resist", {}).values())
                 if it.get("slot") != "accessory" or not bad or not good:
-                    errors.append(f"items.json: cursed '{iid}' must be an accessory with a bonus and a drawback (a negative bonus or status resist, or an element weakness > 1)")
+                    errors.append(f"items.json: cursed '{iid}' must be an accessory with a bonus and a drawback (a curse rule, a negative bonus or status resist, or an element weakness > 1)")
+            # P9-51 curse rules: known keys with values that make sense, only on cursed trinkets.
+            if "curse" in it:
+                cu = it["curse"]
+                if not it.get("cursed"):
+                    errors.append(f"items.json: '{iid}' has a curse but is not cursed: true")
+                if not isinstance(cu, dict) or not cu:
+                    errors.append(f"items.json: '{iid}' curse must be {{rule: value}}")
+                    cu = {}
+                for k, v in cu.items():
+                    kind = CURSE_RULE_KEYS.get(k)
+                    if kind is None:
+                        errors.append(f"items.json: '{iid}' unknown curse rule '{k}' (known: {sorted(CURSE_RULE_KEYS)})")
+                    elif kind == "flag" and v is not True:
+                        errors.append(f"items.json: '{iid}' curse.{k} must be true")
+                    elif kind == "pos" and (not _is_int(v) or v < 1):
+                        errors.append(f"items.json: '{iid}' curse.{k} must be a whole number >= 1")
+                    elif kind == "neg_pct" and (not _is_int(v) or not -90 <= v <= -1):
+                        errors.append(f"items.json: '{iid}' curse.{k} must be a whole % from -90 to -1")
             # P6-50 late gear: infernal pieces cost Fragmentos too; never cursed.
             if "fragmentos" in it:
                 fr = it["fragmentos"]
@@ -1339,6 +1357,7 @@ def main() -> int:
     check_hints(errors, glossary_ids)
     check_barks(errors, set(classes_of_heroes()))
     check_modifiers(errors)
+    check_curse_rules(errors)
     check_item_sets(errors, items_raw, statuses_raw)
     check_missions(errors, items, set(enemies), check_outcome)
     check_i18n(errors, warnings)
@@ -2190,6 +2209,24 @@ def _is_int(v) -> bool:
     return isinstance(v, int) and not isinstance(v, bool)
 
 
+# P9-51: the curse rules scripts/domain/curse_rules.gd knows (FLAGS + NUMBERS).
+CURSE_RULE_KEYS = {
+    "no_guard": "flag", "no_support": "flag", "no_retreat": "flag", "pull_front": "flag",
+    "extra_rations": "pos", "light_per_fight": "pos", "colones_per_fight": "pos", "party_stress": "pos",
+    "heal_pct": "neg_pct", "marked_turns": "pos",
+}
+
+
+def check_curse_rules(errors: list) -> None:
+    src = (ROOT / "scripts/domain/curse_rules.gd").read_text(encoding="utf-8")
+    known = set()
+    for name in ("FLAGS", "NUMBERS"):
+        m = re.search(rf"const {name} := \[(.*?)\]", src, re.S)
+        known |= set(re.findall(r'"([a-z_]+)"', m.group(1))) if m else set()
+    if known != set(CURSE_RULE_KEYS):
+        errors.append("curse_rules.gd: FLAGS + NUMBERS must match CURSE_RULE_KEYS in tools/validate_data.py")
+
+
 def check_modifiers(errors: list) -> None:
     d = load(DATA / "modifiers.json")
     if not isinstance(d, dict) or not isinstance(d.get("modifiers"), list):
@@ -2199,6 +2236,9 @@ def check_modifiers(errors: list) -> None:
         errors.append("modifiers.json: selection must be 'first_enabled' or 'rotation'")
     if not _is_int(d.get("rotation_start_week", 1)) or d.get("rotation_start_week", 1) < 1:
         errors.append("modifiers.json: rotation_start_week must be a whole number >= 1")
+    # P9-03: normal weeks after each season in rotation (0 = back to back).
+    if not _is_int(d.get("rotation_gap_weeks", 0)) or d.get("rotation_gap_weeks", 0) < 0:
+        errors.append("modifiers.json: rotation_gap_weeks must be a whole number >= 0")
     src = (ROOT / "scripts/domain/modifiers.gd").read_text(encoding="utf-8")
     m = re.search(r"const EFFECT_KEYS := \[(.*?)\]", src, re.S)
     if not m or set(re.findall(r'"([a-z_]+)"', m.group(1))) != MODIFIER_EFFECT_KEYS:

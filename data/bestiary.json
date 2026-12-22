@@ -82,6 +82,11 @@
     "notario_del_sello": {"text": "Un sellazo y la mentira queda en firme. Cobra timbres hasta por el susto."},
     "notario_de_la_firma": {"text": "Tiene la firma del abuelo, la suya y la de alguien que todavía no nace. Todas auténticas."},
     "custodio_del_porton": {"text": "Prometió cuidar la reja una noche, a cambio de un favor. El favor venció; la noche, no."},
+    "fogon_endemoniado": {"text": "Era el fogón de una casa donde nadie volvió a comer. Sigue pidiendo leña, y ya no pregunta de dónde sale."},
+    "bailarin_de_cascos": {"text": "Llegó sin invitación al mejor baile de Cartago y bailó con todas. Al amanecer alguien le miró los pies y se acabó la música."},
+    "cachudo_de_la_reja": {"text": "Lleva siglos en la misma ventanilla. No es malo por gusto: es que falta un papel, y siempre es otro."},
+    "testaferro_del_pacto": {"text": "Prestó la firma una vez, por hacer el favor. Desde entonces todo está a nombre de él, menos la culpa."},
+    "mico_malo": {"text": "Las abuelas lo contaban para que en la casa no se pelearan: donde hay gritos, baja del palo a escuchar. Y si le gusta el pleito, se queda."},
     "corazon_del_porton": {"text": "Las puertas no laten. Esta sí. Cada deuda firmada en la hacienda le agregó una vena."},
     "pacto_del_abuelo": {"text": "El trato con sombrero y buenos modales. Da la mano, sonríe con la cara del abuelo y no suelta."}
   }

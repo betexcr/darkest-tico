@@ -18,6 +18,7 @@ const BalanceScript := preload("res://scripts/domain/balance.gd")
 const HeroDamageScript := preload("res://scripts/domain/hero_damage.gd")
 const LightSystemScript := preload("res://scripts/domain/light_system.gd")
 const RecordsScript := preload("res://scripts/domain/records.gd")
+const CurseRulesScript := preload("res://scripts/domain/curse_rules.gd")
 const HintCardScript := preload("res://scripts/ui/hint_card.gd")
 const BondsScript := preload("res://scripts/domain/bonds.gd")
 
@@ -102,7 +103,7 @@ func targets_for(skill: Dictionary) -> Array:
 ## Whether `hero` can use `skill` from where they stand (use_ranks), and an enemy-target
 ## skill has someone in reach (target_ranks).
 func skill_usable(hero: Dictionary, skill: Dictionary) -> bool:
-	return FormationScript.can_use(skill, hero, party, enemies, hits_enemy(skill))
+	return not CurseRulesScript.blocks_skill(hero, skill) and FormationScript.can_use(skill, hero, party, enemies, hits_enemy(skill))
 
 
 static func hits_enemy(skill: Dictionary) -> bool:
@@ -183,11 +184,25 @@ func start(p_party: Array, p_enemies: Array, p_hero_units: Array, p_enemy_units:
 	BondsScript.arm(GameState.bonds, party)
 	_refresh_markers()
 	_collapse_ranks()
+	_curses_at_start()
 	_hint("fight_start")
 	if boss:
 		_hint("boss")
 		_bark("boss")
 	_start_round()
+
+
+## P9-51: what cursed trinkets take or change when a fight starts (curse_rules.gd).
+func _curses_at_start() -> void:
+	for h in party.duplicate():
+		if not (h is Dictionary) or h.get("dead", false) or CurseRulesScript.of(h).is_empty():
+			continue
+		var c: Dictionary = CurseRulesScript.fight_start(h, party)
+		_log_all(c["logs"])
+		GameState.mission_light = maxi(GameState.mission_light - int(c["light"]), 0)
+		GameState.colones = maxi(GameState.colones - int(c["colones"]), 0)
+		if bool(c["front"]):
+			_reorder_side(party, hero_units, FormationScript.move_to(party, h, FormationScript.position_of(h, party) - 1))
 
 
 # --- Player actions -------------------------------------------------------------
@@ -276,6 +291,9 @@ func guard() -> void:
 	var hero: Dictionary = active_hero()
 	if hero.is_empty():
 		return
+	if not CurseRulesScript.can_guard(hero):  # P9-51: the button is off; a stray call waits
+		pass_turn()
+		return
 	_awaiting_hero = false
 	hero["guarding"] = true
 	_sfx("guard")
@@ -288,9 +306,10 @@ func guard() -> void:
 	_process_turn()
 
 
-## Retreat (P5-04, as in Darkest Dungeon): no way out of a night ambush.
+## Retreat (P5-04, as in Darkest Dungeon): no way out of a night ambush, nor while a hero
+## with a no_retreat curse lives (P9-51).
 func can_retreat() -> bool:
-	return not is_ambush and not _ended
+	return not is_ambush and not _ended and CurseRulesScript.retreat_blocker(party).is_empty()
 
 
 ## The acting hero calls the retreat. A failed try spends their turn. A good one ends the
@@ -502,7 +521,7 @@ func _process_turn() -> void:
 		if int(tk["damage"]) > 0 or int(tk["heal"]) > 0 or int(tk["stress"]) > 0:
 			var before: Array = _party_snapshot()
 			if int(tk["heal"]) > 0:
-				_heal(hero, int(tk["heal"]))
+				_heal(hero, CurseRulesScript.healed(hero, int(tk["heal"])))
 			if int(tk["damage"]) > 0:
 				_apply_damage_to_hero(hero, int(tk["damage"]), false, false)
 			if int(tk["stress"]) > 0 and not hero.get("dead", false):
@@ -616,7 +635,7 @@ func _resolve_support(hero: Dictionary, skill: Dictionary, ally: Dictionary) -> 
 	for t in targets:
 		_fx("support", [_unit_for_hero(t), skill])
 		if skill.has("heal_min"):
-			var amt: int = randi_range(int(skill["heal_min"]), int(skill.get("heal_max", skill["heal_min"])))
+			var amt: int = CurseRulesScript.healed(t, randi_range(int(skill["heal_min"]), int(skill.get("heal_max", skill["heal_min"]))))
 			if _heal(t, amt):
 				_log(tr("  %s +%d PV") % [t.get("name", "?"), amt], "88bb88")
 		for ap in _applies_list(skill.get("applies", null)):
@@ -643,7 +662,7 @@ func _resolve_support(hero: Dictionary, skill: Dictionary, ally: Dictionary) -> 
 			var gone: PackedStringArray = StatusEffectsScript.remove_all_negative(t)
 			if not gone.is_empty():
 				_log(tr("  %s queda limpio: %s") % [t.get("name", "?"), ", ".join(gone)], "88bb88")
-		if bool(skill.get("grant_guard", false)):
+		if bool(skill.get("grant_guard", false)) and CurseRulesScript.can_guard(t):
 			t["guarding"] = true
 			_log(tr("  %s queda en guardia") % t.get("name", "?"), "88aacc")
 		# P6-04: Pulido de Reliquia — a Chiva worth part of the target's accessory bonuses.
@@ -812,7 +831,7 @@ func _on_kill(hero: Dictionary, skill: Dictionary, was_marked: bool) -> void:
 	if hero.get("dead", false):
 		return
 	if ok.has("heal_min"):
-		var amt: int = randi_range(int(ok["heal_min"]), int(ok.get("heal_max", ok["heal_min"])))
+		var amt: int = CurseRulesScript.healed(hero, randi_range(int(ok["heal_min"]), int(ok.get("heal_max", ok["heal_min"]))))
 		if _heal(hero, amt):
 			_log(tr("  %s se repone: +%d PV") % [hero.get("name", "?"), amt], "88bb88")
 	var rel: int = int(ok.get("stress_relief", 0))

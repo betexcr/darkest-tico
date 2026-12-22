@@ -91,12 +91,15 @@
       "salamandra_del_arenal",
       "sacerdote_de_la_lava",
       "fuellero_del_herrero",
-      "penitente_del_irazu"
+      "penitente_del_irazu",
+      "fogon_endemoniado",
+      "bailarin_de_cascos"
     ],
     "elite_pool": [
       "toro_de_magma",
       "boticario_del_azufre",
-      "coloso_de_basalto"
+      "coloso_de_basalto",
+      "mico_malo"
     ],
     "boss_enemy_id": "herrero_del_crater",
     "roaming": {
@@ -215,6 +218,16 @@
       ],
       [
         "toro_de_magma",
+        "diablillo_del_crater"
+      ],
+      [
+        "fogon_endemoniado",
+        "bailarin_de_cascos",
+        "salamandra_del_arenal"
+      ],
+      [
+        "guardian_de_obsidiana",
+        "bailarin_de_cascos",
         "diablillo_del_crater"
       ]
     ],
