@@ -60,10 +60,11 @@ func _run() -> void:
 	DirAccess.make_dir_recursive_absolute(dir)
 	var path: String = dir.path_join("save.json")
 	var bak: String = svc.backup_path(path)
-	svc.save_path = path
+	svc.base_dir = dir
+	svc.active_slot = 1
 	svc.save_game()
-	_check(not FileAccess.file_exists(path), "save_game() writes nothing while disabled")
-	_check(not svc.load_game(), "load_game() reads nothing while disabled")
+	_check(DirAccess.get_files_at(dir).is_empty(), "save_game() writes nothing while disabled")
+	svc.active_slot = 0
 
 	# 2) Writes: temp file, then rename; the previous good save becomes .bak.
 	gs.reset_party_from_catalog()
@@ -92,12 +93,22 @@ func _run() -> void:
 	_check(not svc.load_from(path), "load fails when save and .bak are both unreadable")
 	_check(_broken_copies(dir) >= 1 and FileAccess.file_exists(bak), "both files are still on disk")
 
+	# 4b) A crash inside save_to, between moving the old save to .bak and the new one into place:
+	# the complete .tmp is the newest state, and it is what loads.
+	_write(path + ".tmp", JSON.stringify({"version": gs.SAVE_VERSION, "colones": 5555, "week": 9}))
+	DirAccess.remove_absolute(ProjectSettings.globalize_path(path))
+	_write(bak, JSON.stringify({"version": gs.SAVE_VERSION, "colones": 4444, "week": 8}))
+	_check(svc.load_from(path) and gs.colones == 5555, "a complete .tmp with no save beside it is the save (colones %d)" % gs.colones)
+	_check(_colones_in(path) == 5555 and _colones_in(bak) == 4444, "…and it is put in place, with the .bak untouched")
+	_write(path + ".tmp", "{\"colones\": 99")
+	_check(svc.load_from(path) and gs.colones == 5555, "half a .tmp is ignored")
+
 	# 5) A missing save is just a new game.
 	_clean(dir)
 	DirAccess.make_dir_recursive_absolute(dir)
 	_check(not svc.load_from(path), "no save file: new game")
 
 	_clean(dir)
-	svc.save_path = svc.SAVE_PATH
+	svc.base_dir = "user://"
 	print("%d failure(s)" % _fail)
 	quit(1 if _fail > 0 else 0)

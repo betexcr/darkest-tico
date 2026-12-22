@@ -82,6 +82,22 @@
       "see": ["estres", "quebranto"]
     },
     {
+      "id": "vinculos",
+      "category": "mente",
+      "title": "Compadres y pleitos",
+      "text": "Los héroes que pelean y acampan juntos a veces se hacen compadres, y a veces se agarran en un pleito, sobre todo si uno anda con un Quebranto o con {bonds.tense_stress} de estrés o más. Cada héroe tiene {bonds.max_per_hero} vínculos como máximo. Se ven en su ficha.",
+      "bullets": [
+        "Un vínculo cuenta en la pelea mientras los dos estén en pie. Tener dos compadres (o dos pleitos) no da el doble.",
+        "Compadres: más precisión y esquiva, menos estrés, y duermen mejor en la fogata.",
+        "Si un compadre muere, el otro gana {bonds.grief_stress} de estrés.",
+        "Pleito: menos precisión y más estrés, y duermen mal en la fogata.",
+        "Un pleito se acaba si los dos pasan la semana en la Iglesia o la Cantina; si va solo uno, a veces ({bonds.ease_one_chance%}).",
+        "Atender al otro en la fogata también puede arreglarlo ({bonds.care_ease_chance%}).",
+        "Dos héroes en la Cantina la misma semana pueden volver compadres ({bonds.cantina_chance%})."
+      ],
+      "see": ["estres", "fogata", "building_cantina", "building_iglesia"]
+    },
+    {
       "id": "colapso",
       "category": "mente",
       "title": "Colapso",

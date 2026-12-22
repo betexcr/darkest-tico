@@ -23,7 +23,8 @@
     "stress": "a hero gains stress in a fight",
     "al_borde": "a hero falls Al Borde (combat, or a trap / curio on the map)",
     "quebranto": "a hero's resolve test ends in a Quebranto",
-    "virtud": "a hero's resolve test ends in a Virtud"
+    "virtud": "a hero's resolve test ends in a Virtud",
+    "bond": "two heroes become compadres or start a pleito (won fight, quiet night)"
   },
   "hints": [
     {
@@ -172,6 +173,13 @@
       "title": "Casa Comunal de Oficios",
       "text": "Aquí los héroes suben de rango sus habilidades y aprenden las que les faltan. Cada héroe lleva cuatro a la expedición; aquí en el pueblo se cambian gratis, en el camino no.",
       "glossary": "rango"
+    },
+    {
+      "id": "vinculos",
+      "trigger": "bond",
+      "title": "Compadres y pleitos",
+      "text": "Dos héroes ya tienen un vínculo. Los compadres se ayudan en la pelea; los que andan en pleito se estorban. Está en la ficha de cada uno, y un pleito se arregla en la Iglesia o la Cantina.",
+      "glossary": "vinculos"
     },
     {
       "id": "taller",

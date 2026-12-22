@@ -44,12 +44,14 @@ const STAT_TIPS := {  # i18n
 const RegionProgressScript := preload("res://scripts/domain/region_progress.gd")
 const StoryScript := preload("res://scripts/domain/story.gd")
 const HeroCardScript := preload("res://scripts/ui/hero_card.gd")
+const BalanceScript := preload("res://scripts/domain/balance.gd")
 const CardButtonScript := preload("res://scripts/ui/card_button.gd")
 const VolumeButtonScript := preload("res://scripts/ui/volume_button.gd")
 const GlossaryButtonScript := preload("res://scripts/ui/glossary_button.gd")
 const HintCardScript := preload("res://scripts/ui/hint_card.gd")
 const SettingsCardScript := preload("res://scripts/ui/settings_card.gd")
 const TownBuildingScript := preload("res://scripts/hacienda/town_building.gd")
+const TownWeatherScript := preload("res://scripts/hacienda/town_weather.gd")
 const ItemHoverScript := preload("res://scripts/ui/item_hover.gd")
 const StatusEffectsScript := preload("res://scripts/domain/status_effects.gd")
 const CampingSystemScript := preload("res://scripts/domain/camping_system.gd")
@@ -158,6 +160,12 @@ func _ready() -> void:
 	_sync_region_option_from_state()
 	_try_load_hub_background()
 	_build_town()
+	# P9-72: rain in town while the Temporada de lluvias is on.
+	var weather := TownWeatherScript.new()
+	weather.name = "TownWeather"
+	add_child(weather)
+	move_child(weather, _town.get_index() + 1)
+	weather.show_season(GameState.active_modifier())
 	_build_shop_filters()
 	_build_shop()
 	for b in [_btn_sell, _btn_sell_taller, _btn_sell_feria]:
@@ -537,6 +545,11 @@ func _fill_relief(box: VBoxContainer, b: Dictionary) -> void:
 	var tm: float = GameState.tier_price_mult(h)
 	if tm > 1.0:
 		box.add_child(CardScript.label(tr("Precio para Resolución %d: ×%s (los héroes curtidos pagan más; las mejoras del edificio lo bajan).") % [int(h.get("resolve_level", 0)), str(snappedf(tm, 0.01))], 12, CardScript.MUTED, true, 0.0))
+	# P9-11c: a week here can end a pleito.
+	for bond in GameState.bonds_of(h):
+		if str(bond["kind"]) == "pleito":
+			box.add_child(CardScript.label("▼ " + tr("Pleito con %s: aquí se puede arreglar (%d%%; seguro si van los dos a la Iglesia o la Cantina).") % [
+				bond["hero"].get("name", "?"), roundi(BalanceScript.num("bonds.ease_one_chance") * 100.0)], 14, CardScript.HINT))
 	var closed: bool = TownEventsScript.is_closed(GameState.active_event(), bid)
 	if closed:
 		box.add_child(CardScript.label(tr("Cerrada esta semana: no recibe a nadie."), 14, CardScript.BAD, false))
@@ -1474,6 +1487,15 @@ func _show_hero_sheet(h: Dictionary) -> void:
 		qrow.add_child(chip)
 		qrow.add_child(CardScript.label("%s — %s" % [q.get("desc", ""), QuirksScript.mods_text(str(e["id"]))], 12, CardScript.TEXT, true, 400.0))
 		col.add_child(qrow)
+	# P9-11c: compadres and pleitos, with what each one does.
+	col.add_child(CardScript.rule())
+	col.add_child(CardScript.section(tr("Vínculos")))
+	var bonds: Array = GameState.bonds_of(h)
+	if bonds.is_empty():
+		col.add_child(CardScript.label(tr("Ninguno todavía: nacen peleando y acampando juntos."), 12, CardScript.MUTED, true, CW))
+	for b in bonds:
+		col.add_child(HeroCardScript.bond_chip(h, b, 11))
+		col.add_child(CardScript.label(HeroCardScript.bond_text(str(b["kind"])), 12, CardScript.TEXT, true, CW))
 	# Camp skills (fogata).
 	var camp: Array = CampingSystemScript.hero_skills(h)
 	if not camp.is_empty():

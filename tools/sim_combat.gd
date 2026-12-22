@@ -41,6 +41,8 @@ extends SceneTree
 ##   --no-retreat        the smart policy fights to the end (it retreats by default, P5-05)
 ##   --bring a,b,...     skill ids (P3-17): each hero learns and brings the listed skills of its
 ##                       own class, filling its loadout from the last slot (the basic stays)
+##   --bonds K           P9-11c: compadres | pleito between heroes 1-2 and 3-4 (default none);
+##                       with a 2 at the end (compadres2, pleito2) in a ring, two for each hero, the most
 ##
 ## Without --chain, every fight starts from the fresh starting party (full PV, 0 stress, no
 ## items used, no camp buffs), as at the first room of a new game. Squads are drawn the way
@@ -68,7 +70,7 @@ var _light0: int = 0
 var _rng := RandomNumberGenerator.new()
 var _opts := {"runs": 10000, "node": "all", "policy": "smart", "seed": 1, "chain": 0,
 	"region": "res://data/regions/sotanos.json", "difficulty": "aprendiz", "light": -1, "set": [], "log": false, "log-long": 0, "party": [],
-	"level": 0, "ranks": 1, "gear": false, "no-retreat": false, "reform": false, "bring": [], "act": 1, "wear": []}
+	"level": 0, "ranks": 1, "gear": false, "no-retreat": false, "reform": false, "bring": [], "act": 1, "wear": [], "bonds": ""}
 var _log_on: bool = false
 ## --log-long: the current fight's log, printed once if the fight runs long.
 var _buffer: PackedStringArray = PackedStringArray()
@@ -199,6 +201,12 @@ func _run() -> void:
 		quit(1)
 		return
 	_template = _gs.party.duplicate(true)
+	var kind: String = str(_opts["bonds"]).trim_suffix("2")
+	if kind != "":
+		var ring: Array = [[0, 1], [2, 3]] + ([[1, 2], [0, 3]] if str(_opts["bonds"]).ends_with("2") else [])
+		for pr in ring:
+			_gs.bonds["%d:%d" % [int(_template[pr[0]]["uid"]), int(_template[pr[1]]["uid"])]] = kind
+		print("Bonds: %s" % [_gs.bonds])
 	_light0 = int(_gs.mission_light) if int(_opts["light"]) < 0 else int(_opts["light"])
 	_cc = load(CONTROLLER_PATH).new()
 	_cc.instant = true
@@ -330,7 +338,7 @@ func _parse_args() -> void:
 			"--runs", "--seed", "--chain", "--light", "--log-long", "--level", "--ranks", "--act":
 				_opts[flag.trim_prefix("--")] = int(val)
 				k += 1
-			"--node", "--policy", "--region", "--difficulty":
+			"--node", "--policy", "--region", "--difficulty", "--bonds":
 				_opts[flag.trim_prefix("--")] = val
 				k += 1
 			"--set", "--wear":

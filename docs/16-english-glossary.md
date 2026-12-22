@@ -155,3 +155,52 @@ Upgrades named in UI text: Maestría de Oficio Trade Mastery · Forja de Machete
 - **Curio choices** are short imperatives ("Drink from it", "Leave it alone"); outcomes are past or present to match the Spanish.
 - **Real saints and prayers:** the usual English names (Saint Isidore, Our Father, rosary, novena).
 - **Money:** "250 ₡", number first, as in Spanish.
+
+## 10. Terms added while translating the data (P9-90b)
+
+| Spanish | English | Notes |
+|---|---|---|
+| mandador / capataz | overseer / foreman | Mandador en pena → Restless Overseer; El Capataz de Ceniza → The Ash Foreman. *Mandador* as an object is a whip |
+| peón, penado (enemy name) | peon, Condemned … | Peón penado → Condemned Peon; class names say Farmhand |
+| … del Portón (enemies) | Gate … | Gate Altar Boy, Gate Lookout, Gate Prayer Leader, Gate Brother, Gate Warden; but The Heart of the Gate |
+| Enemies named in the plural | a singular group | Granary Rat Pack, Cane Rat Pack, May Leafcutter Swarm, Belfry Bat Swarm, Crater Imp Gang, Ash Vulture Flock, so "%s uses %s." reads right |
+| los de adelante | the front row | |
+| queda chiva / sangrando / fichado… | leaves them fired up / bleeding / marked… | statuses are lower case inside sentences, except On the Brink |
+| … a fichados | … to marked enemies | |
+| Un compañero / Compañeros / Cuadrilla / Propio (camp skills) | One crewmate / Crewmates / Crew / Self | |
+| quita todo mal | removes every ailment | |
+| embargo, embargar | repossession, repossess | |
+| la romería | the pilgrimage | to the Basilica in Cartago |
+| ruda / sábila / guayabo / pejibaye | rue / aloe / guava wood / peach palm | |
+| boyero, chuzo | oxherd, goad | |
+| ánimas | souls | Procession of Souls, Brotherhood of Souls |
+| cupo (activities) | place | |
+| chances, pegar el chance | the numbers, hit the numbers | the illegal lottery |
+| cimarrona | brass band | |
+| danta / mono congo / zompopa | tapir / howler monkey / leafcutter ant | *tigrillo* stays |
+
+## 11. World and story terms (P9-90c)
+
+Curios, traps, town events, regions, story, hints and the Glossary.
+
+| Spanish | English | | Spanish | English |
+|---|---|---|---|---|
+| libreta del abuelo | Grandfather's notebook | | Página del contrato | Page of the Contract |
+| Badajo de la campana | Bell Clapper | | Llave sin dientes | Toothless Key |
+| Los Tres Notarios del Pacto | The Three Notaries of the Pact | | El Corazón del Portón | The Heart of the Gate |
+| patrón (said to Grandfather) | patrón | | candela, vela | candle |
+| el jefe errante | the roaming boss | | se crece (Virtue) | rises to it |
+| encargo (the pay) | the job (the pay for the job) | | amuleto maldito | cursed charm |
+| la Caja (health service) | Social Security | | ley seca | dry law |
+| limpia (con ruda) | cleansing (with rue) | | botija | jar of gold |
+| tapa de dulce | block of raw sugar | | libro de fiados | credit ledger |
+| promesa (to a saint) | vow | | peones (in prose) | farmhands, hands |
+| cabildo | town hall | | atrio | churchyard |
+| nicho / campanario | niche / belfry | | cañal, surco | cane field, furrow |
+| galera de peones | harvesters' bunkhouse | | bahareque | wattle and daub |
+| rebozo | shawl | | jicotes | wild bees |
+
+- **Sentence case** for rooms, traps, hazards, curios, town events and the titles of hints and Glossary entries ("Hidden snare", "Truckers' strike"). **Title Case** for story chapters, memories, mutations, endings, act names, and the named effects curios and traps leave on a hero ("Rue Cleansing", "Twisted Ankle").
+- **UI names quoted in a text** must be the button's own words in `en.po` ("Short run", "Explore everything", "Set out on an expedition", "Snuff the candle").
+- **Buildings in short form are lower case** mid-sentence: the church, the cantina, the terminal, the workshop, the pulpería. The Clinic and the Market keep their capital.
+- The crew in curio outcomes is "they"; the single unlucky hero is "someone".

@@ -31,8 +31,31 @@ Add your lines under `## [Sin publicar]` in the same commit as the change.
 - **Balance:** el *Derrape* del Pistero se usa solo desde la posición 2 y pega 4–8 (antes desde la 2 o la 3, 5–9), y su *Llave de Cruz* pega 4–7 (antes 4–8). El *Mazazo de Taller* del Artesano pega 4–7 y ataranta más seguido (25%), y su *Brochazo de Carreta* 2–4. La Médica Josefina cura más con *Triage Urbano* (10–14, y deja al aliado sobado: +2 PV por turno durante 3 turnos), *Desfibrilar* (5–8, y calma 12), *Antibiótico de Guardia* (3–5) y *Suero oral* (2–4, y calma 4).
 - Inglés: todos los menús, botones, avisos y mensajes de pelea ya están traducidos. Los nombres y las descripciones de artículos, habilidades y enemigos vienen después.
 - Los sucesos del pueblo dicen el nombre completo de la clase ("Campesino Machetero").
+- Inglés: objetos, habilidades, estados, enemigos, rasgos, mejoras, actividades del pueblo y temporadas ya están traducidos.
+- **Tres partidas:** la pantalla de título tiene tres espacios, cada uno con su semana, sus colones, las regiones limpiadas y la última vez que se jugó. La partida que ya existía pasa sola a la Partida 1.
+- *Continuar* abre la última partida jugada. *Nueva campaña* ya no borra nada: usa un espacio vacío. Para liberar uno está *Borrar*, que pregunta antes.
+- Una partida dañada o de una versión más nueva se muestra como tal y no afecta a las otras.
+- El reporte de problemas incluye las tres partidas.
+- Inglés: las curiosidades, trampas, eventos del pueblo, regiones, la historia del abuelo, los consejos y el Glosario ya están traducidos.
+- **Nuevo: efectos de combate.** Cada elemento (fuego, hielo, rayo, agua, tierra, viento, sagrado y oscuridad) y cada tipo de habilidad tiene su propio efecto; también los estados, los críticos, las curas y las muertes. Con *Reducir movimiento* queda solo un brillo quieto.
+- **Nuevo: cámara en los momentos fuertes.** La cámara se acerca y la pelea se detiene un instante con los golpes críticos, cuando un héroe cae Al Borde y cuando un jefe cambia de fase. Sigue la *velocidad de combate* y se apaga con *Reducir movimiento*.
+- **Nuevo: la candela alumbra de verdad.** La luz titila y se va cerrando sobre la cuadrilla conforme baja la Luz: cada nivel se ve distinto.
+- **Nuevo: clima en cada región.** Polvo en los Sótanos, neblina y garúa en el Bosque, ceniza en los Cañaverales, aguacero en el Pueblo Fantasma, chispas en las Ruinas y bruma roja en el Portón. En la *Temporada de lluvias* también llueve en el pueblo. *Reducir movimiento* lo deja todo quieto.
+- **Mejorado:** los nombres y los textos sobre el fondo de la expedición se leen bien aunque el dibujo sea claro.
+- Los héroes hablan: comentan los críticos, las muertes, el hambre, la fogata y sus propios Quebrantos en un globo sobre la cabeza y en el registro. Se apaga en Ajustes, *Frases de los héroes*.
+- Cada oficio habla a su manera: 15 frases propias para cada una de las 16 clases.
+- **Compadres y pleitos**: los héroes que pelean y acampan juntos pueden volverse compadres (se ayudan en la pelea y duermen mejor) o agarrarse en un pleito (se estorban). Si un compadre muere, el otro lo sufre. Los pleitos se arreglan en la Iglesia, en la Cantina o cuidándose en la fogata. Los vínculos se ven en la ficha de cada héroe.
 
 ### Dev notes
+- Written hero lines (P9-11a): `data/barks.json`, `scripts/domain/barks.gd`, `scripts/ui/bark_layer.gd`, setting `hero_barks`, validator `check_barks`.
+- 240 class lines in `data/barks.json` (P9-11b); the validator requires 12 per class and sex.
+- Bonds between heroes (P9-11c): `scripts/domain/bonds.gd`, `balance.json bonds.*`, `GameState.bonds` (saved in v24), `sim_combat.gd --bonds`.
+- P9-70: data-driven combat effects (`data/combat_fx.json`, `scripts/combat/combat_fx.gd`, code-painted textures in `scripts/ui/fx_textures.gd`), checked by `tools/validate_fx.py`.
+- P9-71: combat camera (`scripts/combat/combat_camera.gd`, numbers in `data/combat_fx.json` `camera`).
+- P9-72: candlelight and weather (`data/atmosphere.json`, `scripts/ui/atmosphere.gd`, `scripts/ui/weather_layer.gd`, `scripts/hacienda/town_weather.gd`), contrast over the scenery tested in `tests/test_atmosphere.gd`; `tools/screens.gd` runs with reduced motion.
+- P9-90c: English for curios, traps, town events, regions, story, hints and glossary (1,295 entries); world and story terms in doc 16 §11.
+- P9-80: three save slots (`save_1.json` to `save_3.json`), crash-safe move of `save.json`, `SafeFile`, `Records` autoload, `slot` in telemetry. Save version 24 (unchanged by this task).
+- P9-90b: English for nine data files (1,427 texts) and 18 more glossary rows in doc 16.
 - P9-90a: English glossary (doc 16), every UI string in `en.po`, `tools/check_translation.py` (progress, batch translation, placeholder and plural checks in the validator), `--lang` in `tools/ui_audit.gd`.
 - P9-02a: Save code out of `game_state.gd` into `scripts/state/campaign_save.gd`; doc 13 §1.1 and §2, doc 14 §1.
 - P9-02b: Expedition code out to `scripts/state/expedition_state.gd`; `smoke_check.gd` looks for `DEFAULT_REGION_PATH` there.

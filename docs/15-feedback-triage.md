@@ -17,11 +17,11 @@ How player reports reach the repo, how bad each one is, and how they become plan
 - **Other channels** the owner opens (a Discord, store reviews, email). The owner or an agent copies anything actionable into an issue, so there is one queue.
 
 The report zip (P8-02, `reporte-<date>.zip` in the game's `reports/` folder and on the desktop) holds:
-- `save.json`, `save.json.bak` and any broken or newer-version save copies;
+- the three save slots (`save_1.json` to `save_3.json`) with their `.bak`, any broken or newer-version copies, and `records.json`;
 - `telemetry.jsonl`;
 - the newest 2 Godot logs;
 - `settings.cfg`;
-- `info.txt`: the game and save version, the OS, locale and screen.
+- `info.txt`: the game and save version, a line per save slot, the OS, locale and screen.
 
 Nothing is sent automatically. The player attaches the zip to the issue. Full list: doc 14 §4 step 1.
 
@@ -31,7 +31,7 @@ Nothing is sent automatically. The player attaches the zip to the issue. Full li
 
 | Level | Meaning | Examples in this game | Response |
 |---|---|---|---|
-| **S1 — critical** | The player loses progress or can't play | The game crashes on start or on *Continuar*. `save.json` is lost or reset. A save won't load after an update. A migration drops the roster or the colones. The game crashes when a fight ends. A fight that can never end (no one can act or hit; the stall rules don't kick in). | **72 hours** to a published fix (doc 14 §4). First reply the same day. |
+| **S1 — critical** | The player loses progress or can't play | The game crashes on start or on *Continuar*. A save slot is lost or reset. A save won't load after an update. A migration drops the roster or the colones. The game crashes when a fight ends. A fight that can never end (no one can act or hit; the stall rules don't kick in). | **72 hours** to a published fix (doc 14 §4). First reply the same day. |
 | **S2 — major** | A main feature is broken, with a workaround | A fight softlock the player can escape by retreating or quitting to the title (S1 if it eats the save or the hero). A building page that won't open. Wrong rewards for a boss. A hero who can't be equipped. The ending screen doesn't show. A crash in one rare event. | Next planned patch, at most two weeks. Treat it like S1 if many players hit it. |
 | **S3 — minor** | Works, but wrong or unfair | Balance: a class far behind, a boss that wipes every party on Aprendiz, prices that bankrupt the hacienda. A tooltip with the wrong number. Sounds missing. A hint that fires twice. | Batched into a balance micro-patch or a later release. |
 | **S4 — cosmetic** | Doesn't change play | A typo or a mistranslated line. Text that overflows a card. A portrait that doesn't match a sprite. Ideas and wishes (they get `feedback`, not a severity). | Whenever it is cheap. Typos go in the next patch. |

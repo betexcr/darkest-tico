@@ -53,7 +53,7 @@ TR_CALLS = {"tr", "atr", "t", "tr_n", "tn", "tc"}  # `t`, `tn`, `tc` only as I18
 PLURAL_CALLS = {"tr_n", "tn"}
 CONTEXT_CALLS = {"tc"}
 ## Data files with no player text.
-DATA_SKIP = {"sfx.json", "perf_budget.json", "regions.json"}
+DATA_SKIP = {"sfx.json", "perf_budget.json", "regions.json", "combat_fx.json", "atmosphere.json"}
 ## The same lists as scripts/domain/i18n.gd (DATA_FIELDS, DATA_MAPS).
 DATA_FIELDS = ["name", "description", "desc", "text", "title", "label", "fail_text",
                "key_text", "missing_text", "boss_name", "boss_label", "intro", "after", "choice", "hint",

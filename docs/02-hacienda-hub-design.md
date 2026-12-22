@@ -220,6 +220,7 @@ Each branch has 3 activities with independent slots and upgrade levels.
 - Upgrades (P3-18, 2026-11-20): each building has three tracks that apply to all three of its activities (the per-activity tracks above would be 18 rows; one set per building keeps the page readable): more relief (+10 / +20 / +30%), cheaper (-10 / -20 / -30%), more slots (+1 / +2). Iglesia: *Bancas de Cedro*, *Cofradía de la Limosna*, *Capilla Lateral*; Cantina: *Marimba de Planta*, *Cuenta al Fiado*, *Corredor Techado*. Data in `data/upgrades.json`.
 - Prices by hero level (P3-14, 2026-11-20): activities cost ×1.0 / ×1.4 / ×1.8 for resolve 0–2 / 3–4 / 5–6 (doc 04 §3.2; `balance.json hub.tier_price_mult`), the EBAIS too. The upgrades above bring it back down.
 - Mood traits as lasting quirks wait for P3-06.
+- Bonds (P9-11c, doc 01 §3.5): a pleito ends when both heroes spend the same week at the Iglesia or the Cantina (each may be in a different one), 50% when only one goes. Two heroes at the Cantina the same week become compadres 25% of the time. The page says so when the chosen hero has a pleito, and the week report tells how it went.
 
 ## 8) Feria Nocturna (Trinkets)
 

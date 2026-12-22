@@ -97,6 +97,8 @@ func apply_save_data(data: Dictionary) -> void:
 					h["uid"] = _next_uid
 				_next_uid = maxi(_next_uid, int(h["uid"]) + 1)
 				roster.append(h)
+	# v24 (P9-11c): bonds, only between heroes still here (older saves: none).
+	bonds = BondsScript.clean(data.get("bonds", {}), roster)
 	# JSON numbers load as floats: compare uids as ints.
 	var raw_uids = data.get("party_uids", null)
 	var uids: Array = []
@@ -299,6 +301,7 @@ func to_save_dict() -> Dictionary:
 		"feria_stock": feria_stock.duplicate(),
 		"taller_stock": taller_stock.duplicate(),
 		"next_uid": _next_uid,
+		"bonds": BondsScript.clean(bonds, roster),
 		"selected_mission_region_path": selected_mission_region_path,
 		"regions_cleared": regions_cleared.duplicate(true),
 		"story_flags": story_flags.duplicate(),

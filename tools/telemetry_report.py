@@ -111,9 +111,20 @@ def start_colones() -> int:
 def split_campaigns(rows: list) -> list:
     """The log cut into campaigns, oldest first. A campaign starts at a campaign_start line and
     ends at a campaign_end line (bot); in older logs without them, the week going down starts a
-    new one. soak_session lines (written by the soak's parent process) belong to none."""
+    new one. soak_session lines (written by the soak's parent process) belong to none.
+    The game's lines carry the save slot they belong to (P9-80), so playing two campaigns in
+    turns doesn't mix them; lines without one (older builds, bots) go with slot 1, where the
+    old single save was moved."""
+    by_slot = defaultdict(list)
+    for i, r in enumerate(rows):
+        by_slot[int(r.get("slot", 1) or 1)].append((i, r))
+    found = [c for numbered in by_slot.values() for c in _split_slot(numbered)]
+    return [[r for _, r in c] for c in sorted(found, key=lambda c: c[0][0])]
+
+
+def _split_slot(numbered: list) -> list:
     out, cur, last_week = [], [], 0
-    for r in rows:
+    for i, r in numbered:
         kind = r.get("kind", "?")
         if kind in ("soak_session", "crash_detected"):
             continue
@@ -121,7 +132,7 @@ def split_campaigns(rows: list) -> list:
         if cur and (kind == "campaign_start" or week < last_week):
             out.append(cur)
             cur, last_week = [], 0
-        cur.append(r)
+        cur.append((i, r))
         last_week = max(last_week, week)
         if kind == "campaign_end":
             out.append(cur)

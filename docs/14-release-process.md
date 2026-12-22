@@ -19,7 +19,7 @@ There are two version numbers. They are independent.
 |---|---|---|
 | Where | `application/config/version` in `project.godot` | `const SAVE_VERSION` in `scripts/state/campaign_save.gd` |
 | Format | Semver `MAJOR.MINOR.PATCH[-pre]`, e.g. `0.7.0-beta`, `1.0.0-rc.1`, `1.0.0` | A plain integer, e.g. `22` |
-| Who sees it | Players: the title screen corner (P7-01), the changelog, the store page, bug reports | Nobody in the UI; it is written into `save.json` |
+| Who sees it | Players: the title screen corner (P7-01), the changelog, the store page, bug reports | Nobody in the UI; it is written into every save slot |
 | Changes when | A build is released | The save's shape changes |
 
 Rules:
@@ -55,7 +55,7 @@ An agent prepares the candidate; the owner tests and publishes it (§8). Do the 
 5. **Save fixtures.** If `SAVE_VERSION` changed since the last release, the outgoing version's fixture is in `tests/fixtures/` (§5). Also load one real save from the last public build (the owner keeps one per release).
 6. **Soak.** Run the bot campaign soak runner (P6-53) over every region and difficulty. Target: crash-free ≥ 98% (doc 12, P6-53), no `SCRIPT ERROR`. Summarise with `python3 tools/telemetry_report.py <log>`. A balance release also runs `tools/sim_combat.gd` and `tools/playtest_campaign.gd` and compares with the newest baseline in `docs/playtests/`.
 7. **Builds.** `tools/build.sh` (P8-01; how it works, the filters and the sizes are in [doc 10 "Builds"](10-implementation-notes.md#builds-p8-01-2026-12-19)) exports Windows and Linux into `build/` and runs the Linux build headless with `-- --smoke`, which must end in `SMOKE PASS`. macOS is left out for now (doc 10 says why). Note the build sizes in the dev notes.
-8. **Owner smoke.** The owner opens the Windows build: the title shows the new version; *Continuar* loads their save; one expedition and one week change work.
+8. **Owner smoke.** The owner opens the Windows build: the title shows the new version and their campaigns in the three slots; *Continuar* loads the last one; one expedition and one week change work.
 9. **Tag and publish.** The owner tags the commit `vX.Y.Z` (`git tag vX.Y.Z && git push origin vX.Y.Z`), uploads the builds and posts the Spanish notes.
 
 A candidate that fails a step is fixed and the steps run again from step 3. The version number does not change until something is published.
@@ -103,18 +103,18 @@ For S1 issues (doc 15 §1: save loss, crash, a fight that can't end). The clock 
 
 **1. Triage.**
 - Read the issue and download the report zip (P8-02, *Reportar problema* in Ajustes, or the title screen's card after a crash). `reporte-<date>.zip` holds:
-  - `save.json`, `save.json.bak`, any `save.broken-*.json` and `save.newer-v*.json`;
+  - every save slot (P9-80): `save_1.json` to `save_3.json`, their `.bak` (and a `.tmp` left by a crash), any `save_<n>.broken-*.json` and `save_<n>.newer-v*.json`; `save.json` and its copies from builds before the slots; `records.json`;
   - `telemetry.jsonl` (and `telemetry.jsonl.1` when it rotated), with a `crash_detected` line after every unclean exit;
   - `logs/`: the newest 2 Godot logs (`user://logs/`; the current session's `godot.log` and the one before, which is the crashed session when the report came from the crash card);
   - `settings.cfg`;
-  - `info.txt`: game version, `SAVE_VERSION`, OS name and version, locale, screen and window size, video adapter, campaign week, the date, and the crashed session's version and start time when there was one.
+  - `info.txt`: game version, `SAVE_VERSION`, OS name and version, locale, screen and window size, video adapter, campaign week, the open slot and a line per slot, the date, and the crashed session's version and start time when there was one.
 - Confirm severity with doc 15 §1. Label it `S1` and `confirmed` or `needs-repro`.
 - Reply to the player the same day, in Spanish: "Lo estamos revisando".
 - Add a plan task: the next free ID in the current phase (or `P8-H<n>` after launch), `Spec:` the issue link, status `in-progress`.
 
 **2. Reproduce with the player's save.**
 - Use a build of the **same game version** as the report (check out the tag `vX.Y.Z`).
-- Never overwrite your own save. Copy the player's `save.json` (and `.bak`) into the dev user folder of a scratch profile:
+- Never overwrite your own saves. Copy the player's `save_<n>.json` files (and `.bak`) into the dev user folder of a scratch profile; `info.txt` says which slot was open:
   - Windows `%APPDATA%\Godot\app_userdata\Darkest Tico\`
   - Linux `~/.local/share/godot/app_userdata/Darkest Tico/`
   - macOS `~/Library/Application Support/Godot/app_userdata/Darkest Tico/`
@@ -153,19 +153,21 @@ Saves are a campaign of many hours (doc 06 risk register: "Save corruption in lo
    2. Bump `SAVE_VERSION` by one.
    3. In `apply_save_data`, read the new keys with a safe default for older saves, with a `# v<N+1>` comment that says what older saves get.
 3. **Add, don't rename.** Never rename or remove a save key or a content id (item, skill, class, enemy, region) without a migration that maps old to new. A removed item in an old save must turn into something harmless, never a crash.
-4. **The save is written safely.** `SaveService` writes a temp file, keeps the previous good save as `save.json.bak` and copies an unreadable save aside (`save.broken-<time>.json`) before falling back to the `.bak`. Don't bypass it.
+4. **The save is written safely.** `SaveService` (through `scripts/data/safe_file.gd`) writes a temp file, keeps the previous good save of each slot as `save_<n>.json.bak` and copies an unreadable save aside (`save_<n>.broken-<time>.json`) before falling back to the `.bak`. Don't bypass it.
+   - **A file is never overwritten or dropped by a move.** Renaming or relocating saves goes through `SafeFile.move_set`, and `tests/test_save_slots.gd` must cut it off after every step (P9-80 moved the single `save.json` to slot 1 this way; doc 13 §2).
 5. **Write the save version in the changelog's dev notes** on every release, even when it is unchanged.
 
 ### 5.1 Rolling back a bad release
 
 - **Preferred: fix forward.** Ship a new PATCH version that reverts or fixes the bad change (`git revert`, never a force-push or a moved tag).
-- **Re-publishing an older build** is safe only if the bad release did **not** bump `SAVE_VERSION`. A build from the first release after 0.7.0-beta on (P8-02) refuses a newer save instead of loading it: `SaveService` leaves it alone (never loads or overwrites it, `newer_save_version`) and the title screen shows *"Esta partida es de una versión más nueva del juego…"* with **Salir** or **Empezar otra campaña**, which first moves it aside as `save.newer-v<N>.json` (and `.bak`). Builds older than that guard silently drop the keys they don't know. So if the bad release bumped the save version:
+- **Re-publishing an older build** is safe only if the bad release did **not** bump `SAVE_VERSION`. A build from the first release after 0.7.0-beta on (P8-02) refuses a newer save instead of loading it: `SaveService` never loads or overwrites it, and its slot on the title screen says *"Está a salvo, pero esta versión del juego no la puede abrir"*, with a card that explains what to do (it shows by itself when it is the campaign played last). The player can wait for the fix or play in another slot. *Borrar* on that slot moves the save aside as `save_<n>.newer-v<N>.json` (and `.bak`). Builds older than that guard silently drop the keys they don't know. So if the bad release bumped the save version:
   - don't roll back the build;
   - fix forward;
-  - if a rollback is unavoidable, the announcement tells players that the older build will ask about their save, and to choose **Salir** and wait for the fix (or copy `save.json` somewhere safe first). When the fixed version is out, *Continuar* works again; a player who started another campaign renames `save.newer-v<N>.json` back to `save.json`.
+  - if a rollback is unavoidable, the announcement tells players that the older build won't open those campaigns, and to leave them in their slots until the fix is out. When the fixed version is out, *Continuar* works again. A save that was moved aside comes back by renaming `save_<n>.newer-v<N>.json` to `save.json`: the next start puts it in the first free slot.
+- **Rolling back to a build from before the slots** (0.7.0-beta or older) hides every campaign: those builds only look at `save.json`, find none and start a new one. The saves stay on the disk. Going forward again shows them all, and the campaign the old build made goes to the next free slot (or waits if there is none).
 - A release tag stays where it is. The rolled-back version gets a changelog line: "Retirada: usá la X.Y.Z".
 
-Resolved (P8-02, 2026-12-19): the newer-save guard above, tested in `tests/test_reports.gd` with a fake v999 save.
+Resolved (P8-02, 2026-12-19; per slot since P9-80): the newer-save guard above, tested in `tests/test_reports.gd` and `tests/test_save_slots.gd` with a fake v999 save.
 
 ---
 
