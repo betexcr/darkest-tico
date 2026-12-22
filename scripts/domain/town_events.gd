@@ -5,10 +5,12 @@ extends RefCounted
 ## modifiers. GameState owns the state (active event, deck, graveyard…) and applies effects.
 
 const DATA_PATH := "res://data/town_events.json"
+const HEROES_PATH := "res://data/heroes.json"
 const BalanceScript := preload("res://scripts/domain/balance.gd")
 
 static var _data: Dictionary = {}
 static var _by_id: Dictionary = {}
+static var _classes: Dictionary = {}  # class_id -> its heroes.json row (for the shown name)
 
 
 static func data() -> Dictionary:
@@ -178,6 +180,16 @@ const SHOP_ARTICLE := {  # i18n
 	"Pulpería": "La pulpería", "Taller": "El taller", "Feria Nocturna": "La Feria Nocturna"}
 
 
+## A class's name in the shown language ("Campesino Machetero"); the id if there is none.
+static func _class_label(class_id: String) -> String:
+	if _classes.is_empty():
+		var f := FileAccess.open(HEROES_PATH, FileAccess.READ)
+		var d = I18n.keep(JSON.parse_string(f.get_as_text()) if f != null else null, HEROES_PATH, "town_events")
+		for h in (d.get("heroes", []) if d is Dictionary else []):
+			_classes[str(h.get("class_id", ""))] = h
+	return str(_classes[class_id].get("name", class_id)) if _classes.has(class_id) else class_id.replace("_", " ")
+
+
 static func _pct_text(pct: int) -> String:
 	if pct <= -100:
 		return I18n.t("gratis")
@@ -201,9 +213,9 @@ static func effect_lines(ev: Dictionary, immediate: bool = true) -> PackedString
 		if bool(fx.get("all_cure_quebranto", false)):
 			out.append(I18n.t("Todos los héroes salen del quebranto"))
 		if fx.has("idle_class_level"):
-			out.append(I18n.t("Héroes que se quedaron, clase %s: +1 de resolución") % str(fx["idle_class_level"]).replace("_", " "))
+			out.append(I18n.t("Héroes que se quedaron, clase %s: +1 de resolución") % _class_label(str(fx["idle_class_level"])))
 		if fx.get("add_recruits", null) is Dictionary:
-			out.append(I18n.t("+%d candidatos de clase %s en la terminal") % [int(fx["add_recruits"].get("count", 1)), str(fx["add_recruits"].get("class", "")).replace("_", " ")])
+			out.append(I18n.t("+%d candidatos de clase %s en la terminal") % [int(fx["add_recruits"].get("count", 1)), _class_label(str(fx["add_recruits"].get("class", "")))])
 		if fx.has("extra_recruits"):
 			out.append(I18n.t("+%d candidatos en la terminal") % int(fx["extra_recruits"]))
 		if fx.has("add_roster_free"):

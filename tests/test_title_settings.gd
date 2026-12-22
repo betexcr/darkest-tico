@@ -99,9 +99,9 @@ func _run() -> void:
 	_check(title.button("continue") == null and title.button("new") != null, "no save: no Continuar button")
 	_check(str(title.get_node("Version").text) == "v0.7.0-beta", "the version shows in a corner")
 	var got: Array = []
-	title.new_campaign_requested.connect(func(w): got.append(w))
+	title.new_campaign_requested.connect(func(n): got.append(n))
 	title.button("new").pressed.emit()
-	_check(got == [false], "Nueva campaña without a save starts right away (nothing to wipe)")
+	_check(got == [1], "Nueva campaña without a save starts right away, in slot 1")
 	title.queue_free()
 	await _frames()
 
@@ -111,19 +111,14 @@ func _run() -> void:
 	await _frames()
 	_check(title.button("continue") != null, "with a save: Continuar")
 	var cont: Array = []
-	title.continue_requested.connect(func(): cont.append(1))
+	title.continue_requested.connect(func(n): cont.append(n))
 	title.button("continue").pressed.emit()
-	_check(cont.size() == 1, "Continuar asks main for the town")
+	_check(cont == [1], "Continuar asks main for the town of slot 1")
 	got.clear()
-	title.new_campaign_requested.connect(func(w): got.append(w))
+	title.new_campaign_requested.connect(func(n): got.append(n))
 	title.button("new").pressed.emit()
 	await _frames()
-	var confirm = title.get_node_or_null("ConfirmNew")
-	_check(confirm is ConfirmationDialog and confirm.visible and got.is_empty(), "with a save, Nueva campaña asks first")
-	if confirm != null:
-		confirm.confirmed.emit()
-		confirm.hide()
-	_check(got == [true], "…and confirming asks for a wiped campaign")
+	_check(got == [2], "with a save, Nueva campaña takes the next empty slot and overwrites nothing")
 
 	print("Ajustes card")
 	var sdlg: AcceptDialog = title.show_settings()

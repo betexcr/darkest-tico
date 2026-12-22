@@ -210,4 +210,4 @@ static func mods_text(id: String) -> String:
 		parts.append("%+d %s" % [int(m[k]), labels.get(str(k), str(k))])
 	for b in get_quirk(id).get("refuses", []):
 		parts.append(I18n.t("no va a la %s") % (I18n.t("Iglesia Vieja") if str(b) == "iglesia" else I18n.t("Cantina")))
-	return ", ".join(parts)
+	return I18n.percents(", ".join(parts))
