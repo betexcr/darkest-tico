@@ -74,10 +74,17 @@ static func build_settings(col: VBoxContainer) -> void:
 	var shake: CheckBox = col.get_node("ScreenShake")
 	shake.disabled = reduced.button_pressed
 	reduced.toggled.connect(func(on: bool): shake.disabled = on)
+	# P9-11: the speech bubbles over the heroes (text only).
+	col.add_child(_check("HeroBarks", I18n.t("Frases de los héroes"), "hero_barks",
+		I18n.t("Frases de los héroes\nLo que dicen en la expedición, en globos sobre su cabeza y en el registro. Nunca detienen la pelea.")))
 	col.add_child(CardScript.rule())
 
 	col.add_child(CardScript.section(I18n.t("Ayuda")))
-	col.add_child(_check("ShowHints", I18n.t("Mostrar consejos"), "show_hints",
+	# P9-11: "Reiniciar consejos" shares the row, so the card still fits at the largest text.
+	var hints := HBoxContainer.new()
+	hints.add_theme_constant_override("separation", 10)
+	col.add_child(hints)
+	hints.add_child(_check("ShowHints", I18n.t("Mostrar consejos"), "show_hints",
 		I18n.t("Consejos\nTarjetas de ayuda la primera vez que aparece algo nuevo (el pueblo, el mapa, la primera pelea…).")))
 	# P7-02: every hint shows again (the seen list is in the campaign save).
 	var reset := Button.new()
@@ -85,13 +92,14 @@ static func build_settings(col: VBoxContainer) -> void:
 	reset.text = I18n.t("Reiniciar consejos")
 	reset.tooltip_text = I18n.t("Reiniciar consejos\nLas tarjetas de ayuda vuelven a salir, una vez cada una, como en la primera semana.")
 	reset.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+	reset.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	reset.disabled = GameState.hints_seen.is_empty()
 	reset.pressed.connect(func():
 		GameState.reset_hints()
 		SaveService.save_game()
 		reset.text = I18n.t("Consejos reiniciados")
 		reset.disabled = true)
-	col.add_child(reset)
+	hints.add_child(reset)
 
 	# P8-02: the report zip (save, logs, telemetry, version); nothing is sent by itself.
 	col.add_child(CardScript.rule())

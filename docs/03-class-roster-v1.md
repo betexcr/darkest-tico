@@ -270,6 +270,29 @@ Skill keys in `data/skills.json` (rules in `scripts/combat/combat_controller.gd`
   - `loot_pct` (Negocio Redondo, enemy drop odds);
   - `scout_pct` (Vista de Águila: the chance, on entering a new room, to reveal the rooms beyond it; capped by `balance.json` `scouting.max_pct`).
 
+## Voices (P9-11b)
+
+How each class talks in `data/barks.json` (15 lines each, on top of the shared ones). Rules for the lines: doc 08 §2.1. Usted unless noted.
+
+| Class | Voice | Talks about |
+|---|---|---|
+| Campesino | Dry, slow, counts everything in day wages | Milpa, weeds, tamales, bad bosses |
+| Abuela | Tender and scolding in the same breath | Soup, manners, sweaters, the chancleta |
+| Tecnólogo | Vos and "mae"; light office English | Bugs, batteries, signal |
+| Montador | Loud, plays to the stands, laughs at his own falls | Zapote, the ring, eight seconds |
+| Guachimán | Formal, night-shift bureaucracy, "jefe" | Logbook, flashlight, parked cars |
+| Médica | Dry clinical notes on her own disaster | EBAIS, prognosis, her handwriting |
+| Curandero | Sly, half salesman | Guaro, ruda, cleansings and their price |
+| Exorcista | Solemn, then practical | Chalk, tap holy water, doors |
+| Chamán Bribri | Calm and brief; never the butt of the joke | The forest, cacao shared, what heals. No invented rituals; flag new lines for cultural review (doc 08 §6) |
+| Maestra | Talks to everyone, monsters too, as to a class | Roll call, snack time, lining up |
+| Pistero | Vos and "mae", in a hurry | Gas, curves, potholes |
+| Cazadora | Three words where others use ten | Tracks, wind, silence |
+| Artesano | Proud of the work, haggles | Cedar, the grain, wheels |
+| Cafetalera | Tired, warm, always has coffee | Cajuela, dawn, bosses |
+| Pescador | Easygoing, "primo" | Tides, the panga, churchill |
+| Sabanero | Shouts to the plain, sayings of the bajura | Cattle, the lasso, marimba |
+
 ## Team Composition Guidelines
 
 - Stable beginner teams:

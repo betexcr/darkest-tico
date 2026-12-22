@@ -35,6 +35,9 @@ const ContrastScript := preload("res://scripts/ui/contrast.gd")
 const CombatFxScript := preload("res://scripts/combat/combat_fx.gd")
 const AtmosphereScript := preload("res://scripts/ui/atmosphere.gd")
 const CombatCameraScript := preload("res://scripts/combat/combat_camera.gd")
+const BarkLayerScript := preload("res://scripts/ui/bark_layer.gd")
+const BondsScript := preload("res://scripts/domain/bonds.gd")
+const HeroCardScript := preload("res://scripts/ui/hero_card.gd")
 
 const BG_EXPLORE := "res://assets/ui_bg/expedition_bg.png"
 const BG_COMBAT := "res://assets/ui_bg/combat_bg.png"
@@ -83,6 +86,8 @@ var _battle_start: Dictionary = {}
 var _mode: int = Mode.EXPLORE
 ## P9-72: the light and the weather over the backdrop (scripts/ui/atmosphere.gd).
 var _atmosphere
+## P9-11: what the heroes say, in bubbles over them.
+var _barks
 var _hero_units: Array = []
 var _enemy_units: Array = []
 var _viewed_hero: Dictionary = {}
@@ -147,6 +152,8 @@ func _ready() -> void:
 	_combat.combat_over.connect(_on_combat_over)
 	_combat.combat_fled.connect(_on_combat_fled)
 	_build_effects()
+	_barks = BarkLayerScript.attach($Stage, func(): return _hero_units, _combat, _log, [_event_panel, _enemy_info])
+	_combat.barked.connect(_barks.say)
 	_build_equip_row()
 	_build_formation_row()
 	$Stage/EnemyInfo/VBox/Head/Close.pressed.connect(_hide_enemy_info)
@@ -473,6 +480,7 @@ func _refresh_all() -> void:
 	_light_label.mouse_filter = Control.MOUSE_FILTER_PASS
 	_light_bar.tooltip_text = light_tip
 	_state_hints()
+	_barks.watch(_mode == Mode.COMBAT)
 	_view_hero(_viewed_hero)
 	_refresh_inventory()
 	_map_view.refresh()
@@ -597,6 +605,11 @@ func _show_hero_info(h: Dictionary) -> void:
 			# Doc 01 §2.4: the odds of surviving the next hit (drop with each roll and high stress).
 			lines.append(tr("[color=#dd8844]Al Borde: sobrevive al próximo golpe con [b]%d%%[/b].[/color]") % int(round(CombatResolver.death_save_chance(h) * 100)))
 		lines.append(_effects_bbcode(h))
+		# P9-11c: bonds with the others of this party.
+		for b in BondsScript.of(GameState.bonds, h, GameState.party):
+			var good: bool = str(b["kind"]) == BondsScript.COMPADRES
+			lines.append("[color=#%s]%s %s[/color] (%s)" % ["88bb88" if good else "dd8844", CardScript.tone_mark(good),
+				BondsScript.title(str(b["kind"]), h, b["hero"]), BondsScript.effect_text(str(b["kind"]))])
 		lines.append(_resist_bbcode(h, true))
 	_enemy_info_body.text = "\n".join(lines)
 
@@ -1133,6 +1146,7 @@ func _on_flee_pressed() -> void:
 ## DD hunger check: time to eat, one gallo pinto per living hero; then the room resolves.
 func _open_hunger() -> void:
 	HintCardScript.fire(self, "hunger")  # P7-02
+	_barks.say("hunger")
 	var need: int = CampingSystemScript.travel_meal_cost(GameState.party)
 	var food: int = GameState.item_count("gallo_pinto")
 	_open_event(tr("Hambre"), tr("La cuadrilla tiene hambre. Comer cuesta %d gallo pinto (uno por héroe); llevan %d. Quien no come lo va a sentir.") % [need, food])
@@ -1336,6 +1350,8 @@ func _show_battle_result(title: String, pay: int, drops: Dictionary, then: Calla
 			var vir: String = str(h.get("virtud_id", ""))
 			if vir != "" and vir != str(b["vir"]):
 				col.add_child(_tone_label(tr("%s: +Virtud — %s") % [who, StressSystemScript.virtud_name(vir)]))
+		if str(drops.get("bond", "")) != "":
+			col.add_child(_tone_label(str(drops["bond"])))
 	, then)
 
 
@@ -1424,6 +1440,7 @@ func _curio_result(text: String, outcome: Dictionary) -> void:
 ## An event outcome (curio or trap): effects, then either an ambush fight or the room clears.
 func _apply_outcome(text: String, outcome: Dictionary) -> void:
 	var lines: PackedStringArray = GameState.apply_event_outcome(outcome)
+	lines.append_array(BondsScript.mourn(GameState.bonds, GameState.party))  # P9-11c
 	for l in lines:
 		_log_line(l, "cc9944")
 	if _check_wipe():
@@ -1476,6 +1493,7 @@ func _camp_begin() -> void:
 	for h in CampingSystemScript.living(GameState.party):
 		_camp_hands[int(h.get("uid", 0))] = CampingSystemScript.deal_hand(h, GameState.camp_extra_class_skills())
 	_log_line(tr("Encienden la fogata (-1 leña)."), "ffd27a")
+	_barks.say("camp")
 	_camp_meal()
 
 
@@ -1565,6 +1583,9 @@ func _camp_use(user: Dictionary, sk: Dictionary, ally: Dictionary) -> void:
 	for l in res["logs"]:
 		_log_line(l, "ffd27a")
 	_camp_watch = _camp_watch or bool(res["prevent_ambush"])
+	var peace: String = BondsScript.care(GameState.bonds, user, ally)  # P9-11c
+	if peace != "":
+		_log_line(peace, "66aa66")
 	_refresh_all()
 	_camp_respite_menu()
 
@@ -1580,7 +1601,30 @@ func _camp_sleep() -> void:
 		GameState.build_ambush_context(GameState.current_node_id)
 		_start_combat_from_context(GameState.current_node_id)
 		return
-	_resolve_event(tr("La noche pasa tranquila. Amanece y la Luz vuelve a %d.") % GameState.light_max())
+	# P9-11c: how compadres and rivals slept, and maybe a new bond.
+	var lines: PackedStringArray = BondsScript.night(GameState.bonds, GameState.party)
+	for l in lines:
+		_log_line(l, "ffd27a")
+	var bond_line: String = _maybe_bond("camp")
+	if bond_line != "":
+		lines.append(bond_line)
+	_resolve_event(tr("La noche pasa tranquila. Amanece y la Luz vuelve a %d.") % GameState.light_max(), lines)
+
+
+## P9-11c: after a won fight ("fight") or a quiet night ("camp") two heroes may become
+## compadres or start a pleito. The line for the result card, or "".
+func _maybe_bond(where: String) -> String:
+	var made: Dictionary = BondsScript.form(GameState.bonds, GameState.party, where)
+	if made.is_empty():
+		return ""
+	var good: bool = str(made["kind"]) == BondsScript.COMPADRES
+	_log_line(str(made["line"]), "66aa66" if good else "cc7744")
+	if good:
+		_barks.say("bond_compadres", made["a"], made["b"])
+	else:
+		_barks.say("bond_pleito", made["a"], made["b"])
+	HintCardScript.fire(self, "bond")
+	return str(made["line"])
 
 
 func _party_stress(delta: int) -> void:
@@ -1959,6 +2003,7 @@ func _on_combat_over(victory: bool) -> void:
 		GameState.mark_node_cleared(_combat_node_id)
 	GameState.ledger_add("fights")
 	GameState.note_fight_won()
+	var bond_line: String = _maybe_bond("fight")
 	var won_pay: int = 0
 	var won_rel: int = 0
 	if roaming:
@@ -1987,6 +2032,7 @@ func _on_combat_over(victory: bool) -> void:
 	# Enemy drops (P5-10): logged; the boss's go to the expedition's victory screen.
 	var drops: Dictionary = GameState.roll_drops(_combat.enemies)
 	drops["reliquias"] = won_rel
+	drops["bond"] = bond_line
 	for id in drops["got"]:
 		_log_line(tr("Botín: %s.") % GameState.get_item(str(id)).get("name", id), "66aa66")
 	for id in drops["lost"]:

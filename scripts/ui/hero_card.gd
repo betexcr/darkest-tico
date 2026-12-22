@@ -10,6 +10,7 @@ const StressSystemScript := preload("res://scripts/domain/stress_system.gd")
 const ResolveSystemScript := preload("res://scripts/domain/resolve_system.gd")
 const SkillRanksScript := preload("res://scripts/domain/skill_ranks.gd")
 const ItemSetsScript := preload("res://scripts/domain/item_sets.gd")
+const BondsScript := preload("res://scripts/domain/bonds.gd")
 
 const QUIRK_COLORS := {
 	"positive": Color(0.45, 0.72, 0.4),
@@ -91,6 +92,36 @@ static func quirk_tooltip(id: String, locked: bool = false) -> String:
 	return "\n".join(lines)
 
 
+## One bond (P9-11c): "▲ Compadres con Lalo" / "▼ Pleito con Lalo", what it does on hover.
+static func bond_chip(h: Dictionary, bond: Dictionary, size: int = 10) -> Control:
+	var kind: String = str(bond["kind"])
+	var good: bool = kind == BondsScript.COMPADRES
+	var t: String = BondsScript.title(kind, h, bond["hero"])
+	var chip: Control = C.chip(t, QUIRK_COLORS["positive" if good else "negative"], size, C.tone_mark(good))
+	chip.tooltip_text = "%s\n%s" % [t, bond_text(kind)]
+	chip.mouse_filter = Control.MOUSE_FILTER_STOP
+	return chip
+
+
+## What a bond does and how it ends.
+static func bond_text(kind: String) -> String:
+	var bal := BondsScript.BalanceScript
+	if kind == BondsScript.COMPADRES:
+		return I18n.t("Peleando juntos: %s. Descansan mejor en la fogata. Si uno muere, el otro gana %d de estrés.") % [
+			BondsScript.effect_text(kind), bal.int_of("bonds.grief_stress")]
+	return I18n.t("Peleando juntos: %s. Duermen mal en la fogata. Se arregla en la Iglesia o la Cantina: seguro si van los dos, a veces si va uno.") % [
+		BondsScript.effect_text(kind)]
+
+
+static func bond_chips(h: Dictionary) -> Control:
+	var flow := HFlowContainer.new()
+	flow.add_theme_constant_override("h_separation", 4)
+	flow.add_theme_constant_override("v_separation", 3)
+	for b in GameState.bonds_of(h):
+		flow.add_child(bond_chip(h, b))
+	return flow
+
+
 static func build(h: Dictionary, note: String = "", warning: String = "", extra_lines: Array = []) -> Control:
 	var made: Array = C.new_card()
 	var col: VBoxContainer = made[1]
@@ -114,6 +145,9 @@ static func build(h: Dictionary, note: String = "", warning: String = "", extra_
 	if not QuirksScript.of(h).is_empty():
 		col.add_child(C.section(I18n.t("Rasgos")))
 		col.add_child(quirk_chips(h))
+	if not GameState.bonds_of(h).is_empty():
+		col.add_child(C.section(I18n.t("Vínculos")))
+		col.add_child(bond_chips(h))
 	if warning != "":
 		col.add_child(C.label(warning, 12, C.BAD, true))
 	if note != "":

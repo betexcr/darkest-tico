@@ -152,6 +152,20 @@ With hero accuracy in the dark (owner 2026-11-12: Penumbra −3, Oscuro −6, Ne
 - **Why fights stalled.** The log of a 41-round boss fight showed the same loop every round: a hero collapses at 200 stress and drops to Al Borde, a companion heals them back up, and the next stress collapses them again. Nobody died and nobody attacked. A second Colapso in the same fight is now a death roll (doc 01 §3.4).
 - **The smart policy changed too.** Once a fight is about to drag it stops calming, heals only a hero Al Borde or under 25% PV, and attacks. Before that it spent every turn healing and calming while one self-healing enemy was left, which is what a player would not do. With the rule off the policy plays as before.
 
+### Bonds between heroes (2026-12-22, P9-11c)
+
+`--bonds compadres|pleito` bonds positions 1–2 and 3–4; `compadres2|pleito2` is the extreme, a ring where every hero has two. Smart policy, chains of 3 fights + elite + boss. Campeón (level 4, rank 4, gear) is 900 chains per cell, 300 on each of seeds 5, 6 and 7:
+
+| Bond effect | No bonds | Compadres | Pleitos | Ring of compadres | Ring of pleitos |
+|---|---:|---:|---:|---:|---:|
+| ±2 accuracy (and dodge), ±5% stress, stacking | 64.9% | 70.6% | 60.4% | 76.7% (300) | 47.7% (300) |
+| ±1, ±5%, stacking | | 68.3% | 61.0% | 73.9% | 51.9% |
+| **±1, ±5%, each kind once (shipped)** | | same rule as above | same | **66.8%** | **61.2%** |
+
+- The first try (±2, ±10% stress) gave 76.3% / 54.3% for pairs on one seed, outside the 55–70% Campeón band, so the numbers came down and bonds of one kind stopped stacking.
+- 300 chains are noisy: the no-bond party alone cleared 66.7%, 68.0% and 60.0% on the three seeds.
+- Aprendiz and Veterano (300 chains, seed 7, shipped numbers): 96.0% / 91.3% without bonds, 96.0% / 96.3% with compadres, 96.7% / 91.7% with pleitos. The sim sits above those two bands with or without bonds, so there it only shows the difference.
+
 ### Rerun on the P5-02c/f numbers (2026-11-15)
 
 `--level N --ranks R --gear` plays a seasoned party: every hero at that resolve level, every skill at that rank, the dearest weapon and armor. Chains of 3 fights + elite + boss, 10,000 per row, smart policy:
@@ -218,6 +232,18 @@ python3 tools/telemetry_report.py <log>
 - Card: `scripts/ui/hint_card.gd` — `HintCard.fire(host, trigger)` queues a non-blocking card (top-left corner, 360 px, "Entendido" + "Ver en el Glosario") on one `HintLayer` CanvasLayer under the root; a card goes away with the node that fired it, and a queued hint whose screen closed first is unseen again. `HintCard.inline(col, trigger, width)` puts the hint inside a card being built (the provisions dialog, where a corner card would sit under the modal window). Turning "Mostrar consejos" off clears the card.
 - Hooks (one line each): hub `_ready` (town, week, reliquias), `open_building` (`building_<id>`), `_confirm_provisions` (inline); expedition `_ready` (map), `_open_trap` / `_open_curio` / `_open_hunger` / `_open_camp`, `_state_hints` from `_refresh_all` (light_drop below the starting tier, al_borde / quebranto from a trap or curio); combat controller `_hint()` (silent when `instant`): fight_start, boss, hero_turn, stress, al_borde, quebranto, virtud.
 - "Reiniciar consejos" (Ajustes, `settings_card.gd`): clears the list and saves. Validator `check_hints`: shape, unique ids, ≥ 15 hints, known triggers each fired in `scripts/` (or `building_<town id>` through `open_building`), placeholders, glossary links. Tests: `tests/test_hints.gd`.
+
+## Hero lines (P9-11, 2026-12-21)
+
+What the heroes say, in text (owner: no audio). Data: `data/barks.json`; rules: `scripts/domain/barks.gd` (pure); bubble: `scripts/ui/bark_layer.gd`, one layer on the expedition's `Stage`.
+
+- **Triggers** have a `priority`, a `chance` and who speaks (`self`, `other` = a companion, `any`). The combat controller calls `_bark("<trigger>", hero)` (signal `barked`; nothing in `instant` fights); the screen calls `_barks.say("<trigger>")` for hunger and the fogata, and `_barks.watch(fighting)` on every refresh for the Luz and for what traps and curios do. To add one: a row in `triggers`, its lines, and the call (the validator checks all three).
+- **Never spam:** what happens within `gather_s` competes and the highest priority speaks; a bubble on screen gives way only to a higher priority; then `cooldown_s` of silence, which priorities from `urgent_priority` up skip.
+- **No repeats:** the last `recent` lines don't come back while another fits. Class lines weigh `class_weight` times a shared one. A hero with a Quebranto answers a `mood` trigger with a `quebrado` line `mood_chance` of the time.
+- **Dice:** the lines have their own random generator, so they never change a fight's rolls.
+- **Place:** over the speaker, between the top bar and the fighters, inside the heroes' half; it steps aside for the event and info cards (then the name goes in front of the text). With large text and no room it covers the status icons for a moment, and out of a fight it may hang over the heroes. No clicks, no waiting. If there is no room at all, the line is only in the log.
+- **Time on screen** follows the text's length and the combat speed, never under the reading floor (`read_floor_*`). "Reducir movimiento": no fade. Off with "Frases de los héroes" in Ajustes (`hero_barks`).
+- `tools/screens/barks_screenshot.gd` draws it at text sizes 1.0 and 1.3; `tests/test_barks.gd` checks the place at every size.
 
 ## Localization (P7-05a/b, 2026-12-19)
 
