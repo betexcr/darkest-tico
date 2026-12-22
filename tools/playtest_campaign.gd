@@ -1175,6 +1175,7 @@ func _expedition(row: Dictionary) -> void:
 	row["rooms_total"] = _gs.mission_nodes_index.size()
 	_bot.start()
 	var before: Dictionary = _purse()
+	var mission: Dictionary = _gs.mission  # end_mission_abandon lets go of it
 	_finished = ""
 	var screen = _scene.instantiate()
 	if not bool(_opts["real-ui"]):
@@ -1277,7 +1278,7 @@ func _expedition(row: Dictionary) -> void:
 	row["deaths"] = deaths
 	row["max_stress"] = max_stress
 	row["breaks"] = ", ".join(breaks)
-	_note_balance(row, before)
+	_note_balance(row, before, mission)
 	row["loot"] = int(_gs.mission_ledger.get("loot_colones", 0)) + int(_gs.mission_ledger.get("objective_colones", 0))
 	_bot.note_result(_gs.selected_mission_region_path, str(row["difficulty"]), _gs.party, str(row["mission"]), _finished == "objective")
 	if str(_opts["rows"]) != "":
@@ -1298,13 +1299,17 @@ func _purse() -> Dictionary:
 	for s in _gs.inventory:
 		items[str(s["id"])] = int(items.get(str(s["id"]), 0)) + int(s["qty"])
 	return {"colones": _gs.colones, "reliquias": _gs.reliquias, "fragmentos": _gs.fragmentos, "items": items,
-		"stress": _gs.party.reduce(func(m, h): return m + int(h.get("stress", 0)), 0),
-		"xp": _gs.party.reduce(func(m, h): return m + int(h.get("resolve_xp", 0)), 0)}
+		"stress": _living_stress(), "xp": int(_gs.mission_difficulty.get("xp", 0))}
+
+
+func _living_stress() -> float:
+	return _gs.party.reduce(func(m, h): return m + (0 if h.get("dead", false) else int(h.get("stress", 0))), 0) / maxf(_gs.living_party_count(), 1.0)
 
 
 ## Row: gained = colones plus what the new items sell for; used = what the spent items cost; bill = the EBAIS
-## for the PV they come back without; and XP per hero, Reliquias, Fragmentos and stress per living hero.
-func _note_balance(row: Dictionary, was: Dictionary) -> void:
+## for the PV they come back without; and the XP of the mission (also for heroes at the top level), Reliquias,
+## Fragmentos and stress per living hero.
+func _note_balance(row: Dictionary, was: Dictionary, mission: Dictionary) -> void:
 	var now: Dictionary = _purse()
 	var sold: float = 0.0
 	var used: int = 0
@@ -1319,17 +1324,17 @@ func _note_balance(row: Dictionary, was: Dictionary) -> void:
 	row["gained"] = int(now["colones"]) - int(was["colones"]) + int(sold)
 	row["used"] = used
 	row["bill"] = _gs.party.reduce(func(m, h): return m + (0 if h.get("dead", false) else _gs.heal_cost(h)), 0)
-	row["xp"] = (int(now["xp"]) - int(was["xp"])) / maxf(_gs.party.size(), 1.0)
+	row["xp"] = int(was["xp"]) if _finished == "objective" else 0
 	row["reliquias"] = int(now["reliquias"]) - int(was["reliquias"])
 	row["fragmentos"] = int(now["fragmentos"]) - int(was["fragmentos"])
-	row["stress_up"] = (int(now["stress"]) - int(was["stress"])) / maxf(_gs.living_party_count(), 1.0)
-	row["have"] = int(_gs.mission.get("have", 0))
-	row["need"] = int(_gs.mission.get("need", 0))
-	row["done"] = bool(_gs.mission.get("done", false))
-	row["pay_pct"] = int(_gs.mission.get("pay_pct", 0))
-	row["tally"] = _gs.mission.get("tally", {})
-	if _gs.mission.has("guest"):
-		row["guest_hp"] = roundi(100.0 * int(_gs.mission["guest"]["hp"]) / maxf(int(_gs.mission["guest"]["hp_max"]), 1.0))
+	row["stress_up"] = float(now["stress"]) - float(was["stress"])
+	row["have"] = int(mission.get("have", 0))
+	row["need"] = int(mission.get("need", 0))
+	row["done"] = bool(mission.get("done", false))
+	row["pay_pct"] = int(mission.get("pay_pct", 0))
+	row["tally"] = mission.get("tally", {})
+	if mission.has("guest"):
+		row["guest_hp"] = roundi(100.0 * int(mission["guest"]["hp"]) / maxf(int(mission["guest"]["hp_max"]), 1.0))
 
 
 func _append_row(row: Dictionary) -> void:
