@@ -1493,10 +1493,10 @@
         "brightness": 1.4,
         "contrast": 1.15
       },
-      "seed": 9514,
-      "subject": "a single old playing card with a golden cup symbol, burnt edges, smoke, isolated object, close-up, plain black background",
+      "seed": 10321,
+      "subject": "one single old worn playing card, ace of spades, big black spade in the middle, torn yellowed corners",
       "style": "dark gothic oil painting, folk horror, dramatic rim lighting, deep shadows, muted earthy colors, painterly, game item icon",
-      "negative_extra": "candle, candles, fire, flame, table, scenery, text, letters, person, hands"
+      "negative_extra": "cup, coffee, plate, bowl, candle, candles, fire, flame, table, scenery, text, letters, person, hands"
     },
     {
       "id": "item_linterna_tragaluz",
@@ -1613,10 +1613,10 @@
         "brightness": 1.4,
         "contrast": 1.15
       },
-      "seed": 9520,
-      "subject": "a single long rusty square iron nail with a splinter of old dark wood, isolated object, close-up, plain black background",
+      "seed": 10322,
+      "subject": "one single long bent rusty iron nail with a square head, lying on dark wood",
       "style": "dark gothic oil painting, folk horror, dramatic rim lighting, deep shadows, muted earthy colors, painterly, game item icon",
-      "negative_extra": "candle, candles, fire, flame, table, scenery, hammer, box"
+      "negative_extra": "tree, roots, landscape, branches, sky, candle, candles, fire, flame, table, scenery, hammer, box"
     },
     {
       "id": "item_botas_de_hule",

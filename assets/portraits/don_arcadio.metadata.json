@@ -1,0 +1,15 @@
+{
+  "id": "portrait_don_arcadio",
+  "prompt": "dark fantasy painting, half-length portrait of an elderly thin Costa Rican blacksmith man of seventy-five, deeply wrinkled face, bald, white mustache, leather apron, holding a heavy hammer, glowing forge behind him, dark gothic oil painting, folk horror, dramatic candlelight, deep black shadows, muted earthy colors, painterly brushstrokes, game art",
+  "negative_prompt": "woman, black beard, young, muscular, sword, torch, candle, close-up, face only, photograph, portrait photography, white background, sketch, pen drawing, lineart, signature, watermark, text, logo, photo, photorealistic, 3d render, anime, cartoon, blurry, lowres, deformed face, extra limbs, extra fingers, frame, border",
+  "seed": 9103,
+  "steps": 25,
+  "cfg_scale": 7.0,
+  "sampler": "DPM++ 2M Karras",
+  "resolution": "512x512",
+  "output_resolution": "512x512",
+  "post": null,
+  "model": "Lykon/dreamshaper-8",
+  "generator": "tools/sd_local.py (diffusers)",
+  "timestamp": "2026-12-23T05:45:50+00:00"
+}
