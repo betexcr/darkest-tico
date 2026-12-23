@@ -1722,7 +1722,7 @@ Every P9 task follows AGENTS §2 and §4, and also:
 ### P9-98b · S · Encargos on Campeón as hard as they should be
 - Status: `in-progress (Claude Code, p9/balance, 2026-12-23)` · Depends: P9-98 · Spec: `01` §5–6, `04` §2.1, docs/playtests/2026-12-23-p9-98.md
 - After P9-98 the encargos on Campeón clear 92–98% (boss hunts 63%) and a long one is worth 134% of a boss hunt. Make them harder on that tier (data, per difficulty), not poorer.
-- Done when: [ ] Campeón encargos safer than bosses but not free: corta ~85–90, media ~78–85, larga ~65–75; [ ] a long one worth 100–120% of a boss hunt; [ ] Campeón still in 55–70 over whole campaigns; [ ] Aprendiz and Veterano unchanged
+- Done when: [x] Campeón encargos safer than bosses but not free: corta ~85–90, media ~78–85, larga ~65–75; [x] a long one worth 100–120% of a boss hunt; [x] Campeón still in 55–70 over whole campaigns; [x] Aprendiz and Veterano unchanged
 
 ### P9-99 · S · P9 sign-off (owner)
 - Status: `todo` · Depends: all P9
