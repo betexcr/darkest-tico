@@ -6573,8 +6573,8 @@
         512
       ],
       "seed": 9103,
-      "subject": "half-length portrait of an old Costa Rican blacksmith man, bald, white mustache, burn-scarred leather apron, holding a heavy hammer, glowing forge and iron tools behind him",
-      "negative_extra": "woman, long beard, sword, candle, close-up, face only"
+      "subject": "half-length portrait of an elderly thin Costa Rican blacksmith man of seventy-five, deeply wrinkled face, bald, white mustache, leather apron, holding a heavy hammer, glowing forge behind him",
+      "negative_extra": "woman, black beard, young, muscular, sword, torch, candle, close-up, face only"
     },
     {
       "id": "portrait_don_quincho",
@@ -6595,7 +6595,7 @@
         512
       ],
       "seed": 9105,
-      "subject": "half-length portrait of a neat Costa Rican bus dispatcher woman of sixty, grey hair in a tidy bun, blue uniform blouse, holding an old microphone, wooden ticket booth and bus behind her, night",
+      "subject": "half-length portrait of an older Costa Rican bus dispatcher woman of sixty, wrinkled face, grey hair in a tidy bun, blue uniform blouse, holding an old microphone, wooden ticket booth and bus behind her, night",
       "negative_extra": "man, beard, young, candle, close-up, face only"
     },
     {
@@ -6606,7 +6606,7 @@
         512
       ],
       "seed": 9106,
-      "subject": "half-length portrait of a dignified elderly Costa Rican woman, silver hair, reading glasses on a chain, brooch on dark dress, holding a thick minute book, wooden meeting hall with empty chairs behind her",
+      "subject": "half-length portrait of a dignified elderly Costa Rican woman, deeply wrinkled face, silver hair, reading glasses on a chain, brooch on dark dress, holding a thick minute book, wooden meeting hall with empty chairs behind her",
       "negative_extra": "man, beard, young, candle, close-up, face only"
     },
     {
@@ -6650,7 +6650,7 @@
         512
       ],
       "seed": 9110,
-      "subject": "half-length portrait of a thin gentle old Costa Rican gravedigger man, straw hat in his hands, white stubble, muddy work shirt, shovel, whitewashed tombs and garden plants behind him, night",
+      "subject": "half-length portrait of a thin gentle elderly Costa Rican gravedigger man, deeply wrinkled face, straw hat in his hands, white stubble, muddy work shirt, shovel, whitewashed tombs and garden plants behind him, night",
       "negative_extra": "woman, skeleton, hood, candle, close-up, face only"
     },
     {"id": "portrait_vecino_nachito", "out": "assets/portraits/vecino_nachito.png", "size": [512, 512], "seed": 9222, "subject": "a small Costa Rican boy of six, waist up, old fashioned buttoned shirt, messy dark hair, curious shy smile, peeking from behind a mossy tree trunk, misty cloud forest behind, soft lantern light", "negative_extra": "adult, beard, girl, candle, close-up, face only"},
