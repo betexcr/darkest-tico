@@ -539,6 +539,24 @@
       "subject": "game icon of a wooden cage door closed with rope and a rusty padlock, simple bold shape, dark background"
     },
     {
+      "id": "node_bajada",
+      "out": "assets/map_nodes/bajada.png",
+      "size": [
+        512,
+        512
+      ],
+      "out_size": [
+        128,
+        128
+      ],
+      "post": {
+        "brightness": 1.5,
+        "contrast": 1.2
+      },
+      "seed": 3126,
+      "subject": "game icon of a stone spiral staircase going down into a black hole, simple bold shape, dark background"
+    },
+    {
       "id": "bg_hub",
       "out": "assets/ui_bg/hub_bg.png",
       "size": [
@@ -6256,6 +6274,22 @@
       "negative_extra": "candle, candles, signature, text, watermark, frame, border, person"
     },
     {
+      "id": "bg_pozo",
+      "out": "assets/ui_bg/pozo_bg.png",
+      "size": [
+        904,
+        512
+      ],
+      "out_size": [
+        1280,
+        720
+      ],
+      "seed": 4221,
+      "subject": "looking down an immense round stone well with a narrow spiral staircase along its wall, a rope and bucket hanging, fog far below, environment, no people",
+      "style": "dark gothic oil painting, folk horror, cold moonlight from above, deep black shadows, muted colors, painterly brushstrokes, game art",
+      "negative_extra": "candle, candles, signature, text, watermark, frame, border, person"
+    },
+    {
       "id": "ending_firmar",
       "out": "assets/ui_bg/ending_firmar.png",
       "size": [
@@ -6653,6 +6687,8 @@
       "subject": "half-length portrait of a thin gentle elderly Costa Rican gravedigger man, deeply wrinkled face, straw hat in his hands, white stubble, muddy work shirt, shovel, whitewashed tombs and garden plants behind him, night",
       "negative_extra": "woman, skeleton, hood, candle, close-up, face only"
     },
+    {"id": "portrait_vecino_nachito", "out": "assets/portraits/vecino_nachito.png", "size": [512, 512], "seed": 9222, "subject": "a small Costa Rican boy of six, waist up, old fashioned buttoned shirt, messy dark hair, curious shy smile, peeking from behind a mossy tree trunk, misty cloud forest behind, soft lantern light", "negative_extra": "adult, beard, girl, candle, close-up, face only"},
+    {"id": "portrait_vecino_don_pargo", "out": "assets/portraits/vecino_don_pargo.png", "size": [512, 512], "seed": 9253, "subject": "a big old red snapper fish with long whiskers sitting upright in a wooden bucket of water, wise dignified expression, stone cellar cistern behind, warm lantern light", "negative_extra": "person, human, man, candle, close-up, text"},
     {"id": "item_cuaderno_saldado", "out": "assets/items/cuaderno_saldado.png", "size": [512, 512], "out_size": [128, 128], "post": {"brightness": 1.4, "contrast": 1.15}, "seed": 10472, "subject": "an old worn grocery notebook tied shut with rough twine, tally marks on the cover, isolated object, close-up, plain black background", "style": "dark gothic oil painting, folk horror, dramatic rim lighting, deep shadows, muted earthy colors, painterly, game item icon", "negative_extra": "candle, candles, fire, flame, table, scenery, person, hands, text, letters"},
     {"id": "item_sobre_de_jornales", "out": "assets/items/sobre_de_jornales.png", "size": [512, 512], "out_size": [128, 128], "post": {"brightness": 1.4, "contrast": 1.15}, "seed": 10592, "subject": "a sealed old brown paper pay envelope, thick with coins, wax stain, worn edges, isolated object, close-up, plain black background", "style": "dark gothic oil painting, folk horror, dramatic rim lighting, deep shadows, muted earthy colors, painterly, game item icon", "negative_extra": "candle, candles, fire, flame, table, scenery, person, hands, text, letters"},
     {"id": "item_bolincha_de_nachito", "out": "assets/items/bolincha_de_nachito.png", "size": [512, 512], "out_size": [128, 128], "post": {"brightness": 1.4, "contrast": 1.15}, "seed": 9865, "subject": "one glass marble with a swirl of green and amber inside, a small chip, isolated object, close-up, plain black background", "style": "dark gothic oil painting, folk horror, dramatic rim lighting, deep shadows, muted earthy colors, painterly, game item icon", "negative_extra": "candle, candles, fire, flame, table, scenery, person, hands, text, letters"},
@@ -6672,7 +6708,19 @@
     {"id": "item_diploma_en_blanco", "out": "assets/items/diploma_en_blanco.png", "size": [512, 512], "out_size": [128, 128], "post": {"brightness": 1.4, "contrast": 1.15}, "seed": 10566, "subject": "an old rolled paper diploma scroll tied with a faded red ribbon, isolated object, close-up, plain black background", "style": "dark gothic oil painting, folk horror, dramatic rim lighting, deep shadows, muted earthy colors, painterly, game item icon", "negative_extra": "candle, candles, fire, flame, table, scenery, person, hands, text, letters"},
     {"id": "item_campana_de_recreo", "out": "assets/items/campana_de_recreo.png", "size": [512, 512], "out_size": [128, 128], "post": {"brightness": 1.4, "contrast": 1.15}, "seed": 10552, "subject": "a small old brass school hand bell with a worn wooden handle, isolated object, close-up, plain black background", "style": "dark gothic oil painting, folk horror, dramatic rim lighting, deep shadows, muted earthy colors, painterly, game item icon", "negative_extra": "candle, candles, fire, flame, table, scenery, person, hands, text, letters"},
     {"id": "item_casco_abollado", "out": "assets/items/casco_abollado.png", "size": [512, 512], "out_size": [128, 128], "post": {"brightness": 1.4, "contrast": 1.15}, "seed": 10246, "subject": "a dented scratched old motocross helmet covered in dust, no visor, isolated object, close-up, plain black background", "style": "dark gothic oil painting, folk horror, dramatic rim lighting, deep shadows, muted earthy colors, painterly, game item icon", "negative_extra": "candle, candles, fire, flame, table, scenery, person, hands, text, letters"},
-    {"id": "item_bombillo_del_corredor", "out": "assets/items/bombillo_del_corredor.png", "size": [512, 512], "out_size": [128, 128], "post": {"brightness": 1.4, "contrast": 1.15}, "seed": 10111, "subject": "an old dusty incandescent light bulb with a brass screw base, broken filament, isolated object, close-up, plain black background", "style": "dark gothic oil painting, folk horror, dramatic rim lighting, deep shadows, muted earthy colors, painterly, game item icon", "negative_extra": "candle, candles, fire, flame, table, scenery, person, hands, text, letters"}
+    {"id": "item_bombillo_del_corredor", "out": "assets/items/bombillo_del_corredor.png", "size": [512, 512], "out_size": [128, 128], "post": {"brightness": 1.4, "contrast": 1.15}, "seed": 10111, "subject": "an old dusty incandescent light bulb with a brass screw base, broken filament, isolated object, close-up, plain black background", "style": "dark gothic oil painting, folk horror, dramatic rim lighting, deep shadows, muted earthy colors, painterly, game item icon", "negative_extra": "candle, candles, fire, flame, table, scenery, person, hands, text, letters"},
+    {"id": "item_mechon_del_manchado", "out": "assets/items/mechon_del_manchado.png", "size": [512, 512], "out_size": [128, 128], "post": {"brightness": 1.4, "contrast": 1.15}, "seed": 9860, "subject": "a small tuft of spotted wildcat fur tied with a thin leather cord, isolated object, close-up, plain black background", "style": "dark gothic oil painting, folk horror, dramatic rim lighting, deep shadows, muted earthy colors, painterly, game item icon", "negative_extra": "candle, candles, fire, flame, table, scenery, person, hands, text, letters"},
+    {"id": "item_cartucho_sin_usar", "out": "assets/items/cartucho_sin_usar.png", "size": [512, 512], "out_size": [128, 128], "post": {"brightness": 1.4, "contrast": 1.15}, "seed": 9720, "subject": "a single old unfired red shotgun shell with a brass base, isolated object, close-up, plain black background", "style": "dark gothic oil painting, folk horror, dramatic rim lighting, deep shadows, muted earthy colors, painterly, game item icon", "negative_extra": "candle, candles, fire, flame, table, scenery, person, hands, text, letters"},
+    {"id": "item_pincel_de_la_firma", "out": "assets/items/pincel_de_la_firma.png", "size": [512, 512], "out_size": [128, 128], "post": {"brightness": 1.4, "contrast": 1.15}, "seed": 9753, "subject": "a thin old artist paintbrush with blue paint on the bristles, worn wooden handle, isolated object, close-up, plain black background", "style": "dark gothic oil painting, folk horror, dramatic rim lighting, deep shadows, muted earthy colors, painterly, game item icon", "negative_extra": "candle, candles, fire, flame, table, scenery, person, hands, text, letters"},
+    {"id": "item_astilla_de_cedro", "out": "assets/items/astilla_de_cedro.png", "size": [512, 512], "out_size": [128, 128], "post": {"brightness": 1.4, "contrast": 1.15}, "seed": 10462, "subject": "a splinter of reddish cedar wood with a stripe of old blue and orange paint, isolated object, close-up, plain black background", "style": "dark gothic oil painting, folk horror, dramatic rim lighting, deep shadows, muted earthy colors, painterly, game item icon", "negative_extra": "candle, candles, fire, flame, table, scenery, person, hands, text, letters"},
+    {"id": "item_cajuela_cabal", "out": "assets/items/cajuela_cabal.png", "size": [512, 512], "out_size": [128, 128], "post": {"brightness": 1.4, "contrast": 1.15}, "seed": 10119, "subject": "a small square wooden measuring box full of red coffee cherries, iron corners, isolated object, close-up, plain black background", "style": "dark gothic oil painting, folk horror, dramatic rim lighting, deep shadows, muted earthy colors, painterly, game item icon", "negative_extra": "candle, candles, fire, flame, table, scenery, person, hands, text, letters"},
+    {"id": "item_confite_de_menta", "out": "assets/items/confite_de_menta.png", "size": [512, 512], "out_size": [128, 128], "post": {"brightness": 1.4, "contrast": 1.15}, "seed": 10468, "subject": "one old wrapped mint candy in crumpled wax paper, green stripes, dusty, isolated object, close-up, plain black background", "style": "dark gothic oil painting, folk horror, dramatic rim lighting, deep shadows, muted earthy colors, painterly, game item icon", "negative_extra": "candle, candles, fire, flame, table, scenery, person, hands, text, letters"},
+    {"id": "item_escama_de_don_pargo", "out": "assets/items/escama_de_don_pargo.png", "size": [512, 512], "out_size": [128, 128], "post": {"brightness": 1.4, "contrast": 1.15}, "seed": 9862, "subject": "one large iridescent red fish scale, translucent, wet shine, isolated object, close-up, plain black background", "style": "dark gothic oil painting, folk horror, dramatic rim lighting, deep shadows, muted earthy colors, painterly, game item icon", "negative_extra": "candle, candles, fire, flame, table, scenery, person, hands, text, letters"},
+    {"id": "item_cuerda_de_los_nudos", "out": "assets/items/cuerda_de_los_nudos.png", "size": [512, 512], "out_size": [128, 128], "post": {"brightness": 1.4, "contrast": 1.15}, "seed": 9901, "subject": "a coil of wet old fishing rope with many knots, isolated object, close-up, plain black background", "style": "dark gothic oil painting, folk horror, dramatic rim lighting, deep shadows, muted earthy colors, painterly, game item icon", "negative_extra": "candle, candles, fire, flame, table, scenery, person, hands, text, letters"},
+    {"id": "item_baqueta_de_marimba", "out": "assets/items/baqueta_de_marimba.png", "size": [512, 512], "out_size": [128, 128], "post": {"brightness": 1.4, "contrast": 1.15}, "seed": 9759, "subject": "a marimba mallet, thin wooden stick with a round rubber wrapped head, isolated object, close-up, plain black background", "style": "dark gothic oil painting, folk horror, dramatic rim lighting, deep shadows, muted earthy colors, painterly, game item icon", "negative_extra": "candle, candles, fire, flame, table, scenery, person, hands, text, letters"},
+    {"id": "item_flor_de_chayo", "out": "assets/items/flor_de_chayo.png", "size": [512, 512], "out_size": [128, 128], "post": {"brightness": 1.4, "contrast": 1.15}, "seed": 10158, "subject": "one dried deep pink flower with a pin, dark green leaf, isolated object, close-up, plain black background", "style": "dark gothic oil painting, folk horror, dramatic rim lighting, deep shadows, muted earthy colors, painterly, game item icon", "negative_extra": "candle, candles, fire, flame, table, scenery, person, hands, text, letters"},
+    {"id": "item_taza_de_jicara", "out": "assets/items/taza_de_jicara.png", "size": [512, 512], "out_size": [128, 128], "post": {"brightness": 1.4, "contrast": 1.15}, "seed": 10241, "subject": "a plain round brown gourd bowl cup filled with dark cacao drink, isolated object, close-up, plain black background", "style": "dark gothic oil painting, folk horror, dramatic rim lighting, deep shadows, muted earthy colors, painterly, game item icon", "negative_extra": "candle, candles, fire, flame, table, scenery, person, hands, text, letters"},
+    {"id": "item_mapa_corregido", "out": "assets/items/mapa_corregido.png", "size": [512, 512], "out_size": [128, 128], "post": {"brightness": 1.4, "contrast": 1.15}, "seed": 10268, "subject": "an old folded hand drawn paper land map with a red corrected boundary line, forest and river, isolated object, close-up, plain black background", "style": "dark gothic oil painting, folk horror, dramatic rim lighting, deep shadows, muted earthy colors, painterly, game item icon", "negative_extra": "candle, candles, fire, flame, table, scenery, person, hands, text, letters"}
   ],
   "sprites": {
     "_doc": "Battle-stage sprites, generated by tools/sd_sprites.py into assets/sprites/<id>/<state>.png (transparent). idle comes from text; other states are img2img from idle so the character keeps its look.",

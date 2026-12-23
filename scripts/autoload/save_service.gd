@@ -20,6 +20,7 @@ extends Node
 const SafeFile := preload("res://scripts/data/safe_file.gd")
 const RegionProgressScript := preload("res://scripts/domain/region_progress.gd")
 const StoryScript := preload("res://scripts/domain/story.gd")
+const ClausesScript := preload("res://scripts/domain/clauses.gd")
 
 const SLOT_COUNT := 3
 const SLOT_FILE := "save_%d.json"
@@ -145,9 +146,12 @@ static func summary_of(data: Dictionary) -> Dictionary:
 		"regions_cleared": regular.filter(func(e): return RegionProgressScript.is_cleared(cleared, str(e.get("id", "")))).size(),
 		"regions_total": regular.size(),
 		"final_arc": bool(flags.get("final_arc_open", false)),
+		# P9-12a: the clauses of an Otra vuelta.
+		"clauses": ClausesScript.clean(data.get("clauses", [])),
 		"won": bool(flags.get(StoryScript.CAMPAIGN_WON_FLAG, false)),
 		# P9-13: the region of the expedition in progress ("" = in the hacienda) and whether it is in a fight.
 		"expedition": str(run.get("region", "")),
+		"mission": str(run.get("mission", "")),
 		"fighting": str(run.get("at", "")) == "fight",
 	}
 
@@ -171,6 +175,18 @@ func free_slot() -> int:
 		if info["state"] == "empty":
 			return int(info["slot"])
 	return 0
+
+
+## P9-12a: Otra vuelta is open once any campaign was won: in the records, or in a slot (a save won
+## before the records existed; it is noted, so deleting that slot doesn't close it).
+func another_round_open(infos: Array = []) -> bool:
+	if bool(Records.get_record("round_open", false)) or not (Records.get_record("wins", []) as Array).is_empty():
+		return true
+	if not (infos if not infos.is_empty() else slots()).any(func(i): return bool(i.get("won", false))):
+		return false
+	if enabled:
+		Records.set_record("round_open", true)
+	return true
 
 
 ## Loads the campaign of `slot` into GameState. False (and nothing changes) when there is none

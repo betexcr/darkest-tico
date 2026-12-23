@@ -59,6 +59,10 @@ static func final_damage(raw: int, atk_pct: int = 0, prot_pct: int = 0, elem_mul
 	return maxi(int(round(d)), 1)
 
 
+## P9-12a: points a clause takes off every death roll while an expedition runs (GameState sets it).
+static var death_penalty: int = 0
+
+
 ## Doc 01 §2.4: chance 0-1 to survive a hit while Al Borde. Starts from the hero's
 ## "golpe_de_gracia" resist (death.base by default, Quebranto/Virtud mods, statuses.json
 ## cap) and drops per earlier roll this expedition, for high stress, and on a Colapso.
@@ -73,6 +77,7 @@ static func death_save_chance(hero: Dictionary, collapse: bool = false) -> float
 	pts -= worst
 	if collapse:
 		pts -= BalanceScript.int_of("death.collapse_penalty")
+	pts -= death_penalty
 	return clampi(pts, 0, 100) / 100.0
 
 

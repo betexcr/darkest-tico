@@ -1,6 +1,6 @@
-extends "res://scripts/state/quest_state.gd"
+extends "res://scripts/state/descent_state.gd"
 
-## GameState, layer 6 of 8 (P9-02, doc 13 §2): what a save holds and how any older version loads.
+## GameState, layer 7 of 9 (P9-02, doc 13 §2): what a save holds and how any older version loads.
 ## Files, backups and slots are SaveService's. A new saved key goes in to_save_dict and apply_save_data.
 
 
@@ -18,6 +18,8 @@ func apply_save_data(data: Dictionary) -> void:
 	colones = int(data.get("colones", colones))
 	week = int(data.get("week", week))
 	selected_mission_region_path = str(data.get("selected_mission_region_path", DEFAULT_REGION_PATH))
+	# v25 (P9-12a): the clauses of an Otra vuelta (older saves: a first round, none).
+	clauses = ClausesScript.clean(data.get("clauses", []))
 	# v6: expedition difficulty.
 	selected_difficulty_id = str(ResolveSystemScript.difficulty(str(data.get("selected_difficulty_id", "aprendiz"))).get("id", "aprendiz"))
 	# v7: Modo Pura Vida and town events (older saves: off / no event).
@@ -307,6 +309,7 @@ func to_save_dict() -> Dictionary:
 		"version": SAVE_VERSION,
 		"colones": colones,
 		"week": week,
+		"clauses": clauses.duplicate(),
 		"roster": roster.duplicate(true),
 		"party_uids": party.map(func(h): return int(h["uid"])),
 		"recruit_pool": recruit_pool.duplicate(true),

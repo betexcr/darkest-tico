@@ -399,6 +399,35 @@
       "see": ["tiendas", "reclutas"]
     },
     {
+      "id": "condena",
+      "category": "hacienda",
+      "title": "Otra vuelta y condena",
+      "text": "Al ganar una campaña se puede empezar Otra vuelta, desde el final o desde el inicio del juego. Es una campaña nueva en una partida vacía: no pasan ni héroes, ni colones, ni mejoras. Antes de empezar se escogen, una por una, las cláusulas que los notarios le agregan al contrato. Cada una hace la campaña más dura y suma puntos a la condena.",
+      "bullets": [
+        "Las cláusulas valen toda la campaña y no se cambian. En el pueblo están en la etiqueta de la condena, arriba.",
+        "Si firma cláusulas de precios, hambre o Luz, mandan ellas: los números de este Glosario son los de una campaña sin cláusulas.",
+        "Al ganar queda anotada la condena más alta, aunque después borre la partida."
+      ],
+      "see": [
+        "dificultad",
+        "temporadas"
+      ]
+    },
+    {
+      "id": "pozo",
+      "category": "expedicion",
+      "title": "El Pozo sin Fondo",
+      "text": "Se abre al ganar la campaña y queda de primero en los encargos. Es una expedición de pisos: en cada uno hay que hallar la escalera. En el descanso se decide si la cuadrilla sigue para abajo o sale con lo ganado.",
+      "bullets": [
+        "Cada piso superado guarda colones, experiencia y Reliquias. Se cobran al salir por la escalera; si la cuadrilla cae o abandona, se pierden.",
+        "La Luz, el hambre, el estrés y las heridas pasan de un piso al otro. En cada descanso hay algo de comida y una candela.",
+        "Hay enemigos de todas las regiones, más fuertes en cada piso. Cada tanto hay una fogata, y cada tanto un jefe cuida la escalera.",
+        "No usa la dificultad escogida ni pide resolución: nadie se niega a bajar.",
+        "La marca, el piso más hondo que alguien ha superado, se guarda aparte de las partidas."
+      ],
+      "see": ["encargos", "luz", "hambre", "fogata", "jefes", "abandonar"]
+    },
+    {
       "id": "reclutas",
       "category": "hacienda",
       "title": "Reclutas y camas",

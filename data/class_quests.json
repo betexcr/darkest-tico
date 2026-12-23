@@ -164,6 +164,7 @@
             {
               "name": "Nachito",
               "sex": "m",
+              "art": "nachito",
               "text": "Seis años, desde hace cuarenta."
             }
           ]
@@ -1593,6 +1594,1020 @@
           "item": "bombillo_del_corredor",
           "text": "Karol le regala el bombillo viejo, de recuerdo, «por la molestia». {name} lo envuelve en la chaqueta y baja despacio. Pesa muchísimo, para ser un bombillo.",
           "after": "Todos los domingos sube {name} al volcán con algo que arreglar. Karol ya le guarda plato. Un día de estos se lo cuenta, dice. Mientras tanto, esa es la casa mejor mantenida de todo el Irazú."
+        }
+      }
+    },
+    {
+      "id": "cazadora_cerro",
+      "region": "bosque",
+      "length": "corta",
+      "text": "{name} pone cuatro cosas en la mesa. Un cartucho. Un mapa. Una foto de un tigrillo. Una lista de catorce trampas. «Doce están tachadas. Faltan dos.» Se tarda en seguir. «Un hacendado pagaba por la piel. Puse catorce. Un día vi al Manchado cruzar el río con una cría en el hocico. No disparé. Quité las trampas. No me acordé de todas.» Guarda la foto. «Anoche lo oí. Está en una.»",
+      "again": "{name} afiló el cuchillo y no dijo nada. Anoche el monte tampoco.",
+      "mission": {
+        "name": "Catorce trampas",
+        "text": "Quedaron dos trampas sin quitar. Una tiene adentro al último tigrillo grande de este bosque. Las puso {name}.",
+        "objective": "Leer el paso del Manchado, desarmar la trampa trece y llegar a la catorce. {name} tiene que ir.",
+        "tracker": "Encontrar la trampa catorce",
+        "done_text": "Catorce tachadas.",
+        "bullets": [
+          "Leer el paso del Manchado",
+          "Desarmar la trampa trece",
+          "Llegar a la trampa catorce"
+        ],
+        "goal": 3,
+        "reward_mult": 0.85,
+        "spots": [
+          {
+            "kind": "catorce",
+            "min_share": 0.7,
+            "far": true
+          },
+          {
+            "kind": "paso",
+            "min_share": 0.2
+          },
+          {
+            "kind": "trece",
+            "min_share": 0.4
+          }
+        ],
+        "labels": {
+          "catorce": [
+            "Trampa catorce"
+          ],
+          "paso": [
+            "Paso del río"
+          ],
+          "trece": [
+            "Trampa trece"
+          ]
+        },
+        "rooms": {
+          "paso": {
+            "name": "Paso del río",
+            "text": "Huellas en el barro. Tres hondas, una apenas marcada. El agua va callada. En un tronco quedó un mechón de pelo, a la altura de la rodilla. {name} levanta la mano y todos dejan de respirar.",
+            "options": [
+              {
+                "id": "leer_paso",
+                "label": "Leer el barro sin apuro",
+                "light": 12,
+                "advance": true,
+                "effect": {
+                  "hero": {
+                    "stress": -5
+                  }
+                },
+                "text": "De rodillas, con la candela baja. «Pasó hace dos noches. Cojea. No va perdido.» Son las diez palabras más largas que le han oído decir.",
+                "tally": "Pasos leídos en el barro: %d"
+              },
+              {
+                "id": "viento",
+                "label": "Esperar a que cambie el viento",
+                "advance": true,
+                "outcome": {
+                  "stress_party": 4
+                },
+                "text": "Una hora, sin moverse, con zancudos. El viento cambia y trae lo que tenía que traer: óxido, sangre y pino. {name} señala. Nadie discute.",
+                "tally": "Horas esperando el viento: %d"
+              }
+            ]
+          },
+          "trece": {
+            "name": "Trampa trece",
+            "opens_at": 1,
+            "sealed_text": "Hojarasca, demasiado pareja. {name} sabe que la trece anda por aquí, pero no pisa donde no ha leído.",
+            "text": "Dientes de hierro debajo de la hojarasca, comidos de óxido y todavía con hambre. Al lado, colgado de una rama, el rótulo del hacendado: «Se paga contra entrega». {name} le conoce el resorte. Lo hizo con estas mismas manos.",
+            "options": [
+              {
+                "id": "desarmar",
+                "label": "Desarmarla pieza por pieza",
+                "advance": true,
+                "text": "Resorte, seguro, dientes. {name} entierra cada pieza en un lugar distinto, para que nunca se vuelvan a encontrar.",
+                "tally": "Trampas desarmadas: %d",
+                "risk": {
+                  "pct": 35,
+                  "text": "El resorte tenía veinte años esperando. Se lleva un pedazo de guante y algo de lo que había adentro.",
+                  "effect": {
+                    "hero": {
+                      "damage": 7
+                    }
+                  }
+                }
+              },
+              {
+                "id": "cobradores",
+                "label": "Hacerla sonar y esperar a quien venga a cobrar",
+                "advance": true,
+                "fight": {
+                  "enemy_ids": [
+                    "lenador_penado",
+                    "lenador_penado",
+                    "viejo_del_monte"
+                  ],
+                  "text": "El golpe de hierro se oye en todo el monte. Llegan los que siempre llegaban, a ver qué cayó. Esta vez cayeron ellos."
+                },
+                "text": "{name} cuelga el rótulo del hacendado en el cuello del último. «Entregado.»",
+                "tally": "Cobradores entregados: %d"
+              }
+            ]
+          },
+          "catorce": {
+            "name": "Trampa catorce",
+            "opens_at": 2,
+            "sealed_text": "Más adelante se oye una cadena, y después nada. {name} niega con la cabeza. Falta la trece. No se le da la espalda a una trampa armada.",
+            "text": "El Manchado está echado, con la pata en el hierro, y levanta la cabeza. Es viejo. No gruñe. {name} lo mira y ve lo que hay: si lo suelta, va a vivir en tres patas, flaco y con dolor, quizá un invierno. Si dispara, se acaba aquí, limpio, como se le enseñó a hacer con lo que sufre. Los dos llevan años pensando en el otro.",
+            "options": [
+              {
+                "id": "soltarlo",
+                "label": "Abrir el hierro con las manos",
+                "ending": "a",
+                "advance": true,
+                "effect": {
+                  "hero": {
+                    "damage": 8
+                  }
+                },
+                "text": "Muerde. {name} no quita la mano. Abre el hierro despacio. El Manchado se para, prueba las tres patas y se aparta. A media cuesta se devuelve a mirar. Nada más eso.",
+                "tally": ""
+              },
+              {
+                "id": "disparo",
+                "label": "Un solo tiro, bien puesto",
+                "ending": "b",
+                "advance": true,
+                "effect": {
+                  "hero": {
+                    "stress": 16
+                  }
+                },
+                "text": "{name} le habla bajito. Nadie alcanza a oír qué. Después, un solo tiro, y el bosque entero callado. Lo entierra sin quitarle nada. Le toma hasta la noche.",
+                "tally": ""
+              }
+            ]
+          }
+        }
+      },
+      "endings": {
+        "a": {
+          "item": "mechon_del_manchado",
+          "text": "{name} se venda la mano y tacha la última trampa de la lista. En la corteza queda un mechón de pelo. Ese sí se lo lleva.",
+          "after": "En abril aparecieron huellas junto al río. Tres hondas, una apenas marcada, y al lado, otras chiquitas. {name} borró las del camino con una rama, para que nadie más las leyera."
+        },
+        "b": {
+          "item": "cartucho_sin_usar",
+          "text": "Tacha la catorce. De los dos cartuchos que trajo queda uno. {name} lo guarda aparte, donde no se confunda con los demás.",
+          "after": "{name} no volvió a cobrar por una piel. Cuando alguien pregunta si es buena puntería, contesta: «Una vez». El hacendado mandó a preguntar por el encargo. Le devolvieron catorce resortes."
+        }
+      }
+    },
+    {
+      "id": "artesano_sarchi",
+      "region": "pueblo_fantasma",
+      "length": "media",
+      "text": "«Vea ese trazo. ¿Quién hace hoy un trazo así?» {name} enseña una foto movida: una rueda, de noche, con estrella de dieciséis puntas. «La Carreta sin Bueyes. La rueda es mía. Me trajeron un cedro precioso, barato, sin factura. Yo no pregunté. Era de la iglesia. Con eso hice la mejor rueda de mi vida, y no la pude firmar. Ahora anda penando por ahí con mi trabajo puesto. Y coja, me dicen. ¡Coja! Con lo que me costó ese balance.»",
+      "again": "Pasó la Carreta por la calle a medianoche, renqueando. {name} no se asustó: se ofendió.",
+      "mission": {
+        "name": "La rueda sin firma",
+        "text": "La Carreta sin Bueyes perdió una rueda y anda por el pueblo dando tumbos. La rueda la hizo {name}, con una madera que no era de nadie que la pudiera vender.",
+        "objective": "Juntar las tres piezas de la rueda y alcanzar la Carreta. Cada pieza ocupa 2 espacios de la alforja, y cargarlas atrae visitas. {name} tiene que ir.",
+        "tracker": "Rearmar la rueda",
+        "done_text": "Trabajo entregado.",
+        "bullets": [
+          "Buscar la primera pieza de la rueda",
+          "Buscar la segunda pieza de la rueda",
+          "Buscar la tercera pieza de la rueda",
+          "Alcanzar la Carreta"
+        ],
+        "goal": 4,
+        "reward_mult": 0.75,
+        "carry_slots": 2,
+        "carry_note": "Las piezas de la rueda ocupan %d espacios de la alforja.",
+        "chase": {
+          "per_carried": 4,
+          "max": 2,
+          "count": [
+            2,
+            2
+          ],
+          "text": "La madera de iglesia llama a los de la iglesia. Vienen por el diezmo."
+        },
+        "spots": [
+          {
+            "kind": "carreta",
+            "min_share": 0.7,
+            "far": true
+          },
+          {
+            "kind": "pieza",
+            "count": 3,
+            "min_share": 0.25
+          }
+        ],
+        "labels": {
+          "carreta": [
+            "Calle de la Carreta"
+          ],
+          "pieza": [
+            "El aro, colgado de un campanario",
+            "La maza, usada de banco",
+            "Los rayos, sosteniendo un gallinero"
+          ]
+        },
+        "rooms": {
+          "pieza": {
+            "name": "Pieza de la rueda",
+            "text": "Ahí está, usada para lo que no es. El color sigue vivo: naranja, verde, y ese azul que ya no venden. {name} le pasa el pulgar a la veta y contiene la respiración. Alguien le puso un clavo. Un clavo.",
+            "options": [
+              {
+                "id": "con_mana",
+                "label": "Sacarla con maña, sin rayar la pintura",
+                "light": 13,
+                "advance": true,
+                "effect": {
+                  "hero": {
+                    "stress": -4
+                  }
+                },
+                "text": "Trapito, paciencia y un poquito de cera. La pieza sale entera. {name} le pide perdón por el clavo, en nombre de la humanidad.",
+                "tally": "Piezas sacadas con maña: %d"
+              },
+              {
+                "id": "regatear",
+                "label": "Regatearla con quien la tiene",
+                "pay_pct": -10,
+                "advance": true,
+                "text": "El dueño pide el doble porque «es antigua». «¡Claro que es antigua, si la hice yo!» Eso, descubre {name}, no baja el precio. Lo sube.",
+                "tally": "Piezas regateadas: %d"
+              },
+              {
+                "id": "arrancarla",
+                "label": "Arrancarla y salir caminando rápido",
+                "advance": true,
+                "text": "Un jalón, y a caminar con cara de que siempre fue de uno. En cierto modo, lo era.",
+                "tally": "Piezas llevadas caminando rápido: %d",
+                "risk": {
+                  "pct": 40,
+                  "text": "Un jalón, y lo que estaba sostenido por la pieza se viene abajo con todo y dueños. Los dueños estaban durmiendo. Desde 1910.",
+                  "fight": {
+                    "pool": "enemy_pool",
+                    "count": 2,
+                    "extra": 1
+                  }
+                }
+              }
+            ]
+          },
+          "carreta": {
+            "name": "Calle de la Carreta",
+            "opens_at": 3,
+            "no_carry": true,
+            "sealed_text": "La Carreta pasa al fondo de la calle: tac, tac… tum. {name} cierra los ojos en cada «tum». Sin la rueda completa no hay nada que ofrecerle.",
+            "text": "La Carreta se detiene sola frente a {name}, ladeada, esperando. De cerca es aún más linda. Se puede armar la rueda, balancearla y, esta vez, firmarla: con cuatro ruedas buenas llega por fin a la iglesia, y todo el pueblo sabrá quién usó madera robada. O se puede desarmar entera y devolver el cedro hecho una banca sencilla. Nadie volvería a ver el mejor trabajo de su vida.",
+            "options": [
+              {
+                "id": "firmar_rueda",
+                "label": "Armar la rueda y firmarla con nombre completo",
+                "ending": "a",
+                "advance": true,
+                "effect": {
+                  "unload": true,
+                  "hero": {
+                    "stress": 8
+                  }
+                },
+                "text": "Rayo por rayo, a mazo y sin clavos. {name} moja el pincel fino y firma en la maza, donde todos la vean. La Carreta prueba la rueda: tac, tac, tac, tac. Y se va calle abajo, cantando, como deben cantar.",
+                "tally": ""
+              },
+              {
+                "id": "hacer_banca",
+                "label": "Desarmarla y devolver el cedro hecho banca",
+                "ending": "b",
+                "light": 14,
+                "advance": true,
+                "effect": {
+                  "unload": true,
+                  "hero": {
+                    "stress": 14
+                  }
+                },
+                "text": "Lo más difícil es el primer corte. Después, las manos se acuerdan de que también saben hacer cosas simples. Una banca lisa, sin un solo adorno, para la última fila. Se sienta un muerto a probarla. «Cómoda», dice.",
+                "tally": ""
+              }
+            ]
+          }
+        }
+      },
+      "endings": {
+        "a": {
+          "item": "pincel_de_la_firma",
+          "text": "La Carreta entra a la iglesia y las puertas se cierran despacio, sin golpe. {name} limpia el pincel en la manga. Con el balance, comenta, quedó hablando sola.",
+          "after": "El padre leyó la firma en misa, con apellido y todo. {name} se puso de pie. Hubo un silencio feo. Después una señora dijo: «¿Y cuánto cobra por una así?». Tiene encargos hasta el otro año. Con factura."
+        },
+        "b": {
+          "item": "astilla_de_cedro",
+          "text": "De la Carreta quedan cuatro clavos, que no eran suyos, y una astilla con un filo de azul. {name} bota los clavos.",
+          "after": "La banca está en la última fila y nadie sabe quién la hizo. {name} va los domingos y se sienta en ella, sin decir nada. Si alguien comenta que está firme, le sale una sonrisa chiquita. Aguanta el orgullo hasta el lunes."
+        }
+      }
+    },
+    {
+      "id": "cafetalera",
+      "region": "ruinas_volcanicas",
+      "length": "corta",
+      "text": "{name} chorrea café para todos antes de hablar. «A los nueve años yo cogía con toda la cuadrilla en los cafetales de arriba, al pie del volcán. Llenaba uno el canasto y el medidor, Baltasar, lo echaba en la cajuela. Nunca llegaba. Un día vi que la cajuela tenía doble fondo. Baltasar me vio viéndolo, y me dio un confite. De menta. Yo no dije nada. Todavía hay gente allá arriba, cogiendo de noche, a ver si completan.»",
+      "again": "{name} amaneció con los dedos manchados de rojo, y no es época. Sirvió el café sin decir palabra.",
+      "mission": {
+        "name": "Doble fondo",
+        "text": "En los cafetales de la ceniza hay gente que lleva cuarenta cosechas tratando de llenar una cajuela que no se llena. {name} sabe por qué.",
+        "objective": "Juntar a los cogedores de las dos calles del cafetal y llegar al recibidor antes de que se acabe la noche: mientras sigan cogiendo se gasta más Luz por paso. {name} tiene que ir.",
+        "tracker": "Llegar al recibidor",
+        "done_text": "Se midió bien.",
+        "bullets": [
+          "Juntar a los de la primera calle",
+          "Juntar a los de la segunda calle",
+          "Encarar a Baltasar en el recibidor"
+        ],
+        "goal": 3,
+        "reward_mult": 0.85,
+        "light_tax": 1,
+        "tax_note": "La noche del cafetal gasta %d de Luz más por paso.",
+        "provisions": {
+          "cafe_chorreado": 0.4
+        },
+        "spots": [
+          {
+            "kind": "recibidor",
+            "min_share": 0.7,
+            "far": true,
+            "shown": true
+          },
+          {
+            "kind": "calle",
+            "count": 2,
+            "min_share": 0.25
+          }
+        ],
+        "labels": {
+          "recibidor": [
+            "Recibidor de café"
+          ],
+          "calle": [
+            "Calle del poró caído",
+            "Calle de las tres piedras"
+          ]
+        },
+        "rooms": {
+          "calle": {
+            "name": "Calle del cafetal",
+            "text": "Manos sueltas entre las matas, rapidísimas, sin cuerpo casi. El café está maduro y cubierto de ceniza. Se oye el «tac» de cada grano en los canastos, y a alguien cantando bajito para no dormirse. Hace cuarenta cosechas que no se duerme nadie.",
+            "options": [
+              {
+                "id": "cafe_todos",
+                "label": "Servirles café, del que ellos nunca tomaron",
+                "item": "cafe_chorreado",
+                "advance": true,
+                "outcome": {
+                  "stress_party": -6
+                },
+                "text": "Cogieron café toda la vida y les vendían la broza. {name} les sirve del bueno, el de exportar. Uno lo prueba, mira la taza y dice: «¿Esto era?».",
+                "tally": "Calles con café servido: %d"
+              },
+              {
+                "id": "coger",
+                "label": "Amarrarse un canasto y coger con ellos",
+                "light": 10,
+                "advance": true,
+                "effect": {
+                  "hero": {
+                    "damage": 3,
+                    "stress": -6
+                  }
+                },
+                "text": "Las manos de {name} se acuerdan solas. En diez minutos coge más que toda la cuadrilla junta, y todavía le sobra aire para la segunda voz de la canción.",
+                "tally": "Calles cogidas mano a mano: %d"
+              },
+              {
+                "id": "decir_fondo",
+                "label": "Decirles lo del doble fondo",
+                "advance": true,
+                "effect": {
+                  "hero": {
+                    "stress": 10
+                  }
+                },
+                "text": "«La cajuela está arreglada. Yo lo vi. Tenía nueve años y me callé.» Las manos se detienen. Una señora le limpia la ceniza de la cara. «Nueve años», repite. «Baltasar tenía cuarenta.» Y se amarra el canasto a la espalda, para subir.",
+                "tally": "Calles con la verdad dicha: %d"
+              }
+            ]
+          },
+          "recibidor": {
+            "name": "Recibidor de café",
+            "opens_at": 2,
+            "sealed_text": "Una romana, una ventanilla y un hombre de espaldas midiendo sin parar. Si {name} llega sin la gente, va a ser una palabra contra otra. Y él tiene la libreta.",
+            "text": "Baltasar mide y mide, con la cajuela encadenada a la muñeca. Es un viejo flaco. «El patrón la mandó a hacer así», dice sin volverse. «A mí me descontaba si medía bien. Mi mamá está en esa fila, ¿sabe? Cuarenta cosechas le he robado.» La fila espera a ver qué dice {name}. Se le puede poner un canasto y que coja hasta devolver el último grano. O se puede romper la cajuela, y que se vayan todos. Él también.",
+            "options": [
+              {
+                "id": "que_coja",
+                "label": "Ponerle el canasto: que devuelva lo que quitó",
+                "ending": "a",
+                "advance": true,
+                "outcome": {
+                  "stress_party": -5
+                },
+                "text": "{name} le amarra el canasto a la cintura, con el mismo nudo que él enseñaba. Baltasar no protesta. La fila se sienta a verlo coger, y alguien le corrige la postura. En la romana, por primera vez, la aguja llega adonde tiene que llegar.",
+                "tally": ""
+              },
+              {
+                "id": "romper_cajuela",
+                "label": "Romper la cajuela y que se vayan todos",
+                "ending": "b",
+                "advance": true,
+                "effect": {
+                  "hero": {
+                    "damage": 4,
+                    "stress": 6
+                  }
+                },
+                "text": "Tres golpes contra la piedra. Del doble fondo cae café de hace cuarenta años, y un confite de menta. La cadena se suelta. La mamá de Baltasar lo agarra de la oreja y se lo lleva calle abajo, detrás de los demás.",
+                "tally": ""
+              }
+            ]
+          }
+        }
+      },
+      "endings": {
+        "a": {
+          "item": "cajuela_cabal",
+          "text": "La gente cobra completo y se va cantando, ahora sí a toda voz. Entre las matas quedan dos manos, lentas, que todavía no aprenden. {name} les deja una taza servida.",
+          "after": "Cada cosecha, {name} sube a ver cómo va Baltasar. Le falta mucho. Le lleva café y no le da conversación. El año pasado, eso sí, le llevó un confite, y lo vio llorar un buen rato. Volvió sin contarle a nadie."
+        },
+        "b": {
+          "item": "confite_de_menta",
+          "text": "El recibidor queda vacío y la ceniza empieza a asentarse. {name} recoge el confite, le quita la tierra y se lo guarda. No es para comérselo.",
+          "after": "Hay gente en el pueblo que dice que Baltasar la sacó barata. {name} contesta que puede ser, y sirve más café. En la hacienda la medida ahora es a ojo, y siempre se pasa. «Que sobre», dice. «Que por una vez sobre.»"
+        }
+      }
+    },
+    {
+      "id": "pescador_pacifico",
+      "region": "sotanos",
+      "length": "corta",
+      "text": "«Esto no me lo va a creer nadie: yo nunca he pescado bien.» {name} se echa para atrás el sombrero. «Una vez saqué un pargo así, viejo, con cara de licenciado. Me habló. Que si lo soltaba, me dejaba la suerte. Lo solté. Desde entonces tiro la cuerda sin ver y sube algo. Los demás, nada. Medio muelle vendió la panga. Yo decía: “diay, mala marea”. Y ayer, en el aljibe de la hacienda, a cien kilómetros de la playa, había agua salada. Subiendo.»",
+      "again": "El balde de {name} amaneció con una nota mojada: «A quien corresponda: sigo esperando. Atentamente, don Pargo».",
+      "mission": {
+        "name": "La suerte prestada",
+        "text": "El mar se metió por debajo hasta los sótanos de la hacienda, a cobrar una suerte que no era regalada. Lo manda un pargo.",
+        "objective": "Hablar con los dos pescadores que se quedaron sin suerte y buscar a don Pargo en el aljibe. {name} tiene que ir.",
+        "tracker": "Buscar a don Pargo",
+        "tracker_back": "Llevar a %s hasta la entrada",
+        "done_text": "Cuentas claras con el mar.",
+        "fail_text": "%s se escurrió por una rendija y volvió al aljibe. Está ofendido.",
+        "bullets": [
+          "Hablar con el primer pescador",
+          "Hablar con el segundo pescador",
+          "Dar la cara en el aljibe"
+        ],
+        "goal": 3,
+        "reward_mult": 0.85,
+        "flavor": "vecino",
+        "flavors": {
+          "vecino": [
+            {
+              "name": "don Pargo",
+              "sex": "m",
+              "art": "don_pargo",
+              "text": "Diecisiete kilos, bigotes y muy buena dicción."
+            }
+          ]
+        },
+        "provisions": {
+          "balde_agua_de_pila": 0.7
+        },
+        "guest": {
+          "hp": 28,
+          "hit_pct": 18,
+          "carried_dmg_pct": 50,
+          "carry_mods": {
+            "speed": -2,
+            "dodge": -3
+          },
+          "camp_heal_pct": 30,
+          "heal_item": "balde_agua_de_pila",
+          "heal_pct": 45,
+          "death_stress": 12,
+          "leave_stress": 8,
+          "whole_min_pct": 75,
+          "whole_bonus_pct": 15,
+          "walk_label": "Que vaya a saltitos, con dignidad",
+          "lost_text": "%s se zafa del balde, dice «esto es una falta de respeto» y se mete por una alcantarilla."
+        },
+        "spots": [
+          {
+            "kind": "aljibe",
+            "min_share": 0.7,
+            "far": true
+          },
+          {
+            "kind": "colega",
+            "count": 2,
+            "min_share": 0.25
+          }
+        ],
+        "labels": {
+          "aljibe": [
+            "Aljibe salado"
+          ],
+          "colega": [
+            "Muelle de tablas en la bodega",
+            "Panga varada en el pasillo"
+          ]
+        },
+        "rooms": {
+          "colega": {
+            "name": "Pescador sin suerte",
+            "text": "Hay un pescador sentado, remendando una red que no ha sacado ni un zapato en doce años. Reconoce a {name}. «¡Diay, si llegó la buena mano del muelle!» Lo dice sin pizca de malicia, y por eso duele más. Huele a marea baja, a diez metros bajo tierra.",
+            "options": [
+              {
+                "id": "churchill",
+                "label": "Invitarlo a algo y contarle la verdad",
+                "light": 10,
+                "advance": true,
+                "effect": {
+                  "hero": {
+                    "stress": 5
+                  }
+                },
+                "outcome": {
+                  "stress_party": -5
+                },
+                "text": "{name} cuenta lo del pargo, con todo y bigotes. El otro se ríe diez minutos. Después deja de reírse. «Doce años», dice. Pero le hace campo en la tabla.",
+                "tally": "Colegas que ya saben lo del pargo: %d"
+              },
+              {
+                "id": "pescarle",
+                "label": "Tirar la cuerda por él y dejarle lo que salga",
+                "advance": true,
+                "outcome": {
+                  "add_item": {
+                    "id": "chicharron_de_olla",
+                    "qty": 1
+                  }
+                },
+                "effect": {
+                  "hero": {
+                    "stress": 3
+                  }
+                },
+                "text": "Una tirada, en un charco, en un sótano. Sale un róbalo de seis kilos. El otro mira el róbalo, el charco y a {name}. «No, pues», dice. Comparte el almuerzo, que es lo que tenía.",
+                "tally": "Róbalos sacados de un charco: %d"
+              },
+              {
+                "id": "red_enredo",
+                "label": "Ayudarle a jalar la red, que esta vez pesa",
+                "advance": true,
+                "fight": {
+                  "enemy_ids": [
+                    "susurro_aljibe",
+                    "rata_de_troje",
+                    "rata_de_troje"
+                  ],
+                  "text": "La red pesa porque algo viene agarrado del otro lado. Y no es corvina."
+                },
+                "text": "Limpian la red y la vuelven a tirar. Sale un zapato. «¡El primero en doce años!», grita el otro, y lo cuelga de un clavo con todo cariño.",
+                "tally": "Redes jaladas entre dos: %d"
+              }
+            ]
+          },
+          "aljibe": {
+            "name": "Aljibe salado",
+            "opens_at": 2,
+            "sealed_text": "El agua sube y baja, como respirando. Una voz muy correcta dice: «Primero hable con los perjudicados. Yo aquí lo espero».",
+            "text": "Don Pargo saca la cabeza, con los bigotes peinados. «Tome asiento. La suerte era prestada, y era la de todos: alguien tenía que quedarse sin ella.» Hay dos arreglos. {name} lo carga en un balde hasta el río y la suerte se reparte otra vez, pareja, y tendrá que aprender a pescar como cualquiera. O se la deja, y queda a su cargo: cada marea le toca llevársela a otro, y para {name}, nunca más.",
+            "options": [
+              {
+                "id": "al_balde",
+                "label": "Meterlo en el balde y llevarlo al río",
+                "ending": "a",
+                "effect": {
+                  "rescue": 0
+                },
+                "text": "«Con cuidado, que no soy bagre.» Don Pargo se acomoda en el balde, con media cola afuera, y pregunta si falta mucho. Detrás, el agua del aljibe empieza a bajar.",
+                "tally": ""
+              },
+              {
+                "id": "a_cargo",
+                "label": "Quedarse con el encargo de repartirla",
+                "ending": "b",
+                "advance": true,
+                "effect": {
+                  "hero": {
+                    "stress": 10
+                  }
+                },
+                "outcome": {
+                  "stress_party": -5
+                },
+                "text": "Se dan la mano. Bueno, la aleta. Don Pargo le entrega una cuerda mojada con un nudo por cada pescador del muelle. «Sin favoritismos», advierte. «Y para usted, ni un camarón.» Le da pena decirlo, y se le nota en los bigotes.",
+                "tally": ""
+              }
+            ]
+          }
+        }
+      },
+      "endings": {
+        "a": {
+          "item": "escama_de_don_pargo",
+          "text": "En el río, don Pargo se despide de cada uno por su nombre. Deja una escama en la mano de {name}. «No da suerte», aclara. «Es de recuerdo.» Y se va, a contracorriente, sin mirar.",
+          "after": "{name} pasó tres semanas sin sacar ni un catarro. A la cuarta, después de catorce horas, sacó un pargo de medio kilo. Lo anduvo enseñando por todo el muelle, y medio muelle aplaudió. La otra mitad andaba pescando."
+        },
+        "b": {
+          "item": "cuerda_de_los_nudos",
+          "text": "El agua salada se va por donde vino. {name} cuenta los nudos de la cuerda: treinta y siete. Con el suyo eran treinta y ocho, pero ese lo soltó don Pargo.",
+          "after": "En el muelle todos tienen ahora su día bueno, por turnos, y nadie entiende por qué {name} se alegra tanto con el pescado ajeno. Almuerza donde haya campo en la mesa. Siempre hay campo."
+        }
+      }
+    },
+    {
+      "id": "sabanero_guanacaste",
+      "region": "canaverales",
+      "length": "media",
+      "text": "«¡Uyuyuy, bajura!» El grito le sale a {name} más bajito que de costumbre. «En las fiestas de Santa Cruz bailaba yo con Chayo. Sonaba la marimba, y a media pieza se soltó un novillo. Le dije: “ya vuelvo, voy a amarrar el caballo”. Y agarré detrás del novillo, y de otro, y de una punta entera de ganado. Diecinueve años, compa. Ahora dicen que en los cañales se oye de noche una marimba que empieza la misma pieza y no la termina. La conozco. Es la mía.»",
+      "again": "Anoche se volvió a oír la marimba, hasta la misma nota. {name} tenía las espuelas puestas y no salió.",
+      "mission": {
+        "name": "La pieza sin terminar",
+        "text": "Hay un baile en medio del cañal que lleva diecinueve años a media pieza. Falta quien toque, y falta la pareja de Chayo.",
+        "objective": "Traer a los dos marimberos y al caballo, que sigue amarrado donde quedó, y llegar al salón. {name} tiene que ir.",
+        "tracker": "Volver al baile",
+        "done_text": "Se oyó la última nota.",
+        "bullets": [
+          "Juntar a los del baile (faltan tres)",
+          "Juntar a los del baile (faltan dos)",
+          "Juntar a los del baile (falta uno)",
+          "Entrar al salón"
+        ],
+        "goal": 4,
+        "reward_mult": 0.8,
+        "spots": [
+          {
+            "kind": "salon",
+            "min_share": 0.7,
+            "far": true,
+            "shown": true
+          },
+          {
+            "kind": "requinto",
+            "min_share": 0.25
+          },
+          {
+            "kind": "bajo",
+            "min_share": 0.3
+          },
+          {
+            "kind": "caballo",
+            "min_share": 0.2
+          }
+        ],
+        "labels": {
+          "salon": [
+            "Salón de baile en el cañal"
+          ],
+          "requinto": [
+            "Rancho del requinto"
+          ],
+          "bajo": [
+            "Corral del que toca los bajos"
+          ],
+          "caballo": [
+            "El caballo amarrado"
+          ]
+        },
+        "rooms": {
+          "requinto": {
+            "name": "El del requinto",
+            "text": "El que toca la melodía está sentado en una troja, con las baquetas en la mano y los brazos cruzados. Dice que él no vuelve a empezar esa pieza. «Ocho mil veces, compa. Ocho mil veces la primera mitad. ¿Usted sabe lo que es eso?»",
+            "options": [
+              {
+                "id": "cantarle",
+                "label": "Cantarle la segunda mitad",
+                "light": 10,
+                "advance": true,
+                "effect": {
+                  "hero": {
+                    "stress": -6
+                  }
+                },
+                "text": "{name} no se acuerda de toda la letra, pero sí de la tonada. El marimbero cierra los ojos. «Así era», dice. «Ya se me estaba olvidando que terminaba.» Y recoge las baquetas.",
+                "tally": "Marimberos convencidos con canto: %d"
+              },
+              {
+                "id": "reto",
+                "label": "Retarlo a un duelo de bombas",
+                "advance": true,
+                "outcome": {
+                  "stress_random": 5,
+                  "stress_party": -3
+                },
+                "text": "Bomba va, bomba viene. Van empatados hasta que {name} rima «requinto» con «vino tinto», y el otro se rinde por vergüenza ajena.",
+                "tally": "Duelos de bombas: %d"
+              }
+            ]
+          },
+          "bajo": {
+            "name": "El de los bajos",
+            "text": "El de los bajos quiere ir. El problema es el toro que tiene encima. Bueno, al lado. Lleva diecinueve años sin poder salir del corral, y se entretiene tocándole los bajos en la cerca. Al toro le gusta. Por eso no lo deja ir.",
+            "options": [
+              {
+                "id": "lazo_bajo",
+                "label": "¡Lazo al viento! Enlazar al animal",
+                "advance": true,
+                "fight": {
+                  "enemy_ids": [
+                    "boyero_maldito",
+                    "buey_de_ceniza"
+                  ],
+                  "text": "El lazo cae limpio en los cuernos. Es ahí cuando se dan cuenta de que el toro tenía boyero, y de que el boyero también tiene su genio."
+                },
+                "text": "{name} le quita el lazo con cariño y le da una palmada en el anca. «¡Buen animal, malas compañías!» El de los bajos sale por fin, con las piernas dormidas.",
+                "tally": "Animales enlazados: %d"
+              },
+              {
+                "id": "arrullo",
+                "label": "Arrullar al toro con canto de arreo",
+                "light": 14,
+                "advance": true,
+                "text": "Bajito, como se les canta de madrugada para que no se espanten. El toro dobla una rodilla, después la otra. El marimbero sale de puntillas. A la cuadrilla también le dio sueño.",
+                "tally": "Toros arrullados: %d"
+              },
+              {
+                "id": "brincar",
+                "label": "Que corra, y que {name} haga bulto",
+                "advance": true,
+                "effect": {
+                  "hero": {
+                    "damage": 7
+                  }
+                },
+                "text": "«¡Corra, compa!» Uno corre para un lado y {name} hace bulto para el otro. El plan funciona perfecto, para el de los bajos.",
+                "tally": "Veces que hizo bulto: %d"
+              }
+            ]
+          },
+          "caballo": {
+            "name": "El caballo amarrado",
+            "text": "Ahí está el caballo, amarrado al mismo poste. O sea que {name} sí lo amarró. Eso, diecinueve años después, quita una excusa. El caballo lo mira como miran los caballos cuando tienen razón.",
+            "options": [
+              {
+                "id": "disculpa",
+                "label": "Pedirle disculpas, de frente",
+                "advance": true,
+                "effect": {
+                  "hero": {
+                    "stress": 6
+                  }
+                },
+                "outcome": {
+                  "stress_party": -5
+                },
+                "text": "{name} se quita el sombrero y habla un rato largo. El caballo escucha y resopla una vez. Con eso quedan casi a mano. Le pisa una bota, para emparejar.",
+                "tally": "Disculpas a un caballo: %d"
+              },
+              {
+                "id": "guate",
+                "label": "Llevarle tapa de dulce",
+                "item": "tapa_de_dulce",
+                "advance": true,
+                "effect": {
+                  "hero": {
+                    "stress": -8
+                  }
+                },
+                "text": "El caballo se come la tapa entera, con papel. Después apoya la frente en el pecho de {name}, y ahí se quedan. Hay amistades que se arreglan con dulce.",
+                "tally": "Caballos contentados con dulce: %d"
+              }
+            ]
+          },
+          "salon": {
+            "name": "Salón de baile en el cañal",
+            "opens_at": 3,
+            "sealed_text": "Un piso de tablas en medio de la caña, con farolitos. Alguien espera de espaldas, con una flor en el pelo. La marimba está sola. Sin músicos y sin caballo, {name} no tiene cara para entrar.",
+            "text": "La marimba arranca. Chayo se vuelve, con la misma edad de aquella noche. «¿Ya amarró el caballo?» Bailan. Pisan las mismas tablas y se ríen de lo mismo. Y viene la nota. Si la pieza sigue hasta el final, el salón se apaga y Chayo por fin descansa. Si {name} levanta la mano y pide «¡otra!», la dejan a medias otra vez, y habrá baile todos los años.",
+            "options": [
+              {
+                "id": "hasta_el_final",
+                "label": "Bailar hasta la última nota",
+                "ending": "a",
+                "advance": true,
+                "effect": {
+                  "hero": {
+                    "stress": 10
+                  }
+                },
+                "text": "La segunda mitad es más linda que la primera. Nadie la había oído en diecinueve años. En la última vuelta Chayo le acomoda el sombrero. «Se tardó», dice. «Pero volvió.» La nota se queda en el aire un ratito, y después ya no.",
+                "tally": ""
+              },
+              {
+                "id": "otra",
+                "label": "Levantar la mano: «¡Otra, otra!»",
+                "ending": "b",
+                "advance": true,
+                "effect": {
+                  "hero": {
+                    "stress": -8
+                  }
+                },
+                "outcome": {
+                  "stress_party": 4
+                },
+                "text": "«¡Otra!», y la marimba vuelve al principio. El del requinto suelta una mala palabra. Chayo suelta la carcajada. «Un baile por año, y ni uno más», dice, levantando el dedo. «Y si no viene, la termino yo sola con los músicos.»",
+                "tally": ""
+              }
+            ]
+          }
+        }
+      },
+      "endings": {
+        "a": {
+          "item": "baqueta_de_marimba",
+          "text": "Se apagan los farolitos, uno por uno. Queda una tabla del piso, y encima, una baqueta. El caballo espera a {name} sin que nadie lo haya amarrado.",
+          "after": "{name} aprendió la segunda mitad en la marimba, con dos dedos. La toca mal, y despacio. Cuando la termina se queda un rato en silencio, cosa que en gente de la bajura llama la atención."
+        },
+        "b": {
+          "item": "flor_de_chayo",
+          "text": "Amanece, y el salón se va con el rocío. {name} tiene una flor en el ojal y un compromiso para el año entrante. El del requinto pide aumento.",
+          "after": "En la hacienda hay un día marcado en el almanaque, con un corazón mal dibujado. Ese día no hay novillo que valga. {name} plancha la camisa desde una semana antes, y al caballo lo amarra dos veces."
+        }
+      }
+    },
+    {
+      "id": "chaman_bribri",
+      "region": "bosque",
+      "length": "media",
+      "text": "{name} reparte cacao caliente y espera a que todos tengan. Después habla. «Mi abuela me enseñó hasta dónde llegaba el bosque que cuidaba la familia. Un año amaneció más pequeño. El mayordomo de esta hacienda había corrido las estacas de noche, y el patrón firmó el papel sin preguntar. Ella fue a hablar siete veces. Siete veces le dieron una cita.» Toma un sorbo. «Las estacas siguen ahí. Hoy la hacienda es de ustedes. Me gustaría ir a verlas juntos.»",
+      "again": "{name} dice que no hay prisa. El bosque ha esperado sesenta años. Pero la quebrada bajó más turbia esta mañana.",
+      "mission": {
+        "name": "Las estacas",
+        "text": "Hace sesenta años la hacienda corrió su lindero y se quedó con un pedazo de bosque que no era suyo. Las estacas siguen ahí, y alguien las cuida todavía.",
+        "objective": "Quitar las dos estacas, limpiar la naciente y llegar al lindero viejo, donde espera la comunidad. {name} tiene que ir.",
+        "tracker": "Devolver el lindero a su lugar",
+        "done_text": "El lindero volvió a su lugar.",
+        "bullets": [
+          "Quitar estacas y limpiar la naciente (faltan tres)",
+          "Quitar estacas y limpiar la naciente (faltan dos)",
+          "Quitar estacas y limpiar la naciente (falta una)",
+          "Llegar al lindero viejo"
+        ],
+        "goal": 4,
+        "reward_mult": 0.7,
+        "spots": [
+          {
+            "kind": "lindero",
+            "min_share": 0.7,
+            "far": true
+          },
+          {
+            "kind": "estaca",
+            "count": 2,
+            "min_share": 0.25,
+            "shown": true
+          },
+          {
+            "kind": "naciente",
+            "min_share": 0.4
+          }
+        ],
+        "labels": {
+          "lindero": [
+            "El lindero viejo"
+          ],
+          "estaca": [
+            "Estaca del camino",
+            "Estaca del guayacán"
+          ],
+          "naciente": [
+            "La naciente"
+          ]
+        },
+        "rooms": {
+          "estaca": {
+            "name": "Estaca de la hacienda",
+            "text": "Una estaca de hierro con el sello de la hacienda, clavada entre las raíces de un árbol que ya estaba ahí. El árbol creció alrededor. {name} pone la mano en el tronco y no dice nada por un momento. «No tiene la culpa la estaca», dice al fin.",
+            "options": [
+              {
+                "id": "con_cuidado",
+                "label": "Sacarla sin lastimar el árbol",
+                "light": 14,
+                "advance": true,
+                "effect": {
+                  "hero": {
+                    "stress": -5
+                  }
+                },
+                "text": "Toma tiempo. {name} va diciendo dónde aflojar y dónde esperar. Cuando sale, el hueco es del tamaño de un puño. «Eso cierra», dice. «Despacio, pero cierra.»",
+                "tally": "Estacas sacadas con cuidado: %d"
+              },
+              {
+                "id": "guardas",
+                "label": "Hablar con quienes la vigilan",
+                "advance": true,
+                "fight": {
+                  "enemy_ids": [
+                    "lenador_penado",
+                    "peon_penado",
+                    "lenador_penado"
+                  ],
+                  "text": "Son peones de la hacienda, muertos hace mucho, con órdenes de no dejar pasar a nadie. {name} les habla primero. Escuchan. Pero las órdenes pueden más."
+                },
+                "text": "«Ya no tienen que cuidar esto», les dice {name}. Uno pregunta quién lo manda a decir. La cuadrilla se mira: hoy la hacienda son ellos. «Nosotros», contestan.",
+                "tally": "Guardas relevados: %d"
+              },
+              {
+                "id": "entre_todos",
+                "label": "Sacarla entre todos, a pulso",
+                "advance": true,
+                "outcome": {
+                  "damage_random": 4,
+                  "stress_party": -3
+                },
+                "text": "La hacienda la clavó, la hacienda la saca. Pesa más de lo que parece, y nadie se queja. {name} los deja hacer.",
+                "tally": "Estacas sacadas a pulso: %d"
+              }
+            ]
+          },
+          "naciente": {
+            "name": "La naciente",
+            "text": "De aquí toma agua la gente de abajo. Alguien botó en ella barriles viejos con el sello de la hacienda, y ahí se quedaron. El agua sale igual, terca, por un lado. {name} se arrodilla, mira el fondo y señala por dónde empezar.",
+            "options": [
+              {
+                "id": "limpiar",
+                "label": "Sacar los barriles y limpiar el fondo",
+                "light": 10,
+                "advance": true,
+                "effect": {
+                  "hero": {
+                    "damage": 2
+                  }
+                },
+                "outcome": {
+                  "stress_party": -6
+                },
+                "text": "Horas con el agua a la rodilla, pasando barro de mano en mano. Al final se ve la arena del fondo moviéndose. {name} espera a que el barro baje, prueba el agua y dice que sí con la cabeza.",
+                "tally": "Nacientes limpias hasta el fondo: %d"
+              },
+              {
+                "id": "desviar",
+                "label": "Abrirle paso al agua y volver con más gente",
+                "advance": true,
+                "outcome": {
+                  "stress_party": 3
+                },
+                "text": "Quitan lo peor y abren un canal con las manos. No es la solución, y {name} lo dice. Pero hoy, abajo, el agua llega limpia. El resto se hace el sábado, con quien quiera venir.",
+                "tally": "Nacientes con el paso abierto: %d"
+              }
+            ]
+          },
+          "lindero": {
+            "name": "El lindero viejo",
+            "opens_at": 3,
+            "sealed_text": "Donde termina el camino hay gente esperando, sentada, conversando sin apuro. {name} los saluda desde lejos. «Todavía no», dice. «Primero lo que vinimos a hacer.»",
+            "text": "Hay una mesa, bancas y personas de todas las edades. Aquí no decide {name}, ni decide la hacienda: se conversa. Unos piden un papel nuevo, con el lindero donde iba, firmado por la hacienda, porque sin papel vendrá otro con estacas. Otros dicen que el bosque nunca necesitó una raya, y que lo que hace falta es gente que lo cuide y lo camine. Al final le preguntan a la cuadrilla qué está dispuesta a cumplir.",
+            "options": [
+              {
+                "id": "sin_raya",
+                "label": "Venir a cuidarlo con ellos, sin raya",
+                "ending": "a",
+                "advance": true,
+                "outcome": {
+                  "stress_party": -8
+                },
+                "text": "Se acuerda un calendario: quién viene, qué días y a qué. Una muchacha lo apunta todo, y pone a la hacienda en la limpieza de los sábados. {name} sonríe. «Prometer es fácil», dice. «Los sábados son temprano.»",
+                "tally": ""
+              },
+              {
+                "id": "con_papel",
+                "label": "Firmar el papel que devuelve la tierra",
+                "ending": "b",
+                "light": 10,
+                "advance": true,
+                "outcome": {
+                  "stress_party": -4
+                },
+                "text": "Se lee en voz alta, dos veces, y se corrige una vez. Firma la hacienda, firman ellos. Una señora mayor pide verlo de cerca y pasa el dedo por la línea. «Aquí era», dice. {name} mira para otro lado un momento.",
+                "tally": ""
+              }
+            ]
+          }
+        }
+      },
+      "endings": {
+        "a": {
+          "item": "taza_de_jicara",
+          "text": "Se reparte cacao. A cada uno de la cuadrilla le toca una jícara, y le explican que se devuelve el sábado. {name} se queda con la suya.",
+          "after": "Han ido todos los sábados menos uno, y ese se los recordaron. Las huellas del guatuso ya llegan hasta donde estaba la primera estaca. {name} dice que el bosque no agradece ni reclama. Pero que se nota."
+        },
+        "b": {
+          "item": "mapa_corregido",
+          "text": "Las dos estacas viejas quedan sobre la mesa, de pisapapeles. {name} dobla la copia del mapa con cuidado. «Mi abuela habría pedido una cita para venir a verlo», dice. Y se ríe.",
+          "after": "El papel ya está inscrito. La hacienda tuvo que ir siete veces al Registro, y las siete le dieron una cita. Una copia está en la escuela de la comunidad. Con la otra, {name} le enseña a la gente joven hasta dónde llega."
         }
       }
     }
