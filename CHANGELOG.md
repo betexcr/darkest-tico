@@ -42,8 +42,10 @@ Add your lines under `## [Sin publicar]` in the same commit as the change.
 - Las letras y la leyenda del mapa también crecen con «Tamaño del texto».
 - **Otra vuelta:** quien ya terminó una campaña puede empezar otra con cláusulas nuevas en el contrato del abuelo. Hay diez y se firman una por una: menos Luz, precios de turista, espantos más duros, la muerte sin apelación. Cada una suma a la *Condena*, que queda anotada con el final. Necesita una partida libre y no se trae nada de la anterior.
 - **El Pozo sin Fondo:** al terminar la campaña, el pozo del patio amanece seco y con escalera. Pisos sin fin, cada uno más duro, con espantos de todas las regiones: fogata cada tres, un jefe cuidando la escalera cada cinco. En cada descanso se decide: bajar más o salir con lo ganado. Si la cuadrilla cae, lo guardado se queda abajo. El piso más hondo queda de marca para todas las partidas. También sirve en campañas ya ganadas.
+- Las últimas seis historias de los héroes: Cazadora de Cerro, Artesano de Sarchí, Cafetalera, Pescador del Pacífico, Sabanero de Guanacaste y Chamán Bribri. Ya los dieciséis oficios tienen la suya, cada una con dos finales.
 
 ### Dev notes
+- P9-30c: the last six personal quests and 12 `class_only` accessories; guests with their own portrait and button.
 - P9-12a: `data/clauses.json`, `clauses.gd`, `GameState.clauses` (saved in v25), Records `wins` / `round_open`, `playtest_campaign.gd --clauses`.
 - P9-12b: the descent (`data/descent.json`, `descent.gd`, `descent_state.gd`, `descent_flow.gd`), `missions.json` `special`, `tools/sim_descent.gd`, `tools/sim_screen.gd`, `playtest_campaign.gd --fast`.
 - Gamepad support (P9-81): `Gamepad` autoload, `PadHost` per screen, `tests/test_gamepad.gd`.

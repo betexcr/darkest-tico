@@ -1478,7 +1478,12 @@ Every P9 task follows AGENTS §2 and §4, and also:
     - Each plays differently: Guachimán, four stops with footsteps catching up; Médica, a cool box that takes 3 alforja slots; Curandero, close the stalls that sell his fake remedy; Exorcista, rub out the seals, then a named elite fight or none; Maestra, three pupils with a room each; Pistero, a rider chasing the party all the way.
     - The stories survive closing the game at any point (P9-13): `tests/test_quest_resume.gd` plays three on the real screen, closing at every kind of moment, and closes at the last room, its result and the news for both endings of all ten.
     - `expedition_screen.gd`: the wide event panel now starts at 200 characters (was 260), so three-choice rooms fit at text size 1.3.
-- **P9-30c · M · The last 6**, with the Chamán Bribri written respectfully (owner 2026-11-26). Status: `in-progress (Claude Code, betomm/kind-shannon-q7eqk0, 2026-12-22)` · Depends: P9-30a
+- **P9-30c · M · The last 6**, with the Chamán Bribri written respectfully (owner 2026-11-26). Status: `review` (Claude Code, `betomm/kind-shannon-q7eqk0`, 2026-12-23: the last six stories (Cazadora de Cerro, Artesano de Sarchí, Cafetalera, Pescador del Pacífico, Sabanero de Guanacaste, Chamán Bribri): all 16 classes have one. Met: each quest can be finished and failed; a hero's death ends it cleanly. Open: the owner reads the texts; **a Bribri reader has to read the Chamán's story, *Las estacas*, before release** (doc 08 §6); 12 icons and 2 portraits in the art queue.) · Depends: P9-30a
+  - Built:
+    - Six quests in `data/class_quests.json` and 12 `class_only` accessories. `QUEST_CLASSES_PENDING` in the validator is empty: a new class now needs its story.
+    - Each plays differently: Cazadora, a trail to read in order, few words; Artesano, wheel pieces that fill the alforja and draw the church's dead; Cafetalera, a night that eats Luz until the pickers leave; Pescador, a talking snapper to carry out in a bucket; Sabanero, two musicians and an offended horse; Chamán, putting right what the hacienda did, where every fight can be avoided.
+    - A guest may have its own portrait (`flavors.vecino[].art` → `vecino_<art>.png`) and its own "on foot" button (`guest.walk_label`). Nachito (P9-30a) no longer shows the grown-up neighbour's face: no picture until his exists.
+    - Long event texts use the wide panel from 180 characters (was 200), so the panel for who carries the guest fits at text size 1.3; this helps the rescue mission too.
 - Done when: [x] each quest can be finished and failed; [x] a hero's death ends it cleanly; [ ] owner reads the texts
 
 ### P9-31 · L→ split · Specializations

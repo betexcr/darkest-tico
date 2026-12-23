@@ -17,6 +17,18 @@ Newest entry first. Every agent session ends by adding an entry here (rules: [..
 
 ---
 
+## 2026-12-23 (119) — P9-30c — the last six personal quests
+- **Agent / branch:** Claude Code (orchestrator + task agent) / `betomm/kind-shannon-q7eqk0`
+- **Status after session:** P9-30c review.
+- **P9-30c:**
+  - Changed: data, manifest, docs 03 and 13 §3.10, `mission_state.gd` (`guest_picture`, `guest_walk_label`), `mission_flow.gd`, `expedition_screen.gd`, `i18n.gd` + `extract_strings.py` (`walk_label`).
+  - Verified: full suite 70 of 70 on the merged branch; after it only the numbers of the Pescador's two accessories changed, checked with the related tests; `test_class_quests` (16 quests, 8 seeds, both endings, both sexes); `test_quest_resume` closes the game at the final choice of all 32 endings; every room looked at on screen at text size 1.3. Accessories: 200 chains per item and region, as in P9-30a: averages over both regions from −4.0 (Jícara para el cacao) to +5.9 points (Escama de don Pargo, two seeds) of the reference mean, about 3 points of noise each. The Pescador's two came out at +8.3 and +10.8 and were trimmed (now +5.9 and +3.0 over two seeds); the Escama still reads +9 to +12 in the bosque alone.
+  - Not verified: a human playing one from start to end; the real icons and portraits; the texts are not in English yet.
+  - Decided for the owner:
+    - *Las estacas*: sixty years ago the hacienda moved its boundary stakes and the abuelo signed without asking (in line with his notebooks). No ceremony is shown or invented, the cacao is only a drink that is shared, and at the end the community asks the party what it will keep to. This adds a fault of the abuelo's to the story.
+    - In the Cazadora's story one ending puts an old, hurt wildcat to sleep with one shot. Nothing is shown.
+- **Next step:** P9-10e and P9-90e are being finished; then P9-98 (balance).
+
 ## 2026-12-23 (118) — P9-12a, P9-12b — Otra vuelta and El Pozo sin Fondo
 - **Agent / branch:** Claude Code (orchestrator + task agent) / `betomm/kind-shannon-q7eqk0`
 - **Status after session:** P9-12a done; P9-12b done.
