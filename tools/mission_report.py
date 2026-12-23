@@ -11,7 +11,9 @@ difference with the boss hunt of the same difficulty), what it costs the party, 
   worth   net + RELIQUIA per Reliquia + FRAGMENTO per Fragmento (bosses only) + XP per point of experience of
           each hero (the prices the bot compares the week's encargos with), as a share of the boss hunt's
 --by-region: cleared % per region too. --curve: whole campaigns instead (weeks to the ending, deaths, colones
-and Reliquias by week), one group per file.
+and Reliquias by week), one group per file. --bands (P9-98): cleared % per tier against the owner's bands
+(doc 01 §6), whole and by region, season, bonds and paths, with the standard error between campaigns; every
+file together.
 """
 import json
 import math
@@ -148,6 +150,45 @@ def campaigns(rows):
             print(f"| {tier}, {'boss hunts' if boss else 'other missions'} | " + " | ".join(out) + " |")
 
 
+BANDS = {"aprendiz": "85–90", "veterano": "70–80", "campeon": "55–70"}
+
+
+def bands(rows):
+    """--bands: a campaign's expeditions go up and down together, so the error is between campaigns."""
+    def cell(c):
+        if not c:
+            return "—"
+        p = sum(map(won, c)) / len(c)
+        by = defaultdict(lambda: [0, 0])
+        for r in c:
+            g = by[(r["file"], r.get("seed"), r.get("campaign", 1))]
+            g[0] += won(r)
+            g[1] += 1
+        m = len(by)
+        se = math.sqrt(sum((a - p * b) ** 2 for a, b in by.values()) * m / max(m - 1, 1)) / len(c)
+        return f"{100 * p:.0f} ± {100 * se:.0f} ({len(c)})"
+
+    def line(name, test):
+        print(f"| {name} | " + " | ".join(cell([r for r in rows if r.get("difficulty") == t and test(r)]) for t in TIERS) + " |")
+
+    print("\n| Cleared % ± s.e. (expeditions) | " + " | ".join(f"{t} ({BANDS[t]})" for t in TIERS) + " |")
+    print("|---|" + "---:|" * len(TIERS))
+    line("**all**", lambda r: True)
+    line("weeks 1–8", lambda r: r["week"] <= 8)
+    line("weeks 1–24", lambda r: r["week"] <= 24)
+    line("boss hunts", lambda r: r.get("mission", "jefe") == "jefe")
+    line("other missions", lambda r: r.get("mission", "jefe") != "jefe")
+    for g in ["sotanos", "bosque", "canaverales", "pueblo_fantasma", "ruinas_volcanicas", "porton"]:
+        line(g, lambda r: r["region"] == g)
+    for g in sorted({r.get("season") or "" for r in rows}):
+        line(g or "no season", lambda r: (r.get("season") or "") == g)
+    for b in range(4):
+        line(f"{b}{'+' if b == 3 else ''} bonds in the party", lambda r: min(int(r.get("bonds", 0)), 3) == b)
+    for b in range(5):
+        line(f"{b} paths in the party", lambda r: int(r.get("paths", 0)) == b)
+    print("| deaths per expedition | " + " | ".join(f"{mean([r for r in rows if r.get('difficulty') == t], 'deaths'):.2f}" for t in TIERS) + " |")
+
+
 def main():
     args = sys.argv[1:]
     rows = []
@@ -159,6 +200,9 @@ def main():
         sys.exit(__doc__)
     if "--curve" in args:
         campaigns(rows)
+        return
+    if "--bands" in args:
+        bands(rows)
         return
     table(rows)
     if "--by-region" in args:

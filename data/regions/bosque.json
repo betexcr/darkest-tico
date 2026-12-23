@@ -19,10 +19,10 @@
   "objective_reward_colones": 1100,
   "region_level": 1,
   "difficulty_mods": {
-    "_doc": "P7-07: this region's tier on top of progression.json (resolve_system.gd expedition). Veterano here was cleared 67% by the campaign bot over 10 seeds (band 70-80): parties come home on stress over the whole route, not on the fights.",
-    "veterano": {
-      "enemy_stress": 0.85
-    }
+    "_doc": "P7-07 / P9-98 (2026-12-23): this region's tiers on top of progression.json (resolve_system.gd expedition), so that every region clears near the middle of the tier's band with the parties that reach it (docs/playtests/2026-12-23-p9-98.md).",
+    "aprendiz": { "enemy_hp": 1.08, "enemy_dmg": 1.06, "enemy_stress": 1.06 },
+    "veterano": { "enemy_hp": 0.98, "enemy_dmg": 0.98, "enemy_stress": 0.85 },
+    "campeon": { "enemy_hp": 1.0, "enemy_dmg": 1.0, "enemy_stress": 1.0 }
   },
   "hazards": [
     {
