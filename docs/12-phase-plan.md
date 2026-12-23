@@ -1206,7 +1206,7 @@ Order: P7-01 → P7-02 / P7-03 / P7-04 → P7-05 → P7-06 → P7-07 → P7-08 /
 - Class parity across 16 classes (sim, every class within a band of the median), boss difficulty ramps across regions and tiers, economy faucet/sink equilibrium over a whole campaign (bank slope, Reliquias and Fragmentos spent), class diversity in the bot's winning parties. Reports in `docs/playtests/`.
 - Built (2026-12-21): `progression.json` `max_level_cap` (Aprendiz 4, Veterano 5: level 6 moves up to Campeón in every region); region `difficulty_mods` (Pueblo Aprendiz ×1.2 / ×1.1, Portón Aprendiz ×1.1, Portón Campeón ×0.85, Bosque Veterano stress ×0.85); skill numbers for the Pistero, Artesano and Médica, and *Triage Urbano* leaves the ally sobado (orchestrator's choice for the Médica as the only healer); the campaign bot keeps 8 heroes, rotates them, hires for class mix, upgrades gear and keeps 2 000 ₡. 10-seed soak: Aprendiz 83%, Veterano 76%, Campeón 57%, 9 of 10 campaigns to the finale, every `--targets` band passes. Doc 01 §6, doc 04 §3.6 / §9.
 - Done when: [x] class band (all 16 within ±8 of the median; the Médica as the only healer 75.9 after Triage's sobado); [x] boss ramp table; [x] economy slope chart (bank by week, +284 ₡/week); [x] report (`docs/playtests/2026-12-21-p7-07.md`)
-- Left over: fresh level-0 B-teams flee the Sótanos for weeks (Sótanos Aprendiz 70%); the full 10-seed soak predates Bosque Veterano ×0.85 stress (Bosque-only A/B 0 of 22 → 10 of 28); the next full soak should confirm it lands in 70–80.
+- Left over: fresh level-0 B-teams flee the Sótanos for weeks (Sótanos Aprendiz 70%); the full 10-seed soak predates Bosque Veterano ×0.85 stress (Bosque-only A/B 0 of 22 → 10 of 28); the next full soak should confirm it lands in 70–80. **Superseded (2026-12-23):** a confirming soak failed on Bosque Veterano and class spread, and P9-98 then rebalanced every tier; nothing is left to do here.
 
 ### P7-08 · M · QA regression suite
 - Status: `review` (Claude Code, `betomm/blissful-dijkstra-f06pdx`, 2026-12-19: the owner runs the screenshot diff once against a real release baseline, doc 14 §2 step 4) · Depends: P7-01–P7-04 · Spec: `06` §4
@@ -1301,9 +1301,10 @@ Broken down 2026-12-19 (same mandate). Doc 06 §5: a stable day-1 patch, a hotfi
 - Done when: [x] the workflow builds the three and starts each one on its own system; [x] the draft release holds the three downloads and the steps for Mac; [ ] somebody played it on a real Mac; [ ] the owner published it
 
 ### P8-11 · S · The game brings its own symbols
-- Status: `todo` · Depends: P8-10 · Spec: `10` "Accessibility"
+- Status: `review` (Claude Code, `betomm/blissful-dijkstra-f06pdx`, 2026-12-23: looked at on Linux with system fonts off; the owner looks at it on Windows) · Depends: P8-10 · Spec: `10` "Accessibility"
+- Built: `assets/fonts/tico_symbols.ttf` (22 symbols, 17 KB, cut from DejaVu Sans by `tools/build_symbol_font.py`), put behind the default font by `ui_theme.gd` `add_symbols()`; `tests/test_symbol_font.gd` reads every script, scene, data and locale text.
 - Found by P8-10: the game has no font of its own (Godot's Open Sans), and it lacks ₡ ⚠ ✔ ✕ ✗ ▲ ▼ ▸ ▾ ◆ ◇ ○ ● and the arrows. Each system lends its own font, so they look different per machine (⚠ and ✔ come from the emoji font on Windows), cost 17 MB there, and may be missing on a Linux without such fonts. Bundle a small font with only these symbols as a fallback, with its licence in the credits.
-- Done when: [ ] every symbol the game shows comes from a bundled font (a test checks it); [ ] the licence is credited; [ ] looked at on Windows and Linux
+- Done when: [x] every symbol the game shows comes from a bundled font (a test checks it); [x] the licence is credited; [ ] looked at on Windows and Linux (Linux yes)
 
 ---
 

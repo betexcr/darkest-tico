@@ -6,6 +6,13 @@ Add your lines under `## [Sin publicar]` in the same commit as the change.
 
 ## [Sin publicar]
 
+### Para jugadores
+- **Arreglado:** los símbolos del juego (₡, ✔, ⚠, las flechas) se ven igual en todas las computadoras; ya no dependen de las letras instaladas en cada una.
+- La Pistera y el Sabanero tienen poses de pelea nuevas, más parecidas a su retrato.
+
+### Dev notes
+- P8-11: symbol font cut from DejaVu Sans (`assets/fonts/`, `tools/build_symbol_font.py`), behind Godot's default font.
+
 ## [0.8.1-beta] — 2026-12-23
 
 Segunda versión de prueba, con mucho nuevo: también hay versión para Mac, la expedición se guarda sola, se puede jugar con mando y todo está en inglés. Las partidas de la 0.8.0 siguen sirviendo; una partida abierta en esta versión ya no se abre en la anterior.

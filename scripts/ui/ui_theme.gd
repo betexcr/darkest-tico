@@ -23,7 +23,20 @@ const FOCUS := Color(1.0, 0.9, 0.55, 1.0)
 const FOCUS_WIDTH := 3
 ## Godot's own default font size; "Tamaño del texto" scales it.
 const DEFAULT_FONT_SIZE := 16
+## P8-11: ₡, ✔, ⚠, the arrows… Godot's default font lacks them and would borrow each system's own.
+## A new symbol goes in tools/build_symbol_font.py (tests/test_symbol_font.gd says which).
+const SYMBOL_FONT := preload("res://assets/fonts/tico_symbols.ttf")
 const EDGE_DISABLED := Color(0.28, 0.23, 0.17, 0.8)
+
+
+## Puts the symbol font behind the default one, for every text: themes, bold card titles
+## (a FontVariation of it) and code that draws with the default font.
+static func add_symbols() -> void:
+	var font: Font = ThemeDB.fallback_font
+	if not font.fallbacks.has(SYMBOL_FONT):
+		var list: Array[Font] = font.fallbacks
+		list.append(SYMBOL_FONT)
+		font.fallbacks = list
 
 
 ## `text_scale`: the "Tamaño del texto" setting (P7-01); it scales the default font size,

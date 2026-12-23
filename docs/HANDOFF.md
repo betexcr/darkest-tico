@@ -17,6 +17,16 @@ Newest entry first. Every agent session ends by adding an entry here (rules: [..
 
 ---
 
+## 2026-12-23 (127) — P8-11, P6-21/23 — bundled symbols; Pistera and Sabanero sprites
+- **Agent / branch:** Claude Code / `betomm/blissful-dijkstra-f06pdx` (sprites merged into `main` at b249b41 on the owner's word; P8-11 is not in `main` yet)
+- **Status after session:** P8-11 review. P6-21, P6-22, P6-23, P6-25, P8-08 still open: the art queue is running.
+- **Changed:** `assets/fonts/tico_symbols.ttf` + licence, `tools/build_symbol_font.py`, `ui_theme.gd` `add_symbols()`, `tooltip_styler.gd`, credits in `settings_card.gd`, export presets (ship the licence), `tests/test_symbol_font.gd`, English for two texts. Pistera redrawn with black hair; Sabanero redrawn without horses; face pass on both.
+- **Verified:** the font, contrast and UI audit tests pass; the full suite was still running when this was written; validator 0 errors, 2 warnings (press pictures). Symbols rendered on Linux with system fonts switched off.
+- **Not verified / risks:** the symbols on Windows and Mac. No exported build was made. The Sabanero's vest is tan in four of his poses and blue denim in his portrait: twelve redraws all came out tan.
+- **Decided for the owner:** symbols come from DejaVu Sans regular, not bold (₡ reads better at small sizes). The P7-07 retune this branch had pending is dropped: P9-98 rebalanced every tier.
+- **Decisions needed:** is the Sabanero's tan vest fine, or should it be recoloured blue?
+- **Next step:** art, one Stable Diffusion process at a time. For each of pistero_motocross (attack), cafetalera (attack, hurt), cafetalera_m (ailment, hurt), artesano_sarchi_f (dead), pescador_pacifico_f (hurt): `sd_sprites.py --only <id> --states <s> --force --redo-tries 3 --preview-dir <dir>` (needs the raw sheet in `tools/.sprite_cache/`; without it run `--only <id> --force` first and restore the good poses with git), copy the pick with its metadata, set `redo_seeds`, then `sd_faces.py --only <id> --states <s>` (never `dead`). Then the 37 armor icons (P8-08: manifest entries with "hanging on an iron hook", `sd_local.py --force --only …`) and the press key art (`--only press_key_art press_capsule_tall --try-seeds 4`).
+
 ## 2026-12-23 (126) — P8-12 — 0.8.1-beta, with a Mac build
 - **Agent / branch:** Claude Code / `release/0.8.1-beta` (from `main` 2f2a6b3)
 - **Status after session:** P8-12 review.

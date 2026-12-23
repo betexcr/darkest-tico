@@ -1,46 +1,22 @@
 {
   "id": "sprite_pistero_motocross_attack",
-  "prompt": "character sheet, young man, short black hair, black t-shirt, silver chain necklace, muddy brown work trousers, knee guards, tall motocross boots, six poses, same clothes and a steel tire wrench in each, full body, plain flat grey background, dark gothic oil painting, folk horror, rim lighting, muted earthy colors, painterly",
+  "prompt": "young man, short black hair, black t-shirt, silver chain necklace, muddy brown work trousers, knee guards, tall motocross boots, facing left, violent lunge, right arm raising a steel tire wrench toward the left, snarling, full body, plain grey background, dark gothic oil painting, folk horror, rim lighting, muted earthy colors, painterly",
   "negative_prompt": "wheel, wheels, tire, spokes, woman, helmet, goggles, motorcycle, bicycle, empty hands, dancing, jungle, plants, foliage, trees, building, scenery, room, multiple characters, duplicate, candle, fire, cropped, close-up, sketch, signature, text, watermark, photo, 3d render, anime, blurry, lowres, deformed face, extra limbs, extra fingers",
-  "seed": 5340,
+  "seed": 5341,
+  "sheet_seed": 5340,
   "steps": 20,
   "cfg_scale": 7.0,
   "sampler": "DPM++ 2M Karras",
-  "resolution": "960x960 sheet, cell 2 of 6",
-  "mode": "sheet",
+  "resolution": "512x768, scaled into a 320x480 cell",
+  "mode": "txt2img",
   "pose_control": "lllyasviel/control_v11p_sd15_openpose",
+  "weapon_control": "lllyasviel/control_v11p_sd15_scribble",
   "reference": {
-    "image": "assets/portraits/pistero_motocross.png",
-    "ip_adapter": "h94/IP-Adapter/models/ip-adapter-plus_sd15.safetensors",
-    "scale": 0.6
+    "image": "assets/sprites/pistero_motocross/idle.png (padded square on grey)",
+    "ip_adapter": "h94/IP-Adapter/models/ip-adapter-plus_sd15.safetensors"
   },
   "cutout": "isnet-general-use",
   "model": "Lykon/dreamshaper-8",
   "generator": "tools/sd_sprites.py (diffusers)",
-  "timestamp": "2026-12-20T21:10:22+00:00",
-  "redo": {
-    "prompt": "young man, short black hair, black t-shirt, silver chain necklace, muddy brown work trousers, knee guards, tall motocross boots, facing left, violent lunge, right arm raising a steel tire wrench toward the left, snarling, full body, plain grey background, dark gothic oil painting, folk horror, rim lighting, muted earthy colors, painterly",
-    "seed": 5341,
-    "mode": "txt2img + openpose + portrait",
-    "strength": 0.9
-  },
-  "face_pass": {
-    "tool": "tools/sd_faces.py",
-    "detector": "opencv/face_detection_yunet/face_detection_yunet_2023mar.onnx",
-    "face_box": [
-      103,
-      80,
-      28,
-      37
-    ],
-    "prompt": "close-up of the face of young man, short black hair, black t-shirt, silver chain necklace, muddy brown work trousers, knee guards, tall motocross boots, detailed face, clear eyes, dark gothic oil painting, folk horror, rim lighting, muted earthy colors, painterly",
-    "negative_prompt": "deformed face, asymmetric eyes, extra eyes, melted face, blurry, lowres, bad anatomy, text, watermark, signature, photo, 3d render, anime, mask",
-    "seed": 7101,
-    "strength": 0.5,
-    "steps": 30,
-    "cfg_scale": 6.0,
-    "reference": "assets/portraits/pistero_motocross.png (face crop)",
-    "ref_scale": 0.5,
-    "model": "Lykon/dreamshaper-8"
-  }
+  "timestamp": "2026-12-23T23:41:27+00:00"
 }
