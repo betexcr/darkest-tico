@@ -35,6 +35,9 @@ const MAX_ESCAPES := 3
 const GUEST_HURT := 0.6
 ## An average stress above which a party takes no boss and no long mission.
 const TENSE := 35
+## A boss that threw the party out is tried again when they are stronger, or after this many weeks (a party
+## at the top level can't get much stronger).
+const RETRY_WEEKS := 3
 ## Worth in colones of what an encargo gives besides colones, to compare them.
 const RELIQUIA_WORTH := 400
 const FRAGMENTO_WORTH := 800
@@ -50,7 +53,7 @@ var route: String = "full"
 var _left: Array = []
 ## Types played, latest last (the whole campaign).
 var _played: Array = []
-## "region|difficulty" -> the party's strength when that boss last beat them.
+## "region|difficulty" -> {strength (the party's), week} when that boss last beat them.
 var _lost_at: Dictionary = {}
 
 
@@ -93,7 +96,8 @@ func key(offer: Dictionary, path: String, expedition: Dictionary, progress: int,
 func _ready_for(path: String, expedition: Dictionary, party: Array) -> bool:
 	if _avg_stress(party) >= TENSE:
 		return false
-	return strength(party) > float(_lost_at.get("%s|%s" % [path, expedition.get("id", "")], -1.0))
+	var lost: Dictionary = _lost_at.get("%s|%s" % [path, expedition.get("id", "")], {})
+	return lost.is_empty() or strength(party) > float(lost["strength"]) or gs.week - int(lost["week"]) >= RETRY_WEEKS
 
 
 ## Levels, ranks and gear ranks of a party: what grows between two tries at a boss.
@@ -148,7 +152,7 @@ func note_result(path: String, difficulty: String, party: Array, type: String, w
 	if won:
 		_lost_at.erase(k)
 	else:
-		_lost_at[k] = strength(party) + 1.0
+		_lost_at[k] = {"strength": strength(party) + 1.0, "week": gs.week}
 
 
 # --- On the map -------------------------------------------------------------------------
