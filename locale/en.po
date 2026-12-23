@@ -840,6 +840,8 @@ msgid ""
 "%s\n"
 "Vacío."
 msgstr ""
+"%s\n"
+"Empty."
 
 #: scripts/ui/equip_slot.gd:62
 #, c-format
@@ -1706,7 +1708,7 @@ msgstr "%s: choose who to %s (click %s, or arrows and Enter; Esc or Cancel to go
 #: scripts/expedition/expedition_screen.gd:1903
 #, c-format
 msgid "%s: elige a quién %s."
-msgstr ""
+msgstr "%s: choose who to %s."
 
 #: scripts/domain/item_effects.gd:47 scripts/state/expedition_state.gd:266 scripts/state/quest_state.gd:226
 #, c-format
@@ -2082,11 +2084,11 @@ msgstr "The =the "
 
 #: scripts/hacienda/hacienda_hub.gd:2132
 msgid "A en otro héroe a la derecha para cambiar."
-msgstr ""
+msgstr "A on another hero on the right to switch."
 
 #: scripts/hacienda/hacienda_hub.gd:1005
 msgid "A en un espacio vacío escoge de la alforja lo que le sirve; A en una pieza la quita, y X deja cambiarla. En expedición no se cambia el equipo en plena pelea."
-msgstr ""
+msgstr "A on an empty slot picks something suitable from the saddlebag; A on a piece takes it off, and X lets you change it. On an expedition, gear can't be changed in the middle of a fight."
 
 #: scenes/hacienda/hacienda_hub.tscn:401
 msgid "A la venta: clic para comprar. El taller compra armas y armaduras usadas a la mitad del precio (arrastre aquí o use el modo vender). Los accesorios se compran y se venden en la Feria Nocturna."
@@ -2094,11 +2096,11 @@ msgstr "For sale: click to buy. The workshop buys used weapons and armor at half
 
 #: scripts/hacienda/town_building.gd:236
 msgid "A para entrar"
-msgstr ""
+msgstr "A to go in"
 
 #: scripts/hacienda/hacienda_hub.gd:1336
 msgid "A para ver su ficha completa."
-msgstr ""
+msgstr "A to see their full sheet."
 
 #: scripts/domain/arena.gd:128
 #, c-format
@@ -2659,7 +2661,7 @@ msgstr "Buried pot dug up"
 
 #: scripts/expedition/expedition_pad.gd:267
 msgid "Botones"
-msgstr ""
+msgstr "Buttons"
 
 #: scripts/expedition/expedition_screen.gd:1405
 msgid "Botín"
@@ -2708,7 +2710,7 @@ msgstr "C"
 #: scripts/expedition/expedition_screen.gd:1656
 #, c-format
 msgid "Cada héroe puede usar cada una de sus habilidades una vez. Las de su oficio cambian en cada fogata.%s"
-msgstr ""
+msgstr "Each hero can use each of their skills once. Class skills change at every campfire.%s"
 
 #: scripts/expedition/expedition_screen.gd:1655
 #, c-format
@@ -2752,7 +2754,7 @@ msgstr "Walking on their own two feet."
 
 #: scripts/expedition/expedition_pad.gd:264
 msgid "Caminar"
-msgstr ""
+msgstr "Walk"
 
 #: scripts/domain/light_system.gd:77
 #, c-format
@@ -2799,6 +2801,8 @@ msgid ""
 "Cancelar\n"
 "Vuelve a elegir acción."
 msgstr ""
+"Cancel\n"
+"Choose an action again."
 
 #: scripts/expedition/expedition_screen.gd:1914
 msgid ""
@@ -3092,7 +3096,7 @@ msgstr "At Resolve %d"
 
 #: scripts/expedition/expedition_pad.gd:257 scripts/expedition/expedition_pad.gd:259
 msgid "Confirmar"
-msgstr ""
+msgstr "Confirm"
 
 #: scripts/ui/archive_achievements_page.gd:35
 msgid "Conseguido"
@@ -3160,13 +3164,15 @@ msgstr ""
 
 #: scripts/ui/controls_card.gd:16 scripts/ui/settings_card.gd:111
 msgid "Controles"
-msgstr ""
+msgstr "Controls"
 
 #: scripts/ui/settings_card.gd:112
 msgid ""
 "Controles\n"
 "Qué hace cada tecla y cada botón del mando."
 msgstr ""
+"Controls\n"
+"What every key and every gamepad button does."
 
 #: scripts/hacienda/resident_card.gd:135
 #, c-format
@@ -3645,7 +3651,7 @@ msgstr "Building"
 
 #: scripts/hacienda/hub_pad.gd:177
 msgid "Edificios"
-msgstr ""
+msgstr "Buildings"
 
 #: scripts/ui/hero_card.gd:96
 #, c-format
@@ -3739,7 +3745,7 @@ msgstr "The job: %s"
 
 #: scripts/ui/controls.gd:31
 msgid "El Glosario. Si hay un consejo en pantalla, lo cierra."
-msgstr ""
+msgstr "The Glossary. If there's a hint on screen, it closes it."
 
 #: scripts/state/hacienda_state.gd:403
 #, c-format
@@ -3765,7 +3771,7 @@ msgstr "The place itself"
 
 #: scripts/ui/controls.gd:30
 msgid "El menú."
-msgstr ""
+msgstr "The menu."
 
 #: scripts/domain/hero_names.gd:28
 msgid "El nombre no puede quedar vacío."
@@ -3827,7 +3833,7 @@ msgstr "Chosen"
 #: scripts/expedition/expedition_screen.gd:390
 #, c-format
 msgid "Elegido: %s"
-msgstr ""
+msgstr "Chosen: %s"
 
 #: scripts/expedition/expedition_screen.gd:390
 #, c-format
@@ -3836,15 +3842,15 @@ msgstr "Chosen: %s (Enter to confirm)"
 
 #: scripts/expedition/expedition_pad.gd:257 scripts/expedition/expedition_pad.gd:259
 msgid "Elegir"
-msgstr ""
+msgstr "Choose"
 
 #: scripts/ui/controls.gd:22
 msgid "Elegir, comprar, entrar, confirmar."
-msgstr ""
+msgstr "Choose, buy, enter, confirm."
 
 #: scripts/ui/controls.gd:35
 msgid "Elegir."
-msgstr ""
+msgstr "Choose."
 
 #: scripts/hacienda/hacienda_hub.gd:1456 scripts/hacienda/hacienda_hub.gd:1456
 msgid "element"
@@ -3937,7 +3943,7 @@ msgstr ""
 
 #: scripts/ui/controls.gd:37
 msgid "En el mapa, caminar. En la pelea, cambiar de objetivo."
-msgstr ""
+msgstr "On the map, walk. In a fight, change target."
 
 #: scripts/state/hacienda_state.gd:377
 #, c-format
@@ -3976,11 +3982,11 @@ msgstr "The Clinic treats %s: %s is gone (-%d ₡). They spend the week at the C
 
 #: scripts/ui/controls.gd:40
 msgid "En la expedición: mapa, alforja, Bestiario."
-msgstr ""
+msgstr "On an expedition: map, saddlebag, Bestiary."
 
 #: scripts/ui/controls.gd:39
 msgid "En la pelea: Alforja, Moverse, Guardia, Retirada, Pasar."
-msgstr ""
+msgstr "In a fight: Saddlebag, Move, Guard, Retreat, Pass."
 
 #: scripts/domain/town_events.gd:264
 #, c-format
@@ -4009,7 +4015,7 @@ msgstr "In its prime"
 
 #: scripts/ui/controls.gd:26
 msgid "En una tarjeta, otra pestaña. En el pueblo, otro edificio. En el mapa, otro héroe. En la pelea, otro objetivo."
-msgstr ""
+msgstr "On a card, another tab. In town, another building. On the map, another hero. In a fight, another target."
 
 #: scripts/hacienda/hacienda_hub.gd:1208
 #, c-format
@@ -4077,7 +4083,7 @@ msgstr "Enter to go in · Tab for the next one"
 
 #: scripts/ui/controls.gd:35
 msgid "Enter · Espacio"
-msgstr ""
+msgstr "Enter · Space"
 
 #: scripts/domain/modifiers.gd:20
 msgid "entes infernales"
@@ -4137,7 +4143,7 @@ msgstr "That region doesn't exist."
 
 #: scripts/ui/controls.gd:36
 msgid "Esc"
-msgstr ""
+msgstr "Esc"
 
 #: scripts/ui/tooltip_card.gd:29
 msgid "Esc "
@@ -4157,11 +4163,11 @@ msgstr "Choose one of the fallen to return"
 
 #: scripts/ui/controls.gd:29
 msgid "Esconder o mostrar la tarjeta de lo que está marcado."
-msgstr ""
+msgstr "Hide or show the card of whatever is highlighted."
 
 #: scripts/ui/letter_grid.gd:22
 msgid "Escribir"
-msgstr ""
+msgstr "Type"
 
 #: scripts/state/hacienda_state.gd:86
 msgid "Ese artículo no existe."
@@ -4189,7 +4195,7 @@ msgstr "That is not for sale: it belongs to someone's story."
 
 #: scripts/ui/letter_grid.gd:74
 msgid "Espacio"
-msgstr ""
+msgstr "Space"
 
 #: scripts/state/expedition_state.gd:1163
 msgid "Espanto del Sótano"
@@ -4421,7 +4427,7 @@ msgstr "Night Market (selling)"
 
 #: scripts/expedition/expedition_pad.gd:257 scripts/expedition/expedition_pad.gd:262 scripts/expedition/expedition_pad.gd:264 scripts/hacienda/hub_pad.gd:176
 msgid "Ficha"
-msgstr ""
+msgstr "Sheet"
 
 #: scripts/hacienda/hacienda_hub.gd:1378 scripts/hacienda/hacienda_hub.gd:1404
 #, c-format
@@ -4468,7 +4474,7 @@ msgstr "Grit"
 
 #: scripts/ui/controls.gd:37
 msgid "Flechas"
-msgstr ""
+msgstr "Arrows"
 
 #: scripts/state/hacienda_state.gd:1286
 #, c-format
@@ -4592,7 +4598,7 @@ msgstr ""
 
 #: scripts/ui/controls.gd:41
 msgid "Glosario; en el pueblo, Archivo Familiar."
-msgstr ""
+msgstr "Glossary; in town, Family Archive."
 
 #: scripts/ui/settings_card.gd:196
 msgid "Godot Engine 4.7 (licencia MIT), godotengine.org."
@@ -4716,7 +4722,7 @@ msgstr "hp_max"
 
 #: scripts/expedition/expedition_pad.gd:264
 msgid "Héroe"
-msgstr ""
+msgstr "Hero"
 
 #: scenes/hacienda/hacienda_hub.tscn:129
 msgid "Héroes"
@@ -5025,11 +5031,11 @@ msgstr "The Night Market has no %s this week."
 
 #: scripts/ui/controls.gd:38
 msgid "La ficha de cada héroe; en la pelea, las habilidades."
-msgstr ""
+msgstr "Each hero's sheet; in a fight, the skills."
 
 #: scripts/ui/controls.gd:25
 msgid "La ficha del héroe o del enemigo."
-msgstr ""
+msgstr "The hero's or enemy's sheet."
 
 #: scripts/bootstrap/title_screen.gd:137
 msgid "La hacienda del abuelo, los espantos de los cuentos y una deuda que no se paga sola."
@@ -5259,7 +5265,7 @@ msgstr "The game shut down unexpectedly last time. Save a report?"
 
 #: scripts/hacienda/hacienda_hub.gd:1050
 msgid "Las 4 habilidades que lleva"
-msgstr ""
+msgstr "The 4 skills they bring"
 
 #: scripts/state/hacienda_state.gd:224
 msgid "las armas y armaduras"
@@ -5584,7 +5590,7 @@ msgstr "Send %s (stress %d) for a week — no expedition:"
 
 #: scripts/ui/controls_card.gd:35
 msgid "Mando"
-msgstr ""
+msgstr "Gamepad"
 
 #: scenes/expedition/expedition_screen.tscn:326 scenes/expedition/expedition_screen.tscn:346
 msgid "Mapa"
@@ -5596,7 +5602,7 @@ msgstr "Map (M)"
 
 #: scripts/ui/letter_grid.gd:74
 msgid "Mayúsculas"
-msgstr ""
+msgstr "Shift"
 
 #: scripts/ui/archive_bestiary_page.gd:130
 msgid "Mañas a media pelea"
@@ -5698,7 +5704,7 @@ msgstr "Engine"
 
 #: scripts/ui/controls.gd:21
 msgid "move"
-msgstr ""
+msgstr "move"
 
 #: scripts/expedition/expedition_screen.gd:1984
 msgid "Moverse"
@@ -5710,7 +5716,7 @@ msgstr "Move: choose who to swap places with (click a hero next to you, or arrow
 
 #: scripts/expedition/expedition_screen.gd:1898
 msgid "Moverse: elige con quién cambiar de lugar."
-msgstr ""
+msgstr "Move: choose who to swap places with."
 
 #: scripts/domain/telegraph.gd:136
 #, c-format
@@ -5788,7 +5794,7 @@ msgstr "Nothing with \"%s\"."
 
 #: scripts/expedition/expedition_pad.gd:251 scripts/hacienda/hub_pad.gd:166
 msgid "Nada en la alforja va aquí"
-msgstr ""
+msgstr "Nothing in the saddlebag goes here"
 
 #: scripts/expedition/expedition_screen.gd:1434
 msgid "Nada esta vez."
@@ -6101,7 +6107,7 @@ msgstr "New candidates at the terminal."
 
 #: scripts/expedition/expedition_pad.gd:262
 msgid "Objetivo"
-msgstr ""
+msgstr "Target"
 
 #: scripts/ui/skill_button.gd:15
 msgid "Objetivo:"
@@ -6123,11 +6129,11 @@ msgstr "Offer: %s (%d ₡)"
 
 #: scripts/expedition/expedition_pad.gd:266 scripts/hacienda/hub_pad.gd:173
 msgid "Opciones"
-msgstr ""
+msgstr "Options"
 
 #: scripts/ui/controls.gd:24
 msgid "Opciones del artículo marcado: ponérselo a un héroe, venderlo, cambiar una pieza. Si no, la alforja."
-msgstr ""
+msgstr "Options for the highlighted item: put it on a hero, sell it, change a piece. Otherwise, the saddlebag."
 
 #: scripts/autoload/game_state.gd:22
 msgid "Oscuridad"
@@ -6148,39 +6154,39 @@ msgstr "F"
 
 #: scripts/ui/controls.gd:31
 msgid "pad_help"
-msgstr ""
+msgstr "pad_help"
 
 #: scripts/ui/controls.gd:30
 msgid "pad_menu"
-msgstr ""
+msgstr "pad_menu"
 
 #: scripts/ui/controls.gd:26
 msgid "pad_tab_next"
-msgstr ""
+msgstr "pad_tab_next"
 
 #: scripts/ui/controls.gd:26
 msgid "pad_tab_prev"
-msgstr ""
+msgstr "pad_tab_prev"
 
 #: scripts/ui/controls.gd:29
 msgid "pad_tips"
-msgstr ""
+msgstr "pad_tips"
 
 #: scripts/ui/controls.gd:24
 msgid "pad_x"
-msgstr ""
+msgstr "pad_x"
 
 #: scripts/ui/controls.gd:25
 msgid "pad_y"
-msgstr ""
+msgstr "pad_y"
 
 #: scripts/ui/controls.gd:27
 msgid "pad_zone_next"
-msgstr ""
+msgstr "pad_zone_next"
 
 #: scripts/ui/controls.gd:27
 msgid "pad_zone_prev"
-msgstr ""
+msgstr "pad_zone_prev"
 
 #: scripts/ui/glossary_card.gd:288
 #, c-format
@@ -6239,7 +6245,7 @@ msgstr "The share of incoming stress they are spared."
 
 #: scripts/hacienda/hub_pad.gd:178
 msgid "Partes de la pantalla"
-msgstr ""
+msgstr "Parts of the screen"
 
 #: scripts/ui/slot_card.gd:38
 #, c-format
@@ -6297,11 +6303,11 @@ msgstr "Go carefully"
 
 #: scripts/ui/controls.gd:34
 msgid "Pasar de un botón a otro."
-msgstr ""
+msgstr "Go from one button to the next."
 
 #: scripts/ui/controls.gd:21
 msgid "Pasar de un botón a otro. En el mapa, caminar; al elegir a quién, cambiar de personaje."
-msgstr ""
+msgstr "Go from one button to the next. On the map, walk; when choosing who, change character."
 
 #: scripts/expedition/expedition_screen.gd:899
 msgid "Pasar una posición hacia adelante (más cerca de los enemigos)."
@@ -6400,16 +6406,16 @@ msgstr "Set"
 #: scripts/expedition/expedition_pad.gd:249 scripts/hacienda/hub_pad.gd:164
 #, c-format
 msgid "Poner: %s"
-msgstr ""
+msgstr "Put on: %s"
 
 #: scripts/expedition/expedition_pad.gd:231
 msgid "Ponérselo (gasta el turno)"
-msgstr ""
+msgstr "Put it on (uses the turn)"
 
 #: scripts/expedition/expedition_pad.gd:234 scripts/hacienda/hub_pad.gd:150
 #, c-format
 msgid "Ponérselo a %s"
-msgstr ""
+msgstr "Put it on %s"
 
 #: scripts/ui/skill_button.gd:211
 #, c-format
@@ -6728,7 +6734,7 @@ msgstr "Remove"
 #: scripts/expedition/expedition_pad.gd:244 scripts/hacienda/hub_pad.gd:159
 #, c-format
 msgid "Quitar: %s"
-msgstr ""
+msgstr "Take off: %s"
 
 #: scripts/hacienda/hacienda_hub.gd:35
 msgid "Quién actúa primero en cada ronda."
@@ -7101,7 +7107,7 @@ msgstr ""
 
 #: scripts/ui/controls.gd:27
 msgid "Saltar a otra parte de la pantalla. En una tarjeta larga, pasar página."
-msgstr ""
+msgstr "Jump to another part of the screen. On a long card, turn the page."
 
 #: scripts/expedition/expedition_screen.gd:621
 #, c-format
@@ -7122,7 +7128,7 @@ msgstr ""
 
 #: scripts/ui/controls.gd:28
 msgid "scroll"
-msgstr ""
+msgstr "scroll"
 
 #: scripts/domain/region_progress.gd:96
 #, c-format
@@ -7481,7 +7487,7 @@ msgstr "Move up the order (further forward)"
 
 #: scripts/ui/controls.gd:28
 msgid "Subir y bajar los textos largos."
-msgstr ""
+msgstr "Scroll long texts up and down."
 
 #: scripts/domain/town_events.gd:160
 msgid "Suceso"
@@ -7503,7 +7509,7 @@ msgstr "T"
 
 #: scripts/ui/controls.gd:34
 msgid "Tab · Mayús+Tab"
-msgstr ""
+msgstr "Tab · Shift+Tab"
 
 #: scripts/domain/town_events.gd:178 scripts/domain/town_events.gd:178
 msgid "Taller"
@@ -7541,7 +7547,7 @@ msgstr "Key: %s (or Tab and Enter)"
 
 #: scripts/ui/controls_card.gd:46
 msgid "Teclado"
-msgstr ""
+msgstr "Keyboard"
 
 #: scripts/domain/modifiers.gd:179
 #, c-format
@@ -7688,7 +7694,7 @@ msgstr "%s's turn — a skill, an item from the saddlebag, or a change of gear (
 #: scripts/expedition/expedition_screen.gd:1830
 #, c-format
 msgid "Turno de %s."
-msgstr ""
+msgstr "%s's turn."
 
 #: scripts/combat/combat_controller.gd:559 scripts/combat/combat_controller.gd:603
 #, c-format
@@ -7697,11 +7703,11 @@ msgstr "Turn: %s"
 
 #: scripts/ui/controls.gd:22
 msgid "ui_accept"
-msgstr ""
+msgstr "ui_accept"
 
 #: scripts/ui/controls.gd:23
 msgid "ui_cancel"
-msgstr ""
+msgstr "ui_cancel"
 
 #: scripts/autoload/game_state.gd:285
 msgid "un aliado"
@@ -7782,7 +7788,7 @@ msgstr "Use an item (coconut water, a bandage, coffee...). It uses the turn."
 #: scripts/expedition/expedition_pad.gd:234
 #, c-format
 msgid "Usarlo en %s"
-msgstr ""
+msgstr "Use it on %s"
 
 #: scripts/expedition/expedition_screen.gd:2088
 msgid "Usarlo gasta el turno."
@@ -7872,11 +7878,11 @@ msgstr "Sell"
 #: scripts/hacienda/hub_pad.gd:146
 #, c-format
 msgid "Vender por %d ₡"
-msgstr ""
+msgstr "Sell for %d ₡"
 
 #: scripts/hacienda/hacienda_hub.gd:1008
 msgid "Vendiendo: A en un artículo (mitad de precio)"
-msgstr ""
+msgstr "Selling: A on an item (half price)"
 
 #: scripts/hacienda/hacienda_hub.gd:1008
 msgid "Vendiendo: clic en un artículo (mitad de precio)"
@@ -7996,6 +8002,8 @@ msgid ""
 "Volver\n"
 "A las habilidades."
 msgstr ""
+"Back\n"
+"To the skills."
 
 #: scripts/expedition/expedition_screen.gd:2096
 msgid ""
@@ -8016,7 +8024,7 @@ msgstr "Return to the hacienda without completing the objective. The crew keeps 
 
 #: scripts/expedition/expedition_pad.gd:266
 msgid "Volver al mapa"
-msgstr ""
+msgstr "Back to the map"
 
 #: scenes/hacienda/hacienda_hub.tscn:260
 msgid "Volver al pueblo"
@@ -8048,11 +8056,11 @@ msgstr ""
 
 #: scripts/ui/controls.gd:36
 msgid "Volver o cerrar; en el pueblo, el menú."
-msgstr ""
+msgstr "Go back or close; in town, the menu."
 
 #: scripts/ui/controls.gd:23
 msgid "Volver, cancelar o cerrar."
-msgstr ""
+msgstr "Go back, cancel or close."
 
 #: scripts/ui/archive_log_page.gd:86
 msgid "Volvieron todos."
@@ -8081,11 +8089,11 @@ msgstr "weapon"
 
 #: scripts/ui/inventory_slot.gd:83
 msgid "X: más opciones"
-msgstr ""
+msgstr "X: more options"
 
 #: scripts/ui/equip_slot.gd:92
 msgid "X: ponerle algo de la alforja"
-msgstr ""
+msgstr "X: put on something from the saddlebag"
 
 #: scripts/ui/achievement_toast.gd:87
 #, c-format
@@ -8369,7 +8377,7 @@ msgstr "← Forward"
 #: scripts/hacienda/hacienda_hub.gd:2218
 #, c-format
 msgid "▸ Equipo de %s (A para ponerle o quitarle equipo)"
-msgstr ""
+msgstr "▸ %s's gear (A to put gear on or take it off)"
 
 #: scripts/hacienda/hacienda_hub.gd:2218
 #, c-format
@@ -21529,47 +21537,47 @@ msgstr "F1 opens this Glossary; in town, F2 opens the Family Archive."
 #: data/glossary.json
 msgctxt "data:glossary:entries.mando:title"
 msgid "Jugar con el mando"
-msgstr ""
+msgstr "Playing with a gamepad"
 
 #: data/glossary.json
 msgctxt "data:glossary:entries.mando:text"
 msgid "Todo se puede hacer con el mando. La cruceta o la palanca izquierda pasan de un botón a otro, A escoge y B vuelve o cierra. Lo que está marcado enseña su tarjeta sola, como al pasar el mouse. El juego cambia los avisos según lo último que se use: mando, teclado o mouse."
-msgstr ""
+msgstr "Everything can be done with a gamepad. The D-pad or the left stick go from one button to the next, A chooses and B goes back or closes. Whatever is highlighted shows its card by itself, as it does under the mouse. The game changes its prompts to match whatever you used last: gamepad, keyboard or mouse."
 
 #: data/glossary.json
 msgctxt "data:glossary:entries.mando:bullets.0"
 msgid "Mapa: la cruceta camina; LB y RB pasan de héroe; X abre la alforja; los gatillos van a los botones y B vuelve al mapa."
-msgstr ""
+msgstr "Map: the D-pad walks; LB and RB go from hero to hero; X opens the saddlebag; the triggers go to the buttons and B returns to the map."
 
 #: data/glossary.json
 msgctxt "data:glossary:entries.mando:bullets.1"
 msgid "Pelea: la cruceta recorre las acciones; LB y RB cambian de objetivo; X abre la alforja; Y muestra la ficha del objetivo. Al elegir a quién: cruceta, A confirma y B vuelve."
-msgstr ""
+msgstr "Fight: the D-pad goes through the actions; LB and RB change target; X opens the saddlebag; Y shows the target's sheet. When choosing who: D-pad, A confirms and B goes back."
 
 #: data/glossary.json
 msgctxt "data:glossary:entries.mando:bullets.2"
 msgid "Pueblo: LB y RB van de un edificio a otro, también con uno abierto. Los gatillos (LT y RT) saltan a los héroes, la alforja y las barras. Y abre la ficha del héroe."
-msgstr ""
+msgstr "Town: LB and RB go from one building to another, even with one open. The triggers (LT and RT) jump to the heroes, the saddlebag and the bars. Y opens the hero's sheet."
 
 #: data/glossary.json
 msgctxt "data:glossary:entries.mando:bullets.3"
 msgid "Alforja sin arrastrar: X sobre un artículo deja ponérselo a un héroe o venderlo; X sobre un espacio del equipo, llenarlo."
-msgstr ""
+msgstr "Saddlebag without dragging: X on an item lets you put it on a hero or sell it; X on a gear slot, fill it."
 
 #: data/glossary.json
 msgctxt "data:glossary:entries.mando:bullets.4"
 msgid "Tarjetas: LB y RB cambian de pestaña; la palanca derecha baja los textos y los gatillos pasan página. R3 esconde las tarjetas."
-msgstr ""
+msgstr "Cards: LB and RB change tab; the right stick scrolls the text and the triggers turn the page. R3 hides the cards."
 
 #: data/glossary.json
 msgctxt "data:glossary:entries.mando:bullets.5"
 msgid "Los nombres se escriben escogiendo letras: Y es espacio, X borra y Menú acepta."
-msgstr ""
+msgstr "Names are written by choosing letters: Y is space, X deletes and Menu accepts."
 
 #: data/glossary.json
 msgctxt "data:glossary:entries.mando:bullets.6"
 msgid "Vista abre este Glosario y cierra los consejos. La lista completa está en Ajustes, «Controles»."
-msgstr ""
+msgstr "View opens this Glossary and closes the hints. The full list is in Settings, \"Controls\"."
 
 #: data/heroes.json
 msgctxt "data:heroes:heroes.campesino:name"
@@ -21824,12 +21832,12 @@ msgstr "This is the town. Click a building to go in: each one helps the crew in 
 #: data/hints.json
 msgctxt "data:hints:hints.mando:title"
 msgid "Con el mando"
-msgstr ""
+msgstr "With a gamepad"
 
 #: data/hints.json
 msgctxt "data:hints:hints.mando:text"
 msgid "La cruceta o la palanca izquierda mueven el marco dorado, A escoge y B devuelve. Los gatillos saltan de una parte de la pantalla a otra y la palanca derecha baja los textos largos. En Ajustes, «Controles» tiene la lista completa."
-msgstr ""
+msgstr "The D-pad or the left stick move the golden frame, A chooses and B goes back. The triggers jump from one part of the screen to another, and the right stick scrolls long texts. In Settings, \"Controls\" has the full list."
 
 #: data/hints.json
 msgctxt "data:hints:hints.terminal:title"
