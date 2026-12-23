@@ -1648,7 +1648,7 @@ Every P9 task follows AGENTS §2 and §4, and also:
 ### Reach
 
 ### P9-90 · L→ split · English translation
-- Status: split into P9-90a–d · Depends: P7-05 · Spec: `08`, `10` "Localization"
+- Status: split into P9-90a–e · Depends: P7-05 · Spec: `08`, `10` "Localization"
 - `locale/en.po` has about 74 of 4,100 texts. Tico names and folklore stay in Spanish with a short gloss where needed. New P9 text adds to the total, so finish this late.
 - **P9-90a · M · Glossary of terms, then every UI string.** Status: `done` (Claude Code, `betomm/kind-shannon-q7eqk0`, 2026-12-21: Glossary written, checker in place, all 1,329 code and scene strings in English. Of P9-90's four boxes: "placeholders and plurals checked by a script" is met. "UI audit passes in English at 1.0 and 1.3" holds today (0 findings) and must be rerun once the data texts are in. "No Spanish left on an English screen" waits for P9-90b/c. "(prueba)": there is no such label in the code; `Settings.LANGUAGES` already says plain "English" (nothing to remove).)
   - Built:
@@ -1666,7 +1666,13 @@ Every P9 task follows AGENTS §2 and §4, and also:
     - 1,295 entries in `locale/en.po`: curios 635, regions 181, glossary 130, town events 128, traps 106, story 71, hints 44.
     - `docs/16-english-glossary.md` §11: terms for the story and the world, sentence case / Title Case rule, quoted button names, short building names.
     - Terms aligned with P9-90b (raw sugar, "hit the numbers", Gate Prayer Leader / Gate Brother).
-- **P9-90d · S · A fluent reader plays it in English** and corrects jokes and tone. Status: `todo` (human) · Depends: P9-90b, P9-90c
+- **P9-90d · S · A fluent reader plays it in English** and corrects jokes and tone. Status: `todo` (human) · Depends: P9-90b, P9-90c, P9-90e
+- **P9-90e · L · English for the P9 texts** (UI and rules of P9, hero lines, missions, townsfolk, personal quests, trade paths, combos, places, announced attacks, new enemies and items, epitaphs, Bestiary, Achievements). Status: `in-progress (Claude Code, p9/english, 2026-12-23)` · Depends: P9-90c
+  - Built:
+    - `locale/en.po`: every text added since P9-90c, story by story, with `tools/check_translation.py`; 0 refused, 0 broken.
+    - `docs/16-english-glossary.md` §12: terms, quest and keepsake names, trade paths, combos, places, prey, `{he|she}` rules, voices of the townsfolk.
+    - Personal quest texts understand `{he|she}` like epitaphs do (`ClassQuestsScript.fill(value, name, sex)`).
+  - Done when: [ ] nothing left to translate; [ ] validator 0 errors, no broken placeholder; [ ] UI audit in English at 1.0 and 1.3 with the new screens looked at
 - Done when: [ ] no Spanish left on an English screen except chosen names; [ ] placeholders and plurals checked by a script; [ ] UI audit passes in English at 1.0 and 1.3
 
 ### P9-91 · S · Steam Deck check

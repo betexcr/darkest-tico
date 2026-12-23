@@ -10394,7 +10394,7 @@ msgstr "Fishing's better with no moon. For them, too."
 #: data/barks.json
 msgctxt "data:barks:lines.pescador_pacifico_hunger_1:text"
 msgid "Cambio el anzuelo por un ceviche. O un churchill."
-msgstr "I'd trade my hook for a ceviche. Or a churchill."
+msgstr "I'd trade my hook for a ceviche. Or a Churchill."
 
 #: data/barks.json
 msgctxt "data:barks:lines.pescador_pacifico_camp_1:text"
@@ -29573,7 +29573,7 @@ msgstr "Casts the line with the big hook and makes it fast: pulls them two posit
 #: data/specializations.json
 msgctxt "data:specializations:paths.nudo_marinero.skills.churchill_del_paseo:description"
 msgid "Churchills del Paseo para todos, con doble leche en polvo: alivia el estrés de la cuadrilla y la deja chiva, +2 velocidad y +6 protección por 3 turnos."
-msgstr "Boardwalk churchills for everyone, with double powdered milk: relieves the crew's stress and leaves them fired up, +2 speed and +6 protection for 3 turns."
+msgstr "Boardwalk Churchills for everyone, with double powdered milk: relieves the crew's stress and leaves them fired up, +2 speed and +6 protection for 3 turns."
 
 #: data/specializations.json
 msgctxt "data:specializations:paths.doma_brava:name"

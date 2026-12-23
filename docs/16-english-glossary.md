@@ -204,3 +204,71 @@ Curios, traps, town events, regions, story, hints and the Glossary.
 - **UI names quoted in a text** must be the button's own words in `en.po` ("Short run", "Explore everything", "Set out on an expedition", "Snuff the candle").
 - **Buildings in short form are lower case** mid-sentence: the church, the cantina, the terminal, the workshop, the pulpería. The Clinic and the Market keep their capital.
 - The crew in curio outcomes is "they"; the single unlucky hero is "someone".
+
+## 12. Terms of the P9 texts (P9-90e)
+
+UI and rules:
+
+| Spanish | English | | Spanish | English |
+|---|---|---|---|---|
+| encargo (mission) | job; "%s job" for a type | | tablero de encargos | the job board; map letter J |
+| Corta / Media / Larga | Short / Medium / Long | | partida, espacio | save, slot |
+| combo de cuadrilla | crew combo | | ataque anunciado, prepara | announced attack, "is winding up" |
+| lugar con maña | place with a trick | | maña | trick |
+| camino del oficio | trade path, path | | vínculos | Bonds |
+| compadres, comadres | stay in Spanish | | pleito (bond) | feud |
+| Archivo Familiar | Family Archive | | Bitácora / libro de novedades | Logbook / duty log |
+| Bestiario / Logros | Bestiary / Achievements | | Cementerio, lápida | Hacienda Cemetery, stone |
+| recuerdo (quest reward) | keepsake | | vecino | neighbor; townsfolk |
+| rebaja / vale | discount / IOU | | mirador | lookout |
+| altar profanado / santo de madera | profaned altar / wooden saint | | espanto suelto, rastro | haunt on the loose, tracks |
+| building states | Run-down / Back on its feet / In its prime | | ficha (queue), cupo | ticket, slot |
+
+- **`{he|she}` forms.** Texts about one hero may hold `{word for a man|word for a woman}`: epitaphs, the resident texts that name a fallen hero, and personal quests (`EpitaphsScript.gendered`). The Spanish and English forms need not match in number; `{name}` must appear as often as in the Spanish (the checker counts it). **Hero lines (`barks.json`) only know `{name}`**: write them so they fit anyone. Everywhere else an unknown hero is "they".
+- **Hero lines** are at most 60 characters, spoken, one breath. *Mae* stays, for the Techie and the Racer only, once per line at most; *diay*, *pura vida*, *juepucha*, *uepa*, *güipipía* and *uyuyuy, bajura* stay as shouts. The Fisher's *primo* is "cousin", the Watchman's *jefe* is "chief", the Abuela's *mis amores* "my loves".
+- **The townsfolk.** Danilo dry, Nury warm ("sweetheart"), Don Arcadio few words, Zobeida sly ("darling"), the Doctor clinical, Zulay in announcements. "I'm not one to gossip" (*no es por contar*), "Let the minutes show" (*consta en actas*). *Don*, *Doña*, *Tata* stay before names.
+- **Titles:** Priest of the Old Church, Barkeep of the Downtown Cantina, Shopkeeper of the Pulpería La Hacienda, Dispatcher of the Bus Terminal, Blacksmith of the Smithy and Cart Workshop, President of the Development Association, Doctor of the EBAIS and the Clinic of Frights, Ranger at the Arenal Post, Stallholder at the Night Market, Gravedigger of the Hacienda Cemetery.
+- **Animals and food:** coati (*pizote*), paca (*tepezcuintle*), thrush (*yigüirro*), beef stew (*olla de carne*); *jocotes*, *rosquilla*, *casado* and *tigrillo* stay.
+- **Saints:** Isidore, Blaise, Roch, Barbara, Cajetan, Jude.
+
+**Personal quests** (story · keepsakes)
+
+| Class | Story | Keepsakes |
+|---|---|---|
+| Machete Farmhand | The Account of the Day's Wages | Settled Ledger, Wage Envelope |
+| Wise Abuela | One, Two, Three on Nachito | Nachito's Marble, Patchwork Blanket |
+| Wandering Techie | Ticket 4471 | Exchange Fuse, Rotary Phone |
+| Bull Rider | Seven Seconds and Change | Chispa's Spur, Third Warning's Cowbell |
+| Retired Watchman | Nothing to Report | Relief Flashlight, Duty Log |
+| San José Medic | The Six O'Clock Slot | Don Rafael's File, Ticket Number One |
+| Nicoya Healer | Miracle Water | Empty Bottle, Amparo's Recipe Book |
+| Barrio Exorcist | Three Little Knocks | Don Memo's Double Six, Chalk of the Good Seal |
+| Country Schoolteacher | As Far as the M | Blank Diploma, Recess Bell |
+| Motocross Racer | Eleven Minutes | Dented Helmet, Porch Bulb |
+
+**Prey of the hunting jobs:** The Collecting Shade, Overseer Filadelfo, The Crowned Tapir, Tata Barbas, Lucero the Ox, The Tulevieja of the Drain, The Priest of the Crooked Mass, Saint Nobody, Candelillo the Bull, The Underslept Colossus; in the quests, Third Warning (a bull) and the Visitor.
+
+**Trade paths**
+
+| Class | First path | Second path |
+|---|---|---|
+| Machete Farmhand | Day Laborer's Edge | Laborer's Back |
+| Bull Rider | Eight Seconds | Loose Bull |
+| Retired Watchman | Closed Gate | Three A.M. Rounds |
+| Wise Abuela | The Big Pot | The Flip-Flop |
+| San José Medic | Emergency Room | Health Brigade |
+| Nicoya Healer | Novena | Collections from Beyond |
+| Bribri Shaman | The Mountain's Voice | The Word of the Elders |
+| Country Schoolteacher | The Red Pen | The Honor Roll |
+| Barrio Exorcist | Major Exorcism | Family Rosary |
+| Wandering Techie | Drone with Fangs | Tech Support |
+| Motocross Racer | Hairpin Curve | Cloud of Dust |
+| Hill Hunter | Eye of the Tigrillo | Deep Brush |
+| Sarchí Artisan | The Cart Workshop | The Heavy Mallet |
+| Coffee Grower | Highland Coffee | The Big Harvest |
+| Pacific Fisher | Red Tide | Sailor's Knot |
+| Guanacaste Sabanero | Rough Breaking | Song of the Lowlands |
+
+**Combos:** Marked for the Machete, Bundled Cane, Salt to Taste, Salted Current, Dizzy Bull, The Usual Suspect, Field Surgery, Blood Debt, Blessed Salt, The Mountain Answers, Wasn't Paying Attention, To the Principal's Office, Marked Piece, Still Target, Cured Wood, Root Pruning, Fish in the Net, Smell of Bait, Roped Steer, Beaten Bull.
+**Places with a trick:** Rotten Floor, Knee-Deep Water, Fog, Muddy Ground, Cane Field on Fire, Wind in the Cane, Tolling Bells, Echo in the Square, Lava Nearby, Rain of Ash.
+**New enemies:** Bedeviled Wood Stove, Hoofed Dancer, Horned Gatekeeper, Front Man of the Pact, The Wicked Monkey (*El Mico Malo*).
