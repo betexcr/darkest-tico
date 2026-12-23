@@ -21,13 +21,13 @@ Newest entry first. Every agent session ends by adding an entry here (rules: [..
 - **Agent / branch:** Claude Code / `release/0.8.1-beta` (from `main` 2f2a6b3)
 - **Status after session:** P8-12 review.
 - **Changed:** `export_presets.cfg` (macOS preset), `tools/build.sh`, `.github/workflows/release.yml` (`macos-smoke` on an Apple-chip and an Intel machine), `tools/release_notes.py` (steps for Mac), `project.godot` (0.8.1-beta, `import_etc2_astc`), `CHANGELOG.md`, docs 10 and 14, press kit, `AGENTS.md`, comment in `campaign_save.gd`.
-- **Verified:** validator 0 errors, 49 known picture warnings; full suite on Windows 73 of 73; `-- --smoke` in the editor. On GitHub: the Linux, Windows and Mac builds end in `SMOKE PASS`; the Mac one also in a window (Apple chip with Metal; Intel with OpenGL) and with a valid signature. Turning `import_etc2_astc` on imports no picture again.
+- **Verified:** validator 0 errors, 2 warnings (press pictures); full suite on Windows 73 of 73; `-- --smoke` in the editor. On GitHub: the Linux, Windows and Mac builds end in `SMOKE PASS`; the Mac one also in a window (Apple chip with Metal; Intel with OpenGL) and with a valid signature. Turning `import_etc2_astc` on imports no picture again.
 - **Not verified / risks:** nobody has played the Mac build on a real Mac, nor Vulkan on an Intel one (GitHub's Intel machine can't run any Godot project with Vulkan, doc 10). Not run: `--long`, `--seed random`, the screenshot diff and the soak of doc 14 §2; no real 0.8.0 player save was loaded (the v24 fixture was).
 - **Decided for the owner:** none. The owner chose the number 0.8.1 (doc 14 §1.1 would say 0.9.0 for this many features).
 - **Save version:** v25 closes when 0.8.1-beta is published. The next new saved key makes v26, with `save_v25.json` first.
-- **Merge into `main`:** done on top of entry 125; only `CHANGELOG.md` and this file conflicted. The draft was built from f7ff1b5, before P9-98, P9-98b and the last pictures, so their changelog lines stay under `[Sin publicar]`. To put them in 0.8.1 instead: merge `main` into `release/0.8.1-beta`, move those lines into its section and push (that rebuilds the draft while it is unpublished).
+- **Merged and rebuilt:** the branch was merged into `main` on top of entry 125 (70345d0). The owner then asked for a rebuild with what `main` had gained: P9-98, P9-98b and the last pictures are in 0.8.1-beta, their changelog lines are in its section, and the note about missing pictures is gone.
 - **Decisions needed:** none.
-- **Next step:** the owner tries the Windows zip of the draft (doc 14 §2.8) and presses Publish release, or asks for the rebuild above first. Then P9-99 and P8-11 as entry 125 says.
+- **Next step:** the owner tries the Windows zip of the draft (doc 14 §2.8) and merges this last commit into `main` and presses Publish release. Then P9-99 and P8-11 as entry 125 says.
 
 ## 2026-12-23 (125) — P9 — every picture in; P9 is built
 - **Agent / branch:** Claude Code / `betomm/kind-shannon-q7eqk0` (and `main`)
