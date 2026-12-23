@@ -375,13 +375,13 @@ Implemented (P3-04, XP part). Data: `data/progression.json`; rules: `scripts/dom
 - Heroes have a **resolve level 0–6** (Novato, Aprendiz, Baquiano, Veterano, Maestro, Campeón, Leyenda). Cumulative XP to reach each level: 2 / 10 / 24 / 48 / 84 / 132 (P5-02d, owner 2026-11-14: the Darkest Dungeon curve, where each level costs 2 / 8 / 14 / 24 / 36 / 48 more than the last). At 4 / 8 / 16 XP per expedition a hero outgrows Aprendiz after 6 expeditions and Veterano after 8 more. Save v10 keeps every saved hero at the level they had.
 - **Resolve XP is earned only by completing an expedition** (killing the boss). Fleeing or a wipe gives none, and the fallen get none.
 - Each level adds **+10% resistance** to Atarantado, Veneno, Sangrado and Salado, and **+5%** to Trampas.
-- **Expedition difficulty** is picked in the hub (one global picker, owner 2026-11-08). Enemy accuracy and ailment resist follow doc 05 §4; PV, damage and stress were set by the P5-02c/f playtests (doc 09 §6) and retuned by P5-07/P5-08/P5-09, P5-11 and P5-12 (doc 09 §8) to the owner's per-tier bands of 85–90 / 70–80 / 55–70% cleared (owner 2026-11-24: per tier, not doc 06's 55–70% for all). Aprendiz is measured on fresh 8-week bot campaigns, Veterano and Campeón on 24-week campaigns with 12 seeds:
+- **Expedition difficulty** is picked in the hub (one global picker, owner 2026-11-08). Enemy accuracy and ailment resist follow doc 05 §4; PV, damage and stress were set by the P5-02c/f playtests (doc 09 §6) and retuned by P5-07/P5-08/P5-09, P5-11 and P5-12 (doc 09 §8) to the owner's per-tier bands of 85–90 / 70–80 / 55–70% cleared (owner 2026-11-24: per tier, not doc 06's 55–70% for all). P9-98 (2026-12-23) set the numbers below for the game with paths, combos, bonds, places, seasons and missions. Measure: every expedition of a tier in whole bot campaigns (week 1 to the ending), all together; the spread between regions is checked with the parties that really arrive there (`tools/playtest_campaign.gd --checkpoints / --from`, [playtests/2026-12-23-p9-98.md](playtests/2026-12-23-p9-98.md)). Before that, Aprendiz was measured on 8-week campaigns and the others on 24-week ones:
 
 | Difficulty | Level | Heroes without penalty | XP per survivor | Enemy PV / damage / stress / accuracy / ailment resist | Pay |
 |---|---|---|---|---|---|
-| Aprendiz | 1 | 0–2 | 4 | ×0.8 / ×0.8 / ×0.95 / +0 / +0% | ×1 |
-| Veterano | 3 | 3–4 | 8 | ×1.1 / ×1.06 / ×1.3 / +3 / +10% | ×1.6 |
-| Campeón | 5 | 5–6 | 16 | ×1.65 / ×1.44 / ×1.65 / +6 / +20% | ×2.5 |
+| Aprendiz | 1 | 0–2 | 4 | ×0.8 / ×0.8 / ×0.8 / +0 / +0% | ×1 |
+| Veterano | 3 | 3–4 | 8 | ×1.73 / ×1.5 / ×1.72 / +3 / +10% | ×1.6 |
+| Campeón | 5 | 5–6 | 16 | ×2.15 / ×1.78 / ×2.03 / +6 / +20% | ×2.5 |
 
 - The stress multiplier applies to the stress an enemy skill causes; the extra stress of an enemy crit is not scaled.
 - Why the later tiers grow so much: skill ranks and equipment make a seasoned party about twice as strong. With the old ×1.22 and ×1.46 a seasoned party found Veterano and Campeón easier than a new party found Aprendiz.
@@ -390,7 +390,7 @@ Implemented (P3-04, XP part). Data: `data/progression.json`; rules: `scripts/dom
 
 - **Regions have their own level** (owner 2026-11-08: "dungeons should have scaling difficulty, Sótanos the easiest"). Each region JSON has a `region_level` following the doc 05 §4 order: Sótanos 0, Cañaverales/Bosque 1, Pueblo Fantasma 2, Ruinas Volcánicas 3, Portal 4. It **adds to the picked difficulty**:
   - The expedition level and the hero range both move up by the region level, capped at 6. For example, Aprendiz in Bosque is level 2 for heroes 1–3. Two more caps: `min_level_cap` (P6-52, Veterano 5) and `max_level_cap` (P7-07, Aprendiz 4, Veterano 5), so in the Pueblo Fantasma, the Ruinas and the Portón a hero of level ≤ 4 plays Aprendiz, level 5 Veterano and level 6 Campeón. A hero who outgrows a tier refuses it in every region, as in the Sótanos.
-  - Per region level, enemies get +15% PV, +9% damage, +10% stress, +1 accuracy and +5% ailment resist, pay grows 15%, and survivors earn +1 XP (`progression.json` `region_scaling`, P6-52). A region file may tune one tier on top with `difficulty_mods` (P7-07: Pueblo Fantasma Aprendiz ×1.2 PV / ×1.1 damage and stress, Portón Aprendiz ×1.1, Portón Campeón ×0.85 / ×0.85 / ×0.9, Bosque Veterano stress ×0.85).
+  - Per region level, enemies get +15% PV, +9% damage, +10% stress, +1 accuracy and +5% ailment resist, pay grows 15%, and survivors earn +1 XP (`progression.json` `region_scaling`, P6-52). A region file tunes each tier on top with `difficulty_mods` (P9-98: every region has them, @@MODS@@).
   - The hub shows the combined level on each difficulty and the region's offset in the region list. The validator requires Sótanos to have the lowest `region_level`.
 
 - A hero **above** the difficulty's range refuses to go, and the expedition can't start with them in the party (same rule as Darkest Dungeon). Two exceptions, also from DD:
