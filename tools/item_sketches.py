@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Rough drawings of simple objects that the image model gets wrong from words alone (a domino, a playing
+"""Rough drawings of simple objects (and two scenes) that the image model gets wrong from words alone (a domino, a playing
 card, a horseshoe...). An entry of art_manifest.json with `"sketch": "<name>"` starts from one of these:
 sd_local.py paints over it (img2img, `sketch_strength`, 0.55 by default) instead of starting from noise.
 
@@ -317,9 +317,140 @@ def dark_cowbell():
     return Image.blend(im, grey, 0.8).point(lambda v: int(v * 0.72))
 
 
+def scale():
+    p = Pad()
+
+    def fan(k, col):  # one fish scale: a wide round fan that narrows to its root
+        pts = [(256 + 168 * k * math.cos(a), 290 - 178 * k * math.sin(a)) for a in [math.pi * i / 24 for i in range(-3, 28)]]
+        p.poly(pts + [(256 - 44 * k, 290 + 160 * k), (256 + 44 * k, 290 + 160 * k)], col)
+
+    for k, col in ((1.0, (104, 24, 30)), (0.94, (186, 52, 50)), (0.80, (166, 40, 48)), (0.66, (206, 84, 72)), (0.52, (180, 56, 70)), (0.38, (222, 124, 104))):
+        fan(k, col)
+    for i in range(-4, 5):
+        p.line([(256 + i * 7, 430), (256 + i * 36, 140 + abs(i) * 14)], (232, 150, 130), 2)
+    p.line([(150, 210), (186, 160), (236, 134)], (250, 226, 214), 9)
+    return p.done(14)
+
+
+def tuft():
+    p = Pad()
+    rnd = random.Random(3)
+    for k in range(260):
+        t = rnd.uniform(-1, 1)
+        x = 256 + t * 150 + rnd.uniform(-14, 14)
+        y = 96 + abs(t) * 70 + rnd.uniform(-34, 34)
+        col = rnd.choice([(196, 142, 80), (214, 166, 104), (168, 112, 58), (150, 96, 50), (226, 190, 136)])
+        p.line([(256 + t * 34, 352), (256 + t * 96, 226), (x, y)], col, 7)
+    for x, y in ((206, 170), (262, 142), (318, 178), (236, 226), (292, 236), (170, 212), (344, 226), (262, 282)):
+        p.oval(x, y, 15, 21, (40, 26, 20))
+    for t in range(-6, 7):
+        p.line([(256 + t * 5, 368), (256 + t * 9, 444 - abs(t) * 4)], (176, 124, 68), 7)
+    for y in (344, 358, 372):
+        p.line([(216, y), (296, y - 4)], (92, 48, 28), 12)
+    p.line([(292, 362), (350, 398), (362, 448)], (92, 48, 28), 8)
+    p.line([(292, 362), (330, 420), (322, 462)], (92, 48, 28), 8)
+    return p.done(8)
+
+
+def knots():
+    p = Pad()
+    rope, light, dark = (150, 118, 76), (198, 166, 116), (78, 56, 34)
+    path = [(256 + (46 + a * 13) * math.cos(a), 256 + (46 + a * 13) * 0.86 * math.sin(a)) for a in [i * 0.08 for i in range(158)]]
+    p.line(path, dark, 34)
+    p.line(path, rope, 26)
+    for i in range(0, len(path) - 2, 2):
+        (x, y), (u, v) = path[i], path[i + 2]
+        n = math.hypot(u - x, v - y) or 1.0
+        px, py = -(v - y) / n * 11, (u - x) / n * 11
+        p.line([(x + px, y + py), (u - px, v - py)], dark, 3)
+    step, last = 62, None
+    for x, y in path:
+        if last is None or math.hypot(x - last[0], y - last[1]) >= step:
+            last = (x, y)
+            p.oval(x, y, 27, 25, dark)
+            p.oval(x - 2, y - 2, 22, 20, rope)
+            p.line([(x - 15, y - 9), (x + 13, y + 11)], light, 8)
+            p.line([(x - 13, y + 10), (x + 14, y - 10)], dark, 4)
+    return p.done()
+
+
+def well_shaft():
+    """The bottom of the Pozo: a round stone shaft seen from inside, a stair along the wall, a rope and its bucket."""
+    p = Pad()
+    p.box(0, 0, 512, 512, 0, (24, 28, 30))
+    rnd = random.Random(11)
+    top, rows = 0, 13
+    for r in range(rows):
+        y0, y1 = top + r * 31, top + (r + 1) * 31
+        sag = (r - 3) * 5.0  # courses bend with the round wall
+        cols = 14
+        for c in range(cols):
+            a0, a1 = math.pi * (c + 0.5 * (r % 2)) / cols, math.pi * (c + 1 + 0.5 * (r % 2)) / cols
+            x0, x1 = 256 - 300 * math.cos(a0), 256 - 300 * math.cos(a1)
+            b0, b1 = sag * math.sin(a0), sag * math.sin(a1)
+            lit = 0.45 + 0.75 * math.sin((a0 + a1) / 2) * (1 - r * 0.035)
+            g = (62 + rnd.randint(-10, 10)) * lit
+            col = (int(g * 0.92), int(g * (1.14 if rnd.random() < 0.3 else 1.02)), int(g))
+            p.poly([(x0 + 2, y0 + b0 + 2), (x1 - 2, y0 + b1 + 2), (x1 - 2, y1 + b1 - 2), (x0 + 2, y1 + b0 - 2)], col)
+    p.poly([(0, 396), (120, 424), (256, 434), (392, 424), (512, 396), (512, 512), (0, 512)], (44, 52, 54))
+    for k in range(7):
+        p.oval(256, 470, 250 - k * 34, 34 - k * 4, None, (62 + k * 3, 74 + k * 3, 76 + k * 3), 2)
+    for k in range(11):  # the stair climbs the wall to the right
+        x, y = 262 + k * 24, 410 - k * 33
+        p.box(x, y, x + 62, y + 12, 1, (126, 126, 114))
+        p.box(x, y + 12, x + 62, y + 34, 1, (36, 38, 38))
+    p.line([(170, 0), (170, 318)], (150, 122, 80), 5)
+    p.poly([(140, 340), (200, 340), (192, 396), (148, 396)], (98, 66, 40))
+    p.oval(170, 340, 30, 8, (30, 20, 16), (128, 92, 58), 3)
+    p.line([(142, 340), (170, 314), (198, 340)], (128, 120, 110), 3)
+    return p.done()
+
+
+def stove_monster():
+    """Fogón endemoniado: a clay stove whose firebox is a mouth, with ember eyes and arms of burning logs."""
+    p = Pad()
+    clay, clay_light, clay_dark = (132, 78, 54), (172, 110, 78), (72, 42, 32)
+    fire, glow = (246, 126, 34), (255, 214, 96)
+    p.box(0, 0, 512, 512, 0, (28, 20, 20))
+    p.box(0, 430, 512, 512, 0, (46, 32, 26))
+    for sx in (-1, 1):  # arms: two logs each, burning at the hands
+        def x(v, side=sx):
+            return 256 + side * v
+        p.line([(x(140), 270), (x(190), 330)], (52, 32, 24), 44)
+        p.line([(x(190), 330), (x(200), 210)], (74, 46, 32), 40)
+        p.line([(x(194), 322), (x(202), 218)], (120, 76, 48), 8)
+        for dx, dy in ((-26, -40), (-6, -62), (18, -52), (34, -28)):
+            p.line([(x(200), 212), (x(200 + dx), 212 + dy)], (52, 32, 24), 15)
+            p.oval(x(200 + dx), 212 + dy, 10, 14, fire)
+            p.oval(x(200 + dx), 208 + dy, 5, 8, glow)
+    p.poly([(106, 462), (124, 150), (388, 150), (406, 462)], clay_dark)
+    p.poly([(120, 456), (136, 158), (366, 158), (382, 456)], clay)
+    p.poly([(120, 456), (136, 158), (176, 158), (164, 456)], clay_light)
+    p.box(104, 128, 408, 166, 10, clay_light, clay_dark, 4)
+    for cx in (190, 322):  # two pots' holes with flames on top
+        p.poly([(cx - 44, 132), (cx - 26, 70), (cx - 10, 104), (cx + 4, 40), (cx + 18, 100), (cx + 34, 66), (cx + 44, 132)], fire)
+        p.poly([(cx - 20, 132), (cx, 78), (cx + 20, 132)], glow)
+    for sx in (-1, 1):
+        ex = 256 + sx * 58
+        p.poly([(ex - 40 * sx, 236), (ex + 44 * sx, 196), (ex + 36 * sx, 246), (ex - 14 * sx, 262)], (26, 12, 12))
+        p.oval(ex + 6 * sx, 232, 20, 16, fire)
+        p.oval(ex + 6 * sx, 232, 9, 9, glow)
+    p.poly([(146, 296), (190, 318), (256, 326), (322, 318), (366, 296), (346, 390), (300, 428), (212, 428), (166, 390)], (26, 10, 8))
+    p.poly([(168, 340), (256, 350), (344, 340), (330, 388), (294, 418), (218, 418), (182, 388)], fire)
+    p.poly([(206, 368), (256, 358), (306, 368), (284, 410), (228, 410)], glow)
+    for k in range(7):
+        t = 164 + k * 27
+        y = 308 + 16 * math.sin(math.pi * k / 6)
+        p.poly([(t, y), (t + 24, y + 2), (t + 12, y + 34)], (206, 176, 138))
+    for a in (((150, 180), (176, 216), (160, 250)), ((356, 420), (338, 440), (352, 456)), ((250, 168), (262, 190), (252, 206))):
+        p.line(list(a), fire, 4)
+    return p.done()
+
+
 SKETCHES = {"domino": domino, "ace": ace, "horseshoe": horseshoe, "nail": nail, "keys": keys, "radio": radio, "cowbell": cowbell, "spur": spur,
             "handbell": handbell, "chalk": chalk, "bulb": bulb, "cartridge": cartridge, "brush": brush, "candy": candy,
-            "mallet": mallet, "gourd": gourd, "splinter": splinter, "dark_cowbell": dark_cowbell}
+            "mallet": mallet, "gourd": gourd, "splinter": splinter, "dark_cowbell": dark_cowbell,
+            "scale": scale, "tuft": tuft, "knots": knots, "well_shaft": well_shaft, "stove_monster": stove_monster}
 
 
 if __name__ == "__main__":
