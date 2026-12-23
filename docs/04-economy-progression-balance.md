@@ -168,6 +168,8 @@ Balance pass #2 (P7-07, 2026-12-21, [docs/playtests/2026-12-21-p7-07.md](playtes
 - Class parity: every class within ±8 points of the median in the chain sim except the Médica Josefina as the only healer in Campeón (an owner decision, see the report). Derrape from position 2 at 4–8, Llave de Cruz 4–7, the Artesano's Mazazo 4–7 / 25% stun and Brochazo 2–4, the Médica's Triage 10–14, Desfibrilar 5–8 / 12 relief, Antibiótico 3–5, Suero oral 2–4 / 4.
 - The campaign bot plays more like a player with a full cuadrilla: it keeps 8 heroes (§4), rotates them (§8), hires the class it has fewest of, upgrades worn gear and keeps 2 000 ₡.
 
+Balance pass #3 (P9-98, 2026-12-23, [docs/playtests/2026-12-23-p9-98.md](playtests/2026-12-23-p9-98.md)) after all of P9: only the enemy side moved. Veterano enemies ×1.73 PV / ×1.5 damage / ×1.72 stress (were 1.2 / 1.12 / 1.3), Campeón ×2.15 / ×1.78 / ×2.03 (were 1.65 / 1.44 / 1.65), and every region has its own small factors (doc 05 §4). Pay, prices and paths are untouched.
+
 ## 4) Attrition and Recovery Targets
 
 - On average successful mission should produce:
