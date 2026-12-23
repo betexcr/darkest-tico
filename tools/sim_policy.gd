@@ -433,9 +433,9 @@ static func loadout_value(sk: Dictionary, template: Dictionary) -> float:
 		var chance: float = float(ap.get("chance", 1.0))
 		var turns: float = float(ap.get("turns", 1))
 		var st: String = str(ap.get("status", ""))
-		if st in ["sangrado", "envenenado", "quemado"]:
+		if st in ["sangrado", "veneno", "quemado"]:
 			v += chance * float(ap.get("value", 1)) * turns * 0.6
-		elif st == "atarantado":
+		elif st == "aturdido":
 			v += chance * 6.0
 		elif key == "applies" and kind == "attack":
 			v += chance * 3.0  # salado, fichado, susto…: a debuff on the target

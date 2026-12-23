@@ -6,7 +6,17 @@ Add your lines under `## [Sin publicar]` in the same commit as the change.
 
 ## [Sin publicar]
 
+## [0.8.1-beta] — 2026-12-23
+
+Segunda versión de prueba, con mucho nuevo: también hay versión para Mac, la expedición se guarda sola, se puede jugar con mando y todo está en inglés. Las partidas de la 0.8.0 siguen sirviendo; una partida abierta en esta versión ya no se abre en la anterior.
+
+Sigue en construcción:
+
+- La dificultad todavía se está ajustando. Contanos qué se siente muy fácil o muy difícil.
+- La versión de Mac es nueva y casi nadie la ha probado.
+
 ### Para jugadores
+- **Nuevo:** versión para Mac, con chip de Apple o Intel.
 - **Nuevo:** ocho juegos de accesorios (antes había uno). Dos piezas distintas del mismo juego en un héroe dan un bono extra: Lagartero, Domingo de estadio, Cogida de café, Promesa de romero y más. Llegan cinco accesorios nuevos a la Feria Nocturna.
 - **Nuevo:** diez accesorios malditos en la Feria Nocturna, con maldiciones que cambian las reglas: quien los lleva no puede ponerse en guardia, come por dos, no deja que la cuadrilla se retire o le pasa la factura al que ande cerca. La ficha dice exactamente qué hace cada una.
 - **Nuevo:** cinco entes infernales en las Ruinas Volcánicas y el Portón: el Fogón endemoniado, el Bailarín de cascos, el Cachudo de la reja, el Testaferro del Pacto y El Mico Malo, que llega donde hay pleito y revuelca a la cuadrilla.
@@ -35,8 +45,36 @@ Add your lines under `## [Sin publicar]` in the same commit as the change.
 - La barra de Mejoras de cada edificio dice cómo está y cuántas mejoras faltan para el próximo cambio.
 - Los héroes tienen algo que contar: con Resolución 4, cada quien pide un encargo propio, con la historia de su oficio. El héroe tiene que ir en la cuadrilla y al final hay que escoger. Cada final deja un recuerdo que solo ese oficio puede llevar. Las primeras cuatro historias: Campesino, Abuela, Tecnólogo y Montador.
 - Seis historias más de los héroes: Guachimán, Médica Josefina, Curandero, Exorcista, Maestra Rural y Pistero de Motocross, cada una con su encargo, su decisión y su recuerdo.
+- **Mando:** todo el juego se puede jugar con un mando, sin teclado ni mouse. Los avisos cambian solos según lo que se use, y lo marcado enseña su tarjeta. En Ajustes, «Controles» dice qué hace cada botón.
+- Con el mando se pone, se quita y se vende el equipo sin arrastrar: X sobre un artículo o un espacio abre sus opciones.
+- La Casa Comunal de Oficios ya no se sale de su ventana.
+- **Steam Deck:** el juego arranca con el texto grande y se juega entero con los controles de la consola. En Ajustes se cambia el tamaño.
+- Las letras y la leyenda del mapa también crecen con «Tamaño del texto».
+- **Otra vuelta:** quien ya terminó una campaña puede empezar otra con cláusulas nuevas en el contrato del abuelo. Hay diez y se firman una por una: menos Luz, precios de turista, espantos más duros, la muerte sin apelación. Cada una suma a la *Condena*, que queda anotada con el final. Necesita una partida libre y no se trae nada de la anterior.
+- **El Pozo sin Fondo:** al terminar la campaña, el pozo del patio amanece seco y con escalera. Pisos sin fin, cada uno más duro, con espantos de todas las regiones: fogata cada tres, un jefe cuidando la escalera cada cinco. En cada descanso se decide: bajar más o salir con lo ganado. Si la cuadrilla cae, lo guardado se queda abajo. El piso más hondo queda de marca para todas las partidas. También sirve en campañas ya ganadas.
+- Las últimas seis historias de los héroes: Cazadora de Cerro, Artesano de Sarchí, Cafetalera, Pescador del Pacífico, Sabanero de Guanacaste y Chamán Bribri. Ya los dieciséis oficios tienen la suya, cada una con dos finales.
+- Los encargos quedaron más parejos: los cortos son los más seguros y pagan menos; los largos pagan más, pero traen más élites y piden más comida.
+- Las provisiones recomendadas para encargos medianos y largos ahora sí alcanzan para el camino.
+- «Sacar a un vecino»: el vecino aguanta más y lo persiguen menos guardianes.
+- «Espanto suelto»: cada vez que se escapa queda más cansado y tarda más en volver a huir.
+- **Inglés:** todo lo nuevo ya está traducido: encargos, vecinos, historias personales, frases de los héroes, rumbos, combinaciones, epitafios, Bestiario, Logros, Otra vuelta y el Pozo sin Fondo.
+- Veterano y Campeón vuelven a costar: los enemigos aguantan y pegan más, para que los caminos, los combos y los compadres hagan falta de verdad. Aprendiz queda casi igual: el Bosque, el Pueblo Fantasma, las Ruinas y el Portón están un poco más duros; los Sótanos y los Cañaverales, un poco más suaves.
+- La Campanera Sin Rostro en Campeón repica menos seguido y llama menos ánimas.
+- Mes de los difuntos: los espantos traen un poco menos de PV extra.
+- En Campeón, los encargos traen enemigos más duros (pagan lo mismo): siguen siendo más seguros que ir por el jefe, pero ya no son un paseo.
 
 ### Dev notes
+- P9-98b: `difficulty_mods` in `data/missions.json` (enemy factors of the encargos per difficulty; Campeón ×1.2), checked by the validator.
+- P9-98: Veterano and Campeón enemies raised to the owner's bands for the whole P9 game, `difficulty_mods` in every region, bot checkpoints (`--checkpoints` / `--from`) and `mission_report.py --bands`.
+- P8-12: macOS build (universal `.app`, ad-hoc signature, no notarization) in `export_presets.cfg`, `tools/build.sh` and `release.yml`, started on an Apple-chip and an Intel Mac; `import_etc2_astc` on in `project.godot`.
+- Save v25 closes with this release: the next change of shape is v26, with a `save_v25.json` fixture first.
+- P9-90e: English for all P9 texts (7,117 of 7,117); doc 16 §12; `ClassQuestsScript.fill(value, name, sex)` resolves `{he|she}` forms.
+- P9-10e: the campaign bot plays every mission type and length (`--mission`, `--length`, `--tier`, `--rows`), `tools/mission_report.py` tabulates them against the boss hunt, and `data/missions.json` was tuned from it.
+- P9-30c: the last six personal quests and 12 `class_only` accessories; guests with their own portrait and button.
+- P9-12a: `data/clauses.json`, `clauses.gd`, `GameState.clauses` (saved in v25), Records `wins` / `round_open`, `playtest_campaign.gd --clauses`.
+- P9-12b: the descent (`data/descent.json`, `descent.gd`, `descent_state.gd`, `descent_flow.gd`), `missions.json` `special`, `tools/sim_descent.gd`, `tools/sim_screen.gd`, `playtest_campaign.gd --fast`.
+- Gamepad support (P9-81): `Gamepad` autoload, `PadHost` per screen, `tests/test_gamepad.gd`.
+- Steam Deck pass (P9-91): `tools/ui_audit.gd -- --size 1280x800 --pad --min-cap 9`, first text size on a Deck, inputs released after a sleep.
 - P9-30a: personal quests (`data/class_quests.json`, `scripts/domain/class_quests.gd`, `scripts/state/quest_state.gd`), `class_only` accessories, `check_class_quests` in the validator, `tests/test_class_quests.gd`.
 - P9-30b: six more personal quests and 12 `class_only` accessories; `tests/test_quest_resume.gd`.
 - P9-42: three states per town building and plaza decor (`town_growth.gd`, `town_look.gd`, `town_decor.gd`, `data/town_growth.json`), made by `tools/town_paint.py --states`; Cementerio painted in; `tools/validate_town.py`, `tests/test_town_look.gd`.

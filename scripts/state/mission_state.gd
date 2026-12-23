@@ -1,6 +1,6 @@
 extends "res://scripts/state/expedition_state.gd"
 
-## GameState, layer 4 of 8 (P9-10, doc 13 §3.9): what the party is sent to do. This week's offers and the one
+## GameState, layer 4 of 9 (P9-10, doc 13 §3.9): what the party is sent to do. This week's offers and the one
 ## picked in the hub, and the running mission (`mission`, plain data): its goal, its rooms and what each choice
 ## there does. The rules and the numbers are data/missions.json and scripts/domain/missions.gd; the expedition
 ## screen's side is scripts/expedition/mission_flow.gd. A type hooks into an expedition by overriding a function
@@ -89,6 +89,16 @@ func end_of_expedition_week(went_out: bool = true) -> void:
 	refresh_mission_offers()
 
 
+## P9-98b: the picked encargo's enemies (the hub's difficulty tooltip); with a path, that region's boss hunt.
+func selected_expedition(diff_id: String = "", region_path: String = "") -> Dictionary:
+	var diff: Dictionary = super.selected_expedition(diff_id, region_path)
+	return diff if region_path != "" else MissionsScript.harden(diff, str(selected_offer().get("type", MissionsScript.BOSS)))
+
+
+func _expedition_difficulty(r: Dictionary) -> Dictionary:
+	return MissionsScript.harden(super._expedition_difficulty(r), str(mission.get("type", MissionsScript.BOSS)))
+
+
 # --- What a mission is, for the hub card and the tracker --------------------------------
 
 ## The name (or other text) of this region for `kind` that the offer's `pick` points at: {} if it has none.
@@ -117,14 +127,14 @@ func mission_info(offer: Dictionary, path: String = "") -> Dictionary:
 		gen = r.get("generator", {})
 		var boss: String = str(r.get("boss_name", ""))
 		out.merge({"objective": str(type.get("objective", "")) % boss, "length": "", "rooms": gen.get("rooms", [0, 0]),
-			"colones": int(round(int(r.get("objective_reward_colones", 0)) * float(diff.get("reward", 1.0)))), "xp": int(diff.get("xp", 0)),
+			"colones": int(round(int(r.get("objective_reward_colones", 0)) * float(diff.get("reward", 1.0)) * pay_mult())), "xp": int(diff.get("xp", 0)),
 			"reliquias": int(diff.get("reliquias", 0)), "fragmentos": int(diff.get("fragmentos", 0)),
 			"boss": boss, "act": str(act.get("title", ""))})
 		out["picture"] = "res://assets/enemies/%s.png" % str(gen.get("boss_enemy_id", ""))
 		return out
 	out["text"] = str(mission_flavor(offer, str(type.get("flavor", ""))).get("text", out["text"]))
 	out.merge({"objective": mission_objective_text(offer), "length": str(length.get("name", "")), "rooms": length.get("rooms", [0, 0]),
-		"colones": int(round(MissionsScript.pay(type, length, int(r.get("objective_reward_colones", 0))) * float(diff.get("reward", 1.0)))),
+		"colones": int(round(MissionsScript.pay(type, length, int(r.get("objective_reward_colones", 0))) * float(diff.get("reward", 1.0)) * pay_mult())),
 		"xp": MissionsScript.xp(length, int(diff.get("xp", 1))), "reliquias": int(diff.get("reliquias", 0)) + int(length.get("reliquias", 0)),
 		"fragmentos": 0})
 	return out
@@ -144,7 +154,7 @@ func _mission_subject(offer: Dictionary) -> String:
 
 
 ## The provision kit of the picked mission (hub, before leaving): scaled by its length.
-func _mission_kit(region_kit: Dictionary) -> Dictionary:
+func _mission_kit(region_kit: Dictionary, _kit: String) -> Dictionary:
 	var o: Dictionary = selected_offer()
 	return region_kit if o.is_empty() else MissionsScript.kit(region_kit, MissionsScript.type_of(str(o["type"])), str(o["length"]))
 
@@ -153,7 +163,7 @@ func _mission_kit(region_kit: Dictionary) -> Dictionary:
 func mission_provisions(offer: Dictionary, path: String = "", kit: String = "short") -> Dictionary:
 	var where: String = region_path_of(str(offer["region"])) if not offer.is_empty() else path
 	var base: Dictionary = ExpeditionLoaderScript.load_region(where).get("provisions", {}).get(kit, {})
-	return base if offer.is_empty() else MissionsScript.kit(base, MissionsScript.type_of(str(offer["type"])), str(offer["length"]))
+	return kit_under_clauses(base if offer.is_empty() else MissionsScript.kit(base, MissionsScript.type_of(str(offer["type"])), str(offer["length"])))
 
 
 func is_region_cleared(region_id: String) -> bool:
@@ -183,9 +193,7 @@ func _start_with(region_path: String, offer: Dictionary) -> bool:
 ## The region as the mission needs it: the length's map with the mission's rooms, and its pay.
 func _mission_region(r: Dictionary) -> Dictionary:
 	var o: Dictionary = _starting_offer
-	mission = {"id": str(o.get("id", "")), "type": str(o.get("type", MissionsScript.BOSS)), "length": str(o.get("length", "")),
-		"region": str(r.get("region_id", "")), "pick": int(o.get("pick", 0)), "reward_item": str(o.get("reward_item", "")),
-		"reliquias": 0, "need": 1, "have": 0, "done": false, "failed": false, "stay": false, "pay_pct": 0, "tally": {}, "seen": [], "carried": 0, "chased": 0, "chase_moves": 0}
+	mission = _new_mission(o, str(r.get("region_id", "")))
 	if _mission_type().has("prey"):
 		_prepare_prey(r.get("generator", {}))
 	if o.is_empty():
@@ -197,6 +205,13 @@ func _mission_region(r: Dictionary) -> Dictionary:
 	r["firewood"] = int(length.get("firewood", 0))
 	mission["reliquias"] = int(length.get("reliquias", 0))
 	return r
+
+
+## `mission` as an expedition starts it: plain data, whole after a trip through JSON.
+func _new_mission(o: Dictionary, region_id: String) -> Dictionary:
+	return {"id": str(o.get("id", "")), "type": str(o.get("type", MissionsScript.BOSS)), "length": str(o.get("length", "")),
+		"region": region_id, "pick": int(o.get("pick", 0)), "reward_item": str(o.get("reward_item", "")),
+		"reliquias": 0, "need": 1, "have": 0, "done": false, "failed": false, "stay": false, "pay_pct": 0, "tally": {}, "seen": [], "carried": 0, "chased": 0, "chase_moves": 0}
 
 
 func _mission_started() -> void:
@@ -397,7 +412,8 @@ func _show_prey() -> void:
 		scouted_node_ids.append(roaming_node())
 
 
-## Tracked or baited, the party strikes first; with no trail at all, or after shouting for it, it does.
+## Tracked or baited, the party strikes first; with no trail at all, or after shouting for it, it does. Every
+## time it has run it is more tired and holds out a round longer before the next one, so no party can chase it for ever.
 func build_roaming_context(node_id: String) -> void:
 	super.build_roaming_context(node_id)
 	if not mission.has("prey"):
@@ -409,7 +425,7 @@ func build_roaming_context(node_id: String) -> void:
 	e["name"] = _mission_subject(mission)
 	e["hp_max"] = int(ceil(int(e["hp_max"]) * int(p["hp_pct"]) / 100.0))
 	e["hp"] = maxi(int(ceil(int(e["hp_max"]) * (100 - int(prey["hurt"])) / 100.0)), 1)
-	e["flee_after"] = int(p["flee_after"])
+	e["flee_after"] = int(p["flee_after"]) + int(prey.get("escapes", 0))
 	if bool(prey["called"]):
 		combat_context["surprise"] = "party"
 	elif not bool(prey["alert"]):
@@ -430,6 +446,7 @@ func finish_roaming(killed: bool) -> PackedStringArray:
 	if not left.is_empty():
 		var e: Dictionary = left[0]
 		prey["hurt"] = clampi(100 - int(ceil(100.0 * int(e["hp"]) / maxi(int(e["hp_max"]), 1))), int(prey["hurt"]), maxi(int(_mission_type()["prey"]["hurt_max_pct"]), int(prey["hurt"])))
+		prey["escapes"] = int(prey.get("escapes", 0)) + 1
 		mission_roaming["node"] = _far_prey_room()
 		_show_prey()
 		out.append(ResultTone.bad(tr("%s se escapó, pero va dejando rastro: quedó marcado en el mapa.") % _mission_subject(mission)))
@@ -530,6 +547,11 @@ func guest_alive() -> bool:
 	return mission.has("guest") and int(mission["guest"]["hp"]) > 0 and not bool(mission["guest"].get("home", false))
 
 
+## The button for letting them go on their own.
+func guest_walk_label() -> String:
+	return str(_guest_rules().get("walk_label", tr("Que camine por su cuenta")))
+
+
 func _guest_rules() -> Dictionary:
 	return _mission_type().get("guest", {})
 
@@ -538,9 +560,11 @@ func guest_name() -> String:
 	return _mission_subject(mission)
 
 
-## Portrait of the neighbour, or "" while there is no art for them.
+## Portrait of the neighbour, or "" while there is no art for them. A flavor with its own `art` (P9-30) has
+## its own picture: assets/portraits/vecino_<art>.png.
 func guest_picture() -> String:
-	var path: String = "res://assets/portraits/vecino_%s.png" % str(mission_flavor(mission, "vecino").get("sex", "m"))
+	var who: Dictionary = mission_flavor(mission, "vecino")
+	var path: String = "res://assets/portraits/vecino_%s.png" % str(who.get("art", who.get("sex", "m")))
 	return path if ResourceLoader.exists(path) else ""
 
 
@@ -890,5 +914,5 @@ func mission_summary() -> Dictionary:
 	return {"type": str(type.get("id", "")), "name": str(type.get("name", "")), "clears": is_boss_hunt(),
 		"length": str(MissionsScript.length_of(str(mission.get("length", ""))).get("name", "")),
 		"done_text": str(type.get("done_text", "")), "have": int(mission.get("have", 0)), "need": int(mission.get("need", 0)),
-		"rooms": visited_node_ids.size(), "rooms_total": mission_nodes_index.size(), "pay_pct": int(mission.get("pay_pct", 0)),
+		"rooms": mission_room_count()[0], "rooms_total": mission_room_count()[1], "pay_pct": int(mission.get("pay_pct", 0)),
 		"reward_item": str(mission.get("reward_item", "")), "lines": lines}

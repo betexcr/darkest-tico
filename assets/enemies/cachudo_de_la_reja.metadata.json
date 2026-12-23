@@ -1,0 +1,15 @@
+{
+  "id": "enemy_cachudo_de_la_reja",
+  "prompt": "dark fantasy painting, three-quarter length burly horned devil doorman in a worn dark coat, arms crossed, standing before a heavy rusty iron gate, ember glow behind, dark gothic oil painting, folk horror, ember glow, volcanic ash, deep black shadows, muted colors, painterly brushstrokes, game art",
+  "negative_prompt": "close-up, extreme close-up, face only, cropped head, candle, signature, text, watermark, frame, border, sword, armor, photograph, portrait photography, white background, sketch, pen drawing, lineart, signature, watermark, text, logo, photo, photorealistic, 3d render, anime, cartoon, blurry, lowres, deformed face, extra limbs, extra fingers, frame, border",
+  "seed": 9603,
+  "steps": 25,
+  "cfg_scale": 7.0,
+  "sampler": "DPM++ 2M Karras",
+  "resolution": "512x512",
+  "output_resolution": "512x512",
+  "post": null,
+  "model": "Lykon/dreamshaper-8",
+  "generator": "tools/sd_local.py (diffusers)",
+  "timestamp": "2026-12-23T04:57:01+00:00"
+}

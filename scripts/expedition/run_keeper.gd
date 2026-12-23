@@ -13,6 +13,7 @@ extends RefCounted
 ##   fight    the fight in GameState.combat_context, from its first round
 ##   battle   {pay, drops, start, then}: a won fight's card is open
 ##   camp     {phase, respite, used, watch, hands}: at the fogata
+##   landing  {guardian}: the stairs of a floor of the descent (P9-12b)
 ##   done     {text}: "Encargo cumplido", home or stay;  failed: "El encargo se perdió"
 ##   end      {reason, text}: "Fin de la expedición"; with `unlogged`, saved with the last blow, before
 ##            the Bitácora had its row (GameState.log_mission_end)
@@ -65,6 +66,10 @@ func go(step: String) -> void:
 			# A roaming fight in a curio or trap room: the room's own event is still there.
 			mark("entered")
 			screen._resolve_room()
+		"floor":
+			# The next floor of the descent, once its card is read.
+			mark("enter")
+			screen._enter_room()
 		"after_fight":
 			screen._mission.after_fight()
 		_:
@@ -90,6 +95,8 @@ func resume() -> void:
 			show_battle(p)
 		"camp":
 			screen._camp_resume(p)
+		"landing":
+			screen._mission.descent.open_landing(str(p["guardian"]))
 		"done":
 			screen._mission.open_done(str(p["text"]))
 		"failed":

@@ -51,6 +51,7 @@ const BalanceScript := preload("res://scripts/domain/balance.gd")
 const CardButtonScript := preload("res://scripts/ui/card_button.gd")
 const VolumeButtonScript := preload("res://scripts/ui/volume_button.gd")
 const GlossaryButtonScript := preload("res://scripts/ui/glossary_button.gd")
+const SlotCardScript := preload("res://scripts/ui/slot_card.gd")
 const ArchiveButtonScript := preload("res://scripts/ui/archive_button.gd")
 const CemeteryPageScript := preload("res://scripts/hacienda/cemetery_page.gd")
 const ResidentButtonScript := preload("res://scripts/hacienda/resident_button.gd")
@@ -68,7 +69,7 @@ const StatusEffectsScript := preload("res://scripts/domain/status_effects.gd")
 const CampingSystemScript := preload("res://scripts/domain/camping_system.gd")
 const UpgradesScript := preload("res://scripts/domain/building_upgrades.gd")
 ## Pages with a "Mejoras" section (P3-16/P3-18/P3-21) and the container it goes in.
-const UPGRADE_PAGES := {"casa_comunal": "", "iglesia": "Box", "cantina": "Box", "guardabosques": "Box", "feria": "", "taller": "",
+const UPGRADE_PAGES := {"casa_comunal": "Box", "iglesia": "Box", "cantina": "Box", "guardabosques": "Box", "feria": "", "taller": "",
 	"terminal": "Col", "clinica": "Box", "pulperia": ""}
 const GearRanksScript := preload("res://scripts/domain/gear_ranks.gd")
 const ModifiersScript := preload("res://scripts/domain/modifiers.gd")
@@ -111,8 +112,8 @@ var _shop_filter: String = "todo"
 @onready var _roster_title: Label = $Right/VBox/RosterTitle
 @onready var _roster_list: VBoxContainer = $Right/VBox/Scroll/RosterList
 @onready var _btn_start: Button = $BottomBar/Row/BtnStart
-@onready var _skills_title: Label = $Building/VBox/Pages/casa_comunal/SkillsTitle
-@onready var _skills_row: HBoxContainer = $Building/VBox/Pages/casa_comunal/SkillsRow
+@onready var _skills_title: Label = $Building/VBox/Pages/casa_comunal/Box/SkillsTitle
+@onready var _skills_row: HBoxContainer = $Building/VBox/Pages/casa_comunal/Box/SkillsRow
 @onready var _clinic_box: VBoxContainer = $Building/VBox/Pages/clinica/Box
 @onready var _ranger_box: VBoxContainer = $Building/VBox/Pages/guardabosques/Box
 
@@ -216,6 +217,12 @@ func _ready() -> void:
 	archive.host = self
 	$Banner/Row.add_child(archive)
 	_build_season_chip()
+	# P9-12a: this Otra vuelta's Condena.
+	if not GameState.clauses.is_empty():
+		var round_chip: Control = SlotCardScript.clauses_chip(GameState.clauses, 12)
+		round_chip.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		$Banner/Row.add_child(round_chip)
+		$Banner/Row.move_child(round_chip, _event_btn.get_index())
 	# P7-03: the Glosario ("?" button, F1).
 	var glossary := GlossaryButtonScript.new()
 	glossary.host = self
@@ -230,6 +237,7 @@ func _ready() -> void:
 		dev.pressed.connect(_show_dev_menu)
 		$Banner/Row.add_child(dev)
 	_refresh()
+	add_child(preload("res://scripts/hacienda/hub_pad.gd").new(self))  # P9-81: the gamepad
 	if GameState.run_lost:  # P9-13
 		GameState.run_lost = false
 		_say(tr("La expedición guardada no se pudo recuperar. La cuadrilla está de vuelta en la hacienda."))
@@ -243,6 +251,11 @@ func _ready() -> void:
 		HintCardScript.fire(self, "reliquias")
 	if not GameState.active_modifier().is_empty():
 		HintCardScript.fire(self, "season")
+	if not GameState.clauses.is_empty():
+		HintCardScript.fire(self, "clauses")
+	# P9-12b: the descent opened (the campaign is won).
+	if GameState.descent_open():
+		HintCardScript.fire(self, "descent")
 	if not GameState.resident_offers().is_empty():
 		HintCardScript.fire(self, "resident")
 
@@ -268,7 +281,6 @@ func _build_difficulty_picker() -> void:
 	row.add_child(lbl)
 	_difficulty_label = lbl
 	_difficulty_option = OptionButton.new()
-	_difficulty_option.tooltip_text = tr("Dificultad\nLa de la próxima expedición: enemigos más duros, mejor paga.")
 	_difficulty_option.custom_minimum_size = Vector2(160, 0)
 	var diffs: Array = ResolveSystemScript.difficulties()
 	for i in diffs.size():
@@ -297,6 +309,10 @@ func _build_difficulty_picker() -> void:
 func _refresh_difficulty_labels() -> void:
 	if _difficulty_option == null:
 		return
+	# P9-12b: the descent gets harder on its own, floor by floor.
+	_difficulty_option.disabled = GameState.descent_picked()
+	_difficulty_option.tooltip_text = tr("Dificultad\nEl Pozo sin Fondo no la usa: cada piso es más duro que el anterior.") if GameState.descent_picked() \
+		else tr("Dificultad\nLa de la próxima expedición: enemigos más duros, mejor paga.")
 	var diffs: Array = ResolveSystemScript.difficulties()
 	for i in diffs.size():
 		var e: Dictionary = GameState.selected_expedition(str(diffs[i].get("id", "")))
@@ -428,10 +444,14 @@ func _fit_bars() -> void:
 	var banner_room: float = $Right.get_global_rect().position.x - 8.0 - banner.position.x
 	if banner.get_combined_minimum_size().x > banner_room:
 		title.visible = false
-	# Still too wide (big text): the event button clips its text, so it gives up the rest.
+	# P9-12a: a season and a Condena can be on together: the event's button gives way (its
+	# tooltip has the whole name), then the gaps between the parts.
+	$Banner/Row.add_theme_constant_override("separation", 16)
 	var over: float = banner.get_combined_minimum_size().x - banner_room
 	if over > 0.0 and _event_btn != null:
-		_event_btn.custom_minimum_size.x = maxf(_event_btn.custom_minimum_size.x - over, CardScript.scaled(120))
+		_event_btn.custom_minimum_size.x = maxf(_event_btn.custom_minimum_size.x - over, CardScript.scaled(110))
+		if banner.get_combined_minimum_size().x > banner_room:
+			$Banner/Row.add_theme_constant_override("separation", 7)
 	banner.size = banner.get_combined_minimum_size()
 
 
@@ -1000,10 +1020,11 @@ static func _side_effect_name(s: Dictionary) -> String:
 func _refresh_equipment() -> void:
 	if _selected.is_empty() or not GameState.roster.has(_selected):
 		_selected = GameState.roster[0] if not GameState.roster.is_empty() else {}
-	_equip_title.text = tr("Arrastre armas, armaduras y accesorios desde la alforja (a la derecha) hasta un espacio, o haga clic en la pieza en la alforja. Clic en un espacio para quitarla. En expedición no se cambia el equipo en plena pelea.")
+	_equip_title.text = Gamepad.say(tr("Arrastre armas, armaduras y accesorios desde la alforja (a la derecha) hasta un espacio, o haga clic en la pieza en la alforja. Clic en un espacio para quitarla. En expedición no se cambia el equipo en plena pelea."),
+		tr("A en un espacio vacío escoge de la alforja lo que le sirve; A en una pieza la quita, y X deja cambiarla. En expedición no se cambia el equipo en plena pelea."))
 	var pack_title: Label = $Right/VBox/PackTitle
 	if _selling():
-		pack_title.text = tr("Vendiendo: clic en un artículo (mitad de precio)")
+		pack_title.text = Gamepad.say(tr("Vendiendo: clic en un artículo (mitad de precio)"), tr("Vendiendo: A en un artículo (mitad de precio)"))
 		pack_title.add_theme_color_override("font_color", Color(1, 0.7, 0.45))
 	else:
 		pack_title.text = tr("Alforja (%d/%d espacios)") % [GameState.inventory.size(), GameState.inventory_slots()]
@@ -1045,8 +1066,7 @@ func _refresh_skills() -> void:
 	if _selected.is_empty():
 		_skills_title.text = tr("Casa Comunal de Oficios")
 		return
-	_skills_title.text = tr("Casa Comunal de Oficios — habilidades de %s (Resolución %d)") % [
-		_selected.get("name", "—"), int(_selected.get("resolve_level", 0))]
+	_skills_title.text = tr("Las 4 habilidades que lleva")
 	var h: Dictionary = _selected
 	var ids: Array = h.get("skill_ids", [])
 	for k in ids.size():
@@ -1127,6 +1147,7 @@ func _skill_column(h: Dictionary, sid: String, known: bool) -> VBoxContainer:
 	if not known:
 		icon.modulate = Color(1, 1, 1, 0.45)
 	top.add_child(icon)
+	icon.size_flags_vertical = Control.SIZE_SHRINK_BEGIN  # a name on three lines must not stretch it
 	var nm := Label.new()
 	var slot: int = (h.get("skill_ids", []) as Array).find(sid)
 	nm.text = str(sk.get("name", sid)) + (tr("\n(básico, siempre va)") if slot == 0 else "")
@@ -1331,7 +1352,7 @@ func _refresh_roster() -> void:
 ## What a click on a roster row does: the full sheet in the town view, else pick the hero
 ## for the open building.
 func _roster_click_hint() -> String:
-	return tr("Clic para ver su ficha completa.") if _open_building == "" else tr("Clic para elegirlo en este edificio.")
+	return Gamepad.say(tr("Clic para ver su ficha completa."), tr("A para ver su ficha completa.")) if _open_building == "" else tr("Clic para elegirlo en este edificio.")
 
 
 ## Resistances in the hero sheet: icon + name + % per category, with a tooltip saying what
@@ -1579,6 +1600,7 @@ func _show_hero_sheet(h: Dictionary) -> void:
 
 func _roster_row(h: Dictionary) -> Control:
 	var outer := VBoxContainer.new()
+	outer.set_meta("hero_uid", int(h.get("uid", 0)))
 	outer.add_theme_constant_override("separation", 2)
 	var row := HBoxContainer.new()
 	row.add_theme_constant_override("separation", 6)
@@ -1778,11 +1800,15 @@ func _confirm_provisions() -> void:
 	var totals: Dictionary = {}
 	# P9-10: a mission has its own kits; the boss hunt keeps the region's.
 	var just: String = tr("Vuelta corta (directo al jefe)") if GameState.selected_offer().is_empty() else tr("Lo justo para el encargo")
+	var all: String = tr("Explorar todo")
+	if GameState.descent_picked():
+		just = tr("Para los primeros pisos")
+		all = tr("Para bajar hondo")
 	for kit in ["short", "full"]:
 		var missing: Array = GameState.missing_provisions("", kit)
 		var total: int = 0
 		col.add_child(CardScript.rule())
-		col.add_child(CardScript.section(just if kit == "short" else tr("Explorar todo")))
+		col.add_child(CardScript.section(just if kit == "short" else all))
 		if missing.is_empty():
 			col.add_child(CardScript.label(tr("Ya está completa."), 13, CardScript.GOOD, false))
 		for m in missing:
@@ -1813,7 +1839,7 @@ func _confirm_provisions() -> void:
 	dlg.cancel_button_text = tr("Volver")
 	if int(totals["short"]) > 0:
 		dlg.add_button((tr("Vuelta corta (%d ₡)") if GameState.selected_offer().is_empty() else tr("Lo justo (%d ₡)")) % int(totals["short"]), true, "short")
-	dlg.add_button(tr("Explorar todo (%d ₡)") % int(totals["full"]), true, "full")
+	dlg.add_button((tr("Bajar hondo (%d ₡)") if GameState.descent_picked() else tr("Explorar todo (%d ₡)")) % int(totals["full"]), true, "full")
 	dlg.confirmed.connect(func(): start_mission_requested.emit())
 	dlg.custom_action.connect(func(action: StringName):
 		dlg.hide()
@@ -2126,7 +2152,7 @@ func _refresh_who() -> void:
 	var head: Control = HeroCardScript.header(_selected, 44.0)
 	head.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_who.add_child(head)
-	_who.add_child(CardScript.label(tr("Clic en otro héroe a la derecha para cambiar."), 12, CardScript.HINT, false))
+	_who.add_child(CardScript.label(Gamepad.say(tr("Clic en otro héroe a la derecha para cambiar."), tr("A en otro héroe a la derecha para cambiar.")), 12, CardScript.HINT, false))
 	_who.get_child(1).size_flags_vertical = Control.SIZE_SHRINK_CENTER
 
 
@@ -2212,7 +2238,7 @@ func _refresh_equip_fold() -> void:
 		page.move_child(_equip_bar, 0)
 		_move_equip_to(_open_building if _open_building in EQUIP_PAGES else "taller")
 	var who: String = str(_selected.get("name", "—"))
-	_equip_bar.text = (tr("▾ Equipo de %s  ✕") % who) if _equip_open else (tr("▸ Equipo de %s (clic en un héroe para ponerle o quitarle equipo)") % who)
+	_equip_bar.text = (tr("▾ Equipo de %s  ✕") % who) if _equip_open else (Gamepad.say(tr("▸ Equipo de %s (clic en un héroe para ponerle o quitarle equipo)"), tr("▸ Equipo de %s (A para ponerle o quitarle equipo)")) % who)
 	_equip_title.visible = _equip_open
 	_equip_row.visible = _equip_open
 	_refresh_gear_ranks()
@@ -2355,7 +2381,7 @@ func _build_event_button() -> void:
 	CardScript.set_font_size(_event_btn, 14)
 	_event_btn.custom_minimum_size = Vector2(250, 0)
 	_event_btn.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	_event_btn.clip_text = true
+	_event_btn.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	_event_btn.pressed.connect(_show_event_card)
 	$Banner/Row.add_child(_event_btn)
 
@@ -2484,7 +2510,7 @@ func _refresh_event_button() -> void:
 	_event_btn.text = tr("Sin novedades esta semana") if ev.is_empty() else tr("Evento: %s") % ev.get("name", "")
 	var col := Color(0.6, 0.85, 0.55) if str(ev.get("kind", "")) == "positive" else (Color(0.95, 0.55, 0.5) if str(ev.get("kind", "")) == "negative" else Color(0.95, 0.82, 0.55))
 	_event_btn.add_theme_color_override("font_color", col)
-	_event_btn.tooltip_text = "" if ev.is_empty() else "\n".join(TownEventsScript.effect_lines(ev))
+	_event_btn.tooltip_text = "" if ev.is_empty() else str(ev.get("name", "")) + "\n" + "\n".join(TownEventsScript.effect_lines(ev))
 
 
 ## Event card (Darkest Dungeon town-event scroll): title, picture, flavour text, then what

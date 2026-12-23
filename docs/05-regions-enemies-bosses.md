@@ -139,7 +139,7 @@ Hazards: *Pulso de calor* (8%/move, +3 stress), *Erupción* (12% of fights start
 | `padre_sin_cabeza` | El Padre sin Cabeza | Espantos | 2–3 | *Responso al revés* (stress-to-damage); midnight mass: party stress (6) + Susto (elite) |
 | `santo_poseido` | Santo de madera poseído | Culto | 1–2 | Tank (prot 20); hot wax tears: party stress (5) + Susto (elite) |
 | `espanto` | (Sótanos) | Espantos | 1–2 | — |
-| `campanera_sin_rostro` | **La Campanera Sin Rostro** | Espantos | 1–2 | Apex boss (64 PV, P6-12c): *Repique de difuntos* every 4th round (party stress, stacking Susto), *Campanada en la nuca* (stress-to-damage), at 50% one mirror image that stresses whoever hits it (illusion punish, 3 stress). Veterano: no extra image (dropped in P6-12c). Campeón: *Toque a muerto* replaces the Campanada. No escort (an ánimas pair made Campeón unwinnable: 1.6% in the sim) |
+| `campanera_sin_rostro` | **La Campanera Sin Rostro** | Espantos | 1–2 | Apex boss (64 PV, P6-12c): *Repique de difuntos* every 4th round (party stress, stacking Susto), *Campanada en la nuca* (stress-to-damage), at 50% one mirror image that stresses whoever hits it (illusion punish, 3 stress). Veterano: no extra image (dropped in P6-12c). Campeón: *Toque a muerto* replaces the Campanada, and every 3rd round she calls an ánimas, one at a time and two in all (P9-98; three, two at once, plus a *Repique* every 3rd round drowned low-damage parties in stress) |
 
 Hazards: *Salida falsa* (6%/move, back to the room before), *Niebla que separa* (3%/move, party split, +5 stress on return; P6-12c), *Campanas de noche* (+15% night ambush below Luz 50). Events: 15 new curios (cracked bell, possessed reliquary, town archive, saint's niche, confessional, font, wax procession, tower clock, police lieutenant's house, pilgrimage oxcart, plaza well, empty school, cult altar, mourning wardrobe, town photograph; three give Reliquias as archive fragments) + 4 Sótanos ones; 6 new traps + 1 Sótanos one. Sim (2000 fights, levels 2/4/6): regular 99.8–100%, elite 98–100%, boss 100 / 96.0 / 81.0%.
 
@@ -399,10 +399,17 @@ Rules:
   4. Ruinas Volcanicas
   5. Portal sequence
 
-- Enemy stat scaling per tier:
-  - Apprentice baseline
-  - Veteran +22% HP, +12% damage, +10% resist
-  - Champion +46% HP, +24% damage, +20% resist
+- Enemy stat scaling per tier (P9-98, 2026-12-23; `data/progression.json`, PV / damage / stress; accuracy and ailment resist +3 / +10% on Veterano, +6 / +20% on Campeón): Aprendiz ×0.8 / ×0.8 / ×0.8, Veterano ×1.73 / ×1.5 / ×1.72, Campeón ×2.15 / ×1.78 / ×2.03.
+- On top, +15% / +9% / +10% per region level, and each region's own factor (`difficulty_mods` in its file), which keeps the regions level with each other for the parties that reach them:
+
+| Region | Aprendiz | Veterano | Campeón |
+|---|---|---|---|
+| Sótanos | ×0.97 / ×0.97 / ×0.97 | ×0.82 / ×0.85 / ×0.85 | ×0.95 / ×0.95 / ×0.95 |
+| Bosque | ×1.08 / ×1.06 / ×1.06 | ×0.97 / ×0.97 / ×0.85 | — |
+| Cañaverales | ×0.95 / ×0.95 / ×0.95 | ×1.02 / ×1.02 / ×1.02 | ×1.06 / ×1.06 / ×1.06 |
+| Pueblo Fantasma | ×1.28 / ×1.15 / ×1.15 | ×1.1 / ×1.09 / ×1.09 | ×1.03 / ×1.02 / ×1 |
+| Ruinas | ×1.22 / ×1.17 / ×1.17 | ×0.94 / ×0.94 / ×0.94 | ×0.91 / ×0.93 / ×0.93 |
+| Portón | ×1.4 / ×1.32 / ×1.32 | — | ×0.98 / ×0.95 / ×0.99 |
 
 ## 5) Narrative Integration Hooks
 
@@ -443,3 +450,25 @@ Rules:
   - The victory card names the component, the finished key and the opening.
 - **Old saves** get the components of bosses they already beat on Veterano or Campeón (`regions_cleared` keeps the difficulty).
 - Nothing new in the save shape (all in `story_flags`, v22).
+
+## 6) El Pozo sin Fondo: the descent (P9-12b)
+
+**What it is.** After the ending (any of the three, also in saves won before it existed) the hub's mission board shows *Debajo de todo*: the well of the hacienda's yard, dry since the night of the ending, with a staircase nobody remembers and floors without end. Nothing in it is needed for the story, and the week's three offers, the region clears and the story flags never notice it. A descent takes the week, like any expedition.
+
+**A floor** is a small map (7–9 rooms) of one of the five regions, with that region's hazards, curios and traps. Its places (§1.6) and announced attacks (§2.9) come with it: a fight on a floor may be in one of its region's two places, whoever is fighting there, and elites and guardians announce. The order of the regions changes every week, and each lap starts one further on. Its fights mix in *strangers*: enemies of the other regions, and from floor 6 those of the Portón. Somewhere at a dead end are the stairs.
+
+| Every | What |
+|---|---|
+| floor | The **descanso** at the stairs: go down, leave with everything, or stay to finish the floor. Whoever goes down finds 4 gallo pinto and 1 candela |
+| 3 floors | A **fogata** room, with the leña for it |
+| 5 floors | A **guardián**: the boss of that floor's region holds the stairs |
+
+**Harder and harder.** Floor n has its own difficulty instead of the one picked in the hub (`data/descent.json` `growth`): enemy PV, damage, stress, accuracy and resistances grow with n, a little faster each time. From floor 6 bosses, drops and elites are Veterano's, from floor 11 Campeón's. There is no resolve limit and no penalty for coming too green or too experienced: the first floors are for anyone. Seasons, the town event and the campaign's clauses (doc 04 §10) apply as everywhere.
+
+**The bank.** Reaching a floor's stairs writes its pay (colones, XP, Reliquias; more on a guardian's floor) in the *guardado*. It is collected **only by leaving on a landing**. Falling, or giving up between landings, loses the whole of it; what fights and curios gave stays, as in any expedition. Never Fragmentos: those are for region bosses (doc 04 §1.3).
+
+**What carries on** from floor to floor: PV, stress, statuses, Luz, hunger, the alforja. No roaming mini-boss follows the party in.
+
+**The mark** is the deepest floor finished, with the four who did it, kept in `Records`: it outlives the campaign and is the same for the three slots. A party that falls on floor 9 has still finished floor 8. The hub shows it on the board, the landing says when it is beaten, the Bitácora and the graves say the floor.
+
+**How far parties get:** `docs/playtests/2026-12-22-p9-after.md`. Aim: a party of new hires turns back around floor 3, a trained one (resolve 3) around floor 5–6, and one at the top around floor 9, with nobody going on for ever.

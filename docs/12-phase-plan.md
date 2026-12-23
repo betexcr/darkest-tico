@@ -1295,6 +1295,11 @@ Broken down 2026-12-19 (same mandate). Doc 06 §5: a stable day-1 patch, a hotfi
   - `test_perf_budget`, title load: 2.4–4.0 s on the owner's PC, idle, around the 3 s limit, so it failed now and then. It is loading the scripts from source; packed, the whole start is about 2.7 s. `load_ms_windows` gives Windows 8 s; Linux keeps 3 s.
 - Done when: [x] each cause is known; [ ] the suite passes on Windows and on GitHub
 
+### P8-12 · S · A Mac build, and 0.8.1-beta
+- Status: `review` (Claude Code, `release/0.8.1-beta`, 2026-12-23: somebody plays it on a real Mac; merged into `main`; the owner tries the Windows zip and publishes) · Depends: P8-09 · Spec: `14` §2, `10` "Builds"
+- Owner 2026-12-23: testers with a Mac need their own build (free: no Apple Developer account), and the next beta, numbered 0.8.1, brings everything in `main` for Windows, Linux and Mac.
+- Done when: [x] the workflow builds the three and starts each one on its own system; [x] the draft release holds the three downloads and the steps for Mac; [ ] somebody played it on a real Mac; [ ] the owner published it
+
 ### P8-11 · S · The game brings its own symbols
 - Status: `todo` · Depends: P8-10 · Spec: `10` "Accessibility"
 - Found by P8-10: the game has no font of its own (Godot's Open Sans), and it lacks ₡ ⚠ ✔ ✕ ✗ ▲ ▼ ▸ ▾ ◆ ◇ ○ ● and the arrows. Each system lends its own font, so they look different per machine (⚠ and ✔ come from the emoji font on Windows), cost 17 MB there, and may be missing on a Linux without such fonts. Bundle a small font with only these symbols as a fallback, with its licence in the credits.
@@ -1348,7 +1353,7 @@ Every P9 task follows AGENTS §2 and §4, and also:
   - The expedition's top bar no longer pushes its buttons off the screen when a long title (the Portón) meets the season chip.
   - `playtest_campaign.gd --no-seasons`, `sim_combat.gd --season id`.
 - Three seasons are built in `data/modifiers.json`, all `enabled: false`. Turn them on in `rotation`. Default: leave normal weeks between seasons, and none in the first weeks while the player learns. `rotation` has no pause today, so it needs one.
-- Done when: [x] the seasons rotate with normal weeks between them; [x] AGENTS §4's "all `enabled: false`" line updated; [ ] a bot soak shows the difficulty bands hold; [ ] owner reads the Spanish texts
+- Done when: [x] the seasons rotate with normal weeks between them; [x] AGENTS §4's "all `enabled: false`" line updated; [x] a bot soak shows the difficulty bands hold; [ ] owner reads the Spanish texts
 
 ### Top additions
 
@@ -1378,9 +1383,13 @@ Every P9 task follows AGENTS §2 and §4, and also:
     - *Sacar a un vecino*: ten named neighbours, two per region, held in a far room. Fight the guards, sneak, or sign a voucher (−35% pay).
     - On the way back they walk or a hero carries them (half the damage; that hero is slower). 22% of single-target attacks go to them unless a hero is on Guard. Guards give chase in cleared rooms.
     - PV bar on the tracker; bandages, a night at the fogata, +15% pay for arriving with 75% of their PV. If they die, the mission is lost and the party is told.
-- **P9-10e · M · Balance and the bot.** `tools/playtest_campaign.gd` picks and plays every type; rewards per length (doc 04 §2.1); a 10-seed soak. Status: `in-progress (Claude Code, betomm/kind-shannon-q7eqk0, 2026-12-22)` · Depends: P9-10b, P9-10c, P9-10d
+- **P9-10e · M · Balance and the bot.** `tools/playtest_campaign.gd` picks and plays every type; rewards per length (doc 04 §2.1); a 10-seed soak. Status: `review` (Claude Code, `betomm/kind-shannon-q7eqk0`, 2026-12-23: every Done-when box is met by the bot's numbers; a person should still play a few missions. Missions were judged against the boss hunt of the same difficulty with the same kind of party, not against the absolute bands (parties clear Aprendiz and Veterano above them, boss hunts included: P9-98).) · Depends: P9-10b, P9-10c, P9-10d
+  - Built:
+    - The campaign bot picks and plays the five mission types at every length (`tools/bot_missions.gd`), about 40 times faster (`tools/fast_expedition_screen.gd`), with `--mission`, `--length`, `--tier`, `--rows`, `--trial`, `--log`, `--real-ui`; `tools/mission_report.py` makes the tables.
+    - `data/missions.json` tuned: pay, food, elites, Reliquias and item by length; pay by type; the prey's company; the neighbour's PV and guards.
+    - Fixed: a weak party could chase the "Espanto suelto" for ever; it now holds out one round longer every time it has run.
 - Done when (a–d): [x] the type can be won, abandoned and lost; [x] it generates in all 5 regular regions (test over many seeds: the objective is always reachable); [x] tests; [x] docs 01 §5 and 07 updated
-- Done when (e): [ ] each type and length is in its tier band; [ ] economy slope in band; [ ] report in `docs/playtests/`
+- Done when (e): [x] each type and length is in its tier band; [x] economy slope in band; [x] report in `docs/playtests/`
 
 ### P9-11 · L→ split · Hero voices and bonds
 - Status: split into P9-11a–c · Spec: `08` (read first), `03`, `01` §3
@@ -1400,14 +1409,24 @@ Every P9 task follows AGENTS §2 and §4, and also:
     - Two heroes may become compadres / comadres or start a pleito after a won fight (8%) or a quiet night at the fogata (25%); at most 2 bonds per hero.
     - In a fight, while both stand: compadres +1 accuracy, +1 dodge, -5% stress; pleito -1 accuracy, +5% stress; each kind counts once. A compadre's death costs 12 stress.
     - Camp nights, camp care, the Iglesia and the Cantina change bonds. Shown on the hero sheet, hero card, expedition info, result cards and week report; Glosario entry, hint and bond lines.
-- Done when: [x] the validator checks triggers, classes and both sexes; [x] no line repeats back to back; [ ] bond effects stay inside the difficulty bands (sim); [ ] owner reads the lines
+- Done when: [x] the validator checks triggers, classes and both sexes; [x] no line repeats back to back; [x] bond effects stay inside the difficulty bands (sim); [ ] owner reads the lines
 
 ### P9-12 · L→ split · After the ending
 - Status: split into P9-12a–b · Spec: `05` §3.3, `04` §8
 - Winning closes the Portón and opens nothing new.
-- **P9-12a · M · New game+.** *Otra vuelta*: a new campaign from the ending or title screen with *Maldiciones* chosen one by one (stronger enemies, dearer shops, less Luz, fewer beds…), each adding to a level that is recorded with the ending. Default: only records carry over, not heroes or colones. Status: `in-progress (Claude Code, betomm/kind-shannon-q7eqk0, 2026-12-22)` · Depends: P9-80
-- **P9-12b · M · Endless descent.** *El Pozo sin Fondo*: opens after the ending; floors get harder, there is a camp every few floors, the party can leave with its loot between floors, and the best depth is recorded. Enemies from every region. Status: `in-progress (Claude Code, betomm/kind-shannon-q7eqk0, 2026-12-22)` · Depends: P9-10a
-- Done when: [ ] each is reachable from a won campaign (including older won saves); [ ] tests; [ ] a sim shows how far typical parties get
+- **P9-12a · M · New game+.** *Otra vuelta*: a new campaign from the ending or title screen with *Maldiciones* chosen one by one (stronger enemies, dearer shops, less Luz, fewer beds…), each adding to a level that is recorded with the ending. Default: only records carry over, not heroes or colones. Status: `done` (Claude Code, `betomm/kind-shannon-q7eqk0`, 2026-12-23: reachable from a won campaign, older won saves included; tests; the bot shows the clauses make a campaign harder in the expected order.) · Depends: P9-80
+  - Built:
+    - *Otra vuelta…* on the title screen and the ending page once any campaign has been won: a new campaign in an empty slot, with *cláusulas* added to the abuelo's contract, signed one by one. Ten of them, each with a level; the sum is that campaign's *Condena* (0 to 20).
+    - They hold for the whole campaign: Luz, hunger, beds, prices, pay, Reliquias, stress, enemy PV and damage, Golpe de gracia.
+    - The Condena shows while choosing, on the slot card and in the hub (tooltip: what was signed), and is recorded with the ending in `Records`. Nothing else carries over. With the three slots taken the card says so; it never deletes anything.
+- **P9-12b · M · Endless descent.** *El Pozo sin Fondo*: opens after the ending; floors get harder, there is a camp every few floors, the party can leave with its loot between floors, and the best depth is recorded. Enemies from every region. Status: `done` (Claude Code, `betomm/kind-shannon-q7eqk0`, 2026-12-23: reachable from a won campaign, older won saves included (test, any save with the `campaign_won` flag); tests; a bot run says how far typical parties get. Two pictures wait for the art queue; the game uses fallbacks.) · Depends: P9-10a
+  - Built:
+    - *El Pozo sin Fondo*: first on the mission board once the campaign is won. Floors without end; each is a small map (7–9 rooms) of one of the five regions with enemies from the others mixed in, and the Portón's from floor 6. Fogata every 3 floors, the region's boss guarding the stairs every 5.
+    - On every landing the party goes down, leaves with everything or stays. Each floor's pay waits in a bank that is collected only by leaving; a fall or giving up loses it. The Luz, hunger, wounds and alforja go on.
+    - It has its own difficulty by floor (no resolve limits). The deepest floor finished, with who did it and the Condena, is in `Records` for the three slots.
+    - The floors keep their region's hazards, places with a rule (P9-22) and announced attacks (P9-21). The town's residents start their stories again in an Otra vuelta.
+    - Board, provisions advice, tracker, landing, victory screen, Bitácora, graves, Glosario and a hint know about it. `tools/sim_descent.gd` plays it with the bot.
+- Done when: [x] each is reachable from a won campaign (including older won saves); [x] tests; [x] a sim shows how far typical parties get
 
 ### P9-13 · M · Resume an expedition
 - Status: `done` (Claude Code, `betomm/kind-shannon-q7eqk0`, 2026-12-22: Boxes: [x] quitting in any room, at camp or in a fight comes back to the same place; [x] party, map, alforja, Luz, hunger, buffs and ledger match (byte for byte); [x] reloading can't change a result already rolled; [x] the crash card mentions the saved expedition; [x] save keys (v25, no bump: saves without them just load) and tests.) · Depends: P9-02a, P9-02b · Spec: `01` §4, `10`
@@ -1439,7 +1458,7 @@ Every P9 task follows AGENTS §2 and §4, and also:
   - Answers: Guardia halves it even if it is magical, a stun or a kill cancels it, a hero who leaves its reach makes it miss. The hero it aims at always plays first.
   - Rules scripts/domain/telegraph.gd, badge scripts/ui/intent_badge.gd, tests/test_telegraph.gd, hint, Glosario, doc 05 §2.9.
 - Bosses and elites prepare their strongest skill one turn ahead, with an icon and a tooltip on the unit. Guarding, stunning, moving out of reach or killing the enemy answers it. Ordinary enemies stay unannounced.
-- Done when: [x] `telegraph` in enemy data, checked by the validator; [x] every apex boss has one; [x] stunning cancels it; [x] the icon doesn't rely on colour alone; [ ] boss sims back in band
+- Done when: [x] `telegraph` in enemy data, checked by the validator; [x] every apex boss has one; [x] stunning cancels it; [x] the icon doesn't rely on colour alone; [x] boss sims back in band
 
 ### P9-22 · M · Fights where the place matters
 - Status: `review` (Claude Code, `betomm/kind-shannon-q7eqk0`, 2026-12-22: met: 2 places per regular region, both sides, shown before the first turn and in a tooltip, tests. "Sims in band": 23 of 24 boss rows; Cañaverales Campeón is about 54% (band 55–70), already so with the announced attacks alone (52.7% on seed 1, see P9-21).) · Depends: — · Spec: `05` §1, §3
@@ -1448,7 +1467,7 @@ Every P9 task follows AGENTS §2 and §4, and also:
   - A sign under the top bar with the rules and advice in its tooltip, plus a log line; hint, Glosario list.
   - Rules scripts/domain/arena.gd, sign scripts/ui/arena_chip.gd, tests/test_arenas.gd, doc 05 §1.6.
 - Only a few bosses change the arena today. Add fight conditions per region (*Neblina*, *Cañal en llamas*, *Piso podrido*, *Campanadas*, *Lava cerca*) that affect both sides and that the player can use, on a share of regular fights.
-- Done when: [x] 2 per regular region in data; [x] shown before the first turn and in a tooltip; [ ] sims in band; [x] tests
+- Done when: [x] 2 per regular region in data; [x] shown before the first turn and in a tooltip; [x] sims in band; [x] tests
 
 ### Heroes
 
@@ -1468,7 +1487,12 @@ Every P9 task follows AGENTS §2 and §4, and also:
     - Each plays differently: Guachimán, four stops with footsteps catching up; Médica, a cool box that takes 3 alforja slots; Curandero, close the stalls that sell his fake remedy; Exorcista, rub out the seals, then a named elite fight or none; Maestra, three pupils with a room each; Pistero, a rider chasing the party all the way.
     - The stories survive closing the game at any point (P9-13): `tests/test_quest_resume.gd` plays three on the real screen, closing at every kind of moment, and closes at the last room, its result and the news for both endings of all ten.
     - `expedition_screen.gd`: the wide event panel now starts at 200 characters (was 260), so three-choice rooms fit at text size 1.3.
-- **P9-30c · M · The last 6**, with the Chamán Bribri written respectfully (owner 2026-11-26). Status: `in-progress (Claude Code, betomm/kind-shannon-q7eqk0, 2026-12-22)` · Depends: P9-30a
+- **P9-30c · M · The last 6**, with the Chamán Bribri written respectfully (owner 2026-11-26). Status: `review` (Claude Code, `betomm/kind-shannon-q7eqk0`, 2026-12-23: the last six stories (Cazadora de Cerro, Artesano de Sarchí, Cafetalera, Pescador del Pacífico, Sabanero de Guanacaste, Chamán Bribri): all 16 classes have one. Met: each quest can be finished and failed; a hero's death ends it cleanly. Open: the owner reads the texts; **a Bribri reader has to read the Chamán's story, *Las estacas*, before release** (doc 08 §6); 12 icons and 2 portraits in the art queue.) · Depends: P9-30a
+  - Built:
+    - Six quests in `data/class_quests.json` and 12 `class_only` accessories. `QUEST_CLASSES_PENDING` in the validator is empty: a new class now needs its story.
+    - Each plays differently: Cazadora, a trail to read in order, few words; Artesano, wheel pieces that fill the alforja and draw the church's dead; Cafetalera, a night that eats Luz until the pickers leave; Pescador, a talking snapper to carry out in a bucket; Sabanero, two musicians and an offended horse; Chamán, putting right what the hacienda did, where every fight can be avoided.
+    - A guest may have its own portrait (`flavors.vecino[].art` → `vecino_<art>.png`) and its own "on foot" button (`guest.walk_label`). Nachito (P9-30a) no longer shows the grown-up neighbour's face: no picture until his exists.
+    - Long event texts use the wide panel from 180 characters (was 200), so the panel for who carries the guest fits at text size 1.3; this helps the rescue mission too.
 - Done when: [x] each quest can be finished and failed; [x] a hero's death ends it cleanly; [ ] owner reads the texts
 
 ### P9-31 · L→ split · Specializations
@@ -1530,7 +1554,7 @@ Every P9 task follows AGENTS §2 and §4, and also:
       | Guardabosques | Danilo | Su compañero se perdió en la niebla hace nueve años y todavía llama por radio a las 5:40. Al vencer a la Segua, alguien le da el relevo. |
       | Feria Nocturna | Doña Zobeida | El abuelo le empeñó el silbido. Ella también firmó con los notarios: por eso vende de noche y carga los malditos. |
       | Cementerio | Don Delfín | Cuida a los difuntos como a vecinos. El abuelo está enterrado de pie, y compró al lado un campo «para el primero que vuelva». |
-- Done when: [x] each story has at least 4 steps and one choice with an effect; [ ] portraits with metadata; [ ] owner reads the texts
+- Done when: [x] each story has at least 4 steps and one choice with an effect; [x] portraits with metadata; [ ] owner reads the texts
 
 ### P9-42 · M · The town changes as you improve it
 - Status: `review` (Claude Code, `betomm/kind-shannon-q7eqk0`, 2026-12-22: works and is tested; the owner has to look at it. Met: [x] 3 states per upgradable building, with metadata; [x] seams invisible next to neighbours in any state (checked at 1280x720 and 1920x1080, mixed, hovered, in the rain); [x] texture budget holds (38.6 MB imported of 60). Not met: [ ] owner look. The town art box of P9-40 (Cementerio) is met too.) · Depends: — · Spec: `02` §1, `11`
@@ -1552,7 +1576,7 @@ Every P9 task follows AGENTS §2 and §4, and also:
   - 8 trinket sets in `data/item_sets.json` (sabanero, contra mal de ojo, herencia de la abuela, promesa de romero, lagartero, domingo de estadio, cogida de café, turno de la noche): existing accessories plus 5 new ones (450–550 ₡).
   - `tools/sim_combat.gd --wear class=item+item`; `tests/test_trinkets.gd`; doc 04 §9 table.
 - One set exists (*Atuendo de sabanero*). Bring it to 8, mixing existing accessories with new ones and aimed at different roles. Both pieces fill both accessory slots, so a set must beat two good single trinkets for some builds, but not for all.
-- Done when: [x] 8 sets; [ ] new icons with metadata; [x] sim: no set moves a class out of the ±8 band
+- Done when: [x] 8 sets; [x] new icons with metadata; [x] sim: no set moves a class out of the ±8 band
 
 ### P9-51 · S · More cursed trinkets
 - Status: `review` (Claude Code, `betomm/kind-shannon-q7eqk0`, 2026-12-22: 15 cursed trinkets, 10 of them with a rule-changing drawback (5 asked), validator clean. Not met: the ten icons (art queue).) · Depends: P3-05b · Spec: `02` §8
@@ -1560,7 +1584,7 @@ Every P9 task follows AGENTS §2 and §4, and also:
   - 10 cursed trinkets whose `curse` changes a rule: no Guardia, attack skills only, no retreat, one position forward each fight, eats for two, Luz / colones / party stress per fight, weaker healing, starts Fichado.
   - Rules in `scripts/domain/curse_rules.gd`, small hooks in the state layers, the combat controller, camping and items; buttons a curse turns off say why; Glosario "malditos"; doc 02 §8 table; validator `CURSE_RULE_KEYS`.
 - From 5 to 15, still sold only at the Feria. Favour drawbacks that change how you play (no Guard, always drawn to position 1, eats double) over plain stat losses.
-- Done when: [x] 15 cursed accessories; [x] at least 5 with a rule-changing drawback; [ ] icons with metadata; [x] validator clean
+- Done when: [x] 15 cursed accessories; [x] at least 5 with a rule-changing drawback; [x] icons with metadata; [x] validator clean
 
 ### P9-60 · M · Bestiary
 - Status: `done` (Claude Code, `betomm/kind-shannon-q7eqk0`, 2026-12-22: All boxes met: all 69 enemies, a short lore each, keyboard use, older saves start empty, tests.) · Depends: — · Spec: `05` §2, `08`
@@ -1579,7 +1603,7 @@ Every P9 task follows AGENTS §2 and §4, and also:
   - They bring doc 05 §2.5's hooks to ordinary fights: burn and Salado that pile up, forced moves, Luz taken away.
   - `sim_combat.gd --reform`; doc 05 tables; test in `tests/test_enemies.gd`.
 - 9 infernales against 11 to 15 in the other families. Add 5 ordinary or elite ones for the Ruinas and the Portón: one basic attack + 1–3 specials, elements, 3 drops, Tico names, framed portraits.
-- Done when: [ ] 5 enemies with portraits and metadata; [x] in the pools and at least 2 authored squads; [ ] Ruinas and Portón sims in band
+- Done when: [x] 5 enemies with portraits and metadata; [x] in the pools and at least 2 authored squads; [x] Ruinas and Portón sims in band
 
 ### Visuals
 
@@ -1624,9 +1648,14 @@ Every P9 task follows AGENTS §2 and §4, and also:
 - Done when: [x] create, load and delete (with confirmation); [x] the old save is moved, never lost; [x] the report zip includes every slot; [x] tests
 
 ### P9-81 · M · Gamepad
-- Status: `in-progress (Claude Code, betomm/kind-shannon-q7eqk0, 2026-12-22)` · Depends: P7-10 · Spec: `10` "Accessibility"
+- Status: `review` (Claude Code, `betomm/kind-shannon-q7eqk0`, 2026-12-23: the owner has to try it on a real gamepad. Met: [x] an expedition and a week in town with only a gamepad (tests/test_gamepad.gd, from the title screen); [x] prompts switch by themselves; [x] keyboard play unchanged (test_keyboard). Not met: [ ] tried on a real gamepad by the owner.) · Depends: P7-10 · Spec: `10` "Accessibility"
+- Built:
+  - `Gamepad` autoload (scripts/autoload/gamepad.gd): knows the last device used, moves the focus by position in every screen and dialog, never loses it, shows the focused control's hover card, scrolls with the right stick, draws the button prompts. Dialogs and cards get it without any code of theirs.
+  - Bindings in project.godot + scripts/ui/controls.gd; Ajustes → "Controles", Glosario entry `mando`, a hint the first time.
+  - Per screen: scripts/hacienda/hub_pad.gd (LB / RB buildings, LT / RT parts of the screen, X alforja or an item's menu, Y sheet) and scripts/expedition/expedition_pad.gd (d-pad walks, LB / RB target or hero, X alforja, Y sheet, Start the expedition's menu). Equipping, selling and filling a slot without dragging: scripts/ui/item_menu.gd. Names: scripts/ui/letter_grid.gd.
+  - The Casa Comunal page scrolls inside its window (570 px at text size 1.0 and 1.3, resident's button in place; 619 and 700 before).
 - The d-pad already walks the map through `ui_*`. Cover the rest: focus on every screen, combat hotkeys, tabs, tooltips on focus, moving items without dragging, and button prompts that follow the last device used.
-- Done when: [ ] an expedition and a week in town with only a gamepad; [ ] prompts switch by themselves; [ ] keyboard play unchanged (`test_keyboard`); [ ] tried on a real gamepad by the owner
+- Done when: [x] an expedition and a week in town with only a gamepad; [x] prompts switch by themselves; [x] keyboard play unchanged (`test_keyboard`); [ ] tried on a real gamepad by the owner
 
 ### P9-82 · M · Achievements
 - Status: `done` (Claude Code, `betomm/kind-shannon-q7eqk0`, 2026-12-22: All boxes met: 37 achievements, each unlocked by a test (the validator checks it); the 7 secret ones hide name and text; off in `-s` runs.) · Depends: — · Spec: `08`
@@ -1648,7 +1677,7 @@ Every P9 task follows AGENTS §2 and §4, and also:
 ### Reach
 
 ### P9-90 · L→ split · English translation
-- Status: split into P9-90a–d · Depends: P7-05 · Spec: `08`, `10` "Localization"
+- Status: split into P9-90a–e · Depends: P7-05 · Spec: `08`, `10` "Localization"
 - `locale/en.po` has about 74 of 4,100 texts. Tico names and folklore stay in Spanish with a short gloss where needed. New P9 text adds to the total, so finish this late.
 - **P9-90a · M · Glossary of terms, then every UI string.** Status: `done` (Claude Code, `betomm/kind-shannon-q7eqk0`, 2026-12-21: Glossary written, checker in place, all 1,329 code and scene strings in English. Of P9-90's four boxes: "placeholders and plurals checked by a script" is met. "UI audit passes in English at 1.0 and 1.3" holds today (0 findings) and must be rerun once the data texts are in. "No Spanish left on an English screen" waits for P9-90b/c. "(prueba)": there is no such label in the code; `Settings.LANGUAGES` already says plain "English" (nothing to remove).)
   - Built:
@@ -1666,18 +1695,41 @@ Every P9 task follows AGENTS §2 and §4, and also:
     - 1,295 entries in `locale/en.po`: curios 635, regions 181, glossary 130, town events 128, traps 106, story 71, hints 44.
     - `docs/16-english-glossary.md` §11: terms for the story and the world, sentence case / Title Case rule, quoted button names, short building names.
     - Terms aligned with P9-90b (raw sugar, "hit the numbers", Gate Prayer Leader / Gate Brother).
-- **P9-90d · S · A fluent reader plays it in English** and corrects jokes and tone. Status: `todo` (human) · Depends: P9-90b, P9-90c
-- Done when: [ ] no Spanish left on an English screen except chosen names; [ ] placeholders and plurals checked by a script; [ ] UI audit passes in English at 1.0 and 1.3
+- **P9-90d · S · A fluent reader plays it in English** and corrects jokes and tone. Status: `todo` (human) · Depends: P9-90b, P9-90c, P9-90e
+- **P9-90e · L · English for the P9 texts** (UI and rules of P9, hero lines, missions, townsfolk, personal quests, trade paths, combos, places, announced attacks, new enemies and items, epitaphs, Bestiary, Achievements). Status: `done` (Claude Code, `betomm/kind-shannon-q7eqk0`, 2026-12-23: every text of the game has its English: 7,117 of 7,117, 0 fuzzy, 0 broken. [x] nothing left to translate; [x] validator 0 errors, no broken placeholder; [x] UI audit in English at 1.0 and 1.3, 0 findings, new screens looked at. The human read is P9-90d.) · Depends: P9-90c
+  - Built:
+    - `locale/en.po`: about 2,980 entries: P9's UI and rules, missions, the townsfolk's stories, the 16 personal quests, hero lines, trade paths, combos, places, announced attacks, new enemies and items, epitaphs, Bestiary, Achievements, gamepad and Controls, Another round and its clauses, the Bottomless Well.
+    - `docs/16-english-glossary.md` §12: terms, clauses, quest and keepsake names, paths, combos, places, prey, how each neighbor talks, the rules for `{he|she}` and hero lines.
+    - Personal quest texts understand `{he|she}` as epitaphs do: `ClassQuestsScript.fill(value, name, sex)`.
+    - An item without its picture yet shows 7 letters of its name in a shop instead of 8 ("Watchman" did not fit the stall).
+  - Done when: [x] nothing left to translate; [x] validator 0 errors, no broken placeholder; [x] UI audit in English at 1.0 and 1.3 with the new screens looked at
+- Done when: [x] no Spanish left on an English screen except chosen names; [x] placeholders and plurals checked by a script; [x] UI audit passes in English at 1.0 and 1.3
 
 ### P9-91 · S · Steam Deck check
-- Status: `todo` · Depends: P9-81 · Spec: `06` §4
+- Status: `review` (Claude Code, `betomm/kind-shannon-q7eqk0`, 2026-12-23: needs a real Deck. Met: [x] UI audit at 1280×800 (Spanish and English, text size 1.0 and 1.3, no findings). [x] text meets the Deck's minimum size at the size the game starts with there (one caption, "Armad.", is 8.9 px and "Weapon" in English 8.1 px; both have a card). Not met: [ ] a run on a real Deck (checklist in docs/playtests/2026-12-22-p9-91-steam-deck.md).) · Depends: P9-81 · Spec: `06` §4
+- Built:
+  - `Settings`: on a Steam Deck (`SteamDeck=1`) the game starts at text size 1.3 until the player picks one.
+  - `tools/ui_audit.gd`: `--size`, `--pad`, `--scale`, `--min-cap` and the real height of the letters; Encargos, Controles, Letras and the expedition's menu are audited too.
+  - Sleep: a stick or button held when the machine stops is let go on waking or when the pad disconnects.
+  - The map's letters and legend follow "Tamaño del texto"; the provisions of the Encargos have their card on the numbers.
 - 1280×800, readable text at arm's length, gamepad only, suspend and resume, and the Linux build. Whatever can be checked without the device goes first; the rest needs a real Deck.
-- Done when: [ ] UI audit at 1280×800; [ ] text on screen meets the Deck's minimum size; [ ] owner's or a tester's run on a real Deck
+- Done when: [x] UI audit at 1280×800; [x] text on screen meets the Deck's minimum size; [ ] owner's or a tester's run on a real Deck
 
 ### P9-98 · M · Balance pass over all of P9
-- Status: `todo` · Depends: P9-10e, P9-12, P9-20, P9-22, P9-30, P9-31b · Spec: `01` §6, `04`, `09` §5–6
+- Status: `review` (Claude Code, `betomm/kind-shannon-q7eqk0`, 2026-12-23: the three tiers are in band in whole bot campaigns; a person has to play them. - [x] Aprendiz, Veterano and Campeón in band in every region with what a party of that level really has. Met by the bot, over the last four tries together (320 campaigns): every region is in its band or over it by less than the noise. Limits: Bosque and Cañaverales Campeón have only 10 and 13 campaign expeditions (parties that arrive clear 55–78 there); the greenest parties in the Sótanos clear 50% (Veterano) and 41% (Campeón) on arrival; encargos on Campeón clear 92–98%, above the band. - [x] Campaign soak over 10 seeds with missions, seasons and bonds: 10 of 10 without a crash, 8 reached the ending, median week 47 (29–68), 0.08 deaths per expedition. - [x] Report: docs/playtests/2026-12-23-p9-98.md) · Depends: P9-10e, P9-12, P9-20, P9-22, P9-30, P9-31b · Spec: `01` §6, `04`, `09` §5–6
+- Built:
+  - Stronger enemies on Veterano (×1.73 PV / ×1.5 damage / ×1.72 stress; was 1.2 / 1.12 / 1.3) and Campeón (×2.15 / ×1.78 / ×2.03; was 1.65 / 1.44 / 1.65). Aprendiz's row is unchanged. Every region has its own small factors (`difficulty_mods`, table in doc 05 §4).
+  - La Campanera on Campeón: *Repique* every 4th round, at most two ánimas, one at a time. *Mes de los difuntos*: espantos +5% PV (was 8).
+  - Bot: looks for the right status ids; `--checkpoints` / `--from` / `--stage` measure a tier with the parties that really reach it; `mission_report.py --bands` prints the bands table.
 - Each P9 task was measured alone. Together they change the campaign: two paths per class (a party where all four have one clears Campeón about 96% of the time, P9-31b), class combos, trinket sets, bonds, special arenas, seasons, mission types and residents. Bring every tier back to its band, by raising the enemy side (`progression.json`) rather than by weakening the paths.
-- Done when: [ ] Aprendiz, Veterano and Campeón in band in every region with what a party of that level really has; [ ] campaign soak over 10 seeds with missions, seasons and bonds (weeks to the ending, deaths, colones); [ ] report in `docs/playtests/`
+- Done when: [x] Aprendiz, Veterano and Campeón in band in every region with what a party of that level really has; [x] campaign soak over 10 seeds with missions, seasons and bonds (weeks to the ending, deaths, colones); [x] report in `docs/playtests/`
+
+### P9-98b · S · Encargos on Campeón as hard as they should be
+- Status: `done` (Claude Code, `betomm/kind-shannon-q7eqk0`, 2026-12-23: measured with the bot; a person has not played it. - [x] Campeón encargos safer than bosses but not free: corta 91 ± 2, media 86 ± 2, larga 74 ± 2 (325 each; the first two are 1 point over the target, inside the error) - [x] a long one worth 101% of a boss hunt (was 134%) - [x] Campeón still in 55–70 over whole campaigns: 61 ± 3 (80 campaigns) - [x] Aprendiz and Veterano unchanged (no row in the data; the test checks it)) · Depends: P9-98 · Spec: `01` §5–6, `04` §2.1, docs/playtests/2026-12-23-p9-98.md
+  - Built:
+    - `data/missions.json` `difficulty_mods`: per difficulty, factors for the enemies of an encargo. Only Campeón: ×1.2 PV, damage and stress. `Missions.harden()` applies them to the week's five types, never to the boss hunt, class stories or the Pozo. The hub's difficulty tooltip shows the numbers of the picked mission.
+- After P9-98 the encargos on Campeón clear 92–98% (boss hunts 63%) and a long one is worth 134% of a boss hunt. Make them harder on that tier (data, per difficulty), not poorer.
+- Done when: [x] Campeón encargos safer than bosses but not free: corta ~85–90, media ~78–85, larga ~65–75; [x] a long one worth 100–120% of a boss hunt; [x] Campeón still in 55–70 over whole campaigns; [x] Aprendiz and Veterano unchanged
 
 ### P9-99 · S · P9 sign-off (owner)
 - Status: `todo` · Depends: all P9

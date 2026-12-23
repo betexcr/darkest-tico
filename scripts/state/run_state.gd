@@ -1,6 +1,6 @@
 extends "res://scripts/state/campaign_save.gd"
 
-## GameState, layer 7 of 8 (P9-13, doc 13 §2.2): the expedition in progress, in the save. `run_point` says
+## GameState, layer 8 of 9 (P9-13, doc 13 §2.2): the expedition in progress, in the save. `run_point` says
 ## where the expedition screen is (scripts/expedition/run_keeper.gd marks it and comes back to it); the rest is
 ## the running mission's variables (RUN_VARS), the party exactly as it is, and the dice.
 ## - The state is kept byte for byte (var_to_bytes, compressed), not as JSON: a fight that starts over must
@@ -33,7 +33,7 @@ const NOT_IN_RUN := {
 ## What _sanitize_runtime_hero takes off a hero because it only means something during an expedition.
 const RUN_HERO_KEYS := ["camp_buffs", "underlevel_stress_pct"]
 ## Where the screen can be; run_keeper.gd says what each one holds.
-const RUN_POINTS := ["enter", "entered", "idle", "result", "fight", "battle", "camp", "done", "failed", "end"]
+const RUN_POINTS := ["enter", "entered", "idle", "result", "fight", "battle", "camp", "landing", "done", "failed", "end"]
 
 ## Where the expedition screen is: {at: one of RUN_POINTS, …what that place needs}.
 var run_point: Dictionary = {}

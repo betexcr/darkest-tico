@@ -117,15 +117,18 @@ def main() -> int:
         w, h = a["size"]
         t0 = time.time()
         gen = torch.Generator(device="cpu").manual_seed(seed)
-        image = pipe(
-            prompt=prompt,
-            negative_prompt=negative,
-            width=w,
-            height=h,
-            num_inference_steps=steps,
-            guidance_scale=cfg,
-            generator=gen,
-        ).images[0]
+        common = dict(prompt=prompt, negative_prompt=negative, num_inference_steps=steps, guidance_scale=cfg, generator=gen)
+        if a.get("sketch"):
+            # Paint over a rough drawing (tools/item_sketches.py) instead of starting from noise.
+            from diffusers import StableDiffusionImg2ImgPipeline
+            from item_sketches import SKETCHES
+
+            painter = StableDiffusionImg2ImgPipeline(**pipe.components, requires_safety_checker=False)
+            painter.set_progress_bar_config(disable=True)
+            start = SKETCHES[a["sketch"]]().resize((w, h))
+            image = painter(image=start, strength=float(a.get("sketch_strength", 0.55)), **common).images[0]
+        else:
+            image = pipe(width=w, height=h, **common).images[0]
         from PIL import Image, ImageEnhance
 
         out_size = a.get("out_size")
@@ -150,6 +153,7 @@ def main() -> int:
             "resolution": f"{w}x{h}",
             "output_resolution": f"{image.width}x{image.height}",
             "post": post or None,
+            **({"sketch": a["sketch"], "sketch_strength": float(a.get("sketch_strength", 0.55))} if a.get("sketch") else {}),
             "model": manifest["model"],
             "generator": "tools/sd_local.py (diffusers)",
             "timestamp": datetime.now(timezone.utc).isoformat(timespec="seconds"),

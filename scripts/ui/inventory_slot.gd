@@ -73,6 +73,16 @@ func _make_custom_tooltip(_for_text: String) -> Object:
 	return ItemTooltipScript.build(item_id, tooltip_note, "", qty)
 
 
+## P9-81: X on it with a gamepad: what dragging does (scripts/ui/item_menu.gd).
+func pad_menu(host: Node) -> void:
+	if item_id != "" and host != null:
+		preload("res://scripts/ui/item_menu.gd").open(self, host.item_options(item_id))
+
+
+func pad_hint() -> String:
+	return tr("X: más opciones") if item_id != "" else ""
+
+
 func _get_drag_data(_at_position: Vector2) -> Variant:
 	if item_id == "":
 		return null

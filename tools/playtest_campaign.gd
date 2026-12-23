@@ -21,16 +21,40 @@ extends SceneTree
 ##   --start-colones C then accessories; the dearest the Pulpería sells), and the hacienda has
 ##                     C colones. Defaults: 0, 1, 0 and hub.start_colones.
 ##   --missions N      mission-success mode (P1-15): N fresh week-1 parties, one expedition each
-##                     (= --campaigns N --weeks 1 without the per-campaign journal); with
+##                     (= --campaigns N --weeks 1 without the per-campaign journal; boss hunts
+##                     unless --mission says otherwise); with
 ##                     --difficulty and --start-* it measures one difficulty at one point. The
 ##                     summary's "Mission success" line compares with doc 06's 55–70% target.
 ##   --region PATH     play every expedition in this region (P6-02; e.g. res://data/regions/bosque.json),
-##                     unlocked for the run as if its unlock were met
+##                     unlocked for the run as if its unlock were met; "all" = the 5 regular regions in turn
+##   --mission TYPE    what the bot goes out for (P9-10e, tools/bot_missions.gd): jefe (boss hunts only) |
+##                     explorar | altares | santos | caza | vecino (always that encargo, drawn for it) | mix
+##                     (the week's encargos and the boss hunts, chosen like a player; the default) | all
+##                     (with --missions N: N parties for every type and length, the same N each)
+##   --trial T         start at the Tth party of --mission all (0 = the first): repeats one expedition of a
+##                     table with --missions 1, the same --seed, --tier and --mission, or splits a run in two
+##   --log             print every line of the expedition's log
+##   --length L        corta | media | larga (default media); with --mission all only that length
+##   --tier ID         measure one difficulty on its own: locks it, goes round every region (--region
+##                     all), and starts with a party that has just reached it there: the lowest level the
+##                     region takes, the highest skill rank that level allows (at most 4), the best weapon
+##                     and armor from level 3 on. Add --start-level and friends to change that party
+##   --checkpoints DIR P9-98: write the hacienda as it was at the start of the week in which a campaign could
+##                     first send a full party of the right level to each region and difficulty (stage "first"),
+##                     and again LATE_WEEKS later ("late"), as saves: <tier>__<region>__<stage>__s<seed>c<n>.json
+##   --from DIR        with --tier (and --region): start from those saves instead of a new campaign and play one
+##                     week each, so a tier is measured with the parties that really reach it there. The number of
+##                     files is the number of expeditions (--missions N takes the first N of each region);
+##   --stage S         first (default) | late
+##   --rows PATH       append one JSON line per expedition to PATH (tools/mission_report.py)
+##   --real-ui         draw the whole expedition screen (about 50 times slower; tools/fast_expedition_screen.gd)
 ##   --party a,b,c,d   force the class mix (hero ids from data/heroes.json): every campaign
 ##                     starts with exactly these four, nobody else is hired, and a hero who
 ##                     dies is replaced by one of the same class for its hire cost
 ##   --telemetry PATH  write the game's telemetry (campaign_start, mission_end, week, stress_spike) and one
 ##                     campaign_end line per campaign (P6-51) to PATH; tools/telemetry_report.py
+##   --fast            accepted and ignored: nothing is drawn unless --real-ui (P9-10e)
+##   --clauses a,b,c   sign these clauses of data/clauses.json (P9-12a) in every campaign; "all" = all of them
 ##   --no-seasons      play without the seasons of data/modifiers.json (P9-03: before / after)
 ##   --quiet           print only one progress line per campaign (tools/soak_campaigns.gd)
 ##   --reserve C       colones the bot never spends below (default 2000; P6-52's bot: 1000)
@@ -74,6 +98,7 @@ extends SceneTree
 ##        ally heal). Building upgrades: with RELIQUIAS_IDLE Reliquias in hand they get up to
 ##        UPGRADE_SHARE of the colones above RESERVE before ranks and gear (P6-51), the rest
 ##        after them. It always keeps RESERVE colones.
+##   Mission: the week's encargo or boss hunt, and everything it does in one, is tools/bot_missions.gd.
 ##   Expedition: between rooms uses healing items under half PV, stress items at ≥ 50 stress
 ##        and a candle below Tenue; goes home once a hero is dead or after a Retirada; eats when hungry; disarms
 ##        traps at ≥ 50% (else passes with care); uses a curio's key item, else examines it;
@@ -93,8 +118,12 @@ const ResolveSystemScript := preload("res://scripts/domain/resolve_system.gd")
 const SkillLoadoutScript := preload("res://scripts/domain/skill_loadout.gd")
 const ExpeditionLoaderScript := preload("res://scripts/domain/expedition_loader.gd")
 const ModifiersScript := preload("res://scripts/domain/modifiers.gd")
+const MissionsScript := preload("res://scripts/domain/missions.gd")
+const BotMissionsScript := preload("res://tools/bot_missions.gd")
 
 const MAX_STEPS := 60000
+## P9-10e: a mission still going after this many moves is stuck (the longest seen is under 80).
+const MAX_MOVES := 200
 ## P7-07: 2 000 (was 1 000, `--reserve`): with 1 000 one empty expedition after a big week of
 ## spending ended the week under 500 ₡ (telemetry `broke`); a careful player keeps a week's
 ## provisions and an EBAIS visit in hand.
@@ -146,6 +175,10 @@ const ALFORJA_FREE := 6
 ## Weeks whose bank the economy summary prints.
 const BANK_WEEKS := [4, 8, 16, 24, 32, 48, 64, 80, 100]
 const UPGRADE_SHARE := 0.5
+## --tier: the party's ranks at most, and the level from which it wears the best weapon and armor (P7-07's
+## frame for the boss ramp, so both can be compared).
+const TIER_MAX_RANK := 4
+const TIER_GEAR_FROM := 3
 const SINK_NAMES := {"provisions": "Provisions", "heal_items": "Healing items", "stress_items": "Stress items",
 	"ebais": "EBAIS", "iglesia": "Iglesia", "ranks": "Casa Comunal (ranks, skills learned)", "gear": "Equipment", "hires": "Hires",
 	"upgrades": "Building upgrades"}
@@ -153,10 +186,16 @@ const SINK_NAMES := {"provisions": "Provisions", "heal_items": "Healing items", 
 var _gs
 var _loader
 var _scene: PackedScene
-var _opts := {"missions": 0, "campaigns": 3, "weeks": 8, "seed": 1, "route": "full", "difficulty": "aprendiz", "set": [], "party": [], "region": "",
-	"start-level": 0, "start-ranks": 1, "start-gear": 0, "start-colones": -1, "quiet": false}
+var _opts := {"checkpoints": "", "from": "", "stage": "first", "missions": 0, "campaigns": 3, "weeks": 8, "seed": 1, "route": "full", "difficulty": "aprendiz", "set": [], "party": [], "region": "",
+	"clauses": [], "start-level": 0, "start-ranks": 1, "start-gear": 0, "start-colones": -1, "quiet": false, "real-ui": false, "mission": "", "length": "", "tier": "", "rows": "", "trial": -1, "log": false}
 var _finished: String = ""
 var _uses: Dictionary = {}
+## P9-10e: the mission side of the bot, and the cells of --mission all: [type, length].
+var _bot
+var _cells: Array = []
+## With --region all: which region's turn it is.
+var _trial: int = 0
+var _tour: Array = []
 var _all_rows: Array = []
 var _all_fights: Array = []
 ## P6-51: loadout swaps and skills learned, all campaigns.
@@ -166,10 +205,19 @@ var _paths_taken: int = 0
 ## P6-51: how far each campaign got (_progress), and whether --telemetry is on.
 var _campaigns: Array = []
 var _telemetry_on: bool = false
+## --checkpoints (P9-98): this week's hacienda, and the weeks already written ("tier__region" -> week).
+const LATE_WEEKS := 8
+var _week_start: Dictionary = {}
+var _seen: Dictionary = {}
+var _campaign_no: int = 0
+## --from: [region path, file] still to play.
+var _saves: Array = []
 
 
 func _initialize() -> void:
-	Engine.time_scale = 20.0
+	Engine.time_scale = 100.0
+	# Headless Godot sleeps this long after every frame (6.9 ms by default).
+	OS.low_processor_usage_mode_sleep_usec = 1
 	_run.call_deferred()
 
 
@@ -187,6 +235,7 @@ func _run() -> void:
 			push_error("playtest_campaign: --party has no hero '%s' in data/heroes.json" % id)
 			quit(1)
 			return
+	_setup_missions()
 	_loader = load("res://scripts/domain/expedition_loader.gd")
 	_scene = load("res://scenes/expedition/expedition_screen.tscn")
 	print("## Campaign playtest — %d campaign(s) × %d weeks, route %s, %s, seed %d%s%s\n" % [
@@ -196,7 +245,19 @@ func _run() -> void:
 		(", overrides " + ", ".join(PackedStringArray(_opts["set"]))) if not _opts["set"].is_empty() else ""])
 	var t0: int = Time.get_ticks_msec()
 	for c in int(_opts["campaigns"]):
+		if not _cells.is_empty():
+			# The same parties and dice for every type and length.
+			_trial = int(_opts["trial"]) + c / _cells.size()
+			seed(hash([int(_opts["seed"]), _trial]))
+			_opts["mission"] = _cells[c % _cells.size()][0]
+			_opts["length"] = _cells[c % _cells.size()][1]
+		_campaign_no = c + 1
+		if not _saves.is_empty():
+			_opts["region"] = _saves[c][0]
+			_opts["start-ranks"] = 1
 		_new_campaign()
+		if not _saves.is_empty():
+			_load_checkpoint(str(_saves[c][1]))
 		var rows: Array = []
 		for w in int(_opts["weeks"]):
 			if _living_roster().is_empty() and _cheapest_recruit() < 0:
@@ -214,9 +275,13 @@ func _run() -> void:
 					var pick: Dictionary = open[(int(_opts["seed"]) + c) % open.size()]
 					_gs.choose_ending(str(pick.get("id", "")))
 					row["ending"] = str(pick.get("id", ""))
+			if str(_opts["rows"]) != "":
+				_append_row(row)
 			if _gs.campaign_won():
 				print("Campaign %d is won in week %d (ending: %s).\n" % [c + 1, int(row["week"]), row.get("ending", "?")])
 				break
+		if int(_opts["missions"]) > 0:
+			continue
 		var prog: Dictionary = _progress(c + 1, rows)
 		_campaigns.append(prog)
 		if _telemetry_on:
@@ -244,7 +309,7 @@ func _parse_args() -> void:
 				_opts["campaigns"] = int(val)
 				_opts["weeks"] = 1
 				k += 1
-			"--campaigns", "--weeks", "--seed", "--start-level", "--start-ranks", "--start-gear", "--start-colones":
+			"--campaigns", "--weeks", "--seed", "--start-level", "--start-ranks", "--start-gear", "--start-colones", "--trial":
 				_opts[flag.trim_prefix("--")] = int(val)
 				k += 1
 			"--reserve":
@@ -256,7 +321,7 @@ func _parse_args() -> void:
 			"--rotate":
 				ROTATE_AFTER = int(val)
 				k += 1
-			"--route", "--difficulty", "--region":
+			"--route", "--difficulty", "--region", "--mission", "--length", "--tier", "--rows", "--checkpoints", "--from", "--stage":
 				_opts[flag.trim_prefix("--")] = val
 				k += 1
 			"--telemetry":
@@ -271,6 +336,15 @@ func _parse_args() -> void:
 			"--quiet":
 				# P6-51: only the one-line progress per campaign (tools/soak_campaigns.gd).
 				_opts["quiet"] = true
+			"--log":
+				_opts["log"] = true
+			"--real-ui":
+				_opts["real-ui"] = true
+			"--fast":
+				pass  # always, unless --real-ui (P9-10e)
+			"--clauses":
+				_opts["clauses"] = _gs_clauses().map(func(c): return str(c["id"])) if val == "all" else Array(val.split(",", false))
+				k += 1
 			"--no-seasons":
 				ModifiersScript.set_override([])  # P9-03: the same campaigns without the rotation
 			"--set":
@@ -284,7 +358,49 @@ func _parse_args() -> void:
 		k += 1
 
 
+## P9-10e: --mission, --length, --tier and --region all.
+func _setup_missions() -> void:
+	_bot = BotMissionsScript.new(_gs)
+	_bot.route = str(_opts["route"])
+	if str(_opts["tier"]) != "":
+		_opts["difficulty"] = _opts["tier"]
+		if str(_opts["region"]) == "":
+			_opts["region"] = "all"
+	if str(_opts["region"]) == "all":
+		_opts["region"] = ""
+		_tour = RegionProgressScript.entries().filter(func(e): return not bool(e.get("final", false))).map(func(e): return str(e["path"]))
+	if str(_opts["from"]) != "":
+		_find_saves()
+	if str(_opts["mission"]) == "":
+		_opts["mission"] = MissionsScript.BOSS if int(_opts["missions"]) > 0 or str(_opts["from"]) != "" else "mix"
+	if str(_opts["mission"]) == "all":
+		var lengths: Array = MissionsScript.data()["lengths"].map(func(l): return str(l["id"])) if str(_opts["length"]) == "" else [str(_opts["length"])]
+		_cells = [[MissionsScript.BOSS, ""]]
+		for t in MissionsScript.offer_types():
+			for l in lengths:
+				_cells.append([t, l])
+	elif str(_opts["length"]) == "":
+		_opts["length"] = "media"
+	if int(_opts["trial"]) >= 0 and _cells.is_empty():
+		_cells = [[str(_opts["mission"]), str(_opts["length"])]]
+	if not _cells.is_empty():
+		_opts["trial"] = maxi(int(_opts["trial"]), 0)
+		_opts["campaigns"] = maxi(int(_opts["missions"]), 1) * _cells.size()
+
+
+func _gs_clauses() -> Array:
+	return load("res://scripts/domain/clauses.gd").all()
+
+
 func _new_campaign() -> void:
+	if _bot == null:  # tools/sim_descent.gd skips _setup_missions
+		_bot = BotMissionsScript.new(_gs)
+		_bot.route = str(_opts["route"])
+	_bot.new_campaign()
+	_seen.clear()
+	if not _tour.is_empty():
+		_opts["region"] = _tour[_trial % _tour.size()]
+		_trial += 1 if _cells.is_empty() else 0
 	# P6-51: every campaign starts from a fresh GameState (region clears, story flags, the
 	# diary, quirks and flags of the campaign before would otherwise carry over).
 	_gs.dev_reset_campaign()
@@ -300,12 +416,15 @@ func _new_campaign() -> void:
 	_gs.reliquias = 0
 	_gs.fragmentos = 0
 	_gs.building_levels = {}
+	_gs.sign_clauses(_opts["clauses"])
 	_gs.selected_difficulty_id = str(_opts["difficulty"])
 	if not _opts["party"].is_empty():
 		_gs.roster.clear()
 		_gs.party.clear()
 		for id in _opts["party"]:
 			_add_forced_hero(str(id))
+	if str(_opts["tier"]) != "" and _saves.is_empty():
+		_tier_party()
 	# --start-level and friends: a party as it would be on reaching that difficulty.
 	if int(_opts["start-colones"]) >= 0:
 		_gs.colones = int(_opts["start-colones"])
@@ -317,7 +436,7 @@ func _new_campaign() -> void:
 		mlv += 1
 	if mlv > 0:
 		_gs.building_levels = {"casa_comunal": {str(mt["id"]): mlv}}
-	for h in _gs.roster:
+	for h in _gs.party if str(_opts["tier"]) != "" else _gs.roster:
 		h["resolve_level"] = clampi(int(_opts["start-level"]), 0, rs.MAX_LEVEL)
 		h["resolve_xp"] = rs.xp_for_level(int(h["resolve_level"]))
 		if int(_opts["start-ranks"]) > 1:
@@ -336,6 +455,58 @@ func _new_campaign() -> void:
 		h["hp"] = int(h["hp_max"])
 
 
+## --checkpoints (P9-98): this week's start, the first time a party of the right level can go there and
+## the first time LATE_WEEKS or more after.
+func _checkpoint(region: String, tier: String) -> void:
+	var key: String = tier + "__" + region
+	if not _seen.has(key):
+		_seen[key] = int(_gs.week)
+	var since: int = int(_gs.week) - int(_seen[key])
+	if since != 0 and (since < LATE_WEEKS or _seen.has(key + "__late")):
+		return
+	if since != 0:
+		_seen[key + "__late"] = true
+	DirAccess.make_dir_recursive_absolute(str(_opts["checkpoints"]))
+	var f := FileAccess.open("%s/%s__%s__s%dc%d.json" % [_opts["checkpoints"], key, "first" if since == 0 else "late", int(_opts["seed"]), _campaign_no], FileAccess.WRITE)
+	f.store_string(JSON.stringify(_week_start))
+	f.close()
+
+
+## --from: the saves of --tier in the order of --region (or the five regular regions).
+func _find_saves() -> void:
+	var files: Array = Array(DirAccess.get_files_at(str(_opts["from"])))
+	files.sort()
+	var paths: Array = _tour if not _tour.is_empty() else [str(_opts["region"])]
+	for p in paths:
+		var pre: String = "%s__%s__%s__" % [_opts["tier"], RegionProgressScript.entry_by_path(p).get("id", "?"), _opts["stage"]]
+		var own: Array = files.filter(func(f): return str(f).begins_with(pre))
+		for f in own.slice(0, int(_opts["missions"]) if int(_opts["missions"]) > 0 else own.size()):
+			_saves.append([p, str(_opts["from"]).path_join(f)])
+	_tour = []
+	_opts["campaigns"] = _saves.size()
+	_opts["weeks"] = 1
+
+
+func _load_checkpoint(path: String) -> void:
+	var d: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(path))
+	_gs.apply_save_data(d["save"])
+	_gs.selected_mission_region_path = str(_opts["region"])
+	for u in d["streak"]:
+		_streak[int(u)] = int(d["streak"][u])
+
+
+## --tier: the party of someone who has just reached that difficulty in this region.
+func _tier_party() -> void:
+	var lvl: int = int(_gs.selected_expedition(str(_opts["tier"]), str(_opts["region"]) if str(_opts["region"]) != "" else _gs.selected_mission_region_path).get("min_level", 0))
+	var rank: int = 1
+	while rank < mini(TIER_MAX_RANK, SkillRanksScript.max_rank()) and SkillRanksScript.min_resolve_for(rank + 1) <= lvl:
+		rank += 1
+	var given: PackedStringArray = OS.get_cmdline_user_args()
+	for kv in [["start-level", lvl], ["start-ranks", rank], ["start-gear", 2 if lvl >= TIER_GEAR_FROM else 0]]:
+		if not given.has("--" + str(kv[0])):
+			_opts[kv[0]] = kv[1]
+
+
 ## --party: a fresh hero of that class joins the roster (no recruit pool involved).
 func _add_forced_hero(hero_id: String) -> Dictionary:
 	var h: Dictionary = _gs._instantiate_hero(_gs.get_hero_template(hero_id))
@@ -350,11 +521,19 @@ func _play_week() -> Dictionary:
 	var row: Dictionary = {"week": _gs.week, "colones_start": _gs.colones, "event": str(_gs.active_event().get("name", "—")),
 		"hunger": 0, "unfed": 0, "disarmed": 0, "careful": 0, "trap_hits": 0, "curios": 0, "camped": false,
 		"items_used": 0, "fled": false}
+	if str(_opts["checkpoints"]) != "":
+		_week_start = {"save": _gs.to_save_dict(), "streak": _streak.duplicate()}
 	_hub(row)
 	var lvl: Array = _gs.party.map(func(h): return int(h.get("resolve_level", 0)))
 	row["party"] = "/".join(PackedStringArray(_gs.party.map(func(h): return _short(str(h.get("class_name", "?"))))))
 	row["levels"] = "/".join(PackedStringArray(lvl.map(func(x): return str(x)))) + ", " + str(row.get("region", "?")) + " " + str(_gs.selected_difficulty_id)
 	row["difficulty"] = str(_gs.selected_difficulty_id)
+	# What else is in play this week (P9-98): the season, paths taken and bonds inside the party.
+	var uids: Array = _gs.party.map(func(h): return int(h.get("uid", -1)))
+	row["season"] = str(_gs.active_modifier().get("id", ""))
+	row["paths"] = _gs.party.filter(func(h): return str(h.get("spec", "")) != "").size()
+	row["bonds"] = _gs.bonds.keys().filter(func(k): return Array(str(k).split(":")).all(func(u): return uids.has(int(u)))).size()
+	row["combos"] = 0
 	await _expedition(row)
 	# P7-07 rotation: who went out this week, in a row.
 	var went: Array = _gs.party.map(func(h): return int(h.get("uid", -1)))
@@ -466,17 +645,29 @@ func _hub(row: Dictionary) -> void:
 	var options: Array = []
 	for path in _region_paths():
 		for d in diffs:
-			options.append([path, str(d["id"])])
+			if str(_opts["tier"]) == "" or str(d["id"]) == str(_opts["tier"]):
+				options.append([path, str(d["id"]), {}])
+	# P9-10e: and the week's encargos.
+	if str(_opts["mission"]) == "mix":
+		for o in _gs.mission_offers:
+			if _region_paths().has(_gs.region_path_of(str(o["region"]))):
+				for d in diffs:
+					options.append([_gs.region_path_of(str(o["region"])), str(d["id"]), o])
 	if _opts["party"].is_empty():
 		var best: Dictionary = {}
 		for o in options:
 			var plan: Dictionary = _plan_party(pool, _gs.selected_expedition(o[1], o[0]))
 			plan["path"] = o[0]
+			if str(_opts["checkpoints"]) != "" and int(plan["size"]) >= 4 and int(plan["cost"]) == 0:
+				_checkpoint(str(RegionProgressScript.entry_by_path(o[0]).get("id", "?")), o[1])
+			plan["offer"] = o[2]
 			plan["goal"] = _goal(o[0], o[1])
 			plan["danger"] = _danger(plan["expedition"])
+			plan["key"] = _bot.key(o[2], o[0], plan["expedition"], int(plan["goal"]), plan["party"], float(plan["danger"])) if str(_opts["mission"]) == "mix" \
+				else [int(plan["goal"]), float(plan["danger"])]
 			if best.is_empty() or _plan_key(plan) < _plan_key(best):
 				best = plan
-		_gs.selected_mission_region_path = str(best["path"])
+		_gs.select_mission(str(best["offer"].get("id", "")), str(best["path"]))
 		_gs.selected_difficulty_id = str(best["expedition"].get("id", _opts["difficulty"]))
 		chosen = best["party"]
 		for _k in int(best["hires"]):
@@ -503,11 +694,15 @@ func _hub(row: Dictionary) -> void:
 			var short: int = 0
 			for h in chosen:
 				short += maxi(int(ex.get("min_level", 0)) - int(h.get("resolve_level", 0)), 0)
-			var key: Array = [short, _goal(o[0], o[1]), _danger(ex)]
+			var key: Array = [short] + (_bot.key(o[2], o[0], ex, _goal(o[0], o[1]), chosen, _danger(ex)) if str(_opts["mission"]) == "mix" else [_goal(o[0], o[1]), _danger(ex)])
 			if best_key.is_empty() or key < best_key:
 				best_key = key
-				_gs.selected_mission_region_path = o[0]
+				_gs.select_mission(str(o[2].get("id", "")), str(o[0]))
 				_gs.selected_difficulty_id = o[1]
+	if str(_opts["mission"]) != "mix":
+		_bot.force(str(_opts["mission"]), str(_opts["length"]), _gs.selected_mission_region_path, str(RegionProgressScript.entry_by_path(_gs.selected_mission_region_path).get("id", "")))
+	row["mission"] = str(_gs.selected_offer().get("type", MissionsScript.BOSS))
+	row["length"] = str(_gs.selected_offer().get("length", ""))
 	row["region"] = RegionProgressScript.entry_by_path(_gs.selected_mission_region_path).get("id", "?")
 	row["goal"] = _goal(_gs.selected_mission_region_path, _gs.selected_difficulty_id)
 	# P6-51: the 4 skills each hero brings (free in town); learning comes with the ranks below.
@@ -767,7 +962,7 @@ func _danger(expedition: Dictionary) -> float:
 
 ## Sort key of a _plan_party result (lower is better).
 func _plan_key(plan: Dictionary) -> Array:
-	return [-int(plan["size"]), int(plan["cost"]), 0 if bool(plan["healer"]) else 1, int(plan["tired"]), int(plan["goal"]), float(plan["danger"])]
+	return [-int(plan["size"]), int(plan["cost"]), 0 if bool(plan["healer"]) else 1, int(plan["tired"])] + plan["key"]
 
 
 # --- Skills: learning and the 4 brought (P6-51, P3-17) -------------------------------------
@@ -1090,11 +1285,20 @@ func _expedition(row: Dictionary) -> void:
 		row["result"] = "no start"
 		return
 	row["rooms_total"] = _gs.mission_nodes_index.size()
+	_bot.start()
+	var before: Dictionary = _purse()
+	var mission: Dictionary = _gs.mission  # end_mission_abandon lets go of it
+	var camps: Array = _gs.camped_node_ids
 	_finished = ""
 	var screen = _scene.instantiate()
+	if not bool(_opts["real-ui"]):
+		screen.set_script(load("res://tools/fast_expedition_screen.gd"))
 	screen.expedition_finished.connect(func(reason: String): _finished = reason)
 	root.add_child(screen)
 	await process_frame
+	screen._combat.logged.connect(func(t, _c): row["combos"] += 1 if str(t).begins_with("¡Combo!") else 0)
+	if bool(_opts["log"]):
+		screen._combat.logged.connect(func(t, _c): print("    ", t))
 	var policy = SimPolicyScript.new(screen._combat, _gs, "smart")
 	policy.use_items = true
 	var fights: Array = []
@@ -1127,15 +1331,31 @@ func _expedition(row: Dictionary) -> void:
 					row["items_used"] += _use_items_between_rooms()
 				# Go home after leaving a fight, or once a hero is dead (P5-05): the loot found so
 				# far is kept, and a hero is worth more than the rest of the expedition.
-				if left_fight[0] or (_gs.living_party_count() <= started_with - 1 and _gs.current_node_id != _gs.objective_node_id):
+				# P9-10e: with the encargo done, going home is getting paid, whatever happened after.
+				if bool(_gs.mission.get("done", false)) and (left_fight[0] or _gs.living_party_count() < started_with or _bot.should_go_home()):
+					_go_home_paid(screen)
+					continue
+				if left_fight[0] or (_gs.living_party_count() <= started_with - 1 and _gs.current_node_id != _gs.objective_node_id and not _bot.almost_there()):
 					row["fled"] = true
 					row["fled_fight"] = left_fight[0]
 					screen._on_flee_pressed()
 					continue
-				var path: Array = _next_path()
+				if _gs.guest_alive() and _bot.should_treat_guest():
+					screen._mission.open_guest()
+					continue
+				var path: Array = _next_path() if _gs.is_boss_hunt() else _bot.next_path()
 				if path.size() >= 2:
 					screen._on_room_clicked(str(path[1]))
 					moves += 1
+					if moves > MAX_MOVES:
+						_finished = "stuck"
+						push_warning("playtest_campaign: did not end in %d moves (%s)" % [MAX_MOVES, _gs.mission])
+				elif not _gs.is_boss_hunt():
+					if bool(_gs.mission.get("done", false)):
+						_go_home_paid(screen)
+					else:
+						row["gave_up"] = true
+						screen._on_flee_pressed()
 			1, 3:  # EVENT / ENDED
 				_event_step(screen, row)
 			2:  # COMBAT
@@ -1174,9 +1394,78 @@ func _expedition(row: Dictionary) -> void:
 	row["deaths"] = deaths
 	row["max_stress"] = max_stress
 	row["breaks"] = ", ".join(breaks)
+	row["camped"] = not camps.is_empty()
+	row["camps"] = camps.size()
+	_note_balance(row, before, mission)
 	row["loot"] = int(_gs.mission_ledger.get("loot_colones", 0)) + int(_gs.mission_ledger.get("objective_colones", 0))
+	_bot.note_result(_gs.selected_mission_region_path, str(row["difficulty"]), _gs.party, str(row["mission"]), _finished == "objective")
 	screen.queue_free()
 	await process_frame
+
+
+## The objective is met: "Volver a la hacienda".
+func _go_home_paid(screen) -> void:
+	screen._mode = screen.Mode.ENDED
+	screen._mission.go_home()
+
+
+## What the hacienda and the alforja hold (P9-10e: what one expedition brings and costs).
+func _purse() -> Dictionary:
+	var items: Dictionary = {}
+	for s in _gs.inventory:
+		items[str(s["id"])] = int(items.get(str(s["id"]), 0)) + int(s["qty"])
+	return {"colones": _gs.colones, "reliquias": _gs.reliquias, "fragmentos": _gs.fragmentos, "items": items,
+		"stress": _living_stress(), "xp": int(_gs.mission_difficulty.get("xp", 0))}
+
+
+func _living_stress() -> float:
+	return _gs.party.reduce(func(m, h): return m + (0 if h.get("dead", false) else int(h.get("stress", 0))), 0) / maxf(_gs.living_party_count(), 1.0)
+
+
+## Row: gained = colones plus what the new items sell for; used = what the spent items cost; bill = the EBAIS
+## for the PV they come back without; and the XP of the mission (also for heroes at the top level), Reliquias,
+## Fragmentos and stress per living hero.
+func _note_balance(row: Dictionary, was: Dictionary, mission: Dictionary) -> void:
+	var now: Dictionary = _purse()
+	var sold: float = 0.0
+	var used: int = 0
+	var ids: Dictionary = (was["items"] as Dictionary).duplicate()
+	ids.merge(now["items"])
+	for id in ids:
+		var d: int = int(now["items"].get(id, 0)) - int(was["items"].get(id, 0))
+		if d > 0:
+			sold += d * int(_gs.get_item(id).get("price", 0)) * BalanceScript.num("hub.sell_rate")
+		else:
+			used -= d * _gs.item_price(id)
+	row["gained"] = int(now["colones"]) - int(was["colones"]) + int(sold)
+	row["used"] = used
+	row["bill"] = _gs.party.reduce(func(m, h): return m + (0 if h.get("dead", false) else _gs.heal_cost(h)), 0)
+	row["xp"] = int(was["xp"]) if _finished == "objective" else 0
+	row["reliquias"] = int(now["reliquias"]) - int(was["reliquias"])
+	row["fragmentos"] = int(now["fragmentos"]) - int(was["fragmentos"])
+	row["stress_up"] = float(now["stress"]) - float(was["stress"])
+	row["have"] = int(mission.get("have", 0))
+	row["need"] = int(mission.get("need", 0))
+	row["done"] = bool(mission.get("done", false))
+	row["pay_pct"] = int(mission.get("pay_pct", 0))
+	row["tally"] = mission.get("tally", {})
+	if mission.has("guest"):
+		row["guest_hp"] = roundi(100.0 * int(mission["guest"]["hp"]) / maxf(int(mission["guest"]["hp_max"]), 1.0))
+
+
+func _append_row(row: Dictionary) -> void:
+	var f := FileAccess.open(str(_opts["rows"]), FileAccess.READ_WRITE if FileAccess.file_exists(str(_opts["rows"])) else FileAccess.WRITE)
+	f.seek_end()
+	var out: Dictionary = {"seed": int(_opts["seed"]), "route": str(_opts["route"])}
+	for k in ["campaign", "week", "party", "ending", "colones_end", "reliquias_end", "roster", "season", "paths", "bonds", "combos", "region", "difficulty", "mission", "length", "levels", "result", "fled_fight", "gave_up", "deaths", "rooms_total", "rooms_seen", "moves",
+			"max_stress", "stress_start", "stress_end", "stress_up", "breaks", "gained", "used", "bill", "xp", "reliquias", "fragmentos", "have", "need", "done", "pay_pct",
+			"tally", "guest_hp", "light_end", "unfed", "hunger", "camps"]:
+		if row.has(k):
+			out[k] = row[k]
+	out["fights"] = row["fights"].size()
+	out["rounds"] = row["fights"].reduce(func(m, x): return m + int(x["rounds"]), 0)
+	f.store_line(JSON.stringify(out))
+	f.close()
 
 
 ## Where to go next: the nearest room not visited yet (never through the boss), then the boss.
@@ -1290,6 +1579,11 @@ func _event_step(screen, row: Dictionary) -> void:
 			if str(t).begins_with(prefix):
 				return by[t]
 		return null
+	# P9-10e: the mission's own panels.
+	var own = _bot.pick_button(by)
+	if own != null:
+		_press(own)
+		return
 	# Hunger.
 	var eat = find.call("Comer (")
 	if eat != null or find.call("Aguantar el hambre") != null:

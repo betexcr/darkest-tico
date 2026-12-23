@@ -71,7 +71,28 @@ Built (P6-05, 2026-11-29): a hacienda counter beside the colones and Reliquias (
 
 ## 2.1 Base Reward by Mission Length
 
-Built in P9-10 as multipliers of the region's objective pay (doc 01 §5.2, `data/missions.json` `lengths`: `reward_mult`, `xp_mult`, `reliquias`, `item_pct`); Fragmentos come only from bosses. The bands below are the first draft, kept for reference.
+Built in P9-10 as multipliers of the region's objective pay (doc 01 §5.2, `data/missions.json` `lengths`: `reward_mult`, `xp_mult`, `reliquias`, `item_pct`); Fragmentos come only from bosses.
+
+Measured in P9-10e with the campaign bot, against the boss hunt of the same difficulty with the same kind of party ([playtests/2026-12-22-p9-10e.md](playtests/2026-12-22-p9-10e.md)). Net = colones found, paid and from selling the loot, less items spent and the EBAIS:
+
+| Length | Net ₡ Aprendiz / Veterano / Campeón | Worth against the boss hunt (with Reliquias, Fragmentos and XP) | Cleared | Deaths per expedition |
+|---|---:|---:|---:|---:|
+| Boss hunt | 5,600 / 9,400 / 10,700 | 100% | 95 / 97 / 58% | 0.01 / 0.01 / 0.05 |
+| Corta | 3,000 / 5,500 / 7,900 | 57 / 55 / 72% | 100 / 100 / 97% | 0.00 / 0.00 / 0.02 |
+| Media | 3,600 / 7,200 / 10,100 | 77 / 74 / 93% | 99 / 99 / 92% | 0.01 / 0.00 / 0.04 |
+| Larga | 5,500 / 10,400 / 13,300 | 112 / 102 / 119% | 97 / 96 / 78% | 0.04 / 0.05 / 0.15 |
+
+P9-98 and P9-98b (2026-12-23) raised the enemies; on Campeón the encargos got a factor of their own (`difficulty_mods`, ×1.2) and not less pay. Today, with the parties that arrive ([playtests/2026-12-23-p9-98.md](playtests/2026-12-23-p9-98.md)), cleared · worth against the boss hunt:
+
+| | Boss hunt | Corta | Media | Larga |
+|---|---:|---:|---:|---:|
+| Aprendiz | 87% | 96% · 56% | 95% · 82% | 82% · 97% |
+| Veterano | 65% | 82% · 57% | 76% · 73% | 65% · 94% |
+| Campeón | 63% | 91% · 62% | 86% · 82% | 74% · 101% |
+
+What to keep when these numbers change: short ones safest and worst paid; long ones best paid and deadliest; and no mission taken every week may clearly beat hunting bosses over a campaign (today the best, long scouting, nets 5,200 ₡ a week against 5,900, and comes level once its Reliquias count).
+
+The bands below are the first draft, kept for reference.
 
 | Length | Colones | Reliquias | Fragmentos |
 |---|---:|---:|---:|
@@ -155,6 +176,8 @@ Balance pass #2 (P7-07, 2026-12-21, [docs/playtests/2026-12-21-p7-07.md](playtes
 - Class parity: every class within ±8 points of the median in the chain sim except the Médica Josefina as the only healer in Campeón (an owner decision, see the report). Derrape from position 2 at 4–8, Llave de Cruz 4–7, the Artesano's Mazazo 4–7 / 25% stun and Brochazo 2–4, the Médica's Triage 10–14, Desfibrilar 5–8 / 12 relief, Antibiótico 3–5, Suero oral 2–4 / 4.
 - The campaign bot plays more like a player with a full cuadrilla: it keeps 8 heroes (§4), rotates them (§8), hires the class it has fewest of, upgrades worn gear and keeps 2 000 ₡.
 
+Balance pass #3 (P9-98, 2026-12-23, [docs/playtests/2026-12-23-p9-98.md](playtests/2026-12-23-p9-98.md)) after all of P9: only the enemy side moved. Veterano enemies ×1.73 PV / ×1.5 damage / ×1.72 stress (were 1.2 / 1.12 / 1.3), Campeón ×2.15 / ×1.78 / ×2.03 (were 1.65 / 1.44 / 1.65), and every region has its own small factors (doc 05 §4). Pay, prices and paths are untouched. P9-98b: encargos on Campeón have ×1.2 enemies on top (§2.1).
+
 ## 4) Attrition and Recovery Targets
 
 - On average successful mission should produce:
@@ -231,7 +254,7 @@ Two data-only levers for the post-launch cadence (doc 06 §5). Both are in place
 - **Seasons (event modifiers)**, `data/modifiers.json`, rules in `scripts/domain/modifiers.gd`. A season holds for whole campaign weeks and can move the economy: shop prices by category (`price_pct`, the town-event categories), colones found (`loot_pct`), enemy drop chance (`drop_pct`), town-event gold (`event_gold_pct`), Reliquias per grant (`reliquias_bonus`), and the risk side: Luz drain (`light_decay_pct`), stress (`stress_pct`), enemy PV by family (`enemy_hp_pct`). It stacks with the week's town event (a price change adds to the event's %; multipliers multiply). Since P9-03 (2026-12-21) the three are **on, in rotation**: nothing before week 9, then 4 weeks of *Temporada de lluvias*, 4 normal, 4 of *Feria de la calle*, 4 normal, 4 of *Mes de los difuntos*, 4 normal, and again. The baseline numbers in this doc are for normal weeks; the bot runs with and without seasons are in `docs/playtests/2026-12-21-p9-items.md`. A season that is added or changed in a patch needs a `tools/sim_combat.gd` / `tools/playtest_campaign.gd` before/after (doc 14 §6.6).
   - *Temporada de lluvias*: Luz drain +20%, drops +15% (more risk, more loot).
   - *Feria de la calle*: Feria Nocturna −20%, town-event gold +50% (a faucet week).
-  - *Mes de los difuntos*: espantos +8% PV, +1 Reliquia per grant, +5% stress (a Reliquias week with a price). P9-03 halved it from +15% / +10%, which took the Pueblo Fantasma at Campeón from 70% to 40%.
+  - *Mes de los difuntos*: espantos +5% PV (8 before P9-98), +1 Reliquia per grant, +5% stress (a Reliquias week with a price). P9-03 halved it from +15% / +10%, which took the Pueblo Fantasma at Campeón from 70% to 40%.
 - **Trinket sets**, `data/item_sets.json` + `set` on accessories in `data/items.json`, rules in `scripts/domain/item_sets.gd`. Two different pieces worn by one hero add the set bonus on top of each piece's own. A set adds a reason to buy a second accessory at the Feria instead of the strongest single one, so its bonus should stay around one ordinary accessory's worth. The first set, *Atuendo de sabanero* (Faja de sabanero + Pañuelo rojo de sabanero, 950 ₡ together), adds +1 Velocidad, +2 Precisión and +10% Resist. Atarantado; it is live in the base game.
   - **Eight sets (P9-50, 2026-12-21)**, each two ordinary Feria accessories aimed at a role. A full set takes both accessory slots, so it has to be worth it for that role without beating the best two singles for everyone (sim: `docs/playtests/2026-12-21-p9-items.md`).
 
@@ -247,3 +270,29 @@ Two data-only levers for the post-launch cadence (doc 06 §5). Both are in place
     | Turno de la noche | Silbato de guachimán + *Llavero de guachimán* | +4% Protección, +5% Resist. estrés, +10% Resist. Atarantado | tank |
 
     The five pieces in italics are new (450–550 ₡). Next to the better of two ordinary pairs on the same hero, a set measured from 5 points worse to 4 better (1 worse on average), so buying the second piece is a choice, not an upgrade everyone needs.
+
+## 10) Otra vuelta: new game+ (P9-12a)
+
+Once any campaign has been won, the title screen and the ending page offer **Otra vuelta…**: a new campaign in an empty slot, with **cláusulas** the notaries add to the abuelo's contract. The player signs them one by one, from none to all; each has a level, and the sum is that campaign's **Condena** (20 at most). They hold until the campaign ends and cannot be changed.
+
+- **Nothing comes along but the records.** No hero, colón, item or upgrade; the reward is the Condena itself, kept with the ending in `Records` (`wins`) and shown on the card ("best so far"), the slot card, the hub and the ending page.
+- **Signing none is allowed**: a plain new campaign. The difficulty is the player's to compose, and nothing else in the game asks for a Condena.
+- **With the three slots taken** the card says so and sends the player to the slots. It never deletes a campaign.
+- They are *cláusulas*, never *maldiciones*: that word is the cursed trinkets' (the validator checks).
+
+| Cláusula | Level | Effect |
+|---|---|---|
+| Candelas racionadas | 1 | Luz spent +25% |
+| Cuartos clausurados | 1 | 6 beds fewer |
+| Viático recortado | 2 | hunger 1 move earlier |
+| Precio de turista | 2 | every shop and service +25% |
+| Doble diezmo | 2 | colones found and mission pay −15% |
+| Reliquias en custodia | 2 | Reliquias −35% |
+| Notificación nocturna | 2 | expedition stress +15% |
+| Vigencia prolongada | 2 | every enemy +15% PV |
+| Cobro por la fuerza | 3 | every enemy +15% damage |
+| Sin apelación | 3 | Golpe de gracia −15% |
+
+Data: `data/clauses.json`; rules: `scripts/domain/clauses.gd`. The effects multiply with the season (§9) and the town event, and are read where those already are. The advised provisions grow with *Candelas racionadas* and *Viático recortado*, so the advice stays right. El Pozo sin Fondo (doc 05 §6) feels them too, and its mark notes the Condena it was made with.
+
+Measured with the campaign bot: `docs/playtests/2026-12-22-p9-after.md`.

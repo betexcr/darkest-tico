@@ -38,7 +38,7 @@ func refresh() -> void:
 	if frag > 0:
 		price += " +%dF" % frag
 	if icon == null:
-		price = "%s\n%s" % [str(GameState.get_item(item_id).get("name", item_id)).split(" ")[0].substr(0, 8), price]
+		price = "%s\n%s" % [str(GameState.get_item(item_id).get("name", item_id)).split(" ")[0].substr(0, 7), price]
 	text = tr("cerrado") if blocked else price
 	var color: Color = Color(0.96, 0.84, 0.56)
 	# P7-10 (colour-blind safe): an arrow says cheaper or dearer than usual, not only the colour.

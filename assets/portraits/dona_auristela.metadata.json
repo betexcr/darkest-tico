@@ -1,0 +1,15 @@
+{
+  "id": "portrait_dona_auristela",
+  "prompt": "dark fantasy painting, half-length portrait of a dignified elderly Costa Rican woman, deeply wrinkled face, silver hair, reading glasses on a chain, brooch on dark dress, holding a thick minute book, wooden meeting hall with empty chairs behind her, dark gothic oil painting, folk horror, dramatic candlelight, deep black shadows, muted earthy colors, painterly brushstrokes, game art",
+  "negative_prompt": "man, beard, young, candle, close-up, face only, photograph, portrait photography, white background, sketch, pen drawing, lineart, signature, watermark, text, logo, photo, photorealistic, 3d render, anime, cartoon, blurry, lowres, deformed face, extra limbs, extra fingers, frame, border",
+  "seed": 9106,
+  "steps": 25,
+  "cfg_scale": 7.0,
+  "sampler": "DPM++ 2M Karras",
+  "resolution": "512x512",
+  "output_resolution": "512x512",
+  "post": null,
+  "model": "Lykon/dreamshaper-8",
+  "generator": "tools/sd_local.py (diffusers)",
+  "timestamp": "2026-12-23T04:01:05+00:00"
+}

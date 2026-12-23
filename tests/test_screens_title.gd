@@ -159,8 +159,9 @@ func _run() -> void:
 		choices[0].pressed.emit()
 		await ui.settle()
 	_check(gs.campaign_won() and not gs.finale_pending(), "choosing one wins the campaign")
-	var back: Array = ui.buttons(ending)
-	_check(back.size() == 1 and str(back[0].text) == "Volver a la hacienda", "page 2: one button back to the hacienda")
+	var texts: Array = ui.buttons(ending).map(func(b): return str(b.text))
+	_check(texts.size() == 2 and texts.has("Otra vuelta…"), "page 2: back to the hacienda, or Otra vuelta (P9-12a): %s" % [texts])
+	var back: Array = ui.buttons(ending).filter(func(b): return str(b.text) == "Volver a la hacienda")
 	if back.size() == 1:
 		back[0].pressed.emit()
 	_check(done == [true], "…which ends the screen")

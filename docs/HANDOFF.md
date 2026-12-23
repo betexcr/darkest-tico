@@ -17,6 +17,159 @@ Newest entry first. Every agent session ends by adding an entry here (rules: [..
 
 ---
 
+## 2026-12-23 (126) — P8-12 — 0.8.1-beta, with a Mac build
+- **Agent / branch:** Claude Code / `release/0.8.1-beta` (from `main` 2f2a6b3)
+- **Status after session:** P8-12 review.
+- **Changed:** `export_presets.cfg` (macOS preset), `tools/build.sh`, `.github/workflows/release.yml` (`macos-smoke` on an Apple-chip and an Intel machine), `tools/release_notes.py` (steps for Mac), `project.godot` (0.8.1-beta, `import_etc2_astc`), `CHANGELOG.md`, docs 10 and 14, press kit, `AGENTS.md`, comment in `campaign_save.gd`.
+- **Verified:** validator 0 errors, 2 warnings (press pictures); full suite on Windows 73 of 73; `-- --smoke` in the editor. On GitHub: the Linux, Windows and Mac builds end in `SMOKE PASS`; the Mac one also in a window (Apple chip with Metal; Intel with OpenGL) and with a valid signature. Turning `import_etc2_astc` on imports no picture again.
+- **Not verified / risks:** nobody has played the Mac build on a real Mac, nor Vulkan on an Intel one (GitHub's Intel machine can't run any Godot project with Vulkan, doc 10). Not run: `--long`, `--seed random`, the screenshot diff and the soak of doc 14 §2; no real 0.8.0 player save was loaded (the v24 fixture was).
+- **Decided for the owner:** none. The owner chose the number 0.8.1 (doc 14 §1.1 would say 0.9.0 for this many features).
+- **Save version:** v25 closes when 0.8.1-beta is published. The next new saved key makes v26, with `save_v25.json` first.
+- **Merged and rebuilt:** the branch was merged into `main` on top of entry 125 (70345d0). The owner then asked for a rebuild with what `main` had gained: P9-98, P9-98b and the last pictures are in 0.8.1-beta, their changelog lines are in its section, and the note about missing pictures is gone.
+- **Decisions needed:** none.
+- **Next step:** the owner tries the Windows zip of the draft (doc 14 §2.8) and merges this last commit into `main` and presses Publish release. Then P9-99 and P8-11 as entry 125 says.
+
+## 2026-12-23 (125) — P9 — every picture in; P9 is built
+- **Agent / branch:** Claude Code / `betomm/kind-shannon-q7eqk0` (and `main`)
+- **Status after session:** every P9 task is `done` or `review`; only P9-99 (the owner's sign-off) is `todo`. P9-41, P9-50 and P9-51 have all their portraits and icons.
+- **Changed:** the last P9 pictures; `tools/item_sketches.py` (rough drawings of objects the model gets wrong) and `"sketch"` / `"sketch_strength"` in `tools/art_manifest.json`, which `tools/sd_local.py` paints over; `tools/art_queue.txt` removed (empty); the two press pictures (`press_key_art`, `press_capsule_tall`) still wait for the owner's key art pick, so the validator warns about them.
+- **Verified:** suite 73 of 73 on the final code (1bfd68e; only pictures, their metadata, art tools and docs changed after it); validator 0 errors.
+- **Not verified / risks:** nobody has played the new missions, class stories, Otra vuelta, El Pozo or the new difficulty by hand; effects and weather on a real graphics card; a real gamepad and a real Steam Deck (docs/playtests/2026-12-22-p9-91-steam-deck.md).
+- **Decisions needed:** none to keep going. Before a release: a Bribri reader for the Chamán's story and lines; a fluent English reader (P9-90d, least sure lines in handoff 121); the owner's read of the new Spanish texts.
+- **Next step:** P9-99: the owner plays; then P8-11 (bundled symbol font) is the next `todo` an agent can take.
+
+## 2026-12-23 (124) — P9-98b — Campeón encargos
+- **Agent / branch:** Claude Code (orchestrator + task agent) / `betomm/kind-shannon-q7eqk0`
+- **Status after session:** P9-98b done.
+- **P9-98b:**
+  Changed: data/missions.json, scripts/domain/missions.gd, scripts/state/mission_state.gd, tools/validate_data.py, tests/test_missions.gd, docs 01 §5.2 and §6.1, 04 §2.1, 13 §3.9, docs/playtests/2026-12-23-p9-98.md.
+  Verified:
+  - ×1.2, ×1.25 and ×1.3 with the parties that arrive (table in the report). ×1.25 takes the long one to 63% and 93% of a boss hunt, so the smaller factor stays.
+  - 80 whole campaigns: Aprendiz 90 ± 1, Veterano 73 ± 3, Campeón 61 ± 3 (66 before); median 45 weeks to the ending (43 in the last run, 46 in the last four together); 75 of 80 finished; deaths per expedition 0.045, as before.
+  - Suite 73 of 73; validator 0 errors.
+  Not verified: nobody has played it. Tired parties: the bot takes short encargos on Campeón when its party is stressed, and there it now clears 29 of 47 (28 of 29 before).
+  Decided for the owner:
+  - One factor for the three lengths, and the smaller of the two that fit.
+  - Short encargos on Campeón are no longer a free week for a tired party. If they should be, give `corta` its own softer factor.
+- **Next step:** Draw the ids of tools/art_queue.txt (look at each one before committing); then the last full suite and the owner's checks (P9-99).
+
+## 2026-12-23 (123) — P9-98 — balance pass over all of P9
+- **Agent / branch:** Claude Code (orchestrator + task agent) / `betomm/kind-shannon-q7eqk0`
+- **Status after session:** P9-98 review.
+- **P9-98:**
+  Changed: data/progression.json, data/regions/*.json, data/enemies.json (La Campanera), data/modifiers.json, tools/playtest_campaign.gd, tools/sim_policy.gd, tools/mission_report.py, docs 01 §6.1, 04, 05 §1.5 and §4, 09 §11, 10.
+  Verified:
+  - Whole campaigns, before (54) and after (80): Aprendiz 90 → 88 ± 1, Veterano 96 → 75 ± 3, Campeón 92 → 66 ± 3. Weeks to the ending, median 35 → 43 (7 of 80 not finished in 90 weeks). Deaths per expedition 0.03 → 0.05. Colones in week 24, median 13,899 → 11,176.
+  - Parties that arrive, boss hunts: Veterano 72 ± 2, Campeón 57 ± 3; 8 or more weeks later 75 ± 2 and 68 ± 4.
+  - The four-path party that cleared Campeón 96% now clears 57–70% (94.5% in the Sótanos).
+  - Pozo: median 8 floors, unchanged. Condena 0 / 10: 77 / 41% (78 / 53 on the old numbers). El Mico Malo: 98.7% won, like the other elites. Escama de don Pargo: +2 to +4.
+  - Suite 73 of 73; validator 0 errors.
+  Not verified: no person has played it. After the last campaign run Bosque Veterano went down 1% and Difuntos from +8% to +5%; the first was then played from checkpoints and in the 10-seed soak, the second only in the chain sim.
+  Decided for the owner:
+  - The band is measured on every expedition of whole campaigns, not on the old 8 and 24-week windows.
+  - Longer campaigns are the price of the bands. To shorten them, ease Veterano first.
+  - Encargos on Campeón were left alone: they clear 92–98% against 63% for bosses, and a long one is worth 134% of a boss hunt. Suggested new task: a difficulty factor for encargos on Campeón, or a softer Campeón boss with stronger ordinary fights.
+  - Pisteros are in the weakest Campeón parties (49% of 144): not changed, small sample.
+- **Next step:** P9-98b (encargos on Campeón are safer and pay better than bosses); draw the ids of tools/art_queue.txt; then the last full suite and the owner's checks (P9-99).
+
+## 2026-12-23 (122) — P9 — everything pending written down before a usage limit
+- **Agent / branch:** Claude Code (orchestrator) / `betomm/kind-shannon-q7eqk0`
+- **Status after session:** every P9 task is built and merged except P9-98 (balance, in progress). Open besides it: pictures, P9-90d and P9-99 (people).
+- **Changed:** 11 pictures (four infernales, five trinket icons, Don Delfín, Nachito); six prompts rewritten in `tools/art_manifest.json`; `tools/art_queue.txt` (new): the ids still to draw, in order.
+- **Verified:** every new picture looked at; validator 0 errors.
+- **Not verified / risks:** the rest of the queue (about 5 minutes a picture on this CPU). Missing pictures have fallbacks, so the game runs without them.
+- **Decided for the owner (all of it can be changed later):**
+  - Pictures: a picture that shows the wrong thing is redrawn, never committed (the monkey as an elf woman, don Pargo as a man, a horseshoe, keys and a radio nobody would recognise, a young Doña Zobeida). One that is only plain stays until its redraw (the haunted stove, the well with castles). The Bailarín de Cascos keeps his dress shoes: the hooves are in his name and text.
+  - Balance (P9-98): whole campaigns decide the owner's bands, not random parties; the enemy side goes up, no path or class skill comes down; a campaign may take about 45 weeks instead of 36–42.
+  - The Pueblo's Campanera calls one Ánimas at a time, two in all, and rings every 4 rounds: that stress, not one attack, was why the Campeón boss there was cleared 2 of 26 times.
+  - Long missions: +1 Reliquia and an item 75% of the time. Long scouting stays level with boss hunts (three random encargos a week, so nobody can farm it).
+  - Otra vuelta gives only the record; signing no clause is allowed. A fall in El Pozo loses the bank, not what fights gave.
+  - The loophole of quitting in mid-fight stays: the fight starts again with the same dice, so nobody gains by it.
+- **Decisions needed:** none to go on. People have to check: the Chamán's quest and lines (a Bribri reader, before release), the English (P9-90d), a real gamepad and a real Steam Deck, the texts, the town's look, and P9-99.
+- **Next step:** P9-98: finish the tuning with the steps in `docs/playtests/2026-12-23-p9-98.md` (interim work on this branch). Pictures: draw the ids of `tools/art_queue.txt`, look at each one, commit it and take its line out. Then the full suite and P9-99.
+
+## 2026-12-23 (121) — P9-90e — English for all the new texts
+- **Agent / branch:** Claude Code (orchestrator + task agent) / `betomm/kind-shannon-q7eqk0`
+- **Status after session:** P9-90e done.
+- **P9-90e:**
+  - Changed: `locale/`, `docs/16-english-glossary.md` §12, `docs/12-phase-plan.md` (P9-90e), `scripts/domain/class_quests.gd`, `scripts/state/quest_state.gd`, `scripts/ui/quest_card.gd`, `scripts/ui/shop_slot.gd`, `tests/test_class_quests.gd`.
+  - Verified: full suite 73 of 73; `check_translation.py` 0 untranslated, 0 broken; `validate_data.py` 0 errors, 64 warnings (art to come). `tools/ui_audit.gd --lang en` at 1.0 and 1.3: 84 screens, 0 findings; the same at `--size 1280x800 --pad`: 84 screens, 0 findings. Its "looks Spanish" texts are names and kept words. Screenshots looked at: mission board, resident conversations, quest cards and rooms of eight stories, path box, Archive tabs, Glossary, Controls, expedition menu, a fight with an announced attack, the clauses card, the ending, the Well (board, floor, landing, victory).
+  - Not verified: no fluent human reader yet (P9-90d); no Bribri reader for the shaman's lines and story; not every quest room and resident answer was seen on screen in English.
+  - Decided for the owner: Condena = "Sentence" (the notaries' word); "mae" stays only with the Techie; the Teacher's misspelled notes are misspelled in English too; statuses are lower case inside a sentence.
+  - At text size 1.3 the roster's warning ("not on Apprentice") is cut, by design (the tooltip has it).
+  ### For the fluent reader (P9-90d), least sure first
+  - Bribri Shaman, all lines and "The Boundary Stakes": wants a Bribri reader too. Kept plain and calm, no ceremony added.
+  - Rural Teacher: Cirilo's "my mama makes me muffins" (mi mamá me mima), "Mmm for mañana", the misspelled notes ("COME TEECHER", "a long reesess").
+  - Wise Abuela: "One, Two, Three on Nachito" (hide and seek; calling somebody safe).
+  - Techie: "Critical in production, mae!" and "mae" in general.
+  - Hero lines: "Run for it! Debtors and children first!" (Sálvese quien deba); "Born to be a tamal? Heaven sends down the leaves."
+  - Medic: the drugstore's "NO CREDIT, NOT EVEN TO THE DEAD", with "NOT EVEN" crossed out and "ONLY" written.
+  - Danilo: radio talk ("Copy, Víquez"). Doña Zulay: her loudspeaker voice.
+  - Gate epitaph: "Got as far as the Gate, and nothing got past {him|her}."
+  - Names: The Underslept Colossus, The Wicked Monkey, Front Man of the Pact, Notarized Good Health, Collections from Beyond, Marked for the Machete, Dizzy Bull, Seven Seconds and Change, "I'll Walk, Thanks" (the Segua achievement).
+  - Sabanero: the duel of bombas ("melody" / "smell of me").
+  - Clauses and Sentence: Reduced Per Diem, Extended Validity, Notice Served by Night; "Another round" also sounds like a drink, which was kept on purpose.
+- **Next step:** P9-98 (balance) is running in p9/balance; the pictures arrive from the art queue; then the last full suite and the owner's checks (P9-99).
+
+## 2026-12-23 (120) — P9-10e — mission balance and the bot that plays missions
+- **Agent / branch:** Claude Code (orchestrator + task agent) / `betomm/kind-shannon-q7eqk0`
+- **Status after session:** P9-10e review.
+- **P9-10e:**
+  **Changed:** the files above, `tools/playtest_campaign.gd`, `scripts/state/mission_state.gd` (`prey.escapes`), `tests/test_missions.gd`, `tools/playtest_campaign.gd` now creates its mission side in `_new_campaign`, for `tools/sim_descent.gd`; `--fast` is accepted and ignored (nothing is drawn unless `--real-ui`), docs 01 §5, 04 §2.1, 09 §10, 10, `docs/playtests/2026-12-22-p9-10e.md` (one command per tier for P9-98). No combat number and no `balance.json` key changed.
+  **Verified** (final data, bot merged with P7-07's rested-party and healer rules): 1,760 expeditions on the full route, 960 on the direct one. Worth against the boss hunt (Aprendiz / Veterano / Campeón): corta 57 / 55 / 72%, media 77 / 74 / 93%, larga 112 / 102 / 119%. Cleared: 100 / 100 / 97%, 99 / 99 / 92%, 97 / 96 / 78%; boss hunts 95 / 97 / 58%. The same mission every week for 24 weeks earned fewer colones than bosses in all five cases tried; counting Reliquias, long scouting comes level (7,700 ± 1,000 against 7,100 ± 1,100). 20 mixed and 20 boss-only campaigns, all finished: median 42 against 36 weeks, 5,027 ± 418 against 4,600 ± 316 ₡ a week, 0.06 against 0.02 deaths per expedition, no stuck expedition. Suite on the final merge: 73 of 73; validator 0 errors.
+  **Not verified:** no human playtest. A single type × length cell has 30 runs (about ±10 points on its clear rate). How much missions delay the ending is not settled (an older bot gave 34 against 34 weeks). The bot does not play personal quests. The numbers are from before merging P9-12 and P9-30c (smoke-tested after).
+  **For P9-98:** the Pueblo Fantasma's Campeón boss hunt was cleared 2 of 26 times by parties that had just reached it (50–88% in the other regions); this makes Campeón missions look better against bosses than they are. Long Campeón missions there and in the Ruinas: 50% and 53%.
+  **Decided for the owner:** a long mission gives +1 Reliquia (was +2) and an item 75% of the time (was always).
+- **Next step:** P9-98 (balance pass over all of P9): start from docs/playtests/2026-12-22-p9-10e.md, section For P9-98. P9-90e (English) is being finished.
+
+## 2026-12-23 (119) — P9-30c — the last six personal quests
+- **Agent / branch:** Claude Code (orchestrator + task agent) / `betomm/kind-shannon-q7eqk0`
+- **Status after session:** P9-30c review.
+- **P9-30c:**
+  - Changed: data, manifest, docs 03 and 13 §3.10, `mission_state.gd` (`guest_picture`, `guest_walk_label`), `mission_flow.gd`, `expedition_screen.gd`, `i18n.gd` + `extract_strings.py` (`walk_label`).
+  - Verified: full suite 70 of 70 on the merged branch; after it only the numbers of the Pescador's two accessories changed, checked with the related tests; `test_class_quests` (16 quests, 8 seeds, both endings, both sexes); `test_quest_resume` closes the game at the final choice of all 32 endings; every room looked at on screen at text size 1.3. Accessories: 200 chains per item and region, as in P9-30a: averages over both regions from −4.0 (Jícara para el cacao) to +5.9 points (Escama de don Pargo, two seeds) of the reference mean, about 3 points of noise each. The Pescador's two came out at +8.3 and +10.8 and were trimmed (now +5.9 and +3.0 over two seeds); the Escama still reads +9 to +12 in the bosque alone.
+  - Not verified: a human playing one from start to end; the real icons and portraits; the texts are not in English yet.
+  - Decided for the owner:
+    - *Las estacas*: sixty years ago the hacienda moved its boundary stakes and the abuelo signed without asking (in line with his notebooks). No ceremony is shown or invented, the cacao is only a drink that is shared, and at the end the community asks the party what it will keep to. This adds a fault of the abuelo's to the story.
+    - In the Cazadora's story one ending puts an old, hurt wildcat to sleep with one shot. Nothing is shown.
+- **Next step:** P9-10e and P9-90e are being finished; then P9-98 (balance).
+
+## 2026-12-23 (118) — P9-12a, P9-12b — Otra vuelta and El Pozo sin Fondo
+- **Agent / branch:** Claude Code (orchestrator + task agent) / `betomm/kind-shannon-q7eqk0`
+- **Status after session:** P9-12a done; P9-12b done.
+- **P9-12a:**
+  - Changed: new `data/clauses.json`, `scripts/domain/clauses.gd`, `scripts/ui/round_card.gd`, `tests/test_clauses.gd`, `tools/screens/after_screenshot.gd`; save key `clauses` (v25, none by default); Records keys `wins` and `round_open`; validator `check_clauses`; bot option `--clauses`.
+  - Verified: whole suite 73 of 73 on the merged code (fab905c), validator 0 errors; `tests/test_clauses.gd` (every clause's effect, an older won save, three slots taken, the ending recorded, no resident, personal quest, memento or saved run left over from the old campaign). Bot, Aprendiz, 5 campaigns × 20 weeks per seed: objective reached 87% / 69% / 50% / 37% / 35% at Condena 0 / 5 / 10 / 15 / 20 (3 seeds; 2 for 10 and 20), deaths per campaign 0.9 / 2.4 / 1.9 / 3.6 / 6.3. The last step is within the noise in missions reached. `docs/playtests/2026-12-22-p9-after.md`
+  - Not verified: a whole Otra vuelta to its ending under clauses (bots played 20 weeks, before the personal quests were merged); the three retuned clauses alone, after their change; the English text; a human playing it.
+  - Decided for the owner: "cláusulas" and "Condena" instead of "maldiciones", which is the cursed trinkets' word; signing none is allowed; tutorial hints count as seen in an Otra vuelta; the reward is only the record.
+- **P9-12b:**
+  - Changed: new `data/descent.json`, `scripts/domain/descent.gd`, `scripts/state/descent_state.gd` (a GameState layer between `quest_state.gd` and `campaign_save.gd`; the chain is now nine scripts), `scripts/expedition/descent_flow.gd`, `tests/test_descent.gd`, `tools/sim_descent.gd`, `tools/sim_screen.gd`, `tools/screens/pozo_screenshot.gd`; `missions.json` has a `special` list (mission types the week never draws). `playtest_campaign.gd` has `--fast` (nothing drawn, several times faster).
+  - Verified: whole suite 73 of 73 on the merged code (fab905c), validator 0 errors; screens looked at at text size 1.0 and 1.3. Bot, going down until they fall, 100 descents each: median floors finished 3 (resolve 0), 5 (resolve 3), 8 (resolve 6); best 5 / 10 / 13. Leaving when somebody is dead, badly hurt or past 100 stress (30 descents each), 10 to 14 of 30 get out with the bank; the rest fall in the middle of a floor. `docs/playtests/2026-12-22-p9-after.md`
+  - Not verified: the real pictures (not generated); the English text (locale/ not committed); a human playing it.
+  - Saved and resumed (P9-13): quitting on any floor, card or landing comes back to the same place; the run points are `landing` and `floor`, and all of its state is in `GameState.mission` (tested floor by floor).
+  - The descent sits above the personal quests in the chain (`quest_state.gd` → `descent_state.gd` → `campaign_save.gd`): a story neither holds it back nor advances in it (tested).
+  - Decided for the owner: the bank is lost on a fall, but what fights and curios gave stays, as in every expedition; no Fragmentos down there; it counts as the week's expedition; a floor counts for the mark once its stairs are reached, also if the party falls later.
+  - Art queue: `node_bajada` (`assets/map_nodes/bajada.png`, fallback: the curiosity's icon) and `bg_pozo` (`assets/ui_bg/pozo_bg.png`, fallback: the Sótanos).
+  - Watch out: `tests/test_gamepad.gd` stops its expedition after 200 s of real time; on a very busy machine a long fight can run past it (seen once here, passed on the rerun and in the suite).
+- **Next step:** P9-30c, P9-10e and P9-90e are being finished; then P9-98 (balance).
+
+## 2026-12-23 (117) — P9-81, P9-91 — gamepad and Steam Deck
+- **Agent / branch:** Claude Code (orchestrator + task agent) / `betomm/kind-shannon-q7eqk0`
+- **Status after session:** P9-81 review; P9-91 review.
+- **P9-81:**
+  - Changed: new files above plus pad_nav.gd, pad_glyph.gd, pad_host.gd, focus_card.gd, prompt_bar.gd, controls_card.gd; small hooks in hacienda_hub.gd / .tscn, expedition_screen.gd, archive_card.gd, glossary_card.gd, hint_card.gd, settings_card.gd, skill_button.gd, inventory_slot.gd, equip_slot.gd, town_building.gd. The d-pad code that was in expedition_screen._unhandled_input moved to the host. Doc 10 "Gamepad".
+  - Verified: Full suite 71 of 71 on the merged result (personal quests included). test_gamepad plays title → town (all 10 buildings, shop, equip, rename, Archivo, Glosario, Encargos, a resident, pause card) → an expedition (map, events, a whole camp, fights, then "Abandonar expedición"; an earlier version played one to its end) → back in week 2 with joypad events only, and checks on every page that each button can be reached. Screenshots at 1280×720 and at 1280×800 with text size 1.3 looked at (tools/screens/gamepad_screenshot.gd).
+  - Not verified: a real gamepad (trigger and stick feel, other brands' button order), web builds.
+  - Decided for the owner: Xbox letters for every gamepad; the mouse pointer hides while the pad is in use; the first press on a screen with nothing marked only marks something; the focused control's card opens after 0.3 s and R3 turns them off; Godot has no on-screen keyboard on Windows / Linux, so names are written on a grid of letters.
+  - Next step: the owner plays 10 minutes with a real gamepad; the list to try is in docs/playtests/2026-12-22-p9-91-steam-deck.md.
+- **P9-91:**
+  - Changed: settings.gd, gamepad.gd, map_view.gd, equip_slot.gd, mission_board.gd, tools/ui_audit.gd, tools/ui_audit_lib.gd, tests/test_gamepad.gd, doc 10, docs/playtests/2026-12-22-p9-91-steam-deck.md.
+  - Verified: Full suite 71 of 71 on the merged result (personal quests included). Audits: 168 passes, no findings besides the letter heights. The Linux release build made here with the official templates (111 MB), smoke check passed; stopped for 40 s and continued on a 1280×800 window: goes on, clean quit, no lock left.
+  - Not verified: anything on the device (Vulkan speed, battery, the real pad, Steam's own exit). Ending the process with SIGTERM leaves the session lock, so if Steam ends games that way the next start shows the "closed badly" card.
+  - Decided for the owner: "Muy grande" as the Deck's first text size (at "Normal" most card text has capitals under 9 px).
+  - Next step: somebody with a Deck goes through the 10 points of the checklist.
+- **Next step:** P9-12, P9-30c, P9-10e and P9-90e are being finished; then P9-98 (balance).
+
 ## 2026-12-22 (116) — P9-30a, P9-30b — personal quests: ten of sixteen classes
 - **Agent / branch:** Claude Code (orchestrator + task agent) / `betomm/kind-shannon-q7eqk0`
 - **Status after session:** P9-30a review; P9-30b review.

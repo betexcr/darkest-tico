@@ -136,6 +136,7 @@ func _run() -> void:
 	_abandon()
 	_saved()
 	_boss_hunt()
+	_harder()
 	print("\n%d failure(s)" % _fail)
 	quit(1 if _fail > 0 else 0)
 
@@ -309,6 +310,7 @@ func _hunt() -> void:
 	gs.build_roaming_context(gs.roaming_node())
 	var e: Dictionary = gs.combat_context["enemy"]
 	_check(e["name"] == "Tata Barbas" and gs.combat_context["enemies"].size() == 2 and int(e["flee_after"]) > 0 and gs.combat_context["surprise"] == "party", "found with no trail read: it strikes first, with company")
+	var holds: int = int(e["flee_after"])
 	e["fled"] = true
 	e["dead"] = true
 	e["hp"] = int(e["hp_max"]) / 2
@@ -319,6 +321,7 @@ func _hunt() -> void:
 	gs.build_roaming_context(gs.roaming_node())
 	e = gs.combat_context["enemy"]
 	_check(int(e["hp"]) < int(e["hp_max"]) * 0.6 and gs.combat_context["surprise"] == "", "…so the next fight starts with them, and nobody is surprised")
+	_check(int(e["flee_after"]) == holds + 1, "…and it holds out a round longer before running again")
 	gs.fragmentos = 0
 	gs.finish_roaming(true)
 	_check(gs.mission_update() and gs.fragmentos == 0, "killed: the mission is done, with no Fragmentos")
@@ -479,3 +482,48 @@ func _boss_hunt() -> void:
 	gs.selected_mission_id = ""
 	_check(gs.start_mission() and gs.is_boss_hunt() and gs.current_region_id == "bosque", "the hub's region with no offer picked is its boss hunt")
 	gs.end_mission_abandon()
+
+
+## P9-98b: the enemies of an encargo are harder than a boss hunt's by the tier's `difficulty_mods`, and only
+## those of the week's encargos: not the boss hunt, a class story or the descent.
+func _harder() -> void:
+	print("Harder encargos, per difficulty")
+	_fresh()
+	var keys: Array = ["enemy_hp", "enemy_dmg", "enemy_stress"]
+	var mods: Dictionary = MissionsScript.data()["difficulty_mods"]
+	var path: String = gs.region_path_of("bosque")
+	var region: Dictionary = gs.ExpeditionLoaderScript.load_region(path)
+	var bad: Array = []
+	for d in gs.ResolveSystemScript.difficulties():
+		var tier: String = str(d["id"])
+		var plain: Dictionary = gs.ResolveSystemScript.expedition(tier, int(region["region_level"]), region.get("difficulty_mods", {}))
+		gs.selected_difficulty_id = tier
+		for h in gs.party:
+			h["resolve_level"] = int(plain["max_level"])
+		for type in _types():
+			if not _start(type, "corta", "bosque"):
+				bad.append("%s/%s does not start" % [tier, type])
+				continue
+			for k in keys:
+				if not is_equal_approx(float(gs.mission_difficulty[k]), float(plain[k]) * float(mods.get(tier, {}).get(k, 1.0))):
+					bad.append("%s/%s %s" % [tier, type, k])
+			if int(gs.mission_difficulty["xp"]) != MissionsScript.xp(MissionsScript.length_of("corta"), int(plain["xp"])):
+				bad.append("%s/%s changes the XP" % [tier, type])
+			for k in ["reward", "reliquias", "level", "min_level", "max_level"]:
+				if gs.mission_difficulty.get(k) != plain.get(k):
+					bad.append("%s/%s changes %s" % [tier, type, k])
+			gs.end_mission_abandon()
+		if not gs.start_mission(path) or keys.any(func(k): return not is_equal_approx(float(gs.mission_difficulty[k]), float(plain[k]))):
+			bad.append("%s/boss hunt" % tier)
+		gs.end_mission_abandon()
+		for other in ["historia_%s" % str(gs.party[0]["hero_id"]), "pozo"]:
+			if MissionsScript.type_of(other).is_empty() or MissionsScript.harden(plain, other) != plain:
+				bad.append("%s/%s" % [tier, other])
+	_check(bad.is_empty(), "each tier's factors reach its encargos and nothing else: no pay, XP or levels, no boss hunt, story or Pozo (%s)" % ", ".join(bad))
+	_check(mods.has("campeon") and not mods.has("aprendiz") and not mods.has("veterano"), "only Campeón has them")
+	gs.mission_offers = [{"id": "e", "type": _types()[0], "length": "corta", "region": "bosque", "pick": 0, "reward_item": ""}]
+	gs.select_mission("e")
+	var shown: float = float(gs.selected_expedition("campeon")["enemy_hp"])
+	gs.select_mission("", path)
+	var hunt: float = float(gs.selected_expedition("campeon")["enemy_hp"])
+	_check(is_equal_approx(shown, hunt * float(mods["campeon"]["enemy_hp"])), "the hub shows the picked mission's enemies")

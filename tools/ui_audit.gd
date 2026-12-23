@@ -11,6 +11,9 @@ extends SceneTree
 ## --lang en plays it in another language (P9-90a) and lists the texts that still look Spanish;
 ## --leftovers <file> writes that list (screen, text). They are not findings: names that stay in
 ## Spanish are on it too (docs/16-english-glossary.md).
+## --size 1280x800 is the Steam Deck's screen (P9-91); --pad plays it with the gamepad's prompts on;
+## --scale 1.15 audits only that text size. The run ends with how tall the capital letters of every
+## text come out in real pixels; --min-cap 9 (Valve's minimum on the Deck) makes a smaller one a finding.
 ## (Headless works too, with Godot's fallback font metrics.) Exits 1 when it finds anything
 ## that is not an accepted exception (meta "audit_ok").
 
@@ -23,6 +26,9 @@ var _scale: float = 1.0
 var _shots: String = ""
 var _shot_paths: Array = []
 var _lang: String = ""
+var _min_cap: float = 0.0
+var _heights: Dictionary = {}  # text scale -> {font px: [texts, screen, example]}
+var _cap_of: Dictionary = {}  # font -> capital height at size 1
 var _leftovers: Dictionary = {}  # text -> the first screen it was on
 var _spanish := RegEx.create_from_string("(?i)[ñ¿¡áéíóú]|\\b(de|del|la|las|el|los|un|una|en|con|por|para|que|sin|se|su|al|y|no se)\\b")
 
@@ -48,9 +54,49 @@ func _audit(screen: String) -> void:
 	_screens.append(label)
 	if _lang != "":
 		_collect_spanish(root, screen)
+	_measure(root, screen)
 	for f in _lib.audit(root, screen):
 		f["scale"] = _scale
 		_found.append(f)
+
+
+## P9-91: the size every visible text is really drawn at, in screen pixels.
+func _measure(n: Node, screen: String) -> void:
+	if (n is CanvasItem and not n.visible) or (n is Window and not n.visible):
+		return
+	var text: String = ""
+	var key: String = "font"
+	if n is RichTextLabel:
+		text = n.get_parsed_text()
+		key = "normal_font"
+	elif n is Label or n is Button or n is LineEdit:
+		text = n.text
+	if text.to_upper() != text.to_lower() and n.is_visible_in_tree() and n.size.x > 0.0:
+		var px: float = n.get_theme_font_size(key + "_size") * n.get_global_transform().get_scale().y * root.get_final_transform().get_scale().y
+		var cap: float = px * _cap_ratio(n.get_theme_font(key))
+		var row: Dictionary = _heights.get_or_add(_scale, {})
+		var at: float = snappedf(px, 0.1)
+		if not row.has(at):
+			row[at] = {"n": 0, "cap": cap, "screen": screen, "text": text.left(40).replace("\n", " ")}
+		row[at]["n"] += 1
+		if cap < _min_cap:
+			_found.append({"kind": "small", "screen": screen, "path": _lib.short_path(n), "scale": _scale,
+				"detail": "capitals %.1f px (font %.1f): %s" % [cap, px, text.left(30).replace("\n", " ")]})
+	for c in n.get_children(true):
+		_measure(c, screen)
+
+
+## How tall this font's H is, for a font size of 1.
+func _cap_ratio(font: Font) -> float:
+	if not _cap_of.has(font):
+		var ts: TextServer = TextServerManager.get_primary_interface()
+		var rid: RID = font.get_rids()[0]
+		var at := Vector2i(100, 0)
+		var g: int = ts.font_get_glyph_index(rid, 100, "H".unicode_at(0), 0)
+		ts.font_render_glyph(rid, at, g)
+		var h: float = ts.font_get_glyph_size(rid, at, g).y
+		_cap_of[font] = h / 100.0 if h > 0.0 else 0.71
+	return _cap_of[font]
 
 
 ## Every visible text (and tooltip) under `n` that reads as Spanish.
@@ -103,7 +149,12 @@ func _run() -> void:
 	var gs = root.get_node("GameState")
 	var st = root.get_node("Settings")
 	_lang = _arg("--lang")
-	for s in SCALES:
+	_min_cap = float(_arg("--min-cap", "0"))
+	if _arg("--size") != "":
+		root.size = Vector2i(int(_arg("--size").get_slice("x", 0)), int(_arg("--size").get_slice("x", 1)))
+	if OS.get_cmdline_user_args().has("--pad"):
+		root.get_node("Gamepad").set_active(true)
+	for s in (SCALES if _arg("--scale") == "" else [float(_arg("--scale"))]):
 		if _lang != "":
 			st.set_value("language", _lang)
 		_scale = s
@@ -132,6 +183,13 @@ func _run() -> void:
 	for f in _found:
 		if f["kind"] != "ok":
 			print("  [%s] %s @%.1f  %s  — %s" % [f["kind"], f["screen"], f["scale"], f["path"], f["detail"]])
+	for s in _heights:
+		var sizes: Array = _heights[s].keys()
+		sizes.sort()
+		print("letters at text size %.2f, screen %s:" % [s, root.size])
+		for z in sizes.slice(0, 6):
+			var r: Dictionary = _heights[s][z]
+			print("  font %.1f px, capitals %.1f px: %d texts, e.g. %s: %s" % [z, r["cap"], r["n"], r["screen"], r["text"]])
 	quit(1 if bad > 0 else 0)
 
 
@@ -175,6 +233,21 @@ func _hub(gs) -> void:
 	hub._show_settings_card()
 	await _audit("Ajustes (pueblo)")
 	await _close_windows(hub)
+	load("res://scripts/ui/controls_card.gd").open(hub)
+	await _audit("Controles")
+	await _shot("controls")
+	await _close_windows(hub)
+	load("res://scripts/hacienda/mission_board.gd").open(hub)
+	await _audit("Encargos")
+	await _shot("missions")
+	await _close_windows(hub)
+	var field := LineEdit.new()
+	hub.add_child(field)
+	load("res://scripts/ui/letter_grid.gd").open(field)
+	await _audit("Letras")
+	await _shot("letters")
+	field.queue_free()
+	await _settle(2)
 	load("res://scripts/ui/glossary_card.gd").open(hub, "")
 	await _audit("Glosario")
 	await _shot("glossary")
@@ -231,6 +304,9 @@ func _expedition(gs) -> void:
 	ex._show_page(true)
 	await _audit("Mapa · alforja")
 	ex._show_page(false)
+	ex._menu.open()
+	await _audit("Mapa · menú")
+	await _close_windows(ex)
 	for id in gs.mission_nodes_index:
 		if str(gs.mission_nodes_index[id].get("type", "")) == "combat":
 			ex._start_combat(str(id))
@@ -308,6 +384,7 @@ const KIND_TITLES := {
 	"tooltip": "(a) Icons and numbers without a tooltip",
 	"clipped": "(b) Clipped or overflowing text",
 	"font": "(c) Font sizes that ignore \"Tamaño del texto\"",
+	"small": "(d) Letters under --min-cap",
 	"ok": "Accepted exceptions (meta `audit_ok`)",
 }
 
@@ -331,7 +408,7 @@ func _write_report(path: String) -> void:
 			names.append(n)
 	lines.append(", ".join(names.map(func(n): return "`%s`" % n)) + ".")
 	lines.append("")
-	for kind in ["tooltip", "clipped", "font", "ok"]:
+	for kind in ["tooltip", "clipped", "font", "small", "ok"]:
 		var rows: Dictionary = {}
 		for f in _found:
 			if f["kind"] != kind:

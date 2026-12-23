@@ -22,7 +22,7 @@ func build() -> void:
 	for i in range(log.size() - 1, -1, -1):
 		var r: Dictionary = log[i]
 		var res: String = str(r.get("result", ""))
-		add_row(str(i), "%s %s · %s" % [C.tone_mark(res == "objective"), tr("Sem. %d") % int(r.get("week", 0)), region(str(r.get("region", "")))],
+		add_row(str(i), "%s %s · %s" % [C.tone_mark(res == "objective"), tr("Sem. %d") % int(r.get("week", 0)), place(r)],
 			C.GOOD if res == "objective" else (C.BAD if res == "defeat" else C.TEXT))
 
 
@@ -30,6 +30,11 @@ func region(id: String) -> String:
 	if not _region_names.has(id):
 		_region_names[id] = GameState.region_name(id)
 	return _region_names[id]
+
+
+## Where it was: the region, or how deep in the descent (P9-12b).
+func place(r: Dictionary) -> String:
+	return tr("Pozo sin Fondo, piso %d") % int(r["floor"]) if r.has("floor") else region(str(r.get("region", "")))
 
 
 func fill(id: String) -> void:
@@ -66,9 +71,11 @@ static func totals_pairs() -> Array:
 func _expedition(r: Dictionary) -> void:
 	var res: String = str(r.get("result", ""))
 	var dead: int = RecordsScript.deaths(r)
-	title("%s · %s" % [tr("Semana %d") % int(r.get("week", 0)), region(str(r.get("region", "")))])
-	chips([C.chip(RecordsScript.result_name(res), C.GOOD if res == "objective" else (C.BAD if res == "defeat" else C.MUTED), 11, C.tone_mark(res == "objective")),
-		C.chip(tr("%s, nivel %d") % [str(ResolveSystemScript.difficulty(str(r.get("difficulty", ""))).get("name", "")), int(r.get("level", 1))], C.BORDER, 11)])
+	title("%s · %s" % [tr("Semana %d") % int(r.get("week", 0)), place(r)])
+	var tags: Array = [C.chip(RecordsScript.result_name(res), C.GOOD if res == "objective" else (C.BAD if res == "defeat" else C.MUTED), 11, C.tone_mark(res == "objective"))]
+	if not r.has("floor"):  # the descent has no difficulty to pick
+		tags.append(C.chip(tr("%s, nivel %d") % [str(ResolveSystemScript.difficulty(str(r.get("difficulty", ""))).get("name", "")), int(r.get("level", 1))], C.BORDER, 11))
+	chips(tags)
 	var job: Dictionary = MissionsScript.type_of(str(r.get("mission", "")))
 	if not job.is_empty():
 		var size_name: String = str(MissionsScript.length_of(str(r.get("length", ""))).get("name", ""))

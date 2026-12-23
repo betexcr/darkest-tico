@@ -1,0 +1,15 @@
+{
+  "id": "enemy_mico_malo",
+  "prompt": "dark fantasy painting, a huge black howler monkey beast with thick shaggy fur and ape face, bared fangs, ember eyes, very long whip tail, crouching on a wooden roof beam, old farmhouse interior, dark gothic oil painting, folk horror, ember glow, volcanic ash, deep black shadows, muted colors, painterly brushstrokes, game art",
+  "negative_prompt": "woman, human, elf, pointed ears, clothes, white border, close-up, extreme close-up, face only, cropped head, candle, signature, text, watermark, frame, border, gorilla, cute, human, photograph, portrait photography, white background, sketch, pen drawing, lineart, signature, watermark, text, logo, photo, photorealistic, 3d render, anime, cartoon, blurry, lowres, deformed face, extra limbs, extra fingers, frame, border",
+  "seed": 7711,
+  "steps": 25,
+  "cfg_scale": 7.0,
+  "sampler": "DPM++ 2M Karras",
+  "resolution": "512x512",
+  "output_resolution": "512x512",
+  "post": null,
+  "model": "Lykon/dreamshaper-8",
+  "generator": "tools/sd_local.py (diffusers)",
+  "timestamp": "2026-12-23T05:37:38+00:00"
+}

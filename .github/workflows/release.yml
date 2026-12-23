@@ -1,5 +1,5 @@
-# P8-09 (doc 14 §2): builds the version in project.godot, starts both builds with `-- --smoke`
-# (the .exe on a real Windows), and leaves them in a DRAFT release only the repo's people see.
+# P8-09 (doc 14 §2): builds the version in project.godot, starts each build with `-- --smoke`
+# (the .exe on a real Windows; the .app on two real Macs, P8-12), and leaves them in a DRAFT release only the repo's people see.
 # The owner tries the Windows zip and presses Publish; that creates the tag vX.Y.Z.
 name: Release build
 
@@ -57,8 +57,8 @@ jobs:
         uses: actions/cache@v4
         with:
           path: ~/.local/share/godot/export_templates
-          key: godot-${{ env.GODOT_VERSION }}-templates-desktop
-      - name: Export Windows and Linux, smoke-test Linux
+          key: godot-${{ env.GODOT_VERSION }}-templates-desktop-macos
+      - name: Export Windows, Linux and macOS, smoke-test Linux
         run: tools/build.sh --godot ~/godot/godot
       - name: Pack
         env:
@@ -71,6 +71,8 @@ jobs:
           cp -r build/linux pack/DarkestTico
           chmod +x pack/DarkestTico/DarkestTico.x86_64
           tar -C pack -czf "out/DarkestTico-$VERSION-linux.tar.gz" DarkestTico
+          # Already a zip, with the .app and its run permission inside.
+          cp build/macos/DarkestTico.zip "out/DarkestTico-$VERSION-macos.zip"
           ls -l out
       - uses: actions/upload-artifact@v4
         with:
@@ -113,8 +115,76 @@ jobs:
           grep -q "SMOKE PASS" smoke.log || { echo "No SMOKE PASS"; exit 1; }
           if grep -E "SCRIPT ERROR|Parse Error" smoke.log; then exit 1; fi
 
+  macos-smoke:
+    needs: build
+    strategy:
+      fail-fast: false
+      matrix:
+        # Apple chip and Intel: the .app holds a program for each.
+        include:
+          - os: macos-latest
+            renderer: ""
+          # This virtual machine's graphics card lacks a Metal function that Vulkan needs: any
+          # Godot project, even an empty one, aborts in vkCreateInstance there (P8-12). Real
+          # Intel Macs have it. So the window is tried with OpenGL.
+          - os: macos-15-intel
+            renderer: "--rendering-method gl_compatibility"
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    env:
+      APP: play/Darkest Tico.app
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: release
+          path: out
+      - name: Unzip like a player
+        env:
+          VERSION: ${{ needs.build.outputs.version }}
+        run: |
+          # ditto is what Finder uses.
+          ditto -x -k "out/DarkestTico-$VERSION-macos.zip" play
+          find play -type f -exec ls -l {} +
+          plutil -p "$APP/Contents/Info.plist"
+          lipo -archs "$APP/Contents/MacOS/Darkest Tico"
+          # A broken signature shows players "the app is damaged", with no way to open it.
+          codesign --verify --deep --strict --verbose=2 "$APP"
+      - name: Start the .app
+        timeout-minutes: 6
+        run: |
+          code=0
+          "$APP/Contents/MacOS/Darkest Tico" --headless -- --smoke >smoke.log 2>&1 || code=$?
+          cat smoke.log
+          [ "$code" = 0 ] || { echo "The .app ended with code $code"; exit 1; }
+          grep -q "SMOKE PASS" smoke.log || { echo "No SMOKE PASS"; exit 1; }
+          if grep -E "SCRIPT ERROR|Parse Error" smoke.log; then exit 1; fi
+      - name: Play it in a window
+        timeout-minutes: 6
+        run: |
+          mkdir -p shots
+          code=0
+          "$APP/Contents/MacOS/Darkest Tico" ${{ matrix.renderer }} -- --smoke >shots/window.log 2>&1 || code=$?
+          cat shots/window.log
+          [ "$code" = 0 ] || { echo "The .app in a window ended with code $code"; exit 1; }
+          grep -q "SMOKE PASS" shots/window.log || { echo "No SMOKE PASS"; exit 1; }
+      - name: Pictures
+        # macOS hides other programs' windows from screencapture here, so Godot takes them.
+        continue-on-error: true
+        timeout-minutes: 3
+        run: |
+          "$APP/Contents/MacOS/Darkest Tico" ${{ matrix.renderer }} --resolution 960x540 --write-movie "$PWD/shots/game.png" --fixed-fps 10 --quit-after 40 -- --smoke >shots/movie.log 2>&1 || true
+          find shots -name '*.png' | sort | awk 'NR % 10 != 0' | xargs rm -f
+          rm -f shots/*.wav
+          ls -l shots
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: window-${{ matrix.os }}
+          path: shots/
+          if-no-files-found: ignore
+
   draft:
-    needs: [build, windows-smoke]
+    needs: [build, windows-smoke, macos-smoke]
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
