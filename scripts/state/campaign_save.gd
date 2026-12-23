@@ -7,7 +7,8 @@ extends "res://scripts/state/descent_state.gd"
 const HintsScript := preload("res://scripts/domain/hints.gd")
 
 
-## v24 shipped in 0.8.0-beta, so it is closed. v25 takes every new key until the next release (no
+## v25 shipped in 0.8.1-beta, so it is closed. The next new key makes v26 (add the fixture
+## save_v25.json first), which then takes every new key until the next release (no
 ## bump per task); each key must load with a safe default when it is missing.
 const SAVE_VERSION := 25
 

@@ -25,6 +25,11 @@ INSTALL = """## Cómo jugar
 
 **Linux (x86_64):** extraé `DarkestTico-{v}-linux.tar.gz` y abrí `DarkestTico.x86_64`.
 
+**Mac (macOS 11 o más nuevo, con chip de Apple o Intel)**
+1. Descargá `DarkestTico-{v}-macos.zip` y abrilo: sale la aplicación *Darkest Tico*. Pasala a la carpeta *Aplicaciones*.
+2. Abrila. La primera vez la Mac no la deja, porque el juego no está registrado con Apple: cerrá el aviso con **Listo** (no la mandés al basurero).
+3. En **Ajustes del Sistema → Privacidad y seguridad**, bajá hasta el aviso de *Darkest Tico* y tocá **Abrir de todos modos** (*Open Anyway*). Solo hay que hacerlo una vez.
+
 **¿Algo salió mal?** En el juego, *Ajustes → Reportar problema* guarda un .zip en el escritorio. Adjuntalo en la [página de reportes](https://github.com/betexcr/darkest-tico/issues/new/choose). Los reportes son públicos y el juego no manda nada solo.
 """
 

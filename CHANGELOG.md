@@ -7,6 +7,27 @@ Add your lines under `## [Sin publicar]` in the same commit as the change.
 ## [Sin publicar]
 
 ### Para jugadores
+- Veterano y Campeón vuelven a costar: los enemigos aguantan y pegan más, para que los caminos, los combos y los compadres hagan falta de verdad. Aprendiz queda casi igual: el Bosque, el Pueblo Fantasma, las Ruinas y el Portón están un poco más duros; los Sótanos y los Cañaverales, un poco más suaves.
+- La Campanera Sin Rostro en Campeón repica menos seguido y llama menos ánimas.
+- Mes de los difuntos: los espantos traen un poco menos de PV extra.
+- En Campeón, los encargos traen enemigos más duros (pagan lo mismo): siguen siendo más seguros que ir por el jefe, pero ya no son un paseo.
+
+### Dev notes
+- P9-98b: `difficulty_mods` in `data/missions.json` (enemy factors of the encargos per difficulty; Campeón ×1.2), checked by the validator.
+- P9-98: Veterano and Campeón enemies raised to the owner's bands for the whole P9 game, `difficulty_mods` in every region, bot checkpoints (`--checkpoints` / `--from`) and `mission_report.py --bands`.
+
+## [0.8.1-beta] — 2026-12-23
+
+Segunda versión de prueba, con mucho nuevo: también hay versión para Mac, la expedición se guarda sola, se puede jugar con mando y todo está en inglés. Las partidas de la 0.8.0 siguen sirviendo; una partida abierta en esta versión ya no se abre en la anterior.
+
+Sigue en construcción:
+
+- Faltan unos dibujos: donde falta uno sale un letrero o un dibujo provisional.
+- La dificultad todavía se está ajustando. Contanos qué se siente muy fácil o muy difícil.
+- La versión de Mac es nueva y casi nadie la ha probado.
+
+### Para jugadores
+- **Nuevo:** versión para Mac, con chip de Apple o Intel.
 - **Nuevo:** ocho juegos de accesorios (antes había uno). Dos piezas distintas del mismo juego en un héroe dan un bono extra: Lagartero, Domingo de estadio, Cogida de café, Promesa de romero y más. Llegan cinco accesorios nuevos a la Feria Nocturna.
 - **Nuevo:** diez accesorios malditos en la Feria Nocturna, con maldiciones que cambian las reglas: quien los lleva no puede ponerse en guardia, come por dos, no deja que la cuadrilla se retire o le pasa la factura al que ande cerca. La ficha dice exactamente qué hace cada una.
 - **Nuevo:** cinco entes infernales en las Ruinas Volcánicas y el Portón: el Fogón endemoniado, el Bailarín de cascos, el Cachudo de la reja, el Testaferro del Pacto y El Mico Malo, que llega donde hay pleito y revuelca a la cuadrilla.
@@ -48,14 +69,10 @@ Add your lines under `## [Sin publicar]` in the same commit as the change.
 - «Sacar a un vecino»: el vecino aguanta más y lo persiguen menos guardianes.
 - «Espanto suelto»: cada vez que se escapa queda más cansado y tarda más en volver a huir.
 - **Inglés:** todo lo nuevo ya está traducido: encargos, vecinos, historias personales, frases de los héroes, rumbos, combinaciones, epitafios, Bestiario, Logros, Otra vuelta y el Pozo sin Fondo.
-- Veterano y Campeón vuelven a costar: los enemigos aguantan y pegan más, para que los caminos, los combos y los compadres hagan falta de verdad. Aprendiz queda casi igual: el Bosque, el Pueblo Fantasma, las Ruinas y el Portón están un poco más duros; los Sótanos y los Cañaverales, un poco más suaves.
-- La Campanera Sin Rostro en Campeón repica menos seguido y llama menos ánimas.
-- Mes de los difuntos: los espantos traen un poco menos de PV extra.
-- En Campeón, los encargos traen enemigos más duros (pagan lo mismo): siguen siendo más seguros que ir por el jefe, pero ya no son un paseo.
 
 ### Dev notes
-- P9-98b: `difficulty_mods` in `data/missions.json` (enemy factors of the encargos per difficulty; Campeón ×1.2), checked by the validator.
-- P9-98: Veterano and Campeón enemies raised to the owner's bands for the whole P9 game, `difficulty_mods` in every region, bot checkpoints (`--checkpoints` / `--from`) and `mission_report.py --bands`.
+- P8-12: macOS build (universal `.app`, ad-hoc signature, no notarization) in `export_presets.cfg`, `tools/build.sh` and `release.yml`, started on an Apple-chip and an Intel Mac; `import_etc2_astc` on in `project.godot`.
+- Save v25 closes with this release: the next change of shape is v26, with a `save_v25.json` fixture first.
 - P9-90e: English for all P9 texts (7,117 of 7,117); doc 16 §12; `ClassQuestsScript.fill(value, name, sex)` resolves `{he|she}` forms.
 - P9-10e: the campaign bot plays every mission type and length (`--mission`, `--length`, `--tier`, `--rows`), `tools/mission_report.py` tabulates them against the boss hunt, and `data/missions.json` was tuned from it.
 - P9-30c: the last six personal quests and 12 `class_only` accessories; guests with their own portrait and button.

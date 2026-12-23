@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # P8-01: export the release builds (doc 10 "Builds", doc 14 §2.7).
 #
-#   tools/build.sh [--templates-dir DIR] [--only linux|windows] [--godot PATH] [--no-smoke]
+#   tools/build.sh [--templates-dir DIR] [--only linux|windows|macos] [--godot PATH] [--no-smoke]
 #
 # - Fetches the official export templates for the Godot version in use into DIR (default:
 #   where Godot looks: ~/.local/share/godot/export_templates/<ver>, or
@@ -11,8 +11,10 @@
 #   from data/perf_budget.json (tools/texture_import.py, P7-06) and imports again what changed,
 #   then runs --export-release for each preset in export_presets.cfg into build/<platform>/.
 # - The Windows file/product version fields are synced from application/config/version in
-#   project.godot first (Windows wants four numbers: 0.7.0-beta -> 0.7.0.0).
-# - Works on Linux and in Git Bash on Windows (P8-09).
+#   project.godot first (Windows wants four numbers: 0.7.0-beta -> 0.7.0.0; macOS three: 0.7.0).
+# - Works on Linux and in Git Bash on Windows (P8-09). The macOS build (P8-12) is a zip with the
+#   universal .app, signed ad hoc by Godot itself; it can only be started on a Mac, so
+#   .github/workflows/release.yml does that.
 # - The build for the system it runs on is then started headless with `-- --smoke`
 #   (scripts/bootstrap/smoke_check.gd: every data file in the pack, title, town, one expedition
 #   played to its end). A failure, SCRIPT ERROR or missing file fails the build. --no-smoke skips
@@ -40,7 +42,7 @@ while [[ $# -gt 0 ]]; do
 		--only) ONLY="$2"; shift 2 ;;
 		--godot) GODOT="$2"; shift 2 ;;
 		--no-smoke) SMOKE=0; shift ;;
-		-h|--help) sed -n '2,19p' "$0"; exit 0 ;;
+		-h|--help) sed -n '2,22p' "$0"; exit 0 ;;
 		*) echo "build.sh: unknown argument $1" >&2; exit 2 ;;
 	esac
 done
@@ -62,7 +64,7 @@ TEMPLATES_DIR="${TEMPLATES_DIR:-$DEFAULT_DIR}"
 # --- Templates -----------------------------------------------------------------------------
 need_templates() {
 	[[ -f "$TEMPLATES_DIR/version.txt" ]] || return 0
-	for f in linux_release.x86_64 windows_release_x86_64.exe; do
+	for f in linux_release.x86_64 windows_release_x86_64.exe macos.zip; do
 		[[ -f "$TEMPLATES_DIR/$f" ]] || return 0
 	done
 	return 1
@@ -78,8 +80,8 @@ if need_templates; then
 		mv "$TPZ.part" "$TPZ"
 	fi
 	echo "== Extracting the desktop templates into $TEMPLATES_DIR"
-	# Only what these presets use; the rest (macOS, Android, iOS, web, 32-bit, ARM) is ~1.2 GB.
-	unzip -o -j -q "$TPZ" templates/version.txt templates/icudt_godot.dat \
+	# Only what these presets use; the rest (Android, iOS, web, 32-bit, ARM) is ~1 GB.
+	unzip -o -j -q "$TPZ" templates/version.txt templates/icudt_godot.dat templates/macos.zip \
 		'templates/linux_*.x86_64' 'templates/windows_*_x86_64*.exe' \
 		-d "$TEMPLATES_DIR"
 	[[ "$(cat "$TEMPLATES_DIR/version.txt")" == "$GODOT_VER" ]] || { echo "build.sh: templates are $(cat "$TEMPLATES_DIR/version.txt"), Godot is $GODOT_VER" >&2; exit 1; }
@@ -109,6 +111,8 @@ sed -i \
 	-e "s/^application\/file_version=.*/application\/file_version=\"$WINVER\"/" \
 	-e "s/^application\/product_version=.*/application\/product_version=\"$WINVER\"/" \
 	-e "s/^application\/file_description=.*/application\/file_description=\"Darkest Tico $VERSION\"/" \
+	-e "s/^application\/short_version=.*/application\/short_version=\"${V1:-0}.${V2:-0}.${V3:-0}\"/" \
+	-e "s/^application\/version=.*/application\/version=\"${V1:-0}.${V2:-0}.${V3:-0}\"/" \
 	"$ROOT/export_presets.cfg"
 echo "== Darkest Tico $VERSION (Windows $WINVER), Godot $GODOT_VER"
 
@@ -125,13 +129,13 @@ if [[ "$TEX_OUT" != *" 0 .import files rewritten"* ]]; then
 	"$GODOT" --headless --path "$ROOT" --import >/dev/null 2>&1 || true
 fi
 
-declare -A PRESET=( [windows]="Windows Desktop" [linux]="Linux" )
-declare -A OUT=( [windows]="windows/DarkestTico.exe" [linux]="linux/DarkestTico.x86_64" )
-PLATFORMS=(windows linux)
+declare -A PRESET=( [windows]="Windows Desktop" [linux]="Linux" [macos]="macOS" )
+declare -A OUT=( [windows]="windows/DarkestTico.exe" [linux]="linux/DarkestTico.x86_64" [macos]="macos/DarkestTico.zip" )
+PLATFORMS=(windows linux macos)
 [[ -n "$ONLY" ]] && PLATFORMS=("$ONLY")
 
 for p in "${PLATFORMS[@]}"; do
-	[[ -n "${PRESET[$p]:-}" ]] || { echo "build.sh: unknown platform $p (linux|windows)" >&2; exit 2; }
+	[[ -n "${PRESET[$p]:-}" ]] || { echo "build.sh: unknown platform $p (linux|windows|macos)" >&2; exit 2; }
 	out="$ROOT/build/${OUT[$p]}"
 	rm -rf "$(dirname "$out")"
 	mkdir -p "$(dirname "$out")"

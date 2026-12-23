@@ -1295,6 +1295,11 @@ Broken down 2026-12-19 (same mandate). Doc 06 §5: a stable day-1 patch, a hotfi
   - `test_perf_budget`, title load: 2.4–4.0 s on the owner's PC, idle, around the 3 s limit, so it failed now and then. It is loading the scripts from source; packed, the whole start is about 2.7 s. `load_ms_windows` gives Windows 8 s; Linux keeps 3 s.
 - Done when: [x] each cause is known; [ ] the suite passes on Windows and on GitHub
 
+### P8-12 · S · A Mac build, and 0.8.1-beta
+- Status: `review` (Claude Code, `release/0.8.1-beta`, 2026-12-23: somebody plays it on a real Mac; merged into `main`; the owner tries the Windows zip and publishes) · Depends: P8-09 · Spec: `14` §2, `10` "Builds"
+- Owner 2026-12-23: testers with a Mac need their own build (free: no Apple Developer account), and the next beta, numbered 0.8.1, brings everything in `main` for Windows, Linux and Mac.
+- Done when: [x] the workflow builds the three and starts each one on its own system; [x] the draft release holds the three downloads and the steps for Mac; [ ] somebody played it on a real Mac; [ ] the owner published it
+
 ### P8-11 · S · The game brings its own symbols
 - Status: `todo` · Depends: P8-10 · Spec: `10` "Accessibility"
 - Found by P8-10: the game has no font of its own (Godot's Open Sans), and it lacks ₡ ⚠ ✔ ✕ ✗ ▲ ▼ ▸ ▾ ◆ ◇ ○ ● and the arrows. Each system lends its own font, so they look different per machine (⚠ and ✔ come from the emoji font on Windows), cost 17 MB there, and may be missing on a Linux without such fonts. Bundle a small font with only these symbols as a fallback, with its licence in the credits.
