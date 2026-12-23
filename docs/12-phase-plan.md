@@ -1687,12 +1687,12 @@ Every P9 task follows AGENTS §2 and §4, and also:
     - `docs/16-english-glossary.md` §11: terms for the story and the world, sentence case / Title Case rule, quoted button names, short building names.
     - Terms aligned with P9-90b (raw sugar, "hit the numbers", Gate Prayer Leader / Gate Brother).
 - **P9-90d · S · A fluent reader plays it in English** and corrects jokes and tone. Status: `todo` (human) · Depends: P9-90b, P9-90c, P9-90e
-- **P9-90e · L · English for the P9 texts** (UI and rules of P9, hero lines, missions, townsfolk, personal quests, trade paths, combos, places, announced attacks, new enemies and items, epitaphs, Bestiary, Achievements). Status: `in-progress (Claude Code, p9/english, 2026-12-23)` · Depends: P9-90c
+- **P9-90e · L · English for the P9 texts** (UI and rules of P9, hero lines, missions, townsfolk, personal quests, trade paths, combos, places, announced attacks, new enemies and items, epitaphs, Bestiary, Achievements). Status: `done` (Claude Code, `p9/english`, 2026-12-23: 7,117 of 7,117 texts in English, 0 broken; UI audit in English at 1.0, 1.3 and 1280×800 with the gamepad: 0 findings. The least sure texts are listed in the handoff for P9-90d.) · Depends: P9-90c
   - Built:
     - `locale/en.po`: every text added since P9-90c, story by story, with `tools/check_translation.py`; 0 refused, 0 broken.
     - `docs/16-english-glossary.md` §12: terms, quest and keepsake names, trade paths, combos, places, prey, `{he|she}` rules, voices of the townsfolk.
     - Personal quest texts understand `{he|she}` like epitaphs do (`ClassQuestsScript.fill(value, name, sex)`).
-  - Done when: [ ] nothing left to translate; [ ] validator 0 errors, no broken placeholder; [ ] UI audit in English at 1.0 and 1.3 with the new screens looked at
+  - Done when: [x] nothing left to translate; [x] validator 0 errors, no broken placeholder; [x] UI audit in English at 1.0 and 1.3 with the new screens looked at
 - Done when: [ ] no Spanish left on an English screen except chosen names; [ ] placeholders and plurals checked by a script; [ ] UI audit passes in English at 1.0 and 1.3
 
 ### P9-91 · S · Steam Deck check
