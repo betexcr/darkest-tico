@@ -47,8 +47,10 @@ Add your lines under `## [Sin publicar]` in the same commit as the change.
 - Las provisiones recomendadas para encargos medianos y largos ahora sí alcanzan para el camino.
 - «Sacar a un vecino»: el vecino aguanta más y lo persiguen menos guardianes.
 - «Espanto suelto»: cada vez que se escapa queda más cansado y tarda más en volver a huir.
+- **Inglés:** todo lo nuevo ya está traducido: encargos, vecinos, historias personales, frases de los héroes, rumbos, combinaciones, epitafios, Bestiario, Logros, Otra vuelta y el Pozo sin Fondo.
 
 ### Dev notes
+- P9-90e: English for all P9 texts (7,117 of 7,117); doc 16 §12; `ClassQuestsScript.fill(value, name, sex)` resolves `{he|she}` forms.
 - P9-10e: the campaign bot plays every mission type and length (`--mission`, `--length`, `--tier`, `--rows`), `tools/mission_report.py` tabulates them against the boss hunt, and `data/missions.json` was tuned from it.
 - P9-30c: the last six personal quests and 12 `class_only` accessories; guests with their own portrait and button.
 - P9-12a: `data/clauses.json`, `clauses.gd`, `GameState.clauses` (saved in v25), Records `wins` / `round_open`, `playtest_campaign.gd --clauses`.

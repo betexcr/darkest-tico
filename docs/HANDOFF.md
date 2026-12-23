@@ -17,6 +17,29 @@ Newest entry first. Every agent session ends by adding an entry here (rules: [..
 
 ---
 
+## 2026-12-23 (121) — P9-90e — English for all the new texts
+- **Agent / branch:** Claude Code (orchestrator + task agent) / `betomm/kind-shannon-q7eqk0`
+- **Status after session:** P9-90e done.
+- **P9-90e:**
+  - Changed: `locale/`, `docs/16-english-glossary.md` §12, `docs/12-phase-plan.md` (P9-90e), `scripts/domain/class_quests.gd`, `scripts/state/quest_state.gd`, `scripts/ui/quest_card.gd`, `scripts/ui/shop_slot.gd`, `tests/test_class_quests.gd`.
+  - Verified: full suite 73 of 73; `check_translation.py` 0 untranslated, 0 broken; `validate_data.py` 0 errors, 64 warnings (art to come). `tools/ui_audit.gd --lang en` at 1.0 and 1.3: 84 screens, 0 findings; the same at `--size 1280x800 --pad`: 84 screens, 0 findings. Its "looks Spanish" texts are names and kept words. Screenshots looked at: mission board, resident conversations, quest cards and rooms of eight stories, path box, Archive tabs, Glossary, Controls, expedition menu, a fight with an announced attack, the clauses card, the ending, the Well (board, floor, landing, victory).
+  - Not verified: no fluent human reader yet (P9-90d); no Bribri reader for the shaman's lines and story; not every quest room and resident answer was seen on screen in English.
+  - Decided for the owner: Condena = "Sentence" (the notaries' word); "mae" stays only with the Techie; the Teacher's misspelled notes are misspelled in English too; statuses are lower case inside a sentence.
+  - At text size 1.3 the roster's warning ("not on Apprentice") is cut, by design (the tooltip has it).
+  ### For the fluent reader (P9-90d), least sure first
+  - Bribri Shaman, all lines and "The Boundary Stakes": wants a Bribri reader too. Kept plain and calm, no ceremony added.
+  - Rural Teacher: Cirilo's "my mama makes me muffins" (mi mamá me mima), "Mmm for mañana", the misspelled notes ("COME TEECHER", "a long reesess").
+  - Wise Abuela: "One, Two, Three on Nachito" (hide and seek; calling somebody safe).
+  - Techie: "Critical in production, mae!" and "mae" in general.
+  - Hero lines: "Run for it! Debtors and children first!" (Sálvese quien deba); "Born to be a tamal? Heaven sends down the leaves."
+  - Medic: the drugstore's "NO CREDIT, NOT EVEN TO THE DEAD", with "NOT EVEN" crossed out and "ONLY" written.
+  - Danilo: radio talk ("Copy, Víquez"). Doña Zulay: her loudspeaker voice.
+  - Gate epitaph: "Got as far as the Gate, and nothing got past {him|her}."
+  - Names: The Underslept Colossus, The Wicked Monkey, Front Man of the Pact, Notarized Good Health, Collections from Beyond, Marked for the Machete, Dizzy Bull, Seven Seconds and Change, "I'll Walk, Thanks" (the Segua achievement).
+  - Sabanero: the duel of bombas ("melody" / "smell of me").
+  - Clauses and Sentence: Reduced Per Diem, Extended Validity, Notice Served by Night; "Another round" also sounds like a drink, which was kept on purpose.
+- **Next step:** P9-98 (balance) is running in p9/balance; the pictures arrive from the art queue; then the last full suite and the owner's checks (P9-99).
+
 ## 2026-12-23 (120) — P9-10e — mission balance and the bot that plays missions
 - **Agent / branch:** Claude Code (orchestrator + task agent) / `betomm/kind-shannon-q7eqk0`
 - **Status after session:** P9-10e review.
