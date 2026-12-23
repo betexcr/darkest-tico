@@ -57,6 +57,18 @@ static func offer_types() -> Array:
 	return data().get("types", []).map(func(t): return str(t.get("id", ""))).filter(func(id): return id != BOSS)
 
 
+## P9-98b: `diff` (a ResolveSystem.expedition) with the enemies of an encargo, `difficulty_mods` of its tier.
+## The boss hunt, the stories and the descent are not encargos of the week and keep theirs.
+static func harden(diff: Dictionary, type_id: String) -> Dictionary:
+	var mods: Dictionary = data().get("difficulty_mods", {}).get(str(diff.get("id", "")), {})
+	if mods.is_empty() or not offer_types().has(type_id):
+		return diff
+	var out: Dictionary = diff.duplicate()
+	for k in mods:
+		out[k] = float(out.get(k, 1.0)) * float(mods[k])
+	return out
+
+
 # --- Weekly offers ----------------------------------------------------------------------
 
 ## This week's offers: distinct types while there are enough, spread over the open regions.

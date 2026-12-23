@@ -283,6 +283,8 @@ What the party is sent to do. Four pieces:
 
 **The running mission** is `GameState.mission`, plain JSON data: `{id, type, length, region, pick, reward_item, reliquias, need, have, done, failed, stay, pay_pct, tally: {option: times}, seen: [room ids]}` plus the type's own keys. The rooms it uses are ordinary map nodes (`type: "mission"`, `mission_kind`), done when they are in `cleared_node_ids`; the hunted beast is in `mission_roaming`.
 
+**Harder encargos** (P9-98b): `difficulty_mods` {difficulty: {enemy_hp, enemy_dmg, enemy_stress: factor}} is multiplied into `mission_difficulty` by `Missions.harden()`, only for the types of this file's `types` other than `jefe`.
+
 **A type** (`types[]`): `id`, `name`, `text`, `objective` (`%d` = the goal), `tracker`, `done_text`; `goal` {length: steps} or `goal_pct` {length: % of the rooms}; `reward_mult`; `provisions` {item: per step}; `spots` [{kind, count: {length: n} or "goal", min_share, far, shown (on the map from the start)}]; `rooms` {kind: {name, text, options}}.
 
 **An option:** `id`, `label`, `text`, `tally` ("Altares: %d", for the victory screen); its cost: `item` + `qty`, `light`; what it does: `outcome` (the curios' vocabulary), `effect` (`survey: N` = map the rooms within N steps), `pay_pct`, `advance` (one step of the goal), `stay` (the room is not used up); `fight` {pool: enemy_pool / elite_pool, count, extra, surprise, text} is fought first, and the option happens once it is won; `risk` {pct, text, outcome, effect, pay_pct, fight} replaces the good ending that often.
