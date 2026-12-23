@@ -25599,2277 +25599,2277 @@ msgstr "Ate the leftovers in the cellar, and they never went down. Grandma tried
 #: data/residents.json
 msgctxt "data:residents:residents.padre_abarca:name"
 msgid "Padre Abarca"
-msgstr ""
+msgstr "Father Abarca"
 
 #: data/residents.json
 msgctxt "data:residents:residents.padre_abarca:label"
 msgid "Cura de la Iglesia Vieja"
-msgstr ""
+msgstr "Priest of the Old Church"
 
 #: data/residents.json
 msgctxt "data:residents:residents.padre_abarca.steps.goteras:title"
 msgid "Dieciséis baldes"
-msgstr ""
+msgstr "Sixteen buckets"
 
 #: data/residents.json
 msgctxt "data:residents:residents.padre_abarca.steps.goteras.lines.0:text"
 msgid "Usted es de la hacienda. Se le nota en que miró primero la bodega y después el altar. Yo soy Abarca. Le enseño la iglesia en un momento: altar, confesionario y dieciséis baldes. Cuando llueve suena como una marimba."
-msgstr ""
+msgstr "You're from the hacienda. I can tell because you looked at the cellar first and the altar second. I'm Abarca. The tour of the church is short: altar, confessional and sixteen buckets. When it rains, it sounds like a marimba."
 
 #: data/residents.json
 msgctxt "data:residents:residents.padre_abarca.steps.goteras.lines.1:text"
 msgid "Hace once años le pido un techo a la Curia. Contestan siempre, muy atentos: que está en trámite y que les mande otra vez el formulario. El formulario ya va por la versión nueve."
-msgstr ""
+msgstr "I've been asking the diocese for a roof for eleven years. They always answer, very politely: it's being processed, and could I send the form again. The form is now on version nine."
 
 #: data/residents.json
 msgctxt "data:residents:residents.padre_abarca.steps.goteras.lines.2:text"
 msgid "Su abuelo se sentaba en la última banca y se iba antes de dar la paz. Nunca le pregunté por qué. De lo que uno se arrepiente en este oficio es de eso, de las preguntas."
-msgstr ""
+msgstr "Your grandfather used to sit in the last pew and leave before the sign of peace. I never asked him why. That's what you end up regretting in this trade: the questions."
 
 #: data/residents.json
 msgctxt "data:residents:residents.padre_abarca.steps.goteras.choices.techo:choice"
 msgid "Dar algo para el techo"
-msgstr ""
+msgstr "Give something toward the roof"
 
 #: data/residents.json
 msgctxt "data:residents:residents.padre_abarca.steps.goteras.choices.techo:after"
 msgid "«Dios se lo pague», dijo, y miró los baldes. «Porque yo, ya ve». Esa semana les cobró menos a los de la cuadrilla y no quiso discutirlo."
-msgstr ""
+msgstr "\"May God repay you,\" he said, and looked at the buckets. \"Because as for me, well, you can see.\" That week he charged the crew less and wouldn't discuss it."
 
 #: data/residents.json
 msgctxt "data:residents:residents.padre_abarca.steps.goteras.choices.baldes:choice"
 msgid "Quedarse a correr baldes"
-msgstr ""
+msgstr "Stay and shift buckets"
 
 #: data/residents.json
 msgctxt "data:residents:residents.padre_abarca.steps.goteras.choices.baldes:after"
 msgid "Vaciaron baldes media tarde, oyendo el partido en un radio de pilas. Nadie rezó. Perdieron tres a uno y aun así algo se arregló."
-msgstr ""
+msgstr "They emptied buckets for half the afternoon, listening to the match on a battery radio. Nobody prayed. The team lost three to one, and even so, something was put right."
 
 #: data/residents.json
 msgctxt "data:residents:residents.padre_abarca.steps.libro:title"
 msgid "El libro de defunciones"
-msgstr ""
+msgstr "The book of the dead"
 
 #: data/residents.json
 msgctxt "data:residents:residents.padre_abarca.steps.libro.lines.0:text"
 msgid "Buscando la copia del formulario di con el libro de defunciones del padre viejo. Mire el año 1963. Aquí hay nombres de gente que ese año estaba viva. A varios los enterré yo, mucho después, de viejitos."
-msgstr ""
+msgstr "Looking for the copy of the form I came across the old priest's register of deaths. Look at 1963. There are names here of people who were alive that year. I buried several of them myself, much later, of old age."
 
 #: data/residents.json
 msgctxt "data:residents:residents.padre_abarca.steps.libro.lines.1:text"
 msgid "La letra no es del padre viejo. Es muy bonita. Letra de notaría."
-msgstr ""
+msgstr "It isn't the old priest's handwriting. It's very pretty. A notary's hand."
 
 #: data/residents.json
 msgctxt "data:residents:residents.padre_abarca.steps.libro.lines.2:text"
 msgid "Perdone que se lo diga así: también están los suyos. {fallen}, con todo y fecha. Y la tinta se ve más vieja que {él|ella}."
-msgstr ""
+msgstr "Forgive me for putting it like this: yours are in here too. {fallen}, date and all. And the ink looks older than {he|she} was."
 
 #: data/residents.json
 msgctxt "data:residents:residents.padre_abarca.steps.libro.lines.3:text"
 msgid "Al final hay renglones en blanco, ya numerados. Como quien deja campo. Yo, por si acaso, no los conté."
-msgstr ""
+msgstr "At the end there are blank lines, already numbered. Like someone saving seats. I didn't count them, just in case."
 
 #: data/residents.json
 msgctxt "data:residents:residents.padre_abarca.steps.libro.choices.quemar:choice"
 msgid "Quemar la página de 1963"
-msgstr ""
+msgstr "Burn the page for 1963"
 
 #: data/residents.json
 msgctxt "data:residents:residents.padre_abarca.steps.libro.choices.quemar:after"
 msgid "La quemaron en el incensario. El humo olía a timbre fiscal. Al otro día la página estaba otra vez en su lugar, un poco tibia. «Bueno», dijo el padre, «por lo menos ya sabe que no nos gustó»."
-msgstr ""
+msgstr "You burned it in the censer. The smoke smelled of revenue stamps. The next day the page was back in its place, slightly warm. \"Well,\" said the priest, \"at least now he knows we didn't like it.\""
 
 #: data/residents.json
 msgctxt "data:residents:residents.padre_abarca.steps.libro.choices.guardar:choice"
 msgid "Llevarse el libro a la hacienda"
-msgstr ""
+msgstr "Take the book to the hacienda"
 
 #: data/residents.json
 msgctxt "data:residents:residents.padre_abarca.steps.libro.choices.guardar:after"
 msgid "«Envuélvalo en algo bendito y no lo lea de noche», dijo. Entre las páginas venía una estampita con las iniciales de su abuelo. Marcaba un renglón en blanco."
-msgstr ""
+msgstr "\"Wrap it in something blessed and don't read it at night,\" he said. Between the pages there was a holy card with your grandfather's initials. It was marking a blank line."
 
 #: data/residents.json
 msgctxt "data:residents:residents.padre_abarca.steps.homilia:title"
 msgid "Lo que no dice en la homilía"
-msgstr ""
+msgstr "What he leaves out of the homily"
 
 #: data/residents.json
 msgctxt "data:residents:residents.padre_abarca.steps.homilia.lines.0:text"
 msgid "¿Le cuento algo que no digo en la homilía? En el diablo creo sin esfuerzo: lo tengo de vecino. El que me cuesta es el Otro. Treinta y ocho años conversándole, y las dos voces las pongo yo."
-msgstr ""
+msgstr "Shall I tell you something I don't say in the homily? The devil I believe in without any trouble: he lives next door. It's the Other One I have a hard time with. Thirty-eight years of talking to Him, and I'm the one doing both voices."
 
 #: data/residents.json
 msgctxt "data:residents:residents.padre_abarca.steps.homilia.lines.1:text"
 msgid "Cuando usted me trae un nombre para la misa de difuntos, ahí no dudo. Ahí me enojo. Y uno no se enoja con alguien que no existe, ¿verdad?"
-msgstr ""
+msgstr "When you bring me a name for the mass for the dead, then I have no doubts. Then I get angry. And you don't get angry at someone who doesn't exist, do you?"
 
 #: data/residents.json
 msgctxt "data:residents:residents.padre_abarca.steps.homilia.lines.2:text"
 msgid "No ponga esa cara. Mañana doy misa igual. La gente no viene a que yo sepa, viene a que alguien esté. Algunos días creo que ese es todo el trabajo."
-msgstr ""
+msgstr "Don't make that face. I'll say mass tomorrow all the same. People don't come here for me to know. They come for somebody to be here. Some days I think that's the whole job."
 
 #: data/residents.json
 msgctxt "data:residents:residents.padre_abarca.steps.homilia.choices.estar:choice"
 msgid "Decirle que con estar alcanza"
-msgstr ""
+msgstr "Tell him that being here is enough"
 
 #: data/residents.json
 msgctxt "data:residents:residents.padre_abarca.steps.homilia.choices.estar:after"
 msgid "Se quedó viendo una gotera como si fuera la primera vez. «Eso se lo voy a robar para el domingo», dijo. El domingo lo dijo. No la citó como suya."
-msgstr ""
+msgstr "He looked at a leak as if he had never seen one. \"I'm going to steal that for Sunday,\" he said. On Sunday he used it. He didn't give you credit."
 
 #: data/residents.json
 msgctxt "data:residents:residents.padre_abarca.steps.homilia.choices.contar:choice"
 msgid "Contarle lo que hay allá abajo"
-msgstr ""
+msgstr "Tell him what is down there"
 
 #: data/residents.json
 msgctxt "data:residents:residents.padre_abarca.steps.homilia.choices.contar:after"
 msgid "Oyó todo sin interrumpir, que en un cura es milagro. Después le llenó una botella de la pila. «Llévesela. Si con esto retroceden, alguien tendrá que explicarme por qué»."
-msgstr ""
+msgstr "He heard it all without interrupting, which in a priest is a miracle. Then he filled you a bottle from the font. \"Take it. If this makes them back off, somebody is going to have to explain to me why.\""
 
 #: data/residents.json
 msgctxt "data:residents:residents.padre_abarca.steps.campana:title"
 msgid "La que no suena"
-msgstr ""
+msgstr "The one that doesn't ring"
 
 #: data/residents.json
 msgctxt "data:residents:residents.padre_abarca.steps.campana.lines.0:text"
 msgid "¿Oyó anoche? Exacto: nada. En Cartago Viejo dejó de tocar aquella campana y yo dormí como no dormía desde el seminario."
-msgstr ""
+msgstr "Did you hear it last night? Exactly: nothing. In Old Cartago that bell stopped ringing, and I slept the way I haven't slept since the seminary."
 
 #: data/residents.json
 msgctxt "data:residents:residents.padre_abarca.steps.campana.lines.1:text"
 msgid "Lo primero que hice fue ir a ver la página que quemamos. Ahí sigue, pero las fechas se borraron. Como debe ser: a uno no le toca saberlas."
-msgstr ""
+msgstr "The first thing I did was go and look at the page we burned. It's still there, but the dates are gone. As it should be: those aren't ours to know."
 
 #: data/residents.json
 msgctxt "data:residents:residents.padre_abarca.steps.campana.lines.2:text"
 msgid "Ábrame el libro, el que se llevó. Los nombres siguen, pero las fechas se borraron. Como debe ser: a uno no le toca saberlas."
-msgstr ""
+msgstr "Open the book for me, the one you took. The names are still there, but the dates are gone. As it should be: those aren't ours to know."
 
 #: data/residents.json
 msgctxt "data:residents:residents.padre_abarca.steps.campana.lines.3:text"
 msgid "Ahora extraño la nuestra. Lleva años muda: se le rajó el yugo. Con lo de la alcancía alcanza para arreglar la campana o para tres latas de zinc. Para las dos cosas no, y el formulario de campanas es aparte."
-msgstr ""
+msgstr "Now I miss ours. It's been mute for years: the yoke cracked. What's in the collection box will fix the bell or buy three sheets of zinc. Not both, and bells have their own separate form."
 
 #: data/residents.json
 msgctxt "data:residents:residents.padre_abarca.steps.campana.choices.campana:choice"
 msgid "Que arregle la campana"
-msgstr ""
+msgstr "Fix the bell"
 
 #: data/residents.json
 msgctxt "data:residents:residents.padre_abarca.steps.campana.choices.campana:after"
 msgid "Sonó el domingo a las seis, ronca y un poquito desafinada. Llegaron veintitrés personas y el perro. El padre dice que contó al perro porque fue el único que llegó temprano."
-msgstr ""
+msgstr "It rang on Sunday at six, hoarse and a touch out of tune. Twenty-three people came, and the dog. The priest says he counted the dog because it was the only one who came early."
 
 #: data/residents.json
 msgctxt "data:residents:residents.padre_abarca.steps.campana.choices.latas:choice"
 msgid "Que compre las latas"
-msgstr ""
+msgstr "Buy the sheets"
 
 #: data/residents.json
 msgctxt "data:residents:residents.padre_abarca.steps.campana.choices.latas:after"
 msgid "Quedan once baldes. El domingo dio la homilía sin gritar por encima de la lluvia, y la gente pudo dormirse mucho más a gusto."
-msgstr ""
+msgstr "Eleven buckets to go. On Sunday he gave the homily without shouting over the rain, and people were able to doze off in much greater comfort."
 
 #: data/residents.json
 msgctxt "data:residents:residents.padre_abarca.steps.techo:title"
 msgid "Carta de la Curia"
-msgstr ""
+msgstr "A letter from the diocese"
 
 #: data/residents.json
 msgctxt "data:residents:residents.padre_abarca.steps.techo.lines.0:text"
 msgid "Llegó carta de la Curia. Me aprobaron el techo. El de la primera solicitud, que se cayó hace nueve años. Para el que está puesto hay que abrir otro expediente."
-msgstr ""
+msgstr "A letter came from the diocese. They've approved my roof. The one from the first application, which fell in nine years ago. For the one that's up there now I have to open a new file."
 
 #: data/residents.json
 msgctxt "data:residents:residents.padre_abarca.steps.techo.lines.1:text"
 msgid "¿Sabe qué hice? Toqué la campana. Subieron con latas, clavos y una olla de tamales. En una tarde se hizo lo que no se hizo en once años."
-msgstr ""
+msgstr "You know what I did? I rang the bell. They came up with sheets, nails and a pot of tamales. In one afternoon they did what hadn't been done in eleven years."
 
 #: data/residents.json
 msgctxt "data:residents:residents.padre_abarca.steps.techo.lines.2:text"
 msgid "¿Sabe qué hice? Nada. Vieron las tres latas nuevas y les dio pena con las otras. Subieron con clavos, zinc y una olla de tamales. En una tarde se hizo lo que no se hizo en once años."
-msgstr ""
+msgstr "You know what I did? Nothing. They saw the three new sheets and felt bad about the others. They came up with nails, zinc and a pot of tamales. In one afternoon they did what hadn't been done in eleven years."
 
 #: data/residents.json
 msgctxt "data:residents:residents.padre_abarca.steps.techo.lines.3:text"
 msgid "Anoche, ya sin goteras, apagué todo y me quedé callado un rato, a ver. No le voy a decir que me contestaron. Pero esa vez la otra voz no la puse yo."
-msgstr ""
+msgstr "Last night, with no more leaks, I turned everything off and kept quiet for a while, to see. I'm not going to tell you I got an answer. But this time I wasn't the one doing the other voice."
 
 #: data/residents.json
 msgctxt "data:residents:residents.padre_abarca.steps.techo.choices.tamal:choice"
 msgid "Quedarse a comer tamal"
-msgstr ""
+msgstr "Stay for tamales"
 
 #: data/residents.json
 msgctxt "data:residents:residents.padre_abarca.steps.techo.choices.tamal:after"
 msgid "Le tocó un tamal de los que todavía estaban calientes y otro para el camino. En la puerta quedó un solo balde, por cariño. El perro duerme adentro."
-msgstr ""
+msgstr "You got one of the tamales that were still hot, and another for the road. A single bucket was left by the door, for old times' sake. The dog sleeps inside."
 
 #: data/residents.json
 msgctxt "data:residents:residents.padre_abarca.idle.0:text"
 msgid "Hoy la misa es por {fallen}. Voy a decir el nombre completo y despacio, que no es lo mismo que leerlo."
-msgstr ""
+msgstr "Today's mass is for {fallen}. I'm going to say the full name, slowly, which isn't the same as reading it out."
 
 #: data/residents.json
 msgctxt "data:residents:residents.padre_abarca.idle.1:text"
 msgid "Esta semana hay más gente que bancas. Se me había olvidado cómo se oye una iglesia cuando contestan."
-msgstr ""
+msgstr "There are more people than pews this week. I'd forgotten what a church sounds like when it answers back."
 
 #: data/residents.json
 msgctxt "data:residents:residents.padre_abarca.idle.2:text"
 msgid "El perro ya cruza por el portón de la hacienda sin gruñir. Yo a ese perro le creo más que a la Curia."
-msgstr ""
+msgstr "The dog walks past the hacienda's gate without growling now. I trust that dog more than I trust the diocese."
 
 #: data/residents.json
 msgctxt "data:residents:residents.padre_abarca.idle.3:text"
 msgid "Me escribieron de la Curia para preguntar cómo hicimos el techo. Quieren que les llene un formulario."
-msgstr ""
+msgstr "The diocese wrote to ask how we did the roof. They'd like me to fill in a form."
 
 #: data/residents.json
 msgctxt "data:residents:residents.padre_abarca.idle.4:text"
 msgid "Ya no gotea. No se lo diga a nadie, pero a veces extraño la marimba."
-msgstr ""
+msgstr "It doesn't leak anymore. Don't tell anyone, but sometimes I miss the marimba."
 
 #: data/residents.json
 msgctxt "data:residents:residents.padre_abarca.idle.5:text"
 msgid "Tengo una lista de difuntos que ya no cabe en una sola misa. Los reparto por la semana, para que ninguno vaya de prisa."
-msgstr ""
+msgstr "My list of the dead no longer fits in one mass. I spread them over the week, so none of them has to be rushed."
 
 #: data/residents.json
 msgctxt "data:residents:residents.padre_abarca.idle.6:text"
 msgid "Pase, pase. Siéntese donde no caiga gota. Le recomiendo la cuarta banca, lado izquierdo, hasta las tres."
-msgstr ""
+msgstr "Come in, come in. Sit where it isn't dripping. I recommend the fourth pew, left side, until three."
 
 #: data/residents.json
 msgctxt "data:residents:residents.padre_abarca.idle.7:text"
 msgid "Hoy vinieron seis a misa. Siete con el perro, que es el más puntual."
-msgstr ""
+msgstr "Six people came to mass today. Seven with the dog, who is the most punctual."
 
 #: data/residents.json
 msgctxt "data:residents:residents.padre_abarca.idle.8:text"
 msgid "Si viene a confesarse, tengo campo. Si viene por el partido, también, pero baje la voz."
-msgstr ""
+msgstr "If you're here to confess, I have room. If you're here for the match, I do too, but keep your voice down."
 
 #: data/residents.json
 msgctxt "data:residents:residents.nury:name"
 msgid "Nury"
-msgstr ""
+msgstr "Nury"
 
 #: data/residents.json
 msgctxt "data:residents:residents.nury:label"
 msgid "Cantinera de la Cantina del Centro"
-msgstr ""
+msgstr "Barkeep of the Downtown Cantina"
 
 #: data/residents.json
 msgctxt "data:residents:residents.nury.steps.banco:title"
 msgid "El banco del fondo"
-msgstr ""
+msgstr "The stool at the end"
 
 #: data/residents.json
 msgctxt "data:residents:residents.nury.steps.banco.lines.0:text"
 msgid "Vos sos de la hacienda, ¿verdad? Se te ve en los zapatos. Yo soy Nury. Aquí se toma, se canta y se paga, y el orden de las tres cosas no es asunto mío."
-msgstr ""
+msgstr "You're from the hacienda, aren't you? It shows in your shoes. I'm Nury. Here people drink, sing and pay, and what order they do it in is none of my business."
 
 #: data/residents.json
 msgctxt "data:residents:residents.nury.steps.banco.lines.1:text"
 msgid "Sentate donde querás, menos en el banco del fondo. Ese tiene dueño. Todas las noches le sirvo un trago y todas las mañanas lo boto en el lavatorio. Es el cliente más serio que tengo: nunca ha pedido fiado."
-msgstr ""
+msgstr "Sit wherever you like, except the stool at the end. That one's taken. Every night I pour him a drink and every morning I tip it down the sink. He's the most reliable customer I've got: never once asked for credit."
 
 #: data/residents.json
 msgctxt "data:residents:residents.nury.steps.banco.choices.quien:choice"
 msgid "Preguntarle de quién es"
-msgstr ""
+msgstr "Ask whose it is"
 
 #: data/residents.json
 msgctxt "data:residents:residents.nury.steps.banco.choices.quien:after"
 msgid "«De mi hermano», dijo, y se puso a secar un vaso que ya estaba seco. «Otro día te cuento, que hoy hay karaoke y tengo que esconder el micrófono bueno». Y le sirvió uno a usted, para tener las manos ocupadas."
-msgstr ""
+msgstr "\"My brother's,\" she said, and started drying a glass that was already dry. \"I'll tell you another day. It's karaoke tonight and I have to hide the good microphone.\" And she poured you one, to keep her hands busy."
 
 #: data/residents.json
 msgctxt "data:residents:residents.nury.steps.banco.choices.ronda:choice"
 msgid "Invitar una ronda y no preguntar"
-msgstr ""
+msgstr "Buy a round and don't ask"
 
 #: data/residents.json
 msgctxt "data:residents:residents.nury.steps.banco.choices.ronda:after"
 msgid "Brindaron todos, el banco del fondo incluido. Nury lo miró a usted un rato largo. «Mirá vos», dijo. «Alguien en esa casa sabe cuándo callarse»."
-msgstr ""
+msgstr "Everyone drank to it, the stool at the end included. Nury looked at you for a long while. \"Well, look at that,\" she said. \"Somebody in that house knows when to keep quiet.\""
 
 #: data/residents.json
 msgctxt "data:residents:residents.nury.steps.chemo:title"
 msgid "Chemo"
-msgstr ""
+msgstr "Chemo"
 
 #: data/residents.json
 msgctxt "data:residents:residents.nury.steps.chemo.lines.0:text"
 msgid "Se llamaba José María, pero quién le iba a decir así. Chemo. Dieciocho años, una risa que se oía desde el puente y cero oído para cantar. Cantaba igual."
-msgstr ""
+msgstr "His name was José María, but who was going to call him that. Chemo. Eighteen years old, a laugh you could hear from the bridge, and no ear for music at all. He sang anyway."
 
 #: data/residents.json
 msgctxt "data:residents:residents.nury.steps.chemo.lines.1:text"
 msgid "Se fue a la zafra con el capataz nuevo de tu abuelo. Dijo que volvía el sábado. Hubo una quema y de esa cuadrilla no volvió ninguno. Yo tenía siete años. Mamá sirvió un trago porque Chemo iba a llegar con sed, y ninguna de las dos se animó nunca a quitarlo de ahí."
-msgstr ""
+msgstr "He went off to the cane harvest with your grandfather's new foreman. Said he'd be back Saturday. There was a fire, and out of that crew not one came back. I was seven. Mama poured a drink because Chemo was going to come home thirsty, and neither of us ever had the heart to take it away."
 
 #: data/residents.json
 msgctxt "data:residents:residents.nury.steps.chemo.lines.2:text"
 msgid "No te estoy cobrando nada, mi amor. Tu abuelo vino una vez, se sentó en la barra y no tomó. Dejó una propina que no supe dónde poner. Ahí está todavía, debajo del reloj."
-msgstr ""
+msgstr "I'm not sending you the bill, sweetheart. Your grandfather came in once, sat at the bar and didn't drink. He left a tip I didn't know where to put. It's still there, under the clock."
 
 #: data/residents.json
 msgctxt "data:residents:residents.nury.steps.chemo.choices.buscar:choice"
 msgid "Prometerle que va a buscarlo"
-msgstr ""
+msgstr "Promise her you'll look for him"
 
 #: data/residents.json
 msgctxt "data:residents:residents.nury.steps.chemo.choices.buscar:after"
 msgid "«No prometás», dijo, muy seria. Y después, ya sirviéndole a otro: «Pero si andás por el cañal, gritá el nombre. A él le encantaba que lo llamaran»."
-msgstr ""
+msgstr "\"Don't promise,\" she said, very serious. And then, already pouring for someone else: \"But if you're ever out in that cane, shout his name. He loved being called.\""
 
 #: data/residents.json
 msgctxt "data:residents:residents.nury.steps.chemo.choices.cantar:choice"
 msgid "Cantar algo por Chemo, aunque salga feo"
-msgstr ""
+msgstr "Sing something for Chemo, however bad"
 
 #: data/residents.json
 msgctxt "data:residents:residents.nury.steps.chemo.choices.cantar:after"
 msgid "Salió feísimo. Un perro se fue. Nury aplaudió con el limpión en la mano y dijo que así, exactamente así, cantaba él."
-msgstr ""
+msgstr "It was dreadful. A dog left. Nury clapped with the bar rag in her hand and said that was how he sang, exactly like that."
 
 #: data/residents.json
 msgctxt "data:residents:residents.nury.steps.sombrero:title"
 msgid "Un sombrero de lona"
-msgstr ""
+msgstr "A canvas hat"
 
 #: data/residents.json
 msgctxt "data:residents:residents.nury.steps.sombrero.lines.0:text"
 msgid "Anoche vinieron los peones del cañal. Los de antes. Entraron sin abrir la puerta, saludaron uno por uno, como gente educada, y dejaron esto en la barra."
-msgstr ""
+msgstr "Last night the cane hands came in. The ones from back then. They came in without opening the door, said good evening to everyone, one by one, like well brought-up people, and left this on the bar."
 
 #: data/residents.json
 msgctxt "data:residents:residents.nury.steps.sombrero.lines.1:text"
 msgid "Es un sombrero de lona con un ala quemada. Las iniciales se las bordó mamá. La M le quedó torcida y él nunca le dijo."
-msgstr ""
+msgstr "It's a canvas hat with one side of the brim burned. Mama embroidered the initials. The M came out crooked, and he never told her."
 
 #: data/residents.json
 msgctxt "data:residents:residents.nury.steps.sombrero.lines.2:text"
 msgid "Dicen que oyeron a alguien gritar el nombre entre el humo. Y que Chemo levantó la mano, como cuando pasan lista, y esa vez sí lo dejaron salir."
-msgstr ""
+msgstr "They say they heard somebody shouting his name in the smoke. And that Chemo put up his hand, like when they call the roll, and this time they let him go."
 
 #: data/residents.json
 msgctxt "data:residents:residents.nury.steps.sombrero.lines.3:text"
 msgid "Les pregunté por él. Uno me dijo: «Ya viene, señora. Se quedó atrás porque venía cantando»."
-msgstr ""
+msgstr "I asked them about him. One of them told me, \"He's on his way, ma'am. He fell behind because he was singing.\""
 
 #: data/residents.json
 msgctxt "data:residents:residents.nury.steps.sombrero.choices.enterrar:choice"
 msgid "Acompañarla a enterrar el sombrero"
-msgstr ""
+msgstr "Go with her to bury the hat"
 
 #: data/residents.json
 msgctxt "data:residents:residents.nury.steps.sombrero.choices.enterrar:after"
 msgid "Fue un martes, con la cantina cerrada y todos los clientes de pie. Nury no lloró. Dijo: «Ya, Chemo, ya es sábado», y le echó encima la primera palada."
-msgstr ""
+msgstr "It was a Tuesday, with the cantina closed and every customer on their feet. Nury didn't cry. She said, \"There, Chemo, it's Saturday now,\" and threw in the first shovelful."
 
 #: data/residents.json
 msgctxt "data:residents:residents.nury.steps.sombrero.choices.colgar:choice"
 msgid "Ayudarle a colgarlo detrás de la barra"
-msgstr ""
+msgstr "Help her hang it behind the bar"
 
 #: data/residents.json
 msgctxt "data:residents:residents.nury.steps.sombrero.choices.colgar:after"
 msgid "Quedó entre el calendario y la patente de licores. Nury dice que desde entonces la patente se ve menos vencida. Esa semana todo salió más barato, por si a Chemo le tocaba pagar."
-msgstr ""
+msgstr "It went up between the calendar and the liquor license. Nury says that since then the license looks less expired. That week everything was cheaper, in case it was Chemo's turn to pay."
 
 #: data/residents.json
 msgctxt "data:residents:residents.nury.steps.karaoke:title"
 msgid "La última canción"
-msgstr ""
+msgstr "The last song"
 
 #: data/residents.json
 msgctxt "data:residents:residents.nury.steps.karaoke.lines.0:text"
 msgid "Sentate, que esto no lo cuento de pie. Anoche, ya cerrado, se prendió el karaoke solo. Puso una ranchera. Y alguien la cantó horrible, mi amor, pero horrible. Yo le hice la segunda voz desde la barra, llorando y muerta de risa."
-msgstr ""
+msgstr "Sit down, I'm not telling this one standing up. Last night, after closing, the karaoke came on by itself. It put on a ranchera. And somebody sang it horribly, sweetheart, I mean horribly. I did the harmony from behind the bar, crying and laughing my head off."
 
 #: data/residents.json
 msgctxt "data:residents:residents.nury.steps.karaoke.lines.1:text"
 msgid "Cuando terminó, el trago del banco estaba vacío. Toda una vida botándolo en el lavatorio y por fin alguien se lo tomó."
-msgstr ""
+msgstr "When it was over, the glass at the end stool was empty. A whole lifetime of tipping it down the sink, and at last somebody drank it."
 
 #: data/residents.json
 msgctxt "data:residents:residents.nury.steps.karaoke.choices.sentarse:choice"
 msgid "Sentarse en el banco del fondo"
-msgstr ""
+msgstr "Sit on the stool at the end"
 
 #: data/residents.json
 msgctxt "data:residents:residents.nury.steps.karaoke.choices.sentarse:after"
 msgid "«Dale, estrenalo», dijo. «Dueño tiene. Lo que pasa es que ya no lo ocupa». Cojea un poco de una pata. Por lo demás, es el mejor banco de la cantina."
-msgstr ""
+msgstr "\"Go on, break it in,\" she said. \"It still belongs to someone. He just doesn't need it anymore.\" One of the legs is a little short. Other than that, it's the best stool in the cantina."
 
 #: data/residents.json
 msgctxt "data:residents:residents.nury.steps.karaoke.choices.servir:choice"
 msgid "Servir otro, por si vuelve"
-msgstr ""
+msgstr "Pour another, in case he comes back"
 
 #: data/residents.json
 msgctxt "data:residents:residents.nury.steps.karaoke.choices.servir:after"
 msgid "«No, mi amor. Ya llegó. Ahora la que se va a acostar temprano soy yo». Cerró a las nueve, por primera vez desde que hay cantina, y al otro día amaneció una botella en la puerta de la hacienda."
-msgstr ""
+msgstr "\"No, sweetheart. He's home. Now the one going to bed early is me.\" She closed at nine, for the first time since there's been a cantina, and the next morning there was a bottle at the hacienda's door."
 
 #: data/residents.json
 msgctxt "data:residents:residents.nury.steps.hielo:title"
 msgid "Promoción de la fábrica"
-msgstr ""
+msgstr "A factory promotion"
 
 #: data/residents.json
 msgctxt "data:residents:residents.nury.steps.hielo.lines.0:text"
 msgid "¿Vos sabías lo del hielo? Claro que sabías. Todo el mundo sabía. Veintidós años de «promoción», mi amor, y yo haciéndome la sorda, porque el día que le diera las gracias iba a dejar de traerlo."
-msgstr ""
+msgstr "Did you know about the ice? Of course you knew. Everybody knew. Twenty-two years of \"promotion\", sweetheart, and me playing dumb, because the day I said thank you he was going to stop bringing it."
 
 #: data/residents.json
 msgctxt "data:residents:residents.nury.steps.hielo.lines.1:text"
 msgid "El domingo fuimos al parque. Los dos, en una banca, viendo cómo se derretía. Le conté de Chemo. No dijo nada. Quincho, callado. ¿Vos te imaginás el susto?"
-msgstr ""
+msgstr "On Sunday we went to the park. The two of us, on a bench, watching it melt. I told him about Chemo. He didn't say anything. Quincho, not a word. Can you imagine the fright I got?"
 
 #: data/residents.json
 msgctxt "data:residents:residents.nury.steps.hielo.lines.2:text"
 msgid "Después dijo: «Yo a él le habría fiado». Y ya. Ahí quedé."
-msgstr ""
+msgstr "Then he said, \"I would have given him credit.\" And that was that. I was done for."
 
 #: data/residents.json
 msgctxt "data:residents:residents.nury.steps.hielo.choices.brindar:choice"
 msgid "Brindar por la fábrica"
-msgstr ""
+msgstr "Drink to the factory"
 
 #: data/residents.json
 msgctxt "data:residents:residents.nury.steps.hielo.choices.brindar:after"
 msgid "Con hielo, por supuesto. En forma de corazón, por supuesto. Nury mandó a decir que el que haga un chiste paga la ronda, y la ronda la pagó ella."
-msgstr ""
+msgstr "With ice, of course. Heart-shaped, of course. Nury let it be known that whoever made a joke was paying for the round, and she paid for the round."
 
 #: data/residents.json
 msgctxt "data:residents:residents.nury.idle.0:text"
 msgid "Aquí todavía hay un vaso con el nombre de {fallen}. No me lo pidás, que no lo voy a lavar."
-msgstr ""
+msgstr "There's still a glass here with {fallen}'s name on it. Don't ask me for it, because I'm not washing it."
 
 #: data/residents.json
 msgctxt "data:residents:residents.nury.idle.1:text"
 msgid "Hoy no converso, hoy cobro. Agarrá un vaso y hacete a un lado."
-msgstr ""
+msgstr "Today I'm not talking, today I'm charging. Grab a glass and move over."
 
 #: data/residents.json
 msgctxt "data:residents:residents.nury.idle.2:text"
 msgid "Dicen que en la hacienda ya no se oyen pasos. Aquí tampoco, desde que subí el volumen. Pero salud por lo de ustedes."
-msgstr ""
+msgstr "They say there are no more footsteps at the hacienda. None here either, since I turned up the volume. But here's to you all."
 
 #: data/residents.json
 msgctxt "data:residents:residents.nury.idle.3:text"
 msgid "El banco del fondo ya se alquila por hora. Con cariño, pero se alquila."
-msgstr ""
+msgstr "The stool at the end is for rent by the hour now. With love, but it's for rent."
 
 #: data/residents.json
 msgctxt "data:residents:residents.nury.idle.4:text"
 msgid "Cada vez vienen más caras de lejos, preguntando por la cuadrilla. Yo les digo que son altísimos. Con guaro me lo creen."
-msgstr ""
+msgstr "More and more faces from far away, asking about the crew. I tell them you're all enormously tall. After some guaro they believe me."
 
 #: data/residents.json
 msgctxt "data:residents:residents.nury.idle.5:text"
 msgid "Con esa cara no me digás cuánto queda en la caja. Sentate. El agua es gratis y la lástima también."
-msgstr ""
+msgstr "With that face you don't have to tell me how much is left in the till. Sit down. The water's free, and so is the pity."
 
 #: data/residents.json
 msgctxt "data:residents:residents.nury.idle.6:text"
 msgid "¿Vos cantás? Todos dicen que no. A las once les tengo que quitar el micrófono."
-msgstr ""
+msgstr "Do you sing? They all say no. At eleven I have to pry the microphone out of their hands."
 
 #: data/residents.json
 msgctxt "data:residents:residents.nury.idle.7:text"
 msgid "La regla de la casa: de política, de fútbol y de la ex se habla afuera."
-msgstr ""
+msgstr "House rule: politics, soccer and the ex get discussed outside."
 
 #: data/residents.json
 msgctxt "data:residents:residents.nury.idle.8:text"
 msgid "Si los tuyos toman de más yo te los mando caminando. Derecho no te prometo."
-msgstr ""
+msgstr "If yours have one too many, I'll send them home on foot. I'm not promising in a straight line."
 
 #: data/residents.json
 msgctxt "data:residents:residents.don_quincho:name"
 msgid "Don Quincho"
-msgstr ""
+msgstr "Don Quincho"
 
 #: data/residents.json
 msgctxt "data:residents:residents.don_quincho:label"
 msgid "Pulpero de la Pulpería La Hacienda"
-msgstr ""
+msgstr "Shopkeeper of the Pulpería La Hacienda"
 
 #: data/residents.json
 msgctxt "data:residents:residents.don_quincho.steps.cuenta:title"
 msgid "La cuenta del abuelo"
-msgstr ""
+msgstr "Your grandfather's tab"
 
 #: data/residents.json
 msgctxt "data:residents:residents.don_quincho.steps.cuenta.lines.0:text"
 msgid "¡Pero si es de la hacienda! Pase, pase, que tengo tortillas, natilla, jabón azul y un chisme que no es por contar, pero ya se lo cuento. Quincho, para servirle. Quincho mi papá, Quincho mi abuelo: ya somos como una marca."
-msgstr ""
+msgstr "Well, if it isn't the hacienda! Come in, come in, I've got tortillas, sour cream, laundry soap, and a bit of news that I'm not one to gossip, but here it comes. Quincho, at your service. Quincho like my father, Quincho like my grandfather: at this point we're practically a brand."
 
 #: data/residents.json
 msgctxt "data:residents:residents.don_quincho.steps.cuenta.lines.1:text"
 msgid "Vea que su abuelo dejó una cuenta abierta. Tres colones con veinticinco, de 1957. Mi papá la fue pasando de cuaderno en cuaderno y yo también. Con intereses serían... deje, que se me acabó el lápiz."
-msgstr ""
+msgstr "You see, your grandfather left an open tab. Three colones and twenty-five, from 1957. My father carried it over from notebook to notebook, and so have I. With interest that would be… hold on, I've run out of pencil."
 
 #: data/residents.json
 msgctxt "data:residents:residents.don_quincho.steps.cuenta.choices.pagar:choice"
 msgid "Pagarla, con todo y propina"
-msgstr ""
+msgstr "Pay it, with a tip on top"
 
 #: data/residents.json
 msgctxt "data:residents:residents.don_quincho.steps.cuenta.choices.pagar:after"
 msgid "Sopló el cuaderno, tachó la línea con regla y se le aguaron los ojos. «Más de sesenta años», dijo. «¿Y ahora yo con qué le abro conversación a la gente?». De la pura emoción, esa semana cobró menos."
-msgstr ""
+msgstr "He blew the dust off the notebook, crossed out the line with a ruler, and his eyes filled up. \"Over sixty years,\" he said. \"And now what am I supposed to open a conversation with?\" Out of sheer emotion, he charged less that week."
 
 #: data/residents.json
 msgctxt "data:residents:residents.don_quincho.steps.cuenta.choices.fiado:choice"
 msgid "Pedirle que la siga apuntando"
-msgstr ""
+msgstr "Ask him to keep it on the books"
 
 #: data/residents.json
 msgctxt "data:residents:residents.don_quincho.steps.cuenta.choices.fiado:after"
 msgid "«Así me gusta», dijo, aliviadísimo. «Una cuenta es como un parentesco: si se arregla del todo, la gente deja de venir»."
-msgstr ""
+msgstr "\"That's what I like to hear,\" he said, hugely relieved. \"A tab is like being related: settle it all the way and people stop coming by.\""
 
 #: data/residents.json
 msgctxt "data:residents:residents.don_quincho.steps.pagina:title"
 msgid "La página pegada"
-msgstr ""
+msgstr "The stuck page"
 
 #: data/residents.json
 msgctxt "data:residents:residents.don_quincho.steps.pagina.lines.0:text"
 msgid "Fíjese que despegando una página, por la humedad, que de la humedad no le he contado, me hallo esto: el invierno del 57. Medio pueblo debiendo arroz, frijoles, candelas. Y todas las cuentas tachadas con la misma letra."
-msgstr ""
+msgstr "So there I am peeling a page off, because of the damp, and I haven't even told you about the damp, and I find this: the winter of '57. Half the town owing for rice, beans, candles. And every single tab crossed out in the same handwriting."
 
 #: data/residents.json
 msgctxt "data:residents:residents.don_quincho.steps.pagina.lines.1:text"
 msgid "La de su abuelo. Pagó las de todos y no le dijo a nadie. Las de todos menos la de él. Yo creo que esa la dejó para que mi papá tuviera de qué reclamarle y no le preguntara por las otras."
-msgstr ""
+msgstr "Your grandfather's. He paid for everyone and didn't tell a soul. Everyone's tab but his own. I think he left that one so my father would have something to complain to him about and wouldn't ask about the others."
 
 #: data/residents.json
 msgctxt "data:residents:residents.don_quincho.steps.pagina.lines.2:text"
 msgid "Porque ese año no había plata, ¿me entiende? Ni aquí ni en la hacienda. No es por contar. Pero no había."
-msgstr ""
+msgstr "Because there was no money that year, you follow me? Not here and not at the hacienda. I'm not one to gossip. But there wasn't."
 
 #: data/residents.json
 msgctxt "data:residents:residents.don_quincho.steps.pagina.choices.callar:choice"
 msgid "Pedirle que no lo cuente"
-msgstr ""
+msgstr "Ask him not to tell"
 
 #: data/residents.json
 msgctxt "data:residents:residents.don_quincho.steps.pagina.choices.callar:after"
 msgid "«Una tumba», dijo, con la mano en el pecho. A las cuatro lo sabía el pueblo entero. A las cinco alguien dejó una tapa de dulce en la puerta de la hacienda, sin nombre, como quien paga algo viejo."
-msgstr ""
+msgstr "\"Silent as the grave,\" he said, hand on his heart. By four the whole town knew. By five somebody had left a block of raw sugar at the hacienda's door, no name, the way you'd pay back something old."
 
 #: data/residents.json
 msgctxt "data:residents:residents.don_quincho.steps.pagina.choices.contar:choice"
 msgid "Darle permiso de contarlo"
-msgstr ""
+msgstr "Give him permission to tell"
 
 #: data/residents.json
 msgctxt "data:residents:residents.don_quincho.steps.pagina.choices.contar:after"
 msgid "Se quedó mudo. Nunca nadie le había dado permiso. Tardó dos días en empezar y le salió tan mal que una clienta tuvo que ayudarle con el final."
-msgstr ""
+msgstr "He was struck dumb. Nobody had ever given him permission. It took him two days to get started, and he told it so badly that a customer had to help him with the ending."
 
 #: data/residents.json
 msgctxt "data:residents:residents.don_quincho.steps.hielo:title"
 msgid "El hielo de un amigo"
-msgstr ""
+msgstr "A friend's ice"
 
 #: data/residents.json
 msgctxt "data:residents:residents.don_quincho.steps.hielo.lines.0:text"
 msgid "Le voy a hacer una consulta de parte de un amigo. Este amigo mío le lleva el hielo a una cantina, no importa cuál. Hay una sola. Veintidós años llevándolo, de gratis. A la señora le dice que es promoción de la fábrica."
-msgstr ""
+msgstr "I've got a question for you, on behalf of a friend. This friend of mine brings the ice to a certain cantina, never mind which one. There's only one. Twenty-two years he's been bringing it, free of charge. He tells the lady it's a factory promotion."
 
 #: data/residents.json
 msgctxt "data:residents:residents.don_quincho.steps.hielo.lines.1:text"
 msgid "La fábrica cerró en el 2004. El hielo lo hace mi amigo en la refri de la casa, de noche, en moldecitos. No es por contar. ¿Usted qué le diría a ese amigo?"
-msgstr ""
+msgstr "The factory closed in 2004. My friend makes the ice in the fridge at home, at night, in little molds. I'm not one to gossip. What would you say to this friend?"
 
 #: data/residents.json
 msgctxt "data:residents:residents.don_quincho.steps.hielo.choices.decirle:choice"
 msgid "Que vaya y se lo diga"
-msgstr ""
+msgstr "That he should go and tell her"
 
 #: data/residents.json
 msgctxt "data:residents:residents.don_quincho.steps.hielo.choices.decirle:after"
 msgid "Se puso blanco, después rojo, y después le cobró dos veces la misma natilla a una señora. «Mi amigo lo va a pensar», dijo."
-msgstr ""
+msgstr "He went white, then red, and then charged a lady twice for the same sour cream. \"My friend will think about it,\" he said."
 
 #: data/residents.json
 msgctxt "data:residents:residents.don_quincho.steps.hielo.choices.seguir:choice"
 msgid "Que siga llevando hielo"
-msgstr ""
+msgstr "That he should keep bringing ice"
 
 #: data/residents.json
 msgctxt "data:residents:residents.don_quincho.steps.hielo.choices.seguir:after"
 msgid "«Eso mismo pienso yo. Piensa él», dijo, y le rebajó lo que llevaba sin darse cuenta. «El hielo también habla, si la persona sabe oírlo»."
-msgstr ""
+msgstr "\"That's exactly what I think. What he thinks,\" he said, and gave you a discount without noticing. \"Ice can talk too, if a person knows how to listen.\""
 
 #: data/residents.json
 msgctxt "data:residents:residents.don_quincho.steps.domingo:title"
 msgid "La fábrica cerró en el 2004"
-msgstr ""
+msgstr "The factory closed in 2004"
 
 #: data/residents.json
 msgctxt "data:residents:residents.don_quincho.steps.domingo.lines.0:text"
 msgid "Mi amigo fue. Con camisa planchada. Se paró en la barra, se le olvidó el discurso y lo único que le salió fue: «La fábrica cerró en el 2004». Y ella le dijo: «Ya sé, Quincho. Yo fui al cierre»."
-msgstr ""
+msgstr "My friend went. In an ironed shirt. He stood there at the bar, forgot his speech, and the only thing that came out was: \"The factory closed in 2004.\" And she told him, \"I know, Quincho. I went to the closing.\""
 
 #: data/residents.json
 msgctxt "data:residents:residents.don_quincho.steps.domingo.lines.1:text"
 msgid "Ayer recogí la bolsa vacía y venía un papelito: «Dígale a la fábrica que el hielo en forma de corazón se derrite más rápido». Es que los moldecitos, ¿sabe?, eran los únicos que había en el bazar."
-msgstr ""
+msgstr "Yesterday I picked up the empty bag and there was a note in it: \"Tell the factory that heart-shaped ice melts faster.\" It's the little molds, you see, they were the only ones the bazaar had."
 
 #: data/residents.json
 msgctxt "data:residents:residents.don_quincho.steps.domingo.lines.2:text"
 msgid "El domingo cierra temprano y vamos a salir. Bueno, vamos a pie hasta el parque. Yo llevo hielo. No me pregunte para qué."
-msgstr ""
+msgstr "On Sunday she closes early and we're going out. Well, we're walking as far as the park. I'm bringing ice. Don't ask me what for."
 
 #: data/residents.json
 msgctxt "data:residents:residents.don_quincho.steps.domingo.choices.flores:choice"
 msgid "Pagarle unas flores para que no lleve hielo"
-msgstr ""
+msgstr "Buy him flowers so he won't bring ice"
 
 #: data/residents.json
 msgctxt "data:residents:residents.don_quincho.steps.domingo.choices.flores:after"
 msgid "Llevó las flores. También llevó el hielo, para las flores. Dicen que no se marchitaron en toda la tarde y que Nury se rió hasta en la misa."
-msgstr ""
+msgstr "He brought the flowers. He also brought the ice, for the flowers. They say they didn't wilt all afternoon, and that Nury was still laughing at mass."
 
 #: data/residents.json
 msgctxt "data:residents:residents.don_quincho.steps.domingo.choices.atender:choice"
 msgid "Cuidarle la pulpería el domingo"
-msgstr ""
+msgstr "Mind the pulpería for him on Sunday"
 
 #: data/residents.json
 msgctxt "data:residents:residents.don_quincho.steps.domingo.choices.atender:after"
 msgid "Se vendieron once confites, un jabón y un gallo que no estaba a la venta. Quincho volvió a las diez, silbando, y no contó nada. Nada. El pueblo está preocupado."
-msgstr ""
+msgstr "Sales came to eleven candies, a bar of soap and a rooster that wasn't for sale. Quincho came back at ten, whistling, and told nobody anything. Nothing. The town is worried."
 
 #: data/residents.json
 msgctxt "data:residents:residents.don_quincho.idle.0:text"
 msgid "De {fallen} quedó una cuentita. Ya la taché. No me diga nada, que esa no se cobra."
-msgstr ""
+msgstr "{fallen} left a little tab. I've crossed it out. Don't say a word, that one I don't collect."
 
 #: data/residents.json
 msgctxt "data:residents:residents.don_quincho.idle.1:text"
 msgid "No me pregunte por los precios, que me duele a mí primero. Y si le contaron lo que pasó, se lo contaron mal: siéntese."
-msgstr ""
+msgstr "Don't ask me about the prices, they hurt me first. And if someone told you what happened, they told it wrong: sit down."
 
 #: data/residents.json
 msgctxt "data:residents:residents.don_quincho.idle.2:text"
 msgid "Dicen que ustedes cerraron un portón enorme allá abajo. Y yo aquí peleando treinta años con la bisagra de la bodega."
-msgstr ""
+msgstr "They say you all shut an enormous gate down there. And here I am, thirty years fighting with the hinge on the storeroom."
 
 #: data/residents.json
 msgctxt "data:residents:residents.don_quincho.idle.3:text"
 msgid "De los domingos no cuento. Pregúnteme de cualquier otro día. ¿Por qué me mira así?"
-msgstr ""
+msgstr "I don't discuss Sundays. Ask me about any other day. Why are you looking at me like that?"
 
 #: data/residents.json
 msgctxt "data:residents:residents.don_quincho.idle.4:text"
 msgid "Ya vienen buses con gente que pregunta por la hacienda. Les vendo un mapa. Está malo, pero es a colores."
-msgstr ""
+msgstr "There are buses coming in with people asking for the hacienda. I sell them a map. It's wrong, but it's in color."
 
 #: data/residents.json
 msgctxt "data:residents:residents.don_quincho.idle.5:text"
 msgid "Si anda corto de plata no se preocupe. En esta casa su apellido tiene crédito desde 1957."
-msgstr ""
+msgstr "If you're short of money, don't worry. In this shop your family name has had credit since 1957."
 
 #: data/residents.json
 msgctxt "data:residents:residents.don_quincho.idle.6:text"
 msgid "La candela está cara, la venda está carísima y el chisme de hoy es regalado."
-msgstr ""
+msgstr "Candles are dear, bandages are outrageous, and today's gossip is free."
 
 #: data/residents.json
 msgctxt "data:residents:residents.don_quincho.idle.7:text"
 msgid "No es por contar, pero al herrero lo oyeron decir una frase completa."
-msgstr ""
+msgstr "I'm not one to gossip, but somebody heard the blacksmith say an entire sentence."
 
 #: data/residents.json
 msgctxt "data:residents:residents.don_quincho.idle.8:text"
 msgid "¿Lleva gallo pinto? Lleve gallo pinto. Nadie ha vuelto de un hueco de esos diciendo «me sobró comida»."
-msgstr ""
+msgstr "Got gallo pinto? Take gallo pinto. Nobody ever came back from one of those holes saying \"I had food left over\"."
 
 #: data/residents.json
 msgctxt "data:residents:residents.dona_zulay:name"
 msgid "Doña Zulay"
-msgstr ""
+msgstr "Doña Zulay"
 
 #: data/residents.json
 msgctxt "data:residents:residents.dona_zulay:label"
 msgid "Despachadora de la Terminal de Buses"
-msgstr ""
+msgstr "Dispatcher of the Bus Terminal"
 
 #: data/residents.json
 msgctxt "data:residents:residents.dona_zulay.steps.anden:title"
 msgid "El andén cuatro"
-msgstr ""
+msgstr "Platform four"
 
 #: data/residents.json
 msgctxt "data:residents:residents.dona_zulay.steps.anden.lines.0:text"
 msgid "Estimados usuarios, muy buenas tardes. Perdone, es la costumbre: tantos años con este micrófono y ya no sé hablar bajito. Zulay, para servirle."
-msgstr ""
+msgstr "Ladies and gentlemen, good afternoon. Sorry, force of habit: so many years with this microphone and I've forgotten how to talk quietly. Zulay, at your service."
 
 #: data/residents.json
 msgctxt "data:residents:residents.dona_zulay.steps.anden.lines.1:text"
 msgid "Andén uno, San José. Andén dos, Grecia. Andén tres, lo que vaya llegando. En el cuatro no me ponga las maletas, por favor, que está ocupado."
-msgstr ""
+msgstr "Platform one, San José. Platform two, Grecia. Platform three, whatever turns up. Please don't put your bags on four, it's taken."
 
 #: data/residents.json
 msgctxt "data:residents:residents.dona_zulay.steps.anden.lines.2:text"
 msgid "Ya sé que no hay nada. Está ocupado."
-msgstr ""
+msgstr "I know there's nothing there. It's taken."
 
 #: data/residents.json
 msgctxt "data:residents:residents.dona_zulay.steps.anden.choices.maletas:choice"
 msgid "Correr las maletas sin discutir"
-msgstr ""
+msgstr "Move the bags without arguing"
 
 #: data/residents.json
 msgctxt "data:residents:residents.dona_zulay.steps.anden.choices.maletas:after"
 msgid "«A la persona que acaba de correr sus maletas: la terminal se lo agradece», dijo por el micrófono, para todo el pueblo. Hubo quien aplaudió."
-msgstr ""
+msgstr "\"To the person who has just moved their bags: the terminal thanks you,\" she said over the microphone, to the whole town. Some people applauded."
 
 #: data/residents.json
 msgctxt "data:residents:residents.dona_zulay.steps.anden.choices.cual:choice"
 msgid "Preguntar cuál bus espera"
-msgstr ""
+msgstr "Ask which bus she's waiting for"
 
 #: data/residents.json
 msgctxt "data:residents:residents.dona_zulay.steps.anden.choices.cual:after"
 msgid "«El de Cartago. El que salió a las tres y quince», contestó. «Viene con un poquito de atraso». Miró el reloj. El calendario de al lado es de 1987."
-msgstr ""
+msgstr "\"The one to Cartago. The one that left at three fifteen,\" she answered. \"It's running a little late.\" She looked at the clock. The calendar next to it is from 1987."
 
 #: data/residents.json
 msgctxt "data:residents:residents.dona_zulay.steps.tres_quince:title"
 msgid "El de las tres y quince"
-msgstr ""
+msgstr "The three fifteen"
 
 #: data/residents.json
 msgctxt "data:residents:residents.dona_zulay.steps.tres_quince.lines.0:text"
 msgid "Era mi primer día. Catorce de agosto. Me puse tan nerviosa que anuncié la salida diez minutos tarde. Don Nautilio, el chofer, para reponerlos cortó camino por Cartago Viejo. Por ahí ya no pasaba nadie."
-msgstr ""
+msgstr "It was my first day. August fourteenth. I was so nervous I called the departure ten minutes late. Don Nautilio, the driver, cut through Old Cartago to make up the time. Nobody drove through there anymore."
 
 #: data/residents.json
 msgctxt "data:residents:residents.dona_zulay.steps.tres_quince.lines.1:text"
 msgid "Once pasajeros y un gallo. No llegaron. En la empresa los apuntaron como «retrasados», y así siguen en el sistema."
-msgstr ""
+msgstr "Eleven passengers and a rooster. They never arrived. The company put them down as \"delayed\", and that's how they still are in the system."
 
 #: data/residents.json
 msgctxt "data:residents:residents.dona_zulay.steps.tres_quince.lines.2:text"
 msgid "Una muchacha se arrepintió a última hora y se bajó. Todos los catorces de agosto me trae un queque para darme las gracias. Yo no me lo puedo comer."
-msgstr ""
+msgstr "One girl changed her mind at the last minute and got off. Every August fourteenth she brings me a cake to say thank you. I can't eat it."
 
 #: data/residents.json
 msgctxt "data:residents:residents.dona_zulay.steps.tres_quince.choices.culpa:choice"
 msgid "Decirle que no fue culpa suya"
-msgstr ""
+msgstr "Tell her it wasn't her fault"
 
 #: data/residents.json
 msgctxt "data:residents:residents.dona_zulay.steps.tres_quince.choices.culpa:after"
 msgid "«Eso dice ella», contestó, y acomodó el micrófono, que no estaba torcido. «Es de zanahoria. Dicen que es buenísimo. Eso es lo peor»."
-msgstr ""
+msgstr "\"That's what she says,\" she answered, and straightened the microphone, which wasn't crooked. \"It's carrot cake. They say it's wonderful. That's the worst part.\""
 
 #: data/residents.json
 msgctxt "data:residents:residents.dona_zulay.steps.tres_quince.choices.lista:choice"
 msgid "Pedirle la lista de pasajeros"
-msgstr ""
+msgstr "Ask her for the passenger list"
 
 #: data/residents.json
 msgctxt "data:residents:residents.dona_zulay.steps.tres_quince.choices.lista:after"
 msgid "Se la sabe de memoria, pero le dejó copiarla: once nombres y «gallo, medio pasaje». Le dio también una vela. «Por si andan por allá y alguien contesta», dijo."
-msgstr ""
+msgstr "She knows it by heart, but she let you copy it: eleven names and \"rooster, half fare\". She gave you a candle, too. \"In case you're out that way and somebody answers,\" she said."
 
 #: data/residents.json
 msgctxt "data:residents:residents.dona_zulay.steps.llegada:title"
 msgid "Con un poquito de atraso"
-msgstr ""
+msgstr "Running a little late"
 
 #: data/residents.json
 msgctxt "data:residents:residents.dona_zulay.steps.llegada.lines.0:text"
 msgid "Estimados usuarios: el servicio de Cartago, salida de las tres y quince, está entrando por el andén cuatro. Lo dije. Anoche. Por el micrófono."
-msgstr ""
+msgstr "Ladies and gentlemen: the Cartago service, departure three fifteen, is now arriving at platform four. I said it. Last night. Over the microphone."
 
 #: data/residents.json
 msgctxt "data:residents:residents.dona_zulay.steps.llegada.lines.1:text"
 msgid "Entró con las luces puestas y lleno de tierra. Vivos no venían, eso se nota. Pero venían bien. Una señora me preguntó si todavía alcanzaba el de Grecia."
-msgstr ""
+msgstr "It pulled in with its lights on, covered in dirt. They weren't alive, you can tell. But they were all right. A lady asked me if she could still catch the one to Grecia."
 
 #: data/residents.json
 msgctxt "data:residents:residents.dona_zulay.steps.llegada.lines.2:text"
 msgid "Los llamé uno por uno con la lista, la misma que usted copió. Todos dijeron «presente». El gallo también."
-msgstr ""
+msgstr "I called them one by one from the list, the same one you copied. They all said \"present\". So did the rooster."
 
 #: data/residents.json
 msgctxt "data:residents:residents.dona_zulay.steps.llegada.lines.3:text"
 msgid "Don Nautilio se quitó la gorra. «Perdone el atraso, muchacha», me dijo. Usted tenía razón: él tampoco me echaba la culpa."
-msgstr ""
+msgstr "Don Nautilio took off his cap. \"Sorry we're late, miss,\" he told me. You were right: he didn't blame me either."
 
 #: data/residents.json
 msgctxt "data:residents:residents.dona_zulay.steps.llegada.choices.caja:choice"
 msgid "Ayudarle a cuadrar la caja del bus"
-msgstr ""
+msgstr "Help her balance the bus's takings"
 
 #: data/residents.json
 msgctxt "data:residents:residents.dona_zulay.steps.llegada.choices.caja:after"
 msgid "Don Nautilio la entregó completa, en billetes que ya no circulan. Un coleccionista los pagó bien, y Zulay insistió en que la mitad era de la hacienda. «Por el aviso», dijo."
-msgstr ""
+msgstr "Don Nautilio handed it all in, in banknotes that aren't in circulation anymore. A collector paid well for them, and Zulay insisted that half was the hacienda's. \"For the announcement,\" she said."
 
 #: data/residents.json
 msgctxt "data:residents:residents.dona_zulay.steps.llegada.choices.despedir:choice"
 msgid "Quedarse con ella hasta que salga el bus"
-msgstr ""
+msgstr "Stay with her until the bus leaves"
 
 #: data/residents.json
 msgctxt "data:residents:residents.dona_zulay.steps.llegada.choices.despedir:after"
 msgid "Salió a las tres y quince en punto. Lo anunció ni un segundo tarde. Después apagó el micrófono y dijo, bajito, que sí sabía: «Buen viaje»."
-msgstr ""
+msgstr "It left at three fifteen on the dot. She announced it not one second late. Then she turned off the microphone and said, quietly, because it turns out she does know how: \"Safe travels.\""
 
 #: data/residents.json
 msgctxt "data:residents:residents.dona_zulay.steps.queque:title"
 msgid "Andén cuatro, libre"
-msgstr ""
+msgstr "Platform four, clear"
 
 #: data/residents.json
 msgctxt "data:residents:residents.dona_zulay.steps.queque.lines.0:text"
 msgid "Vino la muchacha del queque. Ya es abuela. La senté en el andén cuatro y le conté. Se quedó callada un rato y me dijo: «Entonces ya me puedo volver a montar en un bus»."
-msgstr ""
+msgstr "The girl with the cake came. She's a grandmother now. I sat her down on platform four and told her. She was quiet for a while, and then she said, \"Then I can get on a bus again.\""
 
 #: data/residents.json
 msgctxt "data:residents:residents.dona_zulay.steps.queque.lines.1:text"
 msgid "Desde el 87 andaba a pie. A Alajuela, a pie. Tiene unas pantorrillas que da gusto."
-msgstr ""
+msgstr "She'd been walking since '87. To Alajuela, walking. She has calves you could put in a museum."
 
 #: data/residents.json
 msgctxt "data:residents:residents.dona_zulay.steps.queque.lines.2:text"
 msgid "Me comí dos tajadas. Después, para qué le miento, fueron cuatro."
-msgstr ""
+msgstr "I had two slices. Well, why lie to you: it was four."
 
 #: data/residents.json
 msgctxt "data:residents:residents.dona_zulay.steps.queque.choices.tajada:choice"
 msgid "Aceptar la quinta tajada"
-msgstr ""
+msgstr "Accept the fifth slice"
 
 #: data/residents.json
 msgctxt "data:residents:residents.dona_zulay.steps.queque.choices.tajada:after"
 msgid "Es el mejor queque de zanahoria del cantón y llevaba más de treinta años sin que nadie se lo dijera a la señora. Se lo dijeron por el micrófono."
-msgstr ""
+msgstr "It's the best carrot cake in the canton, and for more than thirty years nobody had told the lady so. They told her over the microphone."
 
 #: data/residents.json
 msgctxt "data:residents:residents.dona_zulay.steps.queque.choices.banca:choice"
 msgid "Pagar una banca para el andén cuatro"
-msgstr ""
+msgstr "Pay for a bench on platform four"
 
 #: data/residents.json
 msgctxt "data:residents:residents.dona_zulay.steps.queque.choices.banca:after"
 msgid "Lleva una placa: «Para los que llegan tarde». Al anclarla apareció, debajo del andén, una encomienda sin reclamar a nombre de su abuelo. Zulay la hizo firmar tres papeles antes de soltarla."
-msgstr ""
+msgstr "It has a plaque: \"For those running late.\" When they bolted it down, an unclaimed parcel in your grandfather's name turned up under the platform. Zulay had you sign three forms before she would let go of it."
 
 #: data/residents.json
 msgctxt "data:residents:residents.dona_zulay.idle.0:text"
 msgid "Un minuto de silencio por {fallen}. Ya lo di por el micrófono. Sí, sé que es raro un silencio por micrófono, pero se oyó."
-msgstr ""
+msgstr "A minute of silence for {fallen}. I already did it over the microphone. Yes, I know, silence over a microphone is odd, but it was heard."
 
 #: data/residents.json
 msgctxt "data:residents:residents.dona_zulay.idle.1:text"
 msgid "Estimados usuarios, se les ruega paciencia. A mí también se me ruega. Hoy llevo ruegos desde las cuatro."
-msgstr ""
+msgstr "Passengers are asked to be patient. So am I. I've been getting asked since four this morning."
 
 #: data/residents.json
 msgctxt "data:residents:residents.dona_zulay.idle.2:text"
 msgid "Atención: el servicio de la hacienda hacia abajo queda suspendido hasta nuevo aviso. Qué gusto me dio decir eso."
-msgstr ""
+msgstr "Attention: the service from the hacienda down below is suspended until further notice. You have no idea how much I enjoyed saying that."
 
 #: data/residents.json
 msgctxt "data:residents:residents.dona_zulay.idle.3:text"
 msgid "El andén cuatro es ahora el de Guápiles. Ese también es un milagro cuando llega, pero uno más corriente."
-msgstr ""
+msgstr "Platform four is now the one to Guápiles. That's also a miracle when it arrives, but a more ordinary one."
 
 #: data/residents.json
 msgctxt "data:residents:residents.dona_zulay.idle.4:text"
 msgid "Los que se bajan preguntan cuántos han vuelto. Yo les digo la verdad: que el bus de regreso siempre lleva campo."
-msgstr ""
+msgstr "The ones who get off ask how many have come back. I tell them the truth: there's always room on the return bus."
 
 #: data/residents.json
 msgctxt "data:residents:residents.dona_zulay.idle.5:text"
 msgid "Se está corriendo la voz, ¿sabe? Antes se bajaban aquí por error. Ahora algunos preguntan por ustedes."
-msgstr ""
+msgstr "Word is getting around, you know? People used to get off here by mistake. Now some of them ask for you."
 
 #: data/residents.json
 msgctxt "data:residents:residents.dona_zulay.idle.6:text"
 msgid "Tenga a mano su cédula, su tiquete y su paciencia."
-msgstr ""
+msgstr "Please have your ID, your ticket and your patience ready."
 
 #: data/residents.json
 msgctxt "data:residents:residents.dona_zulay.idle.7:text"
 msgid "El de las cinco salió a las cinco. Se lo cuento porque nadie me lo cree."
-msgstr ""
+msgstr "The five o'clock left at five o'clock. I'm telling you because nobody believes me."
 
 #: data/residents.json
 msgctxt "data:residents:residents.dona_zulay.idle.8:text"
 msgid "Se le recuerda al señor del saco que las gallinas viajan, pero pagan."
-msgstr ""
+msgstr "The gentleman with the sack is reminded that chickens may travel, but they pay."
 
 #: data/residents.json
 msgctxt "data:residents:residents.don_arcadio:name"
 msgid "Don Arcadio"
-msgstr ""
+msgstr "Don Arcadio"
 
 #: data/residents.json
 msgctxt "data:residents:residents.don_arcadio:label"
 msgid "Herrero del Taller de Herrería y Carretas"
-msgstr ""
+msgstr "Blacksmith of the Smithy and Cart Workshop"
 
 #: data/residents.json
 msgctxt "data:residents:residents.don_arcadio.steps.yunque:title"
 msgid "Un hombre de pocas palabras"
-msgstr ""
+msgstr "A man of few words"
 
 #: data/residents.json
 msgctxt "data:residents:residents.don_arcadio.steps.yunque.lines.0:text"
 msgid "Arcadio. Herrero."
-msgstr ""
+msgstr "Arcadio. Blacksmith."
 
 #: data/residents.json
 msgctxt "data:residents:residents.don_arcadio.steps.yunque.lines.1:text"
 msgid "Ese machete corta de un solo lado. Se lo dejo bien."
-msgstr ""
+msgstr "That machete cuts on one side. I'll fix it."
 
 #: data/residents.json
 msgctxt "data:residents:residents.don_arcadio.steps.yunque.lines.2:text"
 msgid "Ahí no se siente. Está caliente."
-msgstr ""
+msgstr "Don't sit there. It's hot."
 
 #: data/residents.json
 msgctxt "data:residents:residents.don_arcadio.steps.yunque.lines.3:text"
 msgid "Su abuelo tampoco miraba dónde se sentaba."
-msgstr ""
+msgstr "Your grandfather never looked where he sat either."
 
 #: data/residents.json
 msgctxt "data:residents:residents.don_arcadio.steps.yunque.choices.callar:choice"
 msgid "Quedarse viéndolo trabajar, sin decir nada"
-msgstr ""
+msgstr "Stay and watch him work, saying nothing"
 
 #: data/residents.json
 msgctxt "data:residents:residents.don_arcadio.steps.yunque.choices.callar:after"
 msgid "Pasó una hora. Él martilló, usted miró. Al final le dio la mano, que en don Arcadio es un discurso, y borró un número de la pizarra para poner otro más chiquito."
-msgstr ""
+msgstr "An hour went by. He hammered, you watched. At the end he shook your hand, which from don Arcadio is a speech, and wiped a number off the slate to write a smaller one."
 
 #: data/residents.json
 msgctxt "data:residents:residents.don_arcadio.steps.yunque.choices.abuelo:choice"
 msgid "Preguntarle por el abuelo"
-msgstr ""
+msgstr "Ask him about Grandfather"
 
 #: data/residents.json
 msgctxt "data:residents:residents.don_arcadio.steps.yunque.choices.abuelo:after"
 msgid "«Buen cliente», dijo. «Mal encargo». Y siguió martillando más duro, para no oír la próxima pregunta. Después, con algo de pena, le regaló un mecate."
-msgstr ""
+msgstr "\"Good customer,\" he said. \"Bad order.\" And he went on hammering, harder, so as not to hear the next question. Afterward, a little embarrassed, he gave you a rope."
 
 #: data/residents.json
 msgctxt "data:residents:residents.don_arcadio.steps.fuelle:title"
 msgid "Tres noches"
-msgstr ""
+msgstr "Three nights"
 
 #: data/residents.json
 msgctxt "data:residents:residents.don_arcadio.steps.fuelle.lines.0:text"
 msgid "Le debo una respuesta. Mi señora dice que se la dé."
-msgstr ""
+msgstr "I owe you an answer. My wife says to give it."
 
 #: data/residents.json
 msgctxt "data:residents:residents.don_arcadio.steps.fuelle.lines.1:text"
 msgid "Usted no preguntó. Mi señora dice que por eso le cuente."
-msgstr ""
+msgstr "You didn't ask. My wife says that's why I should tell you."
 
 #: data/residents.json
 msgctxt "data:residents:residents.don_arcadio.steps.fuelle.lines.2:text"
 msgid "Yo tenía doce años. Halaba el fuelle. No aquí. Arriba, en el cráter. El maestro de allá pagaba bien y no preguntaba la edad."
-msgstr ""
+msgstr "I was twelve. I worked the bellows. Not here. Up there, in the crater. The master up there paid well and didn't ask how old."
 
 #: data/residents.json
 msgctxt "data:residents:residents.don_arcadio.steps.fuelle.lines.3:text"
 msgid "Llegó su abuelo con un encargo. Fueron tres noches. No vi qué era. Vi la cara de él cuando se lo dieron."
-msgstr ""
+msgstr "Your grandfather came with an order. It took three nights. I didn't see what it was. I saw his face when they gave it to him."
 
 #: data/residents.json
 msgctxt "data:residents:residents.don_arcadio.steps.fuelle.choices.nino:choice"
 msgid "Decirle que era un niño"
-msgstr ""
+msgstr "Tell him he was a child"
 
 #: data/residents.json
 msgctxt "data:residents:residents.don_arcadio.steps.fuelle.choices.nino:after"
 msgid "Se quedó viendo la fragua un buen rato. «Eso dice mi señora», contestó. «Pero ella no lo vio irse»."
-msgstr ""
+msgstr "He looked at the forge for a good while. \"That's what my wife says,\" he answered. \"But she didn't see him leave.\""
 
 #: data/residents.json
 msgctxt "data:residents:residents.don_arcadio.steps.fuelle.choices.encargo:choice"
 msgid "Preguntarle qué se imagina que era"
-msgstr ""
+msgstr "Ask him what he thinks it was"
 
 #: data/residents.json
 msgctxt "data:residents:residents.don_arcadio.steps.fuelle.choices.encargo:after"
 msgid "«Una llave», dijo. «Por el largo del golpe. Pero nunca oí la lima, y sin lima no hay dientes». Lo pensó. «Una llave sin dientes no es una llave. Es una disculpa»."
-msgstr ""
+msgstr "\"A key,\" he said. \"From the length of the stroke. But I never heard the file, and with no file there are no teeth.\" He thought about it. \"A key with no teeth isn't a key. It's an apology.\""
 
 #: data/residents.json
 msgctxt "data:residents:residents.don_arcadio.steps.manos:title"
 msgid "Las manos"
-msgstr ""
+msgstr "The hands"
 
 #: data/residents.json
 msgctxt "data:residents:residents.don_arcadio.steps.manos.lines.0:text"
 msgid "Me tiemblan. Vea."
-msgstr ""
+msgstr "They shake. Look."
 
 #: data/residents.json
 msgctxt "data:residents:residents.don_arcadio.steps.manos.lines.1:text"
 msgid "De viejo no es. Es cuando pega el martillo de allá arriba. De noche se oye. Yo todavía le llevo el compás, dormido. Mi señora duerme en la otra orilla de la cama desde 1988."
-msgstr ""
+msgstr "It isn't age. It's when the hammer up there strikes. You can hear it at night. I still keep time with it, asleep. My wife has slept on the far edge of the bed since 1988."
 
 #: data/residents.json
 msgctxt "data:residents:residents.don_arcadio.steps.manos.lines.2:text"
 msgid "Si un día usted sube y lo para, no sé qué voy a hacer con el silencio."
-msgstr ""
+msgstr "If you go up there one day and stop it, I don't know what I'll do with the silence."
 
 #: data/residents.json
 msgctxt "data:residents:residents.don_arcadio.steps.manos.choices.aprendiz:choice"
 msgid "Decirle que le enseñe a alguien"
-msgstr ""
+msgstr "Tell him to teach someone"
 
 #: data/residents.json
 msgctxt "data:residents:residents.don_arcadio.steps.manos.choices.aprendiz:after"
 msgid "«Hay una muchacha que mira por la ventana», dijo al rato. «Todos los días. Cree que no la veo». Volvió a la fragua. «El fuelle, no. Que empiece por el martillo»."
-msgstr ""
+msgstr "\"There's a girl who watches through the window,\" he said after a while. \"Every day. She thinks I don't see her.\" He went back to the forge. \"Not the bellows. She can start with the hammer.\""
 
 #: data/residents.json
 msgctxt "data:residents:residents.don_arcadio.steps.manos.choices.cafe:choice"
 msgid "Traerle un café y quedarse"
-msgstr ""
+msgstr "Bring him a coffee and stay"
 
 #: data/residents.json
 msgctxt "data:residents:residents.don_arcadio.steps.manos.choices.cafe:after"
 msgid "Se lo tomó de pie, hirviendo, en dos tragos. Después corrió unas tenazas del banco para hacerle campo a usted. Por la cara que puso, su señora no se lo iba a creer."
-msgstr ""
+msgstr "He drank it standing up, boiling, in two swallows. Then he moved some tongs off the bench to make room for you. By the look on his face, his wife was never going to believe it."
 
 #: data/residents.json
 msgctxt "data:residents:residents.don_arcadio.steps.silencio:title"
 msgid "El martillo se calló"
-msgstr ""
+msgstr "The hammer went quiet"
 
 #: data/residents.json
 msgctxt "data:residents:residents.don_arcadio.steps.silencio.lines.0:text"
 msgid "Se calló. Toda la noche esperé el golpe que seguía."
-msgstr ""
+msgstr "It stopped. I waited all night for the next blow."
 
 #: data/residents.json
 msgctxt "data:residents:residents.don_arcadio.steps.silencio.lines.1:text"
 msgid "La muchacha llegó a las seis y me vio sentado. No preguntó. Me puso un martillo en la mano y agarró el otro. Ahora el compás lo llevamos nosotros. Ella se adelanta. No se lo digo."
-msgstr ""
+msgstr "The girl came at six and saw me sitting down. Didn't ask. She put a hammer in my hand and picked up the other one. Now we're the ones keeping time. She rushes. I don't tell her."
 
 #: data/residents.json
 msgctxt "data:residents:residents.don_arcadio.steps.silencio.lines.2:text"
 msgid "Entonces el golpe lo di yo. Y otro. Amanecí haciendo una herradura. No es para ningún caballo."
-msgstr ""
+msgstr "So I struck the next one. And another. By morning I was making a horseshoe. It isn't for any horse."
 
 #: data/residents.json
 msgctxt "data:residents:residents.don_arcadio.steps.silencio.lines.3:text"
 msgid "Tenga. Esto es del hierro de allá arriba. Lo guardé sesenta años en una lata de galletas. Ya no quema."
-msgstr ""
+msgstr "Here. Iron from up there. I kept it sixty years in a cookie tin. It doesn't burn anymore."
 
 #: data/residents.json
 msgctxt "data:residents:residents.don_arcadio.steps.silencio.choices.clavos:choice"
 msgid "Pedirle que lo haga clavos"
-msgstr ""
+msgstr "Ask him to make nails out of it"
 
 #: data/residents.json
 msgctxt "data:residents:residents.don_arcadio.steps.silencio.choices.clavos:after"
 msgid "Salieron cuatrocientos. «Un clavo no le hace mal a nadie», dijo. Los regaló casi todos, y esa semana cobró menos por lo demás."
-msgstr ""
+msgstr "It made four hundred. \"A nail never hurt anybody,\" he said. He gave nearly all of them away, and that week he charged less for everything else."
 
 #: data/residents.json
 msgctxt "data:residents:residents.don_arcadio.steps.silencio.choices.rio:choice"
 msgid "Tirarlo juntos al río"
-msgstr ""
+msgstr "Throw it in the river together"
 
 #: data/residents.json
 msgctxt "data:residents:residents.don_arcadio.steps.silencio.choices.rio:after"
 msgid "No sonó casi nada. Don Arcadio esperó a que se fueran las ondas y se puso el sombrero. «La lata sí me la llevo», dijo. «Es de mi señora»."
-msgstr ""
+msgstr "It hardly made a sound. Don Arcadio waited until the ripples were gone and put on his hat. \"The tin I'm keeping,\" he said. \"It's my wife's.\""
 
 #: data/residents.json
 msgctxt "data:residents:residents.don_arcadio.steps.discurso:title"
 msgid "Un discurso"
-msgstr ""
+msgstr "A speech"
 
 #: data/residents.json
 msgctxt "data:residents:residents.don_arcadio.steps.discurso.lines.0:text"
 msgid "Esto lo practiqué con mi señora. No se ría."
-msgstr ""
+msgstr "I practiced this with my wife. Don't laugh."
 
 #: data/residents.json
 msgctxt "data:residents:residents.don_arcadio.steps.discurso.lines.1:text"
 msgid "Su abuelo volvió, años después. Solo. Me pidió perdón por haberme visto en aquel fuelle y no haber dicho nada. Le dije que no importaba. Sí importaba. Pero lo pidió, y yo he visto a muy poca gente hacer eso sin que la obliguen."
-msgstr ""
+msgstr "Your grandfather came back, years later. Alone. He said he was sorry for having seen me at that bellows and not said a word. I told him it didn't matter. It did matter. But he said it, and I've seen very few people do that without being made to."
 
 #: data/residents.json
 msgctxt "data:residents:residents.don_arcadio.steps.discurso.lines.2:text"
 msgid "Ya. Eso era. Son más palabras de las que gasto en un año. No me hable hasta marzo."
-msgstr ""
+msgstr "There. That was it. It's more words than I use in a year. Don't talk to me until March."
 
 #: data/residents.json
 msgctxt "data:residents:residents.don_arcadio.steps.discurso.choices.mano:choice"
 msgid "Darle la mano"
-msgstr ""
+msgstr "Shake his hand"
 
 #: data/residents.json
 msgctxt "data:residents:residents.don_arcadio.steps.discurso.choices.mano:after"
 msgid "Apretó fuerte y le dejó algo en la palma: la moneda que el abuelo quiso darle aquel día. «Nunca hallé en qué gastarla», dijo. Y sí, ya eso contaba para el año entrante."
-msgstr ""
+msgstr "He gripped it hard and left something in your palm: the coin your grandfather tried to give him that day. \"Never found anything to spend it on,\" he said. And yes, that one came out of next year's."
 
 #: data/residents.json
 msgctxt "data:residents:residents.don_arcadio.idle.0:text"
 msgid "El filo de {fallen} aguantó. Lo revisé. No fue el filo."
-msgstr ""
+msgstr "{fallen}'s edge held. I checked it. It wasn't the edge."
 
 #: data/residents.json
 msgctxt "data:residents:residents.don_arcadio.idle.1:text"
 msgid "Hay trabajo. Mucho. Eso es bueno. Ya."
-msgstr ""
+msgstr "There's work. A lot. That's good. There."
 
 #: data/residents.json
 msgctxt "data:residents:residents.don_arcadio.idle.2:text"
 msgid "Las bisagras del Portón eran de allá arriba. Buen trabajo. Mala puerta. Bien cerrada está."
-msgstr ""
+msgstr "The Gate's hinges came from up there. Good work. Bad door. It's right that it's shut."
 
 #: data/residents.json
 msgctxt "data:residents:residents.don_arcadio.idle.3:text"
 msgid "La muchacha ya firma lo que hace. La firma es más grande que la mía. Está bien."
-msgstr ""
+msgstr "The girl signs what she makes now. Her signature's bigger than mine. That's fine."
 
 #: data/residents.json
 msgctxt "data:residents:residents.don_arcadio.idle.4:text"
 msgid "Mi señora duerme otra vez de este lado. Eso."
-msgstr ""
+msgstr "My wife sleeps on this side again. So."
 
 #: data/residents.json
 msgctxt "data:residents:residents.don_arcadio.idle.5:text"
 msgid "Traen mucho machete sin dueño. Yo los afilo igual."
-msgstr ""
+msgstr "They bring in a lot of machetes with no owner. I sharpen them anyway."
 
 #: data/residents.json
 msgctxt "data:residents:residents.don_arcadio.idle.6:text"
 msgid "Hierro frío no miente. La gente, vaya a ver."
-msgstr ""
+msgstr "Cold iron doesn't lie. People, go and see."
 
 #: data/residents.json
 msgctxt "data:residents:residents.don_arcadio.idle.7:text"
 msgid "No toque eso. Ni eso. Eso tampoco."
-msgstr ""
+msgstr "Don't touch that. Or that. Not that either."
 
 #: data/residents.json
 msgctxt "data:residents:residents.don_arcadio.idle.8:text"
 msgid "Mm."
-msgstr ""
+msgstr "Hm."
 
 #: data/residents.json
 msgctxt "data:residents:residents.dona_auristela:name"
 msgid "Doña Auristela"
-msgstr ""
+msgstr "Doña Auristela"
 
 #: data/residents.json
 msgctxt "data:residents:residents.dona_auristela:label"
 msgid "Presidenta de la Asociación de Desarrollo, en la Casa Comunal"
-msgstr ""
+msgstr "President of the Development Association, at the Trades Hall"
 
 #: data/residents.json
 msgctxt "data:residents:residents.dona_auristela.steps.quorum:title"
 msgid "Falta de quórum"
-msgstr ""
+msgstr "Lack of a quorum"
 
 #: data/residents.json
 msgctxt "data:residents:residents.dona_auristela.steps.quorum.lines.0:text"
 msgid "Buenas tardes. Se abre la sesión. Auristela, presidenta de la Asociación de Desarrollo. Primer punto: comprobación del quórum."
-msgstr ""
+msgstr "Good afternoon. The session is open. Auristela, president of the Development Association. First item: verification of the quorum."
 
 #: data/residents.json
 msgctxt "data:residents:residents.dona_auristela.steps.quorum.lines.1:text"
 msgid "Somos siete en la junta. Presentes, tres. Fallecidos, dos: don Nemo y doña Pura, que llegan igual, siempre puntuales. Los estatutos no dicen si su voto vale. Llevamos desde marzo discutiéndolo. Ellos se abstienen."
-msgstr ""
+msgstr "There are seven of us on the board. Present, three. Deceased, two: don Nemo and doña Pura, who come anyway, always on time. The bylaws do not say whether their votes count. We have been discussing it since March. They abstain."
 
 #: data/residents.json
 msgctxt "data:residents:residents.dona_auristela.steps.quorum.choices.valen:choice"
 msgid "Mocionar para que su voto valga"
-msgstr ""
+msgstr "Move that their votes count"
 
 #: data/residents.json
 msgctxt "data:residents:residents.dona_auristela.steps.quorum.choices.valen:after"
 msgid "Se aprobó por unanimidad, con dos aplausos muy fríos desde el fondo. Era lo primero que esa junta aprobaba en nueve años. Doña Auristela salió un momento al corredor y pidió que eso no constara en actas."
-msgstr ""
+msgstr "Passed unanimously, with two rounds of very cold applause from the back. It was the first thing that board had passed in nine years. Doña Auristela stepped out to the corridor for a moment and asked that this be left out of the minutes."
 
 #: data/residents.json
 msgctxt "data:residents:residents.dona_auristela.steps.quorum.choices.cafe:choice"
 msgid "Mocionar un receso con café"
-msgstr ""
+msgstr "Move for a coffee break"
 
 #: data/residents.json
 msgctxt "data:residents:residents.dona_auristela.steps.quorum.choices.cafe:after"
 msgid "Aprobado por aclamación: ninguna junta de este país ha votado jamás contra el café. Las dos tazas del fondo amanecieron vacías y lavadas."
-msgstr ""
+msgstr "Passed by acclamation: no board in this country has ever voted against coffee. The two cups at the back were found the next morning, empty and washed."
 
 #: data/residents.json
 msgctxt "data:residents:residents.dona_auristela.steps.puente:title"
 msgid "El acta 115"
-msgstr ""
+msgstr "Minute 115"
 
 #: data/residents.json
 msgctxt "data:residents:residents.dona_auristela.steps.puente.lines.0:text"
 msgid "Segundo punto: el puente. El acta 114 dice que en 1962 se juntó la plata para hacerlo de cemento. La cuidaba el tesorero. El tesorero era su abuelo."
-msgstr ""
+msgstr "Second item: the bridge. Minute 114 says that in 1962 the money was raised to build it in cement. The treasurer was keeping it. The treasurer was your grandfather."
 
 #: data/residents.json
 msgctxt "data:residents:residents.dona_auristela.steps.puente.lines.1:text"
 msgid "El acta 115 dice, y leo: «No hay plata ni hay puente. El tesorero pide la palabra y no la usa»."
-msgstr ""
+msgstr "Minute 115 says, and I read: \"There is no money and there is no bridge. The treasurer asks for the floor and does not use it.\""
 
 #: data/residents.json
 msgctxt "data:residents:residents.dona_auristela.steps.puente.lines.2:text"
 msgid "No se lo digo por cobrar. Se lo digo porque esa acta sigue abierta, y a mí las actas abiertas no me dejan dormir."
-msgstr ""
+msgstr "I'm not telling you this to collect. I'm telling you because that minute is still open, and I can't sleep with open minutes."
 
 #: data/residents.json
 msgctxt "data:residents:residents.dona_auristela.steps.puente.choices.asumir:choice"
 msgid "Poner algo para el puente"
-msgstr ""
+msgstr "Put something toward the bridge"
 
 #: data/residents.json
 msgctxt "data:residents:residents.dona_auristela.steps.puente.choices.asumir:after"
 msgid "Usted firmó y ella selló. Al fondo alguien corrió una silla. «Consta», dictó, «que la hacienda volvió a pedir la palabra, y que esta vez la usó»."
-msgstr ""
+msgstr "You signed and she stamped. At the back somebody moved a chair. \"Let the minutes show,\" she dictated, \"that the hacienda asked for the floor again, and that this time it used it.\""
 
 #: data/residents.json
 msgctxt "data:residents:residents.dona_auristela.steps.puente.choices.plazo:choice"
 msgid "Pedir tiempo para averiguar"
-msgstr ""
+msgstr "Ask for time to look into it"
 
 #: data/residents.json
 msgctxt "data:residents:residents.dona_auristela.steps.puente.choices.plazo:after"
 msgid "Se concedieron treinta días prorrogables, que es como se mide el tiempo en una junta. Doña Auristela apuntó: «La hacienda no lo negó». Lo subrayó."
-msgstr ""
+msgstr "You were granted thirty days, extendable, which is how time is measured on a board. Doña Auristela wrote: \"The hacienda did not deny it.\" She underlined it."
 
 #: data/residents.json
 msgctxt "data:residents:residents.dona_auristela.steps.recibos:title"
 msgid "Fe de erratas"
-msgstr ""
+msgstr "Erratum"
 
 #: data/residents.json
 msgctxt "data:residents:residents.dona_auristela.steps.recibos.lines.0:text"
 msgid "Apareció la plata. Los recibos, digo. Estaban en el acta 116, que nadie abrió porque esa noche había partido."
-msgstr ""
+msgstr "The money has turned up. The receipts, I mean. They were in minute 116, which nobody opened because there was a match that night."
 
 #: data/residents.json
 msgctxt "data:residents:residents.dona_auristela.steps.recibos.lines.1:text"
 msgid "Nueve entierros sin cuerpo, un médico para los quemados del cañal y una pensión que le pagó veinte años a una señora. La mamá de Nury, la de la cantina."
-msgstr ""
+msgstr "Nine burials without a body, a doctor for the ones burned in the cane, and a pension he paid to one lady for twenty years. The mother of Nury, from the cantina."
 
 #: data/residents.json
 msgctxt "data:residents:residents.dona_auristela.steps.recibos.lines.2:text"
 msgid "Su abuelo se gastó el puente en la gente de la quema y se dejó decir ladrón, el muy terco, con tal de no explicar por qué se sentía en deuda. Solicito un receso. Se me metió algo en el ojo. Que conste que fue polvo."
-msgstr ""
+msgstr "Your grandfather spent the bridge on the people from the fire and let himself be called a thief, the stubborn old man, rather than explain why he felt he owed them. I request a recess. Something got in my eye. Let the minutes show it was dust."
 
 #: data/residents.json
 msgctxt "data:residents:residents.dona_auristela.steps.recibos.choices.leer:choice"
 msgid "Que se lea en voz alta en la próxima sesión"
-msgstr ""
+msgstr "Have it read aloud at the next session"
 
 #: data/residents.json
 msgctxt "data:residents:residents.dona_auristela.steps.recibos.choices.leer:after"
 msgid "Se leyó completa. Nury la oyó desde la puerta, con el limpión en la mano. «Mamá siempre creyó que se la había pegado», dijo, «y compró lotería hasta el último día»."
-msgstr ""
+msgstr "It was read in full. Nury heard it from the doorway, bar rag in hand. \"Mama always thought she'd won it,\" she said, \"and she bought lottery tickets to her dying day.\""
 
 #: data/residents.json
 msgctxt "data:residents:residents.dona_auristela.steps.recibos.choices.archivar:choice"
 msgid "Que quede en el acta y nada más"
-msgstr ""
+msgstr "Leave it in the minutes and nothing more"
 
 #: data/residents.json
 msgctxt "data:residents:residents.dona_auristela.steps.recibos.choices.archivar:after"
 msgid "Se cerró el acta con llave y se dejó la llave puesta, que en esta junta equivale a publicarla. Entre los recibos venía un pañuelo del abuelo. Se lo entregaron a usted contra firma."
-msgstr ""
+msgstr "The minutes were locked away with the key left in the lock, which on this board amounts to publishing them. Among the receipts was a handkerchief of your grandfather's. It was handed over to you, against signature."
 
 #: data/residents.json
 msgctxt "data:residents:residents.dona_auristela.steps.inauguracion:title"
 msgid "Se levanta la sesión"
-msgstr ""
+msgstr "The session is adjourned"
 
 #: data/residents.json
 msgctxt "data:residents:residents.dona_auristela.steps.inauguracion.lines.0:text"
 msgid "Punto único: el puente. Con lo que usted puso se compró el cemento, y lo demás se juntó solo."
-msgstr ""
+msgstr "Sole item: the bridge. What you put in bought the cement, and the rest came in on its own."
 
 #: data/residents.json
 msgctxt "data:residents:residents.dona_auristela.steps.inauguracion.lines.1:text"
 msgid "Punto único: el puente. Resulta que cuando no hay ladrón se acaban las excusas, y sin excusas la plata aparece."
-msgstr ""
+msgstr "Sole item: the bridge. It turns out that when there is no thief you run out of excuses, and without excuses the money appears."
 
 #: data/residents.json
 msgctxt "data:residents:residents.dona_auristela.steps.inauguracion.lines.2:text"
 msgid "Lo hicimos en tres domingos. Doscientas personas, una cimarrona y un ingeniero que vino a explicarnos por qué no se podía."
-msgstr ""
+msgstr "We built it in three Sundays. Two hundred people, a brass band, and an engineer who came to explain to us why it couldn't be done."
 
 #: data/residents.json
 msgctxt "data:residents:residents.dona_auristela.steps.inauguracion.lines.3:text"
 msgid "Don Nemo y doña Pura lo cruzaron de primeros. Hoy no llegaron a la sesión. Es la primera vez que faltan. Consta en actas que se les guarda el campo."
-msgstr ""
+msgstr "Don Nemo and doña Pura crossed it first. Today they didn't come to the session. It is the first time they have been absent. Let the minutes show that their seats are being kept."
 
 #: data/residents.json
 msgctxt "data:residents:residents.dona_auristela.steps.inauguracion.choices.cinta:choice"
 msgid "Cortar la cinta"
-msgstr ""
+msgstr "Cut the ribbon"
 
 #: data/residents.json
 msgctxt "data:residents:residents.dona_auristela.steps.inauguracion.choices.cinta:after"
 msgid "La tijera no cortaba. La cinta la terminó de arrancar un güila en bicicleta. Doña Auristela dictó: «Inaugurado», y por esa vez no pidió que alguien la secundara."
-msgstr ""
+msgstr "The scissors wouldn't cut. In the end a kid on a bicycle ripped the ribbon off. Doña Auristela dictated, \"Inaugurated,\" and for once she didn't ask anyone to second it."
 
 #: data/residents.json
 msgctxt "data:residents:residents.dona_auristela.steps.inauguracion.choices.cuentas:choice"
 msgid "Pedir que se lean las cuentas"
-msgstr ""
+msgstr "Ask for the accounts to be read"
 
 #: data/residents.json
 msgctxt "data:residents:residents.dona_auristela.steps.inauguracion.choices.cuentas:after"
 msgid "Sobró plata. Hubo que leerlo dos veces, porque en la historia de las juntas eso no tenía precedente ni casilla. Se acordó devolverle una parte a la hacienda. Consta."
-msgstr ""
+msgstr "There was money left over. It had to be read twice, because in the history of boards there was no precedent for that, and no box. It was agreed to return part of it to the hacienda. Let the minutes show it."
 
 #: data/residents.json
 msgctxt "data:residents:residents.dona_auristela.idle.0:text"
 msgid "Se guarda un minuto de silencio por {fallen}. Aprobado sin discusión. Ojalá todo se aprobara así, y ojalá esto nunca."
-msgstr ""
+msgstr "A minute of silence is observed for {fallen}. Passed without debate. If only everything passed like that, and if only this never did."
 
 #: data/residents.json
 msgctxt "data:residents:residents.dona_auristela.idle.1:text"
 msgid "Consta en actas que esta semana algo salió bien. Se solicita no tocarlo."
-msgstr ""
+msgstr "Let the minutes show that something went well this week. Members are asked not to touch it."
 
 #: data/residents.json
 msgctxt "data:residents:residents.dona_auristela.idle.2:text"
 msgid "Punto de asuntos varios: el Portón. Se da por cerrado. ¿Alguien se opone? Nadie se opone."
-msgstr ""
+msgstr "Any other business: the Gate. It is considered closed. Any objections? No objections."
 
 #: data/residents.json
 msgctxt "data:residents:residents.dona_auristela.idle.3:text"
 msgid "Todo el que cruza el puente dice que lo hizo. Es la primera obra pública con doscientos dueños."
-msgstr ""
+msgstr "Everyone who crosses the bridge says they built it. It's the first public work with two hundred owners."
 
 #: data/residents.json
 msgctxt "data:residents:residents.dona_auristela.idle.4:text"
 msgid "Ayer hubo dos sillas corridas al fondo. Vacías. Bueno, usted me entiende. Vinieron a ver cómo íbamos."
-msgstr ""
+msgstr "Yesterday two chairs had been moved at the back. Empty. Well, you know what I mean. They came to see how we were doing."
 
 #: data/residents.json
 msgctxt "data:residents:residents.dona_auristela.idle.5:text"
 msgid "He empezado a dejar dos sillas más. Nadie las pidió. Las dejo."
-msgstr ""
+msgstr "I have started leaving out two more chairs. Nobody asked for them. I leave them."
 
 #: data/residents.json
 msgctxt "data:residents:residents.dona_auristela.idle.6:text"
 msgid "Se le concede la palabra. Tres minutos. Ya va uno."
-msgstr ""
+msgstr "You have the floor. Three minutes. That's one gone."
 
 #: data/residents.json
 msgctxt "data:residents:residents.dona_auristela.idle.7:text"
 msgid "La Casa Comunal abre a las ocho, cierra a las cinco y discute a cualquier hora."
-msgstr ""
+msgstr "The Trades Hall opens at eight, closes at five and argues at all hours."
 
 #: data/residents.json
 msgctxt "data:residents:residents.dona_auristela.idle.8:text"
 msgid "Aquí se enseña de todo menos a hacer fila. Eso se intentó. Consta el fracaso."
-msgstr ""
+msgstr "We teach everything here except standing in line. It was tried. The minutes show the failure."
 
 #: data/residents.json
 msgctxt "data:residents:residents.dra_sibaja:name"
 msgid "Dra. Sibaja"
-msgstr ""
+msgstr "Dr. Sibaja"
 
 #: data/residents.json
 msgctxt "data:residents:residents.dra_sibaja:label"
 msgid "Médica del EBAIS y de la Clínica de Espantos"
-msgstr ""
+msgstr "Doctor of the EBAIS and the Clinic of Frights"
 
 #: data/residents.json
 msgctxt "data:residents:residents.dra_sibaja.steps.codigos:title"
 msgid "Perro, negro, grande"
-msgstr ""
+msgstr "Dog, black, large"
 
 #: data/residents.json
 msgctxt "data:residents:residents.dra_sibaja.steps.codigos.lines.0:text"
 msgid "Doctora Sibaja, mucho gusto. Vine por un año de servicio social. De eso hace seis. ¿Alergias? ¿Medicamentos? ¿Ha tenido contacto con aparecidos en los últimos quince días?"
-msgstr ""
+msgstr "Dr. Sibaja, pleased to meet you. I came to do my year of community service. That was six years ago. Allergies? Medication? Any contact with apparitions in the last fifteen days?"
 
 #: data/residents.json
 msgctxt "data:residents:residents.dra_sibaja.steps.codigos.lines.1:text"
 msgid "Todo lo que entra por esa puerta lleva un código. Mordedura de perro tiene código. Mordedura de Cadejo, no. Entonces pongo «perro, negro, grande», y en observaciones, «no insistir»."
-msgstr ""
+msgstr "Everything that comes through that door needs a code. Dog bite has a code. Cadejo bite does not. So I put \"dog, black, large\", and under remarks, \"do not press the point\"."
 
 #: data/residents.json
 msgctxt "data:residents:residents.dra_sibaja.steps.codigos.lines.2:text"
 msgid "La otra vez mandé una referencia a psiquiatría. Al paciente se la rechazaron. A mí me dieron cita."
-msgstr ""
+msgstr "The other day I sent a referral to psychiatry. They turned the patient down. They gave me the appointment."
 
 #: data/residents.json
 msgctxt "data:residents:residents.dra_sibaja.steps.codigos.choices.inventar:choice"
 msgid "Ayudarle a inventar los códigos que faltan"
-msgstr ""
+msgstr "Help her invent the missing codes"
 
 #: data/residents.json
 msgctxt "data:residents:residents.dra_sibaja.steps.codigos.choices.inventar:after"
 msgid "Se quedaron hasta las diez y salieron cuarenta y dos. El favorito de la doctora: «Contacto con aparición que pide aventón, primera vez». Hay otro para la segunda."
-msgstr ""
+msgstr "You stayed until ten and came up with forty-two. The doctor's favorite: \"Contact with hitchhiking apparition, first occurrence.\" There is another one for the second."
 
 #: data/residents.json
 msgctxt "data:residents:residents.dra_sibaja.steps.codigos.choices.insumos:choice"
 msgid "Donarle unos insumos"
-msgstr ""
+msgstr "Donate some supplies"
 
 #: data/residents.json
 msgctxt "data:residents:residents.dra_sibaja.steps.codigos.choices.insumos:after"
 msgid "Contó las gasas dos veces, como si se fueran a arrepentir. «Se acusa recibo», dijo, y esa semana a los de la cuadrilla les hizo precio de gente con seguro."
-msgstr ""
+msgstr "She counted the gauze twice, as if it might change its mind. \"Receipt acknowledged,\" she said, and that week she charged the crew as if they had insurance."
 
 #: data/residents.json
 msgctxt "data:residents:residents.dra_sibaja.steps.jueves:title"
 msgid "El señor de los jueves"
-msgstr ""
+msgstr "The Thursday gentleman"
 
 #: data/residents.json
 msgctxt "data:residents:residents.dra_sibaja.steps.jueves.lines.0:text"
 msgid "Hay un señor que viene todos los jueves, a las cuatro. Se sienta, se quita el sombrero, le tomo la presión y no tiene. Según el expediente falleció antes de que existiera este EBAIS."
-msgstr ""
+msgstr "There is a gentleman who comes every Thursday, at four. He sits down, takes off his hat, I take his blood pressure, and he has none. According to his file he passed away before this EBAIS existed."
 
 #: data/residents.json
 msgctxt "data:residents:residents.dra_sibaja.steps.jueves.lines.1:text"
 msgid "Yo se la tomo igual. Le digo que está muy bien y me da las gracias. Es el único paciente que me da las gracias."
-msgstr ""
+msgstr "I take it anyway. I tell him it's very good, and he says thank you. He's the only patient who says thank you."
 
 #: data/residents.json
 msgctxt "data:residents:residents.dra_sibaja.steps.jueves.lines.2:text"
 msgid "Las actas de su cuadrilla también las firmo yo. La de {fallen} la hice con letra bonita. Nadie la va a leer, pero me pareció lo correcto."
-msgstr ""
+msgstr "I sign the certificates for your crew as well. I did {fallen}'s in my good handwriting. Nobody is going to read it, but it seemed like the right thing to do."
 
 #: data/residents.json
 msgctxt "data:residents:residents.dra_sibaja.steps.jueves.choices.gracias:choice"
 msgid "Darle las gracias"
-msgstr ""
+msgstr "Thank her"
 
 #: data/residents.json
 msgctxt "data:residents:residents.dra_sibaja.steps.jueves.choices.gracias:after"
 msgid "Se puso a buscar algo en una gaveta que estaba vacía. «De nada», le dijo a la gaveta."
-msgstr ""
+msgstr "She started looking for something in a drawer that was empty. \"You're welcome,\" she told the drawer."
 
 #: data/residents.json
 msgctxt "data:residents:residents.dra_sibaja.steps.jueves.choices.acompanar:choice"
 msgid "Llegar el jueves a las cuatro"
-msgstr ""
+msgstr "Come by on Thursday at four"
 
 #: data/residents.json
 msgctxt "data:residents:residents.dra_sibaja.steps.jueves.choices.acompanar:after"
 msgid "El señor llegó puntual y preguntó si había que sacar cita. Le dieron una para el otro jueves. A usted, la doctora le dio un té de tilo. «Por si le cuesta dormir después de esto. A mí ya no me cuesta. Bueno, un poco»."
-msgstr ""
+msgstr "The gentleman arrived on time and asked if he needed an appointment. He was given one for the following Thursday. You were given a linden tea. \"In case you have trouble sleeping after this. I don't anymore. Well, a little.\""
 
 #: data/residents.json
 msgctxt "data:residents:residents.dra_sibaja.steps.traslado:title"
 msgid "El traslado"
-msgstr ""
+msgstr "The transfer"
 
 #: data/residents.json
 msgctxt "data:residents:residents.dra_sibaja.steps.traslado.lines.0:text"
 msgid "Me salió el traslado. Seis años pidiéndolo. Hospital grande, en San José, con aire acondicionado y una máquina que hace el café sola. Tengo hasta el viernes para firmar."
-msgstr ""
+msgstr "My transfer came through. Six years I've been requesting it. Big hospital, in San José, with air conditioning and a machine that makes the coffee by itself. I have until Friday to sign."
 
 #: data/residents.json
 msgctxt "data:residents:residents.dra_sibaja.steps.traslado.lines.1:text"
 msgid "Pensé que iba a brincar. Me quedé viendo el papel como veinte minutos. Dígame usted qué haría. Y no me conteste por la hacienda: contésteme como paciente."
-msgstr ""
+msgstr "I thought I'd jump for joy. I looked at the paper for about twenty minutes. Tell me what you would do. And don't answer for the hacienda: answer me as a patient."
 
 #: data/residents.json
 msgctxt "data:residents:residents.dra_sibaja.steps.traslado.choices.irse:choice"
 msgid "Decirle que se lo ganó, que se vaya"
-msgstr ""
+msgstr "Tell her she earned it, she should go"
 
 #: data/residents.json
 msgctxt "data:residents:residents.dra_sibaja.steps.traslado.choices.irse:after"
 msgid "Le dio un abrazo rápido, de médica, de esos que de paso revisan la espalda. Dejó las llaves, una lista de quién miente sobre la sal y una venda, «por mientras»."
-msgstr ""
+msgstr "She gave you a quick hug, a doctor's hug, the kind that checks your back in passing. She left the keys, a list of who lies about salt, and a bandage, \"for the meantime\"."
 
 #: data/residents.json
 msgctxt "data:residents:residents.dra_sibaja.steps.traslado.choices.quedarse:choice"
 msgid "Decirle que aquí hace falta"
-msgstr ""
+msgstr "Tell her she's needed here"
 
 #: data/residents.json
 msgctxt "data:residents:residents.dra_sibaja.steps.traslado.choices.quedarse:after"
 msgid "«Eso no se vale», dijo. «En seis años nadie me lo había dicho». Dobló el papel en cuatro y calzó con él la camilla, que cojeaba."
-msgstr ""
+msgstr "\"That isn't fair,\" she said. \"In six years nobody had told me that.\" She folded the paper in four and wedged it under the examination table, which wobbled."
 
 #: data/residents.json
 msgctxt "data:residents:residents.dra_sibaja.steps.seis_dias:title"
 msgid "Seis días"
-msgstr ""
+msgstr "Six days"
 
 #: data/residents.json
 msgctxt "data:residents:residents.dra_sibaja.steps.seis_dias.lines.0:text"
 msgid "Duré seis días. Tres horas de presa para llegar y tres para volver. Al sexto entró un señor con un Cadejo prendido del ruedo y el sistema pidió un código. Yo lo tenía. En todo ese hospital, solo yo. Y ya ve, aquí estoy, desempacando."
-msgstr ""
+msgstr "I lasted six days. Three hours of traffic to get there and three to get back. On the sixth, a man came in with a Cadejo hanging from his trouser leg, and the system asked for a code. I had it. In that whole hospital, only I did. And as you can see, here I am, unpacking."
 
 #: data/residents.json
 msgctxt "data:residents:residents.dra_sibaja.steps.seis_dias.lines.1:text"
 msgid "Le dieron el campo a un compañero. Me llamó al sexto día: tres horas de presa y la máquina del café mala. Y le había entrado un señor con un Cadejo prendido del ruedo. Le dicté el código por teléfono. Se quedó callado y me preguntó si aquí había plaza."
-msgstr ""
+msgstr "The position went to a colleague. He called me on the sixth day: three hours of traffic, and the coffee machine was broken. And a man had come in with a Cadejo hanging from his trouser leg. I dictated the code over the phone. He went quiet, and then asked me if there were any openings here."
 
 #: data/residents.json
 msgctxt "data:residents:residents.dra_sibaja.steps.seis_dias.lines.2:text"
 msgid "El señor de los jueves trajo mangos. No sé de qué año serán, pero están buenísimos."
-msgstr ""
+msgstr "The Thursday gentleman brought mangoes. I don't know what year they're from, but they're excellent."
 
 #: data/residents.json
 msgctxt "data:residents:residents.dra_sibaja.steps.seis_dias.choices.mango:choice"
 msgid "Comerse un mango con sal"
-msgstr ""
+msgstr "Eat a mango with salt"
 
 #: data/residents.json
 msgctxt "data:residents:residents.dra_sibaja.steps.seis_dias.choices.mango:after"
 msgid "Comieron de pie, inclinados sobre la pila, como se debe. La doctora buscó el código para eso y no lo halló. Lo inventó: «Tarde buena, sin complicaciones»."
-msgstr ""
+msgstr "You ate standing up, bent over the sink, the proper way. The doctor looked up the code for it and there wasn't one. She made it up: \"Good afternoon, no complications.\""
 
 #: data/residents.json
 msgctxt "data:residents:residents.dra_sibaja.steps.seis_dias.choices.rotulo:choice"
 msgid "Pagarle un rótulo nuevo"
-msgstr ""
+msgstr "Pay for a new sign"
 
 #: data/residents.json
 msgctxt "data:residents:residents.dra_sibaja.steps.seis_dias.choices.rotulo:after"
 msgid "«Se atiende lo que venga». Lo clavó ella misma y le quedó chueco. El jueves, a las cuatro, amaneció derecho. Nadie lo tocó."
-msgstr ""
+msgstr "\"We treat whatever comes in.\" She nailed it up herself, and it came out crooked. On Thursday, at four, it was straight. Nobody had touched it."
 
 #: data/residents.json
 msgctxt "data:residents:residents.dra_sibaja.idle.0:text"
 msgid "Hora de la muerte de {fallen}: la dije en voz alta, como me enseñaron. Para que no pase sin que alguien se dé cuenta."
-msgstr ""
+msgstr "Time of death of {fallen}: I said it out loud, the way I was taught. So it doesn't happen without anyone noticing."
 
 #: data/residents.json
 msgctxt "data:residents:residents.dra_sibaja.idle.1:text"
 msgid "Tengo insumos. Tengo guantes de las dos manos. No me hable, que me despierto."
-msgstr ""
+msgstr "I have supplies. I have gloves for both hands. Don't talk to me, I'll wake up."
 
 #: data/residents.json
 msgctxt "data:residents:residents.dra_sibaja.idle.2:text"
 msgid "Bajaron las consultas por espanto. Subieron las de gastritis. Se llama volver a la normalidad."
-msgstr ""
+msgstr "Visits for frights are down. Visits for gastritis are up. It's called getting back to normal."
 
 #: data/residents.json
 msgctxt "data:residents:residents.dra_sibaja.idle.3:text"
 msgid "Mi compañero llega el lunes, por un año de servicio. Le guardé una silla y no le dije nada más."
-msgstr ""
+msgstr "My colleague arrives on Monday, for a year of service. I kept a chair for him and said nothing else."
 
 #: data/residents.json
 msgctxt "data:residents:residents.dra_sibaja.idle.4:text"
 msgid "Me preguntan si me arrepiento de haber vuelto. En horas de consulta, no."
-msgstr ""
+msgstr "People ask if I regret coming back. During office hours, no."
 
 #: data/residents.json
 msgctxt "data:residents:residents.dra_sibaja.idle.5:text"
 msgid "Me tienen gastado el formulario. Vengan antes. Vengan aunque sea por un dolor de muela."
-msgstr ""
+msgstr "You people have worn out my form. Come in sooner. Come in even if it's only for a toothache."
 
 #: data/residents.json
 msgctxt "data:residents:residents.dra_sibaja.idle.6:text"
 msgid "Respire hondo. No, en serio, respire. Mucha gente llega aquí sin haberlo hecho."
-msgstr ""
+msgstr "Deep breath. No, seriously, breathe. A lot of people get here without having done it."
 
 #: data/residents.json
 msgctxt "data:residents:residents.dra_sibaja.idle.7:text"
 msgid "Tome agua. Casi todo empieza por no tomar agua. Lo otro son los espantos."
-msgstr ""
+msgstr "Drink water. Nearly everything starts with not drinking water. The rest is haunts."
 
 #: data/residents.json
 msgctxt "data:residents:residents.dra_sibaja.idle.8:text"
 msgid "Próxima cita disponible: marzo. De cuál año, no me presione."
-msgstr ""
+msgstr "Next available appointment: March. As for the year, don't rush me."
 
 #: data/residents.json
 msgctxt "data:residents:residents.danilo:name"
 msgid "Danilo"
-msgstr ""
+msgstr "Danilo"
 
 #: data/residents.json
 msgctxt "data:residents:residents.danilo:label"
 msgid "Guardabosques del puesto Arenal"
-msgstr ""
+msgstr "Ranger at the Arenal post"
 
 #: data/residents.json
 msgctxt "data:residents:residents.danilo.steps.censo:title"
 msgid "Catorce pizotes"
-msgstr ""
+msgstr "Fourteen coatis"
 
 #: data/residents.json
 msgctxt "data:residents:residents.danilo.steps.censo.lines.0:text"
 msgid "Danilo. Pasá, pero no movás la libreta, que voy contando. Dos dantas, un tepezcuintle, catorce pizotes y un perro negro, grande, con cadena. Salud: regular. Ánimo: malo."
-msgstr ""
+msgstr "Danilo. Come in, but don't move the notebook, I'm in the middle of a count. Two tapirs, one paca, fourteen coatis and a black dog, large, with a chain. Health: fair. Mood: bad."
 
 #: data/residents.json
 msgctxt "data:residents:residents.danilo.steps.censo.lines.1:text"
 msgid "En la capital me devolvieron el informe. Que ese perro no es fauna silvestre y que le busque dueño. Buscáselo vos, a ver."
-msgstr ""
+msgstr "The capital sent my report back. Said that dog isn't wildlife and I should find its owner. You find him, go on."
 
 #: data/residents.json
 msgctxt "data:residents:residents.danilo.steps.censo.choices.contar:choice"
 msgid "Quedarse a contar con él"
-msgstr ""
+msgstr "Stay and count with him"
 
 #: data/residents.json
 msgctxt "data:residents:residents.danilo.steps.censo.choices.contar:after"
 msgid "Contaron hasta que se hizo oscuro. Veintidós especies y una que Danilo no quiso apuntar. «Esa nos estaba contando a nosotros»."
-msgstr ""
+msgstr "You counted until it got dark. Twenty-two species, and one that Danilo wouldn't write down. \"That one was counting us.\""
 
 #: data/residents.json
 msgctxt "data:residents:residents.danilo.steps.censo.choices.firmar:choice"
 msgid "Firmar como responsable del perro"
-msgstr ""
+msgstr "Sign as the person responsible for the dog"
 
 #: data/residents.json
 msgctxt "data:residents:residents.danilo.steps.censo.choices.firmar:after"
 msgid "Quedó inscrito a nombre de la hacienda, con las vacunas pendientes. Danilo le dio una caja de fósforos para la vuelta. «Si lo ves, recordale lo de la rabia»."
-msgstr ""
+msgstr "It was registered in the hacienda's name, vaccinations pending. Danilo gave you a box of matches for the way back. \"If you see it, mention the rabies shot.\""
 
 #: data/residents.json
 msgctxt "data:residents:residents.danilo.steps.radio:title"
 msgid "Cinco y cuarenta"
-msgstr ""
+msgstr "Five forty"
 
 #: data/residents.json
 msgctxt "data:residents:residents.danilo.steps.radio.lines.0:text"
 msgid "Todas las mañanas, a las cinco y cuarenta, me llaman por el radio. «Puesto Arenal, aquí Víquez, sendero dos, sin novedad». Yo le contesto: «Recibido»."
-msgstr ""
+msgstr "Every morning, at five forty, I get a call on the radio. \"Arenal post, this is Víquez, trail two, nothing to report.\" I answer, \"Copy.\""
 
 #: data/residents.json
 msgctxt "data:residents:residents.danilo.steps.radio.lines.1:text"
 msgid "Víquez era mi compañero. Se metió a la niebla a buscar a unos turistas, hace nueve años. Los turistas salieron solos. Estaban en el hotel."
-msgstr ""
+msgstr "Víquez was my partner. He went into the mist to look for some tourists, nine years ago. The tourists came out on their own. They were at the hotel."
 
 #: data/residents.json
 msgctxt "data:residents:residents.danilo.steps.radio.lines.2:text"
 msgid "La doctora Sibaja dijo que era falta de sueño. Entonces le puse el radio. Ahora somos dos los que no dormimos."
-msgstr ""
+msgstr "Dr. Sibaja said it was lack of sleep. So I played her the radio. Now there are two of us not sleeping."
 
 #: data/residents.json
 msgctxt "data:residents:residents.danilo.steps.radio.choices.contestar:choice"
 msgid "Contestar usted, una mañana"
-msgstr ""
+msgstr "Answer it yourself, one morning"
 
 #: data/residents.json
 msgctxt "data:residents:residents.danilo.steps.radio.choices.contestar:after"
 msgid "«Recibido, Víquez», dijo usted. Hubo un silencio largo, con pájaros. «¿Hay gente nueva?», preguntó la voz. «Qué dicha. Danilo solo es malísimo para el café»."
-msgstr ""
+msgstr "\"Copy, Víquez,\" you said. There was a long silence, with birds in it. \"Someone new?\" asked the voice. \"Thank goodness. Left to himself, Danilo makes terrible coffee.\""
 
 #: data/residents.json
 msgctxt "data:residents:residents.danilo.steps.radio.choices.donde:choice"
 msgid "Preguntarle a Víquez dónde está"
-msgstr ""
+msgstr "Ask Víquez where he is"
 
 #: data/residents.json
 msgctxt "data:residents:residents.danilo.steps.radio.choices.donde:after"
 msgid "«No se ve nada», contestó la voz, muy tranquila. «Sigo caminando». Danilo apagó el radio, lo volvió a prender y le dio a usted una batería de repuesto, por si algún día se oye mejor desde allá."
-msgstr ""
+msgstr "\"Can't see a thing,\" the voice answered, perfectly calm. \"Still walking.\" Danilo turned off the radio, turned it back on and gave you a spare battery, in case the signal is ever better from down there."
 
 #: data/residents.json
 msgctxt "data:residents:residents.danilo.steps.despejado:title"
 msgid "Despejado"
-msgstr ""
+msgstr "Clear skies"
 
 #: data/residents.json
 msgctxt "data:residents:residents.danilo.steps.despejado.lines.0:text"
 msgid "Despejó. El sendero dos se ve completo, hasta el mirador. Nueve años sin verlo. Había una danta echada en medio, como si fuera la que cobra la entrada."
-msgstr ""
+msgstr "It cleared up. You can see all of trail two, right up to the lookout. Nine years since I'd seen it. There was a tapir lying in the middle, like it was the one collecting admission."
 
 #: data/residents.json
 msgctxt "data:residents:residents.danilo.steps.despejado.lines.1:text"
 msgid "Hoy a las cinco y cuarenta llamó. «Puesto Arenal, aquí Víquez. Ya veo la caseta». Salí en medias. No había nadie. Pero el portoncito estaba abierto, y adentro olía a café recién hecho. Bueno. Café de verdad."
-msgstr ""
+msgstr "Today at five forty he called. \"Arenal post, this is Víquez. I can see the hut.\" I ran out in my socks. There was nobody. But the little gate was open, and inside it smelled of fresh coffee. Well. Of real coffee."
 
 #: data/residents.json
 msgctxt "data:residents:residents.danilo.steps.despejado.choices.relevo:choice"
 msgid "Decirle que le dé el relevo por radio"
-msgstr ""
+msgstr "Tell him to relieve Víquez over the radio"
 
 #: data/residents.json
 msgctxt "data:residents:residents.danilo.steps.despejado.choices.relevo:after"
 msgid "«Víquez, aquí Arenal. Turno cumplido. Vaya a dormir. Cambio y fuera». Del otro lado apretaron el botón dos veces, que es como se dice gracias cuando no sale la voz."
-msgstr ""
+msgstr "\"Víquez, this is Arenal. Shift complete. Go get some sleep. Over and out.\" On the other end somebody pressed the button twice, which is how you say thank you when your voice won't come out."
 
 #: data/residents.json
 msgctxt "data:residents:residents.danilo.steps.despejado.choices.sendero:choice"
 msgid "Pagar un rótulo: Sendero Víquez"
-msgstr ""
+msgstr "Pay for a sign: Víquez Trail"
 
 #: data/residents.json
 msgctxt "data:residents:residents.danilo.steps.despejado.choices.sendero:after"
 msgid "Un kilómetro ochocientos, dificultad media. Al abrir el hueco para el poste salió una cajita con las iniciales de su abuelo. «Él siempre escogía bien dónde cavar», dijo Danilo."
-msgstr ""
+msgstr "One point eight kilometers, medium difficulty. Digging the hole for the post turned up a little box with your grandfather's initials. \"He always knew where to dig,\" said Danilo."
 
 #: data/residents.json
 msgctxt "data:residents:residents.danilo.steps.informe:title"
 msgid "El informe anual"
-msgstr ""
+msgstr "The annual report"
 
 #: data/residents.json
 msgctxt "data:residents:residents.danilo.steps.informe.lines.0:text"
 msgid "Terminé el informe. Volvieron los yigüirros, hay dos quetzales y un señor con una mula que vende queso. No sé en cuál casilla va él."
-msgstr ""
+msgstr "I finished the report. The thrushes are back, there are two quetzals, and a man with a mule who sells cheese. I don't know which box he goes in."
 
 #: data/residents.json
 msgctxt "data:residents:residents.danilo.steps.informe.lines.1:text"
 msgid "Del perro negro puse: «Se observa menos. Cuando se observa, mueve la cola»."
-msgstr ""
+msgstr "For the black dog I put: \"Observed less often. When observed, wags tail.\""
 
 #: data/residents.json
 msgctxt "data:residents:residents.danilo.steps.informe.lines.2:text"
 msgid "A las cinco y cuarenta ahora canta un pájaro. Siempre el mismo. Yo le contesto «recibido». Uno no sabe."
-msgstr ""
+msgstr "At five forty it's a bird that sings now. Always the same one. I tell it \"copy\". You never know."
 
 #: data/residents.json
 msgctxt "data:residents:residents.danilo.steps.informe.choices.testigo:choice"
 msgid "Firmar el informe como testigo"
-msgstr ""
+msgstr "Sign the report as a witness"
 
 #: data/residents.json
 msgctxt "data:residents:residents.danilo.steps.informe.choices.testigo:after"
 msgid "La capital contestó en dos días, que es un récord: «Aprobado. Favor ampliar lo del perro». Danilo enmarcó la carta y le regaló un café. De los de Víquez. Se nota la diferencia."
-msgstr ""
+msgstr "The capital answered in two days, which is a record: \"Approved. Please expand on the dog.\" Danilo framed the letter and gave you a coffee. The Víquez kind. You can tell the difference."
 
 #: data/residents.json
 msgctxt "data:residents:residents.danilo.steps.informe.choices.quetzal:choice"
 msgid "Pedirle que le enseñe los quetzales"
-msgstr ""
+msgstr "Ask him to show you the quetzals"
 
 #: data/residents.json
 msgctxt "data:residents:residents.danilo.steps.informe.choices.quetzal:after"
 msgid "Salieron a las cuatro, sin hablar. A las seis y doce, uno. Duró lo que dura. Danilo cerró la libreta sin apuntarlo. «Ese no es para la capital», dijo."
-msgstr ""
+msgstr "You left at four, not talking. At twelve past six, one. It lasted as long as it lasts. Danilo closed the notebook without writing it down. \"That one's not for the capital,\" he said."
 
 #: data/residents.json
 msgctxt "data:residents:residents.danilo.idle.0:text"
 msgid "Puse a {fallen} en la libreta. No como fauna. En la página de atrás, donde está Víquez."
-msgstr ""
+msgstr "I put {fallen} in the notebook. Not as wildlife. On the back page, where Víquez is."
 
 #: data/residents.json
 msgctxt "data:residents:residents.danilo.idle.1:text"
 msgid "Hoy hay gente en los senderos. Todos en chancletas. Rezá vos, que yo voy por el botiquín."
-msgstr ""
+msgstr "People on the trails today. All of them in flip-flops. You pray, I'll get the first-aid kit."
 
 #: data/residents.json
 msgctxt "data:residents:residents.danilo.idle.2:text"
 msgid "Los animales volvieron a pasar por el bajo de la hacienda. Ellos saben antes que uno. Felicidades, supongo."
-msgstr ""
+msgstr "The animals are using the low ground by the hacienda again. They know before we do. Congratulations, I suppose."
 
 #: data/residents.json
 msgctxt "data:residents:residents.danilo.idle.3:text"
 msgid "El pájaro de las cinco y cuarenta trajo pareja. Ahora me reportan en estéreo."
-msgstr ""
+msgstr "The five forty bird found a mate. Now I get my report in stereo."
 
 #: data/residents.json
 msgctxt "data:residents:residents.danilo.idle.4:text"
 msgid "Se ve hasta el lago. Me asomo cada rato, por si lo quitan."
-msgstr ""
+msgstr "You can see all the way to the lake. I check every so often, in case they take it away."
 
 #: data/residents.json
 msgctxt "data:residents:residents.danilo.idle.5:text"
 msgid "Si te metés al monte y no ves nada, pará. Lo que se perdió caminando no se halla caminando más rápido."
-msgstr ""
+msgstr "If you go into the forest and can't see anything, stop. What got lost by walking doesn't get found by walking faster."
 
 #: data/residents.json
 msgctxt "data:residents:residents.danilo.idle.6:text"
 msgid "Van quince pizotes. Uno es nuevo o uno es muy rápido."
-msgstr ""
+msgstr "That's fifteen coatis. Either one is new or one is very fast."
 
 #: data/residents.json
 msgctxt "data:residents:residents.danilo.idle.7:text"
 msgid "Si ves una huella más grande que tu zapato, no te probés el zapato."
-msgstr ""
+msgstr "If you see a footprint bigger than your shoe, don't try the shoe on."
 
 #: data/residents.json
 msgctxt "data:residents:residents.danilo.idle.8:text"
 msgid "Shh. Escuchá. ...Nada. Eso es bueno. Hoy no hay nada."
-msgstr ""
+msgstr "Shh. Listen. …Nothing. That's good. Nothing today."
 
 #: data/residents.json
 msgctxt "data:residents:residents.dona_zobeida:name"
 msgid "Doña Zobeida"
-msgstr ""
+msgstr "Doña Zobeida"
 
 #: data/residents.json
 msgctxt "data:residents:residents.dona_zobeida:label"
 msgid "Vendedora de la Feria Nocturna"
-msgstr ""
+msgstr "Stallholder at the Night Market"
 
 #: data/residents.json
 msgctxt "data:residents:residents.dona_zobeida.steps.cajita:title"
 msgid "Lo que no se vende"
-msgstr ""
+msgstr "Not for sale"
 
 #: data/residents.json
 msgctxt "data:residents:residents.dona_zobeida.steps.cajita.lines.0:text"
 msgid "Mire sin miedo, que por mirar cobro aparte. Zobeida. Este anillo perdió a su dueña en un río. Este reloj se cansó de un señor puntual. Yo no vendo cosas: les busco con quién."
-msgstr ""
+msgstr "Look all you like, dear, looking is charged separately. Zobeida. This ring lost its owner in a river. This watch got tired of a punctual man. I don't sell things: I find them somebody."
 
 #: data/residents.json
 msgctxt "data:residents:residents.dona_zobeida.steps.cajita.lines.1:text"
 msgid "Esa cajita no. La cerradura es de Arcadio, que no pregunta. Y sí, el apellido de la tapa es el suyo. ¿Nadie se la había venido a reclamar?"
-msgstr ""
+msgstr "Not that little box. The lock is Arcadio's, and he doesn't ask. And yes, the name on the lid is yours. Nobody had come to claim it?"
 
 #: data/residents.json
 msgctxt "data:residents:residents.dona_zobeida.steps.cajita.choices.oir:choice"
 msgid "Preguntar qué hay adentro"
-msgstr ""
+msgstr "Ask what's inside"
 
 #: data/residents.json
 msgctxt "data:residents:residents.dona_zobeida.steps.cajita.choices.oir:after"
 msgid "«Algo que empeñó su abuelo. No pesa». Se la acercó al oído. No se oía nada, pero era un nada muy particular, como cuando alguien agarra aire para empezar una canción."
-msgstr ""
+msgstr "\"Something your grandfather pawned. It weighs nothing.\" She held it to your ear. There was nothing to hear, but it was a very particular nothing, like someone taking a breath before a song."
 
 #: data/residents.json
 msgctxt "data:residents:residents.dona_zobeida.steps.cajita.choices.ruda:choice"
 msgid "Comprarle otra cosa y no preguntar"
-msgstr ""
+msgstr "Buy something else and don't ask"
 
 #: data/residents.json
 msgctxt "data:residents:residents.dona_zobeida.steps.cajita.choices.ruda:after"
 msgid "Le envolvió un ramo de ruda en papel periódico de un país que ya no existe. «Usted sabe comprar», dijo. «Su abuelo también sabía. Lo que no sabía era vender»."
-msgstr ""
+msgstr "She wrapped a bunch of rue for you in newspaper from a country that no longer exists. \"You know how to buy,\" she said. \"So did your grandfather. What he didn't know was how to sell.\""
 
 #: data/residents.json
 msgctxt "data:residents:residents.dona_zobeida.steps.empeno:title"
 msgid "La prenda"
-msgstr ""
+msgstr "The pledge"
 
 #: data/residents.json
 msgctxt "data:residents:residents.dona_zobeida.steps.empeno.lines.0:text"
 msgid "Su abuelo silbaba. ¿No se lo contaron? Desde el portón hasta el corral, y las vacas se venían solas. En el 57 le faltaba un poquito para completar un pago, y me dejó el silbido en prenda."
-msgstr ""
+msgstr "Your grandfather used to whistle. Didn't they tell you? From the gate to the corral, and the cows came home by themselves. In '57 he was a little short on a payment, and he left me the whistle as security."
 
 #: data/residents.json
 msgctxt "data:residents:residents.dona_zobeida.steps.empeno.lines.1:text"
 msgid "Nunca más silbó. Dijo que volvía por él. Todos dicen. Le puse fecha larga, porque me caía bien."
-msgstr ""
+msgstr "He never whistled again. He said he'd be back for it. They all do. I gave him a long due date, because I liked him."
 
 #: data/residents.json
 msgctxt "data:residents:residents.dona_zobeida.steps.empeno.choices.pagar:choice"
 msgid "Sacarlo del empeño"
-msgstr ""
+msgstr "Redeem it"
 
 #: data/residents.json
 msgctxt "data:residents:residents.dona_zobeida.steps.empeno.choices.pagar:after"
 msgid "Contó los billetes sin verlos y le entregó la cajita. «No la abra aquí», dijo. «Aquí hay mucho ruido y se asusta»."
-msgstr ""
+msgstr "She counted the banknotes without looking at them and handed you the little box. \"Don't open it here,\" she said. \"It's noisy here, and it's easily frightened.\""
 
 #: data/residents.json
 msgctxt "data:residents:residents.dona_zobeida.steps.empeno.choices.cambio:choice"
 msgid "Ofrecerle algo suyo a cambio"
-msgstr ""
+msgstr "Offer her something of yours in exchange"
 
 #: data/residents.json
 msgctxt "data:residents:residents.dona_zobeida.steps.empeno.choices.cambio:after"
 msgid "«No me diga qué», dijo, y le puso un dedo en la frente. «Ya. No le va a hacer falta». Desde entonces usted trata de acordarse de un olor. Era de una cocina. Esa noche en la hacienda nadie durmió bien."
-msgstr ""
+msgstr "\"Don't tell me what,\" she said, and put a finger to your forehead. \"There. You won't miss it.\" Ever since, you've been trying to remember a smell. It was from a kitchen. Nobody at the hacienda slept well that night."
 
 #: data/residents.json
 msgctxt "data:residents:residents.dona_zobeida.steps.empeno.choices.dejar:choice"
 msgid "Dejarlo ahí por ahora"
-msgstr ""
+msgstr "Leave it there for now"
 
 #: data/residents.json
 msgctxt "data:residents:residents.dona_zobeida.steps.empeno.choices.dejar:after"
 msgid "«Bien», dijo. «Lo que se compra con prisa se devuelve con prisa». Y le hizo precio en lo demás, que es como ella dice que alguien le cae bien."
-msgstr ""
+msgstr "\"Good,\" she said. \"What's bought in a hurry gets returned in a hurry.\" And she gave you a price on the rest, which is how she says she likes someone."
 
 #: data/residents.json
 msgctxt "data:residents:residents.dona_zobeida.steps.letra_chica:title"
 msgid "Letra chica"
-msgstr ""
+msgstr "The fine print"
 
 #: data/residents.json
 msgctxt "data:residents:residents.dona_zobeida.steps.letra_chica.lines.0:text"
 msgid "¿Nunca se preguntó por qué ando de noche? Es el permiso. Quise vender lo que otros pierden y firmé con tres señores muy finos. De día no me dejan. Y por cada amuleto limpio, uno de los otros."
-msgstr ""
+msgstr "Did you never wonder why I only work nights? It's the permit. I wanted to sell what other people lose, and I signed with three very elegant gentlemen. They don't let me out by day. And for every clean charm, one of the other kind."
 
 #: data/residents.json
 msgctxt "data:residents:residents.dona_zobeida.steps.letra_chica.lines.1:text"
 msgid "Los malditos del puesto son de ellos. Yo nada más los cargo. Por eso le digo a la gente que lea la etiqueta. Nadie la lee. Yo tampoco leí la mía."
-msgstr ""
+msgstr "The cursed ones on the stall are theirs. I just carry them. That's why I tell people to read the label. Nobody reads it. I didn't read mine either."
 
 #: data/residents.json
 msgctxt "data:residents:residents.dona_zobeida.steps.letra_chica.choices.leer:choice"
 msgid "Leerle el contrato en voz alta"
-msgstr ""
+msgstr "Read her the contract out loud"
 
 #: data/residents.json
 msgctxt "data:residents:residents.dona_zobeida.steps.letra_chica.choices.leer:after"
 msgid "Eran once páginas. En la nueve, en letra de hormiga: «o hasta que alguien le compre sin miedo a plena luz». Se lo hizo leer dos veces. Después guardó los lentes que no había querido confesar que usaba."
-msgstr ""
+msgstr "It was eleven pages. On page nine, in letters the size of ants: \"or until someone buys from her without fear, in broad daylight.\" She made you read it twice. Then she put away the glasses she hadn't wanted to admit she wears."
 
 #: data/residents.json
 msgctxt "data:residents:residents.dona_zobeida.steps.letra_chica.choices.acompanar:choice"
 msgid "Quedarse hasta que recoja el puesto"
-msgstr ""
+msgstr "Stay until she packs up the stall"
 
 #: data/residents.json
 msgctxt "data:residents:residents.dona_zobeida.steps.letra_chica.choices.acompanar:after"
 msgid "Dobló los manteles, apagó el farol y contó los amuletos por el nombre. «Nadie se queda a esta parte», dijo. «A esta hora ya compraron»."
-msgstr ""
+msgstr "She folded the cloths, put out the lantern and counted the charms by name. \"Nobody stays for this part,\" she said. \"By now they've done their buying.\""
 
 #: data/residents.json
 msgctxt "data:residents:residents.dona_zobeida.steps.de_dia:title"
 msgid "Las diez de la mañana"
-msgstr ""
+msgstr "Ten in the morning"
 
 #: data/residents.json
 msgctxt "data:residents:residents.dona_zobeida.steps.de_dia.lines.0:text"
 msgid "Hoy abrí a las diez de la mañana. ¡Qué luz más metiche! A todo se le ve el polvo. Vino una güila, me compró un escapulario y ni parpadeó. Oí que algo se rompía, allá lejos, como un sello."
-msgstr ""
+msgstr "Today I opened at ten in the morning. What a nosy light! You can see the dust on everything. A little girl came, bought a scapular from me and never even blinked. I heard something break, a long way off, like a seal."
 
 #: data/residents.json
 msgctxt "data:residents:residents.dona_zobeida.steps.de_dia.lines.1:text"
 msgid "¿Y la cajita, ya la abrió? Hágalo en el portón, viendo para el corral."
-msgstr ""
+msgstr "And the little box, have you opened it? Do it at the gate, facing the corral."
 
 #: data/residents.json
 msgctxt "data:residents:residents.dona_zobeida.steps.de_dia.lines.2:text"
 msgid "Tenga la cajita. Y tenga lo suyo también: olía a tortilla recién palmeada. No tengo corazón para eso, ni dónde ponerlo."
-msgstr ""
+msgstr "Here, the little box. And here, what's yours, too: it smelled of tortillas fresh off the griddle. I don't have the heart for that, or anywhere to put one."
 
 #: data/residents.json
 msgctxt "data:residents:residents.dona_zobeida.steps.de_dia.lines.3:text"
 msgid "Tenga la cajita. Sin cobro. Voy a empezar cuentas nuevas y no quiero dejar viejas."
-msgstr ""
+msgstr "Here, the little box. No charge. I'm starting new accounts, and I don't want to leave any old ones."
 
 #: data/residents.json
 msgctxt "data:residents:residents.dona_zobeida.steps.de_dia.choices.abrir:choice"
 msgid "Abrirla en el portón"
-msgstr ""
+msgstr "Open it at the gate"
 
 #: data/residents.json
 msgctxt "data:residents:residents.dona_zobeida.steps.de_dia.choices.abrir:after"
 msgid "Fue un silbido de nada, medio desafinado, de los que uno hace sin pensar. Duró del portón al corral. Las vacas del vecino, que nunca conocieron a su abuelo, se vinieron solas."
-msgstr ""
+msgstr "It was nothing much of a whistle, a bit off-key, the kind you do without thinking. It lasted from the gate to the corral. The neighbor's cows, who never met your grandfather, came home by themselves."
 
 #: data/residents.json
 msgctxt "data:residents:residents.dona_zobeida.steps.de_dia.choices.guardar:choice"
 msgid "Guardarla sin abrir"
-msgstr ""
+msgstr "Keep it unopened"
 
 #: data/residents.json
 msgctxt "data:residents:residents.dona_zobeida.steps.de_dia.choices.guardar:after"
 msgid "La puso en la repisa, junto a la carta. Algunas noches, si no hay viento, la cajita agarra aire. Todavía no se decide. No hay prisa."
-msgstr ""
+msgstr "You put it on the shelf, next to the letter. Some nights, when there's no wind, the little box takes a breath. It hasn't made up its mind yet. There's no rush."
 
 #: data/residents.json
 msgctxt "data:residents:residents.dona_zobeida.idle.0:text"
 msgid "Me ofrecieron algo de {fallen}. No lo compré. Hay cosas que se devuelven a la casa."
-msgstr ""
+msgstr "Somebody offered me something of {fallen}'s. I didn't buy it. There are things that go back home."
 
 #: data/residents.json
 msgctxt "data:residents:residents.dona_zobeida.idle.1:text"
 msgid "Hoy amanecí generosa. Aproveche, que se me quita."
-msgstr ""
+msgstr "I woke up generous today. Make the most of it, it wears off."
 
 #: data/residents.json
 msgctxt "data:residents:residents.dona_zobeida.idle.2:text"
 msgid "A los tres señores finos no los he vuelto a ver. Me quedaron debiendo un paraguas. Que se lo queden."
-msgstr ""
+msgstr "I haven't seen the three elegant gentlemen again. They still owe me an umbrella. They can keep it."
 
 #: data/residents.json
 msgctxt "data:residents:residents.dona_zobeida.idle.3:text"
 msgid "De noche vengo por costumbre. De día, por gusto. Se ve más gente y menos dientes."
-msgstr ""
+msgstr "At night I come out of habit. By day, because I like it. You see more people and fewer teeth."
 
 #: data/residents.json
 msgctxt "data:residents:residents.dona_zobeida.idle.4:text"
 msgid "Usted compra mucho amuleto. Le voy a decir algo contra mi negocio: también sirve devolverse a tiempo."
-msgstr ""
+msgstr "You buy a lot of charms. I'll tell you something against my own business: turning back in time also works."
 
 #: data/residents.json
 msgctxt "data:residents:residents.dona_zobeida.idle.5:text"
 msgid "Antes me preguntaban si esto protege. Ahora me preguntan si esto combina. Ustedes me cambiaron la clientela."
-msgstr ""
+msgstr "They used to ask me if this protects. Now they ask me if this matches. You lot have changed my clientele."
 
 #: data/residents.json
 msgctxt "data:residents:residents.dona_zobeida.idle.6:text"
 msgid "Ese no es para usted. Ese tampoco. Ese lo está viendo a usted desde que llegó."
-msgstr ""
+msgstr "That one isn't for you. Nor is that one. That one has been looking at you since you got here."
 
 #: data/residents.json
 msgctxt "data:residents:residents.dona_zobeida.idle.7:text"
 msgid "¿Garantía? Corazón, si yo diera garantías no andaría de noche."
-msgstr ""
+msgstr "A guarantee? Darling, if I gave guarantees I wouldn't be working nights."
 
 #: data/residents.json
 msgctxt "data:residents:residents.dona_zobeida.idle.8:text"
 msgid "Regatee, regatee. Si no regatea se me ofenden las cosas."
-msgstr ""
+msgstr "Haggle, go on, haggle. If you don't haggle, the things take offense."
 
 #: data/residents.json
 msgctxt "data:residents:residents.don_delfin:name"
 msgid "Don Delfín"
-msgstr ""
+msgstr "Don Delfín"
 
 #: data/residents.json
 msgctxt "data:residents:residents.don_delfin:label"
 msgid "Sepulturero del Cementerio de la Hacienda"
-msgstr ""
+msgstr "Gravedigger of the Hacienda Cemetery"
 
 #: data/residents.json
 msgctxt "data:residents:residents.don_delfin.steps.inquilinos:title"
 msgid "Los inquilinos"
-msgstr ""
+msgstr "The tenants"
 
 #: data/residents.json
 msgctxt "data:residents:residents.don_delfin.steps.inquilinos.lines.0:text"
 msgid "Shh, pasito, que están dormidos. Delfín, el que cuida. Aquella es doña Eduviges, que no perdona. Aquel, don Cheo, que debe. Yo los riego a todos por igual."
-msgstr ""
+msgstr "Shh, softly, they're asleep. Delfín, I look after them. Over there is doña Eduviges, who doesn't forgive. That's don Cheo, who owes. I water them all the same."
 
 #: data/residents.json
 msgctxt "data:residents:residents.don_delfin.steps.inquilinos.lines.1:text"
 msgid "¿Ve la mata de chayote? Nació sola encima de un avaro. Da dos por semana, ni uno más."
-msgstr ""
+msgstr "See the chayote vine? It came up by itself on top of a miser. Gives two a week, not one more."
 
 #: data/residents.json
 msgctxt "data:residents:residents.don_delfin.steps.inquilinos.choices.regar:choice"
 msgid "Ayudarle a regar"
-msgstr ""
+msgstr "Help him with the watering"
 
 #: data/residents.json
 msgctxt "data:residents:residents.don_delfin.steps.inquilinos.choices.regar:after"
 msgid "Le tocó la fila de los maestros. Hay que echarles despacio y sin hacer charco, porque corrigen."
-msgstr ""
+msgstr "You got the teachers' row. You have to pour slowly and not leave a puddle, because they correct you."
 
 #: data/residents.json
 msgctxt "data:residents:residents.don_delfin.steps.inquilinos.choices.pinto:choice"
 msgid "Compartirle un gallo pinto"
-msgstr ""
+msgstr "Share a gallo pinto with him"
 
 #: data/residents.json
 msgctxt "data:residents:residents.don_delfin.steps.inquilinos.choices.pinto:after"
 msgid "Comieron en el murito. «De los cuatro mejores que he probado», dijo, «y las otras tres cocineras ya viven aquí». Le regaló una bolsita de tierra de la buena, de la del fondo."
-msgstr ""
+msgstr "You ate on the little wall. \"One of the four best I've ever had,\" he said, \"and the other three cooks live here now.\" He gave you a little bag of the good soil, from the far end."
 
 #: data/residents.json
 msgctxt "data:residents:residents.don_delfin.steps.maleza:title"
 msgid "Donde da el sol"
-msgstr ""
+msgstr "Where the sun falls"
 
 #: data/residents.json
 msgctxt "data:residents:residents.don_delfin.steps.maleza.lines.0:text"
 msgid "A {fallen} {lo|la} puse donde da el sol de la mañana. Como no {lo|la} conocí, le fui preguntando: cómo tomaba el café, si roncaba, a quién había que avisarle. Uno pregunta igual."
-msgstr ""
+msgstr "I put {fallen} where the morning sun falls. I never got to know {him|her}, so I asked as I went: how {he|she} took {his|her} coffee, if {he|she} snored, who ought to be told. One asks anyway."
 
 #: data/residents.json
 msgctxt "data:residents:residents.don_delfin.steps.maleza.lines.1:text"
 msgid "Si viene y no sabe qué decir, no diga nada. Traiga algo que hacer con las manos. Yo siempre tengo maleza."
-msgstr ""
+msgstr "If you come and don't know what to say, don't say anything. Bring something to do with your hands. I always have weeds."
 
 #: data/residents.json
 msgctxt "data:residents:residents.don_delfin.steps.maleza.choices.arrancar:choice"
 msgid "Quedarse a arrancar maleza"
-msgstr ""
+msgstr "Stay and pull weeds"
 
 #: data/residents.json
 msgctxt "data:residents:residents.don_delfin.steps.maleza.choices.arrancar:after"
 msgid "Media hora después, sin levantar la vista del zacate, usted ya estaba hablando. Delfín hizo como que no oía. Es buenísimo haciendo como que no oye."
-msgstr ""
+msgstr "Half an hour later, without looking up from the grass, you were already talking. Delfín pretended not to hear. He's wonderful at pretending not to hear."
 
 #: data/residents.json
 msgctxt "data:residents:residents.don_delfin.steps.maleza.choices.contarle:choice"
 msgid "Contarle cómo era"
-msgstr ""
+msgstr "Tell him what they were like"
 
 #: data/residents.json
 msgctxt "data:residents:residents.don_delfin.steps.maleza.choices.contarle:after"
 msgid "Escuchó con el sombrero en la mano y repitió el nombre dos veces, para aprendérselo. «Listo», dijo. «Ahora ya somos dos los que nos acordamos»."
-msgstr ""
+msgstr "He listened with his hat in his hand and said the name twice, to learn it. \"There,\" he said. \"Now there are two of us who remember.\""
 
 #: data/residents.json
 msgctxt "data:residents:residents.don_delfin.steps.de_pie:title"
 msgid "Enterrado de pie"
-msgstr ""
+msgstr "Buried standing up"
 
 #: data/residents.json
 msgctxt "data:residents:residents.don_delfin.steps.de_pie.lines.0:text"
 msgid "La de su abuelo es aquella, la del fondo. ¿Le extraña que sea tan angosta? Es que está de pie. Así lo pidió, viendo para la hacienda y con los zapatos puestos. Tuve que cavar para abajo lo que nunca he cavado para el lado."
-msgstr ""
+msgstr "Your grandfather's is that one, at the far end. Does it seem narrow to you? That's because he's standing up. That's how he asked for it, facing the hacienda and with his shoes on. I had to dig down what I've never dug across."
 
 #: data/residents.json
 msgctxt "data:residents:residents.don_delfin.steps.de_pie.lines.1:text"
 msgid "«Delfín», me dijo, «si un día se abre aquello, quiero que me agarre parado»."
-msgstr ""
+msgstr "\"Delfín,\" he told me, \"if that thing opens one day, I want it to find me on my feet.\""
 
 #: data/residents.json
 msgctxt "data:residents:residents.don_delfin.steps.de_pie.lines.2:text"
 msgid "El campo de al lado también lo compró él. Normalito, acostado. Sin nombre. No dijo para quién. Yo le corto el zacate, por si acaso."
-msgstr ""
+msgstr "He bought the plot next to it, too. An ordinary one, lying down. No name on it. He didn't say who for. I keep the grass cut, just in case."
 
 #: data/residents.json
 msgctxt "data:residents:residents.don_delfin.steps.de_pie.choices.mio:choice"
 msgid "Preguntarle si es para usted"
-msgstr ""
+msgstr "Ask him if it's for you"
 
 #: data/residents.json
 msgctxt "data:residents:residents.don_delfin.steps.de_pie.choices.mio:after"
 msgid "«Ay, no», se rió, bajito. «A la gente de esa casa se le nota cuando va a durar». Y después, más serio: «Si fuera el suyo, yo no se lo enseñaba»."
-msgstr ""
+msgstr "\"Oh, no,\" he laughed, very quietly. \"With the people from that house, you can tell when they're going to last.\" And then, more seriously: \"If it were yours, I wouldn't have shown it to you.\""
 
 #: data/residents.json
 msgctxt "data:residents:residents.don_delfin.steps.de_pie.choices.flores:choice"
 msgid "Dejarle unas flores al abuelo"
-msgstr ""
+msgstr "Leave your grandfather some flowers"
 
 #: data/residents.json
 msgctxt "data:residents:residents.don_delfin.steps.de_pie.choices.flores:after"
 msgid "Las puso paradas, para que hicieran juego. Desde ahí se ve la hacienda completa. Se ve también su ventana, la de usted. El abuelo escogió bien."
-msgstr ""
+msgstr "You stood them upright, to match. From there you can see the whole hacienda. You can see your window, too. Your grandfather chose well."
 
 #: data/residents.json
 msgctxt "data:residents:residents.don_delfin.steps.sin_nombre:title"
 msgid "El campo sin nombre"
-msgstr ""
+msgstr "The plot with no name"
 
 #: data/residents.json
 msgctxt "data:residents:residents.don_delfin.steps.sin_nombre.lines.0:text"
 msgid "Busqué el recibo de aquel campo. Dice: «Pagado, 1962. Para el primero que vuelva». La quema del cañal fue ese año. De aquella cuadrilla no volvió ninguno."
-msgstr ""
+msgstr "I looked for the receipt for that plot. It says: \"Paid, 1962. For the first one who comes back.\" The fire in the cane was that year. Out of that crew, not one came back."
 
 #: data/residents.json
 msgctxt "data:residents:residents.don_delfin.steps.sin_nombre.lines.1:text"
 msgid "Hasta ahora. Ahí quedó el sombrero de Chemo, el de Nury. Le queda grandecito el campo, pero dicen que él dormía atravesado."
-msgstr ""
+msgstr "Until now. That's where Chemo's hat is, Nury's Chemo. The plot is a little big for it, but they say he slept sideways."
 
 #: data/residents.json
 msgctxt "data:residents:residents.don_delfin.steps.sin_nombre.lines.2:text"
 msgid "Nury vino a preguntar si ahí cabía un sombrero. Le dije que cabe y sobra. Lo pensó y dijo que no, que en la cantina tiene mejor música."
-msgstr ""
+msgstr "Nury came to ask if a hat would fit there. I told her there's room to spare. She thought about it and said no, he has better music at the cantina."
 
 #: data/residents.json
 msgctxt "data:residents:residents.don_delfin.steps.sin_nombre.lines.3:text"
 msgid "Desde que se apagó el cañal, el zacate de ahí amanece aplastado. Como si alguien llegara muy cansado y se echara un ratito."
-msgstr ""
+msgstr "Ever since the cane went out, that grass is flat in the mornings. As if someone came in very tired and lay down for a little while."
 
 #: data/residents.json
 msgctxt "data:residents:residents.don_delfin.steps.sin_nombre.choices.lapida:choice"
 msgid "Pagarle una lápida para los de la quema"
-msgstr ""
+msgstr "Pay for a stone for the ones from the fire"
 
 #: data/residents.json
 msgctxt "data:residents:residents.don_delfin.steps.sin_nombre.choices.lapida:after"
 msgid "«Los que ya venían». Delfín la limpió con la manga. Debajo del recibo, su abuelo había dejado algo envuelto para quien preguntara. Usted preguntó."
-msgstr ""
+msgstr "\"The ones who were on their way.\" Delfín wiped it with his sleeve. Under the receipt, your grandfather had left something wrapped up for whoever asked. You asked."
 
 #: data/residents.json
 msgctxt "data:residents:residents.don_delfin.steps.sin_nombre.choices.zacate:choice"
 msgid "Cortarle usted el zacate esta vez"
-msgstr ""
+msgstr "Cut the grass yourself this time"
 
 #: data/residents.json
 msgctxt "data:residents:residents.don_delfin.steps.sin_nombre.choices.zacate:after"
 msgid "Quedó disparejo. Delfín lo miró con la cabeza de lado y dijo que así estaba bien, que se veía que lo había cortado alguien de la familia."
-msgstr ""
+msgstr "It came out uneven. Delfín looked at it with his head to one side and said it was fine like that, you could tell it had been cut by family."
 
 #: data/residents.json
 msgctxt "data:residents:residents.don_delfin.steps.culantro:title"
 msgid "El que cuida"
-msgstr ""
+msgstr "The one who looks after them"
 
 #: data/residents.json
 msgctxt "data:residents:residents.don_delfin.steps.culantro.lines.0:text"
 msgid "Le voy a enseñar el mío. Allá, contra la tapia, donde corre airecito. Ya lo tengo cavado, para no darle trabajo a nadie. Mientras tanto le sembré culantro."
-msgstr ""
+msgstr "I'm going to show you mine. Over there, by the wall, where there's a little breeze. I've already dug it, so as not to put anyone to any trouble. In the meantime I've planted cilantro in it."
 
 #: data/residents.json
 msgctxt "data:residents:residents.don_delfin.steps.culantro.lines.1:text"
 msgid "Los de su cuadrilla se portan muy bien. De noche conversan. A veces se ríen. Eso antes, aquí, no se oía."
-msgstr ""
+msgstr "Your crew are very well behaved. At night they talk. Sometimes they laugh. You never used to hear that here."
 
 #: data/residents.json
 msgctxt "data:residents:residents.don_delfin.steps.culantro.lines.2:text"
 msgid "Ustedes no me han traído a nadie. No sabe cuánto se lo agradezco. Se lo digo también de parte de los de aquí, que ya están apretados."
-msgstr ""
+msgstr "You haven't brought me anyone. You don't know how grateful I am. I'm also speaking for the ones already here, who are packed in as it is."
 
 #: data/residents.json
 msgctxt "data:residents:residents.don_delfin.steps.culantro.lines.3:text"
 msgid "Cuando me toque, no me ponga «descansó». Póngame «anda regando»."
-msgstr ""
+msgstr "When my turn comes, don't put \"at rest\". Put \"out watering\"."
 
 #: data/residents.json
 msgctxt "data:residents:residents.don_delfin.steps.culantro.choices.llevar:choice"
 msgid "Llevarse un rollito de culantro"
-msgstr ""
+msgstr "Take home a little bunch of cilantro"
 
 #: data/residents.json
 msgctxt "data:residents:residents.don_delfin.steps.culantro.choices.llevar:after"
 msgid "Esa noche la olla de carne de la hacienda supo mejor que nunca. Nadie preguntó de dónde era el culantro. Mejor."
-msgstr ""
+msgstr "That night the hacienda's beef stew tasted better than ever. Nobody asked where the cilantro was from. Just as well."
 
 #: data/residents.json
 msgctxt "data:residents:residents.don_delfin.idle.0:text"
 msgid "Ya acomodé a {fallen}. Le tocó buena vecindad. Le dejé la candela prendida, por ser la primera noche."
-msgstr ""
+msgstr "I've settled {fallen} in. A nice neighborhood. I left the candle lit, seeing as it's the first night."
 
 #: data/residents.json
 msgctxt "data:residents:residents.don_delfin.idle.1:text"
 msgid "Hoy hay visita. Vienen con flores, con café, con reclamos. A los de abajo les encanta."
-msgstr ""
+msgstr "There are visitors today. They bring flowers, coffee, complaints. The ones down there love it."
 
 #: data/residents.json
 msgctxt "data:residents:residents.don_delfin.idle.2:text"
 msgid "Su abuelo se acostó. No me pregunte cómo lo sé. Son cosas que uno siente en el zacho."
-msgstr ""
+msgstr "Your grandfather has lain down. Don't ask me how I know. It's something you feel in the hoe."
 
 #: data/residents.json
 msgctxt "data:residents:residents.don_delfin.idle.3:text"
 msgid "El culantro va por el tercer corte. Si me descuido me muero y no quedo ni con hueco."
-msgstr ""
+msgstr "The cilantro's on its third cutting. If I'm not careful I'll die and won't even have a hole."
 
 #: data/residents.json
 msgctxt "data:residents:residents.don_delfin.idle.4:text"
 msgid "Me están llenando la fila del sol. No se lo digo como reclamo. Se lo digo para que coman bien y se amarren los zapatos."
-msgstr ""
+msgstr "You're filling up my sunny row. I don't say it to complain. I say it so you'll eat properly and tie your shoelaces."
 
 #: data/residents.json
 msgctxt "data:residents:residents.don_delfin.idle.5:text"
 msgid "Todavía no me ha dado trabajo. Siga así, que yo prefiero las matas."
-msgstr ""
+msgstr "You haven't given me any work yet. Keep it up, I prefer the plants."
 
 #: data/residents.json
 msgctxt "data:residents:residents.don_delfin.idle.6:text"
 msgid "Pise por el caminito, por favorcito. Ahí no, que ese es quisquilloso."
-msgstr ""
+msgstr "Keep to the little path, if you'd be so kind. Not there, that one's touchy."
 
 #: data/residents.json
 msgctxt "data:residents:residents.don_delfin.idle.7:text"
 msgid "Los vivos dejan flores. A los difuntos lo que les gusta es que les cuenten."
-msgstr ""
+msgstr "The living leave flowers. What the dead like is being told things."
 
 #: data/residents.json
 msgctxt "data:residents:residents.don_delfin.idle.8:text"
 msgid "Hoy amanecieron tranquilitos. Fue que llovió."
-msgstr ""
+msgstr "They woke up nice and quiet today. It's because it rained."
 
 #: data/skills.json
 msgctxt "data:skills:skills.machetazo:name"
