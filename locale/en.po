@@ -7113,7 +7113,7 @@ msgstr "no upgrade"
 
 #: scripts/hacienda/hacienda_hub.gd:2484
 msgid "Sin novedades esta semana"
-msgstr "No news this week"
+msgstr "No news"
 
 #: scripts/hacienda/hacienda_hub.gd:808
 msgid "Sin rasgos ni enfermedades."
