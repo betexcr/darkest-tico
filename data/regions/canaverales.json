@@ -18,6 +18,12 @@
   "light_decay_per_move": 9,
   "objective_reward_colones": 1300,
   "region_level": 1,
+  "difficulty_mods": {
+    "_doc": "P7-07 / P9-98 (2026-12-23): this region's tiers on top of progression.json (resolve_system.gd expedition), so that every region clears near the middle of the tier's band with the parties that reach it (docs/playtests/2026-12-23-p9-98.md).",
+    "aprendiz": { "enemy_hp": 0.97, "enemy_dmg": 0.97, "enemy_stress": 0.97 },
+    "veterano": { "enemy_hp": 1.05, "enemy_dmg": 1.05, "enemy_stress": 1.05 },
+    "campeon": { "enemy_hp": 1.1, "enemy_dmg": 1.1, "enemy_stress": 1.1 }
+  },
   "hazards": [
     {
       "id": "fuego_en_el_canal",

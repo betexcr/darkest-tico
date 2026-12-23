@@ -4562,8 +4562,8 @@
         },
         "campeon": {
           "text": "Ya no toca a misa: toca a muerto, y cada campanada pesa más que la anterior.",
-          "cycle": {"every": 3},
-          "summon": {"id": "animas_procesion", "every": 3, "max_alive": 2, "max_total": 3, "text": "toca a difuntos y la procesión de ánimas le contesta"},
+          "cycle": {"every": 4},
+          "summon": {"id": "animas_procesion", "every": 3, "max_alive": 1, "max_total": 2, "text": "toca a difuntos y la procesión de ánimas le contesta"},
           "phases": [{"at_hp_pct": 35, "text": "La campana se raja y suena más fea que nunca: la Campanera toca con rabia.", "self_applies": {"status": "chiva", "turns": 4, "mods": {"dmg_pct": 20}}}],
           "replace_skills": {
             "campanada_en_la_nuca": {

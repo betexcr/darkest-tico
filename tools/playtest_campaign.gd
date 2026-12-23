@@ -39,6 +39,13 @@ extends SceneTree
 ##                     all), and starts with a party that has just reached it there: the lowest level the
 ##                     region takes, the highest skill rank that level allows (at most 4), the best weapon
 ##                     and armor from level 3 on. Add --start-level and friends to change that party
+##   --checkpoints DIR P9-98: write the hacienda as it was at the start of the week in which a campaign could
+##                     first send a full party of the right level to each region and difficulty (stage "first"),
+##                     and again LATE_WEEKS later ("late"), as saves: <tier>__<region>__<stage>__s<seed>c<n>.json
+##   --from DIR        with --tier (and --region): start from those saves instead of a new campaign and play one
+##                     week each, so a tier is measured with the parties that really reach it there. The number of
+##                     files is the number of expeditions (--missions N takes the first N of each region);
+##   --stage S         first (default) | late
 ##   --rows PATH       append one JSON line per expedition to PATH (tools/mission_report.py)
 ##   --real-ui         draw the whole expedition screen (about 50 times slower; tools/fast_expedition_screen.gd)
 ##   --party a,b,c,d   force the class mix (hero ids from data/heroes.json): every campaign
@@ -179,7 +186,7 @@ const SINK_NAMES := {"provisions": "Provisions", "heal_items": "Healing items", 
 var _gs
 var _loader
 var _scene: PackedScene
-var _opts := {"missions": 0, "campaigns": 3, "weeks": 8, "seed": 1, "route": "full", "difficulty": "aprendiz", "set": [], "party": [], "region": "",
+var _opts := {"checkpoints": "", "from": "", "stage": "first", "missions": 0, "campaigns": 3, "weeks": 8, "seed": 1, "route": "full", "difficulty": "aprendiz", "set": [], "party": [], "region": "",
 	"clauses": [], "start-level": 0, "start-ranks": 1, "start-gear": 0, "start-colones": -1, "quiet": false, "real-ui": false, "mission": "", "length": "", "tier": "", "rows": "", "trial": -1, "log": false}
 var _finished: String = ""
 var _uses: Dictionary = {}
@@ -198,6 +205,13 @@ var _paths_taken: int = 0
 ## P6-51: how far each campaign got (_progress), and whether --telemetry is on.
 var _campaigns: Array = []
 var _telemetry_on: bool = false
+## --checkpoints (P9-98): this week's hacienda, and the weeks already written ("tier__region" -> week).
+const LATE_WEEKS := 8
+var _week_start: Dictionary = {}
+var _seen: Dictionary = {}
+var _campaign_no: int = 0
+## --from: [region path, file] still to play.
+var _saves: Array = []
 
 
 func _initialize() -> void:
@@ -237,7 +251,13 @@ func _run() -> void:
 			seed(hash([int(_opts["seed"]), _trial]))
 			_opts["mission"] = _cells[c % _cells.size()][0]
 			_opts["length"] = _cells[c % _cells.size()][1]
+		_campaign_no = c + 1
+		if not _saves.is_empty():
+			_opts["region"] = _saves[c][0]
+			_opts["start-ranks"] = 1
 		_new_campaign()
+		if not _saves.is_empty():
+			_load_checkpoint(str(_saves[c][1]))
 		var rows: Array = []
 		for w in int(_opts["weeks"]):
 			if _living_roster().is_empty() and _cheapest_recruit() < 0:
@@ -301,7 +321,7 @@ func _parse_args() -> void:
 			"--rotate":
 				ROTATE_AFTER = int(val)
 				k += 1
-			"--route", "--difficulty", "--region", "--mission", "--length", "--tier", "--rows":
+			"--route", "--difficulty", "--region", "--mission", "--length", "--tier", "--rows", "--checkpoints", "--from", "--stage":
 				_opts[flag.trim_prefix("--")] = val
 				k += 1
 			"--telemetry":
@@ -349,8 +369,10 @@ func _setup_missions() -> void:
 	if str(_opts["region"]) == "all":
 		_opts["region"] = ""
 		_tour = RegionProgressScript.entries().filter(func(e): return not bool(e.get("final", false))).map(func(e): return str(e["path"]))
+	if str(_opts["from"]) != "":
+		_find_saves()
 	if str(_opts["mission"]) == "":
-		_opts["mission"] = MissionsScript.BOSS if int(_opts["missions"]) > 0 else "mix"
+		_opts["mission"] = MissionsScript.BOSS if int(_opts["missions"]) > 0 or str(_opts["from"]) != "" else "mix"
 	if str(_opts["mission"]) == "all":
 		var lengths: Array = MissionsScript.data()["lengths"].map(func(l): return str(l["id"])) if str(_opts["length"]) == "" else [str(_opts["length"])]
 		_cells = [[MissionsScript.BOSS, ""]]
@@ -375,6 +397,7 @@ func _new_campaign() -> void:
 		_bot = BotMissionsScript.new(_gs)
 		_bot.route = str(_opts["route"])
 	_bot.new_campaign()
+	_seen.clear()
 	if not _tour.is_empty():
 		_opts["region"] = _tour[_trial % _tour.size()]
 		_trial += 1 if _cells.is_empty() else 0
@@ -400,7 +423,7 @@ func _new_campaign() -> void:
 		_gs.party.clear()
 		for id in _opts["party"]:
 			_add_forced_hero(str(id))
-	if str(_opts["tier"]) != "":
+	if str(_opts["tier"]) != "" and _saves.is_empty():
 		_tier_party()
 	# --start-level and friends: a party as it would be on reaching that difficulty.
 	if int(_opts["start-colones"]) >= 0:
@@ -432,6 +455,46 @@ func _new_campaign() -> void:
 		h["hp"] = int(h["hp_max"])
 
 
+## --checkpoints (P9-98): this week's start, the first time a party of the right level can go there and
+## the first time LATE_WEEKS or more after.
+func _checkpoint(region: String, tier: String) -> void:
+	var key: String = tier + "__" + region
+	if not _seen.has(key):
+		_seen[key] = int(_gs.week)
+	var since: int = int(_gs.week) - int(_seen[key])
+	if since != 0 and (since < LATE_WEEKS or _seen.has(key + "__late")):
+		return
+	if since != 0:
+		_seen[key + "__late"] = true
+	DirAccess.make_dir_recursive_absolute(str(_opts["checkpoints"]))
+	var f := FileAccess.open("%s/%s__%s__s%dc%d.json" % [_opts["checkpoints"], key, "first" if since == 0 else "late", int(_opts["seed"]), _campaign_no], FileAccess.WRITE)
+	f.store_string(JSON.stringify(_week_start))
+	f.close()
+
+
+## --from: the saves of --tier in the order of --region (or the five regular regions).
+func _find_saves() -> void:
+	var files: Array = Array(DirAccess.get_files_at(str(_opts["from"])))
+	files.sort()
+	var paths: Array = _tour if not _tour.is_empty() else [str(_opts["region"])]
+	for p in paths:
+		var pre: String = "%s__%s__%s__" % [_opts["tier"], RegionProgressScript.entry_by_path(p).get("id", "?"), _opts["stage"]]
+		var own: Array = files.filter(func(f): return str(f).begins_with(pre))
+		for f in own.slice(0, int(_opts["missions"]) if int(_opts["missions"]) > 0 else own.size()):
+			_saves.append([p, str(_opts["from"]).path_join(f)])
+	_tour = []
+	_opts["campaigns"] = _saves.size()
+	_opts["weeks"] = 1
+
+
+func _load_checkpoint(path: String) -> void:
+	var d: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(path))
+	_gs.apply_save_data(d["save"])
+	_gs.selected_mission_region_path = str(_opts["region"])
+	for u in d["streak"]:
+		_streak[int(u)] = int(d["streak"][u])
+
+
 ## --tier: the party of someone who has just reached that difficulty in this region.
 func _tier_party() -> void:
 	var lvl: int = int(_gs.selected_expedition(str(_opts["tier"]), str(_opts["region"]) if str(_opts["region"]) != "" else _gs.selected_mission_region_path).get("min_level", 0))
@@ -458,6 +521,8 @@ func _play_week() -> Dictionary:
 	var row: Dictionary = {"week": _gs.week, "colones_start": _gs.colones, "event": str(_gs.active_event().get("name", "—")),
 		"hunger": 0, "unfed": 0, "disarmed": 0, "careful": 0, "trap_hits": 0, "curios": 0, "camped": false,
 		"items_used": 0, "fled": false}
+	if str(_opts["checkpoints"]) != "":
+		_week_start = {"save": _gs.to_save_dict(), "streak": _streak.duplicate()}
 	_hub(row)
 	var lvl: Array = _gs.party.map(func(h): return int(h.get("resolve_level", 0)))
 	row["party"] = "/".join(PackedStringArray(_gs.party.map(func(h): return _short(str(h.get("class_name", "?"))))))
@@ -593,6 +658,8 @@ func _hub(row: Dictionary) -> void:
 		for o in options:
 			var plan: Dictionary = _plan_party(pool, _gs.selected_expedition(o[1], o[0]))
 			plan["path"] = o[0]
+			if str(_opts["checkpoints"]) != "" and int(plan["size"]) >= 4 and int(plan["cost"]) == 0:
+				_checkpoint(str(RegionProgressScript.entry_by_path(o[0]).get("id", "?")), o[1])
 			plan["offer"] = o[2]
 			plan["goal"] = _goal(o[0], o[1])
 			plan["danger"] = _danger(plan["expedition"])
@@ -1390,7 +1457,7 @@ func _append_row(row: Dictionary) -> void:
 	var f := FileAccess.open(str(_opts["rows"]), FileAccess.READ_WRITE if FileAccess.file_exists(str(_opts["rows"])) else FileAccess.WRITE)
 	f.seek_end()
 	var out: Dictionary = {"seed": int(_opts["seed"]), "route": str(_opts["route"])}
-	for k in ["campaign", "week", "ending", "colones_end", "reliquias_end", "roster", "season", "paths", "bonds", "combos", "region", "difficulty", "mission", "length", "levels", "result", "fled_fight", "gave_up", "deaths", "rooms_total", "rooms_seen", "moves",
+	for k in ["campaign", "week", "party", "ending", "colones_end", "reliquias_end", "roster", "season", "paths", "bonds", "combos", "region", "difficulty", "mission", "length", "levels", "result", "fled_fight", "gave_up", "deaths", "rooms_total", "rooms_seen", "moves",
 			"max_stress", "stress_start", "stress_end", "stress_up", "breaks", "gained", "used", "bill", "xp", "reliquias", "fragmentos", "have", "need", "done", "pay_pct",
 			"tally", "guest_hp", "light_end", "unfed", "hunger", "camps"]:
 		if row.has(k):
