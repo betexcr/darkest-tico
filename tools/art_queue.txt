@@ -2,8 +2,4 @@
 #   python tools/sd_local.py --only <ids>     (prompts in tools/art_manifest.json; look at each one before committing)
 # Remove a line when its picture is committed.
 item_mapa_corregido
-item_escama_de_don_pargo
 item_mechon_del_manchado
-item_cuerda_de_los_nudos
-bg_pozo
-enemy_fogon_endemoniado

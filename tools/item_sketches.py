@@ -447,10 +447,33 @@ def stove_monster():
     return p.done()
 
 
+def land_map():
+    p = Pad()
+    p.poly([(66, 126), (180, 104), (296, 128), (446, 104), (452, 396), (300, 420), (184, 394), (72, 418)], BONE_DARK)
+    p.poly([(60, 116), (174, 94), (174, 384), (66, 408)], (206, 186, 142))
+    p.poly([(174, 94), (290, 118), (294, 408), (174, 384)], (186, 164, 120))
+    p.poly([(290, 118), (440, 94), (446, 384), (294, 408)], (212, 192, 148))
+    p.line([(82, 176), (130, 190), (176, 230), (232, 236), (290, 284), (354, 292), (434, 340)], (66, 104, 128), 9)
+    for x, y in ((102, 256), (132, 282), (96, 312), (142, 330), (116, 352), (318, 160), (346, 178), (330, 206)):
+        p.poly([(x - 13, y + 12), (x, y - 17), (x + 13, y + 12)], (70, 92, 58))
+        p.line([(x, y + 12), (x, y + 20)], (72, 50, 34), 4)
+    for x, y in ((212, 152), (244, 142), (262, 166)):
+        p.line([(x - 18, y + 14), (x, y - 14), (x + 18, y + 14)], (92, 70, 48), 5)
+    old = [(196, 374), (222, 318), (268, 330), (330, 356), (398, 376)]
+    for a, b in zip(old, old[1:]):  # the old, crossed-out line
+        p.line([a, ((a[0] + b[0]) / 2, (a[1] + b[1]) / 2)], (120, 100, 74), 4)
+    p.line([(192, 366), (206, 286), (262, 208), (336, 246), (410, 214), (424, 130)], (176, 30, 26), 9)
+    for x, y in ((206, 286), (262, 208), (336, 246), (410, 214)):
+        p.oval(x, y, 9, 9, (176, 30, 26))
+    p.oval(394, 322, 24, 24, None, (92, 70, 48), 4)
+    p.poly([(394, 290), (402, 322), (394, 354), (386, 322)], (92, 70, 48))
+    return p.done(-5)
+
+
 SKETCHES = {"domino": domino, "ace": ace, "horseshoe": horseshoe, "nail": nail, "keys": keys, "radio": radio, "cowbell": cowbell, "spur": spur,
             "handbell": handbell, "chalk": chalk, "bulb": bulb, "cartridge": cartridge, "brush": brush, "candy": candy,
             "mallet": mallet, "gourd": gourd, "splinter": splinter, "dark_cowbell": dark_cowbell,
-            "scale": scale, "tuft": tuft, "knots": knots, "well_shaft": well_shaft, "stove_monster": stove_monster}
+            "scale": scale, "tuft": tuft, "knots": knots, "well_shaft": well_shaft, "stove_monster": stove_monster, "land_map": land_map}
 
 
 if __name__ == "__main__":
