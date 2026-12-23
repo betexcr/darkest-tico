@@ -59,7 +59,7 @@ DATA_FIELDS = ["name", "description", "desc", "text", "title", "label", "fail_te
                "key_text", "missing_text", "boss_name", "boss_label", "intro", "after", "choice", "hint",
                "ready_text", "key_name", "encounter_text", "date", "epilogue_title", "sealed_text",
                "objective", "tracker", "tracker_back", "done_text", "tally", "carry_note", "tax_note", "again",
-               "lost_text"]
+               "lost_text", "walk_label"]
 DATA_MAPS = ["class_names", "note_by", "families", "element_text", "family_text", "labels",
              "bullets", "level_names", "landings"]
 TSCN_PROPS = ("text", "tooltip_text", "title", "placeholder_text", "ok_button_text",

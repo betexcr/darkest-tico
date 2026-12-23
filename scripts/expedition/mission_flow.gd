@@ -193,7 +193,7 @@ func add_guest_button(box: Container) -> void:
 	var b := Button.new()
 	b.name = "Guest"
 	b.text = screen.tr("Atender a %s") % GameState.guest_name()
-	b.tooltip_text = screen.tr("Curar con una venda o cambiar quién carga.")
+	b.tooltip_text = screen.tr("Curar o cambiar quién carga.")
 	b.pressed.connect(func():
 		if screen._mode == screen.Mode.EXPLORE:
 			open_guest())
@@ -203,13 +203,13 @@ func add_guest_button(box: Container) -> void:
 ## Who carries the neighbour, and their bandages. Without a decision yet there is no way out but taking one.
 func open_guest() -> void:
 	var g: Dictionary = GameState.mission["guest"]
-	screen._open_event(GameState.guest_name(), screen.tr("PV %d de %d. No pelea, y los espantos le tiran igual. A cuestas recibe la mitad de cada golpe, pero quien carga anda más lento y esquiva menos. Un héroe en Guardia le tapa los golpes.") % [int(g["hp"]), int(g["hp_max"])])
+	screen._open_event(GameState.guest_name().left(1).to_upper() + GameState.guest_name().substr(1), screen.tr("PV %d de %d. No pelea, y los espantos le tiran igual. A cuestas recibe la mitad de cada golpe, pero quien carga anda más lento y esquiva menos. Un héroe en Guardia le tapa los golpes.") % [int(g["hp"]), int(g["hp_max"])])
 	for h in GameState.party:
 		var uid: int = int(h.get("uid", 0))
 		if not bool(h.get("dead", false)) and not GameState.is_lost(h) and uid != int(g["carrier"]):
 			_button(screen.tr("Que cargue %s") % str(h.get("name", "?")), func(): _set_carrier(uid))
 	if int(g["carrier"]) != 0:
-		_button(screen.tr("Que camine por su cuenta"), func(): _set_carrier(0))
+		_button(GameState.guest_walk_label(), func(): _set_carrier(0))
 	if int(g["hp"]) < int(g["hp_max"]):
 		var item: String = str(GameState.get_item(GameState.guest_heal_item()).get("name", ""))
 		_button(screen.tr("Curar (gasta %s)") % item, func():
