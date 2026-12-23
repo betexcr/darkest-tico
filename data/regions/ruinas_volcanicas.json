@@ -22,9 +22,9 @@
   "region_level": 3,
   "difficulty_mods": {
     "_doc": "P7-07 / P9-98 (2026-12-23): this region's tiers on top of progression.json (resolve_system.gd expedition), so that every region clears near the middle of the tier's band with the parties that reach it (docs/playtests/2026-12-23-p9-98.md).",
-    "aprendiz": { "enemy_hp": 1.17, "enemy_dmg": 1.13, "enemy_stress": 1.13 },
-    "veterano": { "enemy_hp": 0.97, "enemy_dmg": 0.97, "enemy_stress": 0.97 },
-    "campeon": { "enemy_hp": 0.89, "enemy_dmg": 0.91, "enemy_stress": 0.91 }
+    "aprendiz": { "enemy_hp": 1.2, "enemy_dmg": 1.15, "enemy_stress": 1.15 },
+    "veterano": { "enemy_hp": 0.95, "enemy_dmg": 0.95, "enemy_stress": 0.95 },
+    "campeon": { "enemy_hp": 0.9, "enemy_dmg": 0.92, "enemy_stress": 0.92 }
   },
   "hazards": [
     {
