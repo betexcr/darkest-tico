@@ -1,0 +1,206 @@
+#!/usr/bin/env python3
+"""Rough drawings of simple objects that the image model gets wrong from words alone (a domino, a playing
+card, a horseshoe...). An entry of art_manifest.json with `"sketch": "<name>"` starts from one of these:
+sd_local.py paints over it (img2img, `sketch_strength`, 0.55 by default) instead of starting from noise.
+
+  python tools/item_sketches.py out.png      all of them on one sheet
+"""
+import math
+import random
+import sys
+
+from PIL import Image, ImageDraw, ImageFilter
+
+K = 2  # drawn this much larger, then reduced
+IRON, IRON_LIGHT, IRON_DARK = (92, 84, 80), (158, 146, 134), (44, 38, 38)
+RUST, BRASS, BRASS_LIGHT, BRASS_DARK = (124, 70, 42), (160, 122, 58), (226, 190, 110), (84, 58, 28)
+BONE, BONE_DARK, INK = (214, 200, 164), (150, 132, 98), (22, 18, 20)
+
+
+def _xy(p):
+    return [(x * K, y * K) for x, y in p]
+
+
+class Pad:
+    def __init__(self):
+        self.im = Image.new("RGB", (512 * K, 512 * K), (14, 12, 14))
+        self.d = ImageDraw.Draw(self.im)
+        for r in range(250, 0, -5):  # a faint glow behind the object
+            c = int(14 + (250 - r) * 0.13)
+            self.oval(256, 256, r, r, (c, c - 3, c - 4))
+
+    def oval(self, x, y, rx, ry, fill=None, line=None, w=1):
+        self.d.ellipse([(x - rx) * K, (y - ry) * K, (x + rx) * K, (y + ry) * K], fill=fill, outline=line, width=w * K)
+
+    def poly(self, pts, fill):
+        self.d.polygon(_xy(pts), fill=fill)
+
+    def line(self, pts, fill, w):
+        self.d.line(_xy(pts), fill=fill, width=w * K, joint="curve")
+        for x, y in (pts[0], pts[-1]):
+            self.oval(x, y, w / 2, w / 2, fill)
+
+    def box(self, x0, y0, x1, y1, r, fill, line=None, w=1):
+        self.d.rounded_rectangle([x0 * K, y0 * K, x1 * K, y1 * K], r * K, fill=fill, outline=line, width=w * K)
+
+    def done(self, angle=0.0):
+        im = self.im.rotate(angle, resample=Image.BICUBIC, fillcolor=(14, 12, 14)).resize((512, 512), Image.LANCZOS)
+        rnd = random.Random(7)  # a little grain, so the model has something to paint with
+        px = im.load()
+        for y in range(512):
+            for x in range(512):
+                n = rnd.randint(-9, 9)
+                px[x, y] = tuple(max(0, min(255, c + n)) for c in px[x, y])
+        return im.filter(ImageFilter.GaussianBlur(0.8))
+
+
+def domino():
+    p = Pad()
+    p.box(166, 66, 362, 466, 24, BONE_DARK)
+    p.box(158, 56, 350, 454, 24, BONE)
+    p.line([(172, 255), (336, 255)], INK, 6)
+    for top in (56, 255):
+        for x in (202, 306):
+            for y in (46, 100, 154):
+                p.oval(x, top + y, 17, 17, INK)
+    return p.done(-14)
+
+
+def ace():
+    p = Pad()
+    p.box(142, 62, 378, 462, 18, BONE_DARK)
+    p.box(134, 54, 370, 452, 18, BONE)
+
+    def spade(x, y, s):
+        p.oval(x - 34 * s, y + 18 * s, 36 * s, 36 * s, INK)
+        p.oval(x + 34 * s, y + 18 * s, 36 * s, 36 * s, INK)
+        p.poly([(x, y - 80 * s), (x - 67 * s, y + 6 * s), (x, y + 40 * s), (x + 67 * s, y + 6 * s)], INK)
+        p.poly([(x, y + 14 * s), (x - 26 * s, y + 90 * s), (x + 26 * s, y + 90 * s)], INK)
+
+    spade(252, 250, 1.0)
+    for x, y in ((162, 116), (342, 390)):
+        spade(x, y, 0.2)
+    for x, y in ((162, 80), (342, 426)):
+        p.line([(x - 9, y + 13), (x, y - 13), (x + 9, y + 13)], INK, 5)
+        p.line([(x - 5, y + 4), (x + 5, y + 4)], INK, 4)
+    return p.done(10)
+
+
+def horseshoe():
+    p = Pad()
+    p.oval(256, 60, 10, 10, IRON_LIGHT)  # the nail it hangs from
+
+    def u(rx, ry, col, w, dy=0):
+        pts = [(256 + rx * math.cos(a), 240 + dy - ry * math.sin(a)) for a in [math.pi * i / 40 for i in range(-9, 50)]]
+        p.line(pts, col, w)
+
+    u(130, 150, IRON_DARK, 62, 6)
+    u(130, 150, IRON, 54)
+    u(138, 158, RUST, 10)
+    u(118, 138, IRON_LIGHT, 5)
+    for i in (-3, 4, 11, 29, 36, 43):
+        a = math.pi * i / 40
+        p.oval(256 + 130 * math.cos(a), 240 - 150 * math.sin(a), 8, 8, INK)
+    return p.done()
+
+
+def nail():
+    p = Pad()
+    p.poly([(238, 130), (278, 130), (274, 300), (262, 380), (240, 452), (244, 374), (244, 300)], IRON_DARK)
+    p.poly([(240, 130), (264, 130), (262, 300), (254, 380), (240, 448), (244, 300)], IRON)
+    p.line([(248, 140), (250, 300), (246, 400)], IRON_LIGHT, 4)
+    p.line([(266, 170), (264, 320)], RUST, 6)
+    p.poly([(196, 88), (318, 80), (326, 116), (302, 140), (216, 144), (190, 122)], IRON_DARK)
+    p.poly([(196, 88), (318, 80), (322, 110), (194, 118)], IRON_LIGHT)
+    return p.done(-38)
+
+
+def _key(p, x, y, angle, col, light, size):
+    c, s = math.cos(angle), math.sin(angle)
+
+    def at(u, v):
+        return x + (u * c - v * s) * size, y + (u * s + v * c) * size
+
+    w = int(13 * size)
+    p.line([at(0, 0), at(190, 0)], col, w)
+    p.line([at(10, -3), at(180, -3)], light, 3)
+    for u, h in ((150, 34), (170, 26), (186, 36)):
+        p.line([at(u, 0), at(u, h)], col, int(11 * size))
+    cx, cy = at(-6, 0)
+    p.oval(cx, cy, 28 * size, 28 * size, None, col, int(11 * size))
+
+
+def keys():
+    p = Pad()
+    p.oval(256, 170, 104, 104, None, IRON_DARK, 18)
+    p.oval(256, 168, 102, 102, None, IRON_LIGHT, 7)
+    for k, (deg, col, light) in enumerate([(128, BRASS_DARK, BRASS), (112, IRON, IRON_LIGHT), (52, BRASS_DARK, BRASS), (70, IRON, IRON_LIGHT), (90, BRASS, BRASS_LIGHT)]):
+        a = math.radians(deg)
+        _key(p, 256 + 104 * math.cos(a), 170 + 104 * math.sin(a), a, col, light, 0.92 + 0.03 * k)
+    return p.done()
+
+
+def radio():
+    p = Pad()
+    p.line([(356, 160), (420, 34)], IRON_LIGHT, 6)
+    p.box(92, 158, 432, 420, 22, (40, 26, 22))
+    p.box(84, 150, 424, 410, 22, (112, 50, 40))
+    p.box(98, 164, 410, 396, 14, (62, 32, 28))
+    p.oval(190, 286, 82, 82, INK, BRASS, 6)
+    for dy in range(-64, 65, 16):
+        h = math.sqrt(74 ** 2 - dy ** 2)
+        p.line([(190 - h, 286 + dy), (190 + h, 286 + dy)], BRASS_DARK, 5)
+    p.box(292, 184, 396, 250, 6, BONE, BRASS, 5)
+    for x in range(304, 392, 14):
+        p.line([(x, 198), (x, 214)], INK, 3)
+    p.line([(338, 190), (338, 244)], (170, 40, 30), 4)
+    for x in (318, 370):
+        p.oval(x, 322, 25, 25, BRASS, BRASS_DARK, 4)
+        p.line([(x, 322), (x + 10, 306)], INK, 4)
+    return p.done(4)
+
+
+def cowbell():
+    p = Pad()
+    p.line([(212, 122), (216, 62), (296, 62), (300, 122)], IRON_DARK, 20)
+    p.line([(212, 120), (217, 64), (295, 64), (300, 120)], IRON_LIGHT, 7)
+    p.oval(256, 412, 23, 34, IRON_LIGHT)  # the clapper
+    p.poly([(186, 118), (326, 118), (392, 392), (120, 392)], BRASS_DARK)
+    p.poly([(190, 122), (268, 122), (276, 388), (128, 388)], BRASS)
+    p.poly([(202, 130), (226, 130), (196, 380), (152, 380)], BRASS_LIGHT)
+    p.oval(256, 392, 137, 24, INK, BRASS_DARK, 7)
+    p.oval(256, 408, 21, 28, IRON)
+    p.line([(172, 200), (340, 200)], RUST, 6)
+    return p.done(-9)
+
+
+def spur():
+    p = Pad()
+    pts = [(300 + 130 * math.cos(a), 190 + 104 * math.sin(a)) for a in [math.radians(d) for d in range(60, 301, 8)]]
+    p.line(pts, IRON_DARK, 32)
+    p.line(pts, IRON_LIGHT, 15)
+    for x, y in (pts[0], pts[-1]):
+        p.oval(x, y, 21, 21, BRASS, BRASS_DARK, 5)
+    p.line([(176, 204), (128, 330)], IRON_DARK, 28)
+    p.line([(173, 206), (126, 328)], IRON_LIGHT, 11)
+    star = []
+    for i in range(20):
+        a, r = math.pi * i / 10, 86 if i % 2 == 0 else 38
+        star.append((124 + r * math.cos(a), 372 + r * math.sin(a)))
+    p.poly(star, BRASS)
+    p.oval(124, 372, 25, 25, BRASS_LIGHT, BRASS_DARK, 5)
+    p.oval(124, 372, 7, 7, INK)
+    for x, y in ((40, 288), (214, 300), (222, 446), (34, 452)):
+        p.line([(x - 9, y), (x + 9, y)], (255, 170, 60), 4)
+        p.line([(x, y - 9), (x, y + 9)], (255, 170, 60), 4)
+    return p.done()
+
+
+SKETCHES = {"domino": domino, "ace": ace, "horseshoe": horseshoe, "nail": nail, "keys": keys, "radio": radio, "cowbell": cowbell, "spur": spur}
+
+
+if __name__ == "__main__":
+    sheet = Image.new("RGB", (4 * 260, 2 * 260))
+    for i, f in enumerate(SKETCHES.values()):
+        sheet.paste(f().resize((256, 256)), ((i % 4) * 260, (i // 4) * 260))
+    sheet.save(sys.argv[1])

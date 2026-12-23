@@ -1434,7 +1434,7 @@
         "contrast": 1.15
       },
       "seed": 10311,
-      "subject": "one single old rusty iron horseshoe, U shape with nail holes, hanging from one nail with the open end down",
+      "subject": "one old rusty iron horseshoe with nail holes, open end down, plain black background", "sketch": "horseshoe",
       "style": "dark gothic oil painting, folk horror, dramatic rim lighting, deep shadows, muted earthy colors, painterly, game item icon",
       "negative_extra": "padlock, chain, bar, hook, candle, candles, fire, flame, table, scenery, horse, animal"
     },
@@ -1454,7 +1454,7 @@
         "contrast": 1.15
       },
       "seed": 9512,
-      "subject": "an old dented bronze cowbell with a cracked leather collar, ghostly mist around it, isolated object, close-up, plain black background",
+      "subject": "one old brass cowbell with an iron handle and clapper, plain black background", "sketch": "cowbell",
       "style": "dark gothic oil painting, folk horror, dramatic rim lighting, deep shadows, muted earthy colors, painterly, game item icon",
       "negative_extra": "candle, candles, fire, flame, table, scenery, cow, ox, animal"
     },
@@ -1494,7 +1494,7 @@
         "contrast": 1.15
       },
       "seed": 10321,
-      "subject": "one single old worn playing card, ace of spades, big black spade in the middle, torn yellowed corners",
+      "subject": "one old worn playing card, ace of spades, big black spade in the middle, yellowed paper, plain black background", "sketch": "ace",
       "style": "dark gothic oil painting, folk horror, dramatic rim lighting, deep shadows, muted earthy colors, painterly, game item icon",
       "negative_extra": "cup, coffee, plate, bowl, candle, candles, fire, flame, table, scenery, text, letters, person, hands"
     },
@@ -1614,7 +1614,7 @@
         "contrast": 1.15
       },
       "seed": 10322,
-      "subject": "one single long bent rusty iron nail with a square head, lying on dark wood",
+      "subject": "one long rusty iron coffin nail with a square forged head, plain black background", "sketch": "nail",
       "style": "dark gothic oil painting, folk horror, dramatic rim lighting, deep shadows, muted earthy colors, painterly, game item icon",
       "negative_extra": "tree, roots, landscape, branches, sky, candle, candles, fire, flame, table, scenery, hammer, box"
     },
@@ -2795,7 +2795,7 @@
         "contrast": 1.15
       },
       "seed": 10313,
-      "subject": "a small vintage rectangular portable transistor radio, round speaker grille, tuning dial, extended antenna, leather strap",
+      "subject": "a vintage red portable transistor radio, round speaker grille, tuning dial, two knobs, antenna, plain black background", "sketch": "radio",
       "style": "dark gothic oil painting, folk horror, dramatic rim lighting, deep shadows, muted earthy colors, painterly, game item icon",
       "negative_extra": "round frame, plate, circle, clock, candle, candles, fire, flame, table, scenery, text, letters, person"
     },
@@ -2835,7 +2835,7 @@
         "contrast": 1.15
       },
       "seed": 10312,
-      "subject": "a big iron ring with many old brass keys hanging from it",
+      "subject": "an iron ring with five old brass and iron keys, plain black background", "sketch": "keys",
       "style": "dark gothic oil painting, folk horror, dramatic rim lighting, deep shadows, muted earthy colors, painterly, game item icon",
       "negative_extra": "wheel, gear, blade, machine, candle, candles, fire, flame, table, scenery, person, hands, lock, door"
     },
@@ -6695,15 +6695,15 @@
     {"id": "item_cobija_de_retazos", "out": "assets/items/cobija_de_retazos.png", "size": [512, 512], "out_size": [128, 128], "post": {"brightness": 1.4, "contrast": 1.15}, "seed": 10583, "subject": "a folded old patchwork quilt blanket, colorful worn squares, hand stitched, isolated object, close-up, plain black background", "style": "dark gothic oil painting, folk horror, dramatic rim lighting, deep shadows, muted earthy colors, painterly, game item icon", "negative_extra": "candle, candles, fire, flame, table, scenery, person, hands, text, letters"},
     {"id": "item_fusible_de_la_central", "out": "assets/items/fusible_de_la_central.png", "size": [512, 512], "out_size": [128, 128], "post": {"brightness": 1.4, "contrast": 1.15}, "seed": 10082, "subject": "a large old ceramic electric fuse with blackened copper ends, burnt glass tube, isolated object, close-up, plain black background", "style": "dark gothic oil painting, folk horror, dramatic rim lighting, deep shadows, muted earthy colors, painterly, game item icon", "negative_extra": "candle, candles, fire, flame, table, scenery, person, hands, text, letters"},
     {"id": "item_telefono_de_disco", "out": "assets/items/telefono_de_disco.png", "size": [512, 512], "out_size": [128, 128], "post": {"brightness": 1.4, "contrast": 1.15}, "seed": 10581, "subject": "an old black rotary dial telephone, cracked bakelite, coiled cord, isolated object, close-up, plain black background", "style": "dark gothic oil painting, folk horror, dramatic rim lighting, deep shadows, muted earthy colors, painterly, game item icon", "negative_extra": "candle, candles, fire, flame, table, scenery, person, hands, text, letters"},
-    {"id": "item_espuela_de_chispa", "out": "assets/items/espuela_de_chispa.png", "size": [512, 512], "out_size": [128, 128], "post": {"brightness": 1.4, "contrast": 1.15}, "seed": 10574, "subject": "a small rusty rider spur with a star wheel and a worn leather strap, isolated object, close-up, plain black background", "style": "dark gothic oil painting, folk horror, dramatic rim lighting, deep shadows, muted earthy colors, painterly, game item icon", "negative_extra": "candle, candles, fire, flame, table, scenery, person, hands, text, letters"},
-    {"id": "item_cencerro_del_tercer_aviso", "out": "assets/items/cencerro_del_tercer_aviso.png", "size": [512, 512], "out_size": [128, 128], "post": {"brightness": 1.4, "contrast": 1.15}, "seed": 10534, "subject": "a cracked old iron cowbell with ash stains on a broken leather collar, isolated object, close-up, plain black background", "style": "dark gothic oil painting, folk horror, dramatic rim lighting, deep shadows, muted earthy colors, painterly, game item icon", "negative_extra": "candle, candles, fire, flame, table, scenery, person, hands, text, letters"},
+    {"id": "item_espuela_de_chispa", "out": "assets/items/espuela_de_chispa.png", "size": [512, 512], "out_size": [128, 128], "post": {"brightness": 1.4, "contrast": 1.15}, "seed": 10574, "subject": "one old silver cowboy spur with a brass star rowel, sparks, plain black background", "sketch": "spur", "style": "dark gothic oil painting, folk horror, dramatic rim lighting, deep shadows, muted earthy colors, painterly, game item icon", "negative_extra": "candle, candles, fire, flame, table, scenery, person, hands, text, letters"},
+    {"id": "item_cencerro_del_tercer_aviso", "out": "assets/items/cencerro_del_tercer_aviso.png", "size": [512, 512], "out_size": [128, 128], "post": {"brightness": 1.4, "contrast": 1.15}, "seed": 10534, "subject": "one old dented dark iron cowbell with rust and a leather strap, silent, plain black background", "sketch": "cowbell", "style": "dark gothic oil painting, folk horror, dramatic rim lighting, deep shadows, muted earthy colors, painterly, game item icon", "negative_extra": "candle, candles, fire, flame, table, scenery, person, hands, text, letters"},
     {"id": "item_linterna_del_relevo", "out": "assets/items/linterna_del_relevo.png", "size": [512, 512], "out_size": [128, 128], "post": {"brightness": 1.4, "contrast": 1.15}, "seed": 9913, "subject": "an old heavy metal night watchman flashlight, dented, glass lens, worn paint, isolated object, close-up, plain black background", "style": "dark gothic oil painting, folk horror, dramatic rim lighting, deep shadows, muted earthy colors, painterly, game item icon", "negative_extra": "candle, candles, fire, flame, table, scenery, person, hands, text, letters"},
     {"id": "item_libro_de_novedades", "out": "assets/items/libro_de_novedades.png", "size": [512, 512], "out_size": [128, 128], "post": {"brightness": 1.4, "contrast": 1.15}, "seed": 9780, "subject": "an old thick hardcover logbook with a red cloth spine and a pen tied to it with string, isolated object, close-up, plain black background", "style": "dark gothic oil painting, folk horror, dramatic rim lighting, deep shadows, muted earthy colors, painterly, game item icon", "negative_extra": "candle, candles, fire, flame, table, scenery, person, hands, text, letters"},
     {"id": "item_expediente_de_don_rafael", "out": "assets/items/expediente_de_don_rafael.png", "size": [512, 512], "out_size": [128, 128], "post": {"brightness": 1.4, "contrast": 1.15}, "seed": 10393, "subject": "an old manila medical folder envelope folded in four, coffee stain, worn creases, isolated object, close-up, plain black background", "style": "dark gothic oil painting, folk horror, dramatic rim lighting, deep shadows, muted earthy colors, painterly, game item icon", "negative_extra": "candle, candles, fire, flame, table, scenery, person, hands, text, letters"},
     {"id": "item_ficha_numero_uno", "out": "assets/items/ficha_numero_uno.png", "size": [512, 512], "out_size": [128, 128], "post": {"brightness": 1.4, "contrast": 1.15}, "seed": 10497, "subject": "a round worn brass numbered token with a hole, tarnished, engraved single stroke, isolated object, close-up, plain black background", "style": "dark gothic oil painting, folk horror, dramatic rim lighting, deep shadows, muted earthy colors, painterly, game item icon", "negative_extra": "candle, candles, fire, flame, table, scenery, person, hands, text, letters"},
     {"id": "item_botella_vacia", "out": "assets/items/botella_vacia.png", "size": [512, 512], "out_size": [128, 128], "post": {"brightness": 1.4, "contrast": 1.15}, "seed": 10150, "subject": "one empty clear glass bottle with a cork stopper, old, dusty, isolated object, close-up, plain black background", "style": "dark gothic oil painting, folk horror, dramatic rim lighting, deep shadows, muted earthy colors, painterly, game item icon", "negative_extra": "candle, candles, fire, flame, table, scenery, person, hands, text, letters"},
     {"id": "item_recetario_de_amparo", "out": "assets/items/recetario_de_amparo.png", "size": [512, 512], "out_size": [128, 128], "post": {"brightness": 1.4, "contrast": 1.15}, "seed": 9889, "subject": "a small old recipe notebook with dried medicinal herb leaves pressed between the pages, isolated object, close-up, plain black background", "style": "dark gothic oil painting, folk horror, dramatic rim lighting, deep shadows, muted earthy colors, painterly, game item icon", "negative_extra": "candle, candles, fire, flame, table, scenery, person, hands, text, letters"},
-    {"id": "item_doble_seis_de_memo", "out": "assets/items/doble_seis_de_memo.png", "size": [512, 512], "out_size": [128, 128], "post": {"brightness": 1.4, "contrast": 1.15}, "seed": 9770, "subject": "a single old ivory domino tile, double six, twelve black dots, yellowed and worn, isolated object, close-up, plain black background", "style": "dark gothic oil painting, folk horror, dramatic rim lighting, deep shadows, muted earthy colors, painterly, game item icon", "negative_extra": "candle, candles, fire, flame, table, scenery, person, hands, text, letters"},
+    {"id": "item_doble_seis_de_memo", "out": "assets/items/doble_seis_de_memo.png", "size": [512, 512], "out_size": [128, 128], "post": {"brightness": 1.4, "contrast": 1.15}, "seed": 9770, "subject": "one old ivory domino tile, double six, twelve black dots, worn edges, plain black background", "sketch": "domino", "style": "dark gothic oil painting, folk horror, dramatic rim lighting, deep shadows, muted earthy colors, painterly, game item icon", "negative_extra": "candle, candles, fire, flame, table, scenery, person, hands, text, letters"},
     {"id": "item_tiza_del_buen_sello", "out": "assets/items/tiza_del_buen_sello.png", "size": [512, 512], "out_size": [128, 128], "post": {"brightness": 1.4, "contrast": 1.15}, "seed": 9903, "subject": "a thick stick of white chalk resting on a small folded black cloth, chalk dust, isolated object, close-up, plain black background", "style": "dark gothic oil painting, folk horror, dramatic rim lighting, deep shadows, muted earthy colors, painterly, game item icon", "negative_extra": "candle, candles, fire, flame, table, scenery, person, hands, text, letters"},
     {"id": "item_diploma_en_blanco", "out": "assets/items/diploma_en_blanco.png", "size": [512, 512], "out_size": [128, 128], "post": {"brightness": 1.4, "contrast": 1.15}, "seed": 10566, "subject": "an old rolled paper diploma scroll tied with a faded red ribbon, isolated object, close-up, plain black background", "style": "dark gothic oil painting, folk horror, dramatic rim lighting, deep shadows, muted earthy colors, painterly, game item icon", "negative_extra": "candle, candles, fire, flame, table, scenery, person, hands, text, letters"},
     {"id": "item_campana_de_recreo", "out": "assets/items/campana_de_recreo.png", "size": [512, 512], "out_size": [128, 128], "post": {"brightness": 1.4, "contrast": 1.15}, "seed": 10552, "subject": "a small old brass school hand bell with a worn wooden handle, isolated object, close-up, plain black background", "style": "dark gothic oil painting, folk horror, dramatic rim lighting, deep shadows, muted earthy colors, painterly, game item icon", "negative_extra": "candle, candles, fire, flame, table, scenery, person, hands, text, letters"},
