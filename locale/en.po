@@ -452,7 +452,7 @@ msgstr " · Breakdown: %s"
 
 #: scripts/hacienda/hacienda_hub.gd:1630
 msgid " · Tiene algo que contar"
-msgstr " · Has something to tell"
+msgstr " · A story"
 
 #: scripts/hacienda/hacienda_hub.gd:1628
 #, c-format
@@ -478,7 +478,7 @@ msgstr " ⚠ not enough resolve"
 #: scripts/hacienda/hacienda_hub.gd:1646
 #, c-format
 msgid " ⚠ no va a %s"
-msgstr " ⚠ won't go on %s"
+msgstr " ⚠ not on %s"
 
 #: scripts/hacienda/resident_button.gd:34
 #, c-format
@@ -8064,7 +8064,7 @@ msgstr "◆ %s (%d pts) — %s"
 #: data/achievements.json
 msgctxt "data:achievements:achievements.primer_regreso:name"
 msgid "Volvimos, que ya es algo"
-msgstr "We Came Back, Which Is Something"
+msgstr "We Came Back, at Least"
 
 #: data/achievements.json
 msgctxt "data:achievements:achievements.primer_regreso:text"
