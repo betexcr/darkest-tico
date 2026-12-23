@@ -206,6 +206,10 @@ func _build(h: Dictionary, host: Node) -> Control:
 	ok.text = tr("Entendido")
 	ok.pressed.connect(dismiss)
 	row.add_child(ok)
+	# P9-81: the pad reaches it with LT / RT, and Vista is its "Entendido".
+	Gamepad.badge(ok, "pad_help")
+	card.set_meta("pad_dismiss", dismiss)
+	card.add_to_group("pad_extra")
 	col.add_child(row)
 	# Top-left corner, growing downward.
 	card.anchor_left = 0.0

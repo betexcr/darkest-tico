@@ -1624,9 +1624,14 @@ Every P9 task follows AGENTS §2 and §4, and also:
 - Done when: [x] create, load and delete (with confirmation); [x] the old save is moved, never lost; [x] the report zip includes every slot; [x] tests
 
 ### P9-81 · M · Gamepad
-- Status: `in-progress (Claude Code, betomm/kind-shannon-q7eqk0, 2026-12-22)` · Depends: P7-10 · Spec: `10` "Accessibility"
+- Status: `review` (Claude Code, `betomm/kind-shannon-q7eqk0`, 2026-12-23: the owner has to try it on a real gamepad. Met: [x] an expedition and a week in town with only a gamepad (tests/test_gamepad.gd, from the title screen); [x] prompts switch by themselves; [x] keyboard play unchanged (test_keyboard). Not met: [ ] tried on a real gamepad by the owner.) · Depends: P7-10 · Spec: `10` "Accessibility"
+- Built:
+  - `Gamepad` autoload (scripts/autoload/gamepad.gd): knows the last device used, moves the focus by position in every screen and dialog, never loses it, shows the focused control's hover card, scrolls with the right stick, draws the button prompts. Dialogs and cards get it without any code of theirs.
+  - Bindings in project.godot + scripts/ui/controls.gd; Ajustes → "Controles", Glosario entry `mando`, a hint the first time.
+  - Per screen: scripts/hacienda/hub_pad.gd (LB / RB buildings, LT / RT parts of the screen, X alforja or an item's menu, Y sheet) and scripts/expedition/expedition_pad.gd (d-pad walks, LB / RB target or hero, X alforja, Y sheet, Start the expedition's menu). Equipping, selling and filling a slot without dragging: scripts/ui/item_menu.gd. Names: scripts/ui/letter_grid.gd.
+  - The Casa Comunal page scrolls inside its window (570 px at text size 1.0 and 1.3, resident's button in place; 619 and 700 before).
 - The d-pad already walks the map through `ui_*`. Cover the rest: focus on every screen, combat hotkeys, tabs, tooltips on focus, moving items without dragging, and button prompts that follow the last device used.
-- Done when: [ ] an expedition and a week in town with only a gamepad; [ ] prompts switch by themselves; [ ] keyboard play unchanged (`test_keyboard`); [ ] tried on a real gamepad by the owner
+- Done when: [x] an expedition and a week in town with only a gamepad; [x] prompts switch by themselves; [x] keyboard play unchanged (`test_keyboard`); [ ] tried on a real gamepad by the owner
 
 ### P9-82 · M · Achievements
 - Status: `done` (Claude Code, `betomm/kind-shannon-q7eqk0`, 2026-12-22: All boxes met: 37 achievements, each unlocked by a test (the validator checks it); the 7 secret ones hide name and text; off in `-s` runs.) · Depends: — · Spec: `08`
@@ -1676,9 +1681,14 @@ Every P9 task follows AGENTS §2 and §4, and also:
 - Done when: [ ] no Spanish left on an English screen except chosen names; [ ] placeholders and plurals checked by a script; [ ] UI audit passes in English at 1.0 and 1.3
 
 ### P9-91 · S · Steam Deck check
-- Status: `todo` · Depends: P9-81 · Spec: `06` §4
+- Status: `review` (Claude Code, `betomm/kind-shannon-q7eqk0`, 2026-12-23: needs a real Deck. Met: [x] UI audit at 1280×800 (Spanish and English, text size 1.0 and 1.3, no findings). [x] text meets the Deck's minimum size at the size the game starts with there (one caption, "Armad.", is 8.9 px and "Weapon" in English 8.1 px; both have a card). Not met: [ ] a run on a real Deck (checklist in docs/playtests/2026-12-22-p9-91-steam-deck.md).) · Depends: P9-81 · Spec: `06` §4
+- Built:
+  - `Settings`: on a Steam Deck (`SteamDeck=1`) the game starts at text size 1.3 until the player picks one.
+  - `tools/ui_audit.gd`: `--size`, `--pad`, `--scale`, `--min-cap` and the real height of the letters; Encargos, Controles, Letras and the expedition's menu are audited too.
+  - Sleep: a stick or button held when the machine stops is let go on waking or when the pad disconnects.
+  - The map's letters and legend follow "Tamaño del texto"; the provisions of the Encargos have their card on the numbers.
 - 1280×800, readable text at arm's length, gamepad only, suspend and resume, and the Linux build. Whatever can be checked without the device goes first; the rest needs a real Deck.
-- Done when: [ ] UI audit at 1280×800; [ ] text on screen meets the Deck's minimum size; [ ] owner's or a tester's run on a real Deck
+- Done when: [x] UI audit at 1280×800; [x] text on screen meets the Deck's minimum size; [ ] owner's or a tester's run on a real Deck
 
 ### P9-98 · M · Balance pass over all of P9
 - Status: `todo` · Depends: P9-10e, P9-12, P9-20, P9-22, P9-30, P9-31b · Spec: `01` §6, `04`, `09` §5–6

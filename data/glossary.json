@@ -479,7 +479,23 @@
         "Alforja en la pelea: 1 a 9 usan el artículo, Esc vuelve a las habilidades.",
         "F1 abre este Glosario; en el pueblo, F2 abre el Archivo Familiar."
       ],
-      "see": ["posicion", "guardia", "retirada"]
+      "see": ["mando", "posicion", "guardia", "retirada"]
+    },
+    {
+      "id": "mando",
+      "category": "combate",
+      "title": "Jugar con el mando",
+      "text": "Todo se puede hacer con el mando. La cruceta o la palanca izquierda pasan de un botón a otro, A escoge y B vuelve o cierra. Lo que está marcado enseña su tarjeta sola, como al pasar el mouse. El juego cambia los avisos según lo último que se use: mando, teclado o mouse.",
+      "bullets": [
+        "Mapa: la cruceta camina; LB y RB pasan de héroe; X abre la alforja; los gatillos van a los botones y B vuelve al mapa.",
+        "Pelea: la cruceta recorre las acciones; LB y RB cambian de objetivo; X abre la alforja; Y muestra la ficha del objetivo. Al elegir a quién: cruceta, A confirma y B vuelve.",
+        "Pueblo: LB y RB van de un edificio a otro, también con uno abierto. Los gatillos (LT y RT) saltan a los héroes, la alforja y las barras. Y abre la ficha del héroe.",
+        "Alforja sin arrastrar: X sobre un artículo deja ponérselo a un héroe o venderlo; X sobre un espacio del equipo, llenarlo.",
+        "Tarjetas: LB y RB cambian de pestaña; la palanca derecha baja los textos y los gatillos pasan página. R3 esconde las tarjetas.",
+        "Los nombres se escriben escogiendo letras: Y es espacio, X borra y Menú acepta.",
+        "Vista abre este Glosario y cierra los consejos. La lista completa está en Ajustes, «Controles»."
+      ],
+      "see": ["teclado", "posicion", "guardia"]
     }
   ]
 }

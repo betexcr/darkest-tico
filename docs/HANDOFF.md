@@ -17,6 +17,23 @@ Newest entry first. Every agent session ends by adding an entry here (rules: [..
 
 ---
 
+## 2026-12-23 (117) — P9-81, P9-91 — gamepad and Steam Deck
+- **Agent / branch:** Claude Code (orchestrator + task agent) / `betomm/kind-shannon-q7eqk0`
+- **Status after session:** P9-81 review; P9-91 review.
+- **P9-81:**
+  - Changed: new files above plus pad_nav.gd, pad_glyph.gd, pad_host.gd, focus_card.gd, prompt_bar.gd, controls_card.gd; small hooks in hacienda_hub.gd / .tscn, expedition_screen.gd, archive_card.gd, glossary_card.gd, hint_card.gd, settings_card.gd, skill_button.gd, inventory_slot.gd, equip_slot.gd, town_building.gd. The d-pad code that was in expedition_screen._unhandled_input moved to the host. Doc 10 "Gamepad".
+  - Verified: Full suite 71 of 71 on the merged result (personal quests included). test_gamepad plays title → town (all 10 buildings, shop, equip, rename, Archivo, Glosario, Encargos, a resident, pause card) → an expedition (map, events, a whole camp, fights, then "Abandonar expedición"; an earlier version played one to its end) → back in week 2 with joypad events only, and checks on every page that each button can be reached. Screenshots at 1280×720 and at 1280×800 with text size 1.3 looked at (tools/screens/gamepad_screenshot.gd).
+  - Not verified: a real gamepad (trigger and stick feel, other brands' button order), web builds.
+  - Decided for the owner: Xbox letters for every gamepad; the mouse pointer hides while the pad is in use; the first press on a screen with nothing marked only marks something; the focused control's card opens after 0.3 s and R3 turns them off; Godot has no on-screen keyboard on Windows / Linux, so names are written on a grid of letters.
+  - Next step: the owner plays 10 minutes with a real gamepad; the list to try is in docs/playtests/2026-12-22-p9-91-steam-deck.md.
+- **P9-91:**
+  - Changed: settings.gd, gamepad.gd, map_view.gd, equip_slot.gd, mission_board.gd, tools/ui_audit.gd, tools/ui_audit_lib.gd, tests/test_gamepad.gd, doc 10, docs/playtests/2026-12-22-p9-91-steam-deck.md.
+  - Verified: Full suite 71 of 71 on the merged result (personal quests included). Audits: 168 passes, no findings besides the letter heights. The Linux release build made here with the official templates (111 MB), smoke check passed; stopped for 40 s and continued on a 1280×800 window: goes on, clean quit, no lock left.
+  - Not verified: anything on the device (Vulkan speed, battery, the real pad, Steam's own exit). Ending the process with SIGTERM leaves the session lock, so if Steam ends games that way the next start shows the "closed badly" card.
+  - Decided for the owner: "Muy grande" as the Deck's first text size (at "Normal" most card text has capitals under 9 px).
+  - Next step: somebody with a Deck goes through the 10 points of the checklist.
+- **Next step:** P9-12, P9-30c, P9-10e and P9-90e are being finished; then P9-98 (balance).
+
 ## 2026-12-22 (116) — P9-30a, P9-30b — personal quests: ten of sixteen classes
 - **Agent / branch:** Claude Code (orchestrator + task agent) / `betomm/kind-shannon-q7eqk0`
 - **Status after session:** P9-30a review; P9-30b review.
