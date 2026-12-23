@@ -1296,9 +1296,9 @@ Broken down 2026-12-19 (same mandate). Doc 06 §5: a stable day-1 patch, a hotfi
 - Done when: [x] each cause is known; [ ] the suite passes on Windows and on GitHub
 
 ### P8-12 · S · A Mac build, and 0.8.1-beta
-- Status: `in-progress (Claude Code, release/0.8.1-beta, 2026-12-23)` · Depends: P8-09 · Spec: `14` §2, `10` "Builds"
+- Status: `review` (Claude Code, `release/0.8.1-beta`, 2026-12-23: somebody plays it on a real Mac; the owner tries the Windows zip, merges the branch and publishes) · Depends: P8-09 · Spec: `14` §2, `10` "Builds"
 - Owner 2026-12-23: testers with a Mac need their own build (free: no Apple Developer account), and the next beta, numbered 0.8.1, brings everything in `main` for Windows, Linux and Mac.
-- Done when: [ ] the workflow builds the three and starts each one on its own system; [ ] the draft release holds the three downloads and the steps for Mac; [ ] somebody played it on a real Mac; [ ] the owner published it
+- Done when: [x] the workflow builds the three and starts each one on its own system; [x] the draft release holds the three downloads and the steps for Mac; [ ] somebody played it on a real Mac; [ ] the owner published it
 
 ### P8-11 · S · The game brings its own symbols
 - Status: `todo` · Depends: P8-10 · Spec: `10` "Accessibility"

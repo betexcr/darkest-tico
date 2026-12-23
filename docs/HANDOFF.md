@@ -17,6 +17,17 @@ Newest entry first. Every agent session ends by adding an entry here (rules: [..
 
 ---
 
+## 2026-12-23 (123) — P8-12 — 0.8.1-beta, with a Mac build
+- **Agent / branch:** Claude Code / `release/0.8.1-beta` (from `main` 2f2a6b3)
+- **Status after session:** P8-12 review.
+- **Changed:** `export_presets.cfg` (macOS preset), `tools/build.sh`, `.github/workflows/release.yml` (`macos-smoke` on an Apple-chip and an Intel machine), `tools/release_notes.py` (steps for Mac), `project.godot` (0.8.1-beta, `import_etc2_astc`), `CHANGELOG.md`, docs 10 and 14, press kit, `AGENTS.md`, comment in `campaign_save.gd`.
+- **Verified:** validator 0 errors, 49 known picture warnings; full suite on Windows 73 of 73; `-- --smoke` in the editor. On GitHub: the Linux, Windows and Mac builds end in `SMOKE PASS`; the Mac one also in a window (Apple chip with Metal; Intel with OpenGL) and with a valid signature. Turning `import_etc2_astc` on imports no picture again.
+- **Not verified / risks:** nobody has played the Mac build on a real Mac, nor Vulkan on an Intel one (GitHub's Intel machine can't run any Godot project with Vulkan, doc 10). Not run: `--long`, `--seed random`, the screenshot diff and the soak of doc 14 §2; no real 0.8.0 player save was loaded (the v24 fixture was).
+- **Decided for the owner:** none. The owner chose the number 0.8.1 (doc 14 §1.1 would say 0.9.0 for this many features).
+- **Save version:** v25 closes when 0.8.1-beta is published. The next new saved key makes v26, with `save_v25.json` first. This matters to whoever goes on with P9-98 on `betomm/kind-shannon-q7eqk0`: take in `main` once this is merged.
+- **Decisions needed:** none.
+- **Next step:** the owner tries the Windows zip of the draft (doc 14 §2.8), merges `release/0.8.1-beta` into `main` with a merge commit and presses Publish release. Then P9-98 as entry 122 says.
+
 ## 2026-12-23 (122) — P9 — everything pending written down before a usage limit
 - **Agent / branch:** Claude Code (orchestrator) / `betomm/kind-shannon-q7eqk0`
 - **Status after session:** every P9 task is built and merged except P9-98 (balance, in progress). Open besides it: pictures, P9-90d and P9-99 (people).

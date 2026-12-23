@@ -121,7 +121,14 @@ jobs:
       fail-fast: false
       matrix:
         # Apple chip and Intel: the .app holds a program for each.
-        os: [macos-latest, macos-15-intel]
+        include:
+          - os: macos-latest
+            renderer: ""
+          # This virtual machine's graphics card lacks a Metal function that Vulkan needs: any
+          # Godot project, even an empty one, aborts in vkCreateInstance there (P8-12). Real
+          # Intel Macs have it. So the window is tried with OpenGL.
+          - os: macos-15-intel
+            renderer: "--rendering-method gl_compatibility"
     runs-on: ${{ matrix.os }}
     timeout-minutes: 20
     env:
@@ -152,37 +159,23 @@ jobs:
           grep -q "SMOKE PASS" smoke.log || { echo "No SMOKE PASS"; exit 1; }
           if grep -E "SCRIPT ERROR|Parse Error" smoke.log; then exit 1; fi
       - name: Play it in a window
-        # The Intel machine has no graphics card, so there it only reports (see the next step).
-        id: window
-        continue-on-error: ${{ matrix.os == 'macos-15-intel' }}
         timeout-minutes: 6
         run: |
           mkdir -p shots
           code=0
-          "$APP/Contents/MacOS/Darkest Tico" -- --smoke >shots/window.log 2>&1 || code=$?
+          "$APP/Contents/MacOS/Darkest Tico" ${{ matrix.renderer }} -- --smoke >shots/window.log 2>&1 || code=$?
           cat shots/window.log
           [ "$code" = 0 ] || { echo "The .app in a window ended with code $code"; exit 1; }
           grep -q "SMOKE PASS" shots/window.log || { echo "No SMOKE PASS"; exit 1; }
-          # macOS hides other programs' windows from screencapture here: Godot takes the pictures.
-          "$APP/Contents/MacOS/Darkest Tico" --write-movie "$PWD/shots/title.png" --fixed-fps 10 --quit-after 40 -- --smoke >shots/movie.log 2>&1 || true
+      - name: Pictures
+        # macOS hides other programs' windows from screencapture here, so Godot takes them.
+        continue-on-error: true
+        timeout-minutes: 3
+        run: |
+          "$APP/Contents/MacOS/Darkest Tico" ${{ matrix.renderer }} --resolution 960x540 --write-movie "$PWD/shots/game.png" --fixed-fps 10 --quit-after 40 -- --smoke >shots/movie.log 2>&1 || true
           find shots -name '*.png' | sort | awk 'NR % 10 != 0' | xargs rm -f
           rm -f shots/*.wav
           ls -l shots
-      - name: Why the window failed
-        if: steps.window.outcome == 'failure'
-        run: |
-          system_profiler SPDisplaysDataType
-          sleep 5
-          for f in ~/Library/Logs/DiagnosticReports/*Darkest*; do
-            cp "$f" shots/ && python3 - "$f" <<'EOF'
-          import json, sys
-          d = json.loads(open(sys.argv[1]).read().split("\n", 1)[1])
-          print({k: d.get(k) for k in ("exception", "termination", "asi")})
-          imgs = d["usedImages"]
-          for fr in d["threads"][d["faultingThread"]]["frames"][:25]:
-              print(imgs[fr["imageIndex"]].get("name"), fr.get("symbol", hex(fr["imageOffset"])))
-          EOF
-          done
       - uses: actions/upload-artifact@v4
         if: always()
         with:
