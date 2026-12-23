@@ -5,6 +5,7 @@ extends RefCounted
 const CombatResolverScript := preload("res://scripts/domain/combat_resolver.gd")
 const StatusEffectsScript := preload("res://scripts/domain/status_effects.gd")
 const BalanceScript := preload("res://scripts/domain/balance.gd")
+const RecordsScript := preload("res://scripts/domain/records.gd")
 
 
 ## Town events shift the Virtud chance for one expedition (+0.15 Fiesta patronal, -0.15 Se viene
@@ -55,14 +56,14 @@ static func _resolve_at_100(hero: Dictionary) -> PackedStringArray:
 	var logs: PackedStringArray = PackedStringArray()
 	if str(hero.get("affliction_id", "")) != "" or str(hero.get("virtud_id", "")) != "":
 		return logs
-	if randf() < clampf(BalanceScript.num("stress.quebranto_chance") - virtue_bonus, 0.0, 1.0):
-		var aff: String = AFFLICTIONS[randi() % AFFLICTIONS.size()]
+	if Dice.randf() < clampf(BalanceScript.num("stress.quebranto_chance") - virtue_bonus, 0.0, 1.0):
+		var aff: String = AFFLICTIONS[Dice.randi() % AFFLICTIONS.size()]
 		hero["affliction_id"] = aff
 		hero["virtud_id"] = ""
 		logs.append(ResultTone.bad(I18n.t("%s: ¡Quebranto! (%s)") % [hero.get("name", "?"), affliction_name(aff)]))
 		_spike(hero, "quebranto:" + aff)
 	else:
-		var v: String = VIRTUDES[randi() % VIRTUDES.size()]
+		var v: String = VIRTUDES[Dice.randi() % VIRTUDES.size()]
 		hero["virtud_id"] = v
 		hero["affliction_id"] = ""
 		hero["stress"] = BalanceScript.int_of("stress.virtud_reset")
@@ -140,6 +141,7 @@ static func _apply_colapso(hero: Dictionary) -> PackedStringArray:
 		_spike(hero, "colapso_sobrevive")
 	else:
 		hero["dead"] = true
+		RecordsScript.stamp_death(hero, true)
 		hero["hp"] = 0
 		logs.append(ResultTone.bad(I18n.t("%s no sobrevive el colapso.") % hero.get("name", "?")))
 		_spike(hero, "colapso_muere")
@@ -164,7 +166,7 @@ static func _living_others(hero: Dictionary, party: Array) -> Array:
 
 ## Before a hero acts: returns true if turn is wasted (Cobardía).
 static func hero_turn_blocked(hero: Dictionary) -> bool:
-	if _aff(hero) == "cobardia" and randf() < BalanceScript.num("afflictions.cobardia_skip"):
+	if _aff(hero) == "cobardia" and Dice.randf() < BalanceScript.num("afflictions.cobardia_skip"):
 		add_stress(hero, BalanceScript.int_of("afflictions.cobardia_stress"))
 		return true
 	return false
@@ -172,29 +174,29 @@ static func hero_turn_blocked(hero: Dictionary) -> bool:
 
 ## Paranoia: hero may refuse a heal/buff skill (turn is lost).
 static func refuses_support(hero: Dictionary) -> bool:
-	return _aff(hero) == "paranoia" and randf() < BalanceScript.num("afflictions.paranoia_refuse")
+	return _aff(hero) == "paranoia" and Dice.randf() < BalanceScript.num("afflictions.paranoia_refuse")
 
 
 ## If Ira ciega procs, return a random living ally to receive friendly fire, or {}
 static func ira_ciega_friendly_fire_target(hero: Dictionary, party: Array) -> Dictionary:
 	if _aff(hero) != "ira_ciega":
 		return {}
-	if randf() > BalanceScript.num("afflictions.ira_ciega_chance"):
+	if Dice.randf() > BalanceScript.num("afflictions.ira_ciega_chance"):
 		return {}
 	var others: Array = _living_others(hero, party)
 	if others.is_empty():
 		return {}
-	return others[randi() % others.size()]
+	return others[Dice.randi() % others.size()]
 
 
 static func friendly_fire_damage() -> int:
 	var r: Array = BalanceScript.arr("afflictions.ira_ciega_damage")
-	return randi_range(int(r[0]), int(r[1]))
+	return Dice.randi_range(int(r[0]), int(r[1]))
 
 
 ## Bravata: on attack, chance to waste Luz showing off. Returns light to subtract (0 if no proc).
 static func bravata_light_cost(hero: Dictionary) -> int:
-	if _aff(hero) == "bravata" and randf() < BalanceScript.num("afflictions.bravata_chance"):
+	if _aff(hero) == "bravata" and Dice.randf() < BalanceScript.num("afflictions.bravata_chance"):
 		return BalanceScript.int_of("afflictions.bravata_light")
 	return 0
 
@@ -202,7 +204,7 @@ static func bravata_light_cost(hero: Dictionary) -> int:
 ## Desesperanza: after taking a hit, chance to spread stress to the rest of the party.
 static func spread_despair(hero: Dictionary, party: Array) -> PackedStringArray:
 	var logs: PackedStringArray = PackedStringArray()
-	if hero.get("dead", false) or _aff(hero) != "desesperanza" or randf() >= BalanceScript.num("afflictions.desesperanza_chance"):
+	if hero.get("dead", false) or _aff(hero) != "desesperanza" or Dice.randf() >= BalanceScript.num("afflictions.desesperanza_chance"):
 		return logs
 	logs.append(I18n.t("%s (desesperanza): «¡Aquí nos morimos todos!»") % hero.get("name", "?"))
 	for h in _living_others(hero, party):
@@ -213,7 +215,7 @@ static func spread_despair(hero: Dictionary, party: Array) -> PackedStringArray:
 ## Abnegación: a living ally may step in front of an attack aimed at target. Returns protector or {}.
 static func find_protector(target: Dictionary, party: Array) -> Dictionary:
 	for h in _living_others(target, party):
-		if _vir(h) == "abnegacion" and not h.get("al_borde", false) and randf() < BalanceScript.num("afflictions.abnegacion_chance"):
+		if _vir(h) == "abnegacion" and not h.get("al_borde", false) and Dice.randf() < BalanceScript.num("afflictions.abnegacion_chance"):
 			return h
 	return {}
 

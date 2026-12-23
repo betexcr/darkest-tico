@@ -1,28 +1,48 @@
 extends Node
 
-## Campaign save, user://save.json (P1-19 hardening, after the dev save was lost on 2026-11-12).
+## Campaign saves: three slots, user://save_1.json … save_3.json (P9-80), each written safely by
+## scripts/data/safe_file.gd with its own `.bak` (P1-19 hardening, after the dev save was lost on
+## 2026-11-12).
 ## - Headless `-s` scripts (tests, tools/sim_combat.gd, tools/screens/*) never read or write the
-##   real save. Several of them can run at once; one that read a half-written file used to start
-##   a new game and save it over the owner's save.
-## - A save is written to a temp file, read back, the previous good save becomes `.bak`, and only
-##   then is the temp file renamed into place. A crash mid-write leaves the old save intact.
+##   real saves. Several of them can run at once; one that read a half-written file used to start
+##   a new game and save it over the owner's save. A test turns this on for a scratch folder:
+##   `base_dir = dir; enabled = true; start()`.
 ## - A save that fails to load is never overwritten: it is copied aside
-##   (save.broken-<unix time>.json) and the `.bak` is loaded instead when it is readable.
+##   (save_1.broken-<unix time>.json) and the `.bak` is loaded instead when it is readable.
 ## - A save from a newer build (its "version" > SAVE_VERSION, P8-02, doc 14 §5.1) is neither
-##   loaded nor overwritten: `newer_save_version` says so and the title screen asks first.
+##   loaded nor overwritten: its slot says so, and freeing the slot moves it aside.
+## - Up to 0.7.0-beta there was one save, user://save.json: `move_legacy()` moves it (with its
+##   `.bak`) to the first free slot at start, whatever is inside it (doc 13 §2).
+## - Two keys belong to this service, not to GameState: "saved_at" (unix time) and "opened" (a
+##   counter that goes up each time a slot is opened, so "Continuar" finds the last one played
+##   even when the computer's clock is wrong).
 
-const SAVE_PATH := "user://save.json"
+const SafeFile := preload("res://scripts/data/safe_file.gd")
+const RegionProgressScript := preload("res://scripts/domain/region_progress.gd")
+const StoryScript := preload("res://scripts/domain/story.gd")
 
-## Where the campaign is saved. Tests point it at a scratch folder.
-var save_path: String = SAVE_PATH
-## False while a `-s` script runs: save_game() and load_game() do nothing.
+const SLOT_COUNT := 3
+const SLOT_FILE := "save_%d.json"
+## The only save of the builds before P9-80.
+const LEGACY_FILE := "save.json"
+
+## Where the saves live. Tests point it at a scratch folder.
+var base_dir: String = "user://"
+## False while a `-s` script runs: nothing is read or written.
 var enabled: bool = true
-## True once there is a campaign worth continuing (P7-01 title screen "Continuar"): a save was
-## loaded at start, or the player has entered the town this session. A first run starts false.
+## The slot GameState's campaign belongs to (0 = none: a fresh campaign nobody has started).
+var active_slot: int = 0
+## True once there is a campaign in memory worth continuing: a slot was opened or started, or
+## the player has entered the town this session. A first run starts false.
 var campaign_started: bool = false
-## P8-02: the version of a save.json written by a newer build (0 = none). While it is set, the
-## save is left alone; `set_aside_newer()` moves it out of the way for a new campaign.
-var newer_save_version: int = 0
+## True when the old user://save.json is still waiting because the three slots are taken.
+var legacy_waiting: bool = false
+
+## The slot that plays from user://save.json this session because the file could not be moved
+## (locked by another program); the next start tries again. 0 = none.
+var _in_place: int = 0
+## The "opened" counter written with this session's saves.
+var _opened: int = 0
 
 
 func _ready() -> void:
@@ -32,10 +52,21 @@ func _ready() -> void:
 		# Scripts start from a fresh catalog party, not the owner's campaign.
 		GameState.reset_party_from_catalog()
 		return
-	campaign_started = load_game()
-	if not campaign_started:
-		GameState.reset_party_from_catalog(true)  # new campaign: random 2 warriors + 2 supports
-	save_game()
+	start()
+
+
+## At start: the old save moves to its slot, and the last campaign played is loaded (the title
+## screen's "Continuar"). Nothing is written until a slot is opened. Without any campaign, a new
+## one waits in memory: random 2 warriors + 2 supports.
+func start() -> void:
+	active_slot = 0
+	campaign_started = false
+	move_legacy()
+	var n: int = last_slot()
+	if n > 0 and open_slot(n):
+		return
+	GameState.clear_campaign()
+	GameState.reset_party_from_catalog(true)
 
 
 ## P7-08: a `-s` script started with `-- --seed N` rolls the global RNG (randi, randf,
@@ -58,147 +89,248 @@ static func is_script_run() -> bool:
 	return loop != null and loop.get_script() != null
 
 
-func save_game() -> void:
-	if not enabled or newer_save_version > 0:
-		return
-	save_to(save_path, GameState.to_save_dict())
+# --- Slots --------------------------------------------------------------------------------
+
+func slot_path(slot: int) -> String:
+	return legacy_path() if slot == _in_place and slot > 0 else base_dir.path_join(SLOT_FILE % slot)
 
 
-## Dev reset (debug builds): deletes the save and its backup so the next start is a first run.
-## Copies of broken saves are left alone.
-func wipe_save() -> void:
-	for p in [save_path, backup_path(save_path), save_path + ".tmp"]:
-		if FileAccess.file_exists(p):
-			DirAccess.remove_absolute(_abs(p))
+func legacy_path() -> String:
+	return base_dir.path_join(LEGACY_FILE)
 
 
-## A brand-new campaign (title screen "Nueva campaña", the hub's DEV reset): the save and its
-## backup are deleted (only when saving is on: a `-s` script never touches the owner's save),
-## GameState starts over as on a first run, and the fresh campaign is saved.
-func new_campaign() -> void:
-	if enabled:
-		wipe_save()
-	GameState.dev_reset_campaign()
-	save_game()
-
-
-func load_game() -> bool:
+## What is in a slot, for its card on the title screen (only reads):
+## {slot, state, version, from_backup, saved_at, opened, week, colones, regions_cleared,
+##  regions_total, final_arc, won, expedition, fighting}. `state`: "empty", "ok", "newer" (from a newer build) or
+## "broken" (neither the save nor its `.bak` can be read).
+func slot_info(slot: int) -> Dictionary:
+	var out: Dictionary = {"slot": slot, "state": "empty"}
 	if not enabled:
-		return false
-	return load_from(save_path)
+		# A `-s` run has no files: the campaign in memory stands in for slot 1.
+		if slot == 1 and campaign_started:
+			out.merge(summary_of(GameState.to_save_dict()), true)
+			out["state"] = "ok"
+		return out
+	var p: Dictionary = SafeFile.pick(slot_path(slot), GameState.SAVE_VERSION)
+	if not p["exists"]:
+		return out
+	if p["data"] == null:
+		out["state"] = "broken"
+		return out
+	out.merge(summary_of(p["data"]), true)
+	if int(out["saved_at"]) <= 0:
+		out["saved_at"] = int(FileAccess.get_modified_time(p["file"]))
+	out["from_backup"] = p["from"] == "bak"
+	out["state"] = "newer" if int(p["newer"]) > 0 else "ok"
+	return out
 
 
-static func backup_path(path: String) -> String:
-	return path + ".bak"
+func slots() -> Array:
+	return range(1, SLOT_COUNT + 1).map(slot_info)
 
 
-## P8-02: the save version of parsed save `data` when it is newer than `current`, else 0.
-static func newer_version_of(data: Variant, current: int = -1) -> int:
-	var cur: int = current if current >= 0 else int(GameState.SAVE_VERSION)
-	if data is Dictionary and int(data.get("version", 0)) > cur:
-		return int(data.get("version", 0))
+## The numbers a slot card shows, from a parsed save of any version.
+static func summary_of(data: Dictionary) -> Dictionary:
+	var regular: Array = RegionProgressScript.entries().filter(func(e): return not bool(e.get("final", false)) and not bool(e.get("wip", false)))
+	var cleared: Dictionary = data["regions_cleared"] if data.get("regions_cleared", null) is Dictionary else {}
+	var run: Dictionary = data["run"] if data.get("run", null) is Dictionary else {}
+	var flags: Dictionary = data["story_flags"] if data.get("story_flags", null) is Dictionary else {}
+	return {
+		"version": int(data.get("version", 0)),
+		"from_backup": false,
+		"saved_at": int(data.get("saved_at", 0)),
+		"opened": int(data.get("opened", 0)),
+		"week": int(data.get("week", 1)),
+		"colones": int(data.get("colones", 0)),
+		"regions_cleared": regular.filter(func(e): return RegionProgressScript.is_cleared(cleared, str(e.get("id", "")))).size(),
+		"regions_total": regular.size(),
+		"final_arc": bool(flags.get("final_arc_open", false)),
+		"won": bool(flags.get(StoryScript.CAMPAIGN_WON_FLAG, false)),
+		# P9-13: the region of the expedition in progress ("" = in the hacienda) and whether it is in a fight.
+		"expedition": str(run.get("region", "")),
+		"fighting": str(run.get("at", "")) == "fight",
+	}
+
+
+## The slot played last among `infos` (default: the files), or 0. Only campaigns this build can
+## open count, unless `any_state`: then also newer ones.
+func last_slot(infos: Array = [], any_state: bool = false) -> int:
+	var best: Dictionary = {}
+	for info in (infos if not infos.is_empty() else slots()):
+		if info["state"] != "ok" and not (any_state and info["state"] == "newer"):
+			continue
+		if best.is_empty() or int(info["opened"]) > int(best["opened"]) \
+				or (int(info["opened"]) == int(best["opened"]) and int(info["saved_at"]) > int(best["saved_at"])):
+			best = info
+	return int(best.get("slot", 0))
+
+
+## The first empty slot, or 0 when the three are taken.
+func free_slot() -> int:
+	for info in slots():
+		if info["state"] == "empty":
+			return int(info["slot"])
 	return 0
 
 
-## P8-02: copies the newer save at `path` aside as save.newer-v<N>.json and removes it (and its
-## `.bak`, also kept as save.newer-v<N>.json.bak), so a new campaign can start. Returns the copy.
-func set_aside_newer(path: String = "") -> String:
-	var src: String = path if path != "" else save_path
-	var ver: int = newer_version_of(_read(src))
-	if ver <= 0:
-		ver = newer_save_version
-	var dest: String = src.get_base_dir().path_join("save.newer-v%d.json" % ver)
-	if FileAccess.file_exists(src):
-		if DirAccess.copy_absolute(_abs(src), _abs(dest)) != OK:
-			return ""
-		DirAccess.remove_absolute(_abs(src))
-	var bak: String = backup_path(src)
-	if FileAccess.file_exists(bak):
-		DirAccess.copy_absolute(_abs(bak), _abs(dest + ".bak"))
-		DirAccess.remove_absolute(_abs(bak))
-	newer_save_version = 0
-	return dest
-
-
-## Writes `data` to `path` safely (temp file, read back, old save → .bak, rename). False on failure.
-func save_to(path: String, data: Dictionary) -> bool:
-	var tmp: String = path + ".tmp"
-	if FileAccess.file_exists(path) and newer_version_of(_read(path)) > 0:
-		push_warning("SaveService: %s is from a newer version of the game; not overwritten" % path)
+## Loads the campaign of `slot` into GameState. False (and nothing changes) when there is none
+## this build can read.
+func open_slot(slot: int) -> bool:
+	if not enabled:
+		return true
+	var data: Variant = _load_checked(slot_path(slot))
+	if data == null:
 		return false
-	var f := FileAccess.open(tmp, FileAccess.WRITE)
-	if f == null:
-		push_warning("SaveService: cannot write %s (%s)" % [tmp, error_string(FileAccess.get_open_error())])
-		return false
-	f.store_string(JSON.stringify(data, "\t"))
-	f.close()
-	if _read(tmp) == null:
-		push_warning("SaveService: %s did not read back; the old save is kept" % tmp)
-		DirAccess.remove_absolute(_abs(tmp))
-		return false
-	if FileAccess.file_exists(path):
-		if _read(path) != null:
-			# The current save is good: it becomes the backup.
-			var bak: String = backup_path(path)
-			if FileAccess.file_exists(bak):
-				DirAccess.remove_absolute(_abs(bak))
-			DirAccess.rename_absolute(_abs(path), _abs(bak))
-		else:
-			# Unreadable: load_from already copied it aside; keep the older .bak as is.
-			DirAccess.remove_absolute(_abs(path))
-	var err: Error = DirAccess.rename_absolute(_abs(tmp), _abs(path))
-	if err != OK:
-		push_warning("SaveService: cannot move %s into place (%s)" % [tmp, error_string(err)])
-		return false
+	# A clean GameState first: what an older save doesn't list must not stay from another slot.
+	GameState.clear_campaign()
+	GameState.apply_save_data(data)
+	_enter_slot(slot)
 	return true
+
+
+## Starts a new campaign in an empty `slot` and saves it. False (and nothing changes) when there
+## is anything in it: a campaign is only ever removed by `delete_slot`.
+func start_slot(slot: int) -> bool:
+	if enabled and slot_info(slot)["state"] != "empty":
+		push_warning("SaveService: slot %d is taken; no new campaign there" % slot)
+		return false
+	_enter_slot(slot)
+	GameState.dev_reset_campaign()
+	save_game()
+	return true
+
+
+## Empties a slot (the title screen asks first). A save from a newer build or an unreadable one
+## is copied aside before (save_<n>.newer-v<N>.json, save_<n>.broken-<time>.json).
+func delete_slot(slot: int) -> bool:
+	if enabled:
+		var path: String = slot_path(slot)
+		var state: String = str(slot_info(slot)["state"])
+		if state == "newer":
+			if set_aside_newer(path) == "":
+				return false
+		elif state == "broken":
+			for p in [path, SafeFile.backup_path(path)]:
+				if FileAccess.file_exists(p) and SafeFile.keep_broken(p) == "":
+					return false
+		if not SafeFile.remove_set(path):
+			return false
+		if slot == _in_place:
+			_in_place = 0
+	if slot == active_slot or not enabled:
+		active_slot = 0
+		campaign_started = false
+		GameState.clear_campaign()
+		GameState.reset_party_from_catalog(true)
+	return true
+
+
+## The hub's DEV reset: the campaign being played starts over in its own slot.
+func new_campaign() -> void:
+	var slot: int = active_slot if active_slot > 0 else free_slot()
+	if slot == 0:
+		GameState.dev_reset_campaign()
+		return
+	delete_slot(slot)
+	start_slot(slot)
+
+
+func _enter_slot(slot: int) -> void:
+	_opened = 0
+	if enabled:
+		for info in slots():
+			_opened = maxi(_opened, int(info.get("opened", 0)))
+	_opened += 1
+	active_slot = slot
+	campaign_started = true
+
+
+# --- Saving and loading --------------------------------------------------------------------
+
+## Nothing is written during a fight: what is on disk is its start, and it starts over from there (P9-13).
+func save_game() -> void:
+	if not enabled or active_slot == 0 or GameState.saves_held:
+		return
+	var data: Dictionary = GameState.to_save_dict()
+	data["saved_at"] = int(Time.get_unix_time_from_system())
+	data["opened"] = _opened
+	save_to(slot_path(active_slot), data)
+
+
+## Writes `data` to `path` safely; never over a save from a newer build. False on failure.
+func save_to(path: String, data: Dictionary) -> bool:
+	return SafeFile.write(path, data, GameState.SAVE_VERSION)
 
 
 ## Loads `path` into GameState. An unreadable save is copied aside and the `.bak` is tried.
 func load_from(path: String) -> bool:
-	if not FileAccess.file_exists(path):
+	var data: Variant = _load_checked(path)
+	if data == null:
 		return false
-	var data: Variant = _read(path)
-	var newer: int = newer_version_of(data)
-	if newer > 0:
-		newer_save_version = newer
-		push_warning("SaveService: %s is save version %d (this build: %d); left alone" % [path, newer, GameState.SAVE_VERSION])
-		return false
-	if data != null:
-		GameState.apply_save_data(data)
-		return true
-	var kept: String = _keep_broken(path)
-	push_warning("SaveService: %s is unreadable; copied to %s" % [path, kept])
-	var bak: String = backup_path(path)
-	if FileAccess.file_exists(bak):
-		data = _read(bak)
-		if newer_version_of(data) > 0:
-			newer_save_version = newer_version_of(data)
-			return false
-		if data != null:
-			push_warning("SaveService: loaded the backup %s" % bak)
-			GameState.apply_save_data(data)
-			return true
-	return false
+	GameState.apply_save_data(data)
+	return true
 
 
-## The parsed save (a Dictionary) or null when the file is missing, empty or not valid JSON.
-static func _read(path: String) -> Variant:
-	var f := FileAccess.open(path, FileAccess.READ)
-	if f == null:
+## The save at `path` when this build can load it, else null.
+func _load_checked(path: String) -> Variant:
+	var p: Dictionary = SafeFile.load_file(path, GameState.SAVE_VERSION)
+	if int(p["newer"]) > 0:
+		push_warning("SaveService: %s is save version %d (this build: %d); left alone" % [path, p["newer"], GameState.SAVE_VERSION])
 		return null
-	# JSON.parse() returns the error instead of printing it (a broken save is handled, not a bug).
-	var json := JSON.new()
-	if json.parse(f.get_as_text()) != OK or not (json.data is Dictionary):
-		return null
-	return json.data
+	return p["data"]
 
 
-## Copies an unreadable save next to it as <name>.broken-<unix time>.json; returns that path.
-static func _keep_broken(path: String) -> String:
-	var dest: String = "%s.broken-%d.json" % [path.get_basename(), int(Time.get_unix_time_from_system())]
-	DirAccess.copy_absolute(_abs(path), _abs(dest))
-	return dest
+static func backup_path(path: String) -> String:
+	return SafeFile.backup_path(path)
 
 
-static func _abs(path: String) -> String:
-	return ProjectSettings.globalize_path(path)
+## P8-02: the save version of parsed save `data` when it is newer than `current`, else 0.
+static func newer_version_of(data: Variant, current: int = -1) -> int:
+	return SafeFile.newer_version(data, current if current >= 0 else int(GameState.SAVE_VERSION))
+
+
+## P8-02: moves the newer save at `path` (and its `.bak`) aside as <name>.newer-v<N>.json, so its
+## slot is free. Returns the copy, or "" when it could not be copied (then nothing is removed).
+func set_aside_newer(path: String) -> String:
+	var p: Dictionary = SafeFile.pick(path, GameState.SAVE_VERSION)
+	var tag: String = "newer-v%d" % int(p["newer"])
+	var kept: String = ""
+	for f in [path, SafeFile.backup_path(path)]:
+		if FileAccess.file_exists(f):
+			var dest: String = SafeFile.keep_aside(f, tag)
+			if dest == "":
+				return ""
+			if kept == "":
+				kept = dest
+	return kept if SafeFile.remove_set(path) else ""
+
+
+# --- The old single save -------------------------------------------------------------------
+
+## Moves user://save.json to the first free slot (slot 1 for everyone coming from an older
+## build), with its `.bak`. It never opens or changes what is inside, so a save from a newer
+## build or an unreadable one arrives as it was. Returns the slot, or 0 when there was nothing
+## to move or no room (`legacy_waiting`: the file stays where it is).
+func move_legacy() -> int:
+	_in_place = 0
+	legacy_waiting = false
+	var old: String = legacy_path()
+	var old_bak: String = SafeFile.backup_path(old)
+	if not SafeFile.pick(old, GameState.SAVE_VERSION)["exists"]:
+		return 0
+	if not FileAccess.file_exists(old) and SafeFile.read(SafeFile.temp_path(old)) == null:
+		# Only the .bak is left: the last step of a move that was cut off, if a slot has it already.
+		for n in range(1, SLOT_COUNT + 1):
+			if SafeFile.same_bytes(old_bak, SafeFile.backup_path(slot_path(n))):
+				SafeFile.remove_set(old)
+				return 0
+	for n in range(1, SLOT_COUNT + 1):
+		if SafeFile.can_take(old, slot_path(n)):
+			if SafeFile.move_set(old, slot_path(n)):
+				return n
+			# Still whole at its old place: play from there and try again at the next start.
+			push_warning("SaveService: %s could not be moved to slot %d; it is used where it is" % [old, n])
+			_in_place = n
+			return n
+	legacy_waiting = true
+	return 0

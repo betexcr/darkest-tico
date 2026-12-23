@@ -152,6 +152,22 @@ With hero accuracy in the dark (owner 2026-11-12: Penumbra −3, Oscuro −6, Ne
 - **Why fights stalled.** The log of a 41-round boss fight showed the same loop every round: a hero collapses at 200 stress and drops to Al Borde, a companion heals them back up, and the next stress collapses them again. Nobody died and nobody attacked. A second Colapso in the same fight is now a death roll (doc 01 §3.4).
 - **The smart policy changed too.** Once a fight is about to drag it stops calming, heals only a hero Al Borde or under 25% PV, and attacks. Before that it spent every turn healing and calming while one self-healing enemy was left, which is what a player would not do. With the rule off the policy plays as before.
 
+### Bonds between heroes (2026-12-22, P9-11c)
+
+`--wear class=item+item` puts accessories on a class (P9-50), `--season id` turns a season on (P9-03) and `--reform` lines the party up again between the fights of a chain, as a player does on the map (P9-61: use it when enemies move heroes around).
+
+`--bonds compadres|pleito` bonds positions 1–2 and 3–4; `compadres2|pleito2` is the extreme, a ring where every hero has two. Smart policy, chains of 3 fights + elite + boss. Campeón (level 4, rank 4, gear) is 900 chains per cell, 300 on each of seeds 5, 6 and 7:
+
+| Bond effect | No bonds | Compadres | Pleitos | Ring of compadres | Ring of pleitos |
+|---|---:|---:|---:|---:|---:|
+| ±2 accuracy (and dodge), ±5% stress, stacking | 64.9% | 70.6% | 60.4% | 76.7% (300) | 47.7% (300) |
+| ±1, ±5%, stacking | | 68.3% | 61.0% | 73.9% | 51.9% |
+| **±1, ±5%, each kind once (shipped)** | | same rule as above | same | **66.8%** | **61.2%** |
+
+- The first try (±2, ±10% stress) gave 76.3% / 54.3% for pairs on one seed, outside the 55–70% Campeón band, so the numbers came down and bonds of one kind stopped stacking.
+- 300 chains are noisy: the no-bond party alone cleared 66.7%, 68.0% and 60.0% on the three seeds.
+- Aprendiz and Veterano (300 chains, seed 7, shipped numbers): 96.0% / 91.3% without bonds, 96.0% / 96.3% with compadres, 96.7% / 91.7% with pleitos. The sim sits above those two bands with or without bonds, so there it only shows the difference.
+
 ### Rerun on the P5-02c/f numbers (2026-11-15)
 
 `--level N --ranks R --gear` plays a seasoned party: every hero at that resolve level, every skill at that rank, the dearest weapon and armor. Chains of 3 fights + elite + boss, 10,000 per row, smart policy:
@@ -169,6 +185,10 @@ With hero accuracy in the dark (owner 2026-11-12: Penumbra −3, Oscuro −6, Ne
 - **A healer-only party now loses most chains.** It can't kill fast enough, so the dragging stress gets it. That is the stall penalty doing its job.
 
 
+
+### Paths (P9-31, 2026-12-21)
+
+`--spec <path id>[,<path id>…]` gives those paths of `data/specializations.json` to the heroes of the party whose class they belong to; `--spec auto` gives each hero the one the campaign bot would take (`best_path` in `tools/sim_policy.gd`). The bot picks attacks by damage only, so the sim understates paths built on statuses. Results: `docs/playtests/2026-12-21-p9-31.md`.
 
 ## Campaign bot and crash soak (P6-51, 2026-12-19)
 
@@ -197,11 +217,26 @@ python3 tools/telemetry_report.py <log>
 
 ## Title screen and settings (P7-01, 2026-12-19)
 
-- `main.gd` opens on `scenes/bootstrap/title_screen.tscn` (`scripts/bootstrap/title_screen.gd`, built in code over `assets/town/town_painted.png`): Continuar (only when `SaveService.campaign_started`: a save was loaded at start, or the town was entered this session), Nueva campaña (a confirm card when there is a campaign to lose; then `SaveService.new_campaign()`: wipe the save, `GameState.dev_reset_campaign()`, save — the hub's DEV reset uses the same call), Ajustes, Créditos, Salir (hidden on web). The version (`application/config/version`, "0.7.0-beta") sits in the bottom-right corner. `TitleScreen.menu_ids(has_save)` is pure; tests set `save_override`.
+- `main.gd` opens on `scenes/bootstrap/title_screen.tscn` (`scripts/bootstrap/title_screen.gd`, built in code over `assets/town/town_painted.png`): Continuar (the slot played last; only when there is one), Nueva campaña (the first empty slot; with none, a card that says to free one), Ajustes, Créditos, Salir (hidden on web), and the save slots beside the menu (P9-80, below). The version (`application/config/version`, "0.7.0-beta") sits in the bottom-right corner. `TitleScreen.menu_ids(has_save)` is pure; tests set `save_override` or `slots_override`.
 - `Settings` autoload (`scripts/autoload/settings.gd`, first in the autoload list): `get_value` / `set_value` (snaps numbers to the offered choices, applies, saves, emits `changed`). Keys: `fullscreen` (DisplayServer window mode; skipped headless), `combat_speed` (1 / 1.5 / 2 / 3: divides `combat_controller._pause` and speeds up `battle_unit._fx_tween`), `text_scale` (0.9 / 1 / 1.15 / 1.3: the theme's default font size via `ui_theme.build(scale)` and every `tooltip_card.label` size via `TooltipCard.text_scale`; cards already built keep their size until rebuilt; P7-04 audits the rest), `screen_shake` (the hurt shake in `battle_unit.play_hurt`), `reduced_motion` (P7-10, see Accessibility), `show_hints` (P7-02 hint cards; see below). Kept in `user://settings.cfg` section `[settings]`, next to the Sfx `[audio]` section; each side loads the file before saving. Off in `-s` runs (`persist`), so tests start from the defaults.
 - Ajustes and Créditos cards: `scripts/ui/settings_card.gd` (static; the sound slider is `volume_button.gd`'s `add_volume_controls`, shared with the speaker card). Créditos read the pack table in `assets/audio/CREDITS.md` (a fallback line if an export leaves the .md out) plus the art (Stable Diffusion 1.5, DreamShaper 8, ControlNet, IP-Adapter), engine and tools lines.
 - Hub pause card: Esc with no building open, or the bottom bar's "Menú" button (was "Salir"): Ajustes / Volver al título (saves, `title_requested`) / Salir del juego. The hub's DEV reset now emits `reload_requested` inside main.tscn.
-- Screenshots: `tools/screens/title_screenshot.gd -- <out_dir>` (title, Ajustes at normal and "Muy grande" text, Créditos, hub pause card). Tests: `tests/test_title_settings.gd`.
+- Screenshots: `tools/screens/title_screenshot.gd -- <out_dir>` (title with full, empty and problem slots, its cards and Ajustes / Créditos, all at normal and "Muy grande" text; hub pause card). Tests: `tests/test_title_settings.gd`.
+
+### Save slots (P9-80, 2026-12-21)
+
+- Three slot cards, `scripts/ui/slot_card.gd`, built from `SaveService.slot_info`: "Partida N", chips (La última; Portón abierto or Campaña ganada; Dañada; Versión más nueva), week, colones, regions cleared, the day it was last played. Buttons: Continuar and Borrar; Nueva campaña on an empty one; "¿Por qué no abre?" and Borrar on a save from a newer build; only Borrar on a damaged one.
+- Nothing on the screen overwrites a campaign. Borrar asks first, with Cancelar focused (Enter right away deletes nothing). A newer or damaged save is moved aside, not deleted.
+- `title_screen.gd` emits `continue_requested(slot)` / `new_campaign_requested(slot)`; `main.gd` calls `SaveService.open_slot` / `start_slot` and shows the title again if the slot changed meanwhile. `refresh()` rebuilds the menu and the cards. Buttons by id: `title.button("open_2")`, `"new_2"`, `"delete_2"`, `"why_2"`.
+- Files, crash safety and the move of the old `save.json`: doc 13 §2. Telemetry lines carry `slot`, and `tools/telemetry_report.py` keeps each slot's campaigns apart.
+- Tests: `tests/test_save_slots.gd` (every crash point, slots, the title by keyboard, records), `tests/test_screens_title.gd`.
+
+### Resuming an expedition (P9-13, 2026-12-22)
+
+- Continuar opens the expedition (or the victory screen) when the save has one: `main.gd` `_on_continue`. The slot card and Continuar's tooltip say "En expedición: <región>" (`SaveService.slot_info` `expedition`, `fighting`); the crash card says that the expedition is safe, and that a fight starts over.
+- `scripts/ui/expedition_menu.gd`: "Menú" on the expedition's top bar, also Esc: Volver al título / Salir del juego. In a fight it waits for a hero's turn before leaving. "Abandonar expedición" is unchanged.
+- `main.gd` `_leave_expedition` reads the slot from disk again, so what is in memory on the title is what Continuar will open.
+- How it is saved, and how to add a variable: doc 13 §2.2. Screenshots: `tools/screens/resume_screenshot.gd -- <out_dir>`. Test: `tests/test_resume.gd` (about 80 s): it closes the game at every kind of moment in the five mission types and the boss hunt.
 
 ## Tutorial hints (P7-02, 2026-12-19)
 
@@ -211,9 +246,21 @@ python3 tools/telemetry_report.py <log>
 - Hooks (one line each): hub `_ready` (town, week, reliquias), `open_building` (`building_<id>`), `_confirm_provisions` (inline); expedition `_ready` (map), `_open_trap` / `_open_curio` / `_open_hunger` / `_open_camp`, `_state_hints` from `_refresh_all` (light_drop below the starting tier, al_borde / quebranto from a trap or curio); combat controller `_hint()` (silent when `instant`): fight_start, boss, hero_turn, stress, al_borde, quebranto, virtud.
 - "Reiniciar consejos" (Ajustes, `settings_card.gd`): clears the list and saves. Validator `check_hints`: shape, unique ids, ≥ 15 hints, known triggers each fired in `scripts/` (or `building_<town id>` through `open_building`), placeholders, glossary links. Tests: `tests/test_hints.gd`.
 
+## Hero lines (P9-11, 2026-12-21)
+
+What the heroes say, in text (owner: no audio). Data: `data/barks.json`; rules: `scripts/domain/barks.gd` (pure); bubble: `scripts/ui/bark_layer.gd`, one layer on the expedition's `Stage`.
+
+- **Triggers** have a `priority`, a `chance` and who speaks (`self`, `other` = a companion, `any`). The combat controller calls `_bark("<trigger>", hero)` (signal `barked`; nothing in `instant` fights); the screen calls `_barks.say("<trigger>")` for hunger and the fogata, and `_barks.watch(fighting)` on every refresh for the Luz and for what traps and curios do. To add one: a row in `triggers`, its lines, and the call (the validator checks all three).
+- **Never spam:** what happens within `gather_s` competes and the highest priority speaks; a bubble on screen gives way only to a higher priority; then `cooldown_s` of silence, which priorities from `urgent_priority` up skip.
+- **No repeats:** the last `recent` lines don't come back while another fits. Class lines weigh `class_weight` times a shared one. A hero with a Quebranto answers a `mood` trigger with a `quebrado` line `mood_chance` of the time.
+- **Dice:** the lines have their own random generator, so they never change a fight's rolls.
+- **Place:** over the speaker, between the top bar and the fighters, inside the heroes' half; it steps aside for the event and info cards (then the name goes in front of the text). With large text and no room it covers the status icons for a moment, and out of a fight it may hang over the heroes. No clicks, no waiting. If there is no room at all, the line is only in the log.
+- **Time on screen** follows the text's length and the combat speed, never under the reading floor (`read_floor_*`). "Reducir movimiento": no fade. Off with "Frases de los héroes" in Ajustes (`hero_barks`).
+- `tools/screens/barks_screenshot.gd` draws it at text sizes 1.0 and 1.3; `tests/test_barks.gd` checks the place at every size.
+
 ## Localization (P7-05a/b, 2026-12-19)
 
-- **Model:** gettext style. The Spanish (es_CR) text in the code is the source and the key; a string with no translation shows as it is. `locale/es_CR.po` is the identity catalog (every `msgstr` empty); `locale/en.po` (P7-05b) is a stub with a handful of English strings. Both are registered in `project.godot` (`internationalization/locale/translations`, fallback `es_CR`) and exported with `locale/*.po` in the include filter.
+- **Model:** gettext style. The Spanish (es_CR) text in the code is the source and the key; a string with no translation shows as it is. `locale/es_CR.po` is the identity catalog (every `msgstr` empty); `locale/en.po` is the English translation (every UI string since P9-90a, data texts in P9-90b/c; terms and voice in [16-english-glossary.md](16-english-glossary.md)). Both are registered in `project.godot` (`internationalization/locale/translations`, fallback `es_CR`) and exported with `locale/*.po` in the include filter.
 - **Adding a string:** in node code and other instance methods, `tr("Texto %d") % [n]`; in static functions and anything under `scripts/domain/`, `I18n.t("Texto %d") % [n]` (`scripts/domain/i18n.gd`, `class_name I18n`, wraps `TranslationServer.translate`). Always one whole sentence with placeholders: never `tr("Texto " + str(n))` or `tr("A") + x + tr("B")` (a translator can't reorder fragments). Literal `%` in a format string is `%%`. Ids, dictionary keys, node names, paths, data keys and `push_warning` / `print` text stay plain.
 - **Consts:** a `const` can't call `tr()`. Put `# i18n` in a comment on its first line (the extractor then takes every value of that statement, not the dict keys) and translate where it is shown, e.g. `I18n.t(str(GameState.ELEMENT_NAMES.get(el, el)))`. Code that looks inside shown text (`TooltipCard.is_bad_line`, `HINT_PREFIXES`, `skill_button.EFFECT_PREFIXES`) compares with the translated prefix (`begins_with(I18n.t("Maldito"))`).
 - **Scenes:** `text`, `tooltip_text`, `title`, `placeholder_text` and the dialog button texts in `.tscn` files are translated by Godot itself (auto-translate is on by default); the extractor reads them too.
@@ -227,7 +274,7 @@ python3 tools/telemetry_report.py <log>
 ### Data texts (P7-05b, 2026-12-19)
 
 - **Model:** option A. msgid = the Spanish text in `data/`, msgctxt = a stable id `data:<file>:<path>:<field>`: `<file>` is the path under `data/` without `.json` (`items`, `regions/bosque`); `<path>` the keys and list ids from the root down to the entry, `.`-joined (a list entry with an `id` is that id, one without is its index); `<field>` the key, or `key.sub[.n]` inside a map. Examples: `data:items:items.agua_bendita:name`, `data:enemies:enemies.cadejo_negro.skills.aullido_de_medianoche:description`, `data:curios:curios.altar_roto.blind.0:text`, `data:heroes:heroes.campesino:class_names.f`, `data:regions/sotanos::name` (root). Without a catalog the Spanish shows as it is; a reordered id-less list (curio outcomes) changes its index ids, so those translations come back as fuzzy guesses (same msgid) on the next merge.
-- **What is a text:** a string under one of `I18n.DATA_FIELDS` (`name`, `description`, `desc`, `text`, `title`, `label`, `fail_text`, `key_text`, `missing_text`, `boss_name`, `boss_label`, `intro`, `after`, `choice`, `hint`, `ready_text`, `key_name`, `encounter_text`, `date`, `epilogue_title`, `sealed_text`) or every string inside one of `I18n.DATA_MAPS` (`class_names`, `note_by`, `families`, `element_text`, `family_text`, `labels` (room labels), `bullets`); keys starting with `_` are skipped. `tools/extract_strings.py` has the same two lists (keep them in sync) and skips `sfx.json`, `perf_budget.json`, `regions.json`. That covers items, skills (heroes' and enemies', phases, councils, tiers), enemies and families, statuses and resist categories, classes, regions (names, bosses, hazards, room labels, roaming encounter), buildings and upgrades, hub activities, curios and traps (names, texts, choices, outcomes, buffs), town events, quirks, camp skills and meals, item sets, seasons, difficulties, Luz tiers, hints, the glossary, the story (chapters, letter, memories, mutations, portal, acts, endings).
+- **What is a text:** a string under one of `I18n.DATA_FIELDS` (`name`, `description`, `desc`, `text`, `title`, `label`, `fail_text`, `key_text`, `missing_text`, `boss_name`, `boss_label`, `intro`, `after`, `choice`, `hint`, `ready_text`, `key_name`, `encounter_text`, `date`, `epilogue_title`, `sealed_text`) or every string inside one of `I18n.DATA_MAPS` (`class_names`, `note_by`, `families`, `element_text`, `family_text`, `labels` (room labels), `bullets`, `level_names`); keys starting with `_` are skipped. `tools/extract_strings.py` has the same two lists (keep them in sync) and skips `sfx.json`, `perf_budget.json`, `regions.json`. That covers items, skills (heroes' and enemies', phases, councils, tiers), enemies and families, statuses and resist categories, classes, regions (names, bosses, hazards, room labels, roaming encounter), buildings and upgrades, hub activities, curios and traps (names, texts, choices, outcomes, buffs), town events, quirks, camp skills and meals, item sets, seasons, difficulties, Luz tiers, hints, the glossary, the story (chapters, letter, memories, mutations, portal, acts, endings).
 - **Where it happens:** in the loaders, not at each screen. A module that caches a data file calls `I18n.keep(tree, path, tag)` once (DataLoader for GameState's heroes / skills / enemies / items / curios, and the domain caches: balance, camping, hints, hub activities, item sets, modifiers, quirks, resolve (progression), statuses, story, town events, traps, upgrades, ClassUnlocks' town names, the glossary): the tree is translated in place and remembered (one per path + tag), and `I18n.relocalize()` (Settings, on a language change) translates every remembered tree again from its Spanish. A one-off read (`ExpeditionLoader.load_region`, the hub's `town.json`, the glossary card's generated entries) calls `I18n.localize(tree, path)` (nothing to do in Spanish). So `GameState.get_item(id).name` and every log line built from it is already the shown language. `I18n.data(file, id, field, spanish)` looks one text up by hand.
 - **Rule:** code never compares data text (it is the shown language). Copies made before a switch keep their language until rebuilt: a fight's enemies, a running expedition's map and room labels, buff names on heroes; a hero's saved `class_name` is refreshed by `GameState.refresh_class_names()` on a switch and from the template when a save loads.
 - **Switching:** Ajustes → *Idioma*. The data caches, the class names and Godot's own scene text change at once; a screen or card built by code changes when it is opened again (the Ajustes card itself included), which the Idioma tooltip says.
@@ -243,6 +290,13 @@ python3 tools/telemetry_report.py <log>
 5. `tests/test_i18n.gd` shows how to check a switch (`Settings.set_value("language", "<lang>")`).
 
 - Tests: `tests/test_i18n.gd` (catalog loads, `tr()` / `I18n.t()` go through the server, the setting snaps and sets the locale, the Idioma row; P7-05b: the en stub switches the title menu, Ajustes and a data name live, missing entries fall back to Spanish, plurals, articles and tones keep the Spanish output).
+
+### Translation tools (P9-90a, 2026-12-21)
+
+- **`tools/check_translation.py`**: progress per file, then the broken translations. `--list` / `--todo <files> --out b.json` / `--merge b.json answers.txt` translate in numbered batches (doc 16 §1); `--merge x.json` takes `{key: translation}`. It only rewrites the entries it fills. `validate_data.py` runs its checks: a broken placeholder, `{balance.path}`, BBCode tag, title line or plural is an **error**; unfinished entries are one warning.
+- **Look at it:** `tools/ui_audit.gd -- --lang en --shots <dir> --leftovers <file>` runs the whole audit in English and lists the texts that still read as Spanish (hero names are on it by design).
+- **More rules a translator sets:** `i18n:percent` (`" %"`, English `"%"`; `I18n.percents()` on texts joined as number + "% daño": "+5 % daño" / "+5% damage") and `map_letter:<room type>` (the five map letters, which must differ from each other).
+- `level_names` (resolve levels, `progression.json`) is in `DATA_MAPS`; town events name a class through `heroes.json`, not its id.
 
 ## Accessibility (P7-10, 2026-12-19)
 
@@ -263,6 +317,41 @@ python3 tools/telemetry_report.py <log>
 - **Expedition stats:** "PV" on its own line, then "Estrés · Resolución"; `expedition_screen.stat_line` glues each stat to its number with no-break spaces, so a narrow column wraps between stats, never inside one.
 - Screenshots: `tools/screens/a11y_screenshot.gd -- <out_dir>` (town and building focus, map letters, fight focus and target cursor, Ajustes).
 
+## Combat effects (P9-70)
+
+`scripts/combat/combat_fx.gd` is a `Node2D` that the expedition screen puts between the fighters and the stage's text. It draws what the combat controller reports; it never waits, takes the mouse or changes a rule.
+
+- **Data:** `data/combat_fx.json` (its `_doc` explains every key), checked by `tools/validate_fx.py`. Tables choose the effect: `elements`, `kinds` (hero attack / heal / buff, enemy physical / magical / allies), `hits` (a physical blow by skill, then hero class, then enemy family), `statuses` (with `_good` / `_bad` for new ones), `ticks`, `moments`. An effect is a colour and layers: `particles`, `glow`, `slash`, `bolt`.
+- **Art:** none. `scripts/ui/fx_textures.gd` paints 12 small white textures the first time each is needed (1–35 ms each) and shares them.
+- **Hooks:** one line each in `combat_controller.gd`, through `_fx(what, args)`: `cast`, `prime` (what the next impact is made of), `impact` (with the hurt motion), `support`, `status`, `prime_statuses`, `moment`. `_fx` does nothing in `instant` fights or without a layer, so the sims create no nodes.
+- **Settings:** "Velocidad de combate" speeds effects up. "Reducir movimiento" replaces each one with a single dim glow that stands still and fades.
+- **Cost:** at most 24 effects alive (the oldest goes first) and 80 particles each; each frees itself.
+- **Camera (P9-71):** `scripts/combat/combat_camera.gd` zooms on a crit (either side), a hero falling to Al Borde and a phase change. The scenery grows toward the fighter, the fighter steps closer, the rest dims, and the fight waits for `in` + `hold` seconds (`camera` in `data/combat_fx.json`, 0.27–0.66 s at normal speed, divided by the combat speed). Then it eases back while the hurt motion plays. The fighter moves with a Control offset transform (not a zoom of the whole stage), so the top bar and the narration stay put, clicks follow the picture, and a fighter near an edge slides inward instead of leaving the screen. The controller asks for it with `await _moment(id, unit)`; "Reducir movimiento" and `instant` fights skip it. Screenshots: `tools/screens/camera_screenshot.gd`.
+- **Looking at them:** `tools/screens/fx_screenshot.gd -- --out <dir> [--effects fuego,hielo] [--reduced]` writes contact sheets with three moments of each effect.
+
+## Candlelight and weather (P9-72)
+
+Look only: no rule, no sound, nothing saved. Data in `data/atmosphere.json`, checked by `tools/validate_fx.py` (every Luz tier, every region of `regions.json`, darker tiers must be darker). A new region needs its row.
+
+- **Scenery** (`scripts/ui/atmosphere.gd`): one shader on `BgTexture` does the region's colour, two layers of drifting mist, light from the ground (Ruinas, Cañaverales, Portón) and the candle: a warm pool that flickers and closes in as the Luz drops, 5 looks plus a small shrink inside each tier, eased over 0.9 s. The candle stands with the party on the map and between both sides in a fight.
+- **Fighters:** their pictures darken with the distance to the candle (`self_modulate`, never below `min_fighters`); names, bars, badges and panels don't.
+- **Text:** behind the top bar and behind the names and the narration the shader caps how bright the scenery gets, so text there keeps 4.5:1 in every region at every tier. `tests/test_atmosphere.gd` checks it on the real pictures with a script copy of the formula (`shade()`): change both together.
+- **Weather** (`scripts/ui/weather_layer.gd`): Sótanos dust and drips, Bosque drizzle and leaves, Cañaverales ash and a few embers, Pueblo rain and ripples, Ruinas embers and ash, Portón dark flakes and red sparks. One layer behind the fighters, a sparse one in front (`front`), under the hit effects.
+- **Town** (`scripts/hacienda/town_weather.gd`): rain, ripples, mist and a cold tint while the *Temporada de lluvias* is the active season (`town.seasons`); nothing any other week.
+- **"Reducir movimiento":** no particles, no flicker, still mist, light changes at once. The tiers and regions still look different. `tools/screens.gd` turns it on so its pictures can be compared.
+- **Particles** come from `scripts/ui/fx_particles.gd`, shared with the combat effects. Screenshots: `tools/screens/atmosphere_screenshot.gd`.
+
+## The changing town (P9-42)
+
+Look only; doc 02 §1.1 has the design.
+
+- **Rules** (`scripts/domain/town_growth.gd`): `state_of(building, levels, cleared)`, `needed(state, of)`, `decor(count)`, `progress_line` (the Mejoras tooltip). Everything is worked out from `building_levels` and `regions_cleared`; nothing is saved.
+- **Drawing** (`scripts/hacienda/town_look.gd`, a child of the hub's `Town`): `setup` once the buildings exist, `layout(k)` on every resize, `refresh(window_open)` from `_refresh_town` and `close_building`. It swaps each building's texture (`TownBuilding.set_look`, a cross-fade in the building's own shader), lays shadow or light on the plaza (`GroundLight`, under the buildings; patches in `data/town_growth.json` `ground`) and owns `Decor` (`scripts/hacienda/town_decor.gd`), over the buildings and under the season's weather and tint, so rain and cold light fall on it too.
+- **Clicks:** `set_look` never changes `_mask`: the clickable shape is always the repaired crop's. All crops of a building have the rect in `painted/layout.json` (`tools/validate_town.py` checks the sizes).
+- **What was seen last** is a static in `town_look.gd` (week, slot, states, regions), so an expedition's clears fade in on the way back; loading a game shows the town as it is, without a word.
+- **Cost:** only the crop in use is loaded (a hub holds one per building); the decor redraws 15 times a second while there is any, never with "Reducir movimiento".
+- Screenshots of every state, mixed, hovered, in the rain and at the moment of buying: `tools/screens/town_states_screenshot.gd`. Tests: `tests/test_town_look.gd`.
+
 ## Builds (P8-01, 2026-12-19)
 
 - **Build:** `tools/build.sh [--templates-dir DIR] [--only linux|windows] [--godot PATH] [--no-smoke]` (Godot from `--godot`, `$GODOT` or `godot` on the PATH). It:
@@ -270,7 +359,9 @@ python3 tools/telemetry_report.py <log>
   - imports the project (`*.import` files are not in git), writes the texture import settings from `data/perf_budget.json` `textures` into them (`tools/texture_import.py`, P7-06, doc 13 §7) and imports again what changed;
   - syncs the Windows `file_version` / `product_version` / `file_description` in `export_presets.cfg` from `application/config/version` (Windows wants four numbers: `0.7.0-beta` → `0.7.0.0`, and the full version goes in the description);
   - runs `--headless --export-release` for each preset into `build/<platform>/` (in `.gitignore`, with a `.gdignore` so the editor skips it). Logs go to `build/export_<platform>.log`;
-  - after the Linux export, runs the smoke check (below) and prints the sizes.
+  - runs the smoke check (below) on the build of the system it is on, and prints the sizes.
+- **On GitHub (P8-09):** `.github/workflows/release.yml` runs it on every push to a `release/**` branch, starts the zipped `.exe` on a Windows machine too, and leaves a draft release (doc 14 §2.7).
+- **On Windows (P8-09):** run it in Git Bash with `--godot /c/Godot/Godot_v4.7.2-stable_win64.exe`; templates go to `%APPDATA%/Godot/export_templates/4.7.2.stable`. `.gitattributes` keeps `*.sh` with LF, or Git Bash can't run them.
 - **Outputs** (0.7.0-beta, 2026-12-19). The `.pck` sits next to the binary (not embedded), so a hotfix that only changes data or scripts could ship just the `.pck`.
 
   | Preset | Files | Size |
@@ -301,11 +392,12 @@ python3 tools/telemetry_report.py <log>
 
 ## QA (P7-08, 2026-12-19)
 
-- **Default run** (`godot --headless --path . -s tests/run_tests.gd`, about 3 minutes): the smoke test (3 expeditions) and every `tests/test_*.gd`, each in its own process. A test fails on a non-zero exit or any `SCRIPT ERROR` in its output. **Time limit** (P1-24): each test process is killed after 300 s (`-- --timeout N`; the `--long` jobs get 1200 s) and reported as `TIMED OUT` with its last output lines, so a test that hangs (a scene that never loads) fails instead of hanging the run. The child runs through `tests/proc_runner.gd` (`OS.execute_with_pipe`, non-blocking, both pipes drained while polling; its output is also written to `user://qa/run_tests/<test>.log`). `tests/test_run_timeout.gd` proves it on `tests/fixtures/hang_forever.gd` and `quit_with_code.gd`.
+- **On GitHub** (P9-01, `.github/workflows/checks.yml`): every push and pull request runs the validator, `tools/test_telemetry_report.py` and the headless suite with a cached Godot 4.7.2 (`--timeout 900`: shared runners are slow). A failed run keeps the test logs as the `test-logs` artifact.
+- **Default run** (`godot --headless --path . -s tests/run_tests.gd`, about 3 minutes): the smoke test (3 expeditions) and every `tests/test_*.gd`, each in its own process. A test fails on a non-zero exit or any `SCRIPT ERROR` in its output. **Time limit** (P1-24): each test process is killed after 300 s (`-- --timeout N`; the `--long` jobs get 1200 s) and reported as `TIMED OUT` with its last output lines, so a test that hangs (a scene that never loads) fails instead of hanging the run. The child runs through `tests/proc_runner.gd` (`OS.execute_with_pipe`, non-blocking, both pipes drained while polling, every 2 ms because on Windows each print waits for the read (P8-10); its output is also written to `user://qa/run_tests/<test>.log`). `tests/test_run_timeout.gd` proves it on `tests/fixtures/hang_forever.gd` and `quit_with_code.gd`.
 - **Seeded:** every test gets `-- --seed N` (default 1). `SaveService` reads it in `-s` runs (`seed_from_args`, before the catalog party is drawn), so a run rolls the same dice every time and a failure replays. A failing test prints its replay line (`godot --headless --path . -s tests/test_x.gd -- --seed 1`). `-- --seed 42` runs the suite on another seed; `-- --seed random` picks one (to hunt for flaky tests). Without `--seed` a test run alone stays random.
 - **The flaky `test_upgrades` (2026-12-19):** "…paid with colones and Fragmentos" failed about 1 run in 75. An earlier check handed out 60 random curio gifts (`random_equipment`), and that pool included infernal gear (P6-50: never given, only bought with Fragmentos). When the gift was the piece the Taller then sold, the alforja held two. Fixed in `GameState.apply_event_outcome` (curio gifts and the roaming bounty skip infernal gear) and the test checks it. Every other test that rolls dice (fights, shuffles, recruits, stock) is covered by the seeded run; `test_final_arc` also seeds its own shuffle.
 - **UI smoke tests per screen** (`tests/test_screens_*.gd`, helpers in `tests/screens_lib.gd`): open a screen or dialog, press every button a player could press (`click_all`: shown, enabled, not on the deny list; a dialog a press opens gets its own buttons pressed, then it is closed; the page reopens if a press closed it), close it, and check `Performance` `OBJECT_ORPHAN_NODE_COUNT` is back to where it started. The deny list (`DENY`, `DENY_EXACT`, `DENY_NAMES`, meta `qa_skip`) keeps out Salir del juego, Abrir carpeta, Abrir página de reportes, Reportar problema / Guardar reporte (they quit, open the OS or write to the desktop) and the DEV menu.
-  - `test_screens_title` (~2 s): title screen with and without a campaign (Continuar, Nueva campaña and its confirm card: Cancelar / Empezar de cero), Ajustes (every control), Créditos, the crash card, the report-saved cards, the newer-save card, the ending screen (choose, back to the hacienda).
+  - `test_screens_title` (~2 s): title screen with and without campaigns (Continuar, Nueva campaña, the slot cards, Borrar and its confirm card), Ajustes (every control), Créditos, the crash card, the report-saved cards, the newer-save card, the ending screen (choose, back to the hacienda).
   - `test_screens_hub` (~50 s): Pulpería buy and sell (drop on the shop), EBAIS, Iglesia, Terminal hire, a Casa Comunal upgrade, then every building in `data/town.json` with every button pressed (the hacienda must change on the pages that sell or teach something), the provisions card (buy the full kit, Salir así), the pause card (Ajustes, Volver al título), the hero sheet, the Glosario, the Diario, three town-event cards.
   - `test_screens_expedition` (~3 s): alforja (an item used, every item pressed), a map move, a trap, a curio and a camp (choices pressed until the room clears, result cards on via `results_modal`), Retirada (`combat.retreat_chance` overridden to 1), a won fight to its battle card, the boss to "Fin de la expedición" and both victory-screen pages.
 - **`--long`** (`tests/run_tests.gd -- --long`, about 3 more minutes): after the tests, a short crash soak (`tools/soak_campaigns.gd -- --sessions 2 --weeks 3`, log `user://qa/soak_long.jsonl`, ~1 min) and `tools/perf_probe.gd -- --skip-imports` (data/perf_budget.json, ~2 min; the imported-pictures check is left to `tools/build.sh`, since a checkout whose `.import` files the editor made fails it). `--only soak` / `--skip perf_probe` take their names. Run it before a release candidate and after big changes to the expedition screen, the hub or GameState's lifetime.

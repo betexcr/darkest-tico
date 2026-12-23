@@ -6,7 +6,7 @@ extends Node
 ##   written; a clean quit (window close, get_tree().quit()) removes it. If it is still there at
 ##   the next start, the last session crashed: `crash_detected` turns true, a `crash_detected`
 ##   telemetry event is logged and the title screen offers to save a report.
-## - Report zip (`make_report`): the save and its backups, the telemetry, the newest Godot logs
+## - Report zip (`make_report`): every save slot with its backups (P9-80), the records, the telemetry, the newest Godot logs
 ##   (`user://logs/`, project.godot `debug/file_logging/*`), settings.cfg and an info.txt, in
 ##   `user://reports/reporte-<date>.zip`, plus a copy on the desktop when there is one.
 ## Off in `-s` runs and `--smoke` (like SaveService); tests call the helpers with their own
@@ -20,6 +20,8 @@ const LOGS_DIR := "user://logs"
 const ISSUES_URL := "https://github.com/betexcr/darkest-tico/issues/new/choose"
 ## How many Godot logs go in a report (the current one and the one before: the crashed session).
 const LOG_COUNT := 2
+## SaveService.slot_info's states, as info.txt says them.
+const SLOT_STATES := {"ok": "bien", "empty": "vacía", "newer": "de una versión más nueva", "broken": "dañada"}  # i18n
 
 var enabled: bool = true
 var lock_path: String = LOCK_PATH
@@ -106,16 +108,26 @@ func clear_lock() -> void:
 
 # --- Report zip ---------------------------------------------------------------------------
 
+## A save slot (save_1.json…), the single save of older builds (save.json) or the records, with
+## their .bak, a .tmp left by a crash and the copies set aside (.broken-…, .newer-v…).
+static func is_save_file(file_name: String) -> bool:
+	var stem: String = file_name.get_slice(".", 0)
+	if stem != "save" and stem != "records" and not (stem.begins_with("save_") and stem.trim_prefix("save_").is_valid_int()):
+		return false
+	var rest: String = file_name.trim_prefix(stem)
+	return rest in [".json", ".json.bak", ".json.tmp"] or rest.begins_with(".broken-") or rest.begins_with(".newer-")
+
+
 ## The files a report holds, as [name in the zip, source path]: every file in `user_dir` whose
-## name is a save, a save backup or copy, the telemetry or settings.cfg, plus the newest
+## name is a save slot, the records file, a backup or a copy of either (`is_save_file`), the
+## telemetry or settings.cfg, plus the newest
 ## LOG_COUNT logs in `user_dir`/logs.
 static func report_sources(user_dir: String = "user://") -> Array:
 	var out: Array = []
 	var names: Array = Array(DirAccess.get_files_at(user_dir))
 	names.sort()
 	for n in names:
-		if n == "save.json" or n == "save.json.bak" or n.begins_with("save.broken-") \
-				or n.begins_with("save.newer-") or n.begins_with("telemetry.jsonl") or n == "settings.cfg":
+		if is_save_file(n) or n.begins_with("telemetry.jsonl") or n == "settings.cfg":
 			out.append([n, user_dir.path_join(n)])
 	var logs_dir: String = user_dir.path_join("logs")
 	var logs: Array = []
@@ -144,10 +156,21 @@ func info_text() -> String:
 	lines.append(tr("Ventana: %s") % str(DisplayServer.window_get_size()))
 	lines.append(tr("Video: %s") % RenderingServer.get_video_adapter_name())
 	lines.append(tr("Semana de la campaña: %d") % GameState.week)
+	lines.append(tr("Partida abierta: %d") % SaveService.active_slot)
+	for info in SaveService.slots():
+		lines.append(slot_line(info))
 	if crash_detected or not last_session.is_empty():
 		lines.append(tr("La sesión anterior se cerró de golpe: versión %s, empezó %s") % [
 			last_session.get("version", "?"), last_session.get("started", "?")])
 	return "\n".join(lines) + "\n"
+
+
+## One slot in info.txt: "Partida 2: bien, semana 6, 4200 colones, versión 24".
+static func slot_line(info: Dictionary) -> String:
+	var state: String = I18n.t(str(SLOT_STATES.get(info["state"], "")))
+	if not info.has("week"):
+		return I18n.t("Partida %d: %s") % [info["slot"], state]
+	return I18n.t("Partida %d: %s, semana %d, %d colones, versión %d") % [info["slot"], state, info["week"], info["colones"], info["version"]]
 
 
 ## The zip's file name for now: reporte-2026-12-19_21-05-33.zip.

@@ -17,6 +17,317 @@ Newest entry first. Every agent session ends by adding an entry here (rules: [..
 
 ---
 
+## 2026-12-22 (116) — P9-30a, P9-30b — personal quests: ten of sixteen classes
+- **Agent / branch:** Claude Code (orchestrator + task agent) / `betomm/kind-shannon-q7eqk0`
+- **Status after session:** P9-30a review; P9-30b review.
+- **P9-30a:**
+  - Changed: small hooks in `mission_state.gd` / `missions.gd` (a type's own labels, flavors and notes; fights with exact enemies; `no_carry`, `chase.always`), `game_state.gd` (equip rules, tooltip), `hacienda_hub.gd`, `mission_board.gd`, `hero_card.gd`, `mission_flow.gd`, `expedition_screen.gd` (texts over 260 characters get a wider panel and a slightly smaller font), `campaign_save.gd`, `smoke_check.gd`.
+  - Verified: suite 66 of 67 with the merged branch; `test_perf_budget` failed once on load time (title 3.4 s over 3.0 s, machine at load 10 with other agents) and passed on a rerun; 70 of 70 together with P9-30b; `test_class_quests` plays every quest to both endings on 8 seeds, both sexes, plus abandoning, death, dismissal and old saves; every room looked at on screen at text size 1.0 and 1.3. Accessories: 200 chains of 3 fights per item and region (bosque, pueblo fantasma; Campeón, level 6, ranks 4, gear) against reloj del abuelo / collar de lagarto / estampita de San Isidro on the same hero: averages over both regions from −1.2 to +5.4 points of the reference mean (Montador's espuela highest; the largest single reading is Tecnólogo's fusible, +10 in the bosque with seed 1, +2.7 over two seeds and both regions).
+  - Not verified: a human playing one from start to end; the real icons; the texts are not in English yet.
+  - Decided for the owner: the story is once per hero, not per campaign (two Campesinos may end it differently); a failed try can be repeated 3 full weeks later, as often as needed (`quests.retry_weeks`); death or dismissal ends it, a dismissed hero leaves the memento in the hacienda; if the hero dies but the others finish, they are paid and there is no memento.
+- **P9-30b:**
+  - Changed: data, manifest, doc 03 table, doc 13 §3.10, `QUEST_CLASSES_PENDING` in `tools/validate_data.py` (six classes left for P9-30c); `tests/test_resume.gd` `_run` split into `_run` and `_tests` so the new test can reuse its helpers and bot.
+  - Verified: full suite 70 of 70 on the final merged branch (an earlier run failed only `test_perf_budget`, title load time with the machine at load 12; it passes on both this branch and the main one when rerun); `test_class_quests` (10 quests, 8 seeds, both endings, both sexes); every room looked at on screen at text size 1.3. Accessories: 200 chains per item and region, as in P9-30a: averages over both regions from −4.2 (Campana de recreo) to +6.0 points (Linterna del relevo) of the reference mean; largest single reading +9.3 (Linterna, bosque), about 3 points of noise each. Expediente de don Rafael was −5.9 and got +3 PV (now −0.9).
+  - Not verified: a human playing one from start to end; the real icons; the texts are not in English yet.
+  - Decided for the owner: in the Pistero's and the Curandero's stories one ending leaves someone believing a kind lie; the game doesn't say which ending is right. The Guachimán's unsigned relief is close in theme to the resident Danilo and his partner Víquez (P9-41): one is about guilt and a logbook, the other about waiting; both kept.
+- **Next step:** P9-30c (the last six stories), being written on p9/quests.
+
+## 2026-12-22 (115) — P9-42 — the town changes as you improve it
+- **Agent / branch:** Claude Code (orchestrator + task agent) / `betomm/kind-shannon-q7eqk0`
+- **Status after session:** P9-42 review.
+- **P9-42:**
+  - Changed: see BUILT. Also: the hub has four small hooks (`_look`); `town.json` `clip_right` cuts the Taller's and Cantina's crops where another building begins (the Taller's hover outline no longer has a stray blob on its right); `town_cementerio` left `tools/art_manifest.json` (its tool is `tools/town_cementerio.py`) and `assets/town/fallback/` is gone; `tools/sd_local.py --bf16`; glossary entry `aspecto_pueblo`.
+  - Verified: the suite on the merged branch: 67 of 68; the one failure was a wrong pixel probe (the check, not the picture) in the new `test_town_look`, fixed and passing since (run again alone with test_hub, test_keyboard, test_residents, test_glossary). `validate_data.py` 0 errors. Imported pictures with the export settings: 38.6 MB of 60 (the 20 new state crops are 0.9 MB). Looked at every state, mixed, hover, rain and the buying moment at 1280x720 (text 1.0) and at 1920x1080 (text 1.3).
+  - Not verified: a real GPU or Windows; English texts of the new strings (locale not regenerated here).
+  - Decided for the owner: a new campaign starts with the whole town run-down, with one weak light in every building because all services are open from week 1. Thresholds 25% / 75%. No Stable Diffusion pass over the states: the edited painting kept the composition and looked cleaner. The filler houses never change, so the lit annex beside the Clínica stays lit when the Clínica is in ruins. The title screen keeps the repaired town.
+- **Next step:** P9-12, P9-30, P9-10e and P9-81 are being finished; then P9-98 (balance) and the English of the new texts.
+
+## 2026-12-22 (114) — P9-13 — an expedition in progress is saved and resumed
+- **Agent / branch:** Claude Code (orchestrator + task agent) / `betomm/kind-shannon-q7eqk0`
+- **Status after session:** P9-13 done.
+- **P9-13:**
+  **Changed:** above, plus about 90 rolls in the rules now go through `Dice`; `CombatController.combat_decided` signal (a defeat is saved with the last blow); the light bar in the expedition's top bar is 130 px wide instead of 200, to fit "Menú". Fixed on the way: with Despensa Central bought, loading a save dropped the stacks above the base alforja size (24 of 28 kept with the old order, 28 of 28 now).
+  **Verified:** suite.sh on the merge with the main branch at 958f29b: 67 of 67 passed (`test_resume` takes 80–145 s). One check was added to `test_resume` afterwards and that test run again: 0 failures. Validator 0 errors. `test_resume` plays the five mission types and the boss hunt and closes the game at every kind of moment (15 kinds); fights replayed line by line (ordinary in a special place, boss, night ambush); curio, trap and camp results opened three times; 22 kinds of broken run. One save in the middle of a long mission: 2–7 ms (about 1 ms packing, the rest writing the file), 20–30 kB; with the machine overloaded, medians up to 32 ms. Screenshots at text size 1.0 and 1.3 reviewed. `sim_combat` and `playtest_campaign` ran.
+  **Not verified:** the exported Windows / Linux builds and a real kill of the process; save time on a slow disk; the new texts in English (untranslated until the next translation pass).
+  **Decided for the owner:**
+  - A fight cut short starts over from round 1 with the same dice. The same decisions give the same fight, but a player who quits can decide differently, for example to save a hero who died. Stopping that would mean saving every turn.
+  - A victory is saved about 1 s after the last blow, with its loot; closing the game inside that second repeats the fight.
+  - After changing the language in the middle of an expedition, its room names and an open card stay in the old language.
+- **Next step:** P9-12 (new game+, the descent), P9-30 and P9-81 are being finished; then P9-42 (town art) and P9-98 (balance).
+
+## 2026-12-22 (113) — P9-41a, P9-41b — ten town residents
+- **Agent / branch:** Claude Code (orchestrator + task agent) / `betomm/kind-shannon-q7eqk0`
+- **Status after session:** P9-41a review; P9-41b review.
+- **P9-41a:**
+  - Changed: small hooks in `hacienda_state.gd` (prices, `resident_*`), `state_core.gd` (`item_price`), `campaign_save.gd`, `hacienda_hub.gd`; "Volver al pueblo" now sits in a small column with the resident's button under it; the building's title may wrap.
+  - Verified: see P9-41b (one suite for both).
+  - Not verified: a real portrait in the card; a human playing it.
+  - Decided for the owner: two a week; closing the card without answering loses nothing; a building closed by an event has nobody to talk to.
+- **P9-41b:**
+  - Changed: `data/residents.json`, `tools/art_manifest.json` (10 portraits, 71–77 CLIP tokens), the validator now wants a resident for every building.
+  - Verified: full suite on the clean merged head `fce9ee7`: 66 of 66 (22+22+22). `validate_data.py` 0 errors. `test_residents` plays four 120-week campaigns (first / last answers, with and without deaths): never more than 2 a week, every story ends (week 28 with a region cleared every 5 weeks), and all of it together leaves −900 to −950 ₡, 2 to 6 Reliquias and 64 to 105 stress less per hero. Cards looked at on screenshots at text size 1.3 (all seven new residents' steps, first-visit variants) and a sample at 1.0; everything fits.
+  - Not verified: Nury's new fifth step on a screenshot (the tool visits her before Quincho, so it shows her idle line; the test does play it); the cards after an answer beyond a sample; the texts in English (locale/ not committed); real portraits (until then the card shows the building).
+  - Known: with the new "Caminos del oficio" box the Casa Comunal's window is taller than its place even without the resident's button (619 of 570 px at text size 1.0, 700 at 1.3). It fits on a 720 px screen but covers part of the bars.
+  - For New game+ (P9-12): `GameState.residents` is per campaign; a new round should reset it (`ResidentsScript.fresh()`) unless the stories are meant to carry over.
+  - Decided for the owner: names and voices of the ten; the abuelo's grave (standing up) and the fire of the cañal in 1962.
+- **Next step:** P9-81 (gamepad) and P9-42 (town art): the Casa Comunal window is taller than its place since the paths box (619 of 570 px); fixed in P9-81.
+
+## 2026-12-22 (112) — P9-20, P9-21, P9-22 — combos, announced attacks, special places
+- **Agent / branch:** Claude Code (orchestrator + task agent) / `betomm/kind-shannon-q7eqk0`
+- **Status after session:** P9-20 done; P9-21 review; P9-22 review.
+- **P9-20:**
+  - Changed: also tools/sim_policy.gd (the bot uses ready combos and opens for companions). tests/test_bonds.gd got a missing stub function and a fixed chance: it only passed with a lucky roll.
+  - Verified: `validate_data.py` 0 errors. Full suite on the final merge with betomm/kind-shannon-q7eqk0 (0a22700): 65/65 pass. Sims (300 chains per boss row, 200 per class cell) in docs/playtests/2026-12-21-p9-combat.md. Screenshot looked at.
+  - Not verified: a human playing it. The new texts are not in English yet.
+  - Decided for the owner: only another hero can finish a combo; thrown items don't open one. *Pieza Marcada* is +8% crit, down from +12%, to keep the Pistero inside ±8.
+- **P9-21:**
+  - Changed: also tools/sim_policy.gd (the bot guards or stuns against an announced attack) and the enemy panel.
+  - Verified: `validate_data.py` 0 errors. Full suite on the final merge with betomm/kind-shannon-q7eqk0 (0a22700): 65/65 pass. Sims (300 chains per boss row, 200 per class cell) in docs/playtests/2026-12-21-p9-combat.md. Screenshots looked at (tools/screens/fight_systems_screenshot.gd).
+  - Not verified: whole campaigns (soak), a human playing it, and any boss sim after the last two merges (new enemies, trinkets, class paths). El Mico Malo (P9-51) got its announced attack, *Jalón de cola*, in the merge: tested by the suite, not simmed. The new texts are not in English yet (locale/ not committed).
+  - Decided for the owner: +10%, not +25% (+25% dropped Ruinas Campeón from 58% to 27%). The usual initiative stays: moving the enemy to the end of the round made bosses harder. An announced attack is never redirected to the rescued neighbour.
+- **P9-22:**
+  - Changed: eight older combat tests set `arenas.chance` to 0 so a drawn place can't upset their numbers.
+  - Verified: `validate_data.py` 0 errors. Full suite on the final merge with betomm/kind-shannon-q7eqk0 (0a22700): 65/65 pass. Sims (300 chains per boss row, 200 per class cell) in docs/playtests/2026-12-21-p9-combat.md. Screenshot looked at.
+  - Not verified: a human playing it. The bot doesn't push enemies onto the bad spot on purpose. The new texts are not in English yet.
+  - Decided for the owner: a place never drops a hero below 1 PV but can kill an enemy; a hero on Guard is spared from its round damage; the Portón has none.
+- **Next step:** P9-10e (mission balance and the bot), then P9-98; watch Cañaverales Campeón (54%, band 55-70) there.
+
+## 2026-12-22 (111) — P9-32, P9-31a, P9-31b — renaming; two paths per class
+- **Agent / branch:** Claude Code (orchestrator + task agent) / `betomm/kind-shannon-q7eqk0`
+- **Status after session:** P9-32 done; P9-31a done; P9-31b review.
+- **P9-32:**
+  - Changed: the files above, `hacienda_hub.gd` (`_show_hero_sheet`, roster row), `hacienda_state.gd`, `data/balance.json`, doc 02 "Renaming heroes", `tests/test_rename.gd`, `tools/screens/heroes_p9_screenshot.gd`.
+  - Verified: suite 62/62 on the merged branch; `test_rename` covers roster, party, bookings, reports, a fight, the save, and clipping at text size "Muy grande". Screenshots looked at (text 1.0 and 1.3).
+  - Not verified: typing with a real keyboard or an on-screen one.
+  - Decided for the owner: 16 characters at most; two heroes (or a Terminal candidate) can't share a name; renaming is free, in town only.
+- **P9-31a:**
+  - Changed: the files above, `state_core.gd`, `hacienda_state.gd`, `campaign_save.gd`, `game_state.gd`, `hero_card.gd`, `hacienda_hub.gd`, `validate_data.py`, `sim_combat.gd`, `sim_policy.gd`, `playtest_campaign.gd`, docs 01 §6.4, 02 §4, 10, 13, `tests/test_specializations.gd`.
+  - Verified: suite 62/62 on the merged branch, validator 0 errors. Screenshots of the page, confirmation and sheet looked at (text 1.0 and 1.3, 1280x720). A bot run of 2 campaigns x 6 weeks took 8 paths without errors.
+  - Not verified: English on screen; the new texts are not translated yet (`extract_strings.py` to be run at the merge; locale/ is not in this branch).
+  - Decided for the owner: paths open at Resolución 4 (`specializations.min_level`), are free and permanent. `spec` is a v25 save key, "" by default, so beta saves load with no path chosen.
+- **P9-31b:**
+  - Changed: `data/specializations.json`, doc 03, the playtest report.
+  - Verified: P7-07's parity frame at Campeón, Bosque and Pueblo, 200 chains each, seeds 1 and 2. Pooled (800 chains per path), all 32 are within ±8 of the median 76.9; the farthest is 7.6. The numbers were tuned on seed 1. On seed 2 alone three fall just outside: Monte cerrado +9.8, La palabra de los mayores +8.5, Cobros del más allá −9.5. Suite 62/62.
+  - Not verified: the 32 were not re-measured one by one after the merges with P9-10, P9-40/60/82/83, P9-50/51/61 and P9-80; no campaign soak; class combos (`data/combos.json`) were not in the tree.
+  - **Decision needed:** Campeón with no paths 71.5 (Bosque) / 65.0 (Pueblo); with the four heroes on the bot's paths 96.5 / 95.5; four damage paths 78.5 and four support paths 95.0 (Bosque). Support paths stack. Recommended: raise Campeón (`progression.json`) with a campaign soak once combos are in, because cutting the support paths breaks the parity.
+  - The bot picks attacks by damage only, so control paths are probably better in a player's hands than the sim says.
+  - Seen, not touched: `loadout_value` in `tools/sim_policy.gd` looks for status ids "atarantado" / "envenenado", but the real ids are "aturdido" / "veneno".
+- **Next step:** P9-98 (balance pass over all of P9): Campeón is far too easy for a party where all four heroes have a path (96%, band 55-70%). Next task to start: P9-30a (class quests), which only needs P9-10b.
+
+## 2026-12-22 (110) — P9-83, P9-40, P9-60, P9-82 — Archivo Familiar: Bitácora, Bestiario, Logros; Cementerio
+- **Agent / branch:** Claude Code (orchestrator + task agent) / `betomm/kind-shannon-q7eqk0`
+- **Status after session:** P9-83 done; P9-40 review; P9-60 done; P9-82 done.
+- **P9-83:**
+  **Changed:** new `scripts/domain/records.gd`, `scripts/ui/archive_card.gd` (`TABS`: a new book is one row), `archive_page.gd`, `archive_button.gd`, `archive_log_page.gd`, `tests/test_records.gd`, `tools/screens/archive_screenshot.gd`; hooks of a line or two in `log_mission_end`, `campaign_save.gd`, `ending_screen.gd`, the hub; Glosario entry; docs 02 §13, 13.
+  **Verified:** full suite 60 of 60 on the merge with `41fd277` (head `3cb4d4b`); `ui_audit` (76 screens at 1.0 and 1.3) 0 findings on the merge with `8ae991b`, just before the last one; validator 0 errors; screenshots at 1.0 and 1.3 looked at.
+  **Not verified:** a real long campaign; keyboard was tested with simulated keys.
+  **Decided for the owner:** older saves start their Bitácora the week they are loaded, and the page says so. The keys are part of v25 (a v24 save starts them empty); no bump. A row names the mission and its length (P9-10).
+  **Pending for the orchestrator:** `locale/` is not regenerated. Run `extract_strings.py`; the new texts of these four tasks have no English yet.
+- **P9-40:**
+  **Changed:** new `scripts/domain/epitaphs.gd`, `data/epitaphs.json`, `scripts/hacienda/cemetery_page.gd`, `assets/town/fallback/cementerio.svg`, `tools/validate_records.py`; `data/town.json` building `cementerio` (x 760, bottom 514, height 82) with a new optional `art_fallback`; `RecordsScript.blame()` calls where damage is dealt; a hint, a Glosario entry, docs 02 §14 and 13.
+  **Art needed:** `town_cementerio` (entry in `tools/art_manifest.json`, cutout, seed 5210), then the town repaint. The validator warns that it isn't generated yet; that is expected.
+  **Verified:** full suite 60 of 60 on the merge with `41fd277` (head `3cb4d4b`); `ui_audit` (76 screens at 1.0 and 1.3) 0 findings on the merge with `8ae991b`, just before the last one; validator 0 errors; town and page looked at in screenshots at 1.0 and 1.3, name plate clear of the roster.
+  **Not verified:** whether 4 stress a week is worth the click; it was not simulated.
+  **Decided for the owner:** flowers cost nothing and once a week in all, so they are a gesture, not a second Iglesia. A hero brought back by an event keeps their row marked as returned. Dead from older saves have a grave without a cause.
+- **P9-60:**
+  **Changed:** new `data/bestiary.json`, `scripts/domain/bestiary.gd`, `scripts/ui/archive_bestiary_page.gd`, `tests/test_bestiary.gd`; one-line hooks in `combat_controller.gd`; button and key in `expedition_screen.gd`; `tier_id` on merged bosses (`boss_tiers.gd`); Glosario entries; docs 02 §13.2, 05 §2.8, 13.
+  **Verified:** full suite 60 of 60 on the merge with `41fd277` (head `3cb4d4b`); `ui_audit` (76 screens at 1.0 and 1.3) 0 findings on the merge with `8ae991b`, just before the last one; every one of the 69 pages opened and read in a test; validator 0 errors; screenshots at 1.0 and 1.3 looked at.
+  **Not verified:** the pace of 3 / 5 / 8 kills in a real campaign (numbers in `data/bestiary.json`).
+  **Decided for the owner:** mirror images don't count; an enemy that runs away was seen, not killed; a boss's page follows the hardest variant met.
+  **For whoever adds enemies:** the 5 new infernales (P9-61) have their lore. The validator fails for any later enemy until it has a `lore` text in `data/bestiary.json` (and bosses or roaming ones a place in `rare`).
+- **P9-82:**
+  **Changed:** new `data/achievements.json`, `scripts/domain/achievements.gd`, autoload `Achievements`, `scripts/ui/achievement_toast.gd`, `scripts/ui/archive_achievements_page.gd`, `tests/test_achievements.gd`; one-line checks in the hub's `_refresh`, `expedition_screen.gd` (fight), `GameState.log_mission_end` (every way a mission ends) and `ending_screen.gd`; Glosario entry; docs 02 §13.3, 13.
+  **Verified:** full suite 60 of 60 on the merge with `41fd277` (head `3cb4d4b`); `ui_audit` (76 screens at 1.0 and 1.3) 0 findings on the merge with `8ae991b`, just before the last one; a real boss fight through the expedition screen unlocks its Logros; saving and reading them back on a scratch records file; screenshots at 1.0 and 1.3 looked at; a check in the town takes about 1.5 ms, once per frame at most.
+  **Not verified:** how long the hard ones take (all regions on Campeón, every building upgrade).
+  **Decided for the owner:** a campaign from before P9 gets at once what it already earned (one notice for all). Nothing unlocks while the dev menu's endless money is on. Totals like "ten expeditions" count one campaign, not all of them.
+- **Next step:** P9-42 paints town_cementerio and the town. P9-41 (town residents) can start.
+
+## 2026-12-22 (109) — P9-50, P9-51, P9-61, P9-03 — eight trinket sets, ten cursed trinkets, five infernales, seasons on
+- **Agent / branch:** Claude Code (orchestrator + task agent) / `betomm/kind-shannon-q7eqk0`
+- **Status after session:** P9-50 review; P9-51 review; P9-61 review; P9-03 review.
+- **P9-50:**
+  - Changed: `data/items.json`, `data/item_sets.json`, `tools/art_manifest.json`, `tools/sim_combat.gd`, `tests/test_trinkets.gd`, docs 04 and 10, `docs/playtests/2026-12-21-p9-items.md`.
+  - Verified: 148 sim rows of 200 chains (6 classes). A set is 5.4 points worse to 3.6 better than the better of two ordinary pairs, −1 on average.
+  - Not verified: the icons (cards show no picture until the PNGs exist); sets on the other 10 classes.
+  - Decided for the owner: sets are aimed at roles and are not stronger than two good single trinkets.
+  - Art: item_tenis_de_romero, item_foco_de_carburo, item_radio_de_transistores, item_canasto_de_cafe, item_llavero_de_guachiman.
+- **P9-51:**
+  - Changed: the files above, `data/items.json`, `expedition_screen.gd` (tooltips, hunger text), `tests/test_trinkets.gd`, `docs/playtests/2026-12-21-p9-items.md`.
+  - Verified: each new trinket on one suited class (4 × 200 chains). Four were retuned (Cencerro, Clavo, Trapo, Pagaré). Final means are 76.6–85.8 with one trinket, apart from the As.
+  - *As del tahúr* reads 95.0 in the plain frame, outside ±8, because the sim counts a retreat as a loss and the As forbids it. With `--no-retreat` for everybody it is 98.2 against 97.9.
+  - Not verified: the other classes; four of the five older cursed trinkets; what the Cuchara (food) and the Pagaré (colones) cost over a campaign.
+  - Decided for the owner: a cursed trinket is a gamble about as strong as an ordinary one in fights. The Cencerro moves the wearer one position, not to the front.
+  - Art: item_herradura_al_reves, item_cencerro_de_la_carreta, item_cuchara_del_duende, item_as_del_tahur, item_linterna_tragaluz, item_pagare_del_prestamista, item_trapo_de_torear, item_rencor_embotellado, item_muneca_de_la_llorona, item_clavo_de_ataud.
+- **P9-61:**
+  - Changed: `data/enemies.json`, `data/regions/ruinas_volcanicas.json`, `data/regions/porton.json`, `tools/art_manifest.json`, `tools/sim_combat.gd`, doc 05, `docs/playtests/2026-12-21-p9-items.md`.
+  - Verified: 24 region rows of 300 chains, plus old foes against new ones at Campeón with `--reform`: Ruinas 60.3 → 64.3, Portón 72.0/58.7/72.0 → 69.0/58.0/71.3. Screenshots of three fights with the empty frame.
+  - In the plain frame Portón Aprendiz acts II and III are at 84.7 and 82.0, a little under 85–90.
+  - Not verified: the portraits; a human playing against heroes being moved around every other fight.
+  - Decided for the owner: shuffles were made rarer after the first sims, not removed.
+  - Art: enemy_fogon_endemoniado, enemy_bailarin_de_cascos, enemy_cachudo_de_la_reja, enemy_testaferro_del_pacto, enemy_mico_malo.
+- **P9-03:**
+  - Changed: the files above, `scripts/domain/modifiers.gd`, `hacienda_hub.gd`, `expedition_screen.gd`, `data/hints.json`, `data/glossary.json`, `docs/playtests/2026-12-21-p9-items.md`.
+  - Mes de los difuntos was halved (espantos +15 → +8% PV, stress +10 → +5%): it took the Pueblo Fantasma at Campeón from 70.0 to 40.0; now 62.3 (Bosque 61.0, band 55–70; 300 chains each).
+  - Verified: 2 bot campaigns of 30 weeks with seasons and 2 without, plus two cut short by a restart: no crash or stall, all 5 regions cleared in the four complete ones; 31 of 32 missions in a season cleared their objective. Hub and expedition screenshots.
+  - Not verified: Temporada de lluvias at Veterano or Campeón; week 33 and after in play (the order is tested).
+  - Saves: nothing new is saved. A campaign already past week 9 may load into a season.
+  - Decided for the owner: first season in week 9, 4 weeks on and 4 off.
+- **Next step:** Art queue: the 20 item_/enemy_ ids in this entry. Final soak: watch Ruinas Volcánicas at Campeón and the seasons at Veterano and Campeón.
+
+## 2026-12-22 (108) — P8-10 — the three tests that failed only on Windows
+- **Agent / branch:** Claude Code / `p8-10/windows-tests` (from `release/0.8.0-beta` 37473e7)
+- **Status after session:** P8-10 review; P8-11 added as `todo` (bundle a font with the game's symbols).
+- **Changed:** `tests/proc_runner.gd` (reads the child every 2 ms), `tests/test_sfx.gd`, `tests/test_ui.gd` (no timing), `tools/perf_probe.gd` (loads the system's symbol fonts before counting; `load_ms_windows`), `data/perf_budget.json`, docs 10 and 13. No game script changed. Causes and numbers are in the plan under P8-10.
+- **Verified:** on Windows 56 of 56 pass (the performance test alone, the other 55 in four groups at once); `test_sfx` and `test_ui` still fail when the cooldown or the frame size is broken on purpose; validator 0 errors. 10 expeditions in a row: the town stays at 114–119 MB.
+- **Not verified / risks:** memory was measured headless, so not video memory in a real window.
+- **Decisions needed:** none.
+- **Next step:** merge pull request 1 (the release) first, then this one. After that P8-11, or P9-10e as entry 107 says.
+
+## 2026-12-22 (107) — P8-09 — 0.8.0-beta: release builds on GitHub
+- **Agent / branch:** Claude Code / `release/0.8.0-beta` (from `main` b4108b3)
+- **Status after session:** P8-09 review (the owner tries the build and publishes); P8-10 added as `todo`.
+- **Changed:**
+  - `.github/workflows/release.yml`: a push to `release/**` builds both platforms, starts them with `-- --smoke` (the `.exe` on Windows) and leaves a draft release.
+  - `tools/release_notes.py`: release notes from `CHANGELOG.md`. `tools/build.sh` also runs in Git Bash on Windows; `.gitattributes` keeps `*.sh` with LF.
+  - Version 0.8.0-beta (`project.godot`, `export_presets.cfg`, `CHANGELOG.md`, press texts, bug form). `test_title_settings.gd` checks the version against the changelog instead of a typed number.
+  - Save v24 is closed by this release: the next change of shape bumps to v25 (AGENTS §6, `campaign_save.gd` comment, doc 14 §2).
+- **Verified:** validator 0 errors; `--smoke` in the editor passes; suite on Windows 53 of 56, and the 3 failures (P8-10) also happen on unchanged `main`. `build.sh` run in Git Bash with a stand-in Godot and templates only. On GitHub (run 50977521494): both builds export (`.exe` 109 MB + `.pck` 42 MB; zip 78 MB, Linux tar.gz 68 MB), both end in `SMOKE PASS`, the `.exe` on Windows from the zip, and the draft release holds both files.
+- **Not verified / risks:** the `.exe` in a real window (GitHub starts it headless); the soak, `--long`, random-seed and screenshot-diff steps of doc 14 §2 were not run for this test release. `betomm/kind-shannon-q7eqk0` still adds keys to v24: after this merges it must take `main` and move them to v25.
+- **Decisions needed:** none.
+- **Next step:** the owner does doc 14 §2.8–9: try the Windows zip from the draft release `v0.8.0-beta`, merge pull request 1 with a merge commit, press Publish release. Agents: take `main` into `betomm/kind-shannon-q7eqk0`, bump `SAVE_VERSION` to 25 with the v24 fixture before adding more keys (`tests/fixtures/README.md`), then P9-10e.
+
+## 2026-12-22 (106) — P9-10a, P9-10b, P9-10c, P9-10d — five mission types (encargos)
+- **Agent / branch:** Claude Code (orchestrator + task agent) / `betomm/kind-shannon-q7eqk0`
+- **Status after session:** P9-10a done; P9-10b done; P9-10c done; P9-10d done.
+- **P9-10a:**
+  - Changed: new files above; hooks in `expedition_state.gd`, `campaign_save.gd` (`mission_offers`, `selected_mission_id`, safe defaults, SAVE_VERSION stays 24), `map_generator.gd` (`no_boss`, `mission_spots`), `expedition_screen.gd`, `map_view.gd`, `victory_screen.gd`, `hacienda_hub.gd/.tscn` (the region dropdown is gone). New tests `test_missions.gd`, `test_screens_missions.gd`; `test_screens_expedition.gd` changed because beating the boss now also opens "Encargo cumplido" with two buttons. Docs 01 §5, 04 §2.1, 07 §1–2, 13 §1.1, §2, §3.2, §3.9.
+  - Verified: full suite on the branch merged with `betomm/kind-shannon-q7eqk0`: 56 of 56 pass. Validator: 0 errors. `--smoke` boot check passes. Campaign bot (1 campaign, 4 weeks) and `sim_combat` (200 chains, 95.0% cleared) still play the boss hunt with no script error. Screenshots at text size 1.0 and 1.3 looked at (`tools/screens/missions_screenshot.gd`).
+  - Known: `tools/perf_probe.gd` in this worktree reports 2 budgets over, both picture-import settings (118.8 MB; `.import` files are generated per checkout, this branch adds no pictures); its other numbers are inside the budget. The heroes' speech bubbles may cover part of the tracker for a moment in fights.
+  - Not verified: how hard the missions are for a careful player (the bot only plays boss hunts: P9-10e), a human playtest, an exported build, the English texts (new strings are untranslated; `locale/` not committed).
+  - Decided for the owner: after a boss falls the party may also stay and explore (not in the Portón), and it is paid only on going home, so falling afterwards loses that victory. Long missions start in week 3. A reward item that does not fit the alforja is paid at the buying-back price. For P9-13: the running mission is `GameState.mission` (plain JSON) + `mission_roaming` + `mission_params`; a test sends all three through JSON and finishes the mission. For P9-30 / P9-12b: `GameState.start_offer(offer)`, doc 13 §3.9.
+- **P9-10b:**
+  - Changed: `data/missions.json`, `mission_state.gd` (`light_tax`, `carry_slots`, `chase`), `mission_flow.gd`, `inventory_slot.gd` (`setup_load`), docs 01 §5.1, 07 §2.1, 13 §3.9, tests.
+  - Verified: full suite on the branch merged with `betomm/kind-shannon-q7eqk0`: 56 of 56 pass. Validator: 0 errors. `--smoke` boot check passes. Campaign bot (1 campaign, 4 weeks) and `sim_combat` (200 chains, 95.0% cleared) still play the boss hunt with no script error. Screenshots at text size 1.0 and 1.3 looked at (`tools/screens/missions_screenshot.gd`).
+  - Not verified: how hard the missions are for a careful player (the bot only plays boss hunts: P9-10e), a human playtest, an exported build, the English texts (new strings are untranslated; `locale/` not committed).
+  - Decided for the owner: the plan's "reliquias" are wooden saints, so they are not confused with the Reliquias del Abuelo. They are handed over on going home from any room; nobody has to walk back.
+- **P9-10c:**
+  - Changed: `data/missions.json` (`presa` rows), `mission_state.gd` overrides the roaming mini-boss's functions (`_roaming_cfg`, `_place_roaming`, `build_roaming_context`, `finish_roaming`), `expedition_state.gd` (`roaming_text`, `roaming_seen_node`), `map_view.gd`; `expedition_screen.gd` no longer re-opens a result card closed in the frame it appeared. Docs 01 §5.1, 13 §3.9, tests.
+  - Verified: full suite on the branch merged with `betomm/kind-shannon-q7eqk0`: 56 of 56 pass. Validator: 0 errors. `--smoke` boot check passes. Campaign bot (1 campaign, 4 weeks) and `sim_combat` (200 chains, 95.0% cleared) still play the boss hunt with no script error. Screenshots at text size 1.0 and 1.3 looked at (`tools/screens/missions_screenshot.gd`).
+  - Not verified: how hard the missions are for a careful player (the bot only plays boss hunts: P9-10e), a human playtest, an exported build, the English texts (new strings are untranslated; `locale/` not committed).
+  - Decided for the owner: in a hunt the region's own roaming mini-boss stays away, and the prey gives elite pay but no Fragmentos and no bounty.
+- **P9-10d:**
+  - Changed: `data/missions.json` (`guest`, `vecino` rows), `mission_state.gd`, `mission_flow.gd`, `mission_tracker.gd`, a hook in `combat_controller.gd` `_enemy_turn` (`_attack_guest`; no dice are rolled without a neighbour, so sims are unchanged), `expedition_screen.gd`, docs 01 §5.1, 07 §2.1, 13 §3.9, tests.
+  - Verified: full suite on the branch merged with `betomm/kind-shannon-q7eqk0`: 56 of 56 pass. Validator: 0 errors. `--smoke` boot check passes. Campaign bot (1 campaign, 4 weeks) and `sim_combat` (200 chains, 95.0% cleared) still play the boss hunt with no script error. Screenshots at text size 1.0 and 1.3 looked at (`tools/screens/missions_screenshot.gd`).
+  - Not verified: how hard the missions are for a careful player (the bot only plays boss hunts: P9-10e), a human playtest, an exported build, the English texts (new strings are untranslated; `locale/` not committed). Art still to generate (the game falls back to the curio icon and shows no portrait): `node_mirador`, `node_altar`, `node_santo`, `node_rastro`, `node_cautivo`, `portrait_vecino_m`, `portrait_vecino_f`.
+  - Decided for the owner: the neighbour is not on the stage in fights, only on the tracker; they never dodge.
+- **Next step:** P9-10e: measure and balance the missions with the bot, then the art queue (node_mirador, node_altar, node_santo, node_rastro, node_cautivo, portrait_vecino_m, portrait_vecino_f).
+
+## 2026-12-22 (105) — P9-11a, P9-11b, P9-11c — heroes talk; compadres and pleitos
+- **Agent / branch:** Claude Code (orchestrator + task agent) / `betomm/kind-shannon-q7eqk0`
+- **Status after session:** P9-11a done; P9-11b review; P9-11c done.
+- **P9-11a:**
+  Changed: data/barks.json, scripts/domain/barks.gd, scripts/ui/bark_layer.gd, small hooks in combat_controller.gd and expedition_screen.gd, settings.gd / settings_card.gd, validator `check_barks`, tests/test_barks.gd, test_contrast.gd, tools/screens/barks_screenshot.gd, docs 08 §2.1 and 10.
+  Verified: full suite 51 of 51 on the branch merged with betomm/kind-shannon-q7eqk0; validator 0 errors; bubbles looked at in screenshots at text sizes 1.0 and 1.3. Silent in `instant` sims.
+  Not verified: a real playthrough by a person (how often heroes talk, reading time). At text size 1.3 with the large fogata card open there is no room for the bubble, so the line shows only in the log.
+  Decided for the owner: lines are at most 60 characters; the option is on by default.
+- **P9-11b:**
+  Changed: data/barks.json, validator BARK_CLASS_MIN, docs/03.
+  Verified: validator 0 errors (length, sexes, gendered words, pool sizes); test_barks passes; full suite 51 of 51 on the merged branch.
+  Not verified: no Costa Rican reader has checked the lines, and nobody from or close to the Bribri community has checked the Chamán's. Not translated to English.
+  Decided for the owner: the voice of each class (docs/03 "Voices").
+- **P9-11c:**
+  Changed: scripts/domain/bonds.gd, status_effects.gd (`bond_mods`), scripts/state/*.gd (key `bonds`, v24, empty when missing), combat_controller.gd, expedition_screen.gd, hero_card.gd, hacienda_hub.gd, balance.json `bonds.*`, glossary, hints, validator, tests/test_bonds.gd, sim_combat.gd `--bonds`, hero_sheet_screenshot.gd, docs 01 §3.5, 02 §7, 10, 13.
+  Verified: full suite 51 of 51 on the merged branch; validator 0 errors. Campeón boss clears (band 55–70%): no bonds 64.9%, compadres pairs 68.3%, pleito pairs 61.0%; every hero with two bonds 66.8% / 61.2%. The first numbers (±2, ±10% stress) fell outside the band, so they were cut and same-kind bonds stopped stacking. Sheet, Cantina note, hero info and result card looked at in screenshots at 1.0 and 1.3.
+  Not verified: 300-chain runs are noisy (the no-bond baseline alone ran 60.0–68.0% by seed). On Aprendiz and Veterano the sim sits above the bands even without bonds, so it only shows that bonds move them little (one seed). The sim doesn't cover camp, town or the grief stress over a campaign; no campaign playtest was run. The screenshots were taken before the last number change (same layout, "+2 / -10 %" in the text).
+  Decided for the owner: all the chances and effects above; the effects are small, so bonds are mostly flavour.
+- **Next step:** Owner: read the class lines (data/barks.json), above all the Chamán bribri's, with a Bribri reader before release. Agents: watch bond effects in the final campaign soak.
+
+## 2026-12-22 (104) — P9-70, P9-71, P9-72 — combat effects, camera, candlelight and weather
+- **Agent / branch:** Claude Code (orchestrator + task agent) / `betomm/kind-shannon-q7eqk0`
+- **Status after session:** P9-70 review; P9-71 review; P9-72 review.
+- **P9-70:**
+  - Changed: files above, `battle_unit.gd` (`art_rect()`, floating numbers above the effects), `tools/extract_strings.py` skips the look-only data.
+  - Verified: validator 0 errors; test_combat_fx 0 failures; mid-effect screenshots of every element, hit, status and moment reviewed. Perf and suite numbers in P9-72.
+  - Not verified: motion and frame time on a real GPU (only the llvmpipe software renderer here).
+  - Decided for the owner: particles are painted by code instead of new art; each class hits with its own weapon mark.
+- **P9-71:**
+  - Changed: `combat_controller.gd` (small hooks), `battle_unit.gd` (`hold_hit()`), `expedition_screen.gd` (setup).
+  - Verified: test_combat_camera 0 failures; screenshots at text size 1.0 and 1.3.
+  - Not verified: the feel in real play.
+  - Decided for the owner: the fighter moves with a Control offset transform instead of zooming the whole stage, so the top bar and the narration stay put. "Reducir movimiento" turns it off.
+- **P9-72:**
+  - Changed: small hooks in `expedition_screen.gd`, `hacienda_hub.gd`, `battle_unit.gd` (`set_ambient`); `tools/screens.gd` now runs with reduced motion so its pictures can be compared.
+  - Verified: validator 0 errors; test_atmosphere 0 failures; ui_audit 68 screens, 0 findings; screenshots of every region and tier and of the town, dry and raining. suite.sh on the merged branch 52/52. Fight frame time (software renderer, shared busy machine, base and branch run alternately): base p50 104 / 105 ms, p95 178 / 167; with P9-70–72 p50 112 / 75, p95 177 / 135 (budget 250). Town in the software renderer, two runs each: dry p50 127–147 / p95 160–195 ms, raining p50 165–216 / p95 199–270 (about a third slower; no budget number covers the town's frame time). At the town 674 nodes (base 677).
+  - Not verified: frame time on a real GPU.
+  - Decided for the owner: the season is still `enabled: false` in the repo, so players see rain in town only once it is turned on. A new region needs its row in `data/atmosphere.json` or the validator fails.
+- **Next step:** Owner: look at a fight in each region on a real GPU, and at the pauses on crits. Agents: the English top-up and the remaining P9 tasks in the plan.
+
+## 2026-12-22 (103) — P9-90c — English: events, regions, story, hints, Glosario
+- **Agent / branch:** Claude Code (orchestrator + task agent) / `betomm/kind-shannon-q7eqk0`
+- **Status after session:** P9-90c done.
+- **P9-90c:**
+  - Changed: `locale/en.po`, `docs/16-english-glossary.md`. No code or data. Branch already merges `betomm/kind-shannon-q7eqk0` up to P9-90b.
+  - Verified: `check_translation.py` 0 untranslated, 0 broken; `validate_data.py` 0 errors; test_i18n, test_glossary, test_hints and test_story pass after the merge. `tools/ui_audit.gd --lang en` at 1.0 and 1.3: 68 passes, 0 findings. A throwaway sweep opened every curio (87), trap (34) and town event (63) card in English at both sizes with the audit rules: 0 findings. The audit's 40 "looks Spanish" texts are names and kept words (Doña, pulpería, Sarchí), plus one placeholder inside the audit tool itself ("Clic: ver la ficha.").
+  - Not verified: the full Godot suite (not run, as the task allowed); test_town_events passed on the half-merged tree but was not rerun after the merge; hint cards were not looked at on screen; no fluent human reader yet.
+  - Decided for the owner: la Caja = "Social Security"; Mano vuelta = "A day's work for a day's work"; "patrón" and "agua de sapo" stay in Spanish; La Llorona, duendes, ánimas and the OIJ get a few words of gloss where they first matter. Two small jokes added in English (municipal funds "Yes, really."; the Tico bullring "where only the bull is safe").
+- **Next step:** English top-up once the running P9 tasks have landed (the save slots texts and later ones have no English yet).
+
+## 2026-12-22 (102) — P9-80 — three save slots, old save moved to slot 1
+- **Agent / branch:** Claude Code (orchestrator + task agent) / `betomm/kind-shannon-q7eqk0`
+- **Status after session:** P9-80 done.
+- **P9-80:**
+  **Changed:** new `scripts/data/safe_file.gd`, `scripts/autoload/records.gd`, `scripts/ui/slot_card.gd`, `tests/test_save_slots.gd`; rewritten `save_service.gd` and most of `title_screen.gd`; small changes in `main.gd`, `report_card.gd`, `bug_report.gd`, `telemetry.gd`, `game_state.gd` (`clear_campaign()` split out of `dev_reset_campaign()`), `tools/telemetry_report.py`; docs 10, 13 §2, 14 §4–5, 15, README. `campaign_save.gd` is untouched and SAVE_VERSION stays 24. `SaveService` adds two keys of its own to the file: `saved_at` and `opened` (a counter, so "last played" doesn't depend on the clock).
+  **Removed API:** `SaveService.save_path`, `load_game()`, `wipe_save()`, `newer_save_version`. Use `base_dir`, `active_slot`, `open_slot`, `slot_info`. Title signals are now `continue_requested(slot)` / `new_campaign_requested(slot)`.
+  **For P9-13:** put the run in `to_save_dict` / `apply_save_data`; `save_game()` writes it to the open slot. If the card should say "en expedición", add it in `SaveService.summary_of` and `slot_card.lines`.
+  **For P9-12a:** `start_slot(n)` then set the maldiciones and `save_game()`; results through `Records.set_record`.
+  **Verified:** full suite 49 of 49 on the merge with `c4b215f`; after merging `02f2202` (texts only) the 10 related tests pass again; validator 0 errors. `test_save_slots` cuts the disk off after every single change of the move, and again on the next start, for 8 kinds of old save (healthy, newer build, corrupt, both corrupt, only `.bak`, caught mid-write…), and of saving, deleting and writing records; it fails when the order of the steps is broken on purpose. The real game was also killed with SIGKILL 16 times during the move, at each of its four stages: both files were byte-identical in slot 1 after the next start. Title screen checked in screenshots at 1.0 and 1.3 and by keyboard (simulated keys); `ui_audit` 68 screens, 0 findings.
+  **Not verified:** on Windows (a file locked by another program is played from `save.json` that session; tested on Linux with a rename that fails); a real power cut (Godot has no fsync; the `.bak` covers it); the owner's own save.
+  **Decided for the owner:** the slots are called "Partida 1–3"; a newer or damaged save is moved aside when its slot is freed, never deleted; if an older build is run again, the campaign it makes goes to the next free slot, or waits with a note on the title. A build from before the slots won't see the campaigns (doc 14 §5.1). New texts use "usted", like the cards around them.
+  **Pending for the orchestrator:** `locale/` is not regenerated (40 new strings, no English yet).
+- **Next step:** P9-12a (new game+, records in the Records autoload) and P9-13 (resume a run) once P9-10a-d are merged; notes for both are in this entry.
+
+## 2026-12-22 (101) — P9-90b — English: items, skills, enemies, statuses
+- **Agent / branch:** Claude Code (orchestrator + task agent) / `betomm/kind-shannon-q7eqk0`
+- **Status after session:** P9-90b done.
+- **P9-90b:**
+  - Changed: `locale/en.po`, `docs/16-english-glossary.md`. No code, no Spanish text.
+  - Verified: `tools/validate_data.py` 0 errors; `test_i18n` passes; `tools/ui_audit.gd -- --lang en` at text size 1.0 and 1.3: 68 screens, 0 findings. Its 82 "looks Spanish" lines were read: none comes from these nine files (they are curios, regions, story, town events and Glosario texts, or names that stay in Spanish). Three screenshots at 1.3 looked at (Trades Hall, enemy panel, hero sheet).
+  - Not verified: the full Godot suite (not needed for this task); not every ability name was seen on screen; no native reader yet (P9-90d).
+  - Decided for the owner: *mandador* is "overseer" (Restless Overseer) so it differs from *capataz* "foreman" (The Ash Foreman). Enemies named in the plural became singular groups (Granary Rat Pack, Belfry Bat Swarm) so "%s uses %s." reads right. The Viejo del Monte has the article (The Old Man of the Woods), as in the glossary. *Chancletazo* is "Flying Flip-Flop".
+  - Spanish source slips found, not fixed (out of scope; fixing them changes the msgid, so the English entry has to be carried over): `data/statuses.json` `quemado` description shows the task id "(P6-13)" to the player; `data/items.json` `pulsera_de_azabache` description says the same thing twice ("Contra el mal de ojo, como la de los chiquitos. La del mal de ojo, como a los chiquitos."). The English already reads clean in both.
+- **Next step:** P9-90c, then the English top-up for texts other P9 tasks add.
+
+## 2026-12-21 (100) — P9-90a — English: term glossary and every interface text
+- **Agent / branch:** Claude Code (orchestrator + task agent) / `betomm/kind-shannon-q7eqk0`
+- **Status after session:** P9-90a done.
+- **P9-90a:**
+  - **Changed:** docs 10 (Localization), 16 (new), README; `tools/check_translation.py` (new), `extract_strings.py` (`level_names`), `ui_audit.gd`, `validate_data.py`; `scripts/domain/` i18n, camping_system, gear_ranks, quirks, skill_ranks, town_events; `game_state.gd` (2 lines), `map_view.gd`, `hacienda_hub.gd` (2 lines), `skill_button.gd`; `tests/test_i18n.gd`; `locale/en.po`. `messages.pot` and `es_CR.po` need regenerating (`python3 tools/extract_strings.py`).
+  - **Verified:** full suite 48 of 48 on the merged branch; validator 0 errors; UI audit in English 68 screens at 1.0 and 1.3, 0 findings; screenshots looked at: title, settings, hub, Trades Hall, workshop, map, fight, enemy panel, hero sheet, victory, ending. The checker refused all 6 deliberately broken entries and left the file unchanged.
+  - **Not verified:** no fluent reader has read it (P9-90d); the rarer combat log and error lines were translated from the code, not seen on screen.
+  - **Next for P9-90b/c:** the plan's split names items, skills, statuses, enemies, quirks, upgrades (b) and events, story, hints, glossary (c). Nobody is named for: curios (635), camp_skills (206), traps (106), hub_activities (43), modifiers (6), the regions (182). They need an owner. Fuzzy guesses are offered by `--todo` and must be confirmed.
+  - **Decided for the owner:** Quebranto = Breakdown, Virtud = Virtue, Al Borde = On the Brink, Golpe de gracia = Last Breath, Salado = Jinxed, Embargado = Repossessed, cuadrilla = crew; folklore with its own name stays (Cadejo, Segua, Llorona, Tulevieja, duende), descriptive names are translated (The Oxless Cart); no Darkest Dungeon coinages. In Spanish one text changed: town events say the class name ("+2 candidatos de clase Campesino Machetero") instead of its id.
+- **Next step:** P9-90b and P9-90c (data texts) with tools/check_translation.py --todo / --merge.
+
+## 2026-12-21 (99) — P9-02a, P9-02b, P9-02c — game_state.gd split into layers
+- **Agent / branch:** Claude Code (orchestrator + task agent) / `betomm/kind-shannon-q7eqk0`
+- **Status after session:** P9-02a done; P9-02b done; P9-02c done.
+- **P9-02a:**
+  - Changed: Save code out of `game_state.gd` into `scripts/state/campaign_save.gd`; doc 13 §1.1 and §2, doc 14 §1. No behaviour change; functions moved whole, with their comments.
+  - Verified: every function signature, variable and constant of `GameState` is the same as before (dumped and diffed at each of the three commits). All 20 save fixtures (v3–v23) load and save again to the same bytes with a fixed seed, and so do 12 seeded expeditions per fixture (fights, drops, rewards, weeks, town events). `validate_data.py` 0 errors; the extracted strings are the same set (4,124); `-- --smoke` passes; full suite: 48/48 pass (run once, on the last of the three commits).
+  - Not verified: an exported build (only the boot check from the project).
+  - Decided for the owner: a chain of scripts that extend each other, not separate helper objects. It keeps static typing and every call as it was, with no delegating functions. Godot refuses calls from a lower layer to a higher one.
+- **P9-02b:**
+  - Changed: Expedition code out to `scripts/state/expedition_state.gd`; `smoke_check.gd` looks for `DEFAULT_REGION_PATH` there. No behaviour change; functions moved whole, with their comments.
+  - Verified: every function signature, variable and constant of `GameState` is the same as before (dumped and diffed at each of the three commits). All 20 save fixtures (v3–v23) load and save again to the same bytes with a fixed seed, and so do 12 seeded expeditions per fixture (fights, drops, rewards, weeks, town events). `validate_data.py` 0 errors; the extracted strings are the same set (4,124); `-- --smoke` passes; full suite: 48/48 pass (run once, on the last of the three commits).
+  - Not verified: an exported build (only the boot check from the project).
+  - Decided for the owner: a chain of scripts that extend each other, not separate helper objects. It keeps static typing and every call as it was, with no delegating functions. Godot refuses calls from a lower layer to a higher one.
+- **P9-02c:**
+  - Changed: Hacienda code out to `scripts/state/hacienda_state.gd`; doc 13 §1.1 finished. No behaviour change; functions moved whole, with their comments.
+  - Verified: every function signature, variable and constant of `GameState` is the same as before (dumped and diffed at each of the three commits). All 20 save fixtures (v3–v23) load and save again to the same bytes with a fixed seed, and so do 12 seeded expeditions per fixture (fights, drops, rewards, weeks, town events). `validate_data.py` 0 errors; the extracted strings are the same set (4,124); `-- --smoke` passes; full suite: 48/48 pass (run once, on the last of the three commits).
+  - Not verified: an exported build (only the boot check from the project).
+  - Decided for the owner: a chain of scripts that extend each other, not separate helper objects. It keeps static typing and every call as it was, with no delegating functions. Godot refuses calls from a lower layer to a higher one.
+- **Next step:** the P9 tasks that depended on the split: P9-10a (missions), P9-80 (save slots), P9-40/60/82/83 (records); new code goes where doc 13 §1.1 says.
+
 ## 2026-12-21 (98) — P1-24: a time limit per test
 - **Agent / branch:** Claude Code (orchestrator) / `betomm/blissful-dijkstra-f06pdx`
 - **Status after session:** P1-24 done.

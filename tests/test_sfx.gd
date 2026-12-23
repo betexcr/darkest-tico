@@ -37,8 +37,11 @@ func _run() -> void:
 
 	print("Playing")
 	_check(not sfx.play("no_such_sound"), "an unknown id is silent")
-	_check(sfx.play("hit") and heard.has("hit"), "a known id plays")
-	_check(not sfx.play("hit"), "the same id right away is throttled")
+	# Both calls before any print: a print can take longer than the cooldown (P8-10).
+	var first: bool = sfx.play("hit")
+	var again: bool = sfx.play("hit")
+	_check(first and heard.has("hit"), "a known id plays")
+	_check(not again, "the same id right away is throttled")
 	OS.delay_msec(sfx.COOLDOWN_MS + 20)  # real time: headless timers don't wait for the clock
 	_check(sfx.play("hit"), "…and plays again a moment later")
 

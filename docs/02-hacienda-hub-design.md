@@ -14,7 +14,7 @@ This spec mirrors core Darkest Dungeon town systems with Costa Rican theming and
 
 ### Town view (P4-17, owner 2026-11-17)
 
-The hub is drawn as a painted town, like the Darkest Dungeon hamlet: one painting of the whole village at night (`assets/town/town_painted.png`, P4-19), made by laying out the buildings from `data/town.json` (cut-outs from `tools/sd_cutout.py`, plus unclickable `filler` houses) and repainting the layout as one scene with `tools/town_paint.py`. Each building is its own crop of that painting, so it can light up on hover.
+The hub is drawn as a painted town, like the Darkest Dungeon hamlet: one painting of the whole village at night (`assets/town/town_painted.png`, P4-19), made by laying out the buildings from `data/town.json` (cut-outs from `tools/sd_cutout.py`, plus unclickable `filler` houses) and repainting the layout as one scene with `tools/town_paint.py`. Each building is its own crop of that painting, so it can light up on hover. Since P9-42 there are three crops per building (§1.1).
 
 - **Hover:** the building gets a warm outline and its name plate.
 - **Click:** opens that building's window (Esc or "Volver al pueblo" closes it).
@@ -33,8 +33,25 @@ The hub is drawn as a painted town, like the Darkest Dungeon hamlet: one paintin
 | Taller de Herrería y Carretas | the selected hero's equipment slots (drag from the alforja) and the weapon and armor shop, with a filter; buys used weapons and armor back (P4-18; accessories moved to the Feria in P3-05a) |
 | Feria Nocturna | this week's accessories (one of each, rerolled weekly), the same equipment slots, and buys used accessories back (P3-05a) |
 | Guardabosques del Arenal | the selected hero's camp skills: learn, fix one, swap a shared one (§9) |
+| Cementerio de la Hacienda | the graves and the week's flowers (§14) |
 
 The EBAIS stays a button on each roster row. Mejoras de Hacienda has no picture (its rows are on each building's page). The Feria Nocturna (P3-05a) is the red-canopied wagon left of the church, above the bus: its own art (`town_feria`, P3-05c) painted into the town with the 2026-11-21 repaint (same seed and strength as before, so the rest of the town barely changed). The Guardabosques is the shed by the Cantina, cut from the painted town; `tools/art_manifest.json` `town_guardabosques` is its own art for the next repaint.
+
+### 1.1) The town changes as you improve it (P9-42)
+
+Looks only: no price, service or rule depends on it, and nothing new is saved.
+
+| State | When | What is seen |
+|---|---|---|
+| Venido a menos | fewer than 25% of the building's upgrade levels | lamps out, boarded windows with a weak light behind one of them (somebody is in: every service is open from week 1), stained and peeling walls, moss, missing tiles, weeds |
+| En pie | from 25% (`balance.json` `town.repaired_share`, rounded up) | today's painting |
+| En su mejor momento | from 75% (`town.thriving_share`, rounded up) | every window lit, fresh paint, flowers, more light on the ground |
+
+- A building without upgrades (the Cementerio) follows the campaign: the same shares of the regular regions cleared (2 of 5, then 4 of 5).
+- **Region clears** add to the plaza, one lot per regular region (`data/town_growth.json` `decor`): strings of bulbs, papel picado, neighbours out again. Quiet on purpose; it doesn't cover a building's name or take a click.
+- **The moment:** what was bought in a building's window shows when the window closes. The picture turns into the new one in 1.6 s, a few motes of light rise and a line over the building says it ("Ya no se cae a pedazos: está otra vez en pie."), no sound. What an expedition changed fades in on the way back. With "Reducir movimiento" the picture changes at once, lights and paper stay still, and the line still shows.
+- The tooltip of each building's "Mejoras" bar says its state and how many upgrades are missing for the next one.
+- **Pictures:** `tools/town_paint.py --states` makes them by editing the painting in place (`tools/town_states.py`, positions in `tools/town_states.json`), so any state fits beside any other. A missing picture shows the painting's own.
 
 ## 2) Building Mapping
 
@@ -74,6 +91,13 @@ The EBAIS stays a button on each roster row. Mejoras de Hacienda has no picture 
 - Ensure steady hero replacement due to death, stress lockout, and diseases.
 - Encourage bench depth and role redundancy.
 
+### Renaming heroes (P9-32, 2026-12-21)
+
+- The hero sheet (a click on a roster row) has a pencil next to the name. Free, in town only.
+- Up to 16 characters (`limits.hero_name_max`: the longest class name, and it fits every card at "Muy grande"): letters, digits, spaces, `'`, `.` and `-`. Refused: empty, no letters, or the name of another hero of the hacienda or of a candidate at the terminal.
+- The name lives only in the hero, so fights, bookings, the diary cards and the graveyard follow. The reports of the current week are rewritten. Recruits still skip names in use (`GameState._names_in_use`).
+- Rules `scripts/domain/hero_names.gd`, field `scripts/ui/hero_name_row.gd`, `GameState.rename_hero`.
+
 ## 4) Casa Comunal de Oficios (Skill Training)
 
 ### Upgrade Tracks
@@ -92,6 +116,12 @@ The EBAIS stays a button on each roster row. Mejoras de Hacienda has no picture 
 
 - Rank purchase is in the hub: a row for the selected hero, with ranks 1–5 gated by resolve level and doc 04 §3.3 prices. Rules are in doc 01 §6.3.
 - Skill unlocks built (P3-17, 2026-11-24): under the 4 skills the hero brings, the class's other 3 with "Aprender — N ₡" (once per hero) or, once learned, "Llevar…" (a menu of the 3 skills it can replace; free, in town only) and their own rank button. The hero sheet lists what the hero knows but left at home and what is still to learn. Rules in doc 01 §6.3.
+
+### Paths of the trade (P9-31, 2026-12-21)
+
+- Between the skills and "Otras habilidades" the page shows the class's two paths (`scripts/ui/spec_box.gd`): name, stat bonus, the skills it changes (the changed card on hover) and "Tomar este camino". Below Resolución 4 the buttons are off and say what is missing. A click asks first, with the full text and "Es para siempre"; after that only the chosen path shows.
+- It is free: reaching that resolve is the price. Closed with the Casa Comunal and on an expedition.
+- The hero card and sheet carry a chip: "Puede escoger camino", then "Camino: …". Rules in doc 01 §6.4.
 
 ### Upgrades built (P3-16, 2026-11-20)
 
@@ -220,6 +250,7 @@ Each branch has 3 activities with independent slots and upgrade levels.
 - Upgrades (P3-18, 2026-11-20): each building has three tracks that apply to all three of its activities (the per-activity tracks above would be 18 rows; one set per building keeps the page readable): more relief (+10 / +20 / +30%), cheaper (-10 / -20 / -30%), more slots (+1 / +2). Iglesia: *Bancas de Cedro*, *Cofradía de la Limosna*, *Capilla Lateral*; Cantina: *Marimba de Planta*, *Cuenta al Fiado*, *Corredor Techado*. Data in `data/upgrades.json`.
 - Prices by hero level (P3-14, 2026-11-20): activities cost ×1.0 / ×1.4 / ×1.8 for resolve 0–2 / 3–4 / 5–6 (doc 04 §3.2; `balance.json hub.tier_price_mult`), the EBAIS too. The upgrades above bring it back down.
 - Mood traits as lasting quirks wait for P3-06.
+- Bonds (P9-11c, doc 01 §3.5): a pleito ends when both heroes spend the same week at the Iglesia or the Cantina (each may be in a different one), 50% when only one goes. Two heroes at the Cantina the same week become compadres 25% of the time. The page says so when the chosen hero has a pleito, and the week report tells how it went.
 
 ## 8) Feria Nocturna (Trinkets)
 
@@ -243,6 +274,21 @@ Each branch has 3 activities with independent slots and upgrade levels.
 - Its page carries the same equipment fold as the Taller, so a hero can put on an accessory where it was bought. Town events close it (owner 2026-11-21): *Aguacero de octubre* (buying and selling), *Huelga de transportistas* (buying); *La de la feria anda de buenas* (was *El herrero…*) gives the first accessory −80%.
 - **Upgrades (P3-05b):** *Tamaño de Puestos* +1/+2/+3 accessories on the stall (the new places fill at once when bought; 1 R + 500 ₡, 2 R + 1000 ₡, 3 R + 1600 ₡); *Cadena de Comerciantes* −10/−20/−30% on Feria prices (1 R + 400 ₡, 2 R + 800 ₡, 3 R + 1400 ₡; selling back still pays half the list price). `data/upgrades.json` `feria`.
 - **Cursed trinkets (P3-05b):** five accessories (`cursed: true` in `data/items.json`), each a strong bonus with a real cost, from Costa Rican legends: *Diente de la Segua* (+4 daño, +3 crítico, −15 resist. estrés), *Rosario del Padre sin Cabeza* (+30 resist. estrés, +30 susto, −3 velocidad), *Espuela del Mandador* (+4 velocidad, +3 precisión, −6 PV máx.), *Cascabel de la Tulevieja* (+6 esquiva, weak to oscuridad ×1.5), *Peseta del Diablo* (+8 PV máx., +4 protección, −15 resist. golpe de gracia). 900–1100 ₡. Each week, at `feria.cursed_chance` (0.25), one is added on top of the stall. Never dropped, found in curios or given by events. Icons generated from `item_<id>` in the art manifest (P3-05c; the Diente's is a bone pendant, the model kept drawing horses for "horse tooth").
+- **Cursed trinkets with rules (P9-51, 2026-12-21):** ten more, 15 in all. Their drawback is a rule, not a number (`curse` in `data/items.json`, rules in `scripts/domain/curse_rules.gd`, one small hook per rule in the system that owns it):
+
+  | Trinket | Bonus | Curse |
+  |---|---|---|
+  | *Herradura al revés* | +2 Daño, +2 Precisión | can't use Guardia (nor be put on guard by a skill) |
+  | *Cencerro de la Carreta* | +4 Esquiva, +2 Velocidad, +3 PV, -10% Resist. estrés | starts every fight one position further forward |
+  | *Cuchara del Duende* | +5 PV, +10% Resist. estrés | eats for two (hunger stops and camp meals) |
+  | *As del tahúr* | +4 Crítico, +2 Precisión | the party can't retreat from a fight while the wearer lives |
+  | *Linterna tragaluz* | +3 Esquiva, +2 Crítico | each fight starts with Luz −6 |
+  | *Pagaré del prestamista* | +6% Protección, +4 PV | each fight costs 60 ₡ |
+  | *Trapo de torear* | +10% Protección, +6 PV | starts every fight Fichado for 2 turns |
+  | *Rencor embotellado* | +3 Daño, +2 Crítico | in a fight, only attack skills |
+  | *Muñeca de la Llorona* | +25% Resist. estrés, +2 Esquiva | at the start of each fight, the others gain 3 stress |
+  | *Clavo de ataúd* | +9 PV, +3% Protección | heals on an expedition give 35% less (skills, items, camp, curios) |
+  The item card says each curse in red ("Maldición: …"); in a fight the buttons it blocks are off and their tooltip says why.
 - Art (P3-05c, 2026-11-21): the town wagon and the five icons were generated on CPU in a cloud container (dreamshaper-8, as the manifest says).
 
 ## 9) Guardabosques del Arenal (Camp Skills)
@@ -355,4 +401,53 @@ Each region boss opens one more town event, with `requires: {"cleared": "<region
 | Ruinas | *El yunque frío* | weapons and armor −30% at the Taller |
 
 The validator wants one such event for every region.
+
+### 12.3 Town residents (P9-41)
+
+The person who runs each building, with a portrait, a voice and a small story told over the campaign. Data `data/residents.json`; rules `scripts/domain/residents.gd` (pure, on the dictionary `GameState.residents`); state and effects `GameState.resident_*` (`scripts/state/hacienda_state.gd`); card `scripts/hacienda/resident_card.gd`; checks `tools/validate_residents.py`.
+
+- **Where:** a speech bubble with "!" over the building when its resident has something new (its name plate says so too), and a button with their portrait in the head of the building's window. It opens a card: portrait, words, one button per answer with what it does written on it. With nothing new, the same button gives a line about how the campaign goes.
+- **How often:** at most `residents.new_per_week` (2) of them have something new each week, drawn the first time the hub asks. Whoever wasn't heard goes on waiting; then come the ones silent for longest. The same one waits `residents.wait_weeks` (2) weeks, or the step's own `wait`. So an older save meets them two a week too.
+- **Steps** go in order and wait for the campaign week, region clears, story flags, or something heard or answered before (their own or another resident's). `optional` steps wait for things that may never happen (a death) and hold nobody up; a step that hangs on an answer that wasn't given is skipped. Single lines inside a step have their own `when`, so a story mentions deaths, clears and earlier answers.
+- **Answers:** closing the card without answering loses nothing. One answer is always free. Effects are favours, not income: up to 400 ₡ either way, 1 Reliquia, a consumable of up to 450 ₡, 5 stress for every hero, or a discount of up to 20% at one building for that week only (it doesn't add up with an event's or a season's discount: the better one counts).
+- **A closed building** (town event) has nobody to talk to that week.
+- **Portraits:** `portrait_<id>` in the art manifest, `assets/portraits/<id>.png`. Until one exists the card shows the building (`art_fallback`).
+- **Writing:** `voice` in the data says how each one speaks (usted or vos, length, tics) and `summary` tells the story in a line. The heir's sex is never given away. Nobody contradicts the Diario (doc 05 §5): what a resident knows about the abuelo is what they saw.
+
+## 13) Archivo Familiar (P9)
+
+One dialog holds the hacienda's books, so the hub needs only one more button: *Archivo* in the banner, or F2. Each book is a tab (`scripts/ui/archive_card.gd` `TABS`, digits switch them) with a list on the left and the picked row on the right; the arrows walk the list and show each row. What is remembered is one plain dictionary, `GameState.records`, with its rules in `scripts/domain/records.gd`.
+
+### 13.1 Bitácora (P9-83)
+
+- One row per expedition, however it ends: week, region, difficulty, party (with who fell), result, rooms, fights, elites, bosses, colones, Reliquias, Fragmentos and items. Written by `GameState.log_mission_end`, not from telemetry.
+- It keeps the last `limits.expedition_log` (100). The campaign totals are counted apart, so they include the rows already dropped.
+- Older saves start an empty Bitácora in the week they are loaded, and the page says so.
+- The ending screen shows the expeditions and the fights won among its totals.
+
+### 13.2 Bestiario (P9-60)
+
+A page per enemy that fills in as the party fights it: doc 05 §2.8.
+
+### 13.3 Logros (P9-82)
+
+37 achievements (30 or more, the validator checks) in `data/achievements.json`, 7 of them secret: the page shows neither their name nor their text until they are unlocked. They belong to the player: kept in `user://records.json`, shared by the save slots, never lost with a campaign.
+
+- `when` lists facts that must all hold. Campaign facts are looked at whenever the town changes, so a save from before P9 gets what it already earned; a won fight, the end of an expedition and the ending bring their own.
+- "All of them" goals count what is missing (`classes_left`, `champion_left`…), so new content raises the bar by itself.
+- A notice at the top of the screen (6 seconds, no clicks, no sound; several at once share it) says which one.
+- Nothing unlocks while the dev menu's endless money is on.
+- A store's achievements connect to the signal `Achievements.unlocked(id, store_id)`; `Achievements.sync()` repeats it for the ones already unlocked. Never rename an id.
+
+## 14) Cementerio de la Hacienda (P9-40)
+
+A building of the town (`cementerio` in `data/town.json`) with a gravestone per hero who died. It has no upgrades and no prices.
+
+- **Graves:** `GameState.records.fallen` keeps a short row per dead hero (name, class, sex, resolve, week, region, difficulty, cause) and is never trimmed. `GameState.graveyard` still keeps only the last 12 whole heroes, for Día de los Difuntos.
+- **Cause:** whatever is about to hurt a hero says so with one line, `RecordsScript.blame(kind, id, skill)` (enemy and skill, status, trap, curio, a choice in a mission room, region hazard, a companion in ira ciega). A death copies it to `hero.death`; a Colapso is its own cause and remembers which enemy was at them.
+- **Epitaphs:** two lines from `data/epitaphs.json`, always the same for a hero: one for the class, one for the cause or the region. `{m|f}` is the word for a man or a woman. Tone: doc 08, dark and tender. The Chamán Bribri lines go in the cultural review with the class.
+- **Flowers:** once a week, on one grave, free: every hero in the hacienda loses `cemetery.flowers_stress` (4) stress. A week resting at home takes off 20, so it's a gesture, not a strategy.
+- **Who comes back:** the grave stays, marked empty. Dying again gives that hero one new grave.
+- **Older saves:** the heroes in the graveyard get a grave with what is known (no week, region or cause).
+- **Art:** on the slope between the Clínica and the Cantina, drawn by hand and painted over with img2img into today's town (`tools/town_cementerio.py`, `tools/town_paint.py --cementerio`, P9-42). It has the three states of §1.1.
 

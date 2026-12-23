@@ -21,6 +21,7 @@ func _run() -> void:
 	await process_frame
 	var gs = root.get_node("GameState")
 	gs.reset_party_from_catalog()
+	load("res://scripts/domain/balance.gd").override("arenas.chance", 0.0)  # P9-22 has its own test
 	gs.start_mission()
 	_test_hero_damage(gs)
 	_test_light(gs)
@@ -31,6 +32,7 @@ func _run() -> void:
 	_test_items(gs)
 	_test_option_variety(gs)
 	load("res://scripts/domain/balance.gd").reset()
+	load("res://scripts/domain/balance.gd").override("arenas.chance", 0.0)
 	print("%d failure(s)" % _fail)
 	quit(1 if _fail > 0 else 0)
 
@@ -152,6 +154,7 @@ func _test_light(gs) -> void:
 	gs.move_to_node(start_id)
 	_check(gs.mission_light == lux0 - int(gs.mission_params["light_decay"]) and gs.party.all(func(p): return int(p["stress"]) == 4), "a bright move only costs Luz (%d per move)" % int(gs.mission_params["light_decay"]))
 	bal.reset()
+	bal.override("arenas.chance", 0.0)
 	for p in gs.party:
 		p["stress"] = 0
 	# Apagar la candela.
@@ -490,6 +493,7 @@ func _test_items(gs) -> void:
 		cc._ended = true
 		cc.queue_free()
 		bal.reset()
+		bal.override("arenas.chance", 0.0)
 		return
 	var atk: Dictionary = {}
 	for sid in hero["skill_ids"]:
@@ -502,6 +506,7 @@ func _test_items(gs) -> void:
 	cc.use_skill(atk)
 	_check(not atk.is_empty() and int(foe["hp"]) == hp0, "at -100 accuracy in the dark the hero's %s misses" % atk.get("name", "?"))
 	bal.reset()
+	bal.override("arenas.chance", 0.0)
 	gs.mission_light = 100
 	cc._ended = true
 	cc.queue_free()

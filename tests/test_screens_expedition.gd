@@ -128,6 +128,7 @@ func _run() -> void:
 	loader = load("res://scripts/domain/expedition_loader.gd")
 	var Balance = load("res://scripts/domain/balance.gd")
 	gs.reset_party_from_catalog()
+	load("res://scripts/domain/balance.gd").override("arenas.chance", 0.0)  # P9-22 has its own test
 	gs.reset_inventory_to_starter()
 	gs.colones = 5000
 	var base: int = ui.orphans()
@@ -199,6 +200,7 @@ func _run() -> void:
 				break
 	_check(int(ex._mode) == Mode.EXPLORE and gs.current_node_id == before, "Retirada takes the party back to the room it came from")
 	Balance.reset()
+	Balance.override("arenas.chance", 0.0)
 
 	print("A fight won, to its battle card")
 	ex._on_room_clicked(fight)
@@ -210,11 +212,10 @@ func _run() -> void:
 	seen = await _drive(true)
 	_check(int(ex._mode) == Mode.ENDED, "beating the boss ends the expedition")
 	var back: Array = ex._event_actions.get_children().filter(func(b): return b is Button and not b.is_queued_for_deletion())
-	_check(back.size() == 1, "Fin de la expedición: one button back to the hacienda")
+	_check(back.size() == 2 and gs.last_expedition_summary.is_empty(), "Encargo cumplido: home or keep exploring, and nothing is paid yet (P9-10)")
+	back[0].pressed.emit()
+	await ui.settle()
 	var summary: Dictionary = gs.last_expedition_summary.duplicate(true)
-	if back.size() == 1:
-		back[0].pressed.emit()
-		await ui.settle()
 	_check(_finished == "objective" and not summary.is_empty(), "…which reports the objective (with its summary)")
 	ex.queue_free()
 	await ui.settle(4)

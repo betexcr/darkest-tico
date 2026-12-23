@@ -51,6 +51,8 @@ const SETTLE_FRAMES := 12
 const FIGHT_FRAMES := 240
 ## With --textures, the fight is sampled every this many frames.
 const SAMPLE_EVERY := 15
+## The symbols the game shows and its font lacks (see _load_symbol_fonts).
+const SYMBOLS := "₡⚠✔✕✗←→↑↓↔▲▼▸▾◆◇○●"
 
 var _opts := {"expeditions": -1, "warmup": -1, "skip-imports": false, "budget": BUDGET_PATH, "report": "", "json": "", "textures": "",
 	"seed": 7, "pck": "", "no-fail": false, "orphans": false, "state-sizes": false}
@@ -104,6 +106,7 @@ func _run() -> void:
 	print("perf_probe: Godot %s, %s, renderer %s, %d expeditions" % [Engine.get_version_info().get("string", "?"),
 		OS.get_name(), _renderer, int(_opts["expeditions"])])
 	await process_frame
+	_load_symbol_fonts()
 	_gs = root.get_node("GameState")
 	_res["counts"]["boot"] = _snap()
 
@@ -185,6 +188,15 @@ func _run() -> void:
 	_main.queue_free()
 	await process_frame
 	quit(0 if _fails.is_empty() or bool(_opts["no-fail"]) else 1)
+
+
+## The game's font lacks these symbols, so the system lends its own fonts the first time one is
+## drawn and keeps them (Windows: Segoe UI Emoji and Symbol, 17 MB, once). Loaded here, before
+## any count, or the leak check takes them for growth when a symbol first shows late (P8-10).
+func _load_symbol_fonts() -> void:
+	var line := TextLine.new()
+	line.add_string(SYMBOLS, root.get_theme_default_font() if root.get_theme_default_font() != null else ThemeDB.fallback_font, 16)
+	line.get_size()
 
 
 func _abort(why: String) -> void:
@@ -552,6 +564,7 @@ func _save_check() -> void:
 		var rid: String = r.get_file().get_basename()
 		_gs.regions_cleared[rid] = {"aprendiz": true, "veterano": true, "campeon": true}
 	_gs.week = 60
+	_fill_records(items)
 	var data: Dictionary = _gs.to_save_dict()
 	var path: String = OS.get_user_data_dir().path_join("perf_probe_save.json")
 	var ss: Node = root.get_node("SaveService")
@@ -572,6 +585,32 @@ func _save_check() -> void:
 		if FileAccess.file_exists(f):
 			DirAccess.remove_absolute(f)
 	_gs.apply_save_data(saved)
+
+
+## A full Bitácora (P9-83), limits.expedition_log rows of a full party with some loot, 60 graves (P9-40) and a full Bestiario (P9-60).
+func _fill_records(items: Dictionary) -> void:
+	var records = load("res://scripts/domain/records.gd")
+	var ids: Array = items.get("items", []).map(func(it): return str(it["id"]))
+	_gs.records = records.fresh()
+	for i in int(load("res://scripts/domain/balance.gd").num("limits.expedition_log")):
+		var loot: Dictionary = {}
+		for j in 6:
+			loot[ids[(i * 5 + j * 11) % ids.size()]] = 1 + j
+		records.log_expedition(_gs.records, records.expedition_row({"week": i, "region": "ruinas_volcanicas", "difficulty": "veterano", "level": 3,
+			"result": "objective", "rooms": 14, "rooms_total": 18}, {"loot_colones": 1450, "fights": 7, "elites": 1, "bosses": 1, "reliquias": 4, "items": loot}, _gs.party))
+	var bestiary = load("res://scripts/domain/bestiary.gd")
+	for id in _gs.enemy_catalog():
+		var e: Dictionary = _gs.enemy_data(id)
+		for r in ["sotanos", "bosque", "ruinas_volcanicas"]:
+			bestiary.note(_gs.records, "seen", e, null, r)
+		bestiary.note(_gs.records, "killed", e)
+		for s in e["skills"]:
+			bestiary.note(_gs.records, "skill", e, s["id"])
+	for i in 60:
+		var h: Dictionary = _gs.party[i % 4].duplicate()
+		h["uid"] = 5000 + i
+		h["death"] = {"kind": "enemy", "id": "capataz_de_ceniza", "skill": "rejazo_de_ceniza"}
+		records.bury(_gs.records, h, i)
 
 
 # --- Imported pictures ------------------------------------------------------------------
@@ -629,7 +668,9 @@ func _over(what: String, value: float, limit, unit: String = "") -> void:
 
 
 func _check_budget() -> void:
-	var lb: Dictionary = _budget.get("load_ms", {})
+	var lb: Dictionary = _budget.get("load_ms", {}).duplicate()
+	if OS.get_name() == "Windows":
+		lb.merge(_budget.get("load_ms_windows", {}), true)
 	for k in ["title", "hub", "map", "fight"]:
 		if not _res["load_ms"].has(k):
 			_fails.append("no %s load time (the %s was never reached)" % [k, k])

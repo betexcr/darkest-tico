@@ -44,12 +44,25 @@ const STAT_TIPS := {  # i18n
 const RegionProgressScript := preload("res://scripts/domain/region_progress.gd")
 const StoryScript := preload("res://scripts/domain/story.gd")
 const HeroCardScript := preload("res://scripts/ui/hero_card.gd")
+const HeroNameRowScript := preload("res://scripts/ui/hero_name_row.gd")
+const SpecBoxScript := preload("res://scripts/ui/spec_box.gd")
+const SpecializationsScript := preload("res://scripts/domain/specializations.gd")
+const BalanceScript := preload("res://scripts/domain/balance.gd")
 const CardButtonScript := preload("res://scripts/ui/card_button.gd")
 const VolumeButtonScript := preload("res://scripts/ui/volume_button.gd")
 const GlossaryButtonScript := preload("res://scripts/ui/glossary_button.gd")
+const ArchiveButtonScript := preload("res://scripts/ui/archive_button.gd")
+const CemeteryPageScript := preload("res://scripts/hacienda/cemetery_page.gd")
+const ResidentButtonScript := preload("res://scripts/hacienda/resident_button.gd")
 const HintCardScript := preload("res://scripts/ui/hint_card.gd")
 const SettingsCardScript := preload("res://scripts/ui/settings_card.gd")
+const MissionBoardScript := preload("res://scripts/hacienda/mission_board.gd")
+const QuestCardScript := preload("res://scripts/ui/quest_card.gd")
+const QuestNoticeScript := preload("res://scripts/ui/quest_notice.gd")
 const TownBuildingScript := preload("res://scripts/hacienda/town_building.gd")
+const TownLookScript := preload("res://scripts/hacienda/town_look.gd")
+const TownGrowthScript := preload("res://scripts/domain/town_growth.gd")
+const TownWeatherScript := preload("res://scripts/hacienda/town_weather.gd")
 const ItemHoverScript := preload("res://scripts/ui/item_hover.gd")
 const StatusEffectsScript := preload("res://scripts/domain/status_effects.gd")
 const CampingSystemScript := preload("res://scripts/domain/camping_system.gd")
@@ -69,7 +82,7 @@ const EQUIP_PAGES := ["taller", "feria"]
 @onready var _town: Control = $Town
 @onready var _gold: Label = $BottomBar/Row/GoldLabel
 @onready var _week: Label = $Banner/Row/WeekLabel
-@onready var _region_option: OptionButton = $BottomBar/Row/RegionOption
+@onready var _btn_mission: Button = $BottomBar/Row/BtnMission
 @onready var _window: PanelContainer = $Building
 @onready var _pages: Control = $Building/VBox/Pages
 @onready var _who: HBoxContainer = $Building/VBox/Who
@@ -129,14 +142,15 @@ var _open_building: String = ""
 const PAINTED_PATH := "res://assets/town/town_painted.png"
 const PAINTED_LAYOUT := "res://assets/town/painted/layout.json"
 var _painted: Texture2D = null
+var _resident_btn := ResidentButtonScript.new()
 ## Taller (owner 2026-11-19): the equipment section folds away so the shop has room. It
 ## starts closed; clicking a hero opens it for that hero, clicking the same hero closes it.
 var _equip_open: bool = false
 ## Building id -> whether its "Mejoras" fold is open (closed by default, owner 2026-11-23).
 var _mejoras_open: Dictionary = {}
-## The region picker's rows (GameState.region_rows()), in its item order (P6-01).
-var _region_rows: Array = []
 var _equip_bar: Button
+var _quest_notice: Button
+const NOTICE_Y := 118.0
 var _painted_rects: Dictionary = {}
 
 
@@ -147,17 +161,31 @@ func _ready() -> void:
 	# The building window covers the town on purpose (tools/ui_audit_lib.gd).
 	$Building.set_meta("audit_overlay", true)
 	_try_optional_hub_ambient()
-	_build_region_picker()
-	_region_option.item_selected.connect(_on_region_selected)
+	_btn_mission.pressed.connect(func(): MissionBoardScript.open(self))
 	_build_difficulty_picker()
 	_btn_start.pressed.connect(_on_start_pressed)
 	$BottomBar/Row/BtnQuit.pressed.connect(_on_quit_pressed)
 	for bid in ["iglesia", "cantina"]:
 		_relief_boxes[bid] = _pages.get_node("%s/Box" % bid)
 	$Building/VBox/Head/Close.pressed.connect(close_building)
-	_sync_region_option_from_state()
+	var cemetery := CemeteryPageScript.new()  # P9-40
+	cemetery.flowers.connect(func(uid: int): _act("stress_relief", GameState.leave_flowers.bind(uid)))
+	_pages.add_child(cemetery)
+	# P9-41: whoever runs the building, under the way out.
+	_resident_btn.hub = self
+	var side := VBoxContainer.new()
+	side.add_theme_constant_override("separation", 2)
+	$Building/VBox/Head.add_child(side)
+	$Building/VBox/Head/Close.reparent(side, false)
+	side.add_child(_resident_btn)
 	_try_load_hub_background()
 	_build_town()
+	# P9-72: rain in town while the Temporada de lluvias is on.
+	var weather := TownWeatherScript.new()
+	weather.name = "TownWeather"
+	add_child(weather)
+	move_child(weather, _town.get_index() + 1)
+	weather.show_season(GameState.active_modifier())
 	_build_shop_filters()
 	_build_shop()
 	for b in [_btn_sell, _btn_sell_taller, _btn_sell_feria]:
@@ -180,6 +208,13 @@ func _ready() -> void:
 		Sfx.play("week")
 	_build_event_button()
 	_build_journal_button()
+	_quest_notice = QuestNoticeScript.new(self)  # P9-30
+	add_child(_quest_notice)
+	move_child(_quest_notice, $Building.get_index())
+	# P9: the Archivo Familiar (Bitácora…).
+	var archive := ArchiveButtonScript.new()
+	archive.host = self
+	$Banner/Row.add_child(archive)
 	_build_season_chip()
 	# P7-03: the Glosario ("?" button, F1).
 	var glossary := GlossaryButtonScript.new()
@@ -195,6 +230,9 @@ func _ready() -> void:
 		dev.pressed.connect(_show_dev_menu)
 		$Banner/Row.add_child(dev)
 	_refresh()
+	if GameState.run_lost:  # P9-13
+		GameState.run_lost = false
+		_say(tr("La expedición guardada no se pudo recuperar. La cuadrilla está de vuelta en la hacienda."))
 	if not GameState.event_seen and GameState.active_event_id != "":
 		_show_event_card.call_deferred()
 	# P7-02: tutorial hints (the town, a week change, the first Reliquias).
@@ -203,45 +241,19 @@ func _ready() -> void:
 		HintCardScript.fire(self, "week")
 	if GameState.reliquias > 0:
 		HintCardScript.fire(self, "reliquias")
+	if not GameState.active_modifier().is_empty():
+		HintCardScript.fire(self, "season")
+	if not GameState.resident_offers().is_empty():
+		HintCardScript.fire(self, "resident")
 
 
-## P6-01: every region in campaign order; a closed one is greyed out and says why on hover.
-func _build_region_picker() -> void:
-	_region_rows = GameState.region_rows()
-	# The list may hold long names: the button keeps its width (the popup shows them whole).
-	_region_option.fit_to_longest_item = false
-	_region_option.tooltip_text = tr("Región\nA dónde va la próxima expedición.")
-	_region_option.clear()
-	for i in _region_rows.size():
-		var r: Dictionary = _region_rows[i]
-		var rl: int = int(r["level"])
-		var tag: String = tr(" · en construcción") if bool(r["wip"]) else ""
-		_region_option.add_item("%s%s%s%s" % [r["name"], " (+%d)" % rl if rl > 0 else "", tag,
-			"" if bool(r["unlocked"]) else tr(" · bloqueada")])
-		_region_option.set_item_disabled(i, not bool(r["unlocked"]))
-		var danger: PackedStringArray = GameState.RegionHazardsScript.describe(GameState.ExpeditionLoaderScript.load_region(str(r["path"])))
-		_region_option.set_item_tooltip(i, str(r["name"]) + "\n" + (str(r["reason"]) if not bool(r["unlocked"]) else
-			tr("Abierta. Nivel de región +%d sobre la dificultad elegida.") % rl)
-			+ (tr("\nPeligros: %s") % [" ".join(danger)] if not danger.is_empty() else "")
-			+ ("\n" + str(r.get("act_intro", "")) if bool(r["unlocked"]) and str(r.get("act_intro", "")) != "" else ""))
-
-
-func _sync_region_option_from_state() -> void:
-	var p: String = GameState.selected_mission_region_path
-	for i in _region_rows.size():
-		if str(_region_rows[i]["path"]) == p:
-			_region_option.select(i)
-			return
-	_region_option.select(0)
-
-
-func _on_region_selected(idx: int) -> void:
-	if idx >= 0 and idx < _region_rows.size() and bool(_region_rows[idx]["unlocked"]):
-		GameState.selected_mission_region_path = str(_region_rows[idx]["path"])
-	else:
-		GameState.selected_mission_region_path = GameState.DEFAULT_REGION_PATH
+## P9-10: the mission board opened from the bottom bar picked something.
+func mission_picked() -> void:
+	for i in _difficulty_option.item_count:  # a hero's story may raise it (GameState.pick_quest)
+		if str(ResolveSystemScript.difficulties()[i].get("id", "")) == GameState.selected_difficulty_id:
+			_difficulty_option.select(i)
 	_refresh_difficulty_labels()
-	_refresh()
+	_say("")
 
 
 ## Expedition difficulty (docs/01 §6): Aprendiz / Veterano / Campeón, next to the region.
@@ -250,7 +262,7 @@ func _build_difficulty_picker() -> void:
 	row.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	var bar: HBoxContainer = $BottomBar/Row
 	bar.add_child(row)
-	bar.move_child(row, _region_option.get_index() + 1)
+	bar.move_child(row, _btn_mission.get_index() + 1)
 	var lbl := Label.new()
 	lbl.text = tr("Dificultad:")
 	row.add_child(lbl)
@@ -332,7 +344,8 @@ func _act(sound: String, action: Callable) -> void:
 func _state_sig() -> String:
 	return var_to_str([GameState.colones, GameState.reliquias, GameState.fragmentos, GameState.inventory, GameState.roster.map(func(h): return [
 		h.get("uid"), h.get("hp"), h.get("stress"), h.get("busy"), h.get("equipment"), h.get("skill_ids"), h.get("skill_known"),
-		h.get("skill_ranks"), h.get("gear_ranks"), h.get("quirks"), h.get("camp_skill_ids"), h.get("camp_known"), h.get("camp_fixed")]),
+		h.get("skill_ranks"), h.get("gear_ranks"), h.get("quirks"), h.get("camp_skill_ids"), h.get("camp_known"), h.get("camp_fixed"),
+		h.get("name"), h.get("spec")]),
 		GameState.building_levels])
 
 
@@ -343,7 +356,8 @@ func _say(msg: String) -> void:
 
 
 func _refresh() -> void:
-	_gold.text = ("%d ₡ · %d R · %d F" if _gold_compact else tr("%d ₡ · %d Reliq. · %d Frag.")) % [GameState.colones, GameState.reliquias, GameState.fragmentos]
+	Achievements.check_soon()  # P9-82: what the town just changed may unlock one
+	_gold.text = (tr("%d ₡ · %d R · %d F") if _gold_compact else tr("%d ₡ · %d Reliq. · %d Frag.")) % [GameState.colones, GameState.reliquias, GameState.fragmentos]
 	_gold.tooltip_text = tr("Colones, Reliquias del Abuelo y Fragmentos Infernales\nLas Reliquias salen de los objetivos cumplidos, de las peleas de élite y de algunas curiosidades. Con colones, pagan las mejoras de los edificios.\nLos Fragmentos Infernales salen de los jefes vencidos en Veterano (1) y Campeón (2) y del mini-jefe errante cazado. Pagan el último rango del Taller, el último nivel de varias mejoras y el equipo infernal de la Fragua Infernal y el Puesto de Medianoche.")
 	_week.text = tr("Semana %d") % GameState.week
 	_refresh_equipment()
@@ -362,8 +376,10 @@ func _refresh() -> void:
 	_refresh_who()
 	_refresh_event_button()
 	_refresh_journal_button()
+	refresh_quests()
 	_refresh_recruits()
 	_refresh_roster()
+	MissionBoardScript.label_button(_btn_mission)
 	var refusing: Array = GameState.party_refusals()
 	_btn_start.disabled = GameState.living_party_count() <= 0 or not refusing.is_empty()
 	_btn_start.text = tr("Salir de expedición")
@@ -371,11 +387,20 @@ func _refresh() -> void:
 	if not refusing.is_empty():
 		_btn_start.text = tr("No quieren ir")
 		_btn_start.tooltip_text = tr("%s no quiere ir a una expedición tan fácil: suba la dificultad o cambie la cuadrilla.") % ", ".join(refusing.map(func(h): return str(h.get("name", "?"))))
+	elif GameState.expedition_block_reason() != "":  # P9-30: a story without its hero
+		_btn_start.disabled = true
+		_btn_start.tooltip_text = GameState.expedition_block_reason()
 	_fit_bars()
 
 
+## P9-30: the note about a story nobody has read, in the sky next to the heroes' panel.
+func refresh_quests() -> void:
+	_quest_notice.refresh()
+	_quest_notice.position = Vector2($Right.get_global_rect().position.x - _quest_notice.size.x - 14.0, NOTICE_Y)
+
+
 ## P7-04: the banner and the bottom bar stay inside the screen at every text size. The
-## bottom bar first drops its "Región:" / "Dificultad:" captions (the dropdowns say what they
+## bottom bar first drops its "Encargo:" / "Dificultad:" captions (the buttons say what they
 ## are on hover), then shortens the counters ("6 R · 0 F"); the banner drops its big title,
 ## which the town itself already says.
 func _fit_bars() -> void:
@@ -383,15 +408,18 @@ func _fit_bars() -> void:
 		return
 	var row: Control = $BottomBar/Row
 	var room: float = get_viewport_rect().size.x - ($BottomBar.get_combined_minimum_size().x - row.get_combined_minimum_size().x)
-	var steps: Array = [[true, false], [false, false], [false, true]]
+	var steps: Array = [[true, false, 330], [false, false, 330], [false, false, 240], [false, true, 240]]
 	for st in steps:
-		$BottomBar/Row/RegionLabel.visible = st[0]
+		$BottomBar/Row/MissionLabel.visible = st[0]
+		_btn_mission.custom_minimum_size.x = st[2]
 		_difficulty_label.visible = st[0]
 		if _gold_compact != st[1]:
 			_gold_compact = st[1]
-			_gold.text = ("%d ₡ · %d R · %d F" if _gold_compact else tr("%d ₡ · %d Reliq. · %d Frag.")) % [GameState.colones, GameState.reliquias, GameState.fragmentos]
+			_gold.text = (tr("%d ₡ · %d R · %d F") if _gold_compact else tr("%d ₡ · %d Reliq. · %d Frag.")) % [GameState.colones, GameState.reliquias, GameState.fragmentos]
 		if row.get_combined_minimum_size().x <= room:
 			break
+	_btn_mission.size.x = _btn_mission.custom_minimum_size.x
+	CardScript.fit_font_size(_btn_mission, 13, 10)
 	var banner: Control = $Banner
 	var title: Control = $Banner/Row/Title
 	title.visible = true
@@ -400,6 +428,10 @@ func _fit_bars() -> void:
 	var banner_room: float = $Right.get_global_rect().position.x - 8.0 - banner.position.x
 	if banner.get_combined_minimum_size().x > banner_room:
 		title.visible = false
+	# Still too wide (big text): the event button clips its text, so it gives up the rest.
+	var over: float = banner.get_combined_minimum_size().x - banner_room
+	if over > 0.0 and _event_btn != null:
+		_event_btn.custom_minimum_size.x = maxf(_event_btn.custom_minimum_size.x - over, CardScript.scaled(120))
 	banner.size = banner.get_combined_minimum_size()
 
 
@@ -535,6 +567,11 @@ func _fill_relief(box: VBoxContainer, b: Dictionary) -> void:
 	var tm: float = GameState.tier_price_mult(h)
 	if tm > 1.0:
 		box.add_child(CardScript.label(tr("Precio para Resolución %d: ×%s (los héroes curtidos pagan más; las mejoras del edificio lo bajan).") % [int(h.get("resolve_level", 0)), str(snappedf(tm, 0.01))], 12, CardScript.MUTED, true, 0.0))
+	# P9-11c: a week here can end a pleito.
+	for bond in GameState.bonds_of(h):
+		if str(bond["kind"]) == "pleito":
+			box.add_child(CardScript.label("▼ " + tr("Pleito con %s: aquí se puede arreglar (%d%%; seguro si van los dos a la Iglesia o la Cantina).") % [
+				bond["hero"].get("name", "?"), roundi(BalanceScript.num("bonds.ease_one_chance") * 100.0)], 14, CardScript.HINT))
 	var closed: bool = TownEventsScript.is_closed(GameState.active_event(), bid)
 	if closed:
 		box.add_child(CardScript.label(tr("Cerrada esta semana: no recibe a nadie."), 14, CardScript.BAD, false))
@@ -677,7 +714,8 @@ func _refresh_upgrades() -> void:
 		bar.set_meta("mejoras_bar", true)
 		bar.text = tr_n("%s Mejoras del edificio (%d/%d) — %d Reliquia del Abuelo", "%s Mejoras del edificio (%d/%d) — %d Reliquias del Abuelo",
 			GameState.reliquias) % ["▾" if open else "▸", lv_sum, lv_top, GameState.reliquias]
-		bar.tooltip_text = tr("Mejoras del edificio\nClic para %s la lista.") % (tr("cerrar") if open else tr("abrir"))
+		bar.tooltip_text = tr("Mejoras del edificio\nClic para %s la lista.") % (tr("cerrar") if open else tr("abrir")) \
+			+ "\n" + TownGrowthScript.progress_line(bid, GameState.building_levels, GameState.regions_cleared)
 		bar.pressed.connect(func():
 			_mejoras_open[bid] = not bool(_mejoras_open.get(bid, false))
 			_refresh_upgrades()
@@ -1002,6 +1040,7 @@ func _refresh_skills() -> void:
 		c.queue_free()
 	var more: VBoxContainer = _skills_more_box()
 	for c in more.get_children():
+		c.name = "Gone%d" % c.get_index()  # so the new box can take its name this frame
 		c.queue_free()
 	if _selected.is_empty():
 		_skills_title.text = tr("Casa Comunal de Oficios")
@@ -1018,6 +1057,7 @@ func _refresh_skills() -> void:
 		_skills_row.add_child(col)
 	var t: Dictionary = GameState.hero_template(h)
 	var others: Array = SkillLoadoutScript.class_skills(t).filter(func(sid): return not ids.has(sid))
+	_add_spec_box(more, h)
 	if others.is_empty():
 		return
 	more.add_child(CardScript.section(tr("Otras habilidades del oficio — lleva 4; cambiarlas es gratis en el pueblo")))
@@ -1035,6 +1075,25 @@ func _refresh_skills() -> void:
 		else:
 			col.add_child(_skill_learn_button(h, str(sid)))
 		row.add_child(col)
+
+
+## P9-31: the class's two paths, under the skills; choosing one asks first.
+func _add_spec_box(more: VBoxContainer, h: Dictionary) -> void:
+	var box = SpecBoxScript.new()
+	box.name = "SpecBox"
+	more.add_child(box)
+	box.show_hero(h)
+	box.picked.connect(func(p: Dictionary):
+		var made: Array = _card_dialog(tr("El camino de %s") % h.get("name", "?"), 460.0, true)
+		var dlg: ConfirmationDialog = made[0]
+		made[1].add_child(SpecBoxScript.confirm_body(h, p))
+		dlg.name = "SpecConfirm"
+		dlg.ok_button_text = tr("Tomar este camino")
+		dlg.cancel_button_text = tr("Cancelar")
+		dlg.confirmed.connect(func(): _act("skill_learn", func(): return GameState.choose_spec(h, str(p["id"]))))
+		add_child(dlg)
+		_popup_card(dlg)
+	)
 
 
 ## The Casa Comunal box under the 4 brought skills (made once, kept above the Mejoras).
@@ -1104,7 +1163,7 @@ func _skill_rank_button(h: Dictionary, sid: String) -> Button:
 	else:
 		buy.text = tr("Rango %d — %s") % [rank + 1, tr("gratis") if cost == 0 else "%d ₡" % cost]
 	buy.disabled = why != ""
-	var gain: PackedStringArray = SkillRanksScript.preview_lines(GameState.get_skill(sid), rank)
+	var gain: PackedStringArray = SkillRanksScript.preview_lines(GameState.base_skill(h, sid), rank)
 	var lines: PackedStringArray = PackedStringArray([tr("Entrenar %s al rango %d") % [sk.get("name", sid), rank + 1]])
 	if not gain.is_empty():
 		lines.append(tr("Al subir: %s") % [", ".join(gain)])
@@ -1337,7 +1396,13 @@ func _show_hero_sheet(h: Dictionary) -> void:
 	var titles := VBoxContainer.new()
 	titles.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	titles.add_theme_constant_override("separation", 4)
-	titles.add_child(CardScript.title_label(str(h.get("name", "?")), 22, 0.0))
+	var nm = HeroNameRowScript.new()  # P9-32: the name, with a pencil to change it
+	nm.setup(h, 22)
+	nm.name_changed.connect(func(msg: String):
+		dlg.title = tr("Ficha de %s") % h.get("name", "?")
+		_say(msg)
+	)
+	titles.add_child(nm)
 	titles.add_child(CardScript.label(str(h.get("class_name", "")), 15, CardScript.MUTED, false))
 	var lvl: int = int(h.get("resolve_level", 0))
 	var pr: Dictionary = ResolveSystemScript.progress(h)
@@ -1353,6 +1418,9 @@ func _show_hero_sheet(h: Dictionary) -> void:
 		chips.add_child(CardScript.chip(tr("Virtud: %s") % StressSystemScript.virtud_name(str(h["virtud_id"])), Color(0.45, 0.72, 0.4), 11))
 	if GameState.is_in_party(h):
 		chips.add_child(CardScript.chip(tr("Cuadrilla · posición %d") % (GameState.party.find(h) + 1), Color(0.72, 0.56, 0.3), 11))
+	for extra_chip in [SpecBoxScript.chip(h), QuestCardScript.chip(h)]:
+		if extra_chip != null:
+			chips.add_child(extra_chip)
 	if GameState.busy_place(h) != "":
 		chips.add_child(CardScript.chip(tr("Esta semana en %s") % GameState.busy_place(h), Color(0.5, 0.55, 0.7), 11))
 	titles.add_child(chips)
@@ -1361,6 +1429,10 @@ func _show_hero_sheet(h: Dictionary) -> void:
 	top.add_child(titles)
 	col.add_child(top)
 	col.add_child(CardScript.rule())
+	var story: Control = QuestCardScript.sheet_section(self, dlg, h)  # P9-30
+	if story != null:
+		col.add_child(story)
+		col.add_child(CardScript.rule())
 	# Stats.
 	col.add_child(CardScript.section(tr("Estadísticas")))
 	var grid := GridContainer.new()
@@ -1454,6 +1526,11 @@ func _show_hero_sheet(h: Dictionary) -> void:
 		col.add_child(CardScript.label(tr("También sabe (no la lleva): %s") % ", ".join(home), 12, CardScript.TEXT, true, 560.0))
 	if not to_learn.is_empty():
 		col.add_child(CardScript.label(tr("Se aprende en la Casa Comunal: %s") % ", ".join(to_learn), 12, CardScript.MUTED, true, 560.0))
+	# P9-31: the path of their class.
+	var spec: Dictionary = SpecializationsScript.of(h)
+	if not spec.is_empty():
+		col.add_child(CardScript.section(tr("Camino del oficio")))
+		col.add_child(SpecBoxScript.path_card(h, spec))
 	col.add_child(CardScript.rule())
 	# Quirks: badge (tooltip) and the flavour + effect written out.
 	col.add_child(CardScript.section(tr("Rasgos y enfermedades")))
@@ -1472,6 +1549,15 @@ func _show_hero_sheet(h: Dictionary) -> void:
 		qrow.add_child(chip)
 		qrow.add_child(CardScript.label("%s — %s" % [q.get("desc", ""), QuirksScript.mods_text(str(e["id"]))], 12, CardScript.TEXT, true, 400.0))
 		col.add_child(qrow)
+	# P9-11c: compadres and pleitos, with what each one does.
+	col.add_child(CardScript.rule())
+	col.add_child(CardScript.section(tr("Vínculos")))
+	var bonds: Array = GameState.bonds_of(h)
+	if bonds.is_empty():
+		col.add_child(CardScript.label(tr("Ninguno todavía: nacen peleando y acampando juntos."), 12, CardScript.MUTED, true, CW))
+	for b in bonds:
+		col.add_child(HeroCardScript.bond_chip(h, b, 11))
+		col.add_child(CardScript.label(HeroCardScript.bond_text(str(b["kind"])), 12, CardScript.TEXT, true, CW))
 	# Camp skills (fogata).
 	var camp: Array = CampingSystemScript.hero_skills(h)
 	if not camp.is_empty():
@@ -1540,6 +1626,8 @@ func _roster_row(h: Dictionary) -> Control:
 		extra = tr(" · Quebranto: %s") % StressSystemScript.affliction_name(aff)
 	elif str(h.get("virtud_id", "")) != "":
 		extra = tr(" · Virtud: %s") % StressSystemScript.virtud_name(str(h["virtud_id"]))
+	if GameState.quest_heroes().has(h):  # P9-30
+		extra += tr(" · Tiene algo que contar")
 	if GameState.in_clinic(h):
 		extra += tr(" · En la Clínica esta semana")
 	elif HubActivitiesScript.is_busy(h):
@@ -1571,7 +1659,10 @@ func _roster_row(h: Dictionary) -> Control:
 	# Long lines clip instead of pushing the buttons off-screen; the tooltip has everything.
 	info.clip_text = true
 	# P7-04: at a large text size the lines shrink a little to fit the column first.
-	info.resized.connect(func(): CardScript.fit_font_size(info, 13, 11))
+	# P9-32: down to 9 for the longest name next to the longest class, which only "Muy grande"
+	# needs; a line with a Quebranto, a booking or a warning clips instead of getting tiny.
+	var smallest: int = 9 if extra == "" and warn == "" else 11  # structural: font sizes
+	info.resized.connect(func(): CardScript.fit_font_size(info, 13, smallest))
 	var ranks: PackedStringArray = PackedStringArray()
 	for sid in h.get("skill_ids", []):
 		ranks.append("%s %d" % [GameState.get_skill(str(sid)).get("name", sid), SkillRanksScript.rank(h, str(sid))])
@@ -1666,6 +1757,9 @@ func _on_start_pressed() -> void:
 	if not GameState.party_refusals().is_empty():
 		_hub_status.text = tr("Héroes de mucha resolución no salen a expediciones fáciles: sube la dificultad o cambia la cuadrilla.")
 		return
+	if GameState.expedition_block_reason() != "":
+		_hub_status.text = GameState.expedition_block_reason()
+		return
 	# Covered for exploring every room: nothing to ask.
 	if GameState.missing_provisions("", "full").is_empty():
 		start_mission_requested.emit()
@@ -1682,11 +1776,13 @@ func _confirm_provisions() -> void:
 	var col: VBoxContainer = made[1]
 	col.add_child(CardScript.label(tr("Provisiones recomendadas para esta expedición:"), 14, CardScript.TEXT, false))
 	var totals: Dictionary = {}
+	# P9-10: a mission has its own kits; the boss hunt keeps the region's.
+	var just: String = tr("Vuelta corta (directo al jefe)") if GameState.selected_offer().is_empty() else tr("Lo justo para el encargo")
 	for kit in ["short", "full"]:
 		var missing: Array = GameState.missing_provisions("", kit)
 		var total: int = 0
 		col.add_child(CardScript.rule())
-		col.add_child(CardScript.section(tr("Vuelta corta (directo al jefe)") if kit == "short" else tr("Explorar todo")))
+		col.add_child(CardScript.section(just if kit == "short" else tr("Explorar todo")))
 		if missing.is_empty():
 			col.add_child(CardScript.label(tr("Ya está completa."), 13, CardScript.GOOD, false))
 		for m in missing:
@@ -1716,7 +1812,7 @@ func _confirm_provisions() -> void:
 	dlg.ok_button_text = tr("Salir así")
 	dlg.cancel_button_text = tr("Volver")
 	if int(totals["short"]) > 0:
-		dlg.add_button(tr("Vuelta corta (%d ₡)") % int(totals["short"]), true, "short")
+		dlg.add_button((tr("Vuelta corta (%d ₡)") if GameState.selected_offer().is_empty() else tr("Lo justo (%d ₡)")) % int(totals["short"]), true, "short")
 	dlg.add_button(tr("Explorar todo (%d ₡)") % int(totals["full"]), true, "full")
 	dlg.confirmed.connect(func(): start_mission_requested.emit())
 	dlg.custom_action.connect(func(action: StringName):
@@ -1848,7 +1944,9 @@ func _build_town() -> void:
 		if _painted_rects.has(bid):
 			tex = _load_texture("%s/%s.png" % [PAINTED_PATH.get_base_dir().path_join("painted"), bid])
 		if tex == null:
-			tex = _load_texture(art)
+			# P9-40: a building whose picture isn't painted yet shows its drawn stand-in.
+			var drawn: String = str(row.get("art_fallback", ""))
+			tex = _load_texture(drawn if drawn != "" and not (ResourceLoader.exists(art) or FileAccess.file_exists(art)) else art)
 		if tex == null:
 			continue
 		var b = TownBuildingScript.new()
@@ -1858,6 +1956,9 @@ func _build_town() -> void:
 		_town.add_child(b)
 		_buildings[str(row.get("id", ""))] = b
 	_chain_building_focus()
+	# P9-42: run-down, repaired or thriving; lights and people as regions are cleared.
+	_look = TownLookScript.new()
+	_look.setup(_town, _buildings, _painted_rects, _load_texture)
 	_town.resized.connect(_layout_town)
 	_layout_town()
 
@@ -1875,6 +1976,8 @@ func _chain_building_focus() -> void:
 			b.focus_previous = b.get_path_to(order[i - 1])
 
 
+var _look: Control = null
+
 ## The building to come back to when its window closes (P7-10: it was opened with the keyboard).
 var _focus_return: Control = null
 
@@ -1889,6 +1992,8 @@ func _layout_town() -> void:
 	if pic != null:
 		pic.position = Vector2.ZERO
 		pic.size = Vector2(float(design[0]), float(design[1])) * k
+	if _look != null:
+		_look.layout(k)
 	var ground: Control = _town.get_node_or_null("Ground")
 	if ground != null:
 		var top: float = float(_town_data.get("ground_top", 360)) * k
@@ -1925,7 +2030,13 @@ func _refresh_town() -> void:
 		for c in note_by:
 			if TownEventsScript.is_closed(ev, str(c)):
 				notes.append(str(note_by[c]))
+		var sale: int = GameState.ResidentsScript.sale_pct(GameState.residents, bid, GameState.week)
+		if sale != 0:
+			notes.append(tr("Rebaja esta semana: %d%%") % sale)
 		b.set_closed(closed, " · ".join(notes))
+		b.set_news(ResidentButtonScript.news_at(bid))
+	_resident_btn.show_for(_open_building)
+	_look.refresh(_window.visible)
 
 
 ## Opens a building's window (its page of the hub). Clicking the same one again closes it.
@@ -1942,6 +2053,7 @@ func open_building(bid: String) -> void:
 	for page in _pages.get_children():
 		page.visible = page.name == bid
 	_window.visible = true
+	_resident_btn.show_for(bid)
 	if bid in EQUIP_PAGES:
 		_equip_open = false
 		_move_equip_to(bid)
@@ -1981,6 +2093,7 @@ func close_building() -> void:
 		Sfx.play("ui_close")
 	_open_building = ""
 	_window.visible = false
+	_look.refresh()  # P9-42: what was bought in there shows now
 	if _focus_return != null and is_instance_valid(_focus_return):
 		_focus_return.grab_focus()
 	_focus_return = null

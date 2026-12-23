@@ -5,12 +5,12 @@ extends RefCounted
 ##   {"veterano": {...}, "campeon": {...}}; Campeón applies the Veterano block, then its own.
 ## Block keys: text (logged when the fight starts), add_skills (appended), replace_skills
 ## ({skill id: new skill}, so a boss keeps 1-3 specials), phases (appended),
-## summon / cycle (keys given override), status_resist (added), prot (added).
+## summon / cycle / telegraph (keys given override), status_resist (added), prot (added).
 ## Pure rules; GameState.make_enemy calls apply() before the difficulty multipliers.
 
 const ORDER := ["veterano", "campeon"]  # structural: the tiers above Aprendiz, in order
 const LABELS := {"veterano": "Veterano", "campeon": "Campeón"}  # i18n
-const KEYS := ["text", "add_skills", "replace_skills", "phases", "summon", "cycle", "status_resist", "prot"]
+const KEYS := ["text", "add_skills", "replace_skills", "phases", "summon", "cycle", "telegraph", "status_resist", "prot"]
 
 
 ## The tier blocks that apply at `difficulty_id`, lowest first.
@@ -53,7 +53,7 @@ static func apply(enemy: Dictionary, difficulty_id: String) -> Dictionary:
 			for p in b["phases"]:
 				ph.append((p as Dictionary).duplicate(true))
 			en["phases"] = ph
-		for key in ["summon", "cycle"]:
+		for key in ["summon", "cycle", "telegraph"]:
 			if b.get(key, null) is Dictionary:
 				var cur: Dictionary = en.get(key, {}) if en.get(key, null) is Dictionary else {}
 				cur.merge(b[key], true)
@@ -65,6 +65,7 @@ static func apply(enemy: Dictionary, difficulty_id: String) -> Dictionary:
 			en["status_resist"] = sr
 		if b.has("prot"):
 			en["prot"] = int(en.get("prot", 0)) + int(b["prot"])
+	en["tier_id"] = difficulty_id
 	en["tier_label"] = I18n.t(str(LABELS.get(difficulty_id, difficulty_id)))
 	en["tier_text"] = " ".join(texts)
 	return en

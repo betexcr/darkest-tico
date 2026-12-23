@@ -60,6 +60,7 @@ const ContrastScript := preload("res://scripts/ui/contrast.gd")
 
 const StatusEffectsScript := preload("res://scripts/domain/status_effects.gd")
 const CampingSystemScript := preload("res://scripts/domain/camping_system.gd")
+const IntentBadgeScript := preload("res://scripts/ui/intent_badge.gd")
 ## Status icons come from data/statuses.json (name, description, colour, letter); art in
 ## res://assets/status/<id>.png, or a coloured letter badge until it exists.
 ## Some effects share art: id -> icon file id.
@@ -272,6 +273,16 @@ func _show_state(state: String) -> void:
 	_sprite.texture = _tex.get(state, _tex.get("idle", null))
 
 
+## Where the fighter's picture is on the screen (P9-70: effects are drawn over it).
+func art_rect() -> Rect2:
+	return _holder.get_global_rect()
+
+
+## The candle's light on the picture (P9-72); self_modulate, so the flashes keep their own.
+func set_ambient(c: Color) -> void:
+	_sprite.self_modulate = c
+
+
 func is_dead() -> bool:
 	return bool(data.get("dead", false))
 
@@ -302,6 +313,10 @@ func _refresh_status_icons() -> void:
 		c.queue_free()
 	if is_dead():
 		return
+	# P9-21: the danger sign of an announced attack goes first.
+	var badge: Control = IntentBadgeScript.for_enemy(data)
+	if badge != null:
+		_status_row.add_child(badge)
 	for e in StatusEffectsScript.entries(data):
 		_status_row.add_child(_make_status_icon(str(e["id"]), int(e["turns"]), int(e["value"]), int(e["stacks"])))
 	# Buffs and curses that last N fights (camp skills, curios, town events) show too, the whole
@@ -440,6 +455,7 @@ func float_text(text: String, color: Color, big: bool = false) -> void:
 			stacked += 1
 	l.set_meta("popup", true)
 	l.position = Vector2(0, _size.y * 0.25 - stacked * 26)
+	l.z_index = 1  # above the combat effects (P9-70)
 	l.pivot_offset = l.size / 2.0
 	l.scale = Vector2(1.4, 1.4) if big and not Settings.reduced_motion() else Vector2.ONE
 	_holder.add_child(l)
@@ -665,6 +681,13 @@ func play_action(state: String) -> void:
 		t.tween_property(_sprite, "modulate", Color.WHITE, 0.2)
 	await t.finished
 	rest()
+
+
+## P9-71: frozen in the blow while the camera holds; play_hurt / play_death go on from here.
+func hold_hit() -> void:
+	_stop_idle()
+	_show_state("hurt")
+	_sprite.modulate = Color(1.6, 1.5, 1.35)
 
 
 func play_hurt(amount: int = 0, crit: bool = false) -> void:

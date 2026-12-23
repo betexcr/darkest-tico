@@ -1,0 +1,142 @@
+# P8-09 (doc 14 §2): builds the version in project.godot, starts both builds with `-- --smoke`
+# (the .exe on a real Windows), and leaves them in a DRAFT release only the repo's people see.
+# The owner tries the Windows zip and presses Publish; that creates the tag vX.Y.Z.
+name: Release build
+
+on:
+  push:
+    branches: ["release/**"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  GODOT_VERSION: 4.7.2-stable
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Read the version and write the release notes
+        id: version
+        run: |
+          version="$(sed -n 's/^config\/version="\(.*\)"$/\1/p' project.godot)"
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          mkdir -p out
+          python3 tools/release_notes.py --version "$version" --out out/notes.md
+      - name: Validate the game data
+        run: python3 tools/validate_data.py
+      - name: Cache Godot
+        id: godot
+        uses: actions/cache@v4
+        with:
+          path: ~/godot
+          key: godot-${{ env.GODOT_VERSION }}-linux
+      - name: Download Godot
+        if: steps.godot.outputs.cache-hit != 'true'
+        run: |
+          mkdir -p ~/godot
+          curl -fsSL --retry 5 -o godot.zip "https://github.com/godotengine/godot/releases/download/${GODOT_VERSION}/Godot_v${GODOT_VERSION}_linux.x86_64.zip"
+          unzip -q godot.zip -d ~/godot
+          mv ~/godot/Godot_v${GODOT_VERSION}_linux.x86_64 ~/godot/godot
+          chmod +x ~/godot/godot
+          rm godot.zip
+      - name: Cache the export templates
+        uses: actions/cache@v4
+        with:
+          path: ~/.local/share/godot/export_templates
+          key: godot-${{ env.GODOT_VERSION }}-templates-desktop
+      - name: Export Windows and Linux, smoke-test Linux
+        run: tools/build.sh --godot ~/godot/godot
+      - name: Pack
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          mkdir -p pack
+          cp -r build/windows pack/DarkestTico
+          (cd pack && zip -qr "../out/DarkestTico-$VERSION-windows.zip" DarkestTico)
+          rm -rf pack/DarkestTico
+          cp -r build/linux pack/DarkestTico
+          chmod +x pack/DarkestTico/DarkestTico.x86_64
+          tar -C pack -czf "out/DarkestTico-$VERSION-linux.tar.gz" DarkestTico
+          ls -l out
+      - uses: actions/upload-artifact@v4
+        with:
+          name: release
+          path: out/
+          if-no-files-found: error
+          compression-level: 0
+      - name: Keep the build logs
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-logs
+          path: build/*.log
+          if-no-files-found: ignore
+
+  windows-smoke:
+    needs: build
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: release
+          path: out
+      - name: Unzip like a player
+        shell: pwsh
+        env:
+          VERSION: ${{ needs.build.outputs.version }}
+        run: |
+          Expand-Archive "out/DarkestTico-$env:VERSION-windows.zip" -DestinationPath play
+          Get-ChildItem play -Recurse -File | Format-Table Name, Length
+          (Get-Item play/DarkestTico/DarkestTico.exe).VersionInfo | Format-List ProductName, ProductVersion, FileDescription
+      - name: Start the .exe
+        shell: bash
+        run: |
+          code=0
+          timeout 300 ./play/DarkestTico/DarkestTico.exe --headless -- --smoke >smoke.log 2>&1 || code=$?
+          cat smoke.log
+          [ "$code" = 0 ] || { echo "The .exe ended with code $code"; exit 1; }
+          grep -q "SMOKE PASS" smoke.log || { echo "No SMOKE PASS"; exit 1; }
+          if grep -E "SCRIPT ERROR|Parse Error" smoke.log; then exit 1; fi
+
+  draft:
+    needs: [build, windows-smoke]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: release
+          path: out
+      - name: Create or replace the draft release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TAG: v${{ needs.build.outputs.version }}
+        run: |
+          state="$(gh release view "$TAG" --json isDraft --jq .isDraft 2>/dev/null || echo none)"
+          if [ "$state" = false ]; then
+            echo "::error::$TAG is already published. A version is never reused (doc 14 §1): bump it."
+            exit 1
+          fi
+          if [ "$state" = true ]; then gh release delete "$TAG" --yes; fi
+          pre=()
+          case "$TAG" in *-*) pre=(--prerelease) ;; esac
+          gh release create "$TAG" out/DarkestTico-* --draft "${pre[@]}" --target "$GITHUB_SHA" \
+            --title "Darkest Tico ${TAG#v}" --notes-file out/notes.md

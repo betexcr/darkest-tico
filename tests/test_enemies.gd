@@ -68,6 +68,7 @@ func _run() -> void:
 	gs = root.get_node("GameState")
 	se = load("res://scripts/domain/status_effects.gd")
 	gs.reset_party_from_catalog()
+	load("res://scripts/domain/balance.gd").override("arenas.chance", 0.0)  # P9-22 has its own test
 	gs.start_mission()
 	_test_squads()
 	_test_embargado()
@@ -81,7 +82,9 @@ func _run() -> void:
 	await _test_cadejo()
 	_test_new_roamers()
 	_test_drops()
+	_test_infernales()
 	load("res://scripts/domain/balance.gd").reset()
+	load("res://scripts/domain/balance.gd").override("arenas.chance", 0.0)
 	print("%d failure(s)" % _fail)
 	quit(1 if _fail > 0 else 0)
 
@@ -231,6 +234,7 @@ func _test_light_and_theft() -> void:
 	await cc._enemy_turn(bat)
 	_check(gs.mission_light == 80 + int(bat["on_hit_light"]), "a bat bite takes %d Luz (80 -> %d)" % [int(bat["on_hit_light"]), gs.mission_light])
 	bal.reset()
+	bal.override("arenas.chance", 0.0)
 	gs.mission_light = 100
 	var duende: Dictionary = gs.make_enemy("duende_sotano", 1)
 	_setup([duende])
@@ -240,6 +244,7 @@ func _test_light_and_theft() -> void:
 	bal.override("combat.hit_max", 1.0)
 	await cc._enemy_turn(duende)
 	bal.reset()
+	bal.override("arenas.chance", 0.0)
 	var stolen: int = int(duende.get("stolen", 0))
 	_check(stolen > 0 and gs.colones == 500 - stolen, "the Duende steals %d colones" % stolen)
 	cc._apply_damage_to_enemy(duende, 999)
@@ -493,3 +498,25 @@ func _test_drops() -> void:
 		gs.inventory.clear()
 	_check(got > 80 and got < 200 and others == 0, "200 boss kills: %d drops (about 70%%), none from the fled or the living" % got)
 
+
+## P9-61: five infernales more, each one reachable: in a pool or elite list, and in two authored squads.
+func _test_infernales() -> void:
+	print("Infernales (P9-61)")
+	var regions: Dictionary = {}
+	for r in ["ruinas_volcanicas", "porton"]:
+		regions[r] = JSON.parse_string(FileAccess.get_file_as_string("res://data/regions/%s.json" % r))["generator"]
+	var where := {"fogon_endemoniado": ["ruinas_volcanicas"], "bailarin_de_cascos": ["ruinas_volcanicas", "porton"],
+		"cachudo_de_la_reja": ["porton"], "testaferro_del_pacto": ["porton"], "mico_malo": ["ruinas_volcanicas", "porton"]}
+	var squads: int = 0
+	for r in regions:
+		for sq in regions[r]["squads"]:
+			if sq.any(func(x): return where.has(str(x))):
+				squads += 1
+	for id in where:
+		var e: Dictionary = gs._enemies_by_id.get(id, {})
+		_check(str(e.get("family", "")) == "infernales", "%s is an infernal" % id)
+		for r in where[id]:
+			_check(regions[r]["enemy_pool"].has(id) or regions[r]["elite_pool"].has(id), "%s can show up in %s" % [id, r])
+	_check(squads >= 2, "%d authored squads bring them" % squads)
+	var mico: Dictionary = gs.make_enemy("mico_malo", 0)
+	_check(int(mico["hp"]) > 0 and mico.get("phases", []).size() == 1, "the Mico Malo has its phase at half PV")

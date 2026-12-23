@@ -25,6 +25,9 @@ const DATA_PATH := "res://data/statuses.json"
 const BalanceScript := preload("res://scripts/domain/balance.gd")
 const QuirksScript := preload("res://scripts/domain/quirks.gd")
 
+## The statuses whose value is damage at the start of the unit's turn.
+const TICK_DAMAGE := ["sangrado", "veneno", "quemado"]
+
 static var _data: Dictionary = {}
 
 
@@ -178,7 +181,7 @@ static func apply(unit: Dictionary, status: String, turns: int, value: int, opts
 	var d: Dictionary = def(status)
 	if is_negative(status) and not bool(d.get("irresistible", false)) and not bool(opts.get("ignore_resist", false)):
 		var r: int = resist_chance(unit, status)
-		if r > 0 and randi() % 100 < r:
+		if r > 0 and Dice.randi() % 100 < r:
 			return ResultTone.good(I18n.t("%s resiste: no queda %s.") % [who, display_name(status).to_lower()])
 	if turns <= 0:
 		turns = int(BalanceScript.req(data(), "default_turns", "statuses.json"))
@@ -239,7 +242,8 @@ static func remove(unit: Dictionary, status: String) -> bool:
 
 
 ## Sum of one stat's changes from salado/chiva/encarrerado stacks, the Al Borde / Convaleciente
-## states, the hero's Quebranto/Virtud ("mental_mods"), quirks (hero["quirks"], P3-06) and
+## states, the hero's Quebranto/Virtud ("mental_mods"), quirks (hero["quirks"], P3-06), bonds
+## (hero["bond_mods"], P9-11c) and
 ## camp buffs (hero["camp_buffs"]).
 ## Stats: accuracy, dodge, speed, crit, prot, dmg_pct, stress_pct.
 static func stat(unit: Dictionary, key: String) -> int:
@@ -259,9 +263,13 @@ static func stat(unit: Dictionary, key: String) -> int:
 	n += mental_mod(unit, key)
 	# Quirks and diseases (P3-06): always on.
 	n += QuirksScript.mod(unit, key)
+	# Compadres and pleitos with those standing in this fight (P9-11c, bonds.gd `arm`).
+	n += int(unit.get("bond_mods", {}).get(key, 0))
 	for b in unit.get("camp_buffs", []):
 		if b is Dictionary and b.get("mods", null) is Dictionary:
 			n += int(b["mods"].get(key, 0))
+	# P9-22: where they stand in this fight (scripts/domain/arena.gd).
+	n += int((unit.get("_arena_mods", {}) as Dictionary).get(key, 0))
 	return n
 
 
@@ -274,6 +282,15 @@ static func mental_mod(unit: Dictionary, key: String) -> int:
 		if id != "" and mm.get(id, null) is Dictionary:
 			n += int(mm[id].get(key, 0))
 	return n
+
+
+## The status that hurts the unit most at the start of its turn ("" = none); P9-40.
+static func worst_tick(unit: Dictionary) -> String:
+	var worst: String = ""
+	for id in TICK_DAMAGE:
+		if total_value(unit, id) > (total_value(unit, worst) if worst != "" else 0):
+			worst = id
+	return worst
 
 
 ## Start of the unit's turn. Returns {"damage", "heal", "stress", "skip", "logs"}.
@@ -292,7 +309,7 @@ static func tick(unit: Dictionary) -> Dictionary:
 	if heal > 0:
 		res["heal"] = heal
 		res["logs"].append(I18n.t("%s recupera %d PV (sobado).") % [who, heal])
-	for id in ["sangrado", "veneno", "quemado"]:
+	for id in TICK_DAMAGE:
 		var v: int = total_value(unit, id)
 		if v > 0:
 			res["damage"] = int(res["damage"]) + v
@@ -349,9 +366,9 @@ static func pick_target(units: Array) -> Dictionary:
 	if pool.is_empty():
 		return {}
 	var marked: Array = pool.filter(func(u): return has(u, "fichado"))
-	if not marked.is_empty() and randf() < float(BalanceScript.req(data(), "marked_target_chance", "statuses.json")):
-		return marked[randi() % marked.size()]
-	return pool[randi() % pool.size()]
+	if not marked.is_empty() and Dice.randf() < float(BalanceScript.req(data(), "marked_target_chance", "statuses.json")):
+		return marked[Dice.randi() % marked.size()]
+	return pool[Dice.randi() % pool.size()]
 
 
 ## The guardian protecting `unit` (Al cuido) among `allies`, if it is still able to guard.

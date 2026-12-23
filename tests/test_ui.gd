@@ -261,7 +261,7 @@ func _town(gs) -> void:
 	await process_frame
 	var ids: Array = hub._buildings.keys()
 	ids.sort()
-	_check(ids == ["cantina", "casa_comunal", "clinica", "feria", "guardabosques", "iglesia", "pulperia", "taller", "terminal"], "the town has the 9 buildings (%s)" % ", ".join(ids))
+	_check(ids == ["cantina", "casa_comunal", "cementerio", "clinica", "feria", "guardabosques", "iglesia", "pulperia", "taller", "terminal"], "the town has the 10 buildings (%s)" % ", ".join(ids))
 	var ok: bool = true
 	for bid in hub._buildings:
 		var b = hub._buildings[bid]
@@ -457,7 +457,8 @@ func _event_result(gs) -> void:
 		for b in range(a + 1, rects.size()):
 			apart = apart and not rects[a].intersects(rects[b])
 	_check(apart, "enemy portraits on a line never overlap")
-	_check(units.all(func(u): return u._cutout or u._frame.get_global_rect().grow(-3).is_equal_approx(u._sprite.get_global_rect())), "each portrait's frame (the highlight) hugs its picture")
+	# In the picture's own space: the frame is its child, so both breathe (scale) together (P8-10).
+	_check(units.all(func(u): return u._cutout or (u._frame.get_parent() == u._sprite and u._frame.get_rect().grow(-3).is_equal_approx(Rect2(Vector2.ZERO, u._sprite.size)))), "each portrait's frame (the highlight) hugs its picture")
 	var front_y: float = units[0].global_position.y
 	_check(units.slice(0, 4).all(func(u): return is_equal_approx(u.global_position.y, front_y)) and units[4].global_position.y < front_y - 40.0,
 		"positions 1-4 on the lower line, the rest stacked above")

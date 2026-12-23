@@ -43,7 +43,8 @@ func _run() -> void:
 	_check(not st.persist, "a -s run never reads or writes user://settings.cfg")
 	_check(st.get_value("combat_speed") == 1.0 and st.text_scale() == 1.0 and st.shake_on() and st.show_hints() and not st.fullscreen(),
 		"a -s run starts from the defaults")
-	_check(str(ProjectSettings.get_setting("application/config/version", "")) == "0.7.0-beta", "the game version is 0.7.0-beta")
+	var version := str(ProjectSettings.get_setting("application/config/version", ""))
+	_check(FileAccess.get_file_as_string("res://CHANGELOG.md").contains("\n## [%s] — " % version), "the game version (%s) has its section in CHANGELOG.md" % version)
 	_check(st.set_value("combat_speed", 2.0) and is_equal_approx(st.combat_speed(), 2.0), "combat speed ×2")
 	_check(not st.set_value("combat_speed", 2.0), "setting the same value again changes nothing")
 	st.set_value("combat_speed", 1.7)
@@ -97,11 +98,11 @@ func _run() -> void:
 	root.add_child(title)
 	await _frames()
 	_check(title.button("continue") == null and title.button("new") != null, "no save: no Continuar button")
-	_check(str(title.get_node("Version").text) == "v0.7.0-beta", "the version shows in a corner")
+	_check(str(title.get_node("Version").text) == "v" + version, "the version shows in a corner")
 	var got: Array = []
-	title.new_campaign_requested.connect(func(w): got.append(w))
+	title.new_campaign_requested.connect(func(n): got.append(n))
 	title.button("new").pressed.emit()
-	_check(got == [false], "Nueva campaña without a save starts right away (nothing to wipe)")
+	_check(got == [1], "Nueva campaña without a save starts right away, in slot 1")
 	title.queue_free()
 	await _frames()
 
@@ -111,19 +112,14 @@ func _run() -> void:
 	await _frames()
 	_check(title.button("continue") != null, "with a save: Continuar")
 	var cont: Array = []
-	title.continue_requested.connect(func(): cont.append(1))
+	title.continue_requested.connect(func(n): cont.append(n))
 	title.button("continue").pressed.emit()
-	_check(cont.size() == 1, "Continuar asks main for the town")
+	_check(cont == [1], "Continuar asks main for the town of slot 1")
 	got.clear()
-	title.new_campaign_requested.connect(func(w): got.append(w))
+	title.new_campaign_requested.connect(func(n): got.append(n))
 	title.button("new").pressed.emit()
 	await _frames()
-	var confirm = title.get_node_or_null("ConfirmNew")
-	_check(confirm is ConfirmationDialog and confirm.visible and got.is_empty(), "with a save, Nueva campaña asks first")
-	if confirm != null:
-		confirm.confirmed.emit()
-		confirm.hide()
-	_check(got == [true], "…and confirming asks for a wiped campaign")
+	_check(got == [2], "with a save, Nueva campaña takes the next empty slot and overwrites nothing")
 
 	print("Ajustes card")
 	var sdlg: AcceptDialog = title.show_settings()

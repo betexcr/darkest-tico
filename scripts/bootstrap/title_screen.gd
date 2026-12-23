@@ -1,24 +1,37 @@
 extends Control
 
 ## Title screen (P7-01): shown before the town. Continuar / Nueva campaña / Ajustes /
-## Créditos / Salir, the game version in a corner, the painted town behind.
-## main.gd listens to `continue_requested` and `new_campaign_requested`; "Nueva campaña"
-## asks first when there is a campaign to lose. Built in code (the .tscn is just the root).
+## Créditos / Salir on the left and the three save slots beside them (P9-80), the game version
+## in a corner, the painted town behind. Built in code (the .tscn is just the root).
+## main.gd listens to `continue_requested(slot)` and `new_campaign_requested(slot)`. The menu's
+## Continuar opens the slot played last and its Nueva campaña takes the first empty one; each
+## slot card has its own buttons. Nothing here overwrites a campaign: a slot is freed only by
+## its Borrar, which asks first.
 
 const CardScript := preload("res://scripts/ui/tooltip_card.gd")
 const SettingsCardScript := preload("res://scripts/ui/settings_card.gd")
 const ReportCardScript := preload("res://scripts/ui/report_card.gd")
+const SlotCardScript := preload("res://scripts/ui/slot_card.gd")
 
 const BACKGROUND := "res://assets/town/town_painted.png"
 
-signal continue_requested
-## `wipe`: true when an existing campaign must be thrown away first.
-signal new_campaign_requested(wipe: bool)
+signal continue_requested(slot: int)
+signal new_campaign_requested(slot: int)
 
-## Tests set this to true/false to stand in for SaveService (off in `-s` runs).
+## Tests set this to true/false to stand in for SaveService (off in `-s` runs): the campaign in
+## memory in slot 1, or no campaign at all.
 var save_override: Variant = null
+## Tests and screenshot tools: the three slot_info dictionaries to show (wins over save_override).
+var slots_override: Array = []
 
+## P9-80: the "de una versión más nueva" card shows by itself once per session.
+static var _newer_told: bool = false
+
+var _infos: Array = []
+var _last: int = 0
 var _buttons: Dictionary = {}
+var _menu: VBoxContainer
+var _slot_col: VBoxContainer
 
 
 ## The menu entries, in order, for a game with or without a campaign to continue.
@@ -34,11 +47,23 @@ static func menu_ids(has_save: bool, can_quit: bool = true) -> Array:
 
 
 func has_save() -> bool:
-	if save_override != null:
-		return bool(save_override)
-	return SaveService.campaign_started
+	return _last > 0
 
 
+## The three slots as SaveService.slot_info gives them.
+func slot_infos() -> Array:
+	if not slots_override.is_empty():
+		return slots_override
+	if save_override == null:
+		return SaveService.slots()
+	var out: Array = range(1, SaveService.SLOT_COUNT + 1).map(func(n): return {"slot": n, "state": "empty"})
+	if bool(save_override):
+		out[0].merge(SaveService.summary_of(GameState.to_save_dict()), true)
+		out[0]["state"] = "ok"
+	return out
+
+
+## A menu button by id ("continue", "new"…), or a slot card's as "<id>_<slot>" ("open_2").
 func button(id: String) -> Button:
 	return _buttons.get(id, null)
 
@@ -46,24 +71,26 @@ func button(id: String) -> Button:
 func _ready() -> void:
 	set_anchors_preset(Control.PRESET_FULL_RECT)
 	_build()
+	refresh()
 	show_start_card.call_deferred()
 
 
-## P8-02: a save from a newer build first (doc 14 §5.1), else, once per session, the
-## "se cerró de golpe" question after an unclean exit. Returns the card shown, or null.
+## P8-02: the "se cerró de golpe" question once per session after an unclean exit, else, also
+## once, why the campaign played last doesn't open when it is from a newer build (doc 14 §5.1).
+## Returns the card shown, or null.
 func show_start_card() -> Window:
-	if SaveService.newer_save_version > 0:
-		return show_newer_save(SaveService.newer_save_version)
 	if BugReport.crash_detected:
 		BugReport.crash_detected = false
-		return ReportCardScript.crash_prompt(self)
+		return ReportCardScript.crash_prompt(self, _infos[_last - 1] if _last > 0 else {})
+	var newest: int = SaveService.last_slot(_infos, true)
+	if newest > 0 and _infos[newest - 1]["state"] == "newer" and not _newer_told:
+		_newer_told = true
+		return show_newer_save(newest)
 	return null
 
 
-func show_newer_save(save_version: int) -> ConfirmationDialog:
-	return ReportCardScript.newer_save_card(self, save_version, func(): get_tree().quit(), func():
-		SaveService.set_aside_newer()
-		new_campaign_requested.emit(true))
+func show_newer_save(slot: int) -> ConfirmationDialog:
+	return ReportCardScript.newer_save_card(self, slot, int(_infos[slot - 1].get("version", 0)), func(): get_tree().quit())
 
 
 func _build() -> void:
@@ -93,8 +120,8 @@ func _build() -> void:
 	var margin := MarginContainer.new()
 	margin.set_anchors_preset(Control.PRESET_FULL_RECT)
 	margin.add_theme_constant_override("margin_left", 90)
-	margin.add_theme_constant_override("margin_top", 70)
-	margin.add_theme_constant_override("margin_bottom", 50)
+	margin.add_theme_constant_override("margin_top", 56)
+	margin.add_theme_constant_override("margin_bottom", 20)
 	margin.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(margin)
 	var col := VBoxContainer.new()
@@ -112,20 +139,22 @@ func _build() -> void:
 	sub.add_theme_constant_override("outline_size", 6)
 	col.add_child(sub)
 	var gap := Control.new()
-	gap.custom_minimum_size = Vector2(0, 28)
+	gap.custom_minimum_size = Vector2(0, 20)
 	col.add_child(gap)
 
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", 16)
+	col.add_child(row)
 	var parts: Array = CardScript.new_card(false)
 	var card: Control = parts[0]
-	card.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
-	var menu: VBoxContainer = parts[1]
-	menu.add_theme_constant_override("separation", 8)
-	col.add_child(card)
-	var saved: bool = has_save()
-	for id in menu_ids(saved, not OS.has_feature("web")):
-		var b := _menu_button(id, saved)
-		_buttons[id] = b
-		menu.add_child(b)
+	card.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
+	_menu = parts[1]
+	_menu.add_theme_constant_override("separation", 8)
+	row.add_child(card)
+	_slot_col = VBoxContainer.new()
+	_slot_col.name = "Slots"
+	_slot_col.add_theme_constant_override("separation", 8)
+	row.add_child(_slot_col)
 
 	var ver := CardScript.label("v%s" % SettingsCardScript.version(), 13, CardScript.MUTED, false)
 	ver.name = "Version"
@@ -140,13 +169,53 @@ func _build() -> void:
 	ver.offset_bottom = -10
 	ver.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	add_child(ver)
-	if saved:
-		_buttons["continue"].grab_focus.call_deferred()
-	elif _buttons.has("new"):
-		_buttons["new"].grab_focus.call_deferred()
 
 
-func _menu_button(id: String, saved: bool) -> Button:
+## The menu and the slot cards from what is saved now. The keyboard focus goes to `focus_id`,
+## or to the menu's first button.
+func refresh(focus_id: String = "") -> void:
+	_infos = slot_infos()
+	_last = SaveService.last_slot(_infos)
+	_buttons.clear()
+	for box in [_menu, _slot_col]:
+		for c in box.get_children():
+			box.remove_child(c)
+			c.queue_free()
+	for id in menu_ids(has_save(), not OS.has_feature("web")):
+		var b := _menu_button(id)
+		_buttons[id] = b
+		_menu.add_child(b)
+	for info in _infos:
+		var slot: int = int(info["slot"])
+		var made: Dictionary = SlotCardScript.build(info, slot == _last)
+		_slot_col.add_child(made["card"])
+		for id in made["buttons"]:
+			var b: Button = made["buttons"][id]
+			_buttons["%s_%d" % [id, slot]] = b
+			b.pressed.connect(_on_slot_button.bind(id, slot))
+	if SaveService.legacy_waiting:
+		var note := CardScript.label(tr("Hay otra partida en save.json, de una versión anterior. Al liberar un espacio, entra ahí la próxima vez que se abra el juego."), 13, CardScript.TEXT, true, SlotCardScript.WIDTH)
+		note.name = "LegacyNote"
+		note.add_theme_color_override("font_outline_color", Color(0.05, 0.03, 0.02))
+		note.add_theme_constant_override("outline_size", 6)
+		_slot_col.add_child(note)
+	var first: Button = _buttons.get(focus_id, _buttons.get("continue", _buttons["new"]))
+	first.grab_focus.call_deferred()
+
+
+func _on_slot_button(id: String, slot: int) -> void:
+	match id:
+		"open":
+			continue_requested.emit(slot)
+		"new":
+			new_campaign_requested.emit(slot)
+		"why":
+			show_newer_save(slot)
+		"delete":
+			confirm_delete(slot)
+
+
+func _menu_button(id: String) -> Button:
 	var b := Button.new()
 	b.name = id.capitalize()
 	b.custom_minimum_size = Vector2(300, 44)
@@ -154,11 +223,11 @@ func _menu_button(id: String, saved: bool) -> Button:
 	match id:
 		"continue":
 			b.text = tr("Continuar")
-			b.tooltip_text = tr("Continuar\n%s") % _campaign_summary()
-			b.pressed.connect(func(): continue_requested.emit())
+			b.tooltip_text = tr("Continuar la partida %d\n%s") % [_last, "\n".join([SlotCardScript.summary(_infos[_last - 1]), SlotCardScript.expedition(_infos[_last - 1])]).strip_edges()]
+			b.pressed.connect(func(): continue_requested.emit(_last))
 		"new":
 			b.text = tr("Nueva campaña")
-			b.tooltip_text = tr("Nueva campaña\n") + (tr("Empieza de cero. La partida guardada se pierde.") if saved else tr("La hacienda del abuelo espera a su heredero."))
+			b.tooltip_text = tr("Nueva campaña\n") + (tr("Empieza de cero en la partida %d.") % free_slot() if free_slot() > 0 else tr("Las tres partidas están ocupadas."))
 			b.pressed.connect(_on_new)
 		"settings":
 			b.text = tr("Ajustes")
@@ -175,42 +244,82 @@ func _menu_button(id: String, saved: bool) -> Button:
 	return b
 
 
-func _campaign_summary() -> String:
-	var alive: int = 0
-	for h in GameState.roster:
-		if h is Dictionary and not bool(h.get("dead", false)):
-			alive += 1
-	return tr("Semana %d · %d héroes en la cuadrilla · %d ₡") % [GameState.week, alive, GameState.colones]
+## The first empty slot, or 0.
+func free_slot() -> int:
+	for info in _infos:
+		if info["state"] == "empty":
+			return int(info["slot"])
+	return 0
 
 
 func _on_new() -> void:
-	if SaveService.newer_save_version > 0:
-		show_newer_save(SaveService.newer_save_version)
-		return
-	if not has_save():
-		new_campaign_requested.emit(false)
-		return
-	confirm_new_campaign()
+	if free_slot() > 0:
+		new_campaign_requested.emit(free_slot())
+	else:
+		show_slots_full()
 
 
-## "¿Empezar de cero?" card; returns the dialog (tests confirm it).
-func confirm_new_campaign() -> ConfirmationDialog:
+## "Las tres partidas están ocupadas": nothing is overwritten; a slot has to be freed first.
+func show_slots_full() -> AcceptDialog:
+	var made: Array = SettingsCardScript.card_dialog(tr("Las tres partidas están ocupadas"), 400.0)
+	made[0].name = "SlotsFull"
+	made[1].add_child(CardScript.label(tr("Para empezar otra campaña hay que liberar un espacio: use Borrar en la partida que ya no quiera."), 14, CardScript.TEXT, true, 400.0))
+	add_child(made[0])
+	SettingsCardScript.popup(made[0])
+	return made[0]
+
+
+## "¿Borrar la partida 2?" card, with Cancelar focused; returns the dialog (tests confirm it).
+func confirm_delete(slot: int) -> ConfirmationDialog:
+	var info: Dictionary = _infos[slot - 1]
 	var dlg := ConfirmationDialog.new()
-	dlg.name = "ConfirmNew"
-	dlg.title = tr("¿Nueva campaña?")
+	dlg.name = "ConfirmDelete"
+	dlg.title = tr("¿Borrar la partida %d?") % slot
 	var col := VBoxContainer.new()
-	col.custom_minimum_size = Vector2(400, 0)
-	col.add_child(CardScript.label(tr("Se borra la partida guardada (%s) y la hacienda empieza como la primera vez. No se puede deshacer.") % _campaign_summary(), 14, CardScript.TEXT, true, 400.0))
+	col.custom_minimum_size = Vector2(420, 0)
+	col.add_theme_constant_override("separation", 8)
+	var text: String = tr("No se puede abrir, pero los archivos dañados se guardan aparte en la carpeta del juego, por si se pueden rescatar.")
+	match str(info["state"]):
+		"ok":
+			col.add_child(CardScript.label("\n".join([SlotCardScript.summary(info), SlotCardScript.expedition(info)]).strip_edges(), 15, CardScript.GOLD, true, 420.0))
+			text = tr("Se borran la campaña y su respaldo. No se puede deshacer. Las otras partidas no se tocan.")
+		"newer":
+			text = tr("Deja libre este espacio. La partida se guarda aparte (save_%d.newer-v%d.json), por si instala la versión más nueva.") % [slot, info.get("version", 0)]
+	col.add_child(CardScript.label(text, 14, CardScript.TEXT, true, 420.0))
 	dlg.add_child(col)
-	dlg.ok_button_text = tr("Empezar de cero")
+	dlg.ok_button_text = tr("Borrar")
 	dlg.cancel_button_text = tr("Cancelar")
-	dlg.confirmed.connect(func(): new_campaign_requested.emit(true))
+	dlg.confirmed.connect(_delete.bind(slot))
 	dlg.visibility_changed.connect(func():
 		if not dlg.visible:
 			dlg.queue_free())
 	add_child(dlg)
-	SettingsCardScript.popup(dlg)
+	_popup_safe(dlg)
 	return dlg
+
+
+## Opens a card whose safe answer is Cancelar: Enter right away must not delete anything.
+func _popup_safe(dlg: ConfirmationDialog) -> void:
+	await SettingsCardScript.popup(dlg)
+	if is_instance_valid(dlg) and dlg.visible:
+		dlg.get_cancel_button().grab_focus()
+
+
+func _delete(slot: int) -> void:
+	if not slots_override.is_empty():
+		slots_override[slot - 1] = {"slot": slot, "state": "empty"}
+	elif not SaveService.delete_slot(slot):
+		show_delete_failed(slot)
+	refresh("new_%d" % slot)
+
+
+func show_delete_failed(slot: int) -> AcceptDialog:
+	var made: Array = SettingsCardScript.card_dialog(tr("No se pudo borrar"), 400.0)
+	made[0].name = "DeleteFailed"
+	made[1].add_child(CardScript.label(tr("Los archivos de la partida %d no se pudieron borrar o guardar aparte. Revise que haya espacio en el disco y que ningún otro programa los esté usando.") % slot, 14, CardScript.TEXT, true, 400.0))
+	add_child(made[0])
+	SettingsCardScript.popup(made[0])
+	return made[0]
 
 
 func show_settings() -> AcceptDialog:

@@ -8,6 +8,9 @@ extends SceneTree
 ## texto". Writes a Markdown report.
 ##   xvfb-run -a -s "-screen 0 1280x720x24" godot --path . --rendering-driver opengl3 \
 ##     -s tools/ui_audit.gd -- [--report docs/playtests/<date>-ui-audit.md] [--shots <dir>]
+## --lang en plays it in another language (P9-90a) and lists the texts that still look Spanish;
+## --leftovers <file> writes that list (screen, text). They are not findings: names that stay in
+## Spanish are on it too (docs/16-english-glossary.md).
 ## (Headless works too, with Godot's fallback font metrics.) Exits 1 when it finds anything
 ## that is not an accepted exception (meta "audit_ok").
 
@@ -19,6 +22,9 @@ var _screens: Array = []
 var _scale: float = 1.0
 var _shots: String = ""
 var _shot_paths: Array = []
+var _lang: String = ""
+var _leftovers: Dictionary = {}  # text -> the first screen it was on
+var _spanish := RegEx.create_from_string("(?i)[ñ¿¡áéíóú]|\\b(de|del|la|las|el|los|un|una|en|con|por|para|que|sin|se|su|al|y|no se)\\b")
 
 
 func _initialize() -> void:
@@ -40,9 +46,33 @@ func _audit(screen: String) -> void:
 	await _settle()
 	var label := "%s @%.1f" % [screen, _scale]
 	_screens.append(label)
+	if _lang != "":
+		_collect_spanish(root, screen)
 	for f in _lib.audit(root, screen):
 		f["scale"] = _scale
 		_found.append(f)
+
+
+## Every visible text (and tooltip) under `n` that reads as Spanish.
+func _collect_spanish(n: Node, screen: String) -> void:
+	if (n is CanvasItem and not n.visible) or (n is Window and not n.visible):
+		return
+	var texts: Array = []
+	if n is RichTextLabel:
+		texts.append(n.get_parsed_text())
+	elif n is Label or n is Button:
+		texts.append(n.text)
+	if n is Window:
+		texts.append(n.title)
+	if n is Control:
+		texts.append(n.tooltip_text)
+	for t in texts:
+		if n.auto_translate_mode != Node.AUTO_TRANSLATE_MODE_DISABLED:
+			t = n.tr(t)  # scene texts are translated by Godot when drawn
+		if t != "" and not _leftovers.has(t) and _spanish.search(t) != null:
+			_leftovers[t] = screen
+	for c in n.get_children():
+		_collect_spanish(c, screen)
 
 
 func _shot(file: String) -> void:
@@ -72,7 +102,10 @@ func _run() -> void:
 		DirAccess.make_dir_recursive_absolute(_shots)
 	var gs = root.get_node("GameState")
 	var st = root.get_node("Settings")
+	_lang = _arg("--lang")
 	for s in SCALES:
+		if _lang != "":
+			st.set_value("language", _lang)
 		_scale = s
 		st.set_value("text_scale", s)
 		gs.reset_party_from_catalog()
@@ -89,6 +122,12 @@ func _run() -> void:
 	var bad: int = _found.filter(func(f): return f["kind"] != "ok").size()
 	if report != "":
 		_write_report(report)
+	if _lang != "":
+		print("ui_audit: %d texts look Spanish in %s" % [_leftovers.size(), _lang])
+		if _arg("--leftovers") != "":
+			var out := FileAccess.open(_arg("--leftovers"), FileAccess.WRITE)
+			for t in _leftovers:
+				out.store_line("%s | %s" % [_leftovers[t], str(t).c_escape()])
 	print("ui_audit: %d screens, %d findings (%d accepted exceptions)" % [_screens.size(), bad, _found.size() - bad])
 	for f in _found:
 		if f["kind"] != "ok":
@@ -101,8 +140,10 @@ func _title(_gs) -> void:
 	title.save_override = true
 	root.add_child(title)
 	await _audit("Título")
+	await _shot("title")
 	title.show_settings()
 	await _audit("Título · Ajustes")
+	await _shot("settings")
 	await _close_windows(title)
 	title.show_credits()
 	await _audit("Título · Créditos")
@@ -141,6 +182,15 @@ func _hub(gs) -> void:
 	hub._show_journal()
 	await _audit("Diario del abuelo")
 	await _close_windows(hub)
+	# P9: the Archivo Familiar, every book (the Bestiario at an enemy that is known).
+	for i in 9:
+		gs.bestiary_note("seen" if i < 4 else "killed", gs.enemy_data("mayordomo_hundido"))
+	var archive = load("res://scripts/ui/archive_card.gd")
+	for t in archive.TABS:
+		archive.open(hub, t[0])
+		await _audit("Archivo Familiar · %s" % t[1])
+		await _shot("archive_%s" % t[0])
+		await _close_windows(hub)
 	# P7-08: the town-event card (one with a lasting effect and one that offers a deal).
 	for ev in gs.TownEventsScript.all().slice(0, 2):
 		gs.active_event_id = str(ev["id"])

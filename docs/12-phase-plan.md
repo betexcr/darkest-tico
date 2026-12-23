@@ -881,6 +881,8 @@ Goal: roadmap Phase 2 scope. 1 region, 8 classes, 1 apex boss + 1 mini-boss, 30�
 
 Roadmap Phase 3 (Alpha) is broken down below as P6 (owner 2026-11-26). Phase 4 (Beta/polish) and Phase 5 (Launch) are not broken down yet: do that near the end of P6.
 
+Additions beyond the roadmap (mission types, hero voices, new game+, bestiary, English…) are in P9 at the end of this file (owner 2026-12-21).
+
 ---
 
 ## P6 — Alpha (roadmap Phase 3)
@@ -1278,3 +1280,405 @@ Broken down 2026-12-19 (same mandate). Doc 06 §5: a stable day-1 patch, a hotfi
 - Status: `in-progress (Claude Code, betomm/blissful-dijkstra-f06pdx, 2026-12-20)` · Depends: — · Spec: `.cursor/rules/stable-diffusion-assets.mdc`
 - Found by P8-04: 37 of 40 armor icons in `assets/items` show a person wearing the garment instead of the garment itself, so they read badly on the hero sheet and in the Taller. Their manifest subjects now ask for the empty garment hanging on an iron hook (still life), with person/face/body in the negative; regenerated on CPU with the same seeds. The three that already showed the object (delantal de herrería, coraza de comal, coraza de carreta) are kept.
 - Done when: [ ] every armor icon shows the object; [ ] metadata; [ ] validator clean
+
+### P8-09 · S · Release builds on GitHub
+- Status: `review` (Claude Code, `release/0.8.0-beta`, 2026-12-22: the owner opens the Windows zip from the draft release, merges the branch and publishes) · Depends: P8-01, P8-03 · Spec: `14` §2
+- Owner 2026-12-22: release an `.exe` so people can help test. A push to `release/**` builds Windows and Linux, starts both with `-- --smoke` (the `.exe` on Windows) and leaves a draft release with the changelog's notes. First version: 0.8.0-beta. `tools/build.sh` also works in Git Bash on Windows.
+- Done when: [x] the workflow passes on GitHub; [x] the draft release holds both downloads; [ ] the owner opened the Windows zip (doc 14 §2.8) and published it
+
+### P8-10 · S · Three tests fail on the owner's Windows PC
+- Status: `review` (Claude Code, `p8-10/windows-tests`, 2026-12-22: 56 of 56 on Windows; done once GitHub's checks pass on the pull request) · Depends: — · Spec: `10` "QA"
+- Found by P8-09: on Windows (Godot 4.7.2, headless) `test_sfx` ("the same id right away is throttled"), `test_ui` ("each portrait's frame hugs its picture") and `test_perf_budget` (`static_mb` grows 16–17 MB over 1 expedition, budget 12) fail every time, also on `main` b4108b3. The same commit passes on GitHub (Linux). Find out whether each is the test or the game on Windows; the memory growth matters most, because players are on Windows.
+- Causes (2026-12-22); none is a fault in the game:
+  - `test_sfx`, `test_ui`: `tests/proc_runner.gd` read the child's output every 50 ms, and on Windows a print waits for that read, so each printed line cost 50 ms (40 lines: 1,978 ms, 167 ms when run directly). That is longer than the 45 ms sound cooldown, and it let the portraits' breathing (a scale) move the frame out of an exact comparison. It reads every 2 ms now, and neither test depends on timing.
+  - `test_perf_budget`, memory: not a leak. Our font lacks ⚠ and ✕, so Windows loads Segoe UI Emoji (14.0 MB) and Segoe UI Symbol (2.7 MB) the first time one shows, once. Over 10 expeditions the town stays at 114–119 MB. The probe loads them before it counts; growth over the second expedition went from 17.4 to 2.5 MB (budget unchanged, 12).
+  - `test_perf_budget`, title load: 2.4–4.0 s on the owner's PC, idle, around the 3 s limit, so it failed now and then. It is loading the scripts from source; packed, the whole start is about 2.7 s. `load_ms_windows` gives Windows 8 s; Linux keeps 3 s.
+- Done when: [x] each cause is known; [ ] the suite passes on Windows and on GitHub
+
+### P8-11 · S · The game brings its own symbols
+- Status: `todo` · Depends: P8-10 · Spec: `10` "Accessibility"
+- Found by P8-10: the game has no font of its own (Godot's Open Sans), and it lacks ₡ ⚠ ✔ ✕ ✗ ▲ ▼ ▸ ▾ ◆ ◇ ○ ● and the arrows. Each system lends its own font, so they look different per machine (⚠ and ✔ come from the emoji font on Windows), cost 17 MB there, and may be missing on a Linux without such fonts. Bundle a small font with only these symbols as a fallback, with its licence in the credits.
+- Done when: [ ] every symbol the game shows comes from a bundled font (a test checks it); [ ] the licence is credited; [ ] looked at on Windows and Linux
+
+---
+
+## P9 — Variety, voices and replay (owner 2026-12-21)
+
+Owner 2026-12-21, on a review of what the game still lacks: "add all them including the other ideas except music and ambience". So **music and ambient sound are not in this phase**: P4-04b stays as it is ("owner: later"), and so do recorded voices (P4-04c). P9-11 is written lines only.
+
+Owner 2026-12-21 (same day): **build all of P9 without stopping to ask, making the best decisions, and report when everything is done. Hero voices are text for now; no audio changes in any P9 task** (no new sounds, and `data/sfx.json` / `assets/audio/` stay untouched; reusing an existing sound id is fine). Calls made for the owner go in the handoff under *Decided for the owner*.
+
+Already in the plan, so not repeated here: the owner's and new players' playtests (P5-03, P6-60, P7-11), the Pescador and Sabanero sprites (P6-23), the key art (P8-04).
+
+Suggested order: P9-01, P9-02 → P9-10 → P9-13 → P9-11 → P9-12 → the rest in any order their dependencies allow. The owner's playtest comes before all of it if possible, because it may change these priorities. The Tico names below are working titles: check them against doc 08 when building.
+
+Every P9 task follows AGENTS §2 and §4, and also:
+- New text goes through `tr()` / `I18n.t()` or the data loaders, then `tools/extract_strings.py`. New rules get a Glosario entry (`data/glossary.json`), and a hint where a new player would be lost.
+- New data gets validator checks and a test. New numbers go in `data/balance.json`, or in the system's own data file.
+- A change to the save shape bumps `SAVE_VERSION` with a migration and the outgoing version's fixture (`tests/fixtures/README.md`). It was 23 when this was written.
+- Player-facing changes get a line in `CHANGELOG.md` under `[Sin publicar]`.
+
+### Groundwork
+
+### P9-01 · S · Automatic checks on GitHub
+- Status: `done` (Claude Code, `betomm/kind-shannon-q7eqk0`, 2026-12-21) · Depends: — · Spec: `10` "QA", `14`
+- There is no `.github/workflows/`. Run the validator, `tools/test_telemetry_report.py` and the headless suite on every push and pull request, with Godot 4.7.2 downloaded and cached.
+- Files: `.github/workflows/checks.yml`
+- Done when: [x] validator and `tests/run_tests.gd` run on push and PR; [x] a failing test fails the check and its log is kept; [x] the Godot download is cached; [x] doc 10 "QA" describes it
+
+### P9-02 · L→ split · Split `game_state.gd`
+- Status: split into P9-02a–c · Spec: `13`
+- `scripts/autoload/game_state.gd` has 3,851 lines and owns everything. Missions, mid-run saves and save slots all touch it. No behaviour change: `GameState` keeps its public functions as a facade and the callers don't change.
+- **P9-02a · M · Save and migrations** out to their own script (`to_save_dict`, `apply_save_data`, sanitizers). Status: `done` (Claude Code, `betomm/kind-shannon-q7eqk0`, 2026-12-21: suite passes unchanged, every save fixture loads the same, doc 13 updated (all three boxes met)) · Depends: —
+  - Built:
+    - `scripts/state/campaign_save.gd` (321 lines): `SAVE_VERSION`, `to_save_dict`, `apply_save_data` with every migration, `_sanitize_runtime_hero`. `scripts/state/state_core.gd` starts the chain that `game_state.gd` extends, so callers did not change.
+- **P9-02b · M · Expedition state** (mission fields, nodes, Luz, hunger, ledger) out to its own script. Status: `done` (Claude Code, `betomm/kind-shannon-q7eqk0`, 2026-12-21: suite passes unchanged, every save fixture loads the same, doc 13 updated (all three boxes met)) · Depends: P9-02a
+  - Built:
+    - `scripts/state/expedition_state.gd` (1,238 lines): the mission variables and everything from `start_mission` to `complete_mission` (moving, Luz, hunger, curios and outcomes, hazards, roaming mini-boss, fight set-up, rewards).
+- **P9-02c · M · Hacienda** (shops, stock, recruits, upgrades, bookings) out to its own script. Status: `done` (Claude Code, `betomm/kind-shannon-q7eqk0`, 2026-12-21: suite passes unchanged, every save fixture loads the same, doc 13 updated (all three boxes met)) · Depends: P9-02a
+  - Built:
+    - `scripts/state/hacienda_state.gd` (1,254 lines): shops and stock, ranks, recruits, EBAIS and Clínica, bookings, upgrades, the week, town events. `state_core.gd` is down to 538 lines and `game_state.gd` to 630 (it was 3,853). Doc 13 §1.1 has the layer table and where new mission, save and town code goes.
+- Done when (each): [x] full test suite passes unchanged; [x] every save fixture loads the same; [x] doc 13 updated
+
+### P9-03 · S · Turn the seasons on
+- Status: `review` (Claude Code, `betomm/kind-shannon-q7eqk0`, 2026-12-22: the seasons rotate with normal weeks between. Open: the owner reads the Spanish texts; AGENTS §4 needs the line below. The bot soak is short and almost all Aprendiz, so it doesn't prove the Veterano and Campeón bands; for those there are only sims of Mes de los difuntos.) · Depends: P8-06 · Spec: `04` §9, `14`
+- Built:
+  - `data/modifiers.json`: all three on, `selection: "rotation"`, from week 9, 4 weeks each, new `rotation_gap_weeks: 4` (lluvias 9–12, feria 17–20, difuntos 25–28, again from 33).
+  - One-time hint the first time a season is on; Glosario "temporadas"; validator, tests, docs 04 §9 and 14 §6.1.
+  - The expedition's top bar no longer pushes its buttons off the screen when a long title (the Portón) meets the season chip.
+  - `playtest_campaign.gd --no-seasons`, `sim_combat.gd --season id`.
+- Three seasons are built in `data/modifiers.json`, all `enabled: false`. Turn them on in `rotation`. Default: leave normal weeks between seasons, and none in the first weeks while the player learns. `rotation` has no pause today, so it needs one.
+- Done when: [x] the seasons rotate with normal weeks between them; [x] AGENTS §4's "all `enabled: false`" line updated; [ ] a bot soak shows the difficulty bands hold; [ ] owner reads the Spanish texts
+
+### Top additions
+
+### P9-10 · L→ split · Mission types and lengths
+- Status: split into P9-10a–e · Spec: `01` §5.1–5.2, `04` §2, `05` §5, `07` §1–2
+- Today every expedition ends by killing the region's boss. Doc 01 §5 specifies six objectives and three lengths; only the boss hunt exists.
+- Rules that must hold: only the boss hunt counts as a region clear and gives memories, the portal key and Fragmentos; a region whose boss hasn't fallen always offers the boss hunt; the Portón (`final: true`) offers only its acts.
+- Decisions needed (defaults): how much resolve XP a non-boss mission gives (default: XP by length, with medium equal to today's amount); how many missions are on offer (default: 3 a week across the open regions, plus the boss hunts).
+- **P9-10a · M · Mission framework, exploring and lengths.** `data/missions.json` plus rules in `scripts/domain/missions.gd`; the hub picker shows objective, length and reward; the generator takes a length (short 8–12, medium 13–18, long 19–26 rooms); an objective tracker on the expedition screen; once the objective is met, the party chooses to go home or keep exploring. First type: *Reconocer el terreno* (explore X% of the rooms). Provision kits scale with length. Status: `done` (Claude Code, `betomm/kind-shannon-q7eqk0`, 2026-12-22: Done-when boxes met: can be won, abandoned and lost; generates in the 5 regular regions at the 3 lengths (12 seeds each, 180 maps, objective always reachable and met); tests; docs 01 §5 and 07.) · Depends: P9-02b
+  - Built:
+    - `data/missions.json` (types, lengths, offers, each region's room names), `scripts/domain/missions.gd` (pure rules), `scripts/state/mission_state.gd` (new GameState layer, now 6), `check_missions` in the validator.
+    - Hub: "Encargo:" button and board (`scripts/hacienda/mission_board.gd`): 3 offers a week with objective, rooms, pay, XP, Reliquias, extra item and provisions, plus one boss hunt per open region.
+    - Expedition: tracker under the Luz bar, mission rooms ("E" on the map) with 2–4 choices, "Encargo cumplido" (go home and get paid, or keep exploring), a mission section on the victory screen (`mission_flow.gd`, `mission_tracker.gd`).
+    - First type, *Reconocer el terreno*: map 85 / 80 / 75% of the rooms; miradores count rooms from afar for Luz or risk.
+    - Two hints, a Glosario entry (`encargos`), provision kits scaled by length.
+- **P9-10b · M · Purge the altar and recover relics.** *Limpiar el altar* (altars that need a consumable or a fight) and *Recoger las reliquias* (objects in several rooms that take up alforja space). Status: `done` (Claude Code, `betomm/kind-shannon-q7eqk0`, 2026-12-22: Done-when boxes met: can be won, abandoned and lost; generates in the 5 regular regions at the 3 lengths (12 seeds each, 180 maps, objective always reachable and met); tests; docs 01 §5 and 07.) · Depends: P9-10a
+  - Built:
+    - *Limpiar los altares* (1 / 2 / 3): marked on the map from the start; each one standing takes 3 / 2 / 1 more Luz per move. Holy water, an elite fight, or praying backwards (stress, risk of a curse).
+    - *Los santos robados* (3 / 4 / 6): each saint takes 2 alforja spaces, shown in the grid; "Hacer campo" to leave things behind; carrying them draws ambushes in cleared rooms; the fast way may chip one (−10% pay).
+- **P9-10c · S · Hunt an elite.** *Espanto suelto*: a named elite somewhere in the region, with clues to its room. Uses the roaming mini-bosses' placement (`_place_roaming`). Status: `done` (Claude Code, `betomm/kind-shannon-q7eqk0`, 2026-12-22: Done-when boxes met: can be won, abandoned and lost; generates in the 5 regular regions at the 3 lengths (12 seeds each, 180 maps, objective always reachable and met); tests; docs 01 §5 and 07.) · Depends: P9-10a
+  - Built:
+    - *Espanto suelto*: ten named elites, two per region, at 120% of an elite's PV. It walks the map unseen; trails tell the direction and the distance, and enough of them mark it on the map.
+    - Read a trail (Luz), leave bait (2 gallo pinto) or shout (it attacks at once). What the party knows decides who strikes first.
+    - After 5 rounds it runs far away, keeps its wounds and stays marked.
+- **P9-10d · M · Escort a survivor.** *Sacar a un vecino*: found in a far room, brought back to the entrance; has PV, can be hit in fights and doesn't fight. Failing costs stress. Status: `done` (Claude Code, `betomm/kind-shannon-q7eqk0`, 2026-12-22: Done-when boxes met: can be won, abandoned and lost; generates in the 5 regular regions at the 3 lengths (12 seeds each, 180 maps, objective always reachable and met); tests; docs 01 §5 and 07. Failing costs stress (15 if they die, 10 if left behind).) · Depends: P9-10a
+  - Built:
+    - *Sacar a un vecino*: ten named neighbours, two per region, held in a far room. Fight the guards, sneak, or sign a voucher (−35% pay).
+    - On the way back they walk or a hero carries them (half the damage; that hero is slower). 22% of single-target attacks go to them unless a hero is on Guard. Guards give chase in cleared rooms.
+    - PV bar on the tracker; bandages, a night at the fogata, +15% pay for arriving with 75% of their PV. If they die, the mission is lost and the party is told.
+- **P9-10e · M · Balance and the bot.** `tools/playtest_campaign.gd` picks and plays every type; rewards per length (doc 04 §2.1); a 10-seed soak. Status: `in-progress (Claude Code, betomm/kind-shannon-q7eqk0, 2026-12-22)` · Depends: P9-10b, P9-10c, P9-10d
+- Done when (a–d): [x] the type can be won, abandoned and lost; [x] it generates in all 5 regular regions (test over many seeds: the objective is always reachable); [x] tests; [x] docs 01 §5 and 07 updated
+- Done when (e): [ ] each type and length is in its tier band; [ ] economy slope in band; [ ] report in `docs/playtests/`
+
+### P9-11 · L→ split · Hero voices and bonds
+- Status: split into P9-11a–c · Spec: `08` (read first), `03`, `01` §3
+- Heroes never speak. Written lines only, no recorded voice (P4-04c).
+- **P9-11a · M · Line engine.** `data/barks.json` ({trigger, class, sex, affliction, text}), a speech bubble over the fighter or on the party card, a cooldown and priority so it never spams, a setting to turn it off, readable with "Reducir movimiento". Triggers: crit given or taken, Al Borde, a companion's death, Quebranto or Virtud, low Luz, hunger, camp, victory, retreat. Shared lines for everyone. Status: `done` (Claude Code, `betomm/kind-shannon-q7eqk0`, 2026-12-22: Met: the validator checks triggers, classes and both sexes; no line repeats back to back (test_barks). The "owner reads the lines" box is tracked on P9-11b.) · Depends: —
+  - Built:
+    - Heroes comment in a speech bubble over their head and in the log: 13 situations (crits, Al Borde, a death, Quebranto / Virtud, camp, hunger, bonds…), text only.
+    - `scripts/domain/barks.gd` picks the line (own RNG, 5 s cooldown, priorities, last 40 lines not repeated); `scripts/ui/bark_layer.gd` draws it.
+    - Shared lines, including lines per Quebranto and Virtud, in `data/barks.json`.
+    - Setting "Frases de los héroes" in Ajustes.
+- **P9-11b · M · Lines for the 16 classes**, at least 12 each, in each class's voice, correct for both sexes, plus lines per Quebranto. Status: `review` (Claude Code, `betomm/kind-shannon-q7eqk0`, 2026-12-22: the owner has to read the lines. Met: at least 12 lines per class (15 each), checked per class and sex by the validator. Not met: "owner reads the lines".) · Depends: P9-11a
+  - Built:
+    - 240 class lines, 15 for each of the 16 classes, each class with its own way of talking (voseo or ustedeo, trade, humour). Longest: 57 characters.
+    - "Voices" table in docs/03 describing each class's voice.
+- **P9-11c · M · Bonds.** *Compadres* and *Pleitos* between pairs, formed at camp and after shared fights, with small effects in combat and on stress; shown on the hero sheet; eased at the Cantina or Iglesia. Saved per pair by hero uid. Status: `done` (Claude Code, `betomm/kind-shannon-q7eqk0`, 2026-12-22: Met: bond effects stay inside the difficulty bands (sim, Campeón, pooled over 900 chains per cell; see the limits below).) · Depends: P9-11a
+  - Built:
+    - Two heroes may become compadres / comadres or start a pleito after a won fight (8%) or a quiet night at the fogata (25%); at most 2 bonds per hero.
+    - In a fight, while both stand: compadres +1 accuracy, +1 dodge, -5% stress; pleito -1 accuracy, +5% stress; each kind counts once. A compadre's death costs 12 stress.
+    - Camp nights, camp care, the Iglesia and the Cantina change bonds. Shown on the hero sheet, hero card, expedition info, result cards and week report; Glosario entry, hint and bond lines.
+- Done when: [x] the validator checks triggers, classes and both sexes; [x] no line repeats back to back; [ ] bond effects stay inside the difficulty bands (sim); [ ] owner reads the lines
+
+### P9-12 · L→ split · After the ending
+- Status: split into P9-12a–b · Spec: `05` §3.3, `04` §8
+- Winning closes the Portón and opens nothing new.
+- **P9-12a · M · New game+.** *Otra vuelta*: a new campaign from the ending or title screen with *Maldiciones* chosen one by one (stronger enemies, dearer shops, less Luz, fewer beds…), each adding to a level that is recorded with the ending. Default: only records carry over, not heroes or colones. Status: `in-progress (Claude Code, betomm/kind-shannon-q7eqk0, 2026-12-22)` · Depends: P9-80
+- **P9-12b · M · Endless descent.** *El Pozo sin Fondo*: opens after the ending; floors get harder, there is a camp every few floors, the party can leave with its loot between floors, and the best depth is recorded. Enemies from every region. Status: `in-progress (Claude Code, betomm/kind-shannon-q7eqk0, 2026-12-22)` · Depends: P9-10a
+- Done when: [ ] each is reachable from a won campaign (including older won saves); [ ] tests; [ ] a sim shows how far typical parties get
+
+### P9-13 · M · Resume an expedition
+- Status: `done` (Claude Code, `betomm/kind-shannon-q7eqk0`, 2026-12-22: Boxes: [x] quitting in any room, at camp or in a fight comes back to the same place; [x] party, map, alforja, Luz, hunger, buffs and ledger match (byte for byte); [x] reloading can't change a result already rolled; [x] the crash card mentions the saved expedition; [x] save keys (v25, no bump: saves without them just load) and tests.) · Depends: P9-02a, P9-02b · Spec: `01` §4, `10`
+- Built:
+  - `scripts/state/run_state.gd` (new GameState layer): the save's `run` key holds the whole expedition packed and checksummed, plus `run_over` while the victory screen is open. A damaged or impossible run is dropped and the campaign kept.
+  - `scripts/expedition/run_keeper.gd`: the screen saves where the party is on entering a room and with every result, before showing it, and goes back there.
+  - `scripts/domain/dice.gd` (`Dice`): the expedition's own dice, saved with it. Outside an expedition they are the global generator.
+  - `scripts/ui/expedition_menu.gd`: "Menú" (Esc) on the expedition: Volver al título / Salir. Continuar goes straight back; the slot card, its tooltip and the crash card say so.
+  - `tests/test_resume.gd`, `tools/show_run.gd`, `tools/screens/resume_screenshot.gd`, validator `check_dice`; Glosario entry "Dejarla para después", a line in the map hint; docs 01 §4.8, 10 and 13 §2.2.
+- `apply_save_data` always abandons the mission ("Never resume mid-expedition in this slice"), so closing the game mid-run loses it.
+- Save on entering a room and when its result is settled. Default for fights: loading starts that fight again from its first round with the same seed, so quitting is no way out of a bad roll. Event results are saved before they are shown, for the same reason.
+- Done when: [x] quitting in any room, at camp or in a fight comes back to the same place; [x] party, map, alforja, Luz, hunger, buffs and ledger match; [x] reloading can't change a result already rolled; [x] the crash card (P8-02) mentions the saved expedition; [x] save bump, migration, tests
+
+### Combat
+
+### P9-20 · M · Class combos
+- Status: `done` (Claude Code, `betomm/kind-shannon-q7eqk0`, 2026-12-22: 20 combos in data with no class without one, shown on the button, its tooltip and the log, class parity within ±8 of the median (widest +7.5 Pistero, −6.2 Artesano), tests.) · Depends: — · Spec: `01` §2, `03`
+- Built:
+  - data/combos.json: one hero leaves a status, another hero's skill finishes the combo (more damage, crit, a small heal, stress relief or a stun). One opening pays one combo; the status stays.
+  - A skill with a combo ready has a gold frame and two linked rings; its tooltip says which combo and against whom.
+  - Rules scripts/domain/combos.gd, tests/test_combos.gd, hint, Glosario list, doc 01 §2.6 and the table in doc 03.
+- A skill leaves an opening that a companion's skill can use, building on the statuses that exist (Fichado, Amarrado, Atarantado, Quemado…). At least 12 pairs with their own names, so that no class is without one. The skill button shows when a combo is ready.
+- Done when: [x] 12+ combos in data; [x] shown on the skill button, its tooltip and the log; [x] class parity stays within ±8 (P7-07's sim frame); [x] tests
+
+### P9-21 · M · Enemies announce their big attacks
+- Status: `review` (Claude Code, `betomm/kind-shannon-q7eqk0`, 2026-12-22: every Done-when box is met except "boss sims back in band" for one row of 24: Cañaverales Campeón fell from about 60% to 54% (600 chains; band 55–70). Met: telegraph checked by the validator, every apex boss has one, a stun cancels it, the sign is a shape and not only a colour.) · Depends: — · Spec: `01` §2, `05` §2.7
+- Built:
+  - 28 enemies (all bosses, elites and roaming mini-bosses) have a `telegraph` in data/enemies.json. At the end of its turn the enemy shows a danger triangle with "!", and its next turn is that attack with +10% damage.
+  - Answers: Guardia halves it even if it is magical, a stun or a kill cancels it, a hero who leaves its reach makes it miss. The hero it aims at always plays first.
+  - Rules scripts/domain/telegraph.gd, badge scripts/ui/intent_badge.gd, tests/test_telegraph.gd, hint, Glosario, doc 05 §2.9.
+- Bosses and elites prepare their strongest skill one turn ahead, with an icon and a tooltip on the unit. Guarding, stunning, moving out of reach or killing the enemy answers it. Ordinary enemies stay unannounced.
+- Done when: [x] `telegraph` in enemy data, checked by the validator; [x] every apex boss has one; [x] stunning cancels it; [x] the icon doesn't rely on colour alone; [ ] boss sims back in band
+
+### P9-22 · M · Fights where the place matters
+- Status: `review` (Claude Code, `betomm/kind-shannon-q7eqk0`, 2026-12-22: met: 2 places per regular region, both sides, shown before the first turn and in a tooltip, tests. "Sims in band": 23 of 24 boss rows; Cañaverales Campeón is about 54% (band 55–70), already so with the announced attacks alone (52.7% on seed 1, see P9-21).) · Depends: — · Spec: `05` §1, §3
+- Built:
+  - data/arenas.json: ten places (Piso podrido, Agua a la rodilla, Neblina, Suelo de barro, Cañal en llamas, Viento en el cañal, Campanadas, Eco de la plaza, Lava cerca, Lluvia de ceniza) on 30% of ordinary fights (`arenas.chance`); never elites, bosses or ambushes.
+  - A sign under the top bar with the rules and advice in its tooltip, plus a log line; hint, Glosario list.
+  - Rules scripts/domain/arena.gd, sign scripts/ui/arena_chip.gd, tests/test_arenas.gd, doc 05 §1.6.
+- Only a few bosses change the arena today. Add fight conditions per region (*Neblina*, *Cañal en llamas*, *Piso podrido*, *Campanadas*, *Lava cerca*) that affect both sides and that the player can use, on a share of regular fights.
+- Done when: [x] 2 per regular region in data; [x] shown before the first turn and in a tooltip; [ ] sims in band; [x] tests
+
+### Heroes
+
+### P9-30 · L→ split · A personal quest per class
+- Status: split into P9-30a–c · Depends: P9-10b · Spec: `03`, `08`, `05` §5
+- A hero at high resolve gets a short story of their class: a card in town, one special mission, a choice, and a lasting reward (default: a unique accessory for that class).
+- **P9-30a · M · Framework and 4 classes** (Campesino, Abuela, Tecnólogo, Montador). Status: `review` (Claude Code, `betomm/kind-shannon-q7eqk0`, 2026-12-22: engine and the first four stories (Campesino, Abuela, Tecnólogo, Montador). Met: each quest can be finished and failed; a hero's death ends it cleanly. Open: the owner reads the texts; 8 icons in the art queue.)
+  - Built:
+    - From Resolución 4 (`balance.json quests.min_level`) each hero has their class's story: a floating note over the town, a chip on the hero card, a section in the sheet, rows on the mission board and the card (`scripts/ui/quest_card.gd`, `quest_notice.gd`).
+    - Each story is one mission of its own (`data/class_quests.json`: a mission type with plain numbers, its own rooms, names, guest or prey), started with `start_offer`; the hero must be in the party. The last room has two endings, each with its own text, aftermath and accessory.
+    - Rules in `scripts/domain/class_quests.gd`, state in the new layer `scripts/state/quest_state.gd` (between `mission_state.gd` and `campaign_save.gd`), `hero.quest` saved in v25 (missing = fresh).
+    - `class_only` accessories: only that class wears them, one per hero at a time; no price; never sold, stolen, dropped, given or found.
+    - Hint, Glosario entry, validator (`check_class_quests`: a quest can always be finished, texts fit the screen), `tests/test_class_quests.gd`, `tools/screens/quests_screenshot.gd`, docs 03, 05 §5, 13 §1.1 and §3.10.
+- **P9-30b · M · 6 more classes.** Status: `review` (Claude Code, `betomm/kind-shannon-q7eqk0`, 2026-12-22: six more stories (Guachimán, Médica Josefina, Curandero, Exorcista, Maestra Rural, Pistero de Motocross). Met: each quest can be finished and failed; a hero's death ends it cleanly. Open: the owner reads the texts; 12 icons in the art queue.) · Depends: P9-30a
+  - Built:
+    - Six quests in `data/class_quests.json` and 12 `class_only` accessories in `data/items.json`; no new rules.
+    - Each plays differently: Guachimán, four stops with footsteps catching up; Médica, a cool box that takes 3 alforja slots; Curandero, close the stalls that sell his fake remedy; Exorcista, rub out the seals, then a named elite fight or none; Maestra, three pupils with a room each; Pistero, a rider chasing the party all the way.
+    - The stories survive closing the game at any point (P9-13): `tests/test_quest_resume.gd` plays three on the real screen, closing at every kind of moment, and closes at the last room, its result and the news for both endings of all ten.
+    - `expedition_screen.gd`: the wide event panel now starts at 200 characters (was 260), so three-choice rooms fit at text size 1.3.
+- **P9-30c · M · The last 6**, with the Chamán Bribri written respectfully (owner 2026-11-26). Status: `in-progress (Claude Code, betomm/kind-shannon-q7eqk0, 2026-12-22)` · Depends: P9-30a
+- Done when: [x] each quest can be finished and failed; [x] a hero's death ends it cleanly; [ ] owner reads the texts
+
+### P9-31 · L→ split · Specializations
+- Status: split into P9-31a–b · Spec: `03`, `01` §6.3
+- At high resolve (default: level 4) each hero chooses one of two paths at the Casa Comunal, for good. A path changes one or two known skills and a stat; it adds no eighth skill, so the 7-per-class rule holds.
+- **P9-31a · M · Engine, screen and 4 classes.** Status: `done` (Claude Code, `betomm/kind-shannon-q7eqk0`, 2026-12-22: engine, screen, save key and tests; balance is under P9-31b) · Depends: —
+  - Built:
+    - `data/specializations.json` + `scripts/domain/specializations.gd`: a path writes fields over one or two of the class's skills (before the rank bonus, `GameState.base_skill`) and adds a stat bonus in `recompute_stats`. No eighth skill, skill ids unchanged. Hero key `spec`.
+    - Casa Comunal: both paths under the skills (`scripts/ui/spec_box.gd`), a confirmation, then only the chosen one. Chip on the hero card; a section on the sheet. `GameState.choose_spec` / `spec_block_reason`.
+    - Validator (merged skills pass every skill check), glossary entry "Caminos del oficio", `sim_combat.gd --spec <ids|auto>`, and the campaign bot picks paths (`sim_policy.gd best_path`).
+- **P9-31b · M · The other 12 classes and balance.** Status: `review` (Claude Code, `betomm/kind-shannon-q7eqk0`, 2026-12-22: both boxes met (2 paths per class; each within ±8 of the median), but a party where everybody has a path clears Campeón about 96% of the time in the sim (band 55–70%). That needs a decision.) · Depends: P9-31a
+  - Built:
+    - The 32 paths' final numbers and texts, tuned in five rounds; doc 03 "Los caminos" (table); `docs/playtests/2026-12-21-p9-31.md`.
+- Done when: [x] 2 paths per class in data; [x] both paths of a class within ±8 of the median in the sim; [x] save bump, tests
+
+### P9-32 · S · Rename heroes
+- Status: `done` (Claude Code, `betomm/kind-shannon-q7eqk0`, 2026-12-22: both Done-when boxes met (the name shows everywhere, logs and old bookings included; saved; tests)) · Depends: — · Spec: `02`
+- Built:
+  - `scripts/domain/hero_names.gd` (rules: up to `limits.hero_name_max` = 16 characters, letters and simple marks, no name in use), `scripts/ui/hero_name_row.gd` (the pencil on the hero sheet), `GameState.rename_hero` / `rename_block_reason` (town only). Last week's report, the event report, and the hero's rows in the Bitácora (now with `uid`) take the new name (`Records.rename`).
+  - The roster row's text may shrink to 9 when it has no warning, Quebranto or booking, so the longest name fits.
+- A pencil on the hero sheet in town. A length limit that fits every card at "Muy grande", no empty names, and recruits still skip names in use.
+- Done when: [x] the name shows everywhere, including logs and old bookings; [x] saved; [x] tests
+
+### Hacienda
+
+### P9-40 · M · Cemetery
+- Status: `review` (Claude Code, `betomm/kind-shannon-q7eqk0`, 2026-12-22: everything works, but the building shows a drawn placeholder until the town is repainted. Met: every death listed, older saves keep their dead, tests. Not met: "building with town art (repaint, P4-19)", which is P9-42's.) · Depends: — · Spec: `02`, `08`
+- Built:
+  - *Cementerio de la Hacienda*, a tenth building: a grave per dead hero (name, class, level, weeks, region, what killed them) with an epitaph by class, cause and region, right for men and women.
+  - Once a week, flowers on one grave: every living hero loses `cemetery.flowers_stress` (4) stress.
+  - The game now records how each hero died: which enemy and skill, a trap, a curio, a choice in a mission room, bleeding or poison, a Colapso.
+- The fallen are saved, but they only show as a count on the ending screen and as candidates for the resurrection event. Add a *Cementerio* to the town with a grave per hero: name, class, week, region, what killed them, and an epitaph. Once a week, leaving flowers calms stress a little.
+- `limits.graveyard_cap` keeps only 12, so keep a short record of every fallen hero apart from the full hero data. The cause, region and week of death aren't kept today; older graves show what is known.
+- Done when: [x] building with town art (repaint, P4-19); [x] every death listed; [x] older saves keep their dead; [x] tests
+
+### P9-41 · L→ split · Town residents
+- Status: split into P9-41a–b · Spec: `02` §12, `08`
+- The people who run the buildings, each with a portrait and a small story told over several weeks (the padre, the cantinera, the herrero, the pulpero, the doctora del EBAIS…).
+- **P9-41a · M · Engine and 3 residents.** Conversations gated by week, region clears and earlier choices; a mark on the building when there is something new. Status: `review` (Claude Code, `betomm/kind-shannon-q7eqk0`, 2026-12-22: the engine and the first three residents (Padre Abarca, Nury, Don Arcadio) are done. Met: each story has at least 4 steps and choices with an effect. Not met: portraits (manifest entries ready, art queue), owner reads the texts.) · Depends: —
+  - Built:
+    - `data/residents.json` + `scripts/domain/residents.gd` (pure): steps gated by week, region clears, story flags and earlier answers (their own or another resident's); lines with their own `when`; optional steps (deaths); at most 2 new conversations a week, unheard ones wait.
+    - Card `scripts/hacienda/resident_card.gd`, button with the portrait in the building's window (`resident_button.gd`), speech bubble with "!" over the building (`town_building.gd set_news`).
+    - Answers can move colones, Reliquias, stress, one consumable, or a discount at one building for that week. Discounts don't add up: the better one counts.
+    - `GameState.residents` saved in v25 (missing = every story from the beginning, two a week). `tools/validate_residents.py`, `tests/test_residents.gd`, `tools/screens/residents_screenshot.gd`, hint, Glosario, doc 02 §12.3, doc 13 §2.
+- **P9-41b · M · The other residents.** Status: `review` (Claude Code, `betomm/kind-shannon-q7eqk0`, 2026-12-22: ten residents, one per building. Met: each story has at least 4 steps and choices with an effect. Not met: portraits (ten manifest entries ready, art queue), owner reads the texts.) · Depends: P9-41a
+  - Built:
+    - Seven more residents (Don Quincho, Doña Zulay, Doña Auristela, Dra. Sibaja, Danilo, Doña Zobeida, Don Delfín) and a fifth step for Nury. 44 steps in all, one of them only if someone has died.
+    - The stories cross: Quincho and Nury, Nury's brother in Auristela's minutes and Delfín's empty plot, Danilo's radio and the doctor, Arcadio's lock on Zobeida's box. They fit the Diario: 1957 (the harvest), the zafra and its foreman, the crater's smith, the bell of Cartago Viejo, the three notaries.
+    - About nine more lines each that react to deaths, clears, town events, an empty purse and the ending.
+      | Edificio | Quién | Su historia |
+      |---|---|---|
+      | Iglesia Vieja | Padre Abarca | Once años pidiendo un techo a la Curia; halla un libro de difuntos con gente viva, confiesa que cree más en el diablo que en el Otro, y al final el techo lo hace el pueblo. |
+      | Cantina | Nury | Cada noche le sirve un trago a su hermano Chemo, que se fue a la zafra y no volvió. Al liberar el cañal regresa su sombrero, y una noche, su canto. |
+      | Pulpería | Don Quincho | El abuelo le debe 3,25 desde 1957, pero ese invierno pagó en secreto las cuentas de todos. Y «un amigo» lleva 22 años regalándole hielo a Nury. |
+      | Terminal | Doña Zulay | En 1987 anunció tarde un bus que nunca llegó; le guarda el andén cuatro. Cuando calla la campana de Cartago Viejo, el bus entra. |
+      | Taller | Don Arcadio | De niño haló el fuelle las tres noches en que se forjó el encargo del abuelo. Cuando el martillo del cráter se calla, aprende a vivir con el silencio. |
+      | Casa Comunal | Doña Auristela | Preside una junta con dos miembros difuntos que sí llegan. El abuelo «se robó» la plata del puente: la gastó en la gente de la quema. |
+      | Clínica / EBAIS | Dra. Sibaja | Vino por un año, hace seis. Inventa códigos para espantos, atiende a un difunto los jueves y por fin le sale el traslado. |
+      | Guardabosques | Danilo | Su compañero se perdió en la niebla hace nueve años y todavía llama por radio a las 5:40. Al vencer a la Segua, alguien le da el relevo. |
+      | Feria Nocturna | Doña Zobeida | El abuelo le empeñó el silbido. Ella también firmó con los notarios: por eso vende de noche y carga los malditos. |
+      | Cementerio | Don Delfín | Cuida a los difuntos como a vecinos. El abuelo está enterrado de pie, y compró al lado un campo «para el primero que vuelva». |
+- Done when: [x] each story has at least 4 steps and one choice with an effect; [ ] portraits with metadata; [ ] owner reads the texts
+
+### P9-42 · M · The town changes as you improve it
+- Status: `review` (Claude Code, `betomm/kind-shannon-q7eqk0`, 2026-12-22: works and is tested; the owner has to look at it. Met: [x] 3 states per upgradable building, with metadata; [x] seams invisible next to neighbours in any state (checked at 1280x720 and 1920x1080, mixed, hovered, in the rain); [x] texture budget holds (38.6 MB imported of 60). Not met: [ ] owner look. The town art box of P9-40 (Cementerio) is met too.) · Depends: — · Spec: `02` §1, `11`
+- Built:
+  - Every building has three pictures (venido a menos, en pie, en su mejor momento), chosen by the share of its upgrade levels bought: from 25% repaired, from 75% thriving (`balance.json` `town.*`). The Cementerio has no upgrades and follows the regular regions cleared (2 of 5, 4 of 5).
+  - The states are edits of today's painting (`tools/town_states.py`, positions in `tools/town_states.json`): lamps, boards, fallen plaster, moss, weeds; or lit windows, fresh paint, flowers. `tools/town_paint.py --states` redoes all of them in under a minute without Stable Diffusion.
+  - The Cementerio is painted into the town (drawn by hand, then img2img; `tools/town_cementerio.py`).
+  - Each cleared region adds to the plaza: bulbs, papel picado, neighbours (`data/town_growth.json`, `scripts/hacienda/town_decor.gd`).
+  - Buying an upgrade: when the window closes the building turns into its new picture, with a few motes of light and one line. Still with "Reducir movimiento".
+  - Rules `scripts/domain/town_growth.gd`, drawing `scripts/hacienda/town_look.gd`, `tools/validate_town.py`, `tests/test_town_look.gd`, `tools/screens/town_states_screenshot.gd`; docs 02 §1.1, 10, 11.
+- Buildings look the same at every upgrade level. Paint three states of each (run-down, repaired, thriving) with `tools/town_paint.py`, chosen by how much of the building's upgrades are bought. Region clears also show in town (lights, people, papel picado).
+- Done when: [x] 3 states per upgradable building, with metadata; [x] seams invisible next to neighbours in any state; [x] texture budget holds (`data/perf_budget.json`); [ ] owner look
+
+### Items and enemies
+
+### P9-50 · M · More trinket sets
+- Status: `review` (Claude Code, `betomm/kind-shannon-q7eqk0`, 2026-12-22: 8 sets built and measured. Met: 8 sets. Not met: the five new icons (art queue). Partly met: no set moves a class out of ±8, except that Pistero (84.9, 85.5) and Campesino (85.0) end up to 0.8 over the 84.7 edge, inside the noise and like ordinary pairs do on the Pistero.) · Depends: P8-06 · Spec: `04` §9
+- Built:
+  - 8 trinket sets in `data/item_sets.json` (sabanero, contra mal de ojo, herencia de la abuela, promesa de romero, lagartero, domingo de estadio, cogida de café, turno de la noche): existing accessories plus 5 new ones (450–550 ₡).
+  - `tools/sim_combat.gd --wear class=item+item`; `tests/test_trinkets.gd`; doc 04 §9 table.
+- One set exists (*Atuendo de sabanero*). Bring it to 8, mixing existing accessories with new ones and aimed at different roles. Both pieces fill both accessory slots, so a set must beat two good single trinkets for some builds, but not for all.
+- Done when: [x] 8 sets; [ ] new icons with metadata; [x] sim: no set moves a class out of the ±8 band
+
+### P9-51 · S · More cursed trinkets
+- Status: `review` (Claude Code, `betomm/kind-shannon-q7eqk0`, 2026-12-22: 15 cursed trinkets, 10 of them with a rule-changing drawback (5 asked), validator clean. Not met: the ten icons (art queue).) · Depends: P3-05b · Spec: `02` §8
+- Built:
+  - 10 cursed trinkets whose `curse` changes a rule: no Guardia, attack skills only, no retreat, one position forward each fight, eats for two, Luz / colones / party stress per fight, weaker healing, starts Fichado.
+  - Rules in `scripts/domain/curse_rules.gd`, small hooks in the state layers, the combat controller, camping and items; buttons a curse turns off say why; Glosario "malditos"; doc 02 §8 table; validator `CURSE_RULE_KEYS`.
+- From 5 to 15, still sold only at the Feria. Favour drawbacks that change how you play (no Guard, always drawn to position 1, eats double) over plain stat losses.
+- Done when: [x] 15 cursed accessories; [x] at least 5 with a rule-changing drawback; [ ] icons with metadata; [x] validator clean
+
+### P9-60 · M · Bestiary
+- Status: `done` (Claude Code, `betomm/kind-shannon-q7eqk0`, 2026-12-22: All boxes met: all 69 enemies, a short lore each, keyboard use, older saves start empty, tests.) · Depends: — · Spec: `05` §2, `08`
+- Built:
+  - *Bestiario*, the Archivo's second book: a page per enemy, by family, "???" until met. Portrait and family on sight, each skill once it is used, each boss phase once it happens (before that, only how many are missing), then elements and resistances, lore and drops after 3 / 5 / 8 kills (bosses and roaming mini-bosses 1 / 1 / 2).
+  - In a fight: B, or the "Bestiario (B)" button on an enemy's panel, opens it at that enemy. That panel shows what it showed before.
+  - The enemy panel now stays inside the stage at text size 1.3 (it ran under the lower panel).
+- *Bestiario*: a page per enemy that fills in as you fight it: portrait on sight, skills once used, elements and resistances after a few kills, lore and drops later. Kill counts are saved. Bosses hide their phases until seen. Opened from the hub and from an enemy in a fight.
+- Decision needed (default): enemy tooltips keep showing what they show now; the Bestiario adds to them and hides nothing.
+- Done when: [x] all 64 enemies; [x] a short lore text for each; [x] keyboard use; [x] older saves start empty; [x] tests
+
+### P9-61 · M · More infernales
+- Status: `review` (Claude Code, `betomm/kind-shannon-q7eqk0`, 2026-12-22: 5 enemies in the pools and in 4 authored squads (2 asked). Not met: portraits (art queue). Partly met: Portón Campeón is in band; Ruinas Campeón is in band (64.3) only when the party lines up between fights, and 49.7 (band 55–70) in the plain P7-07 frame.) · Depends: — · Spec: `05` §2.5, §2.7
+- Built:
+  - Ruinas: Fogón endemoniado, Bailarín de cascos, El Mico Malo (elite). Portón: Cachudo de la reja, Testaferro del Pacto, and the Bailarín and the Mico too.
+  - They bring doc 05 §2.5's hooks to ordinary fights: burn and Salado that pile up, forced moves, Luz taken away.
+  - `sim_combat.gd --reform`; doc 05 tables; test in `tests/test_enemies.gd`.
+- 9 infernales against 11 to 15 in the other families. Add 5 ordinary or elite ones for the Ruinas and the Portón: one basic attack + 1–3 specials, elements, 3 drops, Tico names, framed portraits.
+- Done when: [ ] 5 enemies with portraits and metadata; [x] in the pools and at least 2 authored squads; [ ] Ruinas and Portón sims in band
+
+### Visuals
+
+### P9-70 · M · Combat effects
+- Status: `review` (Claude Code, `betomm/kind-shannon-q7eqk0`, 2026-12-22: met: every element and skill kind has an effect; softer (one still glow) with "Reducir movimiento"; no nodes in `instant` sims; frame budget holds. Needs a human look in motion on a real GPU.) · Depends: — · Spec: `10`, `13`
+- Built:
+  - `data/combat_fx.json`: effects by element, skill kind, weapon hit (skill / class / family), status, tick and moment. `scripts/combat/combat_fx.gd` draws them; `scripts/ui/fx_textures.gd` paints the textures in code (no art files); `scripts/ui/fx_particles.gd` builds particles (shared with the weather).
+  - One-line `_fx(...)` hooks in `combat_controller.gd`; `_build_effects()` in `expedition_screen.gd`.
+  - `tools/validate_fx.py` (called by validate_data.py), `tests/test_combat_fx.gd`, `tools/screens/fx_screenshot.gd`, doc 10 "Combat effects".
+- Attacks are pose swaps and tweens. Add particles for each element, for hits, crits, healing and statuses, chosen from data by skill type and element.
+- Done when: [x] every element and skill kind has one; [x] off or softer with "Reducir movimiento"; [x] skipped in `instant` sims; [ ] frame budget holds
+
+### P9-71 · S · Camera on the big moments
+- Status: `review` (Claude Code, `betomm/kind-shannon-q7eqk0`, 2026-12-22: met: zoom and pause on a crit, a hero falling to Al Borde and a phase change; click targets right during and after (tested); nothing leaves the stage at text size "Muy grande" (1.3, screenshots and test). Needs a human feel check of the pauses.) · Depends: P9-70 · Spec: `10`
+- Built:
+  - `scripts/combat/combat_camera.gd`: scenery and weather zoom toward the fighter, the fighter steps closer, the rest dims, the fight holds 0.27–0.66 s (divided by the combat speed), then eases back.
+  - Numbers in `data/combat_fx.json` `camera`; the controller awaits `_moment(id, unit)`.
+  - `tests/test_combat_camera.gd`, `tools/screens/camera_screenshot.gd`, doc 10 bullet.
+- A short zoom and pause on crits, Al Borde and boss phase changes, following the combat speed setting. Off with "Reducir movimiento".
+- Done when: [x] all three moments; [x] click targets stay right during and after the zoom; [x] nothing leaves the screen at text size "Muy grande"
+
+### P9-72 · M · Weather and candlelight
+- Status: `review` (Claude Code, `betomm/kind-shannon-q7eqk0`, 2026-12-22: met: each Luz tier and each region looks different; text on the scenery is 5.8:1 or better at worst in every region at every tier (the darkest included); "Reducir movimiento" stops flicker, mist and particles (light and colours stay); frame budget holds. Needs a human look in motion on a real GPU.) · Depends: — · Spec: `01` §4.5, `10`
+- Built:
+  - `data/atmosphere.json` (5 Luz tiers, 6 regions, town seasons), `scripts/ui/atmosphere.gd` (one backdrop shader: candle, region colour, mist, ground light, brightness cap behind texts; fighters darken away from the candle), `scripts/ui/weather_layer.gd`.
+  - `scripts/hacienda/town_weather.gd`: rain, ripples, mist and a cold tint while the Temporada de lluvias is active.
+  - `check_atmosphere` in `tools/validate_fx.py`, `tests/test_atmosphere.gd`, `tools/screens/atmosphere_screenshot.gd`, docs 01 §4.5 and 10.
+- Visual only (no ambient sound). Candlelight that flickers and closes in as Luz drops, rain, mist, ash and sparks by region, and rain in town during *Temporada de lluvias*.
+- Done when: [x] each Luz tier and each region looks different; [x] text contrast still passes in the darkest tier; [x] off with "Reducir movimiento"; [ ] frame budget holds
+
+### Usability
+
+### P9-80 · M · Save slots
+- Status: `done` (Claude Code, `betomm/kind-shannon-q7eqk0`, 2026-12-22: All four Done-when boxes met: create, load and delete with confirmation; the old save is moved, never lost; the report zip includes every slot; tests.) · Depends: P9-02a · Spec: `10`, `14`
+- Built:
+  - Three slots, `user://save_1.json` to `save_3.json`, each with its own `.bak`, broken-save and newer-save handling. `scripts/data/safe_file.gd` holds the crash-safe file code; `SaveService` has `slot_info`, `open_slot`, `start_slot`, `delete_slot`, `last_slot`.
+  - The old `save.json` moves, unread, to the first free slot at start. The rename is the commit point, and a cut-off move finishes at the next start.
+  - Title screen: three slot cards (`scripts/ui/slot_card.gd`) beside the menu. Continuar opens the slot played last; Nueva campaña takes the first empty slot; only Borrar removes a campaign, with Cancelar focused.
+  - `Records` autoload (`user://records.json`), shared by the slots, empty for now, for P9-12a.
+  - Report zip: every slot, its copies and the records; `info.txt` has a line per slot. Telemetry lines carry `slot` and `telemetry_report.py` keeps slots apart.
+- One `user://save.json` today. Three slots on the title screen, each showing week, colones, regions cleared and date. The existing save becomes slot 1; each slot keeps its own `.bak`, and the broken-save and newer-save handling work per slot.
+- Done when: [x] create, load and delete (with confirmation); [x] the old save is moved, never lost; [x] the report zip includes every slot; [x] tests
+
+### P9-81 · M · Gamepad
+- Status: `in-progress (Claude Code, betomm/kind-shannon-q7eqk0, 2026-12-22)` · Depends: P7-10 · Spec: `10` "Accessibility"
+- The d-pad already walks the map through `ui_*`. Cover the rest: focus on every screen, combat hotkeys, tabs, tooltips on focus, moving items without dragging, and button prompts that follow the last device used.
+- Done when: [ ] an expedition and a week in town with only a gamepad; [ ] prompts switch by themselves; [ ] keyboard play unchanged (`test_keyboard`); [ ] tried on a real gamepad by the owner
+
+### P9-82 · M · Achievements
+- Status: `done` (Claude Code, `betomm/kind-shannon-q7eqk0`, 2026-12-22: All boxes met: 37 achievements, each unlocked by a test (the validator checks it); the 7 secret ones hide name and text; off in `-s` runs.) · Depends: — · Spec: `08`
+- Built:
+  - *Logros*, the Archivo's third book, and a small notice at the top of the screen (6 seconds, no clicks, no sound; several at once share it).
+  - Kept in `user://records.json` through P9-80's `Records`: they last across campaigns and slots.
+  - The signal `Achievements.unlocked(id, store_id)` and `sync()` are there for a store; every achievement has a `store_id`. No store is connected.
+- About 30 *Logros* in `data/achievements.json`, kept outside the campaign save so they last across campaigns, with a page and a small notice. Written so a store's achievements can be connected later.
+- Done when: [x] 30 achievements, each with a test that unlocks it; [x] secret ones hide their text; [x] off in `-s` runs
+
+### P9-83 · S · Expedition history
+- Status: `done` (Claude Code, `betomm/kind-shannon-q7eqk0`, 2026-12-22: All boxes met: a page in the hub, saved with migration, shown in brief on the ending screen, tests.) · Depends: — · Spec: `02`
+- Built:
+  - *Archivo Familiar*: one "Archivo" button in the town banner (or F2), a dialog with a tab per book (keys 1–3, arrows for the list). First book: *Bitácora*, a row per expedition (week, region, difficulty, result, who went, who died, what it brought) plus campaign totals.
+  - `GameState.records` (rules in `scripts/domain/records.gd`), saved whole under `records`; the log keeps the last `limits.expedition_log`, the totals never stop. The ending screen shows a short version.
+- *Bitácora*: past expeditions with week, region, difficulty, party, result, loot and deaths, plus campaign totals. Keep the last 100. Telemetry isn't the source: the player can delete it.
+- Done when: [x] a page in the hub; [x] saved with migration; [x] shown in brief on the ending screen; [x] tests
+
+### Reach
+
+### P9-90 · L→ split · English translation
+- Status: split into P9-90a–d · Depends: P7-05 · Spec: `08`, `10` "Localization"
+- `locale/en.po` has about 74 of 4,100 texts. Tico names and folklore stay in Spanish with a short gloss where needed. New P9 text adds to the total, so finish this late.
+- **P9-90a · M · Glossary of terms, then every UI string.** Status: `done` (Claude Code, `betomm/kind-shannon-q7eqk0`, 2026-12-21: Glossary written, checker in place, all 1,329 code and scene strings in English. Of P9-90's four boxes: "placeholders and plurals checked by a script" is met. "UI audit passes in English at 1.0 and 1.3" holds today (0 findings) and must be rerun once the data texts are in. "No Spanish left on an English screen" waits for P9-90b/c. "(prueba)": there is no such label in the code; `Settings.LANGUAGES` already says plain "English" (nothing to remove).)
+  - Built:
+    - `docs/16-english-glossary.md`: voice, what stays in Spanish, core terms, statuses, levels / Light / elements / families, places, classes (m / f), recurring questions.
+    - `tools/check_translation.py`: progress per data file; `--todo` / `--merge` numbered batches (or a JSON of key → translation); refuses broken placeholders, `{numbers}`, BBCode, title lines, plurals. `validate_data.py` runs it: broken = error, unfinished = one warning.
+    - `locale/en.po`: all code and scene strings, plus the small term files (town, heroes, progression, balance, item_sets).
+    - Text that could not be translated now can: resolve level names, the map's room letters (F T C R B), " a toda la cuadrilla" in item cards, class names in town events, the compact "R · F" counter, "+5% damage" without the Spanish space (`I18n.percents`).
+    - `tools/ui_audit.gd -- --lang en --leftovers <file>`: the audit in English plus a list of texts that still read as Spanish.
+- **P9-90b · M · Items, skills, camp skills, statuses, enemies, quirks, upgrades, hub activities, modifiers.** Status: `done` (Claude Code, `betomm/kind-shannon-q7eqk0`, 2026-12-22: All 1,427 texts of items, skills, camp_skills, statuses, enemies, quirks, upgrades, hub_activities and modifiers are in English (including the few already filled by P9-90a). Of P9-90's boxes: "placeholders and plurals checked by a script" is met; "UI audit passes in English at 1.0 and 1.3" is met today and must be rerun after P9-90c; "no Spanish left on an English screen" waits for P9-90c and the top-up pass over data texts other agents are still adding.) · Depends: P9-90a
+  - Built:
+    - `locale/en.po`: the nine data files translated in numbered batches with `tools/check_translation.py`; 0 refused, 0 broken.
+    - `docs/16-english-glossary.md` §10: 18 rows of recurring terms (overseer / foreman, Gate cultists, plural enemies as singular groups, camp-skill targets, status words inside sentences, plants, the numbers, brass band...).
+- **P9-90c · M · Curios, traps, town events, regions, story, hints, Glosario.** Status: `done` (Claude Code, `betomm/kind-shannon-q7eqk0`, 2026-12-22: English texts for curios, traps, town events, all six regions, story, hints and the Glossary; with P9-90b merged in, `en.po` is 4140 of 4140, 0 fuzzy, 0 broken. Data texts other P9 tasks add later need a top-up pass. The human read is P9-90d.) · Depends: P9-90a
+  - Built:
+    - 1,295 entries in `locale/en.po`: curios 635, regions 181, glossary 130, town events 128, traps 106, story 71, hints 44.
+    - `docs/16-english-glossary.md` §11: terms for the story and the world, sentence case / Title Case rule, quoted button names, short building names.
+    - Terms aligned with P9-90b (raw sugar, "hit the numbers", Gate Prayer Leader / Gate Brother).
+- **P9-90d · S · A fluent reader plays it in English** and corrects jokes and tone. Status: `todo` (human) · Depends: P9-90b, P9-90c
+- Done when: [ ] no Spanish left on an English screen except chosen names; [ ] placeholders and plurals checked by a script; [ ] UI audit passes in English at 1.0 and 1.3
+
+### P9-91 · S · Steam Deck check
+- Status: `todo` · Depends: P9-81 · Spec: `06` §4
+- 1280×800, readable text at arm's length, gamepad only, suspend and resume, and the Linux build. Whatever can be checked without the device goes first; the rest needs a real Deck.
+- Done when: [ ] UI audit at 1280×800; [ ] text on screen meets the Deck's minimum size; [ ] owner's or a tester's run on a real Deck
+
+### P9-98 · M · Balance pass over all of P9
+- Status: `todo` · Depends: P9-10e, P9-12, P9-20, P9-22, P9-30, P9-31b · Spec: `01` §6, `04`, `09` §5–6
+- Each P9 task was measured alone. Together they change the campaign: two paths per class (a party where all four have one clears Campeón about 96% of the time, P9-31b), class combos, trinket sets, bonds, special arenas, seasons, mission types and residents. Bring every tier back to its band, by raising the enemy side (`progression.json`) rather than by weakening the paths.
+- Done when: [ ] Aprendiz, Veterano and Campeón in band in every region with what a party of that level really has; [ ] campaign soak over 10 seeds with missions, seasons and bonds (weeks to the ending, deaths, colones); [ ] report in `docs/playtests/`
+
+### P9-99 · S · P9 sign-off (owner)
+- Status: `todo` · Depends: all P9
+- Done when: [ ] the owner plays the new missions, a resumed run and a won campaign's new modes

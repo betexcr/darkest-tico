@@ -53,13 +53,15 @@ TR_CALLS = {"tr", "atr", "t", "tr_n", "tn", "tc"}  # `t`, `tn`, `tc` only as I18
 PLURAL_CALLS = {"tr_n", "tn"}
 CONTEXT_CALLS = {"tc"}
 ## Data files with no player text.
-DATA_SKIP = {"sfx.json", "perf_budget.json", "regions.json"}
+DATA_SKIP = {"sfx.json", "perf_budget.json", "regions.json", "combat_fx.json", "atmosphere.json"}
 ## The same lists as scripts/domain/i18n.gd (DATA_FIELDS, DATA_MAPS).
 DATA_FIELDS = ["name", "description", "desc", "text", "title", "label", "fail_text",
                "key_text", "missing_text", "boss_name", "boss_label", "intro", "after", "choice", "hint",
-               "ready_text", "key_name", "encounter_text", "date", "epilogue_title", "sealed_text"]
+               "ready_text", "key_name", "encounter_text", "date", "epilogue_title", "sealed_text",
+               "objective", "tracker", "tracker_back", "done_text", "tally", "carry_note", "tax_note", "again",
+               "lost_text"]
 DATA_MAPS = ["class_names", "note_by", "families", "element_text", "family_text", "labels",
-             "bullets"]
+             "bullets", "level_names"]
 TSCN_PROPS = ("text", "tooltip_text", "title", "placeholder_text", "ok_button_text",
               "cancel_button_text", "dialog_text")
 # Property assignments and calls whose string argument is shown to the player.

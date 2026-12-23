@@ -21,6 +21,14 @@
     "retreat_chance": 0.75,
     "retreat_stress": 10
   },
+  "telegraph": {
+    "_doc": "Announced attacks (P9-21, doc 05 §2.9): a boss or elite shows its strongest special one turn ahead and uses it on its next turn with power_pct % more damage (an enemy may set its own). Guard cuts its damage and stress by combat.guard_mult even if it is magical; stun or death cancels it; a hero who leaves its reach makes it miss.",
+    "power_pct": 10
+  },
+  "arenas": {
+    "_doc": "Fights where the place matters (P9-22, data/arenas.json): share of ordinary fights that happen in one of the region's special places.",
+    "chance": 0.3
+  },
   "crits": {
     "_doc": "Doc 01 §2.3 stress shock (owner 2026-11-11, Darkest Dungeon style): a hero's crit relieves party_relief stress for every living hero; an enemy crit adds enemy_crit_stress to the hero hit.",
     "party_relief": 3,
@@ -96,6 +104,20 @@
     "tier_price_mult": [1.0, 1.4, 1.8],
     "skill_learn_cost": 1000
   },
+  "cemetery": {
+    "_doc": "Cementerio (P9-40, doc 02 §14). Once a week, flowers on a grave take flowers_stress stress off every hero in the hacienda. Free.",
+    "flowers_stress": 4
+  },
+  "town": {
+    "_doc": "How the town looks (P9-42, doc 02 §1.1). The share of a building's upgrade levels that must be bought (rounded up) for its repaired and thriving pictures; a building without upgrades counts regular regions cleared instead. Looks only.",
+    "repaired_share": 0.25,
+    "thriving_share": 0.75
+  },
+  "residents": {
+    "_doc": "Town residents (P9-41, doc 02 §12.3, data/residents.json). new_per_week: how many of them have something new to say in one week. wait_weeks: weeks between two conversations with the same one, unless the step sets its own wait.",
+    "new_per_week": 2,
+    "wait_weeks": 2
+  },
   "camp": {
     "_doc": "Guardabosques del Arenal (P3-13, doc 02 §9, owner 2026-11-19). A new hero knows known_at_hire of their class's 6 camp skills (at random); learn_price teaches one more. fix_price makes one known class skill come up at every fogata (letting it go is free). shared_swap_price swaps one of the hero's 2 shared camp skills for the third. Each fogata draws camp_skills.json class_skills_per_camp of the known class skills.",
     "known_at_hire": 3,
@@ -121,7 +143,18 @@
     "_doc": "Owner 2026-11-12: tunable limits. The roster cap is the Terminal's Dormitorios de Cuadrilla (data/upgrades.json, P6-50); inventory_slots is the base the Pulpería's Despensa Central adds to. The party size (4) stays in code: the stage, positions 1-4 and the hub are built around it.",
     "inventory_slots": 24,
     "recruit_pool": 3,
-    "graveyard_cap": 12
+    "graveyard_cap": 12,
+    "hero_name_max": 16,
+    "expedition_log": 100
+  },
+  "specializations": {
+    "_doc": "P9-31: the resolve level at which a hero picks one of the two paths of their class at the Casa Comunal (data/specializations.json).",
+    "min_level": 4
+  },
+  "quests": {
+    "_doc": "P9-30: the resolve level at which a hero has their class's story to tell (data/class_quests.json), and the full weeks to wait before trying again when it was left unfinished.",
+    "min_level": 4,
+    "retry_weeks": 3
   },
   "hunger": {
     "_doc": "Travel hunger (P1-18, DD hunger checks). Every every_moves moves the party stops to eat: 1 gallo pinto per living hero. A hero who doesn't eat loses hp_pct of max PV (never below 1) and gains stress. A camp meal resets the count.",
@@ -165,6 +198,15 @@
     "_doc": "Taller weapon and armor ranks (P3-05d, doc 04 §3.4, DD blacksmith): each hero's weapon slot and armor slot go from rank 1 to max_rank; rank N costs rank_costs[N] colones (doc 04 had 900/1900/3400/5600, lowered to sit next to skill ranks) and the last rank also top_rank_fragmentos Fragmentos Infernales (doc 04 §3.4; P6-05, was 1 Reliquia). Each rank above 1 adds the per_rank numbers while something is worn in that slot. The Taller's upgrade tracks (data/upgrades.json) cap the rank and discount the price.",
     "max_rank": 5, "rank_costs": [0, 0, 600, 1300, 2200, 3500], "top_rank_fragmentos": 2,
     "weapon_damage_per_rank": 1, "weapon_accuracy_per_rank": 1, "armor_prot_per_rank": 3, "armor_hp_per_rank": 2
+  },
+  "bonds": {
+    "_doc": "Compadres and Pleitos (P9-11c, doc 01 §3.5, scripts/domain/bonds.gd). After a won fight (fight_chance) or a quiet night at the fogata (camp_chance) one pair of the party without a bond gets one, up to max_per_hero each; it is a pleito with pleito_chance, or pleito_chance_tense when one of the two has a Quebranto or tense_stress or more. In a fight, while both stand, each gains the compadres_* / pleito_* points (each kind once, however many bonds); a compadre's death costs grief_stress. At the fogata: compadres sleep camp_relief better, rivals camp_sting worse, and caring for a rival ends the pleito with care_ease_chance. In town: a pleito ends when both spend the week at the Iglesia or the Cantina, with ease_one_chance when one does; two heroes at the Cantina the same week become compadres with cantina_chance.",
+    "fight_chance": 0.08, "camp_chance": 0.25, "max_per_hero": 2,
+    "pleito_chance": 0.35, "pleito_chance_tense": 0.65, "tense_stress": 60,
+    "compadres_accuracy": 1, "compadres_dodge": 1, "compadres_stress_pct": -5,
+    "pleito_accuracy": -1, "pleito_dodge": 0, "pleito_stress_pct": 5,
+    "grief_stress": 12, "camp_relief": 5, "camp_sting": 3, "care_ease_chance": 0.35,
+    "ease_one_chance": 0.5, "cantina_chance": 0.25
   },
   "scouting": {
     "_doc": "Scouting (P6-04, doc 03 Cazadora / Vista de Águila): buffs with the mod scout_pct give that % chance, on entering a room not yet visited, to reveal the rooms two steps beyond it (the party's best counts). max_pct caps it.",

@@ -64,6 +64,7 @@ func _run() -> void:
 	await process_frame
 	gs = root.get_node("GameState")
 	gs.reset_party_from_catalog()
+	load("res://scripts/domain/balance.gd").override("arenas.chance", 0.0)  # P9-22 has its own test
 
 	print("Rules")
 	var region := {"hazards": [

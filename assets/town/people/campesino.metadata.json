@@ -1,0 +1,6 @@
+{
+  "id": "town_people_campesino",
+  "derived_from": "assets/sprites/campesino/idle.png",
+  "generator": "tools/town_states.py person() (darkened, warm rim)",
+  "timestamp": "2026-12-22T22:44:22+00:00"
+}

@@ -31,6 +31,7 @@ extends SceneTree
 ##                     dies is replaced by one of the same class for its hire cost
 ##   --telemetry PATH  write the game's telemetry (campaign_start, mission_end, week, stress_spike) and one
 ##                     campaign_end line per campaign (P6-51) to PATH; tools/telemetry_report.py
+##   --no-seasons      play without the seasons of data/modifiers.json (P9-03: before / after)
 ##   --quiet           print only one progress line per campaign (tools/soak_campaigns.gd)
 ##   --reserve C       colones the bot never spends below (default 2000; P6-52's bot: 1000)
 ##   --roster N        living heroes the bot keeps hired (default 8; P6-52's bot: 6)
@@ -91,6 +92,7 @@ const StoryScript := preload("res://scripts/domain/story.gd")
 const ResolveSystemScript := preload("res://scripts/domain/resolve_system.gd")
 const SkillLoadoutScript := preload("res://scripts/domain/skill_loadout.gd")
 const ExpeditionLoaderScript := preload("res://scripts/domain/expedition_loader.gd")
+const ModifiersScript := preload("res://scripts/domain/modifiers.gd")
 
 const MAX_STEPS := 60000
 ## P7-07: 2 000 (was 1 000, `--reserve`): with 1 000 one empty expedition after a big week of
@@ -159,6 +161,8 @@ var _all_rows: Array = []
 var _all_fights: Array = []
 ## P6-51: loadout swaps and skills learned, all campaigns.
 var _swaps: int = 0
+## P9-31: paths the bot chose, all campaigns.
+var _paths_taken: int = 0
 ## P6-51: how far each campaign got (_progress), and whether --telemetry is on.
 var _campaigns: Array = []
 var _telemetry_on: bool = false
@@ -267,6 +271,8 @@ func _parse_args() -> void:
 			"--quiet":
 				# P6-51: only the one-line progress per campaign (tools/soak_campaigns.gd).
 				_opts["quiet"] = true
+			"--no-seasons":
+				ModifiersScript.set_override([])  # P9-03: the same campaigns without the rotation
 			"--set":
 				_opts["set"].append(val)
 				k += 1
@@ -505,7 +511,10 @@ func _hub(row: Dictionary) -> void:
 	row["region"] = RegionProgressScript.entry_by_path(_gs.selected_mission_region_path).get("id", "?")
 	row["goal"] = _goal(_gs.selected_mission_region_path, _gs.selected_difficulty_id)
 	# P6-51: the 4 skills each hero brings (free in town); learning comes with the ranks below.
+	# P9-31: and the path of anyone seasoned enough (free, for good).
 	for h in _living_roster():
+		if _gs.SpecializationsScript.can_choose(h) and _gs.choose_spec(h, SimPolicyScript.best_path(_gs, h, _living_roster())).contains("camino:"):
+			_paths_taken += 1
 		_set_loadout(h)
 	var mark: int = _gs.colones
 	for h in chosen:
@@ -766,7 +775,7 @@ func _plan_key(plan: Dictionary) -> Array:
 ## A skill's worth to this hero, at rank 1 plus a little per rank bought (so ranks already
 ## paid for keep a skill in, but a better skill learned later still wins).
 func _skill_value(h: Dictionary, sid: String) -> float:
-	var v: float = SimPolicyScript.loadout_value(_gs.get_skill(sid), _gs.hero_template(h))
+	var v: float = SimPolicyScript.loadout_value(_gs.base_skill(h, sid), _gs.hero_template(h))
 	return v + 0.3 * float(SkillRanksScript.rank(h, sid) - 1)
 
 
@@ -815,11 +824,11 @@ func _skill_to_learn(h: Dictionary) -> Array:
 	var ids: Array = h.get("skill_ids", [])
 	var worst: float = INF
 	for k in range(1, ids.size()):
-		worst = minf(worst, SimPolicyScript.loadout_value(_gs.get_skill(str(ids[k])), tmpl))
+		worst = minf(worst, SimPolicyScript.loadout_value(_gs.base_skill(h, str(ids[k])), tmpl))
 	var best: String = ""
 	var best_v: float = worst
 	for sid in SkillLoadoutScript.learnable(h, tmpl):
-		var v: float = SimPolicyScript.loadout_value(_gs.get_skill(str(sid)), tmpl)
+		var v: float = SimPolicyScript.loadout_value(_gs.base_skill(h, str(sid)), tmpl)
 		if v > best_v:
 			best_v = v
 			best = str(sid)
@@ -1555,7 +1564,7 @@ func _print_region_table() -> void:
 	var learned: int = 0
 	for r in _all_rows:
 		learned += int(r.get("learned_n", 0))
-	print("\n- Skills (P6-51): %d class skills learned at the Casa Comunal, %d loadout swaps." % [learned, _swaps])
+	print("\n- Skills (P6-51): %d class skills learned at the Casa Comunal, %d loadout swaps; %d paths chosen (P9-31)." % [learned, _swaps, _paths_taken])
 
 
 ## P1-15: the share of expeditions that reach and clear the objective, with a 95% Wilson

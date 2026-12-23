@@ -73,6 +73,7 @@ func _test_combat() -> void:
 	print("Combat")
 	var gs = root.get_node("GameState")
 	gs.reset_party_from_catalog()
+	load("res://scripts/domain/balance.gd").override("arenas.chance", 0.0)  # P9-22 has its own test
 	gs.start_mission()
 	var node_id: String = ""
 	for id in gs.mission_nodes_index:
@@ -183,6 +184,7 @@ func _test_combat() -> void:
 	var n: int = party[0].get("camp_buffs", []).filter(func(b): return str(b.get("name", "")) == "Herramienta fina").size()
 	_check(n == 1 and StatusEffectsScript.stat(party[0], "trap_pct") == 25, "expedition_buff on the party, not stacked (%d)" % n)
 	BalanceScript.reset()
+	BalanceScript.override("arenas.chance", 0.0)
 	screen.queue_free()
 	await process_frame
 
@@ -225,3 +227,4 @@ func _test_expedition_buffs() -> void:
 	gs.move_to_node(target)
 	_check(gs.scouted_node_ids.size() > seen and gs.pending_scout_note != "", "scout 100%: entering a new room reveals rooms beyond it")
 	BalanceScript.reset()
+	BalanceScript.override("arenas.chance", 0.0)

@@ -22,6 +22,7 @@ func _run() -> void:
 	await process_frame
 	var gs = root.get_node("GameState")
 	gs.reset_party_from_catalog()
+	load("res://scripts/domain/balance.gd").override("arenas.chance", 0.0)  # P9-22 has its own test
 	gs.inventory.clear()
 	gs.add_item("agua_pipa", 2)
 	gs.add_item("gallo_pinto", 2)       # exploration only

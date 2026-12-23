@@ -71,6 +71,8 @@ Built (P6-05, 2026-11-29): a hacienda counter beside the colones and Reliquias (
 
 ## 2.1 Base Reward by Mission Length
 
+Built in P9-10 as multipliers of the region's objective pay (doc 01 §5.2, `data/missions.json` `lengths`: `reward_mult`, `xp_mult`, `reliquias`, `item_pct`); Fragmentos come only from bosses. The bands below are the first draft, kept for reference.
+
 | Length | Colones | Reliquias | Fragmentos |
 |---|---:|---:|---:|
 | Short | 3,500-6,000 | 8-14 | 0-2 |
@@ -226,8 +228,22 @@ Balancing policy:
 
 Two data-only levers for the post-launch cadence (doc 06 §5). Both are in place as of 2026-12-19. P7-07 (2026-12-21) checked the example numbers against a whole campaign and left them as they are (the report, "Economy"): the Difuntos Reliquia adds about 3–4% of all upgrade costs over its 4 weeks, and the set bonus is about one ordinary accessory.
 
-- **Seasons (event modifiers)**, `data/modifiers.json`, rules in `scripts/domain/modifiers.gd`. A season holds for whole campaign weeks and can move the economy: shop prices by category (`price_pct`, the town-event categories), colones found (`loot_pct`), enemy drop chance (`drop_pct`), town-event gold (`event_gold_pct`), Reliquias per grant (`reliquias_bonus`), and the risk side: Luz drain (`light_decay_pct`), stress (`stress_pct`), enemy PV by family (`enemy_hp_pct`). It stacks with the week's town event (a price change adds to the event's %; multipliers multiply). All three shipped examples are **off**, so the baseline numbers in this doc and in `docs/playtests/` are unchanged. A season that is turned on in a patch needs a `tools/sim_combat.gd` / `tools/playtest_campaign.gd` before/after (doc 14 §6.6).
+- **Seasons (event modifiers)**, `data/modifiers.json`, rules in `scripts/domain/modifiers.gd`. A season holds for whole campaign weeks and can move the economy: shop prices by category (`price_pct`, the town-event categories), colones found (`loot_pct`), enemy drop chance (`drop_pct`), town-event gold (`event_gold_pct`), Reliquias per grant (`reliquias_bonus`), and the risk side: Luz drain (`light_decay_pct`), stress (`stress_pct`), enemy PV by family (`enemy_hp_pct`). It stacks with the week's town event (a price change adds to the event's %; multipliers multiply). Since P9-03 (2026-12-21) the three are **on, in rotation**: nothing before week 9, then 4 weeks of *Temporada de lluvias*, 4 normal, 4 of *Feria de la calle*, 4 normal, 4 of *Mes de los difuntos*, 4 normal, and again. The baseline numbers in this doc are for normal weeks; the bot runs with and without seasons are in `docs/playtests/2026-12-21-p9-items.md`. A season that is added or changed in a patch needs a `tools/sim_combat.gd` / `tools/playtest_campaign.gd` before/after (doc 14 §6.6).
   - *Temporada de lluvias*: Luz drain +20%, drops +15% (more risk, more loot).
   - *Feria de la calle*: Feria Nocturna −20%, town-event gold +50% (a faucet week).
-  - *Mes de los difuntos*: espantos +15% PV, +1 Reliquia per grant, +10% stress (a Reliquias week with a price).
-- **Trinket sets**, `data/item_sets.json` + `set` on accessories in `data/items.json`, rules in `scripts/domain/item_sets.gd`. Two different pieces worn by one hero add the set bonus on top of each piece's own. A set adds a reason to buy a second accessory at the Feria instead of the strongest single one, so its bonus should stay around one ordinary accessory's worth. The shipped set, *Atuendo de sabanero* (Faja de sabanero + Pañuelo rojo de sabanero, 950 ₡ together), adds +1 Velocidad, +2 Precisión and +10% Resist. Atarantado; it is live in the base game.
+  - *Mes de los difuntos*: espantos +8% PV, +1 Reliquia per grant, +5% stress (a Reliquias week with a price). P9-03 halved it from +15% / +10%, which took the Pueblo Fantasma at Campeón from 70% to 40%.
+- **Trinket sets**, `data/item_sets.json` + `set` on accessories in `data/items.json`, rules in `scripts/domain/item_sets.gd`. Two different pieces worn by one hero add the set bonus on top of each piece's own. A set adds a reason to buy a second accessory at the Feria instead of the strongest single one, so its bonus should stay around one ordinary accessory's worth. The first set, *Atuendo de sabanero* (Faja de sabanero + Pañuelo rojo de sabanero, 950 ₡ together), adds +1 Velocidad, +2 Precisión and +10% Resist. Atarantado; it is live in the base game.
+  - **Eight sets (P9-50, 2026-12-21)**, each two ordinary Feria accessories aimed at a role. A full set takes both accessory slots, so it has to be worth it for that role without beating the best two singles for everyone (sim: `docs/playtests/2026-12-21-p9-items.md`).
+
+    | Set | Pieces | Bonus | For |
+    |---|---|---|---|
+    | Atuendo de sabanero | Faja de sabanero + Pañuelo rojo de sabanero | +1 Velocidad, +2 Precisión, +10% Resist. Atarantado | fast front hero |
+    | Contra el mal de ojo | Pulsera de azabache + Ojo de venado | +2 Esquiva, +5% Resist. estrés, +10% Resist. Susto | anyone facing curses and debuffs |
+    | La herencia de la abuela | Pañuelo de la abuela + Anillo de la abuela | +3 PV, +5% Resist. Golpe de gracia | survival |
+    | Promesa de romero | Medalla de la romería + *Tenis de romero* | +10% Resist. estrés, +2 PV | healers and support on long routes |
+    | Lagartero del Tárcoles | Collar de dientes de lagarto + *Foco de carburo* | +2 Crítico, +1 Precisión | damage dealers |
+    | Domingo de estadio | Gorra de la Sele + *Radio de transistores* | +1 Velocidad, +1 Daño | openers |
+    | Cogida de café | Chonete + *Canasto de coger café* | +3 PV, +3% Protección | front line |
+    | Turno de la noche | Silbato de guachimán + *Llavero de guachimán* | +4% Protección, +5% Resist. estrés, +10% Resist. Atarantado | tank |
+
+    The five pieces in italics are new (450–550 ₡). Next to the better of two ordinary pairs on the same hero, a set measured from 5 points worse to 4 better (1 worse on average), so buying the second piece is a choice, not an upgrade everyone needs.

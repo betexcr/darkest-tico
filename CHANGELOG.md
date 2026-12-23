@@ -7,6 +7,67 @@ Add your lines under `## [Sin publicar]` in the same commit as the change.
 ## [Sin publicar]
 
 ### Para jugadores
+- **Nuevo:** ocho juegos de accesorios (antes había uno). Dos piezas distintas del mismo juego en un héroe dan un bono extra: Lagartero, Domingo de estadio, Cogida de café, Promesa de romero y más. Llegan cinco accesorios nuevos a la Feria Nocturna.
+- **Nuevo:** diez accesorios malditos en la Feria Nocturna, con maldiciones que cambian las reglas: quien los lleva no puede ponerse en guardia, come por dos, no deja que la cuadrilla se retire o le pasa la factura al que ande cerca. La ficha dice exactamente qué hace cada una.
+- **Nuevo:** cinco entes infernales en las Ruinas Volcánicas y el Portón: el Fogón endemoniado, el Bailarín de cascos, el Cachudo de la reja, el Testaferro del Pacto y El Mico Malo, que llega donde hay pleito y revuelca a la cuadrilla.
+- **Nuevo:** las temporadas llegan al pueblo. Desde la semana 9 se turnan la Temporada de lluvias, la Feria de la calle y el Mes de los difuntos, cuatro semanas cada una y cuatro normales entre una y otra. El nombre sale arriba; pase el mouse por encima para ver qué cambia.
+- **Arreglado:** los títulos largos en la expedición ya no empujan los botones fuera de la pantalla.
+- **Archivo Familiar:** un botón nuevo en el pueblo (o F2) con los libros de la hacienda.
+- **Bitácora:** cada expedición queda apuntada: semana, región, cuadrilla, cómo terminó, qué trajo y quién no volvió, con los totales de la campaña. La pantalla final muestra un resumen.
+- **Cementerio de la Hacienda:** cada persona que cae tiene su tumba, con su epitafio, de dónde no volvió y qué se la llevó. Una vez por semana se pueden dejar flores: a la cuadrilla le baja un poco el estrés. Las partidas de antes conservan a sus muertos.
+- **Bestiario:** una página por enemigo que se llena peleando: el retrato, las habilidades que ha usado, sus debilidades, lo que se cuenta de él y lo que suelta. Los jefes esconden sus mañas hasta que las muestran. Se abre en el Archivo o en plena pelea con B.
+- El panel del enemigo ya no se sale de la escena con el texto grande.
+- **Logros:** 37 cosas que vale la pena contar, 7 de ellas secretas. Valen para todas las partidas y se ven en el Archivo Familiar. Lo que una partida ya se había ganado se apunta al abrirla.
+- **Póngale nombre a su gente:** el lápiz de la ficha del héroe le cambia el nombre, gratis y en el pueblo. El nombre nuevo sale en todo lado.
+- **Caminos del oficio:** con Resolución 4, cada héroe escoge en la Casa Comunal uno de los dos caminos de su oficio. Es gratis y para siempre: cambia una o dos de sus habilidades y le mejora los números.
+- **Treinta y dos caminos**, dos por oficio: la Abuela escoge entre *La olla grande* y *La chancleta*; el Montador, entre *Ocho segundos* y *Toro suelto*.
+- Combos de cuadrilla: cuando un héroe le deja un estado a un enemigo (Fichado, Salado, Sangrado, Atarantado o Amarrado), un compañero puede rematar con una habilidad que lo aprovecha. Hay 20, al menos uno por clase; la habilidad lista sale con marco dorado y dos aros enlazados.
+- Los jefes y los élites ahora avisan su ataque más fuerte un turno antes, con una señal de peligro encima. Póngase en Guardia (aquí también frena la magia), atarántelos, túmbelos o saque al blanco de donde alcanzan.
+- Lugares con maña: algunas peleas pasan en un sitio con su propia regla, igual para los dos bandos (Neblina, Cañal en llamas, Piso podrido, Campanadas, Lava cerca y cinco más). El letrero de arriba dice qué hace y cómo sacarle provecho.
+- La gente del pueblo ahora conversa: cada quien cuenta su historia de a poquitos, a lo largo de la campaña. Un globito con «!» sobre el edificio avisa cuando hay algo nuevo. Lo que usted conteste cambia lo que cuentan después, y a veces deja un favor.
+- Diez vecinos, uno por edificio: el padre de las goteras, la cantinera del banco vacío, el pulpero que lleva cuentas desde 1957, la despachadora del bus que nunca llegó, el herrero de pocas palabras, la presidenta de una junta con difuntos, la doctora de los códigos, el guardabosques del radio, la vendedora de la Feria y el sepulturero.
+- **Nuevo:** la expedición se guarda sola. Pueden cerrar el juego en cualquier cuarto, en la fogata o en plena pelea, y con *Continuar* la cuadrilla sigue donde quedó, con lo que traía y lo que ya le pasó. Una pelea a medias empieza de nuevo desde la primera ronda, con la misma suerte.
+- **Nuevo:** botón *Menú* (o Esc) en la expedición, para volver al título o salir sin perder nada. La pantalla de título dice qué partida está en expedición y en cuál región.
+- **Arreglado:** con la *Despensa Central* comprada, al cargar la partida ya no se pierde lo que iba en los campos extra de la alforja.
+- **El pueblo cambia con usted.** Cada edificio arranca venido a menos, con tablas en las ventanas y maleza; con algunas mejoras queda en pie, y con casi todas luce pintura nueva, flores y todas las luces encendidas. El cambio se ve apenas usted sale del edificio.
+- Cada región limpia trae algo a la plaza: bombillos, papel picado y vecinos que vuelven a salir.
+- El Cementerio ya tiene su lugar pintado en el pueblo, y lo van arreglando conforme se limpian regiones.
+- La barra de Mejoras de cada edificio dice cómo está y cuántas mejoras faltan para el próximo cambio.
+- Los héroes tienen algo que contar: con Resolución 4, cada quien pide un encargo propio, con la historia de su oficio. El héroe tiene que ir en la cuadrilla y al final hay que escoger. Cada final deja un recuerdo que solo ese oficio puede llevar. Las primeras cuatro historias: Campesino, Abuela, Tecnólogo y Montador.
+- Seis historias más de los héroes: Guachimán, Médica Josefina, Curandero, Exorcista, Maestra Rural y Pistero de Motocross, cada una con su encargo, su decisión y su recuerdo.
+
+### Dev notes
+- P9-30a: personal quests (`data/class_quests.json`, `scripts/domain/class_quests.gd`, `scripts/state/quest_state.gd`), `class_only` accessories, `check_class_quests` in the validator, `tests/test_class_quests.gd`.
+- P9-30b: six more personal quests and 12 `class_only` accessories; `tests/test_quest_resume.gd`.
+- P9-42: three states per town building and plaza decor (`town_growth.gd`, `town_look.gd`, `town_decor.gd`, `data/town_growth.json`), made by `tools/town_paint.py --states`; Cementerio painted in; `tools/validate_town.py`, `tests/test_town_look.gd`.
+- Expedition in progress saved and resumed (P9-13): `run_state.gd`, `run_keeper.gd`, `Dice`, save keys `run` / `run_over` (v25), `combat_decided`, `tools/show_run.gd`, `tests/test_resume.gd`, validator `check_dice`.
+- P9-41a: town residents (`data/residents.json`, `scripts/domain/residents.gd`, `GameState.residents`), `tools/validate_residents.py`.
+- P9-41b: the other seven residents; `portrait_*` entries for all ten in the art manifest.
+- P9-20: `data/combos.json` + `scripts/domain/combos.gd`; the validator checks that every class finishes one and can open one with its hire skills.
+- P9-21: `telegraph` on bosses, elites and roaming enemies (`scripts/domain/telegraph.gd`, `balance.json telegraph.power_pct`).
+- P9-22: `data/arenas.json` + `scripts/domain/arena.gd`, two places per regular region (validator), `balance.json arenas.chance`.
+- Hero renaming (P9-32): `hero_names.gd`, `hero_name_row.gd`, `GameState.rename_hero`, `limits.hero_name_max`.
+- Specializations (P9-31a): `data/specializations.json`, `specializations.gd`, `spec_box.gd`, hero key `spec`, `sim_combat.gd --spec`.
+- The 32 paths balanced with `sim_combat.gd --spec` (P9-31b, `docs/playtests/2026-12-21-p9-31.md`).
+- P9-83: `GameState.records` (saved in v25) and the Archivo Familiar dialog, one tab per book.
+- P9-40: Cementerio building, causes of death (`RecordsScript.blame`), epitaphs in `data/epitaphs.json`, `art_fallback` in `data/town.json`.
+- P9-60: Bestiario (`scripts/domain/bestiary.gd`, `data/bestiary.json`), saved in `records.bestiary`; enemies need a lore text.
+- P9-82: `Achievements` autoload, `data/achievements.json`, stored in `Records`; signal `unlocked(id, store_id)` for a store.
+- P9-50: eight trinket sets, five accessories, `sim_combat.gd --wear class=item+item`.
+- P9-51: ten cursed trinkets with rule-changing `curse` keys (`scripts/domain/curse_rules.gd`, validator `CURSE_RULE_KEYS`).
+- P9-61: five `infernales`, four authored squads, `sim_combat.gd --reform`.
+- P9-03: seasons on in rotation (`rotation_gap_weeks`), Mes de los difuntos halved, `--season` / `--no-seasons` in the sim and the bot.
+- Save v25: opened after 0.8.0-beta closed v24 (fixture `save_v24.json`).
+
+## [0.8.0-beta] — 2026-12-22
+
+Primera versión para descargar y probar. La campaña se puede jugar de principio a fin, pero sigue en construcción:
+
+- Si cerrás el juego en media expedición, esa expedición se pierde. La hacienda y los héroes sí quedan guardados.
+- Lo mejor es jugarla en español: en inglés todavía faltan los encargos, las frases de los héroes y otros textos.
+- A los encargos les faltan unos dibujos y no están bien balanceados todavía. Contanos si se sienten muy fáciles o muy difíciles.
+
+### Para jugadores
 - **Nuevo:** versiones para Windows y Linux, listas para descargar y jugar sin instalar Godot.
 - **Nuevo: Reportar problema.** En *Ajustes* (y en la pantalla de título si el juego se cerró de golpe) se guarda un .zip con la partida, el registro del juego y la versión, para adjuntarlo en la página de reportes. No se envía nada solo.
 - **Arreglado:** una partida guardada con una versión más nueva del juego ya no se abre ni se sobreescribe en una versión vieja; el juego avisa y la guarda aparte si empezás otra campaña.
@@ -14,7 +75,7 @@ Add your lines under `## [Sin publicar]` in the same commit as the change.
 - **Mejorado:** retratos, dibujos de edificios, números de la ficha del héroe y la insignia de resolución explican qué son al pasar el ratón.
 - **Arreglado:** la pantalla de victoria después de un jefe ya no deja el botón "Volver a la hacienda" fuera de la pantalla; se puede desplazar.
 - **Mejorado:** el juego pesa mucho menos (el paquete de datos bajó de 115 MB a 35 MB) y ya no va acumulando memoria de video con cada expedición.
-- **Nuevo: Idioma → English (prueba).** En *Ajustes* ya se puede escoger inglés: por ahora solo están traducidos el menú de inicio, los Ajustes, unos botones de la pelea, los Sótanos y el Agua bendita; todo lo demás sigue en español. Sirve para probar que el juego se puede traducir.
+- **Nuevo: Idioma → English (prueba).** En *Ajustes* ya se puede escoger inglés. Casi todo está traducido; lo que falta sale en español.
 - **Nuevo:** el juego tiene ícono propio (la cabeza del Cadejo negro) en la ventana, en la barra de tareas y en el .exe de Windows.
 - **Nuevo: juegos de accesorios.** Algunos accesorios hacen juego: con la *Faja de sabanero* y el *Pañuelo rojo de sabanero* puestos, el héroe gana el *Atuendo de sabanero* (+1 Velocidad, +2 Precisión, +10% contra Atarantado). La tarjeta del accesorio y la del héroe lo muestran.
 
@@ -29,8 +90,49 @@ Add your lines under `## [Sin publicar]` in the same commit as the change.
 - **Balance:** un héroe que ya creció demasiado para una dificultad la rechaza en todas las regiones: en el Pueblo Fantasma, las Ruinas y el Portón, Aprendiz llega hasta resolución 4, Veterano es para resolución 5 y con resolución 6 toca Campeón.
 - **Balance:** Aprendiz en el Pueblo Fantasma y en el Portón cuesta un poco más (enemigos con más vida y daño); Campeón en el Portón es un poco más suave (15% menos vida y daño), porque ahora es el único camino para héroes de resolución 6. Veterano en el Bosque estresa un 15% menos.
 - **Balance:** el *Derrape* del Pistero se usa solo desde la posición 2 y pega 4–8 (antes desde la 2 o la 3, 5–9), y su *Llave de Cruz* pega 4–7 (antes 4–8). El *Mazazo de Taller* del Artesano pega 4–7 y ataranta más seguido (25%), y su *Brochazo de Carreta* 2–4. La Médica Josefina cura más con *Triage Urbano* (10–14, y deja al aliado sobado: +2 PV por turno durante 3 turnos), *Desfibrilar* (5–8, y calma 12), *Antibiótico de Guardia* (3–5) y *Suero oral* (2–4, y calma 4).
+- Inglés: todos los menús, botones, avisos y mensajes de pelea ya están traducidos. Los nombres y las descripciones de artículos, habilidades y enemigos vienen después.
+- Los sucesos del pueblo dicen el nombre completo de la clase ("Campesino Machetero").
+- Inglés: objetos, habilidades, estados, enemigos, rasgos, mejoras, actividades del pueblo y temporadas ya están traducidos.
+- **Tres partidas:** la pantalla de título tiene tres espacios, cada uno con su semana, sus colones, las regiones limpiadas y la última vez que se jugó. La partida que ya existía pasa sola a la Partida 1.
+- *Continuar* abre la última partida jugada. *Nueva campaña* ya no borra nada: usa un espacio vacío. Para liberar uno está *Borrar*, que pregunta antes.
+- Una partida dañada o de una versión más nueva se muestra como tal y no afecta a las otras.
+- El reporte de problemas incluye las tres partidas.
+- Inglés: las curiosidades, trampas, eventos del pueblo, regiones, la historia del abuelo, los consejos y el Glosario ya están traducidos.
+- **Nuevo: efectos de combate.** Cada elemento (fuego, hielo, rayo, agua, tierra, viento, sagrado y oscuridad) y cada tipo de habilidad tiene su propio efecto; también los estados, los críticos, las curas y las muertes. Con *Reducir movimiento* queda solo un brillo quieto.
+- **Nuevo: cámara en los momentos fuertes.** La cámara se acerca y la pelea se detiene un instante con los golpes críticos, cuando un héroe cae Al Borde y cuando un jefe cambia de fase. Sigue la *velocidad de combate* y se apaga con *Reducir movimiento*.
+- **Nuevo: la candela alumbra de verdad.** La luz titila y se va cerrando sobre la cuadrilla conforme baja la Luz: cada nivel se ve distinto.
+- **Nuevo: clima en cada región.** Polvo en los Sótanos, neblina y garúa en el Bosque, ceniza en los Cañaverales, aguacero en el Pueblo Fantasma, chispas en las Ruinas y bruma roja en el Portón. En la *Temporada de lluvias* también llueve en el pueblo. *Reducir movimiento* lo deja todo quieto.
+- **Mejorado:** los nombres y los textos sobre el fondo de la expedición se leen bien aunque el dibujo sea claro.
+- Los héroes hablan: comentan los críticos, las muertes, el hambre, la fogata y sus propios Quebrantos en un globo sobre la cabeza y en el registro. Se apaga en Ajustes, *Frases de los héroes*.
+- Cada oficio habla a su manera: 15 frases propias para cada una de las 16 clases.
+- **Compadres y pleitos**: los héroes que pelean y acampan juntos pueden volverse compadres (se ayudan en la pelea y duermen mejor) o agarrarse en un pleito (se estorban). Si un compadre muere, el otro lo sufre. Los pleitos se arreglan en la Iglesia, en la Cantina o cuidándose en la fogata. Los vínculos se ven en la ficha de cada héroe.
+- **Encargos.** Cada semana llegan tres encargos a la hacienda, además de los jefes de cada región: cortos, medianos o largos, con su paga, su experiencia y las provisiones que conviene llevar.
+- **Reconocer el terreno**: hay que dejar la región en el mapa. Desde un mirador se ven varios cuartos sin pisarlos.
+- Al cumplir el encargo, la cuadrilla escoge: volver y cobrar, o seguir explorando y arriesgarlo todo. También después de vencer a un jefe.
+- **Limpiar los altares**: mientras un altar siga en pie, la candela se gasta más rápido. Agua bendita, golpes o un rezo al revés.
+- **Los santos robados**: hay que cargar los santos de la ermita en la alforja. Pesan, ocupan campo y atraen visitas.
+- **Espanto suelto**: uno de los grandes anda por la libre. Hay que leerle el rastro, ponerle un cebo o llamarlo a gritos, y vencerlo antes de que se escape.
+- **Sacar a un vecino**: hay gente que no volvió. Hay que encontrarla y traerla con vida hasta la entrada, a pie o a cuestas, con los guardianes detrás.
 
 ### Dev notes
+- P8-09: release builds on GitHub (`.github/workflows/release.yml`: both builds, the `.exe` smoke-tested on Windows, a draft release), `tools/release_notes.py`, `tools/build.sh` also runs in Git Bash on Windows. Save version 24. Sizes: Windows zip 78 MB, Linux tar.gz 68 MB.
+- P9-10a: missions framework (`data/missions.json`, `scripts/domain/missions.gd`, `scripts/state/mission_state.gd`, doc 13 §3.9), mission lengths, the hub's board, the objective tracker, *Reconocer el terreno*.
+- P9-10b: mission types `altares` and `santos` (type keys `light_tax`, `carry_slots`, `chase`).
+- P9-10c: mission type `caza` (`prey`), built on the roaming mini-boss's hooks.
+- P9-10d: mission type `vecino` (`guest`; `GameState.guest_draws_attack` / `hit_guest` in the combat controller).
+- Written hero lines (P9-11a): `data/barks.json`, `scripts/domain/barks.gd`, `scripts/ui/bark_layer.gd`, setting `hero_barks`, validator `check_barks`.
+- 240 class lines in `data/barks.json` (P9-11b); the validator requires 12 per class and sex.
+- Bonds between heroes (P9-11c): `scripts/domain/bonds.gd`, `balance.json bonds.*`, `GameState.bonds` (saved in v24), `sim_combat.gd --bonds`.
+- P9-70: data-driven combat effects (`data/combat_fx.json`, `scripts/combat/combat_fx.gd`, code-painted textures in `scripts/ui/fx_textures.gd`), checked by `tools/validate_fx.py`.
+- P9-71: combat camera (`scripts/combat/combat_camera.gd`, numbers in `data/combat_fx.json` `camera`).
+- P9-72: candlelight and weather (`data/atmosphere.json`, `scripts/ui/atmosphere.gd`, `scripts/ui/weather_layer.gd`, `scripts/hacienda/town_weather.gd`), contrast over the scenery tested in `tests/test_atmosphere.gd`; `tools/screens.gd` runs with reduced motion.
+- P9-90c: English for curios, traps, town events, regions, story, hints and glossary (1,295 entries); world and story terms in doc 16 §11.
+- P9-80: three save slots (`save_1.json` to `save_3.json`), crash-safe move of `save.json`, `SafeFile`, `Records` autoload, `slot` in telemetry. Save version 24 (unchanged by this task).
+- P9-90b: English for nine data files (1,427 texts) and 18 more glossary rows in doc 16.
+- P9-90a: English glossary (doc 16), every UI string in `en.po`, `tools/check_translation.py` (progress, batch translation, placeholder and plural checks in the validator), `--lang` in `tools/ui_audit.gd`.
+- P9-02a: Save code out of `game_state.gd` into `scripts/state/campaign_save.gd`; doc 13 §1.1 and §2, doc 14 §1.
+- P9-02b: Expedition code out to `scripts/state/expedition_state.gd`; `smoke_check.gd` looks for `DEFAULT_REGION_PATH` there.
+- P9-02c: Hacienda code out to `scripts/state/hacienda_state.gd`; doc 13 §1.1 finished.
 - P7-07: balance pass #2 (`docs/playtests/2026-12-21-p7-07.md`). `progression.json`: `max_level_cap` (Aprendiz 4, Veterano 5; validator, `ResolveSystem.expedition`). A region file may carry `difficulty_mods` {difficulty: {enemy_hp, enemy_dmg, enemy_stress}} (`ResolveSystem.expedition(id, rl, mods)`, `GameState.region_difficulty_mods`; validator: known tier, factors 0.5–2): Pueblo Fantasma Aprendiz ×1.2 / ×1.1 / ×1.1, Portón Aprendiz ×1.1, Portón Campeón ×0.85 / ×0.85 / ×0.9, Bosque Veterano enemy_stress ×0.85. Skills: Derrape `use_ranks` [2], 4–8; Llave de Cruz 4–7; Triage Urbano 10–14 + `applies` sobado 2 × 3 turns; Mazazo de Taller 4–7, stun 0.25; Brochazo de Carreta 2–4; Desfibrilar relief 12 (heal 5–8); Antibiótico de Guardia 3–5; Suero oral 2–4, relief 4. Campaign bot: `--reserve` (2000), `--roster` (8), `--rotate` (2), hires the class it has fewest of, upgrades worn weapon/armor on the week's stock (`GEAR_UPGRADE_RATIO` 1.5); the P6-52 bot is `--reserve 1000 --roster 6 --rotate 0`. Test `test_progression` (caps, mods). Save version unchanged.
 - P6-52: balance pass #1 (`docs/playtests/2026-12-19-p6-52.md`). `progression.json`: `region_scaling` 0.15 / 0.09 / new `enemy_stress` 0.10; a difficulty may carry its own `region_scaling` (none set yet), `min_level_cap` (Veterano 5), `min_enemy_region_level` (Campeón 1); Aprendiz enemy stress 0.8; Veterano ×1.2 / ×1.12; Fragmentos 0 / 2 / 3. `balance.json`: `fragmentos.roaming_kill` 2, new `hub.idle_hp_relief_pct` 50. Boss tiers: Campanera and Segua summon on Campeón, Mayordomo Campeón +25 prot and a phase at 35%; Mayordomo 50 PV. Médica Josefina: Triage 8–12, Desfibrilar 8 stress relief, Suero oral 3. `GameState.provisions_slots_short` + the alforja line on the provisions card. Bot: hires a healer per 4 heroes; sim/bot `--gear` skip infernal and typed weapons. Tests pinned to old numbers: `test_fragmentos` (0/1/2 → 0/2/3), `test_boss_tiers` (Campeón phases), `test_hub` (a week at home also heals). Save version unchanged.
 - P7-08: QA regression suite. Tests run seeded (`tests/run_tests.gd -- --seed N|random`, `SaveService.seed_from_args`); `--long` adds a 2-session crash soak and `tools/perf_probe.gd`; UI smoke tests per screen (`tests/test_screens_title.gd`, `_hub.gd`, `_expedition.gd`, helpers `tests/screens_lib.gd`: press every button, close, no orphan nodes); screenshot regression set `tools/screens.gd` (28 screens into `build/screens`, not committed) + `tools/screens_diff.py`; `tools/ui_audit.gd` covers the town-event card and the ending screen. Flaky `test_upgrades` fixed at the source (curio gifts could be infernal gear). Doc 10 "QA", doc 14 §2 step 4. Save version unchanged.

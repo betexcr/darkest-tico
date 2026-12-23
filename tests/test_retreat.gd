@@ -60,6 +60,7 @@ func _run() -> void:
 	var gs = root.get_node("GameState")
 	var bal = load("res://scripts/domain/balance.gd")
 	gs.reset_party_from_catalog()
+	load("res://scripts/domain/balance.gd").override("arenas.chance", 0.0)  # P9-22 has its own test
 	gs.selected_difficulty_id = "aprendiz"
 	_check(gs.start_mission(), "start an expedition")
 	var start: String = gs.current_node_id
@@ -135,6 +136,7 @@ func _run() -> void:
 	cc._close_fight()
 
 	bal.reset()
+	bal.override("arenas.chance", 0.0)
 	cc.queue_free()
 	gs.end_mission_abandon()
 	print("%d failure(s)" % _fail)

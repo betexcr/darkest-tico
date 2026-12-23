@@ -1,0 +1,25 @@
+{
+  "_doc": "Class combos (P9-20, doc 01 §2.6): a companion's skill leaves an `opening` (a status, data/statuses.json) on an enemy and `skill` (data/skills.json, an attack known at hire) uses it. The bonus works once per opening, only for a hero other than the one who left it; the status itself stays. effect: dmg_pct (more damage), crit (points), party_relief (stress off every hero), heal_min/heal_max (PV for the worst-hurt hero), applies (one status on the enemy: status, chance, turns, value). Rules: scripts/domain/combos.gd. tools/validate_data.py checks that every class finishes at least one combo with a skill it knows at hire and can open one for a companion.",
+  "combos": [
+    {"id": "machete_al_senalado", "name": "Machete al Señalado", "opening": "fichado", "skill": "golpe_de_faena", "text": "Uno lo apunta y el machete llega sin preguntar.", "effect": {"dmg_pct": 25}},
+    {"id": "cana_amarrada", "name": "Caña Amarrada", "opening": "amarrado", "skill": "machetazo", "text": "Lo que está amarrado se corta parejo.", "effect": {"dmg_pct": 35}},
+    {"id": "sal_al_gusto", "name": "Sal al Gusto", "opening": "salado", "skill": "cucharonazo", "text": "«A esto lo que le faltaba era sal». La cuadrilla se ríe y se afloja un poco.", "effect": {"dmg_pct": 30, "party_relief": 2}},
+    {"id": "corriente_con_sal", "name": "Corriente con Sal", "opening": "salado", "skill": "corrientazo", "text": "La sal conduce: el chispazo le entra hasta los huesos.", "effect": {"dmg_pct": 30}},
+    {"id": "toro_mareado", "name": "Al Toro Mareado", "opening": "aturdido", "skill": "entrada_brava", "text": "Se le entra cuando no sabe ni para dónde queda la barrera.", "effect": {"dmg_pct": 30}},
+    {"id": "sospechoso_habitual", "name": "Sospechoso de Siempre", "opening": "fichado", "skill": "ronda_nocturna", "text": "Ya estaba en la libreta: el foco va directo a la cara.", "effect": {"dmg_pct": 20, "applies": {"status": "aturdido", "chance": 0.3, "turns": 1}}},
+    {"id": "cirugia_de_campana", "name": "Cirugía de Campaña", "opening": "sangrado", "skill": "bisturi", "text": "Donde ya hay herida se trabaja rápido, y sobra venda para el que la ocupe.", "effect": {"dmg_pct": 25, "heal_min": 3, "heal_max": 5}},
+    {"id": "deuda_de_sangre", "name": "Deuda de Sangre", "opening": "sangrado", "skill": "deuda_espiritual", "text": "Lo que el enemigo pierde se lo cobra el rezo para el más golpeado.", "effect": {"dmg_pct": 15, "heal_min": 2, "heal_max": 4}},
+    {"id": "sal_bendita", "name": "Sal Bendita", "opening": "salado", "skill": "liturgia_de_hierro", "text": "La sal ya estaba puesta: solo faltaba el amén.", "effect": {"dmg_pct": 30}},
+    {"id": "la_montana_responde", "name": "La Montaña Responde", "opening": "sangrado", "skill": "susurro_de_sibu", "text": "El monte reconoce al herido, y la cuadrilla se siente acompañada.", "effect": {"dmg_pct": 20, "party_relief": 2}},
+    {"id": "no_puso_atencion", "name": "No Puso Atención", "opening": "aturdido", "skill": "tarea_pendiente", "text": "Se quedó viendo para el ventanal y le cayó la tarea completa.", "effect": {"dmg_pct": 50}},
+    {"id": "a_la_direccion", "name": "A la Dirección", "opening": "fichado", "skill": "regla_en_mano", "text": "Con nombre y apellido, directo a la dirección.", "effect": {"dmg_pct": 25}},
+    {"id": "pieza_marcada", "name": "Pieza Marcada", "opening": "fichado", "skill": "llave_de_cruz", "text": "Con la pieza marcada se sabe dónde apretar.", "effect": {"crit": 8}},
+    {"id": "blanco_quieto", "name": "Blanco Quieto", "opening": "aturdido", "skill": "disparo_de_sendero", "text": "No se mueve ni la hoja: tiro limpio.", "effect": {"dmg_pct": 10, "crit": 20}},
+    {"id": "madera_curada", "name": "Madera Curada", "opening": "salado", "skill": "mazazo_de_taller", "text": "La madera con sal se raja por la veta.", "effect": {"dmg_pct": 35}},
+    {"id": "poda_de_raiz", "name": "Poda de Raíz", "opening": "sangrado", "skill": "tajo_de_podadera", "text": "Donde ya hay corte, la podadera termina el trabajo.", "effect": {"dmg_pct": 35}},
+    {"id": "pez_en_la_red", "name": "Pez en la Red", "opening": "amarrado", "skill": "garfiazo", "text": "Enredado no se va para ningún lado.", "effect": {"dmg_pct": 35}},
+    {"id": "olor_a_carnada", "name": "Olor a Carnada", "opening": "sangrado", "skill": "corte_de_escama", "text": "Con sangre en el agua, la mano ya sabe dónde cortar.", "effect": {"dmg_pct": 30}},
+    {"id": "res_enlazada", "name": "Res Enlazada", "opening": "amarrado", "skill": "garrochazo", "text": "Enlazada la res, la garrocha entra donde tiene que entrar.", "effect": {"dmg_pct": 35}},
+    {"id": "toro_vencido", "name": "Toro Vencido", "opening": "aturdido", "skill": "espuela_corta", "text": "Cuando afloja las patas, se le clava la espuela.", "effect": {"dmg_pct": 20, "crit": 8}}
+  ]
+}

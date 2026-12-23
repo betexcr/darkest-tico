@@ -1,7 +1,7 @@
 extends SceneTree
 
 ## UI smoke test, title screen and report cards (P7-08): the title screen with and without a
-## campaign (Continuar, Nueva campaña and its confirm card, Ajustes with every control
+## campaign (Continuar, the slot cards with Borrar and its confirm card, Ajustes with every control
 ## pressed, Créditos), the crash card, the "reporte guardado" cards and the newer-save card
 ## (P8-02), the ending screen (P6-42: choose an ending, back to the hacienda). Each one is
 ## opened, its buttons pressed (tests/screens_lib.gd), closed, and no orphan node is left.
@@ -50,41 +50,56 @@ func _run() -> void:
 	var title = TitleScene.instantiate()
 	title.save_override = false
 	var asked: Array = []
-	title.new_campaign_requested.connect(func(wipe): asked.append(wipe))
-	title.continue_requested.connect(func(): asked.append("continue"))
+	title.new_campaign_requested.connect(func(slot): asked.append("new %d" % slot))
+	title.continue_requested.connect(func(slot): asked.append("continue %d" % slot))
 	root.add_child(title)
 	await ui.settle()
 	_check(title.button("continue") == null and title.button("new") != null, "no Continuar without a campaign")
 	title.button("new").pressed.emit()
 	await ui.settle()
-	_check(asked == [false] and ui.windows(title).is_empty(), "Nueva campaña starts at once (nothing to lose, no card)")
+	_check(asked == ["new 1"] and ui.windows(title).is_empty(), "Nueva campaña starts at once in slot 1 (no card)")
+	title.button("new_3").pressed.emit()
+	_check(asked == ["new 1", "new 3"], "an empty slot's own button starts there")
 	await _gone(title, "title (first run)", base)
 
 	print("Title screen, with a campaign")
 	title = TitleScene.instantiate()
-	title.save_override = true
+	title.slots_override = [
+		{"slot": 1, "state": "ok", "week": 31, "colones": 18250, "regions_cleared": 5, "regions_total": 5, "won": true, "opened": 4, "saved_at": 1766300000},
+		{"slot": 2, "state": "broken"},
+		{"slot": 3, "state": "ok", "week": 6, "colones": 4200, "regions_cleared": 2, "regions_total": 5, "opened": 7, "saved_at": 1766200000}]
 	asked = []
-	title.new_campaign_requested.connect(func(wipe): asked.append(wipe))
-	title.continue_requested.connect(func(): asked.append("continue"))
+	title.new_campaign_requested.connect(func(slot): asked.append("new %d" % slot))
+	title.continue_requested.connect(func(slot): asked.append("continue %d" % slot))
 	root.add_child(title)
 	await ui.settle()
 	title.button("continue").pressed.emit()
-	_check(asked == ["continue"], "Continuar asks main.gd to continue")
+	title.button("open_1").pressed.emit()
+	_check(asked == ["continue 3", "continue 1"], "Continuar asks for the slot opened last, a card for its own")
 	title.button("new").pressed.emit()
 	await ui.settle()
-	var confirm: ConfirmationDialog = title.get_node_or_null("ConfirmNew")
-	_check(confirm != null and confirm.visible and asked == ["continue"], "Nueva campaña asks first")
+	var full: Window = title.get_node_or_null("SlotsFull")
+	_check(full != null and full.visible and asked.size() == 2, "with the three slots taken, Nueva campaña explains and starts nothing")
+	await ui.close_windows(title)
+	title.button("delete_1").pressed.emit()
+	await ui.settle()
+	var confirm: ConfirmationDialog = title.get_node_or_null("ConfirmDelete")
+	_check(confirm != null and confirm.visible, "Borrar asks first")
 	if confirm != null:
+		_check(confirm.get_cancel_button().has_focus(), "…with Cancelar focused")
 		confirm.get_cancel_button().pressed.emit()
 		await ui.settle()
-		_check(asked == ["continue"] and not is_instance_valid(confirm) or not confirm.visible, "…Cancelar keeps the campaign")
-	title.button("new").pressed.emit()
+	_check(title.button("open_1") != null, "…Cancelar keeps the campaign")
+	title.button("delete_2").pressed.emit()
 	await ui.settle()
-	confirm = title.get_node_or_null("ConfirmNew")
+	confirm = title.get_node_or_null("ConfirmDelete")
 	if confirm != null:
 		confirm.get_ok_button().pressed.emit()
 		await ui.settle()
-	_check(asked == ["continue", true], "…Empezar de cero asks for a wiped campaign")
+	_check(title.button("delete_2") == null and title.button("new_2") != null and title.button("open_1") != null and title.button("open_3") != null,
+		"…Borrar frees that slot only")
+	title.button("new").pressed.emit()
+	_check(asked.back() == "new 2", "and Nueva campaña takes it")
 	await ui.close_windows(title)
 
 	print("Ajustes (every control)")
@@ -121,13 +136,13 @@ func _run() -> void:
 	await ui.settle()
 	_check(saved != null and saved.visible, "…and its 'no se pudo' form")
 	await ui.close_windows(title)
-	var newer: ConfirmationDialog = ReportCard.newer_save_card(title, 999, func(): asked.append("quit"), func(): asked.append("newer"))
+	var newer: ConfirmationDialog = ReportCard.newer_save_card(title, 2, 999, func(): asked.append("quit"))
 	await ui.settle()
 	_check(newer != null and newer.visible, "the newer-save card opens")
 	if newer != null:
 		newer.get_ok_button().pressed.emit()
 		await ui.settle()
-	_check(asked.has("newer"), "…Empezar otra campaña takes its way out")
+	_check(not asked.has("quit") and ui.windows(title).is_empty(), "…Entendido goes back to the slots")
 	await _gone(title, "title (with a campaign) and its cards", base)
 
 	print("Ending screen (P6-42)")

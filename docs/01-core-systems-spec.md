@@ -77,6 +77,7 @@ Implemented (P1-03a). Rules: `scripts/domain/formation.gd`; combat: `combat_cont
   1. Higher base speed
   2. Higher resolve level
   3. Random
+- **Announced attacks** (P9-21, doc 05 §2.9): a hero that a boss or elite is aiming its announced attack at always plays before it lands.
 
 ### 2.3 Hit, Crit, and Damage
 
@@ -95,6 +96,8 @@ Implemented (P1-05) in `scripts/domain/combat_resolver.gd`:
 - **Crits** (owner 2026-11-11, Darkest Dungeon style):
   - A hero's crit relieves 3 stress for every living hero.
   - Enemies crit too: 5% base, or `crit` in `enemies.json` (bosses 8). An enemy crit deals ×1.5 damage and +10 stress to the hero hit (after stress resist and stress mods).
+
+- **Guard** halves physical damage until the hero's next turn; magic goes through it, except an announced attack (P9-21), whose damage and stress it halves either way.
 
 ### 2.4 Death's Door Equivalent
 
@@ -119,6 +122,16 @@ Implemented (P1-05, `CombatResolver.death_save_chance`):
 - Control: stun, pull, push, root. (Stun: Atarantado. Pull, push and shuffle: `move_target` / `shuffle_target`. Root: Amarrado. See §2.1.)
 - Utility: mark, guard, riposte, stealth, taunt.
 - Mental: fear, paranoia, panic spikes.
+
+### 2.6 Class Combos (P9-20)
+
+Two heroes working together: one leaves a status on an enemy (the **opening**), another uses a skill that makes the most of it (the **finisher**).
+
+- The finisher must be a different hero from the one who left the status. Any hero's skill or weapon effect can open, not items or curios.
+- One opening pays one combo. The status stays on the enemy, but it has to be left again to open another. A missed finisher doesn't spend it; a resisted status opens nothing.
+- Effects: more damage, more crit chance, a small heal for the worst-hurt hero, a little stress off the party, or one more status.
+- The action bar marks a skill with a combo ready (gold frame, two linked rings, first line of the tooltip); every finisher's tooltip explains its combo at all times; the log and a floating text name it when it lands. The Glosario lists them all.
+- Rules `scripts/domain/combos.gd`, data `data/combos.json` (table in doc 03), tests `tests/test_combos.gd`.
 
 ## 3) Stress and Affliction Model
 
@@ -181,6 +194,18 @@ Two additions (P5-02b), so that a dragging fight always ends:
 
 - **A second Colapso in the same fight is a death roll**, even if a companion healed the hero out of Al Borde in between. Without this, two heroes could revive each other every round. The mark clears when the fight ends.
 - **Dragging stress on a hero already at 200 is a Colapso.** Other stress at 200 does nothing more, as before.
+
+### 3.5 Bonds: Compadres and Pleitos (P9-11c)
+
+Two heroes who fight and camp together may become *compadres* (two women: *comadres*) or start a *pleito*. Rules: `scripts/domain/bonds.gd`; numbers: `data/balance.json` `bonds.*`; saved in `GameState.bonds`, one entry per pair of hero uids.
+
+- **Forming:** after a won fight (8%) or a quiet night at the fogata (25%), one pair of the party with no bond gets one. It is a pleito 35% of the time, 65% when one of the two has a Quebranto or 60 stress or more. At most 2 bonds per hero.
+- **In a fight,** while both stand: compadres +1 accuracy, +1 dodge, −5% stress; a pleito −1 accuracy, +5% stress. Each kind counts once per hero: two compadres help no more than one.
+- **Death:** when a hero falls, each standing compadre gains 12 stress (once; also when a trap or a curio kills).
+- **At the fogata:** after a quiet night compadres lose 5 stress each and rivals gain 3. Caring for a rival with a camp skill ends the pleito 35% of the time.
+- **In town** (when the week ends): a pleito ends if both spent the week at the Iglesia or the Cantina (not necessarily the same one), 50% if only one did. Two heroes at the Cantina the same week become compadres 25% of the time.
+- A hero who dies or is dismissed takes their bonds along; coming back from the graveyard doesn't restore them.
+- Shown on the hero sheet and the hero card (▲ / ▼), in the expedition's hero info, on the result cards and in the week's report. The heroes comment on it (doc 08 §2.1).
 
 ## 4) Expedition Map Structure
 
@@ -245,6 +270,8 @@ Hero accuracy is in points (owner 2026-11-12); each point is 2% to hit (`combat.
 - **Loot** multiplies the colones from fights and curios.
 - **Penumbra and darker** count as low light for the camp ambush.
 
+Each tier also looks different: the candlelight on the scenery and the fighters closes in and cools as the Luz drops (P9-72, look only; doc 10 "Candlelight and weather").
+
 ### 4.6 Travel hunger
 
 Implemented (P1-18, owner 2026-11-12: DD hunger checks). Data: `data/balance.json` `hunger`, region `provisions`; rules: `scripts/domain/camping_system.gd` (`travel_meal`).
@@ -268,24 +295,44 @@ Implemented (P2-01, P2-09). Data: `data/traps.json`, `data/curios.json`. Both us
   - **Desarmar:** chance = the party's best *trampa* value (each class's trap skill) + the Luz tier's bonus − the trap's difficulty, clamped 5–95%. Success clears the room and calms whoever spotted the trap. Failure springs it.
   - **Pasar con cuidado:** costs 10 Luz, and the trap still springs 30% of the time.
 
+### 4.8 Leaving and coming back (P9-13)
+- The expedition saves itself on entering a room and with every result. The player can close the game or go back to the title anywhere; *Continuar* brings the party back to the same room, card or camp.
+- Results are saved before they are shown, and the expedition has its own dice: closing the game doesn't change what a curio, a trap or a night brings.
+- A fight that was cut short starts over from round 1, with the party as it went in and the same dice. The same decisions bring the same fight.
+- Only "Abandonar expedición" (§5.3) gives an expedition up.
+
 ## 5) Mission and Objective System
+
+Built in P9-10 (2026-12-22). Numbers and texts: `data/missions.json`; rules: `scripts/domain/missions.gd`; the code's shape: doc 13 §3.9.
+
+**The week's offers.** Every week the hacienda gets 3 *encargos* (`offers.per_week`) spread over the open regions, each with a type and a length, and the player picks one on the board ("Encargo:" in the hub's bar). Next to them there is always one **boss hunt** per open region, cleared or not. A card says what to do, how many rooms, the pay, the experience, the Reliquias, an item when there is one, and the provisions it takes.
+
+**Only the boss hunt** clears a region, opens the next ones, and gives the grandfather's memories, the pieces of the portal key and Fragmentos Infernales. The Portón offers only its acts.
+
+**When the objective is met** the party chooses: go home and get paid, or keep exploring. Nothing is paid until they go home, so if they fall while staying, the mission is lost. "Abandonar expedición" becomes "Volver a la hacienda".
+
+**A room of the mission** (marked **E** on the map) offers 2–4 choices. A choice's cost is always on its button (an item, Luz, part of the pay); what may go wrong never is (owner 2026-11-22). Every room has a choice that costs neither an item nor Luz, so nobody gets stuck, and "Dejarlo para después" leaves the room as it is.
 
 ### 5.1 Mission Types
 
-- Explore X% of map.
-- Purge corrupted altar.
-- Recover relic set.
-- Defeat roaming elite.
-- Kill regional boss.
-- Escort survivor to exit.
+| Type | What the party does | What makes it different |
+|---|---|---|
+| **Vencer al jefe** (`jefe`) | Reach the boss and beat it | The region's fixed map size (10–13 rooms), as before P9-10 |
+| **Reconocer el terreno** (`explorar`) | Map 85 / 80 / 75% of the rooms | A cleared room counts, and so does one seen from a *mirador* (1 / 2 / 3 on the map): draw it with care (−15 Luz, 2 rooms around), climb higher (3 rooms around, may end in a fall) or take a look (the rooms next door). It trades Luz and risk for fewer rooms to walk |
+| **Limpiar los altares** (`altares`) | Clean 1 / 2 / 3 altars, far from the entrance and on the map from the start | A race against the Luz: each altar still standing takes 3 / 2 / 1 more Luz on every move. Holy water cleans one at once; breaking it wakes an elite; praying it backwards costs stress and may leave a curse for 3 fights |
+| **Los santos robados** (`santos`) | Pick up 3 / 4 / 6 wooden saints spread over the map | Each one takes 2 alforja spaces until they go home (with no room, the party leaves things behind). In rooms already cleared, 4% per saint carried that something catches up with them (at most 1 / 2 / 3 times). Wrapping costs Luz or a bandage; carrying it as it is may chip it (−10% pay) |
+| **Espanto suelto** (`caza`) | Find and beat a named elite (two per region, 120% of an elite's PV; alone on short missions, with one companion on the others) | It walks from room to room and is not on the map. 2 / 3 / 4 trails say which way and how far it is; with 2 / 2 / 3 read it is on the map. Read one (−12 Luz), leave bait (2 gallo pinto: it also comes near) or shout (stress; it attacks here and now). Whoever knows more strikes first: tracked or baited, the party; with no trail read or after shouting, the beast. After 5 rounds it runs far away, keeps its wounds (up to 70%) and stays on the map. It replaces the region's roaming mini-boss and gives no Fragmentos |
+| **Sacar a un vecino** (`vecino`) | Find a named neighbour in a far room and bring them back to the entrance alive | They have PV (26 × the difficulty's enemy damage) and never fight. Getting them out: beat 3 guards, sneak (−20 Luz, may end in a surprise fight and a wound) or sign a voucher (−35% pay). Then they walk, or a hero carries them: half the damage, but −2 speed and −4 dodge for that hero. In fights, 22% of the enemies' single-target attacks go to them unless a hero is on Guard. On the way back the guards come after them: +7% per move, in rooms already cleared, at most 1 / 2 / 3 times. A bandage heals 35%, a night at the fogata 50%. Arriving with 75% of their PV pays 15% more. If they die the mission is lost and everyone gains 15 stress; going home without them, once found, costs 10 |
 
 ### 5.2 Mission Length Tiers
 
-- Short: 8-12 nodes
-- Medium: 13-18 nodes
-- Long: 19-26 nodes
+| Length | Rooms | Camps / firewood | Elites | Pay | XP | Extra Reliquias | Extra item |
+|---|---|---|---|---|---|---|---|
+| Corta | 8–12 | 0 / 0 | 1 | ×0.7 | ×0.5 | 0 | no |
+| Media | 13–18 | 1 / 1 | 1 | ×1.2 | ×1 (the difficulty's XP, as a boss hunt) | +1 | 40% |
+| Larga (from week 3) | 19–26 | 2 / 2 | 2 | ×1.8 | ×1.5 | +2 | always |
 
-Longer missions increase reward multipliers and roster fatigue.
+The pay is the region's objective pay × the length × the type (`reward_mult`) × the difficulty. The recommended provisions scale with the length too (×0.75 / ×1.2 / ×1.8), plus what the type needs.
 
 ### 5.3 Failure/Retreat
 
@@ -385,6 +432,14 @@ Implemented (P3-04). Data: `data/progression.json` `skill_ranks` (and an optiona
 - Save v8 stores `skill_ranks` per hero. Older saves load at rank 1.
 - **Rank cap (P3-16, owner 2026-11-20):** the Casa Comunal teaches up to rank 3 at first. Its upgrade *Maestría de Oficio* raises the cap to 4 and then 5 (`data/upgrades.json`, `GameState.skill_rank_cap()`); *Plan de Formación* takes up to 50% off rank prices. A hero already above the cap (a town-event veteran, a save from before v15) keeps their ranks but can't buy more until the cap catches up. Saves before v15 get the Maestría levels their best trained skill already needs.
 - **Skills to learn (P3-17, owner 2026-11-23):** every class has 7 skills: the 4 a recruit knows (`skill_ids`, basic attack first) and 3 more (`extra_skill_ids`) learned once per hero at the Casa Comunal for `hub.skill_learn_cost` (1,000 ₡) × the hero's resolve-tier price × *Plan de Formación* × the town event's Casa Comunal price (`GameState.skill_learn_cost`). A hero brings 4 of the skills they know (`hero.skill_ids`; all of them in `hero.skill_known`). Swapping is free in town (Casa Comunal "Llevar…"), never on an expedition, and slot 1 always holds the basic attack. A loadout must still hit enemy position 1 from one of the class's positions (every basic attack already does). Ranks belong to the skill: a skill left at home keeps its rank and can still be trained. Rules: `scripts/domain/skill_loadout.gd`. A hero attack's own `element` (e.g. *Agua Bendita del Tubo*, sagrado) replaces the weapon's. Save v19 stores `skill_known`; older saves know and bring the class's 4.
+
+### 6.4 Paths of the trade (P9-31, "Caminos del oficio")
+
+From Resolución 4 (`balance.json` `specializations.min_level`) a hero picks one of the two paths of their class at the Casa Comunal: free, asked once in a confirmation, and for good. A path changes one or two of the class's 7 skills and adds a small stat bonus; it never adds a skill. The list is in doc 03 ("Los caminos").
+
+- Data: `data/specializations.json`; rules: `scripts/domain/specializations.gd`; `hero.spec` holds the path id ("" = none yet).
+- A path's skill fields are written over `data/skills.json` before the rank bonus (`GameState.base_skill` → `SkillRanks.ranked`), so ranks bought before or after keep counting. The changes apply only while the hero brings that skill.
+- The bonus is summed in `GameState.recompute_stats` with equipment and quirks.
 
 ## 7) Balancing Guardrails (Initial)
 

@@ -14,6 +14,8 @@ extends RefCounted
 ##          It calls a retreat (P5-04) when the fight has gone wrong: a hero died in it,
 ##          two heroes are Al Borde, or it is dragging with someone at RETREAT_STRESS or more.
 ##          Set `retreats` to false to make it fight to the end.
+##          P9-21: it guards against an announced attack that would hurt this hero badly and
+##          values a stun that cancels one.
 ##   basic: the first usable attack on the current target.
 ## Nothing to hit: smart first steps back into a position where one of its attacks works
 ## (after a push or a shuffle), else uses any support skill that helps, then Moverse, then
@@ -24,11 +26,19 @@ const StatusEffectsScript := preload("res://scripts/domain/status_effects.gd")
 const ItemEffectsScript := preload("res://scripts/domain/item_effects.gd")
 const StressSystemScript := preload("res://scripts/domain/stress_system.gd")
 const FormationScript := preload("res://scripts/domain/formation.gd")
+const CombosScript := preload("res://scripts/domain/combos.gd")
+const TelegraphScript := preload("res://scripts/domain/telegraph.gd")
 
 ## Smart policy: heal an ally below this share of PV (or Al Borde)…
 const HEAL_BELOW := 0.4
 ## …and calm one at or above this stress.
 const CALM_AT := 50
+## Announced attacks (P9-21): brace when the hit, times this, would drop the hero…
+const BRACE_LETHAL := 1.15
+## …and is at least this share of their full PV.
+const BRACE_SHARE := 0.2
+## An opening for a companion's combo (P9-20) is worth this much damage.
+const OPENING_VALUE := 1.0
 ## In a dragging fight, a hero at this stress or more is reason to leave.
 const RETREAT_STRESS := 150
 ## Once the fight drags: heal only below this share of PV (or Al Borde).
@@ -71,6 +81,10 @@ func act(hero: Dictionary) -> void:
 		var sk: Dictionary = gs.hero_skill(hero, str(sid))
 		if not sk.is_empty() and cc.skill_usable(hero, sk):
 			usable.append(sk)
+	if mode == "smart" and _should_brace(hero):
+		_count(hero, "Guardia (ataque anunciado)")
+		cc.guard()
+		return
 	if mode == "smart" and _smart_support(hero, usable):
 		return
 	var best: Dictionary = {}
@@ -127,6 +141,37 @@ func act(hero: Dictionary) -> void:
 	cc.guard()
 
 
+## P9-21: whether to Guard against an announced attack: only when the blow could drop a
+## hero who is still standing and is big for them (a guard spends the turn).
+func _should_brace(hero: Dictionary) -> bool:
+	var hp: float = float(hero.get("hp", 0))
+	for e in cc.enemies:
+		var p: Dictionary = TelegraphScript.prepared(e)
+		if p.is_empty() or hp <= 0.0 or StatusEffectsScript.has(e, "aturdido"):
+			continue
+		if not TelegraphScript.is_party_wide(p) and int(p.get("target_uid", -1)) != int(hero.get("uid", -2)):
+			continue
+		var d: float = TelegraphScript.expected_damage(e)
+		if d * BRACE_LETHAL >= hp and d >= BRACE_SHARE * float(hero.get("hp_max", 1)):
+			return true
+	return false
+
+
+## P9-21: what stunning `t` now saves, in expected damage: its announced attack, times the
+## chance that `sk` stuns it.
+func _cancel_value(sk: Dictionary, t: Dictionary) -> float:
+	var p: Dictionary = TelegraphScript.prepared(t)
+	if p.is_empty() or StatusEffectsScript.has(t, "aturdido"):
+		return 0.0
+	var chance: float = 0.0
+	var aps = sk.get("applies", null)
+	for ap in (aps if aps is Array else [aps]):
+		if ap is Dictionary and str(ap.get("status", "")) == "aturdido":
+			chance = float(ap.get("chance", 1.0)) * (1.0 - StatusEffectsScript.resist_chance(t, "aturdido") / 100.0)
+	var heads: int = FormationScript.living(cc.party).size() if TelegraphScript.is_party_wide(p) else 1
+	return chance * heads * TelegraphScript.expected_damage(t) * 0.8
+
+
 ## Heal the worst-hurt ally, calm the most stressed one, or open with a buff. True if acted.
 func _smart_support(hero: Dictionary, usable: Array) -> bool:
 	var living: Array = cc.party.filter(func(h): return not h.get("dead", false))
@@ -181,6 +226,8 @@ func _smart_support(hero: Dictionary, usable: Array) -> bool:
 		for sk in usable:
 			if str(sk.get("kind", "")) == "buff" and str(sk.get("target", "self")) in ["self", "party"]:
 				var ap = sk.get("self_applies", sk.get("applies", null))
+				if ap is Array and not ap.is_empty():
+					ap = ap[0]
 				if ap is Dictionary and not StatusEffectsScript.has(hero, str(ap.get("status", ""))):
 					_count(hero, str(sk.get("name", "?")))
 					cc.use_skill(sk, hero)
@@ -316,11 +363,31 @@ func attack_score(hero: Dictionary, sk: Dictionary, t: Dictionary) -> float:
 	var dod: int = int(t.get("dodge", 0)) + StatusEffectsScript.stat(t, "dodge")
 	var sk_acc: int = int(sk.get("skill_accuracy", 0)) + (int(am.get("accuracy", 0)) if moved else 0)
 	var exp_dmg: float = avg * CombatResolverScript.hit_chance(acc, sk_acc, dod)
+	# P9-20: a ready combo hits harder; leaving an opening a companion can use is worth a bit.
+	var combo: Dictionary = CombosScript.ready(hero, sk, t)
+	exp_dmg = exp_dmg * (1.0 + CombosScript.effect(combo, "dmg_pct") / 100.0 + CombosScript.effect(combo, "crit") / 200.0)
+	exp_dmg += _opening_value(hero, sk, t)
 	var kill: float = 100.0 if avg >= float(t.get("hp", 0)) else 0.0
 	# An on_kill skill (Aguas Tranquilas) is the one to finish a marked enemy with.
 	if kill > 0.0 and sk.get("on_kill", null) is Dictionary and (not bool(sk["on_kill"].get("marked_only", false)) or StatusEffectsScript.has(t, "fichado")):
 		kill += 10.0
-	return exp_dmg + kill - float(t.get("hp", 0)) * 0.01
+	return exp_dmg + kill + _cancel_value(sk, t) - float(t.get("hp", 0)) * 0.01
+
+
+## P9-20: what the openings `sk` may leave on `t` are worth: OPENING_VALUE per status that a
+## living companion brought a finisher for and that isn't open yet.
+func _opening_value(hero: Dictionary, sk: Dictionary, t: Dictionary) -> float:
+	var v: float = 0.0
+	var aps = sk.get("applies", null)
+	for ap in (aps if aps is Array else [aps]):
+		if not ap is Dictionary:
+			continue
+		var st: String = str(ap.get("status", ""))
+		var mates: Array = cc.party.filter(func(h): return not is_same(h, hero) and not h.get("dead", false))
+		if not (t.get("_openings", {}) as Dictionary).has(st) and CombosScript.all().any(func(c): return str(c["opening"]) == st \
+				and mates.any(func(h): return (h.get("skill_ids", []) as Array).has(c["skill"]))):
+			v += OPENING_VALUE * float(ap.get("chance", 1.0)) * (1.0 - StatusEffectsScript.resist_chance(t, st) / 100.0)
+	return v
 
 
 ## P6-51: a rough worth of a skill to a hero of this class, for the campaign bot's loadout
@@ -376,4 +443,50 @@ static func loadout_value(sk: Dictionary, template: Dictionary) -> float:
 			v += 3.0 * (1.5 if target == "party" else 1.0)  # a buff (chiva, respondón, santiguado…)
 	if sk.get("expedition_buff", null) is Dictionary or int(sk.get("trinket_boost_pct", 0)) > 0:
 		v += 2.0
+	return v
+
+
+# --- Paths (P9-31) ------------------------------------------------------------------------
+
+## What a point of each path stat is worth next to loadout_value's scale (rough).
+const PATH_STAT_VALUE := {"damage": 1.5, "crit": 0.3, "accuracy": 0.3, "speed": 0.4, "dodge": 0.3, "hp_max": 0.35, "prot": 0.25, "stress_resist": 0.12}
+## A path another hero of the class already took: the cuadrilla would rather have both.
+const PATH_TAKEN := 1000.0
+
+
+## The path the campaign bot takes for this hero ("" when their class has none): the one that
+## improves most the skills they bring and their stats, unless a companion already has it.
+static func best_path(game, hero: Dictionary, roster: Array) -> String:
+	var best: String = ""
+	var best_v: float = -INF
+	for p in game.SpecializationsScript.paths_for(str(hero.get("hero_id", ""))):
+		var v: float = 0.0
+		for sid in game.SpecializationsScript.skill_ids(p):
+			if (hero.get("skill_ids", []) as Array).has(str(sid)):
+				var raw: Dictionary = game.get_skill(str(sid))
+				var tmpl: Dictionary = game.get_hero_template(str(hero.get("hero_id", "")))
+				v += _value_with_statuses(game.SpecializationsScript.changed(raw, p), tmpl) - _value_with_statuses(raw, tmpl)
+		for k in p.get("bonus", {}):
+			v += float(PATH_STAT_VALUE.get(str(k), 0.0)) * int(p["bonus"][k])
+		if roster.any(func(h): return not is_same(h, hero) and not h.get("dead", false) and str(h.get("spec", "")) == str(p["id"])):
+			v -= PATH_TAKEN
+		if v > best_v:
+			best_v = v
+			best = str(p["id"])
+	return best
+
+
+## loadout_value counting every status of a skill that leaves more than one.
+static func _value_with_statuses(sk: Dictionary, template: Dictionary) -> float:
+	var bare: Dictionary = sk.duplicate(true)
+	bare.erase("applies")
+	bare.erase("self_applies")
+	var v0: float = loadout_value(bare, template)
+	var v: float = v0
+	for key in ["applies", "self_applies"]:
+		var raw = sk.get(key, [])
+		for ap in (raw if raw is Array else [raw]):
+			var one: Dictionary = bare.duplicate(true)
+			one[key] = ap
+			v += loadout_value(one, template) - v0
 	return v
