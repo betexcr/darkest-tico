@@ -265,7 +265,48 @@ func _run() -> void:
 	st.reset_to_defaults()
 	main.queue_free()
 	await _settle(4)
+	await _after_the_ending()
 	_end()
+
+
+## P9-12: the clauses of an Otra vuelta, and the descent's row, landing and bar.
+func _after_the_ending() -> void:
+	print("After the ending")
+	var host := Control.new()
+	host.set_anchors_preset(Control.PRESET_FULL_RECT)
+	root.add_child(host)
+	var started: Array = []
+	load("res://scripts/ui/round_card.gd").open(host, 2, func(ids): started.append(ids))
+	await _press(JOY_BUTTON_DPAD_DOWN)
+	await _all_reachable("Otra vuelta")
+	await _go_press(_win().find_child("sin_apelacion", true, false), "a clause")
+	await _go_press(_win().get_ok_button(), "Empezar")
+	_check(started == [["sin_apelacion"]], "signed and started with the pad: %s" % [started])
+	host.queue_free()
+	gs.reset_party_from_catalog()
+	for r in gs.MissionsScript.data()["regions"]:
+		gs.regions_cleared[r] = {"aprendiz": 1}
+	gs.story_flags = {"campaign_won": true}
+	gs.select_mission("pozo")
+	gs.start_mission()
+	var ex: Control = load("res://scenes/expedition/expedition_screen.tscn").instantiate()
+	root.add_child(ex)
+	await _settle(6)
+	gs.current_node_id = gs.descent_stairs()
+	gs.visited_node_ids.append(gs.current_node_id)
+	ex._mission.descent.open_landing("La Segua")
+	await _press(JOY_BUTTON_DPAD_DOWN)
+	await _all_reachable("landing")
+	await _go_press(_button_with("Quedarse", ex), "Quedarse")
+	await _settle(4)
+	_check(_focus() == null, "back on the map the d-pad walks")
+	await _axis(JOY_AXIS_TRIGGER_RIGHT, 1.0)
+	await _all_reachable("map, on the landing")
+	await _go_press(ex.find_child("GoDown", true, false), "Bajar")
+	_check(gs.descent_floor() == 2, "down to floor 2 with the pad")
+	ex.queue_free()
+	gs.end_mission_abandon()
+	await _settle(4)
 
 
 ## P9-91: a Deck that goes to sleep with the stick held, and the text it starts with.
