@@ -21,7 +21,7 @@ Newest entry first. Every agent session ends by adding an entry here (rules: [..
 - **Agent / branch:** Claude Code / `betomm/blissful-dijkstra-f06pdx` (sprites merged into `main` at b249b41 on the owner's word; P8-11 is not in `main` yet)
 - **Status after session:** P8-11 review. P6-21, P6-22, P6-23, P6-25, P8-08 still open: the art queue is running.
 - **Changed:** `assets/fonts/tico_symbols.ttf` + licence, `tools/build_symbol_font.py`, `ui_theme.gd` `add_symbols()`, `tooltip_styler.gd`, credits in `settings_card.gd`, export presets (ship the licence), `tests/test_symbol_font.gd`, English for two texts. Pistera redrawn with black hair; Sabanero redrawn without horses; face pass on both.
-- **Verified:** the font, contrast and UI audit tests pass; the full suite was still running when this was written; validator 0 errors, 2 warnings (press pictures). Symbols rendered on Linux with system fonts switched off.
+- **Verified:** full suite 74 of 74 (three shards); validator 0 errors, 2 warnings (press pictures). Symbols rendered on Linux with system fonts switched off.
 - **Not verified / risks:** the symbols on Windows and Mac. No exported build was made. The Sabanero's vest is tan in four of his poses and blue denim in his portrait: twelve redraws all came out tan.
 - **Decided for the owner:** symbols come from DejaVu Sans regular, not bold (₡ reads better at small sizes). The P7-07 retune this branch had pending is dropped: P9-98 rebalanced every tier.
 - **Decisions needed:** is the Sabanero's tan vest fine, or should it be recoloured blue?
