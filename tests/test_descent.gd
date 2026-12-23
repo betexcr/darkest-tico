@@ -62,6 +62,7 @@ func _run() -> void:
 	seed(1)
 	_rules()
 	_doors()
+	_stories()
 	_floors()
 	_money()
 	await _screen()
@@ -116,6 +117,29 @@ func _doors() -> void:
 		never = never and gs.mission_offers.size() == 3 and not gs.mission_offers.any(func(o): return str(o["type"]) == "pozo")
 	_check(never and not MissionsScript.offer_types().has("pozo"), "never one of the week's offers")
 	_check(MissionsScript.clean_offer({"type": "pozo", "length": "corta", "region": "bosque"}, ["bosque"]).is_empty(), "…nor in a tampered save")
+
+
+## A hero's story (P9-30) and the descent, side by side.
+func _stories() -> void:
+	print("Personal quests")
+	_won()
+	var h: Dictionary = gs.party[0]
+	h["resolve_level"] = 6
+	gs.select_mission("pozo")
+	_check(not gs.ClassQuestsScript.has_story(gs.party[1]) and gs.quest_news() == h and gs.expedition_block_reason() == "", "a story to tell does not hold the descent back")
+	var before: Dictionary = gs.ClassQuestsScript.state(h).duplicate()
+	_check(gs.start_mission() and gs.in_descent() and not gs.is_quest() and gs.quest_hero().is_empty(), "the descent is nobody's story")
+	_reach_stairs()
+	gs.finish_floor()
+	var fell: bool = bool(h["dead"])
+	h["dead"] = true
+	_check(not gs.mission_update() and not bool(gs.mission["failed"]), "and it goes on if that hero falls")
+	h["dead"] = fell
+	gs.complete_mission()
+	gs.end_mission_abandon()
+	_check(gs.ClassQuestsScript.state(h) == before, "it neither tries nor ends it")
+	_check(gs.pick_quest(h) == "" and not gs.descent_picked() and gs.start_mission() and gs.is_quest() and not gs.in_descent(), "that week or another, the story can be picked instead")
+	gs.end_mission_abandon()
 
 
 func _floors() -> void:

@@ -142,6 +142,11 @@ func _slots_and_records() -> void:
 	var neighbour: Dictionary = gs.ResidentsScript.all()[0]
 	gs.ResidentsScript.hear(gs.residents, str(neighbour["id"]), str(neighbour["steps"][0]["id"]), "", 60)
 	_check(not (gs.residents["heard"] as Array).is_empty(), "the residents have talked in that one")
+	var teller: Dictionary = gs.party[0]
+	teller["resolve_level"] = 6
+	var ending: Dictionary = gs.ClassQuestsScript.ending(str(teller["hero_id"]), "a")
+	gs.ClassQuestsScript.state(teller).merge({"tries": 2, "retry": 55, "ending": "a", "owed": str(ending["item"]), "seen": true, "told": true}, true)
+	gs.add_item(str(ending["item"]), 1)
 	svc.save_game()
 	_check((rec.get_record("wins", []) as Array).is_empty() and svc.another_round_open(), "an older won save opens it")
 	_check(bool(rec.get_record("round_open", false)), "and it stays open if that save is deleted")
@@ -154,6 +159,8 @@ func _slots_and_records() -> void:
 	_check(svc.active_slot == 2 and gs.clauses == ["doble_diezmo", "sin_apelacion"] and gs.week == 1, "Otra vuelta starts in the empty slot with its clauses")
 	_check(gs.colones == gs.BalanceScript.int_of("hub.start_colones") and gs.reliquias == 0 and gs.story_flags.is_empty() and gs.roster.size() == 4 and gs.building_levels.is_empty(), "nothing else comes along")
 	_check((gs.residents["heard"] as Array).is_empty() and (gs.residents["chose"] as Dictionary).is_empty(), "the town's residents start their stories again")
+	_check(gs.roster.all(func(h): return gs.ClassQuestsScript.state(h) == gs.ClassQuestsScript.clean(null, str(h["hero_id"]))) and gs.quest_news().is_empty()
+		and gs.item_count(str(ending["item"])) == 0, "no hero has begun a personal quest, and no memento of the old ones is around")
 	_check(Clauses.condena(svc.slot_info(2)["clauses"]) == 5 and Clauses.condena(svc.slot_info(1)["clauses"]) == 0, "slot 2's card knows its Condena")
 	_check(int(svc.slot_info(1)["week"]) == 60 and bool(svc.slot_info(1)["won"]), "the won campaign is untouched")
 	_check(main.find_child("ClausesChip", true, false) != null and main.find_child("ClausesChip", true, false).tooltip_text.contains(str(Clauses.get_clause("sin_apelacion")["name"])), "the hub shows the Condena and what was signed")
