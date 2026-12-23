@@ -1201,7 +1201,7 @@ msgstr "%s is not coming back to the hacienda."
 msgid "%s no va en ese espacio."
 msgstr "%s doesn't go in that slot."
 
-#: scripts/state/quest_state.gd:307
+#: scripts/state/quest_state.gd:308
 #, c-format
 msgid "%s no volvió. Lo que había que hacer se hizo; contarlo le toca a los demás."
 msgstr "%s didn't come back. What had to be done got done; telling it falls to the others."
@@ -1408,7 +1408,7 @@ msgstr "%s suffers the hangover (-%d HP)."
 msgid "%s tiene algo que contar"
 msgstr "%s has something to tell"
 
-#: scripts/state/quest_state.gd:327
+#: scripts/state/quest_state.gd:328
 #, c-format
 msgid "%s tiene algo que contar."
 msgstr "%s has something to tell."
@@ -4916,7 +4916,7 @@ msgstr "The hacienda goes on: you can keep playing with your crew."
 msgid "La historia de %s"
 msgstr "%s's story"
 
-#: scripts/state/quest_state.gd:323
+#: scripts/state/quest_state.gd:324
 #, c-format
 msgid "La historia de %s quedó a medias; en %d semana puede volver a intentarlo."
 msgid_plural "La historia de %s quedó a medias; en %d semanas puede volver a intentarlo."
