@@ -13637,7 +13637,7 @@ msgstr "Drugstore"
 #: data/class_quests.json
 msgctxt "data:class_quests:quests.medica_josefina.mission.rooms.botica:text"
 msgid "Estantes al suelo, frascos con etiqueta a mano y una hielera que sigue fría sin que nadie sepa por qué. En el mostrador, un aviso: «No se fía ni a los muertos». Alguien tachó el «ni» y puso «solo»."
-msgstr "Shelves on the floor, bottles with handwritten labels and a cooler that is still cold for reasons nobody can explain. On the counter, a notice: \"NO CREDIT, NOT EVEN TO THE DEAD\". Someone has crossed out three words and written in \"ONLY\"."
+msgstr "Shelves on the floor, bottles with handwritten labels and a cooler that is still cold for reasons nobody can explain. On the counter, a notice: \"NO CREDIT, NOT EVEN TO THE DEAD\". Someone has crossed out \"NOT EVEN\" and written \"ONLY\"."
 
 #: data/class_quests.json
 msgctxt "data:class_quests:quests.medica_josefina.mission.rooms.botica.options.inventario:label"
