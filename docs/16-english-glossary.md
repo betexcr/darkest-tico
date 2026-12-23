@@ -225,6 +225,16 @@ UI and rules:
 | building states | Run-down / Back on its feet / In its prime | | ficha (queue), cupo | ticket, slot |
 
 After the campaign: *Otra vuelta* → Another round (a new campaign with clauses) · *cláusula* → clause · *condena* → sentence (the notaries' word, and the number) · *El Pozo sin Fondo* → The Bottomless Well · *piso* → floor · *descanso* → landing · *guardado* (the pay of a floor) → banked · *marca* → record.
+
+| Clause | English | | Clause | English |
+|---|---|---|---|---|
+| Otra vuelta (the mode) | Another round | | Condena (the number) | Sentence |
+| Candelas racionadas | Rationed Candles | | Cuartos clausurados | Sealed Rooms |
+| Viático recortado | Reduced Per Diem | | Precio de turista | Tourist Prices |
+| Doble diezmo | Double Tithe | | Reliquias en custodia | Relics in Custody |
+| Notificación nocturna | Notice Served by Night | | Vigencia prolongada | Extended Validity |
+| Cobro por la fuerza | Collection by Force | | Sin apelación | No Appeal |
+
 Gamepad: *mando* → gamepad · *cruceta* → D-pad · *palanca* → stick · *gatillos* → triggers · *Vista* → View; the action ids (`pad_x`, `ui_accept`, `move`) in `en.po` stay as they are.
 
 - **`{he|she}` forms.** Texts about one hero may hold `{word for a man|word for a woman}`: epitaphs, the resident texts that name a fallen hero, and personal quests (`EpitaphsScript.gendered`). The Spanish and English forms need not match in number; `{name}` must appear as often as in the Spanish (the checker counts it). **Hero lines (`barks.json`) only know `{name}`**: write them so they fit anyone. Everywhere else an unknown hero is "they".
