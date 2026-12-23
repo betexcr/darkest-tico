@@ -44,8 +44,8 @@ static func _slot_theme() -> Theme:
 		"disabled": [UiThemeScript.FILL_DISABLED, UiThemeScript.EDGE_DISABLED, 1]}
 	for st in looks:
 		var sb: StyleBoxFlat = UiThemeScript.button_box(looks[st][0], looks[st][1], looks[st][2])
-		sb.content_margin_left = 2
-		sb.content_margin_right = 2
+		sb.content_margin_left = 0  # (P9-91: "Armad." keeps capitals of 9 px on the Deck)
+		sb.content_margin_right = 0
 		th.set_stylebox(st, "Button", sb)
 	th.set_stylebox("panel", "TooltipPanel", StyleBoxEmpty.new())
 	_theme_cache = th
@@ -59,7 +59,7 @@ func show_hero(h: Dictionary) -> void:
 	_item_id = id
 	if id == "":
 		text = tr(str(SHORT.get(slot, slot)))
-		tooltip_text = tr("%s\nVacío. Arrastra aquí un artículo de la alforja.") % tr(str(LABELS.get(slot, slot)))
+		tooltip_text = Gamepad.say(tr("%s\nVacío. Arrastra aquí un artículo de la alforja."), tr("%s\nVacío.")) % tr(str(LABELS.get(slot, slot)))
 		modulate = Color(1, 1, 1, 0.6)
 		TooltipCardScript.fit_font_size(self, 10, 9)
 		return
@@ -82,8 +82,21 @@ func _make_custom_tooltip(for_text: String) -> Object:
 	return TooltipCardScript.from_text(for_text)
 
 
+## P9-81: X with a gamepad (and A on an empty slot) picks from the alforja what fits here.
+func pad_menu(host: Node) -> void:
+	if host != null and not hero.is_empty():
+		preload("res://scripts/ui/item_menu.gd").open(self, host.slot_options(hero, slot))
+
+
+func pad_hint() -> String:
+	return tr("X: ponerle algo de la alforja")
+
+
 func _on_pressed() -> void:
 	if hero.is_empty():
+		return
+	if Gamepad.active and _item_id == "":
+		pad_menu(Gamepad.host(get_tree().root))
 		return
 	var had: bool = str(hero.get("equipment", {}).get(slot, "")) != ""
 	var msg: String = GameState.unequip(hero, slot)

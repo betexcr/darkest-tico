@@ -81,6 +81,7 @@ func setup(data: Dictionary, tex: Texture2D) -> void:
 	focus_mode = Control.FOCUS_ALL
 	focus_entered.connect(func(): _set_focus(true))
 	focus_exited.connect(func(): _set_focus(false))
+	Gamepad.device_changed.connect(func(_on): _update_plate())
 	_build_plate()
 
 
@@ -232,7 +233,7 @@ func _update_plate() -> void:
 			_plate_label.text += "\n" + extra
 	# P7-10: reached with Tab, the plate says how to go in.
 	if _focused and not _mouse_in:
-		_plate_label.text += "\n" + tr("Enter para entrar · Tab, el siguiente")
+		_plate_label.text += "\n" + Gamepad.say(tr("Enter para entrar · Tab, el siguiente"), tr("A para entrar"))
 	_plate.visible = _hover
 	_plate.reset_size()
 	_place_plate()

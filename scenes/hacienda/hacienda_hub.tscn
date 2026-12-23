@@ -354,18 +354,23 @@ layout_mode = 2
 size_flags_horizontal = 3
 theme_override_constants/separation = 6
 
-[node name="casa_comunal" type="VBoxContainer" parent="Building/VBox/Pages"]
+[node name="casa_comunal" type="ScrollContainer" parent="Building/VBox/Pages"]
 layout_mode = 2
-theme_override_constants/separation = 8
+horizontal_scroll_mode = 0
 
-[node name="SkillsTitle" type="Label" parent="Building/VBox/Pages/casa_comunal"]
+[node name="Box" type="VBoxContainer" parent="Building/VBox/Pages/casa_comunal"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 6
+
+[node name="SkillsTitle" type="Label" parent="Building/VBox/Pages/casa_comunal/Box"]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.85, 0.76, 0.6, 1)
 theme_override_font_sizes/font_size = 13
 autowrap_mode = 3
 text = ""
 
-[node name="SkillsRow" type="HBoxContainer" parent="Building/VBox/Pages/casa_comunal"]
+[node name="SkillsRow" type="HBoxContainer" parent="Building/VBox/Pages/casa_comunal/Box"]
 layout_mode = 2
 theme_override_constants/separation = 8
 
