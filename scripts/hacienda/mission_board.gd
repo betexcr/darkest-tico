@@ -69,6 +69,8 @@ static func provisions_row(offer: Dictionary, path: String) -> Control:
 		row.add_child(pic)
 		var n := CardScript.label("×%d" % int(kit[id]), 13, CardScript.GOOD if have >= int(kit[id]) else CardScript.TEXT, false)
 		n.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		n.tooltip_text = pic.tooltip_text
+		n.mouse_filter = Control.MOUSE_FILTER_PASS
 		row.add_child(n)
 	return row
 

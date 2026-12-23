@@ -54,7 +54,10 @@ extends SceneTree
 ##   Hub: hires up to SPARE_ROSTER living heroes (recruits are free), preferring
 ##        a dedicated healer while the roster has fewer than one per 4 heroes, else a
 ##        recruit who isn't one (P6-52), then the class the roster has fewest of (P7-07);
-##        heroes who went on ROTATE_AFTER expeditions in a row rest (P7-07); picks the difficulty for which it can send the
+##        heroes who went on ROTATE_AFTER expeditions in a row rest (P7-07: a full party with
+##        fewer of them or of heroes at REST_AT stress, with no more missing levels or hires,
+##        goes first, even to an easier run, and a party with a dedicated healer before one
+##        without); picks the difficulty for which it can send the
 ##        fullest party with the fewest under-leveled heroes (_plan_party): heroes of that
 ##        range, the most seasoned first (those at REST_AT stress or more go last; those at
 ##        sim_policy RETREAT_STRESS stay home to rest when 4 calmer heroes, free recruits
@@ -776,7 +779,7 @@ func _danger(expedition: Dictionary) -> float:
 
 ## Sort key of a _plan_party result (lower is better).
 func _plan_key(plan: Dictionary) -> Array:
-	return [-int(plan["size"]), int(plan["cost"]), int(plan["goal"]), float(plan["danger"])]
+	return [-int(plan["size"]), int(plan["cost"]), 0 if bool(plan["healer"]) else 1, int(plan["tired"]), int(plan["goal"]), float(plan["danger"])]
 
 
 # --- Skills: learning and the 4 brought (P6-51, P3-17) -------------------------------------
@@ -987,7 +990,15 @@ func _plan_party(pool: Array, expedition: Dictionary) -> Dictionary:
 				break
 			party.append(h)
 			short += maxi(int(expedition.get("min_level", 0)) - int(h.get("resolve_level", 0)), 0)
-	return {"expedition": expedition, "party": party, "size": party.size() + hires, "hires": hires, "cost": short + 2 * hires}
+	# P7-07: heroes who should rest (ROTATE_AFTER expeditions in a row, or REST_AT stress); a
+	# plan with fewer of them wins over the campaign goal (a rested team takes the easier run
+	# rather than the core going again because only it can do the Veterano boss), never over
+	# missing levels or hires.
+	var tired: int = party.filter(func(h): return _tired(h) or int(h.get("stress", 0)) >= REST_AT).size()
+	# P7-07: a party with a dedicated healer goes before one without (Veterano parties with
+	# none cleared 3 of 11 in a soak, with one 23 of 27), never over missing levels or hires.
+	var healer: bool = party.any(func(h): return _is_healer(h))
+	return {"expedition": expedition, "party": party, "size": party.size() + hires, "hires": hires, "cost": short + 2 * hires, "tired": tired, "healer": healer}
 
 
 ## The hero's level is inside the expedition's range (neither refuses nor is under-leveled).

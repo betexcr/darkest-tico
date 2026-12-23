@@ -11,7 +11,7 @@ signal room_clicked(node_id: String)
 const CELL := 72.0
 const ROOM := 56.0
 const TYPE_FRAME := 4.0
-const LEGEND_FONT := 12
+const LEGEND_FONT := 12  # at the normal text size; see _fs
 const LEGEND_ROW := 18.0
 
 const COLOR_BG := Color(0.03, 0.025, 0.02)
@@ -41,6 +41,7 @@ const LETTER_FONT := 12
 const LETTER_BOX := 15.0
 const LEGEND_CHIP := 14.0
 const ContrastScript := preload("res://scripts/ui/contrast.gd")
+const CardScript := preload("res://scripts/ui/tooltip_card.gd")
 
 var _icons: Dictionary = {}
 
@@ -164,12 +165,17 @@ func _draw_letter(type: String, at: Vector2, cleared: bool) -> void:
 	_letter_in(type, box, letter_ink(col))
 
 
+## A drawn text's size: it follows "Tamaño del texto" as far as the chips and rows have room (P9-91).
+static func _fs(base: int) -> int:
+	return mini(CardScript.scaled(base), base + 2)
+
+
 func _letter_in(type: String, box: Rect2, ink: Color) -> void:
 	var font: Font = get_theme_default_font()
 	var txt: String = type_letter(type)
-	var ts: Vector2 = font.get_string_size(txt, HORIZONTAL_ALIGNMENT_LEFT, -1, LETTER_FONT)
-	var base: float = box.position.y + (box.size.y + font.get_ascent(LETTER_FONT) - font.get_descent(LETTER_FONT)) / 2.0
-	draw_string(font, Vector2(box.position.x + (box.size.x - ts.x) / 2.0, base), txt, HORIZONTAL_ALIGNMENT_LEFT, -1, LETTER_FONT, ink)
+	var ts: Vector2 = font.get_string_size(txt, HORIZONTAL_ALIGNMENT_LEFT, -1, _fs(LETTER_FONT))
+	var base: float = box.position.y + (box.size.y + font.get_ascent(_fs(LETTER_FONT)) - font.get_descent(_fs(LETTER_FONT))) / 2.0
+	draw_string(font, Vector2(box.position.x + (box.size.x - ts.x) / 2.0, base), txt, HORIZONTAL_ALIGNMENT_LEFT, -1, _fs(LETTER_FONT), ink)
 
 
 ## The letter of a room type ("P" for Pelea), in the shown language.
@@ -198,7 +204,7 @@ func _legend_layout() -> Array:
 	for t in TYPE_NAMES:
 		if t == "mission" and GameState.mission_rooms().is_empty():
 			continue
-		var w: float = LEGEND_CHIP + 5.0 + font.get_string_size(tr(TYPE_NAMES[t]), HORIZONTAL_ALIGNMENT_LEFT, -1, LEGEND_FONT).x
+		var w: float = LEGEND_CHIP + 5.0 + font.get_string_size(tr(TYPE_NAMES[t]), HORIZONTAL_ALIGNMENT_LEFT, -1, _fs(LEGEND_FONT)).x
 		if x + w > size.x - 4.0 and x > 8.0:
 			x = 8.0
 			row += 1
@@ -225,7 +231,7 @@ func _draw_legend() -> void:
 		var chip := Rect2(at + Vector2(0, 1), Vector2(LEGEND_CHIP, LEGEND_CHIP))
 		draw_rect(chip, TYPE_COLORS[it[0]])
 		_letter_in(str(it[0]), chip, letter_ink(TYPE_COLORS[it[0]]))
-		draw_string(font, at + Vector2(LEGEND_CHIP + 4.0, 13), tr(TYPE_NAMES[it[0]]), HORIZONTAL_ALIGNMENT_LEFT, -1, LEGEND_FONT, LEGEND_TEXT)
+		draw_string(font, at + Vector2(LEGEND_CHIP + 4.0, 13), tr(TYPE_NAMES[it[0]]), HORIZONTAL_ALIGNMENT_LEFT, -1, _fs(LEGEND_FONT), LEGEND_TEXT)
 
 
 func _gui_input(event: InputEvent) -> void:

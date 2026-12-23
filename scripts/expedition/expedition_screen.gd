@@ -54,7 +54,6 @@ const HeroCardScript := preload("res://scripts/ui/hero_card.gd")
 const LONG_EVENT_TEXT := 200
 const BG_EXPLORE := "res://assets/ui_bg/expedition_bg.png"
 const BG_COMBAT := "res://assets/ui_bg/combat_bg.png"
-const DIRS := {"ui_up": Vector2i.UP, "ui_down": Vector2i.DOWN, "ui_left": Vector2i.LEFT, "ui_right": Vector2i.RIGHT}
 
 enum Mode { EXPLORE, EVENT, COMBAT, ENDED }
 
@@ -201,6 +200,7 @@ func _ready() -> void:
 	_show_page(false)
 	_view_hero(_first_living_hero())
 	_start_light_min = int(LightSystemScript.tier(mini(int(GameState.mission_region_data.get("initial_light", GameState.light_max())), GameState.light_max())).get("min", 0))
+	add_child(preload("res://scripts/expedition/expedition_pad.gd").new(self))  # P9-81: the gamepad
 	if GameState.run_resumed:
 		_log_line(tr("La cuadrilla sigue donde quedó: %s (%s).") % ([GameState.mission_info(GameState.mission)["name"], tr("piso %d") % GameState.descent_floor()] if GameState.in_descent()
 			else [GameState.mission_region_data.get("name", tr("la oscuridad")), GameState.mission_difficulty.get("name", "")]), "dddddd")
@@ -261,13 +261,6 @@ func _input(event: InputEvent) -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	# A gamepad's d-pad still walks the map (the keyboard's arrows are read in _input).
-	if not event is InputEventKey:
-		for action in DIRS:
-			if event.is_action_pressed(action):
-				_try_move(DIRS[action])
-				get_viewport().set_input_as_handled()
-				return
 	var key := event as InputEventKey
 	if key != null and key.pressed and not key.echo:
 		if key.keycode == KEY_M:
@@ -407,7 +400,7 @@ func _set_cursor(u) -> void:
 	_cursor = u
 	if u != null and is_instance_valid(u):
 		u.set_key_cursor(true)
-		_narration.text = tr("Elegido: %s (Enter para confirmar)") % str(u.data.get("name", "?"))
+		_narration.text = Gamepad.say(tr("Elegido: %s (Enter para confirmar)"), tr("Elegido: %s")) % str(u.data.get("name", "?"))
 
 
 func _end_cursor() -> void:
@@ -787,7 +780,9 @@ func _effects_bbcode(u: Dictionary) -> String:
 			extra.append(tr_n("%d turno", "%d turnos", int(e["turns"])) % int(e["turns"]))
 		var mods: String = _mods_text(u, id)
 		var col: String = "#ff8a7a" if StatusEffectsScript.is_negative(id) else "#9fd4ff"
-		# Hover the name for the full description.
+		# Hover the name for the full description; the pad can't hover, so it gets it written out.
+		if Gamepad.active:
+			mods += "\n    [color=#bbbbbb]%s[/color]" % str(d.get("description", ""))
 		out.append("%s [hint=%s][color=%s][b]%s %s[/b][/color][/hint]%s %s" % [
 			_status_icon_bb(id), str(d.get("description", "")).replace("]", ")"), col,
 			CardScript.tone_mark(not StatusEffectsScript.is_negative(id)), str(d.get("name", id)),
@@ -1213,7 +1208,8 @@ func _resolve_room() -> void:
 
 func _show_explore_actions() -> void:
 	_clear_skills()
-	_turn_label.text = tr("Explorando: flechas o clic en una sala vecina. Clic en un héroe para verlo.")
+	_help = func(): return Gamepad.say(tr("Explorando: flechas o clic en una sala vecina. Clic en un héroe para verlo."), "")
+	refresh_help()
 	if _mission.add_home_button(_skills):
 		_add_snuff_button()
 		return
@@ -1669,7 +1665,8 @@ func _camp_meal() -> void:
 ## Respite: every living hero's camp skills; ally skills then ask for a companion.
 func _camp_respite_menu() -> void:
 	_open_event(tr("Fogata — respiro: %d puntos") % _camp_respite,
-		tr("Cada héroe puede usar cada una de sus habilidades una vez. Las de su oficio cambian en cada fogata.%s Pasa el mouse por una habilidad para ver qué hace.") % (
+		Gamepad.say(tr("Cada héroe puede usar cada una de sus habilidades una vez. Las de su oficio cambian en cada fogata.%s Pasa el mouse por una habilidad para ver qué hace."),
+			tr("Cada héroe puede usar cada una de sus habilidades una vez. Las de su oficio cambian en cada fogata.%s")) % (
 			tr(" Alguien hace guardia: no habrá emboscada.") if _camp_watch else ""))
 	var rest := Button.new()
 	rest.text = tr("Dormir")
@@ -1843,7 +1840,20 @@ func _update_turn_label() -> void:
 	var hero: Dictionary = _combat.active_hero()
 	if hero.is_empty():
 		return
-	_turn_label.text = tr("Turno de %s — habilidad, artículo de la alforja, o cambiar equipo (pierde el turno).") % hero.get("name", "?")
+	_help = func(): return Gamepad.say(tr("Turno de %s — habilidad, artículo de la alforja, o cambiar equipo (pierde el turno)."), tr("Turno de %s.")) % hero.get("name", "?")
+	refresh_help()
+
+
+## P9-81: the line over the action bar, for whoever is playing: the keyboard's keys, or (with the pad,
+## whose buttons the prompt bar shows) only what is going on. Asked again when the device changes.
+var _help: Callable
+
+
+func refresh_help() -> void:
+	if not _help.is_valid():
+		return
+	_turn_label.text = _help.call()
+	_turn_label.visible = _turn_label.text != ""
 
 
 # --- Choosing a target after pressing a skill or item -----------------------------
@@ -1897,11 +1907,14 @@ func _begin_pending(action: Dictionary) -> void:
 	_pending = action
 	_clear_skills()
 	if bool(action.get("move", false)):
-		_turn_label.text = tr("Moverse: elige con quién cambiar de lugar (clic en un héroe al lado, o flechas y Enter; Esc o Cancelar para volver).")
+		_help = func(): return Gamepad.say(tr("Moverse: elige con quién cambiar de lugar (clic en un héroe al lado, o flechas y Enter; Esc o Cancelar para volver)."),
+			tr("Moverse: elige con quién cambiar de lugar."))
 	else:
 		var what: String = str(action["skill"].get("name", "")) if action.has("skill") else str(GameState.get_item(str(action["item"])).get("name", ""))
-		_turn_label.text = tr("%s: elige a quién %s (clic en %s, o flechas y Enter; Esc o Cancelar para volver).") % [
-			what, tr("atacar") if side == "enemy" else tr("ayudar"), tr("un enemigo") if side == "enemy" else tr("un héroe")]
+		var verb: String = tr("atacar") if side == "enemy" else tr("ayudar")
+		_help = func(): return Gamepad.say(tr("%s: elige a quién %s (clic en %s, o flechas y Enter; Esc o Cancelar para volver).") % [
+			what, verb, tr("un enemigo") if side == "enemy" else tr("un héroe")], tr("%s: elige a quién %s.") % [what, verb])
+	refresh_help()
 	for u in options:
 		u.set_selectable(true)
 	_start_cursor(options, side)
@@ -1911,8 +1924,9 @@ func _begin_pending(action: Dictionary) -> void:
 			u.set_targeted(false)
 	var cancel := Button.new()
 	cancel.text = tr("Cancelar")
-	cancel.tooltip_text = tr("Cancelar\nVuelve a elegir acción. Tecla: Esc")
+	cancel.tooltip_text = Gamepad.say(tr("Cancelar\nVuelve a elegir acción. Tecla: Esc"), tr("Cancelar\nVuelve a elegir acción."))
 	cancel.pressed.connect(_cancel_pending)
+	Gamepad.badge(cancel, "ui_cancel")
 	_skills.add_child(cancel)
 
 
@@ -1997,8 +2011,10 @@ func _on_hero_turn(hero: Dictionary) -> void:
 	_bar_button("_pass", "pass", tr("Pasar"), tr("No hace nada este turno."), act.call(_combat.pass_turn))
 	_bar_end()
 	if blocked > 0:
-		_turn_label.text += tr(" Desde la posición %d, %s.") % [_combat.position_of(hero),
+		var base: Callable = _help
+		_help = func(): return base.call() + tr(" Desde la posición %d, %s.") % [_combat.position_of(hero),
 			tr("una habilidad no alcanza") if blocked == 1 else tr("%d habilidades no alcanzan") % blocked]
+		refresh_help()
 	_refresh_all()
 
 
@@ -2082,7 +2098,7 @@ func _show_combat_items(hero: Dictionary) -> void:
 		var b = InventorySlotScript.new()
 		b.setup(id, int(slot["qty"]))
 		b.custom_minimum_size = Vector2(52, 52)
-		b.tooltip_note = tr("Usarlo gasta el turno. Tecla: %d") % (shown + 1) if shown < 9 else tr("Usarlo gasta el turno.")
+		b.tooltip_note = tr("Usarlo gasta el turno. Tecla: %d") % (shown + 1) if shown < 9 and not Gamepad.active else tr("Usarlo gasta el turno.")
 		b.used.connect(_on_item_pressed)
 		_skills.add_child(b)
 		shown += 1
@@ -2090,10 +2106,12 @@ func _show_combat_items(hero: Dictionary) -> void:
 		_log_line(tr("La alforja no tiene nada que sirva en combate."), "999999")
 	var back := Button.new()
 	back.text = tr("Volver")
-	back.tooltip_text = tr("Volver\nA las habilidades. Tecla: Esc")
+	back.tooltip_text = Gamepad.say(tr("Volver\nA las habilidades. Tecla: Esc"), tr("Volver\nA las habilidades."))
 	back.pressed.connect(func(): _on_hero_turn(hero))
+	Gamepad.badge(back, "ui_cancel")
 	_skills.add_child(back)
-	_turn_label.text = tr("Alforja de %s: elige un artículo (gasta el turno).") % hero.get("name", "?")
+	_help = func(): return tr("Alforja de %s: elige un artículo (gasta el turno).") % hero.get("name", "?")
+	refresh_help()
 
 
 func _skill_tooltip(sk: Dictionary) -> String:

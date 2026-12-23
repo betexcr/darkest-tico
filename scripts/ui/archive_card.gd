@@ -18,6 +18,7 @@ var tab: String = ""
 var _pages: Dictionary = {}
 var _buttons: Dictionary = {}
 var _body: MarginContainer
+var _keys_hint: Label
 
 
 ## Shows the Archivo over `host` (a second call while it is open closes it). `start` is a tab
@@ -48,6 +49,7 @@ static func open(host: Node, start: String = "", row: String = "") -> AcceptDial
 func _init() -> void:
 	name = "ArchiveCard"
 	add_theme_stylebox_override("panel", StyleBoxEmpty.new())
+	add_to_group("pad_tabs")  # P9-81: LB / RB
 	var col := VBoxContainer.new()
 	col.add_theme_constant_override("separation", 8)
 	add_child(col)
@@ -65,10 +67,15 @@ func _init() -> void:
 		b.pressed.connect(show_tab.bind(id))
 		head.add_child(b)
 		_buttons[id] = b
+		if i in [0, TABS.size() - 1]:
+			Gamepad.badge(b, "pad_tab_prev" if i == 0 else "pad_tab_next")
 	var hint := C.label(tr("F2 abre y cierra · 1–%d cambian de libro · flechas, la lista") % TABS.size(), 11, C.HINT, false)
 	hint.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	head.add_child(hint)
+	_keys_hint = hint
+	_on_device(Gamepad.active)
+	Gamepad.device_changed.connect(_on_device)
 	col.add_child(C.rule())
 	_body = MarginContainer.new()
 	_body.custom_minimum_size = Vector2(0, BODY_H)
@@ -90,6 +97,19 @@ func show_tab(id: String, row: String = "") -> void:
 	for k in _buttons:
 		_buttons[k].set_pressed_no_signal(k == id)
 	_pages[id].show_row(row if row != "" else str(_pages[id].selected))
+
+
+func _on_device(pad: bool) -> void:
+	_keys_hint.modulate.a = 0.0 if pad else 1.0
+
+
+func pad_tab(step: int) -> void:
+	var at: int = 0
+	for i in TABS.size():
+		if TABS[i][0] == tab:
+			at = i
+	show_tab(str(TABS[posmod(at + step, TABS.size())][0]))
+	focus_page()
 
 
 func page() -> Control:

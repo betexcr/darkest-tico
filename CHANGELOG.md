@@ -35,8 +35,15 @@ Add your lines under `## [Sin publicar]` in the same commit as the change.
 - La barra de Mejoras de cada edificio dice cómo está y cuántas mejoras faltan para el próximo cambio.
 - Los héroes tienen algo que contar: con Resolución 4, cada quien pide un encargo propio, con la historia de su oficio. El héroe tiene que ir en la cuadrilla y al final hay que escoger. Cada final deja un recuerdo que solo ese oficio puede llevar. Las primeras cuatro historias: Campesino, Abuela, Tecnólogo y Montador.
 - Seis historias más de los héroes: Guachimán, Médica Josefina, Curandero, Exorcista, Maestra Rural y Pistero de Motocross, cada una con su encargo, su decisión y su recuerdo.
+- **Mando:** todo el juego se puede jugar con un mando, sin teclado ni mouse. Los avisos cambian solos según lo que se use, y lo marcado enseña su tarjeta. En Ajustes, «Controles» dice qué hace cada botón.
+- Con el mando se pone, se quita y se vende el equipo sin arrastrar: X sobre un artículo o un espacio abre sus opciones.
+- La Casa Comunal de Oficios ya no se sale de su ventana.
+- **Steam Deck:** el juego arranca con el texto grande y se juega entero con los controles de la consola. En Ajustes se cambia el tamaño.
+- Las letras y la leyenda del mapa también crecen con «Tamaño del texto».
 
 ### Dev notes
+- Gamepad support (P9-81): `Gamepad` autoload, `PadHost` per screen, `tests/test_gamepad.gd`.
+- Steam Deck pass (P9-91): `tools/ui_audit.gd -- --size 1280x800 --pad --min-cap 9`, first text size on a Deck, inputs released after a sleep.
 - P9-30a: personal quests (`data/class_quests.json`, `scripts/domain/class_quests.gd`, `scripts/state/quest_state.gd`), `class_only` accessories, `check_class_quests` in the validator, `tests/test_class_quests.gd`.
 - P9-30b: six more personal quests and 12 `class_only` accessories; `tests/test_quest_resume.gd`.
 - P9-42: three states per town building and plaza decor (`town_growth.gd`, `town_look.gd`, `town_decor.gd`, `data/town_growth.json`), made by `tools/town_paint.py --states`; Cementerio painted in; `tools/validate_town.py`, `tests/test_town_look.gd`.
