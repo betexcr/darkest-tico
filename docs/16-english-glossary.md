@@ -224,6 +224,9 @@ UI and rules:
 | altar profanado / santo de madera | profaned altar / wooden saint | | espanto suelto, rastro | haunt on the loose, tracks |
 | building states | Run-down / Back on its feet / In its prime | | ficha (queue), cupo | ticket, slot |
 
+After the campaign: *Otra vuelta* → Another round (a new campaign with clauses) · *cláusula* → clause · *condena* → sentence (the notaries' word, and the number) · *El Pozo sin Fondo* → The Bottomless Well · *piso* → floor · *descanso* → landing · *guardado* (the pay of a floor) → banked · *marca* → record.
+Gamepad: *mando* → gamepad · *cruceta* → D-pad · *palanca* → stick · *gatillos* → triggers · *Vista* → View; the action ids (`pad_x`, `ui_accept`, `move`) in `en.po` stay as they are.
+
 - **`{he|she}` forms.** Texts about one hero may hold `{word for a man|word for a woman}`: epitaphs, the resident texts that name a fallen hero, and personal quests (`EpitaphsScript.gendered`). The Spanish and English forms need not match in number; `{name}` must appear as often as in the Spanish (the checker counts it). **Hero lines (`barks.json`) only know `{name}`**: write them so they fit anyone. Everywhere else an unknown hero is "they".
 - **Hero lines** are at most 60 characters, spoken, one breath. *Mae* stays, for the Techie and the Racer only, once per line at most; *diay*, *pura vida*, *juepucha*, *uepa*, *güipipía* and *uyuyuy, bajura* stay as shouts. The Fisher's *primo* is "cousin", the Watchman's *jefe* is "chief", the Abuela's *mis amores* "my loves".
 - **The townsfolk.** Danilo dry, Nury warm ("sweetheart"), Don Arcadio few words, Zobeida sly ("darling"), the Doctor clinical, Zulay in announcements. "I'm not one to gossip" (*no es por contar*), "Let the minutes show" (*consta en actas*). *Don*, *Doña*, *Tata* stay before names.
@@ -245,6 +248,12 @@ UI and rules:
 | Barrio Exorcist | Three Little Knocks | Don Memo's Double Six, Chalk of the Good Seal |
 | Country Schoolteacher | As Far as the M | Blank Diploma, Recess Bell |
 | Motocross Racer | Eleven Minutes | Dented Helmet, Porch Bulb |
+| Hill Hunter | Fourteen Traps | Tuft of the Spotted One, Unfired Cartridge |
+| Sarchí Artisan | The Unsigned Wheel | The Signing Brush, Cedar Splinter |
+| Coffee Grower | False Bottom | Honest Measuring Box, Mint Candy |
+| Pacific Fisher | Borrowed Luck | Don Pargo's Scale, Line of Thirty-Seven Knots |
+| Guanacaste Sabanero | The Unfinished Tune | Marimba Mallet, Chayo's Flower |
+| Bribri Shaman | The Boundary Stakes | Gourd Cup for Cacao, Corrected Map |
 
 **Prey of the hunting jobs:** The Collecting Shade, Overseer Filadelfo, The Crowned Tapir, Tata Barbas, Lucero the Ox, The Tulevieja of the Drain, The Priest of the Crooked Mass, Saint Nobody, Candelillo the Bull, The Underslept Colossus; in the quests, Third Warning (a bull) and the Visitor.
 
