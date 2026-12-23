@@ -1,5 +1,0 @@
-# Pictures still to draw or redraw (P9), next first. Redraws have a picture already, so --only is needed:
-#   python tools/sd_local.py --only <ids>     (prompts in tools/art_manifest.json; look at each one before committing)
-# Remove a line when its picture is committed.
-item_mapa_corregido
-item_mechon_del_manchado

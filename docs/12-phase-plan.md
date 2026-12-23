@@ -1549,7 +1549,7 @@ Every P9 task follows AGENTS §2 and §4, and also:
       | Guardabosques | Danilo | Su compañero se perdió en la niebla hace nueve años y todavía llama por radio a las 5:40. Al vencer a la Segua, alguien le da el relevo. |
       | Feria Nocturna | Doña Zobeida | El abuelo le empeñó el silbido. Ella también firmó con los notarios: por eso vende de noche y carga los malditos. |
       | Cementerio | Don Delfín | Cuida a los difuntos como a vecinos. El abuelo está enterrado de pie, y compró al lado un campo «para el primero que vuelva». |
-- Done when: [x] each story has at least 4 steps and one choice with an effect; [ ] portraits with metadata; [ ] owner reads the texts
+- Done when: [x] each story has at least 4 steps and one choice with an effect; [x] portraits with metadata; [ ] owner reads the texts
 
 ### P9-42 · M · The town changes as you improve it
 - Status: `review` (Claude Code, `betomm/kind-shannon-q7eqk0`, 2026-12-22: works and is tested; the owner has to look at it. Met: [x] 3 states per upgradable building, with metadata; [x] seams invisible next to neighbours in any state (checked at 1280x720 and 1920x1080, mixed, hovered, in the rain); [x] texture budget holds (38.6 MB imported of 60). Not met: [ ] owner look. The town art box of P9-40 (Cementerio) is met too.) · Depends: — · Spec: `02` §1, `11`
@@ -1571,7 +1571,7 @@ Every P9 task follows AGENTS §2 and §4, and also:
   - 8 trinket sets in `data/item_sets.json` (sabanero, contra mal de ojo, herencia de la abuela, promesa de romero, lagartero, domingo de estadio, cogida de café, turno de la noche): existing accessories plus 5 new ones (450–550 ₡).
   - `tools/sim_combat.gd --wear class=item+item`; `tests/test_trinkets.gd`; doc 04 §9 table.
 - One set exists (*Atuendo de sabanero*). Bring it to 8, mixing existing accessories with new ones and aimed at different roles. Both pieces fill both accessory slots, so a set must beat two good single trinkets for some builds, but not for all.
-- Done when: [x] 8 sets; [ ] new icons with metadata; [x] sim: no set moves a class out of the ±8 band
+- Done when: [x] 8 sets; [x] new icons with metadata; [x] sim: no set moves a class out of the ±8 band
 
 ### P9-51 · S · More cursed trinkets
 - Status: `review` (Claude Code, `betomm/kind-shannon-q7eqk0`, 2026-12-22: 15 cursed trinkets, 10 of them with a rule-changing drawback (5 asked), validator clean. Not met: the ten icons (art queue).) · Depends: P3-05b · Spec: `02` §8
@@ -1579,7 +1579,7 @@ Every P9 task follows AGENTS §2 and §4, and also:
   - 10 cursed trinkets whose `curse` changes a rule: no Guardia, attack skills only, no retreat, one position forward each fight, eats for two, Luz / colones / party stress per fight, weaker healing, starts Fichado.
   - Rules in `scripts/domain/curse_rules.gd`, small hooks in the state layers, the combat controller, camping and items; buttons a curse turns off say why; Glosario "malditos"; doc 02 §8 table; validator `CURSE_RULE_KEYS`.
 - From 5 to 15, still sold only at the Feria. Favour drawbacks that change how you play (no Guard, always drawn to position 1, eats double) over plain stat losses.
-- Done when: [x] 15 cursed accessories; [x] at least 5 with a rule-changing drawback; [ ] icons with metadata; [x] validator clean
+- Done when: [x] 15 cursed accessories; [x] at least 5 with a rule-changing drawback; [x] icons with metadata; [x] validator clean
 
 ### P9-60 · M · Bestiary
 - Status: `done` (Claude Code, `betomm/kind-shannon-q7eqk0`, 2026-12-22: All boxes met: all 69 enemies, a short lore each, keyboard use, older saves start empty, tests.) · Depends: — · Spec: `05` §2, `08`

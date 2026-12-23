@@ -100,6 +100,7 @@ Style suffix, prompt template, and negative prompt live in **`tools/art_manifest
 1. Add or edit an entry in `tools/art_manifest.json` (`id`, `out`, `size`, optional `out_size`, fixed `seed`, short `subject`).
 2. Generate it: `python tools/sd_local.py --only <id>` (local diffusers, CPU or GPU, no server), or `tools/sd_export.py` against A1111.
 3. Look at the result. If it is off, change the seed or subject and regenerate.
+4. A simple object that keeps coming out wrong (a domino, a horseshoe, a map): draw it roughly in `tools/item_sketches.py` and add `"sketch": "<name>"` (and `"sketch_strength"`, 0.55 by default; lower keeps closer to the drawing) to its entry. `sd_local.py` then paints over the drawing.
 
 ### Framing (owner 2026-11-28)
 

@@ -17,6 +17,15 @@ Newest entry first. Every agent session ends by adding an entry here (rules: [..
 
 ---
 
+## 2026-12-23 (125) — P9 — every picture in; P9 is built
+- **Agent / branch:** Claude Code / `betomm/kind-shannon-q7eqk0` (and `main`)
+- **Status after session:** every P9 task is `done` or `review`; only P9-99 (the owner's sign-off) is `todo`. P9-41, P9-50 and P9-51 have all their portraits and icons.
+- **Changed:** the last P9 pictures; `tools/item_sketches.py` (rough drawings of objects the model gets wrong) and `"sketch"` / `"sketch_strength"` in `tools/art_manifest.json`, which `tools/sd_local.py` paints over; `tools/art_queue.txt` removed (empty); the two press pictures (`press_key_art`, `press_capsule_tall`) still wait for the owner's key art pick, so the validator warns about them.
+- **Verified:** suite 73 of 73 on the final code (1bfd68e; only pictures, their metadata, art tools and docs changed after it); validator 0 errors.
+- **Not verified / risks:** nobody has played the new missions, class stories, Otra vuelta, El Pozo or the new difficulty by hand; effects and weather on a real graphics card; a real gamepad and a real Steam Deck (docs/playtests/2026-12-22-p9-91-steam-deck.md).
+- **Decisions needed:** none to keep going. Before a release: a Bribri reader for the Chamán's story and lines; a fluent English reader (P9-90d, least sure lines in handoff 121); the owner's read of the new Spanish texts.
+- **Next step:** P9-99: the owner plays; then P8-11 (bundled symbol font) is the next `todo` an agent can take.
+
 ## 2026-12-23 (124) — P9-98b — Campeón encargos
 - **Agent / branch:** Claude Code (orchestrator + task agent) / `betomm/kind-shannon-q7eqk0`
 - **Status after session:** P9-98b done.
