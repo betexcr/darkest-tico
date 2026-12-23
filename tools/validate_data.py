@@ -1433,6 +1433,19 @@ def check_missions(errors: list, items: dict, enemies: set, check_outcome) -> No
         if not l.get("name"):
             errors.append(f"{where}: needs a name")
 
+    # P9-98b: how much harder than a boss hunt's the enemies of an encargo are, per tier.
+    tiers = {t.get("id") for t in (load(DATA / "progression.json") or {}).get("difficulties", [])}
+    mods = d.get("difficulty_mods")
+    if not isinstance(mods, dict) or not all(isinstance(m, dict) and m for m in mods.values()):
+        errors.append("missions.json: difficulty_mods must be an object of {difficulty: {enemy_hp / enemy_dmg / enemy_stress: factor}}")
+        mods = {}
+    for did, m in mods.items():
+        if did not in tiers:
+            errors.append(f"missions.json: difficulty_mods '{did}' is not a difficulty")
+        for k, v in m.items():
+            if k not in ("enemy_hp", "enemy_dmg", "enemy_stress") or not isinstance(v, (int, float)) or isinstance(v, bool) or not (0.5 <= v <= 2.0):
+                errors.append(f"missions.json: difficulty_mods.{did}.{k} must be enemy_hp / enemy_dmg / enemy_stress with a factor from 0.5 to 2")
+
     regions = {r["id"]: r for r in (load(DATA / "regions.json") or {}).get("regions", [])}
     regular = [rid for rid, r in regions.items() if not r.get("final")]
     flavor = d.get("regions", {})

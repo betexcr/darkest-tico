@@ -89,6 +89,16 @@ func end_of_expedition_week(went_out: bool = true) -> void:
 	refresh_mission_offers()
 
 
+## P9-98b: the picked encargo's enemies (the hub's difficulty tooltip); with a path, that region's boss hunt.
+func selected_expedition(diff_id: String = "", region_path: String = "") -> Dictionary:
+	var diff: Dictionary = super.selected_expedition(diff_id, region_path)
+	return diff if region_path != "" else MissionsScript.harden(diff, str(selected_offer().get("type", MissionsScript.BOSS)))
+
+
+func _expedition_difficulty(r: Dictionary) -> Dictionary:
+	return MissionsScript.harden(super._expedition_difficulty(r), str(mission.get("type", MissionsScript.BOSS)))
+
+
 # --- What a mission is, for the hub card and the tracker --------------------------------
 
 ## The name (or other text) of this region for `kind` that the offer's `pick` points at: {} if it has none.
