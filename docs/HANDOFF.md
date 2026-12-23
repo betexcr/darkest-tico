@@ -17,6 +17,45 @@ Newest entry first. Every agent session ends by adding an entry here (rules: [..
 
 ---
 
+## 2026-12-23 (122) — P9 — everything pending written down before a usage limit
+- **Agent / branch:** Claude Code (orchestrator) / `betomm/kind-shannon-q7eqk0`
+- **Status after session:** every P9 task is built and merged except P9-98 (balance, in progress). Open besides it: pictures, P9-90d and P9-99 (people).
+- **Changed:** 11 pictures (four infernales, five trinket icons, Don Delfín, Nachito); six prompts rewritten in `tools/art_manifest.json`; `tools/art_queue.txt` (new): the ids still to draw, in order.
+- **Verified:** every new picture looked at; validator 0 errors.
+- **Not verified / risks:** the rest of the queue (about 5 minutes a picture on this CPU). Missing pictures have fallbacks, so the game runs without them.
+- **Decided for the owner (all of it can be changed later):**
+  - Pictures: a picture that shows the wrong thing is redrawn, never committed (the monkey as an elf woman, don Pargo as a man, a horseshoe, keys and a radio nobody would recognise, a young Doña Zobeida). One that is only plain stays until its redraw (the haunted stove, the well with castles). The Bailarín de Cascos keeps his dress shoes: the hooves are in his name and text.
+  - Balance (P9-98): whole campaigns decide the owner's bands, not random parties; the enemy side goes up, no path or class skill comes down; a campaign may take about 45 weeks instead of 36–42.
+  - The Pueblo's Campanera calls one Ánimas at a time, two in all, and rings every 4 rounds: that stress, not one attack, was why the Campeón boss there was cleared 2 of 26 times.
+  - Long missions: +1 Reliquia and an item 75% of the time. Long scouting stays level with boss hunts (three random encargos a week, so nobody can farm it).
+  - Otra vuelta gives only the record; signing no clause is allowed. A fall in El Pozo loses the bank, not what fights gave.
+  - The loophole of quitting in mid-fight stays: the fight starts again with the same dice, so nobody gains by it.
+- **Decisions needed:** none to go on. People have to check: the Chamán's quest and lines (a Bribri reader, before release), the English (P9-90d), a real gamepad and a real Steam Deck, the texts, the town's look, and P9-99.
+- **Next step:** P9-98: finish the tuning with the steps in `docs/playtests/2026-12-23-p9-98.md` (interim work on this branch). Pictures: draw the ids of `tools/art_queue.txt`, look at each one, commit it and take its line out. Then the full suite and P9-99.
+
+## 2026-12-23 (121) — P9-90e — English for all the new texts
+- **Agent / branch:** Claude Code (orchestrator + task agent) / `betomm/kind-shannon-q7eqk0`
+- **Status after session:** P9-90e done.
+- **P9-90e:**
+  - Changed: `locale/`, `docs/16-english-glossary.md` §12, `docs/12-phase-plan.md` (P9-90e), `scripts/domain/class_quests.gd`, `scripts/state/quest_state.gd`, `scripts/ui/quest_card.gd`, `scripts/ui/shop_slot.gd`, `tests/test_class_quests.gd`.
+  - Verified: full suite 73 of 73; `check_translation.py` 0 untranslated, 0 broken; `validate_data.py` 0 errors, 64 warnings (art to come). `tools/ui_audit.gd --lang en` at 1.0 and 1.3: 84 screens, 0 findings; the same at `--size 1280x800 --pad`: 84 screens, 0 findings. Its "looks Spanish" texts are names and kept words. Screenshots looked at: mission board, resident conversations, quest cards and rooms of eight stories, path box, Archive tabs, Glossary, Controls, expedition menu, a fight with an announced attack, the clauses card, the ending, the Well (board, floor, landing, victory).
+  - Not verified: no fluent human reader yet (P9-90d); no Bribri reader for the shaman's lines and story; not every quest room and resident answer was seen on screen in English.
+  - Decided for the owner: Condena = "Sentence" (the notaries' word); "mae" stays only with the Techie; the Teacher's misspelled notes are misspelled in English too; statuses are lower case inside a sentence.
+  - At text size 1.3 the roster's warning ("not on Apprentice") is cut, by design (the tooltip has it).
+  ### For the fluent reader (P9-90d), least sure first
+  - Bribri Shaman, all lines and "The Boundary Stakes": wants a Bribri reader too. Kept plain and calm, no ceremony added.
+  - Rural Teacher: Cirilo's "my mama makes me muffins" (mi mamá me mima), "Mmm for mañana", the misspelled notes ("COME TEECHER", "a long reesess").
+  - Wise Abuela: "One, Two, Three on Nachito" (hide and seek; calling somebody safe).
+  - Techie: "Critical in production, mae!" and "mae" in general.
+  - Hero lines: "Run for it! Debtors and children first!" (Sálvese quien deba); "Born to be a tamal? Heaven sends down the leaves."
+  - Medic: the drugstore's "NO CREDIT, NOT EVEN TO THE DEAD", with "NOT EVEN" crossed out and "ONLY" written.
+  - Danilo: radio talk ("Copy, Víquez"). Doña Zulay: her loudspeaker voice.
+  - Gate epitaph: "Got as far as the Gate, and nothing got past {him|her}."
+  - Names: The Underslept Colossus, The Wicked Monkey, Front Man of the Pact, Notarized Good Health, Collections from Beyond, Marked for the Machete, Dizzy Bull, Seven Seconds and Change, "I'll Walk, Thanks" (the Segua achievement).
+  - Sabanero: the duel of bombas ("melody" / "smell of me").
+  - Clauses and Sentence: Reduced Per Diem, Extended Validity, Notice Served by Night; "Another round" also sounds like a drink, which was kept on purpose.
+- **Next step:** P9-98 (balance) is running in p9/balance; the pictures arrive from the art queue; then the last full suite and the owner's checks (P9-99).
+
 ## 2026-12-23 (120) — P9-10e — mission balance and the bot that plays missions
 - **Agent / branch:** Claude Code (orchestrator + task agent) / `betomm/kind-shannon-q7eqk0`
 - **Status after session:** P9-10e review.

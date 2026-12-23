@@ -230,7 +230,7 @@ func _quest(cls: String) -> void:
 			gs.end_mission_abandon()
 			if shown.any(func(t): return t.contains("{") or t.contains("%s") or t.contains("%d")):
 				bad.append("%s/%d shows a placeholder: %s" % [ending, s, shown.filter(func(t): return t.contains("{") or t.contains("%s") or t.contains("%d"))[0]])
-			if str(sum["mission"]["done_text"]) != ClassQuestsScript.fill(q["endings"][ending]["after"], str(h["name"])):
+			if str(sum["mission"]["done_text"]) != ClassQuestsScript.fill(q["endings"][ending]["after"], str(h["name"]), str(h["sex"])):
 				bad.append("%s/%d does not tell its ending" % [ending, s])
 			if not gs.worn_items(h).any(func(it): return it["id"] == q["endings"][ending]["item"]) or not ClassQuestsScript.is_told(h):
 				bad.append("%s/%d gives no reward" % [ending, s])

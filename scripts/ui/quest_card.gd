@@ -38,7 +38,7 @@ static func chip(h: Dictionary) -> Control:
 
 
 static func _filled(text: String, h: Dictionary) -> String:
-	return ClassQuestsScript.fill(text, str(h.get("name", "?")))
+	return ClassQuestsScript.fill(text, str(h.get("name", "?")), str(h.get("sex", "m")))
 
 
 # --- The card ---------------------------------------------------------------------------

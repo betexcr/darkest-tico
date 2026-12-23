@@ -1433,10 +1433,10 @@
         "brightness": 1.4,
         "contrast": 1.15
       },
-      "seed": 9511,
-      "subject": "a rusty iron horseshoe hanging upside down from a bent nail, open end down, isolated object, close-up, plain black background",
+      "seed": 10311,
+      "subject": "one single old rusty iron horseshoe, U shape with nail holes, hanging from one nail with the open end down",
       "style": "dark gothic oil painting, folk horror, dramatic rim lighting, deep shadows, muted earthy colors, painterly, game item icon",
-      "negative_extra": "candle, candles, fire, flame, table, scenery, horse, animal"
+      "negative_extra": "padlock, chain, bar, hook, candle, candles, fire, flame, table, scenery, horse, animal"
     },
     {
       "id": "item_cencerro_de_la_carreta",
@@ -2794,10 +2794,10 @@
         "brightness": 1.4,
         "contrast": 1.15
       },
-      "seed": 9503,
-      "subject": "a small old transistor radio, cracked plastic case, round speaker grille, bent metal antenna, isolated object, close-up, plain black background",
+      "seed": 10313,
+      "subject": "a small vintage rectangular portable transistor radio, round speaker grille, tuning dial, extended antenna, leather strap",
       "style": "dark gothic oil painting, folk horror, dramatic rim lighting, deep shadows, muted earthy colors, painterly, game item icon",
-      "negative_extra": "candle, candles, fire, flame, table, scenery, text, letters, person"
+      "negative_extra": "round frame, plate, circle, clock, candle, candles, fire, flame, table, scenery, text, letters, person"
     },
     {
       "id": "item_canasto_de_cafe",
@@ -2834,10 +2834,10 @@
         "brightness": 1.4,
         "contrast": 1.15
       },
-      "seed": 9505,
-      "subject": "a big iron ring crowded with many old rusty keys, isolated object, close-up, plain black background",
+      "seed": 10312,
+      "subject": "a big iron ring with many old brass keys hanging from it",
       "style": "dark gothic oil painting, folk horror, dramatic rim lighting, deep shadows, muted earthy colors, painterly, game item icon",
-      "negative_extra": "candle, candles, fire, flame, table, scenery, person, hands, lock, door"
+      "negative_extra": "wheel, gear, blade, machine, candle, candles, fire, flame, table, scenery, person, hands, lock, door"
     },
     {
       "id": "item_agua_de_sapo",
@@ -6072,10 +6072,10 @@
         512,
         512
       ],
-      "seed": 9601,
-      "subject": "a demonic clay wood stove come alive, glowing fire mouth like a grin, ember eyes, burning logs for arms, smoky old farmhouse kitchen, whole figure",
+      "seed": 7712,
+      "subject": "a monster made from a clay wood stove, face with two ember eyes and a wide grin mouth full of fire, arms of burning logs reaching out, smoky old farmhouse kitchen",
       "style": "dark gothic oil painting, folk horror, ember glow, volcanic ash, deep black shadows, muted colors, painterly brushstrokes, game art",
-      "negative_extra": "close-up, extreme close-up, face only, cropped head, candle, signature, text, watermark, frame, border, person, human, pizza oven"
+      "negative_extra": "picture frame, chairs, iron chimney stove, person, close-up, extreme close-up, face only, cropped head, candle, signature, text, watermark, frame, border, person, human, pizza oven"
     },
     {
       "id": "enemy_bailarin_de_cascos",
@@ -6120,10 +6120,10 @@
         512,
         512
       ],
-      "seed": 9605,
-      "subject": "three-quarter length huge demonic black monkey crouching on a wooden roof beam, very long whip tail, ember eyes, bared teeth, old house interior",
+      "seed": 7711,
+      "subject": "a huge black howler monkey beast with thick shaggy fur and ape face, bared fangs, ember eyes, very long whip tail, crouching on a wooden roof beam, old farmhouse interior",
       "style": "dark gothic oil painting, folk horror, ember glow, volcanic ash, deep black shadows, muted colors, painterly brushstrokes, game art",
-      "negative_extra": "close-up, extreme close-up, face only, cropped head, candle, signature, text, watermark, frame, border, gorilla, cute, human"
+      "negative_extra": "woman, human, elf, pointed ears, clothes, white border, close-up, extreme close-up, face only, cropped head, candle, signature, text, watermark, frame, border, gorilla, cute, human"
     },
     {
       "id": "enemy_herrero_del_crater",
@@ -6284,8 +6284,8 @@
         1280,
         720
       ],
-      "seed": 4221,
-      "subject": "looking down an immense round stone well with a narrow spiral staircase along its wall, a rope and bucket hanging, fog far below, environment, no people",
+      "seed": 4222,
+      "subject": "inside the bottom of an immense round stone well shaft, curved mossy stone wall all around, narrow stone staircase along the wall, a rope and bucket hanging, fog on wet stone floor, environment, no people",
       "style": "dark gothic oil painting, folk horror, cold moonlight from above, deep black shadows, muted colors, painterly brushstrokes, game art",
       "negative_extra": "candle, candles, signature, text, watermark, frame, border, person"
     },
@@ -6673,8 +6673,8 @@
         512
       ],
       "seed": 9109,
-      "subject": "half-length portrait of a mysterious ageless market woman, dark patterned shawl, many rings, black braids, sly smile, holding a small locked wooden box, night market stall with hanging amulets behind her",
-      "negative_extra": "man, beard, crystal ball, candle, close-up, face only"
+      "subject": "half-length portrait of an elderly Costa Rican market vendor woman of seventy, wrinkled face, long grey braids, dark patterned shawl, many rings, sly closed smile, holding a small locked wooden box, night market stall behind her, hanging lanterns",
+      "negative_extra": "man, beard, young woman, smooth skin, pointed ears, elf, forehead jewel, cleavage, crystal ball, candle, close-up, face only"
     },
     {
       "id": "portrait_don_delfin",
@@ -6688,7 +6688,7 @@
       "negative_extra": "woman, skeleton, hood, candle, close-up, face only"
     },
     {"id": "portrait_vecino_nachito", "out": "assets/portraits/vecino_nachito.png", "size": [512, 512], "seed": 9222, "subject": "a small Costa Rican boy of six, waist up, old fashioned buttoned shirt, messy dark hair, curious shy smile, peeking from behind a mossy tree trunk, misty cloud forest behind, soft lantern light", "negative_extra": "adult, beard, girl, candle, close-up, face only"},
-    {"id": "portrait_vecino_don_pargo", "out": "assets/portraits/vecino_don_pargo.png", "size": [512, 512], "seed": 9253, "subject": "a big old red snapper fish with long whiskers sitting upright in a wooden bucket of water, wise dignified expression, stone cellar cistern behind, warm lantern light", "negative_extra": "person, human, man, candle, close-up, text"},
+    {"id": "portrait_vecino_don_pargo", "out": "assets/portraits/vecino_don_pargo.png", "size": [512, 512], "seed": 9254, "subject": "a big old red snapper fish with its head out of a wooden bucket of water, facing the viewer, wise dignified expression, wet stone cellar, warm lantern light, still life, animal only", "negative_extra": "beard, hands, humanoid, fisherman, person, human, man, candle, close-up, text"},
     {"id": "item_cuaderno_saldado", "out": "assets/items/cuaderno_saldado.png", "size": [512, 512], "out_size": [128, 128], "post": {"brightness": 1.4, "contrast": 1.15}, "seed": 10472, "subject": "an old worn grocery notebook tied shut with rough twine, tally marks on the cover, isolated object, close-up, plain black background", "style": "dark gothic oil painting, folk horror, dramatic rim lighting, deep shadows, muted earthy colors, painterly, game item icon", "negative_extra": "candle, candles, fire, flame, table, scenery, person, hands, text, letters"},
     {"id": "item_sobre_de_jornales", "out": "assets/items/sobre_de_jornales.png", "size": [512, 512], "out_size": [128, 128], "post": {"brightness": 1.4, "contrast": 1.15}, "seed": 10592, "subject": "a sealed old brown paper pay envelope, thick with coins, wax stain, worn edges, isolated object, close-up, plain black background", "style": "dark gothic oil painting, folk horror, dramatic rim lighting, deep shadows, muted earthy colors, painterly, game item icon", "negative_extra": "candle, candles, fire, flame, table, scenery, person, hands, text, letters"},
     {"id": "item_bolincha_de_nachito", "out": "assets/items/bolincha_de_nachito.png", "size": [512, 512], "out_size": [128, 128], "post": {"brightness": 1.4, "contrast": 1.15}, "seed": 9865, "subject": "one glass marble with a swirl of green and amber inside, a small chip, isolated object, close-up, plain black background", "style": "dark gothic oil painting, folk horror, dramatic rim lighting, deep shadows, muted earthy colors, painterly, game item icon", "negative_extra": "candle, candles, fire, flame, table, scenery, person, hands, text, letters"},

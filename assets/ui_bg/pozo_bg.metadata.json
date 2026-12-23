@@ -1,0 +1,15 @@
+{
+  "id": "bg_pozo",
+  "prompt": "dark fantasy painting, looking down an immense round stone well with a narrow spiral staircase along its wall, a rope and bucket hanging, fog far below, environment, no people, dark gothic oil painting, folk horror, cold moonlight from above, deep black shadows, muted colors, painterly brushstrokes, game art",
+  "negative_prompt": "candle, candles, signature, text, watermark, frame, border, person, photograph, portrait photography, white background, sketch, pen drawing, lineart, signature, watermark, text, logo, photo, photorealistic, 3d render, anime, cartoon, blurry, lowres, deformed face, extra limbs, extra fingers, frame, border",
+  "seed": 4221,
+  "steps": 25,
+  "cfg_scale": 7.0,
+  "sampler": "DPM++ 2M Karras",
+  "resolution": "904x512",
+  "output_resolution": "1280x720",
+  "post": null,
+  "model": "Lykon/dreamshaper-8",
+  "generator": "tools/sd_local.py (diffusers)",
+  "timestamp": "2026-12-23T04:24:35+00:00"
+}

@@ -12,6 +12,7 @@ extends RefCounted
 ## the hero, so a death or a dismissal ends the story with nothing left to clean up.
 
 const BalanceScript := preload("res://scripts/domain/balance.gd")
+const EpitaphsScript := preload("res://scripts/domain/epitaphs.gd")
 const DATA_PATH := "res://data/class_quests.json"
 const TYPE_PREFIX := "historia_"
 const OFFER_PREFIX := "historia:"
@@ -119,15 +120,16 @@ static func option_open(o: Dictionary, tally: Dictionary) -> bool:
 	return (not o.has("if_took") or tally.has(str(o["if_took"]))) and (not o.has("if_not") or not tally.has(str(o["if_not"])))
 
 
-## Every text of `v` (a string, or a tree of them) with the hero's name in it.
-static func fill(v: Variant, hero_name: String) -> Variant:
+## Every text of `v` (a string, or a tree of them) with the hero's name in it. "{he|she}" is the
+## word for a man or a woman, as in the epitaphs: the Spanish needs none, a translation may.
+static func fill(v: Variant, hero_name: String, sex: String = "m") -> Variant:
 	if v is String:
-		return v.replace("{name}", hero_name)
+		return EpitaphsScript.gendered(v, sex).replace("{name}", hero_name) if v.contains("{") else v
 	if v is Dictionary:
 		var d: Dictionary = {}
 		for k in v:
-			d[k] = fill(v[k], hero_name)
+			d[k] = fill(v[k], hero_name, sex)
 		return d
 	if v is Array:
-		return v.map(func(x): return fill(x, hero_name))
+		return v.map(func(x): return fill(x, hero_name, sex))
 	return v
