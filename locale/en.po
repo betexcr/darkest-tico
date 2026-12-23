@@ -612,7 +612,7 @@ msgstr[1] ""
 msgid "%d camas en la hacienda"
 msgstr "%d beds at the hacienda"
 
-#: scripts/state/mission_state.gd:843
+#: scripts/state/mission_state.gd:850
 #, c-format
 msgid "%d cuarto más en el mapa."
 msgid_plural "%d cuartos más en el mapa."
@@ -734,7 +734,7 @@ msgstr "%d%% %s"
 msgid "%d%% de dejarlo %s"
 msgstr ""
 
-#: scripts/state/mission_state.gd:744
+#: scripts/state/mission_state.gd:751
 #, c-format
 msgid "%d%% de la paga"
 msgstr ""
@@ -1047,7 +1047,7 @@ msgstr ""
 msgid "%s desarma la trampa. ¡Qué nivel!"
 msgstr "%s disarms the trap. Now that is class!"
 
-#: scripts/state/mission_state.gd:621
+#: scripts/state/mission_state.gd:628
 #, c-format
 msgid "%s descansa: +%d PV."
 msgstr ""
@@ -1122,7 +1122,7 @@ msgstr "%s has fallen. The rot in the cellar pulls back… for now."
 msgid "%s le guarda rencor a %s por curar (+%d%% de daño contra él)."
 msgstr "%s holds a grudge against %s for healing (+%d%% damage against them)."
 
-#: scripts/state/mission_state.gd:894
+#: scripts/state/mission_state.gd:901
 #, c-format
 msgid "%s llegó con %d de %d PV"
 msgstr ""
@@ -1144,7 +1144,7 @@ msgstr[1] "%s Building upgrades (%d/%d) — %d Grandfather's Relics"
 msgid "%s no actúa (cobardía)."
 msgstr "%s does nothing (cowardice)."
 
-#: scripts/state/mission_state.gd:640
+#: scripts/state/mission_state.gd:647
 #, c-format
 msgid "%s no aguantó. El encargo se perdió."
 msgstr ""
@@ -1209,7 +1209,7 @@ msgstr "%s has nothing to cancel."
 msgid "%s no tiene rasgos ni enfermedades."
 msgstr "%s has no traits or illnesses."
 
-#: scripts/state/mission_state.gd:672
+#: scripts/state/mission_state.gd:679
 #, c-format
 msgid "%s no va a volver a la hacienda."
 msgstr ""
@@ -1471,7 +1471,7 @@ msgstr "%s uses %s."
 msgid "%s va a usar %s en cada fogata (-%d ₡)."
 msgstr "%s will have %s at every campfire (-%d ₡)."
 
-#: scripts/state/mission_state.gd:558
+#: scripts/state/mission_state.gd:565
 #, c-format
 msgid "%s va con la cuadrilla. Ahora, a la entrada."
 msgstr ""
@@ -2012,7 +2012,7 @@ msgstr ", reaches %s"
 msgid "-%d estrés"
 msgstr "-%d stress"
 
-#: scripts/state/mission_state.gd:742
+#: scripts/state/mission_state.gd:749
 #, c-format
 msgid "-%d Luz"
 msgstr ""
@@ -3112,7 +3112,7 @@ msgstr "With %d pieces: "
 msgid "Con %d piezas: %s"
 msgstr "With %d pieces: %s"
 
-#: scripts/state/mission_state.gd:582
+#: scripts/state/mission_state.gd:589
 msgid "Con alguien a cuestas"
 msgstr ""
 
@@ -3372,7 +3372,7 @@ msgid "Curar (gasta %s)"
 msgstr ""
 
 #: scripts/expedition/mission_flow.gd:196
-msgid "Curar con una venda o cambiar quién carga."
+msgid "Curar o cambiar quién carga."
 msgstr ""
 
 #: scripts/hacienda/hacienda_hub.gd:1707
@@ -3531,7 +3531,7 @@ msgstr ""
 msgid "Dejar %d × %s"
 msgstr ""
 
-#: scripts/state/mission_state.gd:678
+#: scripts/state/mission_state.gd:685
 #, c-format
 msgid "Dejar atrás a %s le pesa a toda la cuadrilla: +%d de estrés."
 msgstr ""
@@ -4685,7 +4685,7 @@ msgstr "wins money"
 msgid "ganó"
 msgstr "gained"
 
-#: scripts/state/mission_state.gd:740
+#: scripts/state/mission_state.gd:747
 #, c-format
 msgid "gasta %s"
 msgstr ""
@@ -5339,7 +5339,7 @@ msgstr "the darkness"
 msgid "La paga cambió %+d%%"
 msgstr ""
 
-#: scripts/state/mission_state.gd:804
+#: scripts/state/mission_state.gd:811
 #, c-format
 msgid "La paga del encargo: %+d%%."
 msgstr ""
@@ -5676,7 +5676,7 @@ msgstr ""
 "Light %d · %s\n"
 "%s"
 
-#: scripts/expedition/expedition_screen.gd:1518 scripts/state/mission_state.gd:771
+#: scripts/expedition/expedition_screen.gd:1518 scripts/state/mission_state.gd:778
 #, c-format
 msgid "Luz -%d"
 msgstr "Light -%d"
@@ -6105,7 +6105,7 @@ msgstr[1] "It doesn't fit in the saddlebag: %d slots short. Sell some loot at th
 msgid "No cabe en la alforja: haga campo primero."
 msgstr ""
 
-#: scripts/state/mission_state.gd:756
+#: scripts/state/mission_state.gd:763
 #, c-format
 msgid "No cabe en la alforja: ocupa %d espacios."
 msgstr ""
@@ -6168,11 +6168,11 @@ msgstr "No more candidates this week."
 msgid "No la conoce"
 msgstr "Not known"
 
-#: scripts/state/mission_state.gd:754
+#: scripts/state/mission_state.gd:761
 msgid "No les alcanza la Luz."
 msgstr ""
 
-#: scripts/expedition/mission_flow.gd:218 scripts/state/expedition_state.gd:174 scripts/state/mission_state.gd:752
+#: scripts/expedition/mission_flow.gd:218 scripts/state/expedition_state.gd:174 scripts/state/mission_state.gd:759
 #, c-format
 msgid "No llevan %s."
 msgstr "You don't have %s."
@@ -6949,7 +6949,7 @@ msgstr ""
 "Report page\n"
 "Opens the browser at the form for reporting a problem."
 
-#: scripts/expedition/mission_flow.gd:212
+#: scripts/state/mission_state.gd:540
 msgid "Que camine por su cuenta"
 msgstr ""
 
@@ -8465,7 +8465,7 @@ msgstr ""
 msgid "Ya no está entre los vivos."
 msgstr "No longer among the living."
 
-#: scripts/state/mission_state.gd:673
+#: scripts/state/mission_state.gd:680
 msgid "Ya no hay paga que cobrar, pero lo que encuentren sigue siendo de ustedes."
 msgstr ""
 
@@ -14568,6 +14568,1341 @@ msgstr ""
 #: data/class_quests.json
 msgctxt "data:class_quests:quests.pistero_motocross.endings.b:after"
 msgid "Todos los domingos sube {name} al volcán con algo que arreglar. Karol ya le guarda plato. Un día de estos se lo cuenta, dice. Mientras tanto, esa es la casa mejor mantenida de todo el Irazú."
+msgstr ""
+
+#: data/class_quests.json
+msgctxt "data:class_quests:quests.cazadora_cerro:text"
+msgid "{name} pone cuatro cosas en la mesa. Un cartucho. Un mapa. Una foto de un tigrillo. Una lista de catorce trampas. «Doce están tachadas. Faltan dos.» Se tarda en seguir. «Un hacendado pagaba por la piel. Puse catorce. Un día vi al Manchado cruzar el río con una cría en el hocico. No disparé. Quité las trampas. No me acordé de todas.» Guarda la foto. «Anoche lo oí. Está en una.»"
+msgstr ""
+
+#: data/class_quests.json
+msgctxt "data:class_quests:quests.cazadora_cerro:again"
+msgid "{name} afiló el cuchillo y no dijo nada. Anoche el monte tampoco."
+msgstr ""
+
+#: data/class_quests.json
+msgctxt "data:class_quests:quests.cazadora_cerro.mission:name"
+msgid "Catorce trampas"
+msgstr ""
+
+#: data/class_quests.json
+msgctxt "data:class_quests:quests.cazadora_cerro.mission:text"
+msgid "Quedaron dos trampas sin quitar. Una tiene adentro al último tigrillo grande de este bosque. Las puso {name}."
+msgstr ""
+
+#: data/class_quests.json
+msgctxt "data:class_quests:quests.cazadora_cerro.mission:objective"
+msgid "Leer el paso del Manchado, desarmar la trampa trece y llegar a la catorce. {name} tiene que ir."
+msgstr ""
+
+#: data/class_quests.json
+msgctxt "data:class_quests:quests.cazadora_cerro.mission:tracker"
+msgid "Encontrar la trampa catorce"
+msgstr ""
+
+#: data/class_quests.json
+msgctxt "data:class_quests:quests.cazadora_cerro.mission:done_text"
+msgid "Catorce tachadas."
+msgstr ""
+
+#: data/class_quests.json
+msgctxt "data:class_quests:quests.cazadora_cerro.mission:bullets.0"
+msgid "Leer el paso del Manchado"
+msgstr ""
+
+#: data/class_quests.json
+msgctxt "data:class_quests:quests.cazadora_cerro.mission:bullets.1"
+msgid "Desarmar la trampa trece"
+msgstr ""
+
+#: data/class_quests.json
+msgctxt "data:class_quests:quests.cazadora_cerro.mission:bullets.2"
+msgid "Llegar a la trampa catorce"
+msgstr ""
+
+#: data/class_quests.json
+msgctxt "data:class_quests:quests.cazadora_cerro.mission:labels.catorce.0"
+msgid "Trampa catorce"
+msgstr ""
+
+#: data/class_quests.json
+msgctxt "data:class_quests:quests.cazadora_cerro.mission:labels.paso.0"
+msgid "Paso del río"
+msgstr ""
+
+#: data/class_quests.json
+msgctxt "data:class_quests:quests.cazadora_cerro.mission:labels.trece.0"
+msgid "Trampa trece"
+msgstr ""
+
+#: data/class_quests.json
+msgctxt "data:class_quests:quests.cazadora_cerro.mission.rooms.paso:name"
+msgid "Paso del río"
+msgstr ""
+
+#: data/class_quests.json
+msgctxt "data:class_quests:quests.cazadora_cerro.mission.rooms.paso:text"
+msgid "Huellas en el barro. Tres hondas, una apenas marcada. El agua va callada. En un tronco quedó un mechón de pelo, a la altura de la rodilla. {name} levanta la mano y todos dejan de respirar."
+msgstr ""
+
+#: data/class_quests.json
+msgctxt "data:class_quests:quests.cazadora_cerro.mission.rooms.paso.options.leer_paso:label"
+msgid "Leer el barro sin apuro"
+msgstr ""
+
+#: data/class_quests.json
+msgctxt "data:class_quests:quests.cazadora_cerro.mission.rooms.paso.options.leer_paso:text"
+msgid "De rodillas, con la candela baja. «Pasó hace dos noches. Cojea. No va perdido.» Son las diez palabras más largas que le han oído decir."
+msgstr ""
+
+#: data/class_quests.json
+#, c-format
+msgctxt "data:class_quests:quests.cazadora_cerro.mission.rooms.paso.options.leer_paso:tally"
+msgid "Pasos leídos en el barro: %d"
+msgstr ""
+
+#: data/class_quests.json
+msgctxt "data:class_quests:quests.cazadora_cerro.mission.rooms.paso.options.viento:label"
+msgid "Esperar a que cambie el viento"
+msgstr ""
+
+#: data/class_quests.json
+msgctxt "data:class_quests:quests.cazadora_cerro.mission.rooms.paso.options.viento:text"
+msgid "Una hora, sin moverse, con zancudos. El viento cambia y trae lo que tenía que traer: óxido, sangre y pino. {name} señala. Nadie discute."
+msgstr ""
+
+#: data/class_quests.json
+#, c-format
+msgctxt "data:class_quests:quests.cazadora_cerro.mission.rooms.paso.options.viento:tally"
+msgid "Horas esperando el viento: %d"
+msgstr ""
+
+#: data/class_quests.json
+msgctxt "data:class_quests:quests.cazadora_cerro.mission.rooms.trece:name"
+msgid "Trampa trece"
+msgstr ""
+
+#: data/class_quests.json
+msgctxt "data:class_quests:quests.cazadora_cerro.mission.rooms.trece:sealed_text"
+msgid "Hojarasca, demasiado pareja. {name} sabe que la trece anda por aquí, pero no pisa donde no ha leído."
+msgstr ""
+
+#: data/class_quests.json
+msgctxt "data:class_quests:quests.cazadora_cerro.mission.rooms.trece:text"
+msgid "Dientes de hierro debajo de la hojarasca, comidos de óxido y todavía con hambre. Al lado, colgado de una rama, el rótulo del hacendado: «Se paga contra entrega». {name} le conoce el resorte. Lo hizo con estas mismas manos."
+msgstr ""
+
+#: data/class_quests.json
+msgctxt "data:class_quests:quests.cazadora_cerro.mission.rooms.trece.options.desarmar:label"
+msgid "Desarmarla pieza por pieza"
+msgstr ""
+
+#: data/class_quests.json
+msgctxt "data:class_quests:quests.cazadora_cerro.mission.rooms.trece.options.desarmar:text"
+msgid "Resorte, seguro, dientes. {name} entierra cada pieza en un lugar distinto, para que nunca se vuelvan a encontrar."
+msgstr ""
+
+#: data/class_quests.json
+#, c-format
+msgctxt "data:class_quests:quests.cazadora_cerro.mission.rooms.trece.options.desarmar:tally"
+msgid "Trampas desarmadas: %d"
+msgstr ""
+
+#: data/class_quests.json
+msgctxt "data:class_quests:quests.cazadora_cerro.mission.rooms.trece.options.desarmar.risk:text"
+msgid "El resorte tenía veinte años esperando. Se lleva un pedazo de guante y algo de lo que había adentro."
+msgstr ""
+
+#: data/class_quests.json
+msgctxt "data:class_quests:quests.cazadora_cerro.mission.rooms.trece.options.cobradores:label"
+msgid "Hacerla sonar y esperar a quien venga a cobrar"
+msgstr ""
+
+#: data/class_quests.json
+msgctxt "data:class_quests:quests.cazadora_cerro.mission.rooms.trece.options.cobradores.fight:text"
+msgid "El golpe de hierro se oye en todo el monte. Llegan los que siempre llegaban, a ver qué cayó. Esta vez cayeron ellos."
+msgstr ""
+
+#: data/class_quests.json
+msgctxt "data:class_quests:quests.cazadora_cerro.mission.rooms.trece.options.cobradores:text"
+msgid "{name} cuelga el rótulo del hacendado en el cuello del último. «Entregado.»"
+msgstr ""
+
+#: data/class_quests.json
+#, c-format
+msgctxt "data:class_quests:quests.cazadora_cerro.mission.rooms.trece.options.cobradores:tally"
+msgid "Cobradores entregados: %d"
+msgstr ""
+
+#: data/class_quests.json
+msgctxt "data:class_quests:quests.cazadora_cerro.mission.rooms.catorce:name"
+msgid "Trampa catorce"
+msgstr ""
+
+#: data/class_quests.json
+msgctxt "data:class_quests:quests.cazadora_cerro.mission.rooms.catorce:sealed_text"
+msgid "Más adelante se oye una cadena, y después nada. {name} niega con la cabeza. Falta la trece. No se le da la espalda a una trampa armada."
+msgstr ""
+
+#: data/class_quests.json
+msgctxt "data:class_quests:quests.cazadora_cerro.mission.rooms.catorce:text"
+msgid "El Manchado está echado, con la pata en el hierro, y levanta la cabeza. Es viejo. No gruñe. {name} lo mira y ve lo que hay: si lo suelta, va a vivir en tres patas, flaco y con dolor, quizá un invierno. Si dispara, se acaba aquí, limpio, como se le enseñó a hacer con lo que sufre. Los dos llevan años pensando en el otro."
+msgstr ""
+
+#: data/class_quests.json
+msgctxt "data:class_quests:quests.cazadora_cerro.mission.rooms.catorce.options.soltarlo:label"
+msgid "Abrir el hierro con las manos"
+msgstr ""
+
+#: data/class_quests.json
+msgctxt "data:class_quests:quests.cazadora_cerro.mission.rooms.catorce.options.soltarlo:text"
+msgid "Muerde. {name} no quita la mano. Abre el hierro despacio. El Manchado se para, prueba las tres patas y se aparta. A media cuesta se devuelve a mirar. Nada más eso."
+msgstr ""
+
+#: data/class_quests.json
+msgctxt "data:class_quests:quests.cazadora_cerro.mission.rooms.catorce.options.disparo:label"
+msgid "Un solo tiro, bien puesto"
+msgstr ""
+
+#: data/class_quests.json
+msgctxt "data:class_quests:quests.cazadora_cerro.mission.rooms.catorce.options.disparo:text"
+msgid "{name} le habla bajito. Nadie alcanza a oír qué. Después, un solo tiro, y el bosque entero callado. Lo entierra sin quitarle nada. Le toma hasta la noche."
+msgstr ""
+
+#: data/class_quests.json
+msgctxt "data:class_quests:quests.cazadora_cerro.endings.a:text"
+msgid "{name} se venda la mano y tacha la última trampa de la lista. En la corteza queda un mechón de pelo. Ese sí se lo lleva."
+msgstr ""
+
+#: data/class_quests.json
+msgctxt "data:class_quests:quests.cazadora_cerro.endings.a:after"
+msgid "En abril aparecieron huellas junto al río. Tres hondas, una apenas marcada, y al lado, otras chiquitas. {name} borró las del camino con una rama, para que nadie más las leyera."
+msgstr ""
+
+#: data/class_quests.json
+msgctxt "data:class_quests:quests.cazadora_cerro.endings.b:text"
+msgid "Tacha la catorce. De los dos cartuchos que trajo queda uno. {name} lo guarda aparte, donde no se confunda con los demás."
+msgstr ""
+
+#: data/class_quests.json
+msgctxt "data:class_quests:quests.cazadora_cerro.endings.b:after"
+msgid "{name} no volvió a cobrar por una piel. Cuando alguien pregunta si es buena puntería, contesta: «Una vez». El hacendado mandó a preguntar por el encargo. Le devolvieron catorce resortes."
+msgstr ""
+
+#: data/class_quests.json
+msgctxt "data:class_quests:quests.artesano_sarchi:text"
+msgid "«Vea ese trazo. ¿Quién hace hoy un trazo así?» {name} enseña una foto movida: una rueda, de noche, con estrella de dieciséis puntas. «La Carreta sin Bueyes. La rueda es mía. Me trajeron un cedro precioso, barato, sin factura. Yo no pregunté. Era de la iglesia. Con eso hice la mejor rueda de mi vida, y no la pude firmar. Ahora anda penando por ahí con mi trabajo puesto. Y coja, me dicen. ¡Coja! Con lo que me costó ese balance.»"
+msgstr ""
+
+#: data/class_quests.json
+msgctxt "data:class_quests:quests.artesano_sarchi:again"
+msgid "Pasó la Carreta por la calle a medianoche, renqueando. {name} no se asustó: se ofendió."
+msgstr ""
+
+#: data/class_quests.json
+msgctxt "data:class_quests:quests.artesano_sarchi.mission:name"
+msgid "La rueda sin firma"
+msgstr ""
+
+#: data/class_quests.json
+msgctxt "data:class_quests:quests.artesano_sarchi.mission:text"
+msgid "La Carreta sin Bueyes perdió una rueda y anda por el pueblo dando tumbos. La rueda la hizo {name}, con una madera que no era de nadie que la pudiera vender."
+msgstr ""
+
+#: data/class_quests.json
+msgctxt "data:class_quests:quests.artesano_sarchi.mission:objective"
+msgid "Juntar las tres piezas de la rueda y alcanzar la Carreta. Cada pieza ocupa 2 espacios de la alforja, y cargarlas atrae visitas. {name} tiene que ir."
+msgstr ""
+
+#: data/class_quests.json
+msgctxt "data:class_quests:quests.artesano_sarchi.mission:tracker"
+msgid "Rearmar la rueda"
+msgstr ""
+
+#: data/class_quests.json
+msgctxt "data:class_quests:quests.artesano_sarchi.mission:done_text"
+msgid "Trabajo entregado."
+msgstr ""
+
+#: data/class_quests.json
+msgctxt "data:class_quests:quests.artesano_sarchi.mission:bullets.0"
+msgid "Buscar la primera pieza de la rueda"
+msgstr ""
+
+#: data/class_quests.json
+msgctxt "data:class_quests:quests.artesano_sarchi.mission:bullets.1"
+msgid "Buscar la segunda pieza de la rueda"
+msgstr ""
+
+#: data/class_quests.json
+msgctxt "data:class_quests:quests.artesano_sarchi.mission:bullets.2"
+msgid "Buscar la tercera pieza de la rueda"
+msgstr ""
+
+#: data/class_quests.json
+msgctxt "data:class_quests:quests.artesano_sarchi.mission:bullets.3"
+msgid "Alcanzar la Carreta"
+msgstr ""
+
+#: data/class_quests.json
+#, c-format
+msgctxt "data:class_quests:quests.artesano_sarchi.mission:carry_note"
+msgid "Las piezas de la rueda ocupan %d espacios de la alforja."
+msgstr ""
+
+#: data/class_quests.json
+msgctxt "data:class_quests:quests.artesano_sarchi.mission.chase:text"
+msgid "La madera de iglesia llama a los de la iglesia. Vienen por el diezmo."
+msgstr ""
+
+#: data/class_quests.json
+msgctxt "data:class_quests:quests.artesano_sarchi.mission:labels.carreta.0"
+msgid "Calle de la Carreta"
+msgstr ""
+
+#: data/class_quests.json
+msgctxt "data:class_quests:quests.artesano_sarchi.mission:labels.pieza.0"
+msgid "El aro, colgado de un campanario"
+msgstr ""
+
+#: data/class_quests.json
+msgctxt "data:class_quests:quests.artesano_sarchi.mission:labels.pieza.1"
+msgid "La maza, usada de banco"
+msgstr ""
+
+#: data/class_quests.json
+msgctxt "data:class_quests:quests.artesano_sarchi.mission:labels.pieza.2"
+msgid "Los rayos, sosteniendo un gallinero"
+msgstr ""
+
+#: data/class_quests.json
+msgctxt "data:class_quests:quests.artesano_sarchi.mission.rooms.pieza:name"
+msgid "Pieza de la rueda"
+msgstr ""
+
+#: data/class_quests.json
+msgctxt "data:class_quests:quests.artesano_sarchi.mission.rooms.pieza:text"
+msgid "Ahí está, usada para lo que no es. El color sigue vivo: naranja, verde, y ese azul que ya no venden. {name} le pasa el pulgar a la veta y contiene la respiración. Alguien le puso un clavo. Un clavo."
+msgstr ""
+
+#: data/class_quests.json
+msgctxt "data:class_quests:quests.artesano_sarchi.mission.rooms.pieza.options.con_mana:label"
+msgid "Sacarla con maña, sin rayar la pintura"
+msgstr ""
+
+#: data/class_quests.json
+msgctxt "data:class_quests:quests.artesano_sarchi.mission.rooms.pieza.options.con_mana:text"
+msgid "Trapito, paciencia y un poquito de cera. La pieza sale entera. {name} le pide perdón por el clavo, en nombre de la humanidad."
+msgstr ""
+
+#: data/class_quests.json
+#, c-format
+msgctxt "data:class_quests:quests.artesano_sarchi.mission.rooms.pieza.options.con_mana:tally"
+msgid "Piezas sacadas con maña: %d"
+msgstr ""
+
+#: data/class_quests.json
+msgctxt "data:class_quests:quests.artesano_sarchi.mission.rooms.pieza.options.regatear:label"
+msgid "Regatearla con quien la tiene"
+msgstr ""
+
+#: data/class_quests.json
+msgctxt "data:class_quests:quests.artesano_sarchi.mission.rooms.pieza.options.regatear:text"
+msgid "El dueño pide el doble porque «es antigua». «¡Claro que es antigua, si la hice yo!» Eso, descubre {name}, no baja el precio. Lo sube."
+msgstr ""
+
+#: data/class_quests.json
+#, c-format
+msgctxt "data:class_quests:quests.artesano_sarchi.mission.rooms.pieza.options.regatear:tally"
+msgid "Piezas regateadas: %d"
+msgstr ""
+
+#: data/class_quests.json
+msgctxt "data:class_quests:quests.artesano_sarchi.mission.rooms.pieza.options.arrancarla:label"
+msgid "Arrancarla y salir caminando rápido"
+msgstr ""
+
+#: data/class_quests.json
+msgctxt "data:class_quests:quests.artesano_sarchi.mission.rooms.pieza.options.arrancarla:text"
+msgid "Un jalón, y a caminar con cara de que siempre fue de uno. En cierto modo, lo era."
+msgstr ""
+
+#: data/class_quests.json
+#, c-format
+msgctxt "data:class_quests:quests.artesano_sarchi.mission.rooms.pieza.options.arrancarla:tally"
+msgid "Piezas llevadas caminando rápido: %d"
+msgstr ""
+
+#: data/class_quests.json
+msgctxt "data:class_quests:quests.artesano_sarchi.mission.rooms.pieza.options.arrancarla.risk:text"
+msgid "Un jalón, y lo que estaba sostenido por la pieza se viene abajo con todo y dueños. Los dueños estaban durmiendo. Desde 1910."
+msgstr ""
+
+#: data/class_quests.json
+msgctxt "data:class_quests:quests.artesano_sarchi.mission.rooms.carreta:name"
+msgid "Calle de la Carreta"
+msgstr ""
+
+#: data/class_quests.json
+msgctxt "data:class_quests:quests.artesano_sarchi.mission.rooms.carreta:sealed_text"
+msgid "La Carreta pasa al fondo de la calle: tac, tac… tum. {name} cierra los ojos en cada «tum». Sin la rueda completa no hay nada que ofrecerle."
+msgstr ""
+
+#: data/class_quests.json
+msgctxt "data:class_quests:quests.artesano_sarchi.mission.rooms.carreta:text"
+msgid "La Carreta se detiene sola frente a {name}, ladeada, esperando. De cerca es aún más linda. Se puede armar la rueda, balancearla y, esta vez, firmarla: con cuatro ruedas buenas llega por fin a la iglesia, y todo el pueblo sabrá quién usó madera robada. O se puede desarmar entera y devolver el cedro hecho una banca sencilla. Nadie volvería a ver el mejor trabajo de su vida."
+msgstr ""
+
+#: data/class_quests.json
+msgctxt "data:class_quests:quests.artesano_sarchi.mission.rooms.carreta.options.firmar_rueda:label"
+msgid "Armar la rueda y firmarla con nombre completo"
+msgstr ""
+
+#: data/class_quests.json
+msgctxt "data:class_quests:quests.artesano_sarchi.mission.rooms.carreta.options.firmar_rueda:text"
+msgid "Rayo por rayo, a mazo y sin clavos. {name} moja el pincel fino y firma en la maza, donde todos la vean. La Carreta prueba la rueda: tac, tac, tac, tac. Y se va calle abajo, cantando, como deben cantar."
+msgstr ""
+
+#: data/class_quests.json
+msgctxt "data:class_quests:quests.artesano_sarchi.mission.rooms.carreta.options.hacer_banca:label"
+msgid "Desarmarla y devolver el cedro hecho banca"
+msgstr ""
+
+#: data/class_quests.json
+msgctxt "data:class_quests:quests.artesano_sarchi.mission.rooms.carreta.options.hacer_banca:text"
+msgid "Lo más difícil es el primer corte. Después, las manos se acuerdan de que también saben hacer cosas simples. Una banca lisa, sin un solo adorno, para la última fila. Se sienta un muerto a probarla. «Cómoda», dice."
+msgstr ""
+
+#: data/class_quests.json
+msgctxt "data:class_quests:quests.artesano_sarchi.endings.a:text"
+msgid "La Carreta entra a la iglesia y las puertas se cierran despacio, sin golpe. {name} limpia el pincel en la manga. Con el balance, comenta, quedó hablando sola."
+msgstr ""
+
+#: data/class_quests.json
+msgctxt "data:class_quests:quests.artesano_sarchi.endings.a:after"
+msgid "El padre leyó la firma en misa, con apellido y todo. {name} se puso de pie. Hubo un silencio feo. Después una señora dijo: «¿Y cuánto cobra por una así?». Tiene encargos hasta el otro año. Con factura."
+msgstr ""
+
+#: data/class_quests.json
+msgctxt "data:class_quests:quests.artesano_sarchi.endings.b:text"
+msgid "De la Carreta quedan cuatro clavos, que no eran suyos, y una astilla con un filo de azul. {name} bota los clavos."
+msgstr ""
+
+#: data/class_quests.json
+msgctxt "data:class_quests:quests.artesano_sarchi.endings.b:after"
+msgid "La banca está en la última fila y nadie sabe quién la hizo. {name} va los domingos y se sienta en ella, sin decir nada. Si alguien comenta que está firme, le sale una sonrisa chiquita. Aguanta el orgullo hasta el lunes."
+msgstr ""
+
+#: data/class_quests.json
+msgctxt "data:class_quests:quests.cafetalera:text"
+msgid "{name} chorrea café para todos antes de hablar. «A los nueve años yo cogía con toda la cuadrilla en los cafetales de arriba, al pie del volcán. Llenaba uno el canasto y el medidor, Baltasar, lo echaba en la cajuela. Nunca llegaba. Un día vi que la cajuela tenía doble fondo. Baltasar me vio viéndolo, y me dio un confite. De menta. Yo no dije nada. Todavía hay gente allá arriba, cogiendo de noche, a ver si completan.»"
+msgstr ""
+
+#: data/class_quests.json
+msgctxt "data:class_quests:quests.cafetalera:again"
+msgid "{name} amaneció con los dedos manchados de rojo, y no es época. Sirvió el café sin decir palabra."
+msgstr ""
+
+#: data/class_quests.json
+msgctxt "data:class_quests:quests.cafetalera.mission:name"
+msgid "Doble fondo"
+msgstr ""
+
+#: data/class_quests.json
+msgctxt "data:class_quests:quests.cafetalera.mission:text"
+msgid "En los cafetales de la ceniza hay gente que lleva cuarenta cosechas tratando de llenar una cajuela que no se llena. {name} sabe por qué."
+msgstr ""
+
+#: data/class_quests.json
+msgctxt "data:class_quests:quests.cafetalera.mission:objective"
+msgid "Juntar a los cogedores de las dos calles del cafetal y llegar al recibidor antes de que se acabe la noche: mientras sigan cogiendo se gasta más Luz por paso. {name} tiene que ir."
+msgstr ""
+
+#: data/class_quests.json
+msgctxt "data:class_quests:quests.cafetalera.mission:tracker"
+msgid "Llegar al recibidor"
+msgstr ""
+
+#: data/class_quests.json
+msgctxt "data:class_quests:quests.cafetalera.mission:done_text"
+msgid "Se midió bien."
+msgstr ""
+
+#: data/class_quests.json
+msgctxt "data:class_quests:quests.cafetalera.mission:bullets.0"
+msgid "Juntar a los de la primera calle"
+msgstr ""
+
+#: data/class_quests.json
+msgctxt "data:class_quests:quests.cafetalera.mission:bullets.1"
+msgid "Juntar a los de la segunda calle"
+msgstr ""
+
+#: data/class_quests.json
+msgctxt "data:class_quests:quests.cafetalera.mission:bullets.2"
+msgid "Encarar a Baltasar en el recibidor"
+msgstr ""
+
+#: data/class_quests.json
+#, c-format
+msgctxt "data:class_quests:quests.cafetalera.mission:tax_note"
+msgid "La noche del cafetal gasta %d de Luz más por paso."
+msgstr ""
+
+#: data/class_quests.json
+msgctxt "data:class_quests:quests.cafetalera.mission:labels.recibidor.0"
+msgid "Recibidor de café"
+msgstr ""
+
+#: data/class_quests.json
+msgctxt "data:class_quests:quests.cafetalera.mission:labels.calle.0"
+msgid "Calle del poró caído"
+msgstr ""
+
+#: data/class_quests.json
+msgctxt "data:class_quests:quests.cafetalera.mission:labels.calle.1"
+msgid "Calle de las tres piedras"
+msgstr ""
+
+#: data/class_quests.json
+msgctxt "data:class_quests:quests.cafetalera.mission.rooms.calle:name"
+msgid "Calle del cafetal"
+msgstr ""
+
+#: data/class_quests.json
+msgctxt "data:class_quests:quests.cafetalera.mission.rooms.calle:text"
+msgid "Manos sueltas entre las matas, rapidísimas, sin cuerpo casi. El café está maduro y cubierto de ceniza. Se oye el «tac» de cada grano en los canastos, y a alguien cantando bajito para no dormirse. Hace cuarenta cosechas que no se duerme nadie."
+msgstr ""
+
+#: data/class_quests.json
+msgctxt "data:class_quests:quests.cafetalera.mission.rooms.calle.options.cafe_todos:label"
+msgid "Servirles café, del que ellos nunca tomaron"
+msgstr ""
+
+#: data/class_quests.json
+msgctxt "data:class_quests:quests.cafetalera.mission.rooms.calle.options.cafe_todos:text"
+msgid "Cogieron café toda la vida y les vendían la broza. {name} les sirve del bueno, el de exportar. Uno lo prueba, mira la taza y dice: «¿Esto era?»."
+msgstr ""
+
+#: data/class_quests.json
+#, c-format
+msgctxt "data:class_quests:quests.cafetalera.mission.rooms.calle.options.cafe_todos:tally"
+msgid "Calles con café servido: %d"
+msgstr ""
+
+#: data/class_quests.json
+msgctxt "data:class_quests:quests.cafetalera.mission.rooms.calle.options.coger:label"
+msgid "Amarrarse un canasto y coger con ellos"
+msgstr ""
+
+#: data/class_quests.json
+msgctxt "data:class_quests:quests.cafetalera.mission.rooms.calle.options.coger:text"
+msgid "Las manos de {name} se acuerdan solas. En diez minutos coge más que toda la cuadrilla junta, y todavía le sobra aire para la segunda voz de la canción."
+msgstr ""
+
+#: data/class_quests.json
+#, c-format
+msgctxt "data:class_quests:quests.cafetalera.mission.rooms.calle.options.coger:tally"
+msgid "Calles cogidas mano a mano: %d"
+msgstr ""
+
+#: data/class_quests.json
+msgctxt "data:class_quests:quests.cafetalera.mission.rooms.calle.options.decir_fondo:label"
+msgid "Decirles lo del doble fondo"
+msgstr ""
+
+#: data/class_quests.json
+msgctxt "data:class_quests:quests.cafetalera.mission.rooms.calle.options.decir_fondo:text"
+msgid "«La cajuela está arreglada. Yo lo vi. Tenía nueve años y me callé.» Las manos se detienen. Una señora le limpia la ceniza de la cara. «Nueve años», repite. «Baltasar tenía cuarenta.» Y se amarra el canasto a la espalda, para subir."
+msgstr ""
+
+#: data/class_quests.json
+#, c-format
+msgctxt "data:class_quests:quests.cafetalera.mission.rooms.calle.options.decir_fondo:tally"
+msgid "Calles con la verdad dicha: %d"
+msgstr ""
+
+#: data/class_quests.json
+msgctxt "data:class_quests:quests.cafetalera.mission.rooms.recibidor:name"
+msgid "Recibidor de café"
+msgstr ""
+
+#: data/class_quests.json
+msgctxt "data:class_quests:quests.cafetalera.mission.rooms.recibidor:sealed_text"
+msgid "Una romana, una ventanilla y un hombre de espaldas midiendo sin parar. Si {name} llega sin la gente, va a ser una palabra contra otra. Y él tiene la libreta."
+msgstr ""
+
+#: data/class_quests.json
+msgctxt "data:class_quests:quests.cafetalera.mission.rooms.recibidor:text"
+msgid "Baltasar mide y mide, con la cajuela encadenada a la muñeca. Es un viejo flaco. «El patrón la mandó a hacer así», dice sin volverse. «A mí me descontaba si medía bien. Mi mamá está en esa fila, ¿sabe? Cuarenta cosechas le he robado.» La fila espera a ver qué dice {name}. Se le puede poner un canasto y que coja hasta devolver el último grano. O se puede romper la cajuela, y que se vayan todos. Él también."
+msgstr ""
+
+#: data/class_quests.json
+msgctxt "data:class_quests:quests.cafetalera.mission.rooms.recibidor.options.que_coja:label"
+msgid "Ponerle el canasto: que devuelva lo que quitó"
+msgstr ""
+
+#: data/class_quests.json
+msgctxt "data:class_quests:quests.cafetalera.mission.rooms.recibidor.options.que_coja:text"
+msgid "{name} le amarra el canasto a la cintura, con el mismo nudo que él enseñaba. Baltasar no protesta. La fila se sienta a verlo coger, y alguien le corrige la postura. En la romana, por primera vez, la aguja llega adonde tiene que llegar."
+msgstr ""
+
+#: data/class_quests.json
+msgctxt "data:class_quests:quests.cafetalera.mission.rooms.recibidor.options.romper_cajuela:label"
+msgid "Romper la cajuela y que se vayan todos"
+msgstr ""
+
+#: data/class_quests.json
+msgctxt "data:class_quests:quests.cafetalera.mission.rooms.recibidor.options.romper_cajuela:text"
+msgid "Tres golpes contra la piedra. Del doble fondo cae café de hace cuarenta años, y un confite de menta. La cadena se suelta. La mamá de Baltasar lo agarra de la oreja y se lo lleva calle abajo, detrás de los demás."
+msgstr ""
+
+#: data/class_quests.json
+msgctxt "data:class_quests:quests.cafetalera.endings.a:text"
+msgid "La gente cobra completo y se va cantando, ahora sí a toda voz. Entre las matas quedan dos manos, lentas, que todavía no aprenden. {name} les deja una taza servida."
+msgstr ""
+
+#: data/class_quests.json
+msgctxt "data:class_quests:quests.cafetalera.endings.a:after"
+msgid "Cada cosecha, {name} sube a ver cómo va Baltasar. Le falta mucho. Le lleva café y no le da conversación. El año pasado, eso sí, le llevó un confite, y lo vio llorar un buen rato. Volvió sin contarle a nadie."
+msgstr ""
+
+#: data/class_quests.json
+msgctxt "data:class_quests:quests.cafetalera.endings.b:text"
+msgid "El recibidor queda vacío y la ceniza empieza a asentarse. {name} recoge el confite, le quita la tierra y se lo guarda. No es para comérselo."
+msgstr ""
+
+#: data/class_quests.json
+msgctxt "data:class_quests:quests.cafetalera.endings.b:after"
+msgid "Hay gente en el pueblo que dice que Baltasar la sacó barata. {name} contesta que puede ser, y sirve más café. En la hacienda la medida ahora es a ojo, y siempre se pasa. «Que sobre», dice. «Que por una vez sobre.»"
+msgstr ""
+
+#: data/class_quests.json
+msgctxt "data:class_quests:quests.pescador_pacifico:text"
+msgid "«Esto no me lo va a creer nadie: yo nunca he pescado bien.» {name} se echa para atrás el sombrero. «Una vez saqué un pargo así, viejo, con cara de licenciado. Me habló. Que si lo soltaba, me dejaba la suerte. Lo solté. Desde entonces tiro la cuerda sin ver y sube algo. Los demás, nada. Medio muelle vendió la panga. Yo decía: “diay, mala marea”. Y ayer, en el aljibe de la hacienda, a cien kilómetros de la playa, había agua salada. Subiendo.»"
+msgstr ""
+
+#: data/class_quests.json
+msgctxt "data:class_quests:quests.pescador_pacifico:again"
+msgid "El balde de {name} amaneció con una nota mojada: «A quien corresponda: sigo esperando. Atentamente, don Pargo»."
+msgstr ""
+
+#: data/class_quests.json
+msgctxt "data:class_quests:quests.pescador_pacifico.mission:name"
+msgid "La suerte prestada"
+msgstr ""
+
+#: data/class_quests.json
+msgctxt "data:class_quests:quests.pescador_pacifico.mission:text"
+msgid "El mar se metió por debajo hasta los sótanos de la hacienda, a cobrar una suerte que no era regalada. Lo manda un pargo."
+msgstr ""
+
+#: data/class_quests.json
+msgctxt "data:class_quests:quests.pescador_pacifico.mission:objective"
+msgid "Hablar con los dos pescadores que se quedaron sin suerte y buscar a don Pargo en el aljibe. {name} tiene que ir."
+msgstr ""
+
+#: data/class_quests.json
+msgctxt "data:class_quests:quests.pescador_pacifico.mission:tracker"
+msgid "Buscar a don Pargo"
+msgstr ""
+
+#: data/class_quests.json
+#, c-format
+msgctxt "data:class_quests:quests.pescador_pacifico.mission:tracker_back"
+msgid "Llevar a %s hasta la entrada"
+msgstr ""
+
+#: data/class_quests.json
+msgctxt "data:class_quests:quests.pescador_pacifico.mission:done_text"
+msgid "Cuentas claras con el mar."
+msgstr ""
+
+#: data/class_quests.json
+#, c-format
+msgctxt "data:class_quests:quests.pescador_pacifico.mission:fail_text"
+msgid "%s se escurrió por una rendija y volvió al aljibe. Está ofendido."
+msgstr ""
+
+#: data/class_quests.json
+msgctxt "data:class_quests:quests.pescador_pacifico.mission:bullets.0"
+msgid "Hablar con el primer pescador"
+msgstr ""
+
+#: data/class_quests.json
+msgctxt "data:class_quests:quests.pescador_pacifico.mission:bullets.1"
+msgid "Hablar con el segundo pescador"
+msgstr ""
+
+#: data/class_quests.json
+msgctxt "data:class_quests:quests.pescador_pacifico.mission:bullets.2"
+msgid "Dar la cara en el aljibe"
+msgstr ""
+
+#: data/class_quests.json
+msgctxt "data:class_quests:quests.pescador_pacifico.mission.flavors.vecino.0:name"
+msgid "don Pargo"
+msgstr ""
+
+#: data/class_quests.json
+msgctxt "data:class_quests:quests.pescador_pacifico.mission.flavors.vecino.0:text"
+msgid "Diecisiete kilos, bigotes y muy buena dicción."
+msgstr ""
+
+#: data/class_quests.json
+msgctxt "data:class_quests:quests.pescador_pacifico.mission.guest:walk_label"
+msgid "Que vaya a saltitos, con dignidad"
+msgstr ""
+
+#: data/class_quests.json
+#, c-format
+msgctxt "data:class_quests:quests.pescador_pacifico.mission.guest:lost_text"
+msgid "%s se zafa del balde, dice «esto es una falta de respeto» y se mete por una alcantarilla."
+msgstr ""
+
+#: data/class_quests.json
+msgctxt "data:class_quests:quests.pescador_pacifico.mission:labels.aljibe.0"
+msgid "Aljibe salado"
+msgstr ""
+
+#: data/class_quests.json
+msgctxt "data:class_quests:quests.pescador_pacifico.mission:labels.colega.0"
+msgid "Muelle de tablas en la bodega"
+msgstr ""
+
+#: data/class_quests.json
+msgctxt "data:class_quests:quests.pescador_pacifico.mission:labels.colega.1"
+msgid "Panga varada en el pasillo"
+msgstr ""
+
+#: data/class_quests.json
+msgctxt "data:class_quests:quests.pescador_pacifico.mission.rooms.colega:name"
+msgid "Pescador sin suerte"
+msgstr ""
+
+#: data/class_quests.json
+msgctxt "data:class_quests:quests.pescador_pacifico.mission.rooms.colega:text"
+msgid "Hay un pescador sentado, remendando una red que no ha sacado ni un zapato en doce años. Reconoce a {name}. «¡Diay, si llegó la buena mano del muelle!» Lo dice sin pizca de malicia, y por eso duele más. Huele a marea baja, a diez metros bajo tierra."
+msgstr ""
+
+#: data/class_quests.json
+msgctxt "data:class_quests:quests.pescador_pacifico.mission.rooms.colega.options.churchill:label"
+msgid "Invitarlo a algo y contarle la verdad"
+msgstr ""
+
+#: data/class_quests.json
+msgctxt "data:class_quests:quests.pescador_pacifico.mission.rooms.colega.options.churchill:text"
+msgid "{name} cuenta lo del pargo, con todo y bigotes. El otro se ríe diez minutos. Después deja de reírse. «Doce años», dice. Pero le hace campo en la tabla."
+msgstr ""
+
+#: data/class_quests.json
+#, c-format
+msgctxt "data:class_quests:quests.pescador_pacifico.mission.rooms.colega.options.churchill:tally"
+msgid "Colegas que ya saben lo del pargo: %d"
+msgstr ""
+
+#: data/class_quests.json
+msgctxt "data:class_quests:quests.pescador_pacifico.mission.rooms.colega.options.pescarle:label"
+msgid "Tirar la cuerda por él y dejarle lo que salga"
+msgstr ""
+
+#: data/class_quests.json
+msgctxt "data:class_quests:quests.pescador_pacifico.mission.rooms.colega.options.pescarle:text"
+msgid "Una tirada, en un charco, en un sótano. Sale un róbalo de seis kilos. El otro mira el róbalo, el charco y a {name}. «No, pues», dice. Comparte el almuerzo, que es lo que tenía."
+msgstr ""
+
+#: data/class_quests.json
+#, c-format
+msgctxt "data:class_quests:quests.pescador_pacifico.mission.rooms.colega.options.pescarle:tally"
+msgid "Róbalos sacados de un charco: %d"
+msgstr ""
+
+#: data/class_quests.json
+msgctxt "data:class_quests:quests.pescador_pacifico.mission.rooms.colega.options.red_enredo:label"
+msgid "Ayudarle a jalar la red, que esta vez pesa"
+msgstr ""
+
+#: data/class_quests.json
+msgctxt "data:class_quests:quests.pescador_pacifico.mission.rooms.colega.options.red_enredo.fight:text"
+msgid "La red pesa porque algo viene agarrado del otro lado. Y no es corvina."
+msgstr ""
+
+#: data/class_quests.json
+msgctxt "data:class_quests:quests.pescador_pacifico.mission.rooms.colega.options.red_enredo:text"
+msgid "Limpian la red y la vuelven a tirar. Sale un zapato. «¡El primero en doce años!», grita el otro, y lo cuelga de un clavo con todo cariño."
+msgstr ""
+
+#: data/class_quests.json
+#, c-format
+msgctxt "data:class_quests:quests.pescador_pacifico.mission.rooms.colega.options.red_enredo:tally"
+msgid "Redes jaladas entre dos: %d"
+msgstr ""
+
+#: data/class_quests.json
+msgctxt "data:class_quests:quests.pescador_pacifico.mission.rooms.aljibe:name"
+msgid "Aljibe salado"
+msgstr ""
+
+#: data/class_quests.json
+msgctxt "data:class_quests:quests.pescador_pacifico.mission.rooms.aljibe:sealed_text"
+msgid "El agua sube y baja, como respirando. Una voz muy correcta dice: «Primero hable con los perjudicados. Yo aquí lo espero»."
+msgstr ""
+
+#: data/class_quests.json
+msgctxt "data:class_quests:quests.pescador_pacifico.mission.rooms.aljibe:text"
+msgid "Don Pargo saca la cabeza, con los bigotes peinados. «Tome asiento. La suerte era prestada, y era la de todos: alguien tenía que quedarse sin ella.» Hay dos arreglos. {name} lo carga en un balde hasta el río y la suerte se reparte otra vez, pareja, y tendrá que aprender a pescar como cualquiera. O se la deja, y queda a su cargo: cada marea le toca llevársela a otro, y para {name}, nunca más."
+msgstr ""
+
+#: data/class_quests.json
+msgctxt "data:class_quests:quests.pescador_pacifico.mission.rooms.aljibe.options.al_balde:label"
+msgid "Meterlo en el balde y llevarlo al río"
+msgstr ""
+
+#: data/class_quests.json
+msgctxt "data:class_quests:quests.pescador_pacifico.mission.rooms.aljibe.options.al_balde:text"
+msgid "«Con cuidado, que no soy bagre.» Don Pargo se acomoda en el balde, con media cola afuera, y pregunta si falta mucho. Detrás, el agua del aljibe empieza a bajar."
+msgstr ""
+
+#: data/class_quests.json
+msgctxt "data:class_quests:quests.pescador_pacifico.mission.rooms.aljibe.options.a_cargo:label"
+msgid "Quedarse con el encargo de repartirla"
+msgstr ""
+
+#: data/class_quests.json
+msgctxt "data:class_quests:quests.pescador_pacifico.mission.rooms.aljibe.options.a_cargo:text"
+msgid "Se dan la mano. Bueno, la aleta. Don Pargo le entrega una cuerda mojada con un nudo por cada pescador del muelle. «Sin favoritismos», advierte. «Y para usted, ni un camarón.» Le da pena decirlo, y se le nota en los bigotes."
+msgstr ""
+
+#: data/class_quests.json
+msgctxt "data:class_quests:quests.pescador_pacifico.endings.a:text"
+msgid "En el río, don Pargo se despide de cada uno por su nombre. Deja una escama en la mano de {name}. «No da suerte», aclara. «Es de recuerdo.» Y se va, a contracorriente, sin mirar."
+msgstr ""
+
+#: data/class_quests.json
+msgctxt "data:class_quests:quests.pescador_pacifico.endings.a:after"
+msgid "{name} pasó tres semanas sin sacar ni un catarro. A la cuarta, después de catorce horas, sacó un pargo de medio kilo. Lo anduvo enseñando por todo el muelle, y medio muelle aplaudió. La otra mitad andaba pescando."
+msgstr ""
+
+#: data/class_quests.json
+msgctxt "data:class_quests:quests.pescador_pacifico.endings.b:text"
+msgid "El agua salada se va por donde vino. {name} cuenta los nudos de la cuerda: treinta y siete. Con el suyo eran treinta y ocho, pero ese lo soltó don Pargo."
+msgstr ""
+
+#: data/class_quests.json
+msgctxt "data:class_quests:quests.pescador_pacifico.endings.b:after"
+msgid "En el muelle todos tienen ahora su día bueno, por turnos, y nadie entiende por qué {name} se alegra tanto con el pescado ajeno. Almuerza donde haya campo en la mesa. Siempre hay campo."
+msgstr ""
+
+#: data/class_quests.json
+msgctxt "data:class_quests:quests.sabanero_guanacaste:text"
+msgid "«¡Uyuyuy, bajura!» El grito le sale a {name} más bajito que de costumbre. «En las fiestas de Santa Cruz bailaba yo con Chayo. Sonaba la marimba, y a media pieza se soltó un novillo. Le dije: “ya vuelvo, voy a amarrar el caballo”. Y agarré detrás del novillo, y de otro, y de una punta entera de ganado. Diecinueve años, compa. Ahora dicen que en los cañales se oye de noche una marimba que empieza la misma pieza y no la termina. La conozco. Es la mía.»"
+msgstr ""
+
+#: data/class_quests.json
+msgctxt "data:class_quests:quests.sabanero_guanacaste:again"
+msgid "Anoche se volvió a oír la marimba, hasta la misma nota. {name} tenía las espuelas puestas y no salió."
+msgstr ""
+
+#: data/class_quests.json
+msgctxt "data:class_quests:quests.sabanero_guanacaste.mission:name"
+msgid "La pieza sin terminar"
+msgstr ""
+
+#: data/class_quests.json
+msgctxt "data:class_quests:quests.sabanero_guanacaste.mission:text"
+msgid "Hay un baile en medio del cañal que lleva diecinueve años a media pieza. Falta quien toque, y falta la pareja de Chayo."
+msgstr ""
+
+#: data/class_quests.json
+msgctxt "data:class_quests:quests.sabanero_guanacaste.mission:objective"
+msgid "Traer a los dos marimberos y al caballo, que sigue amarrado donde quedó, y llegar al salón. {name} tiene que ir."
+msgstr ""
+
+#: data/class_quests.json
+msgctxt "data:class_quests:quests.sabanero_guanacaste.mission:tracker"
+msgid "Volver al baile"
+msgstr ""
+
+#: data/class_quests.json
+msgctxt "data:class_quests:quests.sabanero_guanacaste.mission:done_text"
+msgid "Se oyó la última nota."
+msgstr ""
+
+#: data/class_quests.json
+msgctxt "data:class_quests:quests.sabanero_guanacaste.mission:bullets.0"
+msgid "Juntar a los del baile (faltan tres)"
+msgstr ""
+
+#: data/class_quests.json
+msgctxt "data:class_quests:quests.sabanero_guanacaste.mission:bullets.1"
+msgid "Juntar a los del baile (faltan dos)"
+msgstr ""
+
+#: data/class_quests.json
+msgctxt "data:class_quests:quests.sabanero_guanacaste.mission:bullets.2"
+msgid "Juntar a los del baile (falta uno)"
+msgstr ""
+
+#: data/class_quests.json
+msgctxt "data:class_quests:quests.sabanero_guanacaste.mission:bullets.3"
+msgid "Entrar al salón"
+msgstr ""
+
+#: data/class_quests.json
+msgctxt "data:class_quests:quests.sabanero_guanacaste.mission:labels.salon.0"
+msgid "Salón de baile en el cañal"
+msgstr ""
+
+#: data/class_quests.json
+msgctxt "data:class_quests:quests.sabanero_guanacaste.mission:labels.requinto.0"
+msgid "Rancho del requinto"
+msgstr ""
+
+#: data/class_quests.json
+msgctxt "data:class_quests:quests.sabanero_guanacaste.mission:labels.bajo.0"
+msgid "Corral del que toca los bajos"
+msgstr ""
+
+#: data/class_quests.json
+msgctxt "data:class_quests:quests.sabanero_guanacaste.mission:labels.caballo.0"
+msgid "El caballo amarrado"
+msgstr ""
+
+#: data/class_quests.json
+msgctxt "data:class_quests:quests.sabanero_guanacaste.mission.rooms.requinto:name"
+msgid "El del requinto"
+msgstr ""
+
+#: data/class_quests.json
+msgctxt "data:class_quests:quests.sabanero_guanacaste.mission.rooms.requinto:text"
+msgid "El que toca la melodía está sentado en una troja, con las baquetas en la mano y los brazos cruzados. Dice que él no vuelve a empezar esa pieza. «Ocho mil veces, compa. Ocho mil veces la primera mitad. ¿Usted sabe lo que es eso?»"
+msgstr ""
+
+#: data/class_quests.json
+msgctxt "data:class_quests:quests.sabanero_guanacaste.mission.rooms.requinto.options.cantarle:label"
+msgid "Cantarle la segunda mitad"
+msgstr ""
+
+#: data/class_quests.json
+msgctxt "data:class_quests:quests.sabanero_guanacaste.mission.rooms.requinto.options.cantarle:text"
+msgid "{name} no se acuerda de toda la letra, pero sí de la tonada. El marimbero cierra los ojos. «Así era», dice. «Ya se me estaba olvidando que terminaba.» Y recoge las baquetas."
+msgstr ""
+
+#: data/class_quests.json
+#, c-format
+msgctxt "data:class_quests:quests.sabanero_guanacaste.mission.rooms.requinto.options.cantarle:tally"
+msgid "Marimberos convencidos con canto: %d"
+msgstr ""
+
+#: data/class_quests.json
+msgctxt "data:class_quests:quests.sabanero_guanacaste.mission.rooms.requinto.options.reto:label"
+msgid "Retarlo a un duelo de bombas"
+msgstr ""
+
+#: data/class_quests.json
+msgctxt "data:class_quests:quests.sabanero_guanacaste.mission.rooms.requinto.options.reto:text"
+msgid "Bomba va, bomba viene. Van empatados hasta que {name} rima «requinto» con «vino tinto», y el otro se rinde por vergüenza ajena."
+msgstr ""
+
+#: data/class_quests.json
+#, c-format
+msgctxt "data:class_quests:quests.sabanero_guanacaste.mission.rooms.requinto.options.reto:tally"
+msgid "Duelos de bombas: %d"
+msgstr ""
+
+#: data/class_quests.json
+msgctxt "data:class_quests:quests.sabanero_guanacaste.mission.rooms.bajo:name"
+msgid "El de los bajos"
+msgstr ""
+
+#: data/class_quests.json
+msgctxt "data:class_quests:quests.sabanero_guanacaste.mission.rooms.bajo:text"
+msgid "El de los bajos quiere ir. El problema es el toro que tiene encima. Bueno, al lado. Lleva diecinueve años sin poder salir del corral, y se entretiene tocándole los bajos en la cerca. Al toro le gusta. Por eso no lo deja ir."
+msgstr ""
+
+#: data/class_quests.json
+msgctxt "data:class_quests:quests.sabanero_guanacaste.mission.rooms.bajo.options.lazo_bajo:label"
+msgid "¡Lazo al viento! Enlazar al animal"
+msgstr ""
+
+#: data/class_quests.json
+msgctxt "data:class_quests:quests.sabanero_guanacaste.mission.rooms.bajo.options.lazo_bajo.fight:text"
+msgid "El lazo cae limpio en los cuernos. Es ahí cuando se dan cuenta de que el toro tenía boyero, y de que el boyero también tiene su genio."
+msgstr ""
+
+#: data/class_quests.json
+msgctxt "data:class_quests:quests.sabanero_guanacaste.mission.rooms.bajo.options.lazo_bajo:text"
+msgid "{name} le quita el lazo con cariño y le da una palmada en el anca. «¡Buen animal, malas compañías!» El de los bajos sale por fin, con las piernas dormidas."
+msgstr ""
+
+#: data/class_quests.json
+#, c-format
+msgctxt "data:class_quests:quests.sabanero_guanacaste.mission.rooms.bajo.options.lazo_bajo:tally"
+msgid "Animales enlazados: %d"
+msgstr ""
+
+#: data/class_quests.json
+msgctxt "data:class_quests:quests.sabanero_guanacaste.mission.rooms.bajo.options.arrullo:label"
+msgid "Arrullar al toro con canto de arreo"
+msgstr ""
+
+#: data/class_quests.json
+msgctxt "data:class_quests:quests.sabanero_guanacaste.mission.rooms.bajo.options.arrullo:text"
+msgid "Bajito, como se les canta de madrugada para que no se espanten. El toro dobla una rodilla, después la otra. El marimbero sale de puntillas. A la cuadrilla también le dio sueño."
+msgstr ""
+
+#: data/class_quests.json
+#, c-format
+msgctxt "data:class_quests:quests.sabanero_guanacaste.mission.rooms.bajo.options.arrullo:tally"
+msgid "Toros arrullados: %d"
+msgstr ""
+
+#: data/class_quests.json
+msgctxt "data:class_quests:quests.sabanero_guanacaste.mission.rooms.bajo.options.brincar:label"
+msgid "Que corra, y que {name} haga bulto"
+msgstr ""
+
+#: data/class_quests.json
+msgctxt "data:class_quests:quests.sabanero_guanacaste.mission.rooms.bajo.options.brincar:text"
+msgid "«¡Corra, compa!» Uno corre para un lado y {name} hace bulto para el otro. El plan funciona perfecto, para el de los bajos."
+msgstr ""
+
+#: data/class_quests.json
+#, c-format
+msgctxt "data:class_quests:quests.sabanero_guanacaste.mission.rooms.bajo.options.brincar:tally"
+msgid "Veces que hizo bulto: %d"
+msgstr ""
+
+#: data/class_quests.json
+msgctxt "data:class_quests:quests.sabanero_guanacaste.mission.rooms.caballo:name"
+msgid "El caballo amarrado"
+msgstr ""
+
+#: data/class_quests.json
+msgctxt "data:class_quests:quests.sabanero_guanacaste.mission.rooms.caballo:text"
+msgid "Ahí está el caballo, amarrado al mismo poste. O sea que {name} sí lo amarró. Eso, diecinueve años después, quita una excusa. El caballo lo mira como miran los caballos cuando tienen razón."
+msgstr ""
+
+#: data/class_quests.json
+msgctxt "data:class_quests:quests.sabanero_guanacaste.mission.rooms.caballo.options.disculpa:label"
+msgid "Pedirle disculpas, de frente"
+msgstr ""
+
+#: data/class_quests.json
+msgctxt "data:class_quests:quests.sabanero_guanacaste.mission.rooms.caballo.options.disculpa:text"
+msgid "{name} se quita el sombrero y habla un rato largo. El caballo escucha y resopla una vez. Con eso quedan casi a mano. Le pisa una bota, para emparejar."
+msgstr ""
+
+#: data/class_quests.json
+#, c-format
+msgctxt "data:class_quests:quests.sabanero_guanacaste.mission.rooms.caballo.options.disculpa:tally"
+msgid "Disculpas a un caballo: %d"
+msgstr ""
+
+#: data/class_quests.json
+msgctxt "data:class_quests:quests.sabanero_guanacaste.mission.rooms.caballo.options.guate:label"
+msgid "Llevarle tapa de dulce"
+msgstr ""
+
+#: data/class_quests.json
+msgctxt "data:class_quests:quests.sabanero_guanacaste.mission.rooms.caballo.options.guate:text"
+msgid "El caballo se come la tapa entera, con papel. Después apoya la frente en el pecho de {name}, y ahí se quedan. Hay amistades que se arreglan con dulce."
+msgstr ""
+
+#: data/class_quests.json
+#, c-format
+msgctxt "data:class_quests:quests.sabanero_guanacaste.mission.rooms.caballo.options.guate:tally"
+msgid "Caballos contentados con dulce: %d"
+msgstr ""
+
+#: data/class_quests.json
+msgctxt "data:class_quests:quests.sabanero_guanacaste.mission.rooms.salon:name"
+msgid "Salón de baile en el cañal"
+msgstr ""
+
+#: data/class_quests.json
+msgctxt "data:class_quests:quests.sabanero_guanacaste.mission.rooms.salon:sealed_text"
+msgid "Un piso de tablas en medio de la caña, con farolitos. Alguien espera de espaldas, con una flor en el pelo. La marimba está sola. Sin músicos y sin caballo, {name} no tiene cara para entrar."
+msgstr ""
+
+#: data/class_quests.json
+msgctxt "data:class_quests:quests.sabanero_guanacaste.mission.rooms.salon:text"
+msgid "La marimba arranca. Chayo se vuelve, con la misma edad de aquella noche. «¿Ya amarró el caballo?» Bailan. Pisan las mismas tablas y se ríen de lo mismo. Y viene la nota. Si la pieza sigue hasta el final, el salón se apaga y Chayo por fin descansa. Si {name} levanta la mano y pide «¡otra!», la dejan a medias otra vez, y habrá baile todos los años."
+msgstr ""
+
+#: data/class_quests.json
+msgctxt "data:class_quests:quests.sabanero_guanacaste.mission.rooms.salon.options.hasta_el_final:label"
+msgid "Bailar hasta la última nota"
+msgstr ""
+
+#: data/class_quests.json
+msgctxt "data:class_quests:quests.sabanero_guanacaste.mission.rooms.salon.options.hasta_el_final:text"
+msgid "La segunda mitad es más linda que la primera. Nadie la había oído en diecinueve años. En la última vuelta Chayo le acomoda el sombrero. «Se tardó», dice. «Pero volvió.» La nota se queda en el aire un ratito, y después ya no."
+msgstr ""
+
+#: data/class_quests.json
+msgctxt "data:class_quests:quests.sabanero_guanacaste.mission.rooms.salon.options.otra:label"
+msgid "Levantar la mano: «¡Otra, otra!»"
+msgstr ""
+
+#: data/class_quests.json
+msgctxt "data:class_quests:quests.sabanero_guanacaste.mission.rooms.salon.options.otra:text"
+msgid "«¡Otra!», y la marimba vuelve al principio. El del requinto suelta una mala palabra. Chayo suelta la carcajada. «Un baile por año, y ni uno más», dice, levantando el dedo. «Y si no viene, la termino yo sola con los músicos.»"
+msgstr ""
+
+#: data/class_quests.json
+msgctxt "data:class_quests:quests.sabanero_guanacaste.endings.a:text"
+msgid "Se apagan los farolitos, uno por uno. Queda una tabla del piso, y encima, una baqueta. El caballo espera a {name} sin que nadie lo haya amarrado."
+msgstr ""
+
+#: data/class_quests.json
+msgctxt "data:class_quests:quests.sabanero_guanacaste.endings.a:after"
+msgid "{name} aprendió la segunda mitad en la marimba, con dos dedos. La toca mal, y despacio. Cuando la termina se queda un rato en silencio, cosa que en gente de la bajura llama la atención."
+msgstr ""
+
+#: data/class_quests.json
+msgctxt "data:class_quests:quests.sabanero_guanacaste.endings.b:text"
+msgid "Amanece, y el salón se va con el rocío. {name} tiene una flor en el ojal y un compromiso para el año entrante. El del requinto pide aumento."
+msgstr ""
+
+#: data/class_quests.json
+msgctxt "data:class_quests:quests.sabanero_guanacaste.endings.b:after"
+msgid "En la hacienda hay un día marcado en el almanaque, con un corazón mal dibujado. Ese día no hay novillo que valga. {name} plancha la camisa desde una semana antes, y al caballo lo amarra dos veces."
+msgstr ""
+
+#: data/class_quests.json
+msgctxt "data:class_quests:quests.chaman_bribri:text"
+msgid "{name} reparte cacao caliente y espera a que todos tengan. Después habla. «Mi abuela me enseñó hasta dónde llegaba el bosque que cuidaba la familia. Un año amaneció más pequeño. El mayordomo de esta hacienda había corrido las estacas de noche, y el patrón firmó el papel sin preguntar. Ella fue a hablar siete veces. Siete veces le dieron una cita.» Toma un sorbo. «Las estacas siguen ahí. Hoy la hacienda es de ustedes. Me gustaría ir a verlas juntos.»"
+msgstr ""
+
+#: data/class_quests.json
+msgctxt "data:class_quests:quests.chaman_bribri:again"
+msgid "{name} dice que no hay prisa. El bosque ha esperado sesenta años. Pero la quebrada bajó más turbia esta mañana."
+msgstr ""
+
+#: data/class_quests.json
+msgctxt "data:class_quests:quests.chaman_bribri.mission:name"
+msgid "Las estacas"
+msgstr ""
+
+#: data/class_quests.json
+msgctxt "data:class_quests:quests.chaman_bribri.mission:text"
+msgid "Hace sesenta años la hacienda corrió su lindero y se quedó con un pedazo de bosque que no era suyo. Las estacas siguen ahí, y alguien las cuida todavía."
+msgstr ""
+
+#: data/class_quests.json
+msgctxt "data:class_quests:quests.chaman_bribri.mission:objective"
+msgid "Quitar las dos estacas, limpiar la naciente y llegar al lindero viejo, donde espera la comunidad. {name} tiene que ir."
+msgstr ""
+
+#: data/class_quests.json
+msgctxt "data:class_quests:quests.chaman_bribri.mission:tracker"
+msgid "Devolver el lindero a su lugar"
+msgstr ""
+
+#: data/class_quests.json
+msgctxt "data:class_quests:quests.chaman_bribri.mission:done_text"
+msgid "El lindero volvió a su lugar."
+msgstr ""
+
+#: data/class_quests.json
+msgctxt "data:class_quests:quests.chaman_bribri.mission:bullets.0"
+msgid "Quitar estacas y limpiar la naciente (faltan tres)"
+msgstr ""
+
+#: data/class_quests.json
+msgctxt "data:class_quests:quests.chaman_bribri.mission:bullets.1"
+msgid "Quitar estacas y limpiar la naciente (faltan dos)"
+msgstr ""
+
+#: data/class_quests.json
+msgctxt "data:class_quests:quests.chaman_bribri.mission:bullets.2"
+msgid "Quitar estacas y limpiar la naciente (falta una)"
+msgstr ""
+
+#: data/class_quests.json
+msgctxt "data:class_quests:quests.chaman_bribri.mission:bullets.3"
+msgid "Llegar al lindero viejo"
+msgstr ""
+
+#: data/class_quests.json
+msgctxt "data:class_quests:quests.chaman_bribri.mission:labels.lindero.0"
+msgid "El lindero viejo"
+msgstr ""
+
+#: data/class_quests.json
+msgctxt "data:class_quests:quests.chaman_bribri.mission:labels.estaca.0"
+msgid "Estaca del camino"
+msgstr ""
+
+#: data/class_quests.json
+msgctxt "data:class_quests:quests.chaman_bribri.mission:labels.estaca.1"
+msgid "Estaca del guayacán"
+msgstr ""
+
+#: data/class_quests.json
+msgctxt "data:class_quests:quests.chaman_bribri.mission:labels.naciente.0"
+msgid "La naciente"
+msgstr ""
+
+#: data/class_quests.json
+msgctxt "data:class_quests:quests.chaman_bribri.mission.rooms.estaca:name"
+msgid "Estaca de la hacienda"
+msgstr ""
+
+#: data/class_quests.json
+msgctxt "data:class_quests:quests.chaman_bribri.mission.rooms.estaca:text"
+msgid "Una estaca de hierro con el sello de la hacienda, clavada entre las raíces de un árbol que ya estaba ahí. El árbol creció alrededor. {name} pone la mano en el tronco y no dice nada por un momento. «No tiene la culpa la estaca», dice al fin."
+msgstr ""
+
+#: data/class_quests.json
+msgctxt "data:class_quests:quests.chaman_bribri.mission.rooms.estaca.options.con_cuidado:label"
+msgid "Sacarla sin lastimar el árbol"
+msgstr ""
+
+#: data/class_quests.json
+msgctxt "data:class_quests:quests.chaman_bribri.mission.rooms.estaca.options.con_cuidado:text"
+msgid "Toma tiempo. {name} va diciendo dónde aflojar y dónde esperar. Cuando sale, el hueco es del tamaño de un puño. «Eso cierra», dice. «Despacio, pero cierra.»"
+msgstr ""
+
+#: data/class_quests.json
+#, c-format
+msgctxt "data:class_quests:quests.chaman_bribri.mission.rooms.estaca.options.con_cuidado:tally"
+msgid "Estacas sacadas con cuidado: %d"
+msgstr ""
+
+#: data/class_quests.json
+msgctxt "data:class_quests:quests.chaman_bribri.mission.rooms.estaca.options.guardas:label"
+msgid "Hablar con quienes la vigilan"
+msgstr ""
+
+#: data/class_quests.json
+msgctxt "data:class_quests:quests.chaman_bribri.mission.rooms.estaca.options.guardas.fight:text"
+msgid "Son peones de la hacienda, muertos hace mucho, con órdenes de no dejar pasar a nadie. {name} les habla primero. Escuchan. Pero las órdenes pueden más."
+msgstr ""
+
+#: data/class_quests.json
+msgctxt "data:class_quests:quests.chaman_bribri.mission.rooms.estaca.options.guardas:text"
+msgid "«Ya no tienen que cuidar esto», les dice {name}. Uno pregunta quién lo manda a decir. La cuadrilla se mira: hoy la hacienda son ellos. «Nosotros», contestan."
+msgstr ""
+
+#: data/class_quests.json
+#, c-format
+msgctxt "data:class_quests:quests.chaman_bribri.mission.rooms.estaca.options.guardas:tally"
+msgid "Guardas relevados: %d"
+msgstr ""
+
+#: data/class_quests.json
+msgctxt "data:class_quests:quests.chaman_bribri.mission.rooms.estaca.options.entre_todos:label"
+msgid "Sacarla entre todos, a pulso"
+msgstr ""
+
+#: data/class_quests.json
+msgctxt "data:class_quests:quests.chaman_bribri.mission.rooms.estaca.options.entre_todos:text"
+msgid "La hacienda la clavó, la hacienda la saca. Pesa más de lo que parece, y nadie se queja. {name} los deja hacer."
+msgstr ""
+
+#: data/class_quests.json
+#, c-format
+msgctxt "data:class_quests:quests.chaman_bribri.mission.rooms.estaca.options.entre_todos:tally"
+msgid "Estacas sacadas a pulso: %d"
+msgstr ""
+
+#: data/class_quests.json
+msgctxt "data:class_quests:quests.chaman_bribri.mission.rooms.naciente:name"
+msgid "La naciente"
+msgstr ""
+
+#: data/class_quests.json
+msgctxt "data:class_quests:quests.chaman_bribri.mission.rooms.naciente:text"
+msgid "De aquí toma agua la gente de abajo. Alguien botó en ella barriles viejos con el sello de la hacienda, y ahí se quedaron. El agua sale igual, terca, por un lado. {name} se arrodilla, mira el fondo y señala por dónde empezar."
+msgstr ""
+
+#: data/class_quests.json
+msgctxt "data:class_quests:quests.chaman_bribri.mission.rooms.naciente.options.limpiar:label"
+msgid "Sacar los barriles y limpiar el fondo"
+msgstr ""
+
+#: data/class_quests.json
+msgctxt "data:class_quests:quests.chaman_bribri.mission.rooms.naciente.options.limpiar:text"
+msgid "Horas con el agua a la rodilla, pasando barro de mano en mano. Al final se ve la arena del fondo moviéndose. {name} espera a que el barro baje, prueba el agua y dice que sí con la cabeza."
+msgstr ""
+
+#: data/class_quests.json
+#, c-format
+msgctxt "data:class_quests:quests.chaman_bribri.mission.rooms.naciente.options.limpiar:tally"
+msgid "Nacientes limpias hasta el fondo: %d"
+msgstr ""
+
+#: data/class_quests.json
+msgctxt "data:class_quests:quests.chaman_bribri.mission.rooms.naciente.options.desviar:label"
+msgid "Abrirle paso al agua y volver con más gente"
+msgstr ""
+
+#: data/class_quests.json
+msgctxt "data:class_quests:quests.chaman_bribri.mission.rooms.naciente.options.desviar:text"
+msgid "Quitan lo peor y abren un canal con las manos. No es la solución, y {name} lo dice. Pero hoy, abajo, el agua llega limpia. El resto se hace el sábado, con quien quiera venir."
+msgstr ""
+
+#: data/class_quests.json
+#, c-format
+msgctxt "data:class_quests:quests.chaman_bribri.mission.rooms.naciente.options.desviar:tally"
+msgid "Nacientes con el paso abierto: %d"
+msgstr ""
+
+#: data/class_quests.json
+msgctxt "data:class_quests:quests.chaman_bribri.mission.rooms.lindero:name"
+msgid "El lindero viejo"
+msgstr ""
+
+#: data/class_quests.json
+msgctxt "data:class_quests:quests.chaman_bribri.mission.rooms.lindero:sealed_text"
+msgid "Donde termina el camino hay gente esperando, sentada, conversando sin apuro. {name} los saluda desde lejos. «Todavía no», dice. «Primero lo que vinimos a hacer.»"
+msgstr ""
+
+#: data/class_quests.json
+msgctxt "data:class_quests:quests.chaman_bribri.mission.rooms.lindero:text"
+msgid "Hay una mesa, bancas y personas de todas las edades. Aquí no decide {name}, ni decide la hacienda: se conversa. Unos piden un papel nuevo, con el lindero donde iba, firmado por la hacienda, porque sin papel vendrá otro con estacas. Otros dicen que el bosque nunca necesitó una raya, y que lo que hace falta es gente que lo cuide y lo camine. Al final le preguntan a la cuadrilla qué está dispuesta a cumplir."
+msgstr ""
+
+#: data/class_quests.json
+msgctxt "data:class_quests:quests.chaman_bribri.mission.rooms.lindero.options.sin_raya:label"
+msgid "Venir a cuidarlo con ellos, sin raya"
+msgstr ""
+
+#: data/class_quests.json
+msgctxt "data:class_quests:quests.chaman_bribri.mission.rooms.lindero.options.sin_raya:text"
+msgid "Se acuerda un calendario: quién viene, qué días y a qué. Una muchacha lo apunta todo, y pone a la hacienda en la limpieza de los sábados. {name} sonríe. «Prometer es fácil», dice. «Los sábados son temprano.»"
+msgstr ""
+
+#: data/class_quests.json
+msgctxt "data:class_quests:quests.chaman_bribri.mission.rooms.lindero.options.con_papel:label"
+msgid "Firmar el papel que devuelve la tierra"
+msgstr ""
+
+#: data/class_quests.json
+msgctxt "data:class_quests:quests.chaman_bribri.mission.rooms.lindero.options.con_papel:text"
+msgid "Se lee en voz alta, dos veces, y se corrige una vez. Firma la hacienda, firman ellos. Una señora mayor pide verlo de cerca y pasa el dedo por la línea. «Aquí era», dice. {name} mira para otro lado un momento."
+msgstr ""
+
+#: data/class_quests.json
+msgctxt "data:class_quests:quests.chaman_bribri.endings.a:text"
+msgid "Se reparte cacao. A cada uno de la cuadrilla le toca una jícara, y le explican que se devuelve el sábado. {name} se queda con la suya."
+msgstr ""
+
+#: data/class_quests.json
+msgctxt "data:class_quests:quests.chaman_bribri.endings.a:after"
+msgid "Han ido todos los sábados menos uno, y ese se los recordaron. Las huellas del guatuso ya llegan hasta donde estaba la primera estaca. {name} dice que el bosque no agradece ni reclama. Pero que se nota."
+msgstr ""
+
+#: data/class_quests.json
+msgctxt "data:class_quests:quests.chaman_bribri.endings.b:text"
+msgid "Las dos estacas viejas quedan sobre la mesa, de pisapapeles. {name} dobla la copia del mapa con cuidado. «Mi abuela habría pedido una cita para venir a verlo», dice. Y se ríe."
+msgstr ""
+
+#: data/class_quests.json
+msgctxt "data:class_quests:quests.chaman_bribri.endings.b:after"
+msgid "El papel ya está inscrito. La hacienda tuvo que ir siete veces al Registro, y las siete le dieron una cita. Una copia está en la escuela de la comunidad. Con la otra, {name} le enseña a la gente joven hasta dónde llega."
 msgstr ""
 
 #: data/clauses.json
@@ -24907,6 +26242,126 @@ msgstr ""
 #: data/items.json
 msgctxt "data:items:items.bombillo_del_corredor:description"
 msgid "Alguien dejó la luz encendida: +2 velocidad, +2 esquiva y +5% de resistencia al estrés."
+msgstr ""
+
+#: data/items.json
+msgctxt "data:items:items.mechon_del_manchado:name"
+msgid "Mechón del Manchado"
+msgstr ""
+
+#: data/items.json
+msgctxt "data:items:items.mechon_del_manchado:description"
+msgid "Tres patas, y nadie lo alcanza: +2 velocidad y +4 esquiva."
+msgstr ""
+
+#: data/items.json
+msgctxt "data:items:items.cartucho_sin_usar:name"
+msgid "Cartucho sin usar"
+msgstr ""
+
+#: data/items.json
+msgctxt "data:items:items.cartucho_sin_usar:description"
+msgid "Uno solo, y bien puesto: +3 crítico y +2 precisión."
+msgstr ""
+
+#: data/items.json
+msgctxt "data:items:items.pincel_de_la_firma:name"
+msgid "Pincel de la firma"
+msgstr ""
+
+#: data/items.json
+msgctxt "data:items:items.pincel_de_la_firma:description"
+msgid "Quien firma responde: +3 precisión y +2 crítico."
+msgstr ""
+
+#: data/items.json
+msgctxt "data:items:items.astilla_de_cedro:name"
+msgid "Astilla de cedro"
+msgstr ""
+
+#: data/items.json
+msgctxt "data:items:items.astilla_de_cedro:description"
+msgid "Madera devuelta. Aguanta callada: +4% protección, +10% de resistencia al estrés y +20% de resistencia a lo salado."
+msgstr ""
+
+#: data/items.json
+msgctxt "data:items:items.cajuela_cabal:name"
+msgid "Cajuelita cabal"
+msgstr ""
+
+#: data/items.json
+msgctxt "data:items:items.cajuela_cabal:description"
+msgid "Mide lo que mide, ni un grano menos: +2 daño, +2 precisión y +2 PV."
+msgstr ""
+
+#: data/items.json
+msgctxt "data:items:items.confite_de_menta:name"
+msgid "Confite de menta"
+msgstr ""
+
+#: data/items.json
+msgctxt "data:items:items.confite_de_menta:description"
+msgid "Nadie se lo va a comer: +15% de resistencia al estrés y +4 PV; protege del fuego."
+msgstr ""
+
+#: data/items.json
+msgctxt "data:items:items.escama_de_don_pargo:name"
+msgid "Escama de don Pargo"
+msgstr ""
+
+#: data/items.json
+msgctxt "data:items:items.escama_de_don_pargo:description"
+msgid "No da suerte. Es de recuerdo: +1 daño y +3 PV; protege del agua."
+msgstr ""
+
+#: data/items.json
+msgctxt "data:items:items.cuerda_de_los_nudos:name"
+msgid "Cuerda de los treinta y siete nudos"
+msgstr ""
+
+#: data/items.json
+msgctxt "data:items:items.cuerda_de_los_nudos:description"
+msgid "Un nudo por cada quien: +3% protección y +2 PV; empieza cada pelea con ganas (+2 velocidad, 2 turnos)."
+msgstr ""
+
+#: data/items.json
+msgctxt "data:items:items.baqueta_de_marimba:name"
+msgid "Baqueta de marimba"
+msgstr ""
+
+#: data/items.json
+msgctxt "data:items:items.baqueta_de_marimba:description"
+msgid "Marca el compás hasta la última nota: +2 velocidad y +1 daño; empieza cada pelea con ritmo (+3 precisión, 2 turnos)."
+msgstr ""
+
+#: data/items.json
+msgctxt "data:items:items.flor_de_chayo:name"
+msgid "Flor de Chayo"
+msgstr ""
+
+#: data/items.json
+msgctxt "data:items:items.flor_de_chayo:description"
+msgid "No se marchita mientras haya baile pendiente: +4 PV, +8% de resistencia al estrés y +8% de resistencia al golpe de gracia."
+msgstr ""
+
+#: data/items.json
+msgctxt "data:items:items.taza_de_jicara:name"
+msgid "Jícara para el cacao"
+msgstr ""
+
+#: data/items.json
+msgctxt "data:items:items.taza_de_jicara:description"
+msgid "Se comparte, y se devuelve el sábado: +15% de resistencia al estrés, +4 PV y +20% de resistencia al susto."
+msgstr ""
+
+#: data/items.json
+msgctxt "data:items:items.mapa_corregido:name"
+msgid "Mapa corregido"
+msgstr ""
+
+#: data/items.json
+msgctxt "data:items:items.mapa_corregido:description"
+msgid "La línea, donde siempre fue: +2 precisión, +2 velocidad y +15% de resistencia a las trampas."
 msgstr ""
 
 #: data/missions.json
