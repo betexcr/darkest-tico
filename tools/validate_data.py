@@ -1367,9 +1367,11 @@ def main() -> int:
     check_barks(errors, set(classes_of_heroes()))
     check_modifiers(errors)
     check_curse_rules(errors)
+    check_clauses(errors)
     check_item_sets(errors, items_raw, statuses_raw)
     check_specializations(errors, heroes, skills, statuses_raw)
     check_missions(errors, items, set(enemies), check_outcome)
+    check_descent(errors, items)
     check_class_quests(errors, items, heroes, set(enemies), check_outcome)
     check_i18n(errors, warnings)
     check_fx(errors)
@@ -1576,8 +1578,7 @@ def check_mission_types(errors: list, types: list, file: str, items: dict, enemi
 
 
 # --- P9-30: data/class_quests.json (scripts/domain/class_quests.gd, scripts/state/quest_state.gd) ---
-QUEST_CLASSES_PENDING: set = {"chaman_bribri", 
-    "cazadora_cerro", "artesano_sarchi", "cafetalera", "pescador_pacifico", "sabanero_guanacaste"}  # classes whose story is not written yet
+QUEST_CLASSES_PENDING: set = set()  # classes whose story is not written yet
 
 
 def check_class_quests(errors: list, items: dict, heroes: dict, enemies: set, check_outcome) -> None:
@@ -2514,6 +2515,136 @@ def check_curse_rules(errors: list) -> None:
         known |= set(re.findall(r'"([a-z_]+)"', m.group(1))) if m else set()
     if known != set(CURSE_RULE_KEYS):
         errors.append("curse_rules.gd: FLAGS + NUMBERS must match CURSE_RULE_KEYS in tools/validate_data.py")
+
+
+# P9-12a, Otra vuelta: data/clauses.json. Keys match scripts/domain/clauses.gd EFFECT_KEYS. Every
+# value is a loss for the player, so it is always > 0; the ones that take a share stay under 100.
+CLAUSE_EFFECT_KEYS = {"foe_hp_pct", "foe_dmg_pct", "cost_pct", "light_decay_pct", "stress_pct", "beds",
+                      "reliquias_pct", "pay_pct", "hunger_moves", "death_pct"}
+CLAUSE_SHARES = {"reliquias_pct", "pay_pct", "death_pct"}
+
+
+def check_clauses(errors: list) -> None:
+    d = load(DATA / "clauses.json")
+    if not isinstance(d, dict) or not isinstance(d.get("clauses"), list) or not d["clauses"]:
+        errors.append("clauses.json: missing or invalid (needs a clauses list)")
+        return
+    src = (ROOT / "scripts/domain/clauses.gd").read_text(encoding="utf-8")
+    m = re.search(r"const EFFECT_KEYS := \[(.*?)\]", src, re.S)
+    if not m or set(re.findall(r'"([a-z_]+)"', m.group(1))) != CLAUSE_EFFECT_KEYS:
+        errors.append("clauses.gd: EFFECT_KEYS must match CLAUSE_EFFECT_KEYS in tools/validate_data.py")
+    seen, sums, last = set(), {}, 0
+    for c in d["clauses"]:
+        if not isinstance(c, dict) or not c.get("id"):
+            errors.append(f"clauses.json: clause without id: {c!r}"[:160])
+            continue
+        cid = c["id"]
+        if cid in seen:
+            errors.append(f"clauses.json: duplicate id '{cid}'")
+        seen.add(cid)
+        if set(c) != {"id", "name", "desc", "level", "effects"}:
+            errors.append(f"clauses.json: '{cid}' needs exactly id, name, desc, level, effects")
+            continue
+        for k in ("name", "desc"):
+            if not isinstance(c[k], str) or not c[k].strip():
+                errors.append(f"clauses.json: '{cid}' needs a Spanish {k}")
+        if re.search("maldici", f"{c['name']} {c['desc']}", re.I):
+            errors.append(f"clauses.json: '{cid}' says 'maldición', which is what a cursed trinket has")
+        if not _is_int(c["level"]) or not 1 <= c["level"] <= 5:
+            errors.append(f"clauses.json: '{cid}' level must be 1-5")
+        elif c["level"] < last:
+            errors.append(f"clauses.json: '{cid}': clauses go from the easiest to the hardest")
+        else:
+            last = c["level"]
+        if not isinstance(c["effects"], dict) or not c["effects"]:
+            errors.append(f"clauses.json: '{cid}' needs effects")
+            continue
+        for k, v in c["effects"].items():
+            if k not in CLAUSE_EFFECT_KEYS:
+                errors.append(f"clauses.json: '{cid}' unknown effect '{k}' (known: {sorted(CLAUSE_EFFECT_KEYS)})")
+            elif not _is_int(v) or v < 1:
+                errors.append(f"clauses.json: '{cid}' {k} must be a whole number >= 1")
+            else:
+                sums[k] = sums.get(k, 0) + v
+    for k in CLAUSE_SHARES:
+        if sums.get(k, 0) >= 100:
+            errors.append(f"clauses.json: all the clauses together take {sums[k]}% of {k}")
+
+
+# P9-12b, El Pozo sin Fondo: data/descent.json and its row in missions.json `special`.
+DESCENT_GROWTH = {"enemy_hp", "enemy_dmg", "enemy_stress", "enemy_accuracy", "enemy_resist", "reward"}
+DESCENT_STAGE = {"from", "difficulty", "elites", "squad_size", "min_combat", "strangers", "porton"}
+
+
+def check_descent(errors: list, items: dict) -> None:
+    missions = load(DATA / "missions.json") or {}
+    special = {t.get("id"): t for t in missions.get("special", [])}
+    weekly = {t.get("id") for t in missions.get("types", [])}
+    for tid in special:
+        if tid in weekly:
+            errors.append(f"missions.json: special type '{tid}' is also one of the week's")
+    row = special.get("pozo", {})
+    for k in ("name", "text", "objective", "tracker", "done_text"):
+        if not isinstance(row.get(k), str) or not row[k].strip():
+            errors.append(f"missions.json: special 'pozo' needs {k}")
+    d = load(DATA / "descent.json")
+    if not isinstance(d, dict):
+        errors.append("descent.json: missing or invalid")
+        return
+
+    def whole(v, low=0) -> bool:
+        return _is_int(v) and v >= low
+
+    def span(v, low, high) -> bool:
+        return isinstance(v, list) and len(v) == 2 and whole(v[0], low) and whole(v[1], v[0]) and v[1] <= high
+
+    f = d.get("floor", {})
+    # Stairs or guardian, a camp, the entrance, elites and fights all need a room of their own.
+    if not span(f.get("rooms"), 7, 14):
+        errors.append("descent.json: floor.rooms must be [min, max] from 7 to 14")
+    if not whole(f.get("min_far"), 2) or not whole(f.get("extra_links")):
+        errors.append("descent.json: floor needs min_far >= 2 and extra_links >= 0")
+    for k in ("colones", "colones_step", "xp", "reliquias", "guardian_colones", "guardian_reliquias"):
+        if not whole(d.get("pay", {}).get(k)):
+            errors.append(f"descent.json: pay.{k} must be a whole number >= 0")
+    for k in ("camp_every", "guardian_every"):
+        if not whole(d.get(k), 1):
+            errors.append(f"descent.json: {k} must be a whole number >= 1")
+    growth = d.get("growth", {})
+    if set(growth) != DESCENT_GROWTH:
+        errors.append(f"descent.json: growth needs exactly {sorted(DESCENT_GROWTH)}")
+    for k, v in growth.items():
+        if not (isinstance(v, list) and len(v) == 3 and all(isinstance(x, (int, float)) and x >= 0 for x in v) and v[1] + v[2] > 0):
+            errors.append(f"descent.json: growth.{k} needs [base, step, curve], and must grow")
+    difficulties = {x.get("id") for x in (load(DATA / "progression.json") or {}).get("difficulties", [])}
+    last = 0
+    for st in d.get("stages", []):
+        where = f"descent.json: stage from {st.get('from')}"
+        if set(st) != DESCENT_STAGE:
+            errors.append(f"{where}: needs exactly {sorted(DESCENT_STAGE)}")
+            continue
+        if not whole(st["from"], last + 1) or (last == 0 and st["from"] != 1):
+            errors.append(f"{where}: stages start at floor 1 and go up")
+        else:
+            last = st["from"]
+        if st["difficulty"] not in difficulties:
+            errors.append(f"{where}: unknown difficulty '{st['difficulty']}'")
+        if not span(st["squad_size"], 1, 4):
+            errors.append(f"{where}: squad_size must be [min, max] from 1 to 4")
+        for k in ("elites", "min_combat", "strangers", "porton"):
+            if not whole(st[k]):
+                errors.append(f"{where}: {k} must be a whole number >= 0")
+    if last == 0:
+        errors.append("descent.json: needs stages")
+    if set(d.get("provisions", {})) != {"short", "full"}:
+        errors.append("descent.json: provisions needs the kits short and full")
+    for kit in [d.get("supplies", {}), *d.get("provisions", {}).values()]:
+        for iid, n in kit.items():
+            if iid not in items or not whole(n, 1):
+                errors.append(f"descent.json: '{iid}' × {n} is not an item and a whole number >= 1")
+    texts = [*d.get("landings", []), *d.get("labels", {}).get("bajada", [])]
+    if not d.get("landings") or not d.get("labels", {}).get("bajada") or not all(isinstance(t, str) and t.strip() for t in texts):
+        errors.append("descent.json: needs landings and labels.bajada, none empty")
 
 
 def check_modifiers(errors: list) -> None:

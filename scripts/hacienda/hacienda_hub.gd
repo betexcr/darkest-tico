@@ -51,6 +51,7 @@ const BalanceScript := preload("res://scripts/domain/balance.gd")
 const CardButtonScript := preload("res://scripts/ui/card_button.gd")
 const VolumeButtonScript := preload("res://scripts/ui/volume_button.gd")
 const GlossaryButtonScript := preload("res://scripts/ui/glossary_button.gd")
+const SlotCardScript := preload("res://scripts/ui/slot_card.gd")
 const ArchiveButtonScript := preload("res://scripts/ui/archive_button.gd")
 const CemeteryPageScript := preload("res://scripts/hacienda/cemetery_page.gd")
 const ResidentButtonScript := preload("res://scripts/hacienda/resident_button.gd")
@@ -216,6 +217,12 @@ func _ready() -> void:
 	archive.host = self
 	$Banner/Row.add_child(archive)
 	_build_season_chip()
+	# P9-12a: this Otra vuelta's Condena.
+	if not GameState.clauses.is_empty():
+		var round_chip: Control = SlotCardScript.clauses_chip(GameState.clauses, 12)
+		round_chip.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		$Banner/Row.add_child(round_chip)
+		$Banner/Row.move_child(round_chip, _event_btn.get_index())
 	# P7-03: the Glosario ("?" button, F1).
 	var glossary := GlossaryButtonScript.new()
 	glossary.host = self
@@ -244,6 +251,11 @@ func _ready() -> void:
 		HintCardScript.fire(self, "reliquias")
 	if not GameState.active_modifier().is_empty():
 		HintCardScript.fire(self, "season")
+	if not GameState.clauses.is_empty():
+		HintCardScript.fire(self, "clauses")
+	# P9-12b: the descent opened (the campaign is won).
+	if GameState.descent_open():
+		HintCardScript.fire(self, "descent")
 	if not GameState.resident_offers().is_empty():
 		HintCardScript.fire(self, "resident")
 
@@ -269,7 +281,6 @@ func _build_difficulty_picker() -> void:
 	row.add_child(lbl)
 	_difficulty_label = lbl
 	_difficulty_option = OptionButton.new()
-	_difficulty_option.tooltip_text = tr("Dificultad\nLa de la próxima expedición: enemigos más duros, mejor paga.")
 	_difficulty_option.custom_minimum_size = Vector2(160, 0)
 	var diffs: Array = ResolveSystemScript.difficulties()
 	for i in diffs.size():
@@ -298,6 +309,10 @@ func _build_difficulty_picker() -> void:
 func _refresh_difficulty_labels() -> void:
 	if _difficulty_option == null:
 		return
+	# P9-12b: the descent gets harder on its own, floor by floor.
+	_difficulty_option.disabled = GameState.descent_picked()
+	_difficulty_option.tooltip_text = tr("Dificultad\nEl Pozo sin Fondo no la usa: cada piso es más duro que el anterior.") if GameState.descent_picked() \
+		else tr("Dificultad\nLa de la próxima expedición: enemigos más duros, mejor paga.")
 	var diffs: Array = ResolveSystemScript.difficulties()
 	for i in diffs.size():
 		var e: Dictionary = GameState.selected_expedition(str(diffs[i].get("id", "")))
@@ -429,10 +444,14 @@ func _fit_bars() -> void:
 	var banner_room: float = $Right.get_global_rect().position.x - 8.0 - banner.position.x
 	if banner.get_combined_minimum_size().x > banner_room:
 		title.visible = false
-	# Still too wide (big text): the event button clips its text, so it gives up the rest.
+	# P9-12a: a season and a Condena can be on together: the event's button gives way (its
+	# tooltip has the whole name), then the gaps between the parts.
+	$Banner/Row.add_theme_constant_override("separation", 16)
 	var over: float = banner.get_combined_minimum_size().x - banner_room
 	if over > 0.0 and _event_btn != null:
-		_event_btn.custom_minimum_size.x = maxf(_event_btn.custom_minimum_size.x - over, CardScript.scaled(120))
+		_event_btn.custom_minimum_size.x = maxf(_event_btn.custom_minimum_size.x - over, CardScript.scaled(110))
+		if banner.get_combined_minimum_size().x > banner_room:
+			$Banner/Row.add_theme_constant_override("separation", 7)
 	banner.size = banner.get_combined_minimum_size()
 
 
@@ -1781,11 +1800,15 @@ func _confirm_provisions() -> void:
 	var totals: Dictionary = {}
 	# P9-10: a mission has its own kits; the boss hunt keeps the region's.
 	var just: String = tr("Vuelta corta (directo al jefe)") if GameState.selected_offer().is_empty() else tr("Lo justo para el encargo")
+	var all: String = tr("Explorar todo")
+	if GameState.descent_picked():
+		just = tr("Para los primeros pisos")
+		all = tr("Para bajar hondo")
 	for kit in ["short", "full"]:
 		var missing: Array = GameState.missing_provisions("", kit)
 		var total: int = 0
 		col.add_child(CardScript.rule())
-		col.add_child(CardScript.section(just if kit == "short" else tr("Explorar todo")))
+		col.add_child(CardScript.section(just if kit == "short" else all))
 		if missing.is_empty():
 			col.add_child(CardScript.label(tr("Ya está completa."), 13, CardScript.GOOD, false))
 		for m in missing:
@@ -1816,7 +1839,7 @@ func _confirm_provisions() -> void:
 	dlg.cancel_button_text = tr("Volver")
 	if int(totals["short"]) > 0:
 		dlg.add_button((tr("Vuelta corta (%d ₡)") if GameState.selected_offer().is_empty() else tr("Lo justo (%d ₡)")) % int(totals["short"]), true, "short")
-	dlg.add_button(tr("Explorar todo (%d ₡)") % int(totals["full"]), true, "full")
+	dlg.add_button((tr("Bajar hondo (%d ₡)") if GameState.descent_picked() else tr("Explorar todo (%d ₡)")) % int(totals["full"]), true, "full")
 	dlg.confirmed.connect(func(): start_mission_requested.emit())
 	dlg.custom_action.connect(func(action: StringName):
 		dlg.hide()
@@ -2358,7 +2381,7 @@ func _build_event_button() -> void:
 	CardScript.set_font_size(_event_btn, 14)
 	_event_btn.custom_minimum_size = Vector2(250, 0)
 	_event_btn.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	_event_btn.clip_text = true
+	_event_btn.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	_event_btn.pressed.connect(_show_event_card)
 	$Banner/Row.add_child(_event_btn)
 
@@ -2487,7 +2510,7 @@ func _refresh_event_button() -> void:
 	_event_btn.text = tr("Sin novedades esta semana") if ev.is_empty() else tr("Evento: %s") % ev.get("name", "")
 	var col := Color(0.6, 0.85, 0.55) if str(ev.get("kind", "")) == "positive" else (Color(0.95, 0.55, 0.5) if str(ev.get("kind", "")) == "negative" else Color(0.95, 0.82, 0.55))
 	_event_btn.add_theme_color_override("font_color", col)
-	_event_btn.tooltip_text = "" if ev.is_empty() else "\n".join(TownEventsScript.effect_lines(ev))
+	_event_btn.tooltip_text = "" if ev.is_empty() else str(ev.get("name", "")) + "\n" + "\n".join(TownEventsScript.effect_lines(ev))
 
 
 ## Event card (Darkest Dungeon town-event scroll): title, picture, flavour text, then what

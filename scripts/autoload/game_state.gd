@@ -4,7 +4,7 @@ extends "res://scripts/state/run_state.gd"
 ## P9-02 (doc 13 §1): this autoload is the top of a chain of scripts, one per part of the game, so every
 ## caller keeps using `GameState.x`:
 ##   scripts/state/state_core.gd → hacienda_state.gd → expedition_state.gd → mission_state.gd → quest_state.gd →
-##   campaign_save.gd → run_state.gd → this file.
+##   descent_state.gd → campaign_save.gd → run_state.gd → this file.
 ## Here: boot, item and hero cards, equipment, story, hints, the dev menu.
 
 
@@ -478,6 +478,17 @@ func dev_reset_campaign() -> void:
 	Telemetry.log_event("campaign_start", {"colones": colones, "roster": roster.size()})
 
 
+## P9-12a, Otra vuelta: signs `ids` on the campaign that has just started (main.gd saves it).
+## Whoever is here has won once, so the tutorial hints count as seen, except the clauses' own.
+func sign_clauses(ids: Array) -> void:
+	clauses = ClausesScript.clean(ids)
+	hints_seen = HintsScript.hints().filter(func(h): return not str(h.get("trigger", "")) in ROUND_HINTS).map(func(h): return str(h.get("id", "")))
+
+
+## The hint triggers an experienced player has not met yet (P9-12).
+const ROUND_HINTS := ["clauses", "descent"]
+
+
 ## GameState as it boots: every variable back to its default (read from a fresh, unattached
 ## GameState), catalogs loaded, the starter alforja, nobody in the roster. SaveService calls it
 ## before loading a slot, so nothing stays from another campaign (P9-80).
@@ -617,10 +628,6 @@ func next_act() -> Dictionary:
 	return StoryScript.next_act(story_flags)
 
 
-func campaign_won() -> bool:
-	return bool(story_flags.get(StoryScript.CAMPAIGN_WON_FLAG, false))
-
-
 ## The endings with whether each can be chosen (some need every memory of the abuelo).
 func available_endings() -> Array:
 	return StoryScript.endings(story_flags)
@@ -644,7 +651,16 @@ func choose_ending(ending_id: String) -> Dictionary:
 	story_flags[StoryScript.ending_flag(ending_id)] = true
 	story_flags[StoryScript.CAMPAIGN_WON_FLAG] = true
 	story_flags.erase(StoryScript.FINALE_PENDING_FLAG)
+	_record_win(ending_id)
 	return pick
+
+
+## P9-12a: the win goes in the records with its Condena, where it outlives this campaign.
+func _record_win(ending_id: String) -> void:
+	var wins: Array = Records.get_record("wins", [])
+	wins.append({"ending": ending_id, "condena": ClausesScript.condena(clauses), "clauses": clauses.duplicate(),
+		"week": week, "at": int(Time.get_unix_time_from_system())})
+	Records.set_record("wins", wins)
 
 
 ## Mutations in force in a region (none until it is cleared), for the hub and the map.

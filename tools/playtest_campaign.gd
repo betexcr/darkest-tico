@@ -31,6 +31,8 @@ extends SceneTree
 ##                     dies is replaced by one of the same class for its hire cost
 ##   --telemetry PATH  write the game's telemetry (campaign_start, mission_end, week, stress_spike) and one
 ##                     campaign_end line per campaign (P6-51) to PATH; tools/telemetry_report.py
+##   --fast            the expedition screen with nothing drawn (tools/sim_screen.gd): the same rules, several times faster
+##   --clauses a,b,c   sign these clauses of data/clauses.json (P9-12a) in every campaign; "all" = all of them
 ##   --no-seasons      play without the seasons of data/modifiers.json (P9-03: before / after)
 ##   --quiet           print only one progress line per campaign (tools/soak_campaigns.gd)
 ##   --reserve C       colones the bot never spends below (default 2000; P6-52's bot: 1000)
@@ -154,7 +156,7 @@ var _gs
 var _loader
 var _scene: PackedScene
 var _opts := {"missions": 0, "campaigns": 3, "weeks": 8, "seed": 1, "route": "full", "difficulty": "aprendiz", "set": [], "party": [], "region": "",
-	"start-level": 0, "start-ranks": 1, "start-gear": 0, "start-colones": -1, "quiet": false}
+	"clauses": [], "start-level": 0, "start-ranks": 1, "start-gear": 0, "start-colones": -1, "quiet": false, "fast": false}
 var _finished: String = ""
 var _uses: Dictionary = {}
 var _all_rows: Array = []
@@ -271,6 +273,11 @@ func _parse_args() -> void:
 			"--quiet":
 				# P6-51: only the one-line progress per campaign (tools/soak_campaigns.gd).
 				_opts["quiet"] = true
+			"--fast":
+				_opts["fast"] = true
+			"--clauses":
+				_opts["clauses"] = _gs_clauses().map(func(c): return str(c["id"])) if val == "all" else Array(val.split(",", false))
+				k += 1
 			"--no-seasons":
 				ModifiersScript.set_override([])  # P9-03: the same campaigns without the rotation
 			"--set":
@@ -282,6 +289,10 @@ func _parse_args() -> void:
 			_:
 				push_warning("playtest_campaign: unknown option %s" % flag)
 		k += 1
+
+
+func _gs_clauses() -> Array:
+	return load("res://scripts/domain/clauses.gd").all()
 
 
 func _new_campaign() -> void:
@@ -300,6 +311,7 @@ func _new_campaign() -> void:
 	_gs.reliquias = 0
 	_gs.fragmentos = 0
 	_gs.building_levels = {}
+	_gs.sign_clauses(_opts["clauses"])
 	_gs.selected_difficulty_id = str(_opts["difficulty"])
 	if not _opts["party"].is_empty():
 		_gs.roster.clear()
@@ -1092,6 +1104,8 @@ func _expedition(row: Dictionary) -> void:
 	row["rooms_total"] = _gs.mission_nodes_index.size()
 	_finished = ""
 	var screen = _scene.instantiate()
+	if bool(_opts["fast"]):
+		screen.set_script(load("res://tools/sim_screen.gd"))
 	screen.expedition_finished.connect(func(reason: String): _finished = reason)
 	root.add_child(screen)
 	await process_frame

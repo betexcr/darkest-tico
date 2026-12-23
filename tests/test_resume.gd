@@ -144,7 +144,7 @@ func _test_every_variable() -> void:
 	var seen: Array = []
 	var s: Script = gs.get_script()
 	while s != null:
-		if s.resource_path.get_file() in ["expedition_state.gd", "mission_state.gd", "quest_state.gd"]:
+		if s.resource_path.get_file() in ["expedition_state.gd", "mission_state.gd", "quest_state.gd", "descent_state.gd"]:
 			var below: Array = s.get_base_script().get_script_property_list().map(func(p): return p["name"])
 			for p in s.get_script_property_list():
 				var v: String = str(p["name"])

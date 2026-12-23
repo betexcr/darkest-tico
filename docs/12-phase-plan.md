@@ -1405,9 +1405,19 @@ Every P9 task follows AGENTS §2 and §4, and also:
 ### P9-12 · L→ split · After the ending
 - Status: split into P9-12a–b · Spec: `05` §3.3, `04` §8
 - Winning closes the Portón and opens nothing new.
-- **P9-12a · M · New game+.** *Otra vuelta*: a new campaign from the ending or title screen with *Maldiciones* chosen one by one (stronger enemies, dearer shops, less Luz, fewer beds…), each adding to a level that is recorded with the ending. Default: only records carry over, not heroes or colones. Status: `in-progress (Claude Code, betomm/kind-shannon-q7eqk0, 2026-12-22)` · Depends: P9-80
-- **P9-12b · M · Endless descent.** *El Pozo sin Fondo*: opens after the ending; floors get harder, there is a camp every few floors, the party can leave with its loot between floors, and the best depth is recorded. Enemies from every region. Status: `in-progress (Claude Code, betomm/kind-shannon-q7eqk0, 2026-12-22)` · Depends: P9-10a
-- Done when: [ ] each is reachable from a won campaign (including older won saves); [ ] tests; [ ] a sim shows how far typical parties get
+- **P9-12a · M · New game+.** *Otra vuelta*: a new campaign from the ending or title screen with *Maldiciones* chosen one by one (stronger enemies, dearer shops, less Luz, fewer beds…), each adding to a level that is recorded with the ending. Default: only records carry over, not heroes or colones. Status: `done` (Claude Code, `betomm/kind-shannon-q7eqk0`, 2026-12-23: reachable from a won campaign, older won saves included; tests; the bot shows the clauses make a campaign harder in the expected order.) · Depends: P9-80
+  - Built:
+    - *Otra vuelta…* on the title screen and the ending page once any campaign has been won: a new campaign in an empty slot, with *cláusulas* added to the abuelo's contract, signed one by one. Ten of them, each with a level; the sum is that campaign's *Condena* (0 to 20).
+    - They hold for the whole campaign: Luz, hunger, beds, prices, pay, Reliquias, stress, enemy PV and damage, Golpe de gracia.
+    - The Condena shows while choosing, on the slot card and in the hub (tooltip: what was signed), and is recorded with the ending in `Records`. Nothing else carries over. With the three slots taken the card says so; it never deletes anything.
+- **P9-12b · M · Endless descent.** *El Pozo sin Fondo*: opens after the ending; floors get harder, there is a camp every few floors, the party can leave with its loot between floors, and the best depth is recorded. Enemies from every region. Status: `done` (Claude Code, `betomm/kind-shannon-q7eqk0`, 2026-12-23: reachable from a won campaign, older won saves included (test, any save with the `campaign_won` flag); tests; a bot run says how far typical parties get. Two pictures wait for the art queue; the game uses fallbacks.) · Depends: P9-10a
+  - Built:
+    - *El Pozo sin Fondo*: first on the mission board once the campaign is won. Floors without end; each is a small map (7–9 rooms) of one of the five regions with enemies from the others mixed in, and the Portón's from floor 6. Fogata every 3 floors, the region's boss guarding the stairs every 5.
+    - On every landing the party goes down, leaves with everything or stays. Each floor's pay waits in a bank that is collected only by leaving; a fall or giving up loses it. The Luz, hunger, wounds and alforja go on.
+    - It has its own difficulty by floor (no resolve limits). The deepest floor finished, with who did it and the Condena, is in `Records` for the three slots.
+    - The floors keep their region's hazards, places with a rule (P9-22) and announced attacks (P9-21). The town's residents start their stories again in an Otra vuelta.
+    - Board, provisions advice, tracker, landing, victory screen, Bitácora, graves, Glosario and a hint know about it. `tools/sim_descent.gd` plays it with the bot.
+- Done when: [x] each is reachable from a won campaign (including older won saves); [x] tests; [x] a sim shows how far typical parties get
 
 ### P9-13 · M · Resume an expedition
 - Status: `done` (Claude Code, `betomm/kind-shannon-q7eqk0`, 2026-12-22: Boxes: [x] quitting in any room, at camp or in a fight comes back to the same place; [x] party, map, alforja, Luz, hunger, buffs and ledger match (byte for byte); [x] reloading can't change a result already rolled; [x] the crash card mentions the saved expedition; [x] save keys (v25, no bump: saves without them just load) and tests.) · Depends: P9-02a, P9-02b · Spec: `01` §4, `10`

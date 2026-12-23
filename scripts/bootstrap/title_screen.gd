@@ -12,11 +12,14 @@ const CardScript := preload("res://scripts/ui/tooltip_card.gd")
 const SettingsCardScript := preload("res://scripts/ui/settings_card.gd")
 const ReportCardScript := preload("res://scripts/ui/report_card.gd")
 const SlotCardScript := preload("res://scripts/ui/slot_card.gd")
+const RoundCardScript := preload("res://scripts/ui/round_card.gd")
 
 const BACKGROUND := "res://assets/town/town_painted.png"
 
 signal continue_requested(slot: int)
 signal new_campaign_requested(slot: int)
+## P9-12a: Otra vuelta with the clauses signed on its card.
+signal another_round_requested(slot: int, clauses: Array)
 
 ## Tests set this to true/false to stand in for SaveService (off in `-s` runs): the campaign in
 ## memory in slot 1, or no campaign at all.
@@ -34,13 +37,17 @@ var _menu: VBoxContainer
 var _slot_col: VBoxContainer
 
 
-## The menu entries, in order, for a game with or without a campaign to continue.
+## The menu entries, in order, for a game with or without a campaign to continue, and with
+## "Otra vuelta" once a campaign has been won (P9-12a).
 ## Pure, so tests check it without building the screen.
-static func menu_ids(has_save: bool, can_quit: bool = true) -> Array:
+static func menu_ids(has_save: bool, can_quit: bool = true, won_once: bool = false) -> Array:
 	var out: Array = []
 	if has_save:
 		out.append("continue")
-	out.append_array(["new", "settings", "credits"])
+	out.append("new")
+	if won_once:
+		out.append("round")
+	out.append_array(["settings", "credits"])
 	if can_quit:
 		out.append("quit")
 	return out
@@ -181,7 +188,7 @@ func refresh(focus_id: String = "") -> void:
 		for c in box.get_children():
 			box.remove_child(c)
 			c.queue_free()
-	for id in menu_ids(has_save(), not OS.has_feature("web")):
+	for id in menu_ids(has_save(), not OS.has_feature("web"), SaveService.another_round_open(_infos)):
 		var b := _menu_button(id)
 		_buttons[id] = b
 		_menu.add_child(b)
@@ -229,6 +236,10 @@ func _menu_button(id: String) -> Button:
 			b.text = tr("Nueva campaña")
 			b.tooltip_text = tr("Nueva campaña\n") + (tr("Empieza de cero en la partida %d.") % free_slot() if free_slot() > 0 else tr("Las tres partidas están ocupadas."))
 			b.pressed.connect(_on_new)
+		"round":
+			b.text = tr("Otra vuelta")
+			b.tooltip_text = tr("Otra vuelta\nUna campaña nueva con cláusulas que la hacen más dura. Para quien ya ganó una.")
+			b.pressed.connect(show_round)
 		"settings":
 			b.text = tr("Ajustes")
 			b.tooltip_text = tr("Ajustes\nSonido, pantalla, tamaño del texto, velocidad de combate y consejos.")
@@ -257,6 +268,13 @@ func _on_new() -> void:
 		new_campaign_requested.emit(free_slot())
 	else:
 		show_slots_full()
+
+
+## P9-12a: the clauses of an Otra vuelta, or why there is no room for it. Returns the card.
+func show_round() -> AcceptDialog:
+	if free_slot() == 0:
+		return show_slots_full()
+	return RoundCardScript.open(self, free_slot(), func(ids): another_round_requested.emit(free_slot(), ids))
 
 
 ## "Las tres partidas están ocupadas": nothing is overwritten; a slot has to be freed first.

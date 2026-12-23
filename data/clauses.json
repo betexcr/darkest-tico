@@ -1,0 +1,75 @@
+{
+  "_doc": "New game+, Otra vuelta (P9-12a, doc 04 §10): the clauses the notaries add to the abuelo's contract. Signed one by one when a new campaign starts after a win; they hold for that whole campaign (GameState.clauses, saved). `level` adds to the campaign's Condena, shown in the hub, on the slot card and in the records. Rules: scripts/domain/clauses.gd. Not the cursed trinkets (items.json `cursed`, P3-05b). Each effect is a whole number > 0 that always makes things harder; keys (validator CLAUSE_EFFECT_KEYS): foe_hp_pct (every enemy's PV, +%), foe_dmg_pct (every enemy's damage, +%), cost_pct (shop prices and the services of every building, +%), light_decay_pct (Luz lost per move, +%), stress_pct (stress gained on an expedition, +%), beds (hacienda beds lost), reliquias_pct (Reliquias earned, -%), pay_pct (colones found and paid for the objective, -%), hunger_moves (moves less between meals), death_pct (points off the Golpe de gracia). Measured order: docs/playtests/2026-12-22-p9-after.md.",
+  "clauses": [
+    {
+      "id": "candelas_racionadas",
+      "name": "Candelas racionadas",
+      "desc": "El sebo queda embargado. Se entrega lo justo para ver qué se los va a comer.",
+      "level": 1,
+      "effects": { "light_decay_pct": 25 }
+    },
+    {
+      "id": "cuartos_clausurados",
+      "name": "Cuartos clausurados",
+      "desc": "Un inspector selló medio dormitorio por falta de un papel que ya no se emite.",
+      "level": 1,
+      "effects": { "beds": 6 }
+    },
+    {
+      "id": "viatico_recortado",
+      "name": "Viático recortado",
+      "desc": "El gallo pinto ahora es porción ejecutiva: se ve bonito y no llena.",
+      "level": 2,
+      "effects": { "hunger_moves": 1 }
+    },
+    {
+      "id": "precio_de_turista",
+      "name": "Precio de turista",
+      "desc": "En todo el pueblo le cobran como si viniera bajando del avión.",
+      "level": 2,
+      "effects": { "cost_pct": 25 }
+    },
+    {
+      "id": "doble_diezmo",
+      "name": "Doble diezmo",
+      "desc": "Se llama diezmo, pero son dos: uno para el Portón y otro por el trámite.",
+      "level": 2,
+      "effects": { "pay_pct": 15 }
+    },
+    {
+      "id": "reliquias_en_custodia",
+      "name": "Reliquias en custodia",
+      "desc": "Parte de lo que aparezca del abuelo queda guardado mientras se aclara la sucesión. Nunca se ha aclarado.",
+      "level": 2,
+      "effects": { "reliquias_pct": 35 }
+    },
+    {
+      "id": "notificacion_nocturna",
+      "name": "Notificación nocturna",
+      "desc": "Los avisos del caso llegan a las tres de la mañana, a golpes en la puerta. Cuando abren no hay nadie.",
+      "level": 2,
+      "effects": { "stress_pct": 15 }
+    },
+    {
+      "id": "vigencia_prolongada",
+      "name": "Vigencia prolongada",
+      "desc": "El plazo de los espantos se extiende hasta nuevo aviso. No está previsto ningún aviso.",
+      "level": 2,
+      "effects": { "foe_hp_pct": 15 }
+    },
+    {
+      "id": "cobro_por_la_fuerza",
+      "name": "Cobro por la fuerza",
+      "desc": "Lo que no se pague en efectivo se cobra en carne viva, sin factura.",
+      "level": 3,
+      "effects": { "foe_dmg_pct": 15 }
+    },
+    {
+      "id": "sin_apelacion",
+      "name": "Sin apelación",
+      "desc": "La muerte deja de recibir recursos, permisos y «cinco minuticos más».",
+      "level": 3,
+      "effects": { "death_pct": 15 }
+    }
+  ]
+}

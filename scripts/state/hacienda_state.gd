@@ -1,6 +1,6 @@
 extends "res://scripts/state/state_core.gd"
 
-## GameState, layer 2 of 8 (P9-02, doc 13 §1): the hacienda between expeditions. Shops and their weekly
+## GameState, layer 2 of 9 (P9-02, doc 13 §1): the hacienda between expeditions. Shops and their weekly
 ## stock, skills and gear ranks, recruits, the party, EBAIS, bookings, building upgrades, the week, town events.
 
 
@@ -18,7 +18,7 @@ const HeroNamesScript := preload("res://scripts/domain/hero_names.gd")
 
 ## The hacienda's beds: the Terminal's Dormitorios de Cuadrilla (P6-50, data/upgrades.json).
 func roster_cap() -> int:
-	return int(upgrade_effect("terminal", "roster_cap"))
+	return maxi(int(upgrade_effect("terminal", "roster_cap")) - ClausesScript.total(clauses, "beds"), PARTY_SIZE)
 
 
 ## Weekly candidates at the Terminal: the base plus Rutas Regionales (P6-50).
@@ -237,7 +237,7 @@ func sell_item(item_id: String, shop: String = "") -> String:
 func skill_rank_cost(hero: Dictionary, skill_id: String) -> int:
 	var base: int = SkillRanksScript.next_cost(hero, skill_id)
 	var plan: float = 1.0 - upgrade_effect("casa_comunal", "rank_discount")
-	return int(round(base * plan * TownEventsScript.service_mult(active_event(), "casa_comunal")))
+	return int(round(base * plan * service_mult("casa_comunal")))
 
 
 ## "" when the next rank can be bought now; otherwise the reason (Spanish).
@@ -273,7 +273,7 @@ func hero_template(hero: Dictionary) -> Dictionary:
 func skill_learn_cost(hero: Dictionary) -> int:
 	var plan: float = 1.0 - upgrade_effect("casa_comunal", "rank_discount")
 	return int(round(BalanceScript.int_of("hub.skill_learn_cost") * tier_price_mult(hero) * plan
-		* TownEventsScript.service_mult(active_event(), "casa_comunal")))
+		* service_mult("casa_comunal")))
 
 
 func skill_learn_block_reason(hero: Dictionary, skill_id: String) -> String:
@@ -350,7 +350,7 @@ func gear_rank_cost(hero: Dictionary, kind: String) -> int:
 	var r: int = GearRanksScript.rank(hero, kind)
 	if r >= GearRanksScript.max_rank():
 		return 0
-	return int(round(GearRanksScript.cost_for(r + 1) * (1.0 - upgrade_effect("taller", "cost_discount"))))
+	return int(round(GearRanksScript.cost_for(r + 1) * (1.0 - upgrade_effect("taller", "cost_discount")) * ClausesScript.up(clauses, "cost_pct")))
 
 
 func gear_rank_block_reason(hero: Dictionary, kind: String) -> String:
@@ -385,7 +385,7 @@ func buy_gear_rank(hero: Dictionary, kind: String) -> String:
 func camp_price(kind: String) -> int:
 	# Entrenamiento de Patrulla (P3-21) makes lessons and fixing cheaper; the shared swap is not a lesson.
 	var patrol: float = 1.0 if kind == "shared_swap" else 1.0 - upgrade_effect("guardabosques", "lesson_discount")
-	return int(round(BalanceScript.int_of("camp.%s_price" % kind) * patrol * TownEventsScript.service_mult(active_event(), "guardabosques")))
+	return int(round(BalanceScript.int_of("camp.%s_price" % kind) * patrol * service_mult("guardabosques")))
 
 
 ## Class camp skills dealt at each fogata: camp_skills.json plus Guía de Supervivencia (P3-21).
@@ -679,7 +679,7 @@ func heal_cost(hero: Dictionary) -> int:
 	if missing <= 0 or bool(hero.get("dead", false)):
 		return 0
 	var base: int = maxi(missing * BalanceScript.int_of("hub.heal_cost_per_hp"), BalanceScript.int_of("hub.heal_min_cost"))
-	return int(round(base * tier_price_mult(hero) * TownEventsScript.service_mult(active_event(), "ebais")
+	return int(round(base * tier_price_mult(hero) * service_mult("ebais")
 		* (1.0 - upgrade_effect("clinica", "heal_discount")) * ResidentsScript.sale_mult(residents, "clinica", week)))
 
 
@@ -815,7 +815,7 @@ func clinic_options(hero: Dictionary) -> Array:
 		var id: String = str(e["id"])
 		var q: Dictionary = QuirksScript.get_quirk(id)
 		var op: String = QuirksScript.op_for(id)
-		var price: int = int(round(QuirksScript.cost(op, hero) * TownEventsScript.service_mult(active_event(), "clinica")
+		var price: int = int(round(QuirksScript.cost(op, hero) * service_mult("clinica")
 			* (1.0 - upgrade_effect("clinica", "cost_discount")) * ResidentsScript.sale_mult(residents, "clinica", week)))
 		var acts: Array = []
 		var wanted: Array = [["remove", tr("Quitar") if op != "disease" else tr("Curar")]]
@@ -943,6 +943,12 @@ func grant_reliquias(n: int) -> String:
 		return ""
 	# P8-06: a season may add Reliquias to every grant (reliquias_bonus).
 	n += ModifiersScript.reliquias_bonus(active_modifier())
+	# P9-12a: a clause keeps a share. Grants are small, so the part of a Reliquia is rolled for.
+	if ClausesScript.total(clauses, "reliquias_pct") > 0:
+		var share: float = n * ClausesScript.down(clauses, "reliquias_pct")
+		n = floori(share) + (1 if Dice.randf() < share - floorf(share) else 0)
+		if n <= 0:
+			return ResultTone.bad(tr("Había una Reliquia, pero quedó en custodia."))
 	reliquias += n
 	ledger_add("reliquias", n)
 	return ResultTone.good(tr_n("+%d Reliquia del Abuelo.", "+%d Reliquias del Abuelo.", n) % n)
@@ -970,7 +976,7 @@ func roll_elite_reliquia() -> String:
 ## cost upgrade (P3-18), × the town event.
 func activity_cost(building_id: String, activity_id: String, hero: Dictionary = {}) -> int:
 	var mult: float = tier_price_mult(hero) * (1.0 - upgrade_effect(building_id, "cost_discount")) \
-		* TownEventsScript.service_mult(active_event(), building_id) * ResidentsScript.sale_mult(residents, building_id, week)
+		* service_mult(building_id) * ResidentsScript.sale_mult(residents, building_id, week)
 	return HubActivitiesScript.cost(HubActivitiesScript.activity(building_id, activity_id), mult)
 
 

@@ -51,7 +51,7 @@ const BondsScript := preload("res://scripts/domain/bonds.gd")
 const HeroCardScript := preload("res://scripts/ui/hero_card.gd")
 
 ## Characters from which an event's text counts as long (P9-30).
-const LONG_EVENT_TEXT := 200
+const LONG_EVENT_TEXT := 180
 const BG_EXPLORE := "res://assets/ui_bg/expedition_bg.png"
 const BG_COMBAT := "res://assets/ui_bg/combat_bg.png"
 
@@ -202,21 +202,34 @@ func _ready() -> void:
 	_start_light_min = int(LightSystemScript.tier(mini(int(GameState.mission_region_data.get("initial_light", GameState.light_max())), GameState.light_max())).get("min", 0))
 	add_child(preload("res://scripts/expedition/expedition_pad.gd").new(self))  # P9-81: the gamepad
 	if GameState.run_resumed:
-		_log_line(tr("La cuadrilla sigue donde quedó: %s (%s).") % [GameState.mission_region_data.get("name", tr("la oscuridad")),
-			GameState.mission_difficulty.get("name", "")], "dddddd")
+		_log_line(tr("La cuadrilla sigue donde quedó: %s (%s).") % ([GameState.mission_info(GameState.mission)["name"], tr("piso %d") % GameState.descent_floor()] if GameState.in_descent()
+			else [GameState.mission_region_data.get("name", tr("la oscuridad")), GameState.mission_difficulty.get("name", "")]), "dddddd")
 		_run.resume.call_deferred()
 		return
-	_log_line(tr("La cuadrilla entra a %s (%s).") % [GameState.mission_region_data.get("name", tr("la oscuridad")),
-		GameState.mission_difficulty.get("name", "")], "dddddd")
-	# P6-02: the region's own dangers.
-	for l in GameState.RegionHazardsScript.describe(GameState.mission_region_data):
-		_log_line(tr("Peligro de la región — %s") % [l], "cc9966")
+	if GameState.in_descent():
+		_log_line(tr("La cuadrilla baja al pozo. Piso %d: %s.") % [GameState.descent_floor(), GameState.mission_region_data.get("name", "")], "dddddd")
+	else:
+		_log_line(tr("La cuadrilla entra a %s (%s).") % [GameState.mission_region_data.get("name", tr("la oscuridad")),
+			GameState.mission_difficulty.get("name", "")], "dddddd")
+	log_region_dangers()
 	for l in GameState.mission_start_logs:
 		_log_line(l, "cc7744")
 	GameState.mission_start_logs = PackedStringArray()
 	HintCardScript.fire(self, "map")  # P7-02
 	_run.mark("enter")
 	_enter_room()
+
+
+## P6-02: the region's own dangers, on the way in (and on every floor of the descent).
+func log_region_dangers() -> void:
+	for l in GameState.RegionHazardsScript.describe(GameState.mission_region_data):
+		_log_line(tr("Peligro de la región — %s") % [l], "cc9966")
+
+
+## "Region — room"; on the descent the floor goes first.
+func _room_title(label: String) -> String:
+	var where: String = str(GameState.mission_region_data.get("name", ""))
+	return "%s — %s" % [tr("Piso %d · %s") % [GameState.descent_floor(), where] if GameState.in_descent() else where, label]
 
 
 ## The region and the room in the top bar; the tooltip has the whole of a title cut short.
@@ -1116,7 +1129,7 @@ func _show_room() -> void:
 	_actor_label.text = ""
 	var nd: Dictionary = GameState.current_node()
 	var nid: String = GameState.current_node_id
-	_set_room_text("%s — %s" % [GameState.mission_region_data.get("name", ""), nd.get("label", nid)])
+	_set_room_text(_room_title(nd.get("label", nid)))
 	_mode = Mode.EXPLORE
 	_refresh_all()
 	_show_explore_actions()
@@ -1520,7 +1533,7 @@ func _open_curio() -> void:
 	var curio: Dictionary = rc["curio"]
 	if str(rc["note"]) != "":
 		_narrate(str(rc["note"]))
-		_set_room_text("%s — %s" % [GameState.mission_region_data.get("name", ""), GameState.current_node().get("label", "")])
+		_set_room_text(_room_title(str(GameState.current_node().get("label", ""))))
 	if curio.is_empty():
 		_open_event(tr("Lugar extraño"), tr("%s. Algo te llama.") % GameState.current_node().get("label", ""))
 		_event_button(tr("Dejarlo"), func(): _resolve_event(tr("Siguen adelante sin mirar atrás.")))
@@ -2148,7 +2161,7 @@ func _on_combat_fled() -> void:
 	_mode = Mode.EXPLORE
 	_actor_label.text = ""
 	var nd: Dictionary = GameState.current_node()
-	_set_room_text("%s — %s" % [GameState.mission_region_data.get("name", ""), nd.get("label", GameState.current_node_id)])
+	_set_room_text(_room_title(nd.get("label", GameState.current_node_id)))
 	_show_explore_actions()
 	_narrate(tr("La cuadrilla retrocede a %s. Lo que dejaron atrás sigue ahí.") % nd.get("label", tr("la sala anterior")))
 	_view_hero(_viewed_hero if not _viewed_hero.get("dead", false) else _first_living_hero())

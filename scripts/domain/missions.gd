@@ -36,7 +36,10 @@ static func _by_id(list: Array, id: String) -> Dictionary:
 ## A type of data/missions.json, or the mission of a hero's story (P9-30, "historia_<class>").
 static func type_of(id: String) -> Dictionary:
 	var story: Dictionary = ClassQuestsScript.type_of(id)
-	return story if not story.is_empty() else _by_id(data().get("types", []), id)
+	if not story.is_empty():
+		return story
+	var t: Dictionary = _by_id(data().get("types", []), id)
+	return t if not t.is_empty() else _by_id(data().get("special", []), id)
 
 
 ## The names of a type's rooms: the region's, or its own (P9-30: a story's rooms are always the same place).
@@ -48,7 +51,8 @@ static func length_of(id: String) -> Dictionary:
 	return _by_id(data().get("lengths", []), id)
 
 
-## The types a weekly offer may have (all but the boss hunt).
+## The types a weekly offer may have: all but the boss hunt and the `special` ones (the descent, P9-12b),
+## which have their own way in.
 static func offer_types() -> Array:
 	return data().get("types", []).map(func(t): return str(t.get("id", ""))).filter(func(id): return id != BOSS)
 
@@ -104,8 +108,8 @@ static func shuffled(list: Array, rng: RandomNumberGenerator) -> Array:
 
 ## A saved offer as plain, checked data; {} when its type, length or region is gone.
 static func clean_offer(raw, regions: Array) -> Dictionary:
-	if not raw is Dictionary or type_of(str(raw.get("type", ""))).is_empty() or length_of(str(raw.get("length", ""))).is_empty() \
-			or not regions.has(str(raw.get("region", ""))) or str(raw.get("type", "")) == BOSS:
+	if not raw is Dictionary or not offer_types().has(str(raw.get("type", ""))) or length_of(str(raw.get("length", ""))).is_empty() \
+			or not regions.has(str(raw.get("region", ""))):
 		return {}
 	return {"id": str(raw.get("id", "")), "type": str(raw["type"]), "length": str(raw["length"]), "region": str(raw["region"]),
 		"pick": int(raw.get("pick", 0)), "reward_item": str(raw.get("reward_item", ""))}

@@ -37,7 +37,7 @@ static func crash_prompt(host: Node, info: Dictionary = {}) -> ConfirmationDialo
 	var col: VBoxContainer = made[1]
 	col.add_child(CardScript.label(I18n.t("La última vez el juego se cerró de golpe. ¿Quiere guardar un reporte?"), 15, CardScript.TEXT, true, WIDTH))
 	if str(info.get("expedition", "")) != "":
-		var safe := CardScript.label(I18n.t("La expedición (%s) quedó guardada: con Continuar, la cuadrilla sigue donde estaba.") % GameState.region_name(str(info["expedition"]))
+		var safe := CardScript.label(I18n.t("La expedición (%s) quedó guardada: con Continuar, la cuadrilla sigue donde estaba.") % GameState.expedition_place(info)
 			+ (" " + I18n.t("La pelea empieza de nuevo desde la primera ronda.") if bool(info.get("fighting", false)) else ""), 14, CardScript.GOOD, true, WIDTH)
 		safe.name = "SavedExpedition"
 		col.add_child(safe)
