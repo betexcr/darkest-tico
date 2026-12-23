@@ -1,9 +1,10 @@
-extends "res://scripts/state/campaign_save.gd"
+extends "res://scripts/state/run_state.gd"
 
 ## Party, currencies, JSON catalogs, expedition mission (in-memory only during play).
 ## P9-02 (doc 13 §1): this autoload is the top of a chain of scripts, one per part of the game, so every
 ## caller keeps using `GameState.x`:
-##   scripts/state/state_core.gd → hacienda_state.gd → expedition_state.gd → mission_state.gd → campaign_save.gd → this file.
+##   scripts/state/state_core.gd → hacienda_state.gd → expedition_state.gd → mission_state.gd → quest_state.gd →
+##   campaign_save.gd → run_state.gd → this file.
 ## Here: boot, item and hero cards, equipment, story, hints, the dev menu.
 
 
@@ -72,7 +73,8 @@ func _load_registries() -> void:
 		for it in i_data.get("items", []):
 			if it is Dictionary and it.has("id"):
 				_items_by_id[str(it["id"])] = it
-				_item_order.append(str(it["id"]))
+				if not it.has("class_only"):  # P9-30: a story's reward is in nobody's shop, loot or gifts
+					_item_order.append(str(it["id"]))
 		_starter_inventory = i_data.get("starter_inventory", [])
 	var c_data = DataLoaderScript.load_json(CURIOS_PATH)
 	if c_data is Dictionary:
@@ -245,6 +247,8 @@ func item_tooltip_parts(item_id: String) -> Dictionary:
 		parts.append(tr("Maldito: mucho poder, con su precio"))
 	if it.get("curse", null) is Dictionary:  # P9-51: drawbacks that change a rule
 		parts.append_array(CurseRulesScript.lines(it["curse"]))
+	if is_class_only(item_id):  # P9-30
+		parts.append(tr("Solo para: %s") % class_only_name(item_id))
 	if is_infernal(item_id):
 		parts.append(tr_n("Infernal: cuesta también %d Fragmento Infernal", "Infernal: cuesta también %d Fragmentos Infernales", item_fragmentos(item_id)) % item_fragmentos(item_id))
 	var slot_names := {"weapon": tr("Arma"), "armor": tr("Armadura"), "accessory": tr("Accesorio")}
@@ -370,6 +374,12 @@ func equip(hero: Dictionary, item_id: String, slot: String = "") -> String:
 		return tr("No tienes ese artículo.")
 	if bool(hero.get("dead", false)):
 		return tr("%s ya no puede equiparse.") % hero.get("name", "?")
+	if is_class_only(item_id):
+		if str(get_item(item_id)["class_only"]) != str(hero.get("hero_id", "")):
+			return tr("Es de la historia de otro oficio: solo %s puede llevarlo.") % class_only_name(item_id)
+		for s in EQUIP_SLOTS:
+			if s != slot and is_class_only(str(hero.get("equipment", {}).get(s, ""))):
+				return tr("%s ya lleva el recuerdo de una historia. Uno pesa bastante.") % hero.get("name", "?")
 	if not hero.get("equipment") is Dictionary:
 		hero["equipment"] = {}
 	var eq: Dictionary = hero["equipment"]
@@ -477,6 +487,7 @@ func clear_campaign() -> void:
 		if int(p.get("usage", 0)) & PROPERTY_USAGE_SCRIPT_VARIABLE:
 			set(str(p["name"]), fresh.get(str(p["name"])))
 	fresh.free()
+	Dice.stop()
 	_load_registries()
 	reset_inventory_to_starter()
 

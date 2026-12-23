@@ -14,6 +14,7 @@
     "building_feria": "the Feria Nocturna opens (open_building)",
     "provisions": "the provisions prompt before leaving (inline in that card)",
     "missions": "the mission board opens (inline, scripts/hacienda/mission_board.gd)",
+    "quest": "a hero's story opens (inline, scripts/ui/quest_card.gd)",
     "mission_room": "a room of the mission (scripts/expedition/mission_flow.gd)",
     "map": "the expedition screen opens",
     "trap": "a trap room",
@@ -56,6 +57,13 @@
       "glossary": "gallo_pinto"
     },
     {
+      "id": "historias",
+      "trigger": "quest",
+      "title": "Todos traen algo",
+      "text": "Con Resolución {quests.min_level}, cada héroe cuenta lo que dejó pendiente. Se resuelve una vez en la vida, con un encargo propio y con quien la cuenta en la cuadrilla. Si queda a medias, se vuelve a intentar {quests.retry_weeks} semanas después.",
+      "glossary": "historias"
+    },
+    {
       "id": "provisiones",
       "trigger": "provisions",
       "title": "Provisiones",
@@ -80,7 +88,7 @@
       "id": "mapa",
       "trigger": "map",
       "title": "El mapa",
-      "text": "Cada cuadro es un cuarto. Clic en uno de al lado, o las flechas, para avanzar; cada paso gasta Luz. El encargo y cuánto falta están arriba a la derecha. Si la cosa se pone fea, «Abandonar expedición» los trae de vuelta con lo que llevan.",
+      "text": "Cada cuadro es un cuarto. Clic en uno de al lado, o las flechas, para avanzar; cada paso gasta Luz. El encargo y cuánto falta están arriba a la derecha. Si la cosa se pone fea, «Abandonar expedición» los trae de vuelta con lo que llevan. Y si toca cerrar el juego, tranquilos: la expedición se guarda sola.",
       "glossary": "luz"
     },
     {

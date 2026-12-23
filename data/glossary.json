@@ -319,7 +319,14 @@
       "category": "expedicion",
       "title": "Abandonar la expedición",
       "text": "Desde el mapa, la cuadrilla puede volverse a la hacienda cuando quiera. Se lleva la plata y los objetos que encontró, pero no la paga del encargo ni la experiencia de resolución.",
-      "see": ["retirada", "resolucion"]
+      "see": ["retirada", "resolucion", "guardar_expedicion"]
+    },
+    {
+      "id": "guardar_expedicion",
+      "category": "expedicion",
+      "title": "Dejarla para después",
+      "text": "La expedición se guarda sola en cada cuarto y con cada resultado. Pueden volver al título desde el Menú o cerrar el juego donde sea: con Continuar, la cuadrilla sigue ahí mismo, con lo que traía y lo que ya le pasó. Una pelea a medias vuelve a empezar desde la primera ronda, con la misma suerte.",
+      "see": ["abandonar", "retirada"]
     },
     {
       "id": "dificultad",
@@ -422,12 +429,36 @@
       "see": ["archivo", "bestiario"]
     },
     {
+      "id": "historias",
+      "category": "hacienda",
+      "title": "Historias de los héroes",
+      "text": "Con Resolución {quests.min_level}, cada héroe tiene una historia de su oficio que contar. Se lee en su ficha o en los encargos, y se vive como un encargo propio: el héroe tiene que ir en la cuadrilla y al final hay que escoger.",
+      "bullets": [
+        "Cada final deja un recuerdo: un accesorio que solo su oficio puede llevar, uno por héroe a la vez. No se vende ni se encuentra.",
+        "Dos héroes del mismo oficio viven la historia cada uno por su lado, y pueden escoger distinto.",
+        "Si la dejan a medias, se vuelve a intentar {quests.retry_weeks} semanas después.",
+        "Si el héroe muere, la historia muere también."
+      ],
+      "see": [
+        "encargos",
+        "resolucion"
+      ]
+    },
+    {
       "id": "vecinos",
       "category": "hacienda",
       "title": "La gente del pueblo",
       "text": "Cada edificio lo atiende alguien con su propia historia, que va contando de a poquitos a lo largo de la campaña. Un globito con «!» sobre el edificio avisa que hay algo nuevo: a lo sumo {residents.new_per_week} conversaciones por semana. Lo que usted conteste cambia lo que cuentan después, y a veces deja un favor.",
       "bullets": ["Se conversa desde la ventana del edificio, con el botón que lleva el retrato.", "Una rebaja vale solo para esa semana y no se suma a otra rebaja: cuenta la mejor.", "Cerrar sin contestar no pierde nada: esperan."],
       "see": ["cementerio", "building_cantina"]
+    },
+    {
+      "id": "aspecto_pueblo",
+      "category": "hacienda",
+      "title": "El pueblo se levanta",
+      "text": "El pueblo se ve según cómo va la campaña. Cada edificio arranca venido a menos; con el {town.repaired_share%} de sus mejoras queda en pie y con el {town.thriving_share%} está en su mejor momento. El Cementerio no tiene mejoras: lo van arreglando conforme se limpian regiones. Es solo la pinta: los servicios son los mismos desde la primera semana.",
+      "bullets": ["Cada región limpia trae algo a la plaza: bombillos, papel picado, vecinos que vuelven a salir.", "La barra de Mejoras de cada edificio dice cuánto falta para el siguiente cambio."],
+      "see": ["reliquias", "vecinos"]
     },
     {
       "id": "cementerio",

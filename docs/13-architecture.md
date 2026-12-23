@@ -33,7 +33,9 @@ Units are plain dictionaries everywhere. A hero is one dictionary that lives in 
 | `scripts/state/hacienda_state.gd` | The town between expeditions: shops and weekly stock, skill / gear / camp ranks, recruits, the party list, EBAIS and Clínica, Iglesia/Cantina bookings, building upgrades, `end_of_expedition_week`, drawing and applying town events |
 | `scripts/state/expedition_state.gd` | One expedition: the mission variables, `start_mission` … `complete_mission`, moving, Luz, hunger, curios and event outcomes, hazards, the roaming mini-boss, `build_combat_context_for_node`, rewards |
 | `scripts/state/mission_state.gd` | What the party is sent to do (P9-10, §3.9): the week's offers and the pick, the running `mission`, its rooms and choices, its pay. A mission type hooks in by overriding a function of the layer below |
+| `scripts/state/quest_state.gd` | The heroes' personal quests (P9-30, §3.10): who has one, the pick, what a story changes in the running mission, its reward |
 | `scripts/state/campaign_save.gd` | `SAVE_VERSION`, `to_save_dict`, `apply_save_data` and its migrations, `_sanitize_runtime_hero` |
+| `scripts/state/run_state.gd` | The expedition in progress inside the save (P9-13, §2.2): which variables, where the screen is, checking and restoring it |
 | `scripts/autoload/game_state.gd` | The autoload: boot and catalogs, hero creation and art, item cards, equipping, story and diary, hints, the dev menu |
 
 - **Calls only go down.** A layer can use anything below it and nothing above; Godot refuses to compile the other way round. If a lower layer needs a helper from above, move the helper down.
@@ -42,7 +44,8 @@ Units are plain dictionaries everywhere. A hero is one dictionary that lives in 
 | New code | Rules | State and hooks |
 |---|---|---|
 | Missions: objectives, lengths, room events, anything during a run | A pure file in `scripts/domain/` (`missions.gd`), data in `data/` | `scripts/state/expedition_state.gd` |
-| Saves: a new key, a migration, the mid-expedition save | — | `to_save_dict` / `apply_save_data` in `scripts/state/campaign_save.gd`; files, backups and slots in `SaveService` |
+| Saves: a new key, a migration | — | `to_save_dict` / `apply_save_data` in `scripts/state/campaign_save.gd`; files, backups and slots in `SaveService` |
+| A variable of the running expedition | — | `expedition_state.gd` / `mission_state.gd`, and its name in `RUN_VARS` of `scripts/state/run_state.gd` (§2.2) |
 | Town: buildings, shops, recruits, weekly happenings | `scripts/domain/` | `scripts/state/hacienda_state.gd` |
 | A variable or helper that two layers need | — | `scripts/state/state_core.gd` |
 | Hero or item presentation, story, hints, dev tools | `scripts/domain/` | `scripts/autoload/game_state.gd` |
@@ -60,6 +63,7 @@ Units are plain dictionaries everywhere. A hero is one dictionary that lives in 
 - `slot_info(n)` reads what a slot's card shows, for a save of any version: `state` (`empty`, `ok`, `newer`, `broken`), week, colones, regions cleared, final arc, won, `saved_at`. `last_slot()` is the one with the highest `opened` counter; the date only breaks ties, so a wrong computer clock doesn't matter.
 - `main.gd` `_back_to_hub` saves after every expedition, once the week has ended and the town event is drawn.
 - `hacienda_hub.gd` saves after hub actions.
+- The expedition screen saves on entering a room and with every result (§2.2). `GameState.saves_held` makes `save_game()` do nothing during a fight.
 
 **Safety (P1-19):**
 - **Scripts:** while a `-s` script runs (tests, `tools/sim_combat.gd`, `tools/screens/*`), `SaveService.enabled` is false. These scripts start from a fresh catalog party and never read or write the real save. Several can run at once.
@@ -74,7 +78,7 @@ Units are plain dictionaries everywhere. A hero is one dictionary that lives in 
 
 | Key | Contents |
 |---|---|
-| `version` | `GameState.SAVE_VERSION` (24) |
+| `version` | `GameState.SAVE_VERSION` (25) |
 | `colones`, `week` | Campaign money and week |
 | `roster` | Every hired hero dictionary (stats, PV, stress, equipment, skill ranks, `spec` = the path chosen (P9-31), Quebranto/Virtud, Resolve XP, `uid`; `busy` = Iglesia/Cantina booking, `town_buffs` = side-effect buffs waiting for the next expedition, `quirks` = quirks and diseases) |
 | `party_uids` | The expedition party in formation order (position 1 first) |
@@ -89,10 +93,10 @@ Units are plain dictionaries everywhere. A hero is one dictionary that lives in 
 | `records` | What the hacienda remembers (P9, `scripts/domain/records.gd`): `log` and `totals` of the Bitácora, `since_week`, `fallen` and `flowers` of the Cementerio, `bestiary` (what is known of each enemy). Missing parts load empty |
 | `residents` | The town's residents (P9-41, `scripts/domain/residents.gd`): `heard`, `chose`, `last`, this week's `offers` and `sales`. Missing: every story starts from the beginning, two conversations a week |
 | `week_colones` | `{in, out}`: colones gained and spent since the last week ended (telemetry) |
+| `run` | The expedition in progress (§2.2); missing in the hacienda and in saves from 0.8.0-beta or older |
+| `run_over` | The victory screen's summary while it is open, packed like `run`; missing otherwise |
 
 Two more keys in the file belong to `SaveService`, not to `GameState`: `saved_at` (unix time) and `opened` (above).
-
-**Not saved:** the expedition in progress. Loading always calls `end_mission_abandon()`, so quitting mid-expedition abandons it. Mission state (map, Luz, hunger count, firewood, ledger) lives only in `GameState` while the expedition runs.
 
 **Versioning:** `apply_save_data()` reads any older version and fills in what is missing. History:
 
@@ -119,6 +123,37 @@ JSON numbers load as floats: compare uids and counts with `int()`.
 ### 2.1 Records (P9-80)
 
 `Records` (`scripts/autoload/records.gd`) keeps `user://records.json`, `{version, records: {key: value}}`: what outlives a campaign and is shared by the three slots. The Logros write to it (P9-82, key `achievements`); New game+ (P9-12a) will. `Records.get_record(key, fallback)` returns a copy, `Records.set_record(key, value)` writes at once with the same safe writes as the saves. Off in `-s` runs: a test sets `path` and `enabled`, then calls `load_records()`.
+
+### 2.2 The expedition in progress (P9-13)
+
+Closing the game, a crash or "Volver al título" never ends an expedition: *Continuar* opens the expedition screen at the same place. Three pieces:
+
+| Piece | Does |
+|---|---|
+| `scripts/state/run_state.gd` | A `GameState` layer. Writes the save's `run` and restores it (`RUN_VARS`, `run_point`, `run_resumed`, `run_lost`) |
+| `scripts/expedition/run_keeper.gd` | The screen's side: `mark(at, info)` = the party is here now, save; `touch()` = something changed here, save; `show_result` / `show_battle` = save, then show the card; `resume()` = back to the saved place |
+| `scripts/domain/dice.gd` (`Dice`) | The expedition's own dice, seeded at `start_mission`; their state is in the save |
+
+**The points** (`GameState.run_point.at`): `enter` and `entered` (a room, before and after its hazards), `idle` (the map), `result` (an event's card, with the step after it), `fight`, `battle` (a won fight's card), `camp` (with its phase), `done`, `failed`, `end`. The header of `run_keeper.gd` lists what each holds.
+
+**Nothing can be rolled again.** What a choice brings is applied and saved before its card shows, and the dice are saved too, so closing the game before choosing and choosing the same brings the same.
+
+**Fights** are saved at their start and at their end, not in between. A fight cut short starts over from round 1 with the same PV, enemies, surprise and dice: the same decisions bring the same fight, other decisions may not. What only exists inside a fight (statuses, the special place, an announced attack, a combo's opening) is not saved: it is rolled again, the same, from round 1. So a new rule of that kind needs nothing here except rolling with `Dice`. A defeat is saved with the last blow (`CombatController.combat_decided`), a retreat when it works, a victory with its loot before the card.
+
+**What is in `run`:** `region`, `mission`, `at` and `build` in plain text (the title screen reads them), and `state`: everything else through `var_to_bytes`, zstd and base64, with a SHA-256 `check`. It is not JSON because JSON turns whole numbers into decimals and rounds the decimals, and then a fight rolls differently. `godot --headless --path . -s tools/show_run.gd -- <save_1.json> [variable …]` prints it.
+
+**A run that can't be resumed** (damaged; or naming a region, room, item, enemy, curio, trap, class, skill or hero this build doesn't have) is dropped with a warning: the party is in the hacienda with what the campaign's own keys say, the fallen in the graveyard, and the hub says so once. A run written by another build has its heroes brought up to date like the roster's.
+
+**Cost:** one save in the middle of a long mission (21 rooms, a fight ready) takes 2–7 ms, about 1 ms of it packing and the rest writing and reading back the file, which is 20–30 kB (headless, cloud container, 2026-12-22). `tests/test_resume.gd` prints the figure and fails when even the quickest of 30 is above 60 ms.
+
+**Adding a variable to the expedition:**
+1. Declare it in `expedition_state.gd` or `mission_state.gd`, with plain data only (no nodes, no objects), and reset it in `start_mission` or `end_mission_abandon`.
+2. Put its name in `RUN_VARS`. If it can be rebuilt, or belongs to the campaign, put it in `NOT_IN_RUN` with the reason. The test fails if it is in neither. Runs saved before it existed get the variable's reset value, so that value must be a safe one.
+3. A key inside `mission`, `mission_params`, `run_point` or a hero is saved by itself. Read it with `.get(key, default)`.
+4. Roll with `Dice.randi()`, `Dice.randf()`, `Dice.shuffle(list)`…, never the bare functions: the validator's `check_dice` covers `scripts/domain/`, the combat controller and the expedition's files. Outside an expedition `Dice` is the global generator, so `seed()` in tests and sims works as always; inside one, seed with `Dice.start(n)`.
+5. A new card, choice or step on the screen: apply its effects first, then `_run.mark(…)` or `_run.show_result(…)`. A new kind of place needs its name in `RUN_POINTS` and a branch in `resume()`.
+
+Texts already written into a saved run (room names, an open card) stay in the language they were written in if the player changes it.
 
 ## 3. Encounter flow (hub → map → combat → map)
 
@@ -218,7 +253,7 @@ CombatController.start(party, enemies, hero_units, enemy_units, elite, boss, amb
 
 ### 3.6 Back to the hub
 `expedition_finished(reason)` reaches `main.gd`:
-1. On `"objective"`, the victory screen comes first (loot and Resolve XP from `last_expedition_summary`).
+1. On `"objective"`, the victory screen comes first (loot and Resolve XP from `last_expedition_summary`). It is saved (`run_over`): closing the game there opens it again, and the pay is given once.
 2. `_back_to_hub` ends the week (`end_of_expedition_week`) and draws a town event.
 3. It saves, then opens the hub.
 
@@ -246,6 +281,29 @@ What the party is sent to do. Four pieces:
 **Flow:** `mission_choose(id)` pays and resolves (or builds the fight: `combat_context["mission_option"]`, then `mission_fight_won()`); `mission_update()` recounts and returns true the one time the goal is met; `mission_goal_rooms()` lists rooms worth walking to (tests, bots). `is_boss_hunt()` guards everything only a boss gives.
 
 **Adding a type:** a row in `types`, its labels in every region, and, if it bends the expedition, an override in `mission_state.gd`. The validator (`check_missions`) and `tests/test_missions.gd` pick it up by themselves.
+
+### 3.10 Personal quests (P9-30)
+
+One story per class, lived once by each hero of it (doc 03 "Las historias de cada oficio"). A quest is a mission, so everything of §3.9 applies; only this is new:
+
+| File | Holds |
+|---|---|
+| `data/class_quests.json` | One quest per class: `region`, `length`, `text` (the card), `again` (after a failed try), `mission` (a mission type), `endings` {a, b: {item, text, after}} |
+| `scripts/domain/class_quests.gd` | Pure rules: who has a story, the wait, the offer, `{name}` in the texts, `hero.quest` cleaned |
+| `scripts/state/quest_state.gd` | The GameState layer above `mission_state.gd`: overrides for the offer, the rooms, the ending, the reward and the week's report |
+| `scripts/ui/quest_card.gd`, `quest_notice.gd` | The card, the chip, the hero sheet's section, the board's rows; the note over the town |
+
+**The mission** has the keys of a type in `missions.json` with plain numbers (a quest has one length), its own `labels` and `flavors`, and:
+- `bullets`: the tracker's line for each step; `goal` = the rooms that are not `optional` (plus the prey).
+- `rooms.<kind>`: `opens_at` (steps needed first) with `sealed_text`; `optional` (not a step); `no_carry` (a step here loads nothing).
+- Options: `ending` (a | b, only in the last room), `if_took` / `if_not` (another option of the quest), `pick` (which row of its `flavors` it is about from here on), `effect.hero` {stress, damage, heal}, `effect.unload`.
+- Fights: `enemy_ids` (exactly these), `elite`, `name`. Also `chase.always`, `carry_note`, `tax_note`, `fail_text`, `guest.lost_text`.
+
+**State:** `hero["quest"]` = {retry, tries, ending, owed, seen, told} (v25; missing = fresh), and in the running `mission` `hero` (uid) and `ending`. The type id is `historia_<class>`, the offer id `historia:<uid>`; `MissionsScript.type_of` knows both kinds, so the Bitácora, the victory screen and the tracker need nothing special. Nothing has to be undone when a try fails: starting it already set `retry`. A story in progress is saved like any expedition (§2.2): everything it needs is in `mission` and in the hero, it rolls with `Dice`, and its cards go through `mission_flow.gd`; `tests/test_quest_resume.gd` closes the game at every step and at every ending.
+
+**The mementos** (`class_only` in `items.json`) are in `_items_by_id` but not in `_item_order`, which every shop, drop, gift and bot draws from. `equip` refuses other classes and a second one on the same hero.
+
+**Adding or changing a quest:** edit the data; `check_class_quests` (validator) checks that it can be finished and `tests/test_class_quests.gd` plays it to both endings.
 
 ## 4. Status effect engine
 
@@ -310,6 +368,8 @@ Every file has a `_doc` string that explains its fields; the validator is the st
 | `godot --headless --path . -s tests/<name>.gd` | One test script. Most print `N failure(s)` and exit 1 on failure (`test_guard.gd` prints one `ok` line per check). `smoke_expedition.gd` plays 3 full expeditions through the real screen. The list is in AGENTS.md §3. |
 | `godot --headless --path . -s tools/sim_combat.gd -- --runs N [--chain 3] [--light N] [--set path=value]` | Monte Carlo of real fights in instant mode (doc 10). |
 | `godot --path . -s tools/screens/<name>.gd -- <out_dir>` | Screenshots for owner reviews (needs a window or `xvfb-run`; see each script's header). |
+
+| `godot --headless --path . -s tools/show_run.gd -- <save_1.json> [variable …]` | Prints the expedition saved in a campaign file (§2.2). |
 
 None of these touch the owner's save (§2).
 

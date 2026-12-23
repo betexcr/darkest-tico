@@ -34,12 +34,12 @@ ROOT = Path(__file__).resolve().parent.parent
 MANIFEST = ROOT / "tools" / "art_manifest.json"
 
 
-def load_pipeline(model: str):
+def load_pipeline(model: str, bf16: bool = False):
     import torch
     from diffusers import DPMSolverMultistepScheduler, StableDiffusionPipeline
 
     device = "cuda" if torch.cuda.is_available() else "cpu"
-    dtype = torch.float16 if device == "cuda" else torch.float32
+    dtype = torch.float16 if device == "cuda" else (torch.bfloat16 if bf16 else torch.float32)
     kwargs = {"torch_dtype": dtype, "safety_checker": None, "requires_safety_checker": False}
     try:
         pipe = StableDiffusionPipeline.from_pretrained(model, variant="fp16", **kwargs)
@@ -69,6 +69,7 @@ def main() -> int:
         help="write N candidates per asset (manifest seed, seed+1, ...) to --preview-dir instead of assets/",
     )
     ap.add_argument("--preview-dir", default=None, help="where --try-seeds writes candidates")
+    ap.add_argument("--bf16", action="store_true", help="bfloat16 on the CPU: half the memory, and faster where the CPU has AMX (lscpu: amx_bf16)")
     args = ap.parse_args()
     if args.try_seeds and not args.preview_dir:
         ap.error("--try-seeds needs --preview-dir (keep previews out of assets/)")
@@ -94,7 +95,7 @@ def main() -> int:
         print("Nothing to generate (all assets have metadata). Use --force or --only.")
         return 0
 
-    pipe, device, torch = load_pipeline(manifest["model"])
+    pipe, device, torch = load_pipeline(manifest["model"], args.bf16)
     steps = args.steps or int(manifest["steps"])
     cfg = float(manifest["cfg_scale"])
     base_negative = manifest["negative_prompt"]

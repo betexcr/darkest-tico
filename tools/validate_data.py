@@ -39,6 +39,7 @@ from pathlib import Path
 
 import validate_records  # tools/validate_records.py (P9)
 import validate_residents  # tools/validate_residents.py (P9-41)
+import validate_town  # tools/validate_town.py (P9-42)
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
@@ -1351,11 +1352,13 @@ def main() -> int:
 
     check_balance(errors)
     check_domain_magic_numbers(errors)
+    check_dice(errors)
     check_sfx(errors)
     check_region_list(errors)
     check_story(errors)
     validate_records.check(errors)
     validate_residents.check(errors)
+    validate_town.check(errors)
     glossary_ids = check_glossary(errors)
     check_hints(errors, glossary_ids)
     check_telegraphs(errors, enemies, merged_skills)
@@ -1367,6 +1370,7 @@ def main() -> int:
     check_item_sets(errors, items_raw, statuses_raw)
     check_specializations(errors, heroes, skills, statuses_raw)
     check_missions(errors, items, set(enemies), check_outcome)
+    check_class_quests(errors, items, heroes, set(enemies), check_outcome)
     check_i18n(errors, warnings)
     check_fx(errors)
     fams = (load(DATA / "enemies.json") or {}).get("families", {})
@@ -1389,6 +1393,8 @@ def main() -> int:
 MISSION_EFFECTS = {"survey", "clue", "lure", "call", "rescue"}
 MISSION_OPTION_KEYS = {"id", "label", "text", "item", "qty", "light", "effect", "outcome", "risk", "fight", "advance",
                        "pay_pct", "tally", "stay"}
+QUEST_EFFECTS = {"hero", "unload"}
+QUEST_OPTION_KEYS = {"ending", "if_took", "if_not", "pick"}
 MISSION_RISK_KEYS = {"pct", "text", "outcome", "effect", "pay_pct", "advance", "fight"}
 
 
@@ -1425,20 +1431,6 @@ def check_missions(errors: list, items: dict, enemies: set, check_outcome) -> No
         if not l.get("name"):
             errors.append(f"{where}: needs a name")
 
-    def per_length(where: str, v, low=1) -> None:
-        if not isinstance(v, dict) or set(v) != set(lengths) or not all(whole(x, low) for x in v.values()):
-            errors.append(f"{where}: needs a whole number >= {low} for each length {lengths}")
-
-    def fight(where: str, f) -> None:
-        if not isinstance(f, dict) or f.get("pool") not in ("enemy_pool", "elite_pool") or set(f) - {"pool", "count", "extra", "surprise", "text"}:
-            errors.append(f"{where}: fight needs pool enemy_pool / elite_pool (and only count, extra, surprise, text)")
-        elif not 1 <= f.get("count", 1) + f.get("extra", 0) <= 4 or f.get("surprise", "") not in ("", "party", "enemies"):
-            errors.append(f"{where}: fight takes 1-4 enemies and surprise party / enemies")
-
-    def effect(where: str, fx) -> None:
-        if not isinstance(fx, dict) or not fx or set(fx) - MISSION_EFFECTS:
-            errors.append(f"{where}: effect must be one of {sorted(MISSION_EFFECTS)}")
-
     regions = {r["id"]: r for r in (load(DATA / "regions.json") or {}).get("regions", [])}
     regular = [rid for rid, r in regions.items() if not r.get("final")]
     flavor = d.get("regions", {})
@@ -1449,8 +1441,41 @@ def check_missions(errors: list, items: dict, enemies: set, check_outcome) -> No
         errors.append("missions.json: types need unique ids and the boss hunt 'jefe'")
     if len(ids) - 1 < 1:
         errors.append("missions.json: needs a type besides the boss hunt")
-    for t in d.get("types", []):
-        where = f"missions.json: type '{t.get('id')}'"
+    check_mission_types(errors, d.get("types", []), "missions.json", items, enemies, check_outcome, lengths, regular, flavor)
+
+
+def check_mission_types(errors: list, types: list, file: str, items: dict, enemies: set, check_outcome, lengths: list,
+                        regular: list, flavor: dict, story: bool = False) -> None:
+    """The mission types of missions.json, and (`story`) the missions of class_quests.json (P9-30)."""
+    fight_keys = {"pool", "count", "extra", "surprise", "text"} | ({"enemy_ids", "elite", "name"} if story else set())
+    effects = MISSION_EFFECTS | (QUEST_EFFECTS if story else set())
+    option_keys = MISSION_OPTION_KEYS | (QUEST_OPTION_KEYS if story else set())
+
+    def whole(v, low=0) -> bool:
+        return isinstance(v, int) and not isinstance(v, bool) and v >= low
+
+    def per_length(where: str, v, low=1) -> None:
+        if not isinstance(v, dict) or set(v) != set(lengths) or not all(whole(x, low) for x in v.values()):
+            errors.append(f"{where}: needs a whole number >= {low} for each length {lengths}")
+
+    def fight(where: str, f) -> None:
+        if isinstance(f, dict) and "enemy_ids" in f and not set(f) - fight_keys:
+            if not 1 <= len(f["enemy_ids"]) <= 4 or set(f["enemy_ids"]) - enemies or "pool" in f:
+                errors.append(f"{where}: fight.enemy_ids must name 1-4 known enemies, without a pool")
+        elif not isinstance(f, dict) or f.get("pool") not in ("enemy_pool", "elite_pool") or set(f) - fight_keys:
+            errors.append(f"{where}: fight needs pool enemy_pool / elite_pool (and only count, extra, surprise, text)")
+        elif not 1 <= f.get("count", 1) + f.get("extra", 0) <= 4 or f.get("surprise", "") not in ("", "party", "enemies"):
+            errors.append(f"{where}: fight takes 1-4 enemies and surprise party / enemies")
+
+    def effect(where: str, fx) -> None:
+        if not isinstance(fx, dict) or not fx or set(fx) - effects:
+            errors.append(f"{where}: effect must be one of {sorted(effects)}")
+        elif "hero" in fx and (not isinstance(fx["hero"], dict) or not fx["hero"] or set(fx["hero"]) - {"stress", "damage", "heal"}
+                               or not all(isinstance(v, int) for v in fx["hero"].values())):
+            errors.append(f"{where}: effect.hero takes whole stress / damage / heal")
+
+    for t in types:
+        where = f"{file}: type '{t.get('id')}'"
         for k in ("name", "text", "objective", "tracker", "done_text"):
             if not t.get(k):
                 errors.append(f"{where}: needs {k}")
@@ -1524,8 +1549,8 @@ def check_missions(errors: list, items: dict, enemies: set, check_outcome) -> No
                 errors.append(f"{rw}: needs an option that costs no item and no Luz (nobody may get stuck)")
             for o in opts:
                 ow = f"{rw} option '{o.get('id')}'"
-                if set(o) - MISSION_OPTION_KEYS:
-                    errors.append(f"{ow}: unknown keys {sorted(set(o) - MISSION_OPTION_KEYS)}")
+                if set(o) - option_keys:
+                    errors.append(f"{ow}: unknown keys {sorted(set(o) - option_keys)}")
                 if not o.get("label") or not o.get("text"):
                     errors.append(f"{ow}: needs label and text")
                 if o.get("item") and o["item"] not in items:
@@ -1550,6 +1575,107 @@ def check_missions(errors: list, items: dict, enemies: set, check_outcome) -> No
                         fight(ow + " risk", r["fight"])
 
 
+# --- P9-30: data/class_quests.json (scripts/domain/class_quests.gd, scripts/state/quest_state.gd) ---
+QUEST_CLASSES_PENDING: set = {"chaman_bribri", 
+    "cazadora_cerro", "artesano_sarchi", "cafetalera", "pescador_pacifico", "sabanero_guanacaste"}  # classes whose story is not written yet
+
+
+def check_class_quests(errors: list, items: dict, heroes: dict, enemies: set, check_outcome) -> None:
+    """One story per class: its mission (a mission type with plain numbers), both endings and their accessories."""
+    quests = (load(DATA / "class_quests.json") or {}).get("quests", [])
+    ids = [q.get("id") for q in quests]
+    if len(set(ids)) != len(ids) or set(ids) | QUEST_CLASSES_PENDING != set(heroes) or set(ids) & QUEST_CLASSES_PENDING:
+        errors.append(f"class_quests.json: needs one quest per class (missing or wrong: {sorted(set(heroes) ^ set(ids) ^ QUEST_CLASSES_PENDING)})")
+    regular = [r["id"] for r in (load(DATA / "regions.json") or {}).get("regions", []) if not r.get("final")]
+    lengths = {l["id"]: l for l in (load(DATA / "missions.json") or {}).get("lengths", [])}
+    given: dict = {}
+    for q in quests:
+        where = f"class_quests.json: '{q.get('id')}'"
+        n = q.get("length")
+        if n not in lengths or q.get("region") not in regular:
+            errors.append(f"{where}: needs a length of missions.json and a regular region")
+            continue
+        for k in ("text", "again"):
+            if "{name}" not in str(q.get(k, "")):
+                errors.append(f"{where}: {k} must name the hero ({{name}})")
+        m = json.loads(json.dumps(q.get("mission", {})))
+        kinds = m.get("rooms", {})
+        steps = m.get("goal", 0)
+        if not isinstance(steps, int) or steps < 2 or len(m.get("bullets", [])) != steps:
+            errors.append(f"{where}: goal must be >= 2 with one bullet per step")
+            continue
+        # The same shape as missions.json (ClassQuests.all does this when the game loads).
+        for k in ("goal", "light_tax"):
+            if k in m:
+                m[k] = {n: m[k]}
+        for s in m.get("spots", []):
+            s["count"] = {n: s.get("count", 1)}
+        if "chase" in m:
+            m["chase"]["max"] = {n: m["chase"]["max"]}
+        for k in ("clues", "escort"):
+            if "prey" in m:
+                m["prey"][k] = {n: m["prey"][k]}
+        m["id"] = q["id"]
+        check_mission_types(errors, [m], "class_quests.json", items, enemies, check_outcome, [n], [q["region"]],
+                            {q["region"]: {"labels": m.get("labels", {}), **m.get("flavors", {})}}, story=True)
+        spots = {s["kind"]: s["count"][n] for s in m.get("spots", [])}
+        if sum(spots.values()) > lengths[n]["rooms"][0] - 3 - lengths[n]["camps"]:
+            errors.append(f"{where}: too many story rooms for a map of {lengths[n]['rooms'][0]} rooms")
+        # The steps add up, and the last one is the room with the endings.
+        made = sum(c for k, c in spots.items() if not kinds.get(k, {}).get("optional")) + ("prey" in m)
+        if made != steps:
+            errors.append(f"{where}: goal is {steps} but the rooms (and the prey) give {made} steps")
+        option_ids = {o["id"] for r in kinds.values() for o in r.get("options", [])}
+        if len(option_ids) != sum(len(r.get("options", [])) for r in kinds.values()):
+            errors.append(f"{where}: option ids must be unique in the whole quest")
+        found = {}
+        # What the event panel and the card hold at the biggest text size (P7-04).
+        for what, text, most in [("text", q.get("text", ""), 520)] + [(f"room '{k}'", r.get("text", ""), 420) for k, r in kinds.items()]:
+            if len(text) > most:
+                errors.append(f"{where}: {what} is {len(text)} characters long (at most {most})")
+        for kind, r in kinds.items():
+            if r.get("opens_at", 0) and not r.get("sealed_text"):
+                errors.append(f"{where} room '{kind}': opens_at needs a sealed_text")
+            free = []
+            for o in r.get("options", []):
+                ow = f"{where} option '{o['id']}'"
+                gate = {o.get("if_took"), o.get("if_not")} - {None}
+                if gate - option_ids:
+                    errors.append(f"{ow}: if_took / if_not name an unknown option")
+                rescue = "rescue" in o.get("effect", {})
+                if not r.get("optional") and not o.get("advance") and not rescue and not o.get("stay"):
+                    errors.append(f"{ow}: must advance (or stay, or rescue): otherwise the story can't be finished")
+                if o.get("risk", {}).get("advance") is False:
+                    errors.append(f"{ow}: a risk may not take the step away")
+                if not o.get("item") and not o.get("light") and not gate and not o.get("stay"):
+                    free.append(o["id"])
+                if "ending" in o:
+                    found[o["ending"]] = kind
+                    if r.get("opens_at", 0) != steps - 1:
+                        errors.append(f"{ow}: the endings belong in the last room (opens_at {steps - 1})")
+                elif r.get("opens_at", 0) == steps - 1:
+                    errors.append(f"{ow}: every way out of the last room is an ending")
+            if not free:
+                errors.append(f"{where} room '{kind}': needs an option always open (no item, Luz, condition or stay)")
+        ends = q.get("endings", {})
+        if set(found) != {"a", "b"} or set(ends) != {"a", "b"}:
+            errors.append(f"{where}: needs the endings a and b, both reachable")
+        for k, e in ends.items():
+            if not e.get("text") or not e.get("after"):
+                errors.append(f"{where} ending '{k}': needs text and after")
+            it = items.get(e.get("item"), {})
+            if it.get("class_only") != q["id"] or e["item"] in given:
+                errors.append(f"{where} ending '{k}': item must be an accessory of its own with class_only '{q['id']}'")
+            given[e.get("item")] = q["id"]
+    for iid, it in items.items():
+        if "class_only" not in it:
+            continue
+        if iid not in given:
+            errors.append(f"items.json: '{iid}' is class_only but no story gives it")
+        if it.get("slot") != "accessory" or it.get("price") != 0 or it.get("cursed") or it.get("set") or "fragmentos" in it:
+            errors.append(f"items.json: '{iid}' class_only must be a plain accessory with price 0 (it is never sold)")
+
+
 # --- P1-06: data/balance.json ------------------------------------------------------------
 # Every key the code reads (scripts/domain/balance.gd paths) and what it may hold:
 # "chance" 0-1, "pct" 0-100 points, "pos" > 0 number, "int>=0" whole number, "mult" > 0.
@@ -1565,6 +1691,7 @@ BALANCE_KEYS = {
     "combat.drag_stress_step": "int>=0", "combat.retreat_chance": "chance", "combat.retreat_stress": "int>=0",
     "telegraph.power_pct": "int>=0",
     "arenas.chance": "chance",
+    "town.repaired_share": "chance", "town.thriving_share": "chance",
     "crits.party_relief": "int>=0", "crits.enemy_crit_stress": "int>=0",
     "death.base": "pct", "death.check_penalty": "int>=0", "death.collapse_penalty": "int>=0",
     "stress.resolve_threshold": "pos", "stress.colapso": "pos", "stress.colapso_survive": "int>=0",
@@ -1584,7 +1711,7 @@ BALANCE_KEYS = {
     "camp.known_at_hire": "pos", "camp.learn_price": "int>=0", "camp.fix_price": "int>=0",
     "camp.shared_swap_price": "int>=0",
     "limits.inventory_slots": "pos", "limits.recruit_pool": "pos",
-    "limits.graveyard_cap": "pos", "limits.expedition_log": "pos", "limits.hero_name_max": "pos", "specializations.min_level": "pos", "cemetery.flowers_stress": "pos", "light.max": "pos", "light.snuff": "int>=0",
+    "limits.graveyard_cap": "pos", "limits.expedition_log": "pos", "limits.hero_name_max": "pos", "specializations.min_level": "pos", "quests.min_level": "pos", "quests.retry_weeks": "pos", "cemetery.flowers_stress": "pos", "light.max": "pos", "light.snuff": "int>=0",
     "residents.new_per_week": "pos", "residents.wait_weeks": "pos",
     "hunger.every_moves": "pos", "hunger.hp_pct": "pct", "hunger.stress": "int>=0",
     "quirks.positive_chance": "chance", "quirks.negative_chance": "chance", "quirks.disease_chance": "chance",
@@ -2630,6 +2757,24 @@ def check_domain_magic_numbers(errors: list) -> None:
             for g in get_re.finditer(line):
                 if g.group(1) not in ("0", "1", "0.0", "1.0", "-1"):
                     errors.append(f"{gd.relative_to(ROOT)}:{n}: numeric fallback {g.group(0)} duplicates data (use Balance.req or mark '# structural')")
+
+
+# P9-13: everything that rolls during an expedition uses its own dice (scripts/domain/dice.gd), or a fight
+# would not start over the same after loading. "# look only" excuses a roll that decides nothing.
+DICE_FILES = ["scripts/combat/combat_controller.gd", "scripts/state/expedition_state.gd", "scripts/state/mission_state.gd",
+              "scripts/expedition/expedition_screen.gd", "scripts/expedition/mission_flow.gd", "scripts/expedition/run_keeper.gd"]
+
+
+def check_dice(errors: list) -> None:
+    roll = re.compile(r"(?<![.\w])(randi|randf|randi_range|randf_range|randfn|randomize)\(|\.(shuffle|pick_random)\(")
+    files = [f for f in sorted((ROOT / "scripts" / "domain").glob("*.gd")) if f.name != "dice.gd"] + [ROOT / f for f in DICE_FILES]
+    for gd in files:
+        for n, line in enumerate(gd.read_text(encoding="utf-8").splitlines(), 1):
+            code = line.replace("Dice.shuffle(", "")
+            if line.lstrip().startswith("#") or "# look only" in line:
+                continue
+            if roll.search(code):
+                errors.append(f"{gd.relative_to(ROOT)}:{n}: roll through Dice (Dice.randi(), Dice.shuffle(list)…; scripts/domain/dice.gd)")
 
 
 if __name__ == "__main__":

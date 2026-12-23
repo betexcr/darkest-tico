@@ -1,6 +1,6 @@
 extends "res://scripts/state/state_core.gd"
 
-## GameState, layer 2 of 6 (P9-02, doc 13 §1): the hacienda between expeditions. Shops and their weekly
+## GameState, layer 2 of 8 (P9-02, doc 13 §1): the hacienda between expeditions. Shops and their weekly
 ## stock, skills and gear ranks, recruits, the party, EBAIS, bookings, building upgrades, the week, town events.
 
 
@@ -697,21 +697,16 @@ func heal_hero(hero: Dictionary) -> String:
 	return tr("En el EBAIS atienden a %s: PV al máximo (-%d ₡).") % [hero.get("name", "?"), cost]
 
 
-## One week passes after every expedition (doc 02 §1): the fallen leave the roster,
-## survivors leave Al Borde, recruits rotate.
-## `went_out` false: the dev menu's "next week" with no expedition (everyone stayed home, no
-## expedition quirks); everything else is the same week change.
-func end_of_expedition_week(went_out: bool = true) -> void:
-	# P5-02: who stayed home this week without a booking (decided before the week turns).
-	var rested: Array = roster.filter(func(h): return h is Dictionary and not h.get("dead", false) and (not went_out or not is_in_party(h)) and not hero_busy(h))
-	week += 1
+## The fallen (dead in `died_week`) go to the graveyard; survivors shake off what the expedition put on them.
+## Returns the fallen's names.
+func _party_comes_home(died_week: int) -> PackedStringArray:
 	var fallen: PackedStringArray = PackedStringArray()
 	for k in range(roster.size() - 1, -1, -1):
 		var h: Dictionary = roster[k]
 		if bool(h.get("dead", false)):
 			fallen.append(str(h.get("name", "?")))
 			graveyard.append(h)
-			RecordsScript.bury(records, h, week - 1)
+			RecordsScript.bury(records, h, died_week)
 			if graveyard.size() > graveyard_cap():
 				graveyard.remove_at(0)
 			roster.remove_at(k)
@@ -725,6 +720,18 @@ func end_of_expedition_week(went_out: bool = true) -> void:
 	for k in range(party.size() - 1, -1, -1):
 		if bool(party[k].get("dead", false)):
 			party.remove_at(k)
+	return fallen
+
+
+## One week passes after every expedition (doc 02 §1): the fallen leave the roster,
+## survivors leave Al Borde, recruits rotate.
+## `went_out` false: the dev menu's "next week" with no expedition (everyone stayed home, no
+## expedition quirks); everything else is the same week change.
+func end_of_expedition_week(went_out: bool = true) -> void:
+	# P5-02: who stayed home this week without a booking (decided before the week turns).
+	var rested: Array = roster.filter(func(h): return h is Dictionary and not h.get("dead", false) and (not went_out or not is_in_party(h)) and not hero_busy(h))
+	week += 1
+	var fallen: PackedStringArray = _party_comes_home(week - 1)
 	var quirk_lines: PackedStringArray = _roll_expedition_quirks() if went_out else PackedStringArray()
 	# P5-02: a week at home without a booking takes the edge off (no money needed, so a
 	# broke hacienda can still recover). The Iglesia/Cantina do much more.
@@ -952,7 +959,7 @@ func grant_fragmentos(n: int) -> String:
 
 ## An elite fight won or a roaming mini-boss killed: maybe one Reliquia. "" if none.
 func roll_elite_reliquia() -> String:
-	if randf() < BalanceScript.num("upgrades.elite_reliquia_chance"):
+	if Dice.randf() < BalanceScript.num("upgrades.elite_reliquia_chance"):
 		return grant_reliquias(1)
 	return ""
 
@@ -1236,9 +1243,10 @@ func _apply_event_now(ev: Dictionary) -> PackedStringArray:
 		out.append(tr("%s (%s) se une a la hacienda.") % [fr.get("name", "?"), fr.get("class_name", "")])
 	var steal: int = int(fx.get("steal_items", 0))
 	for _k in steal:
-		if inventory.is_empty():
+		var loose: Array = inventory.filter(func(s): return not get_item(str(s["id"])).has("class_only"))  # P9-30: nobody steals a story
+		if loose.is_empty():
 			break
-		var slot_d: Dictionary = inventory[randi() % inventory.size()]
+		var slot_d: Dictionary = loose[randi() % loose.size()]
 		var sid: String = str(slot_d["id"])
 		remove_item(sid, 1)
 		stolen_items.append(sid)

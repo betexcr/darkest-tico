@@ -90,7 +90,7 @@ static func round_rule(arena: Dictionary, rnd: int) -> Dictionary:
 
 static func roll_damage(rule: Dictionary) -> int:
 	var d = rule.get("damage", null)
-	return randi_range(int(d[0]), int(d[1])) if d is Array else 0
+	return Dice.randi_range(int(d[0]), int(d[1])) if d is Array else 0
 
 
 static func _where(spec: Dictionary) -> String:

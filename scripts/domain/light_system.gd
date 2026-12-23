@@ -42,7 +42,7 @@ static func loot_mult(light: int) -> float:
 
 ## "party" (enemies act first), "enemies" (heroes act first) or "" for a normal fight.
 static func roll_surprise(light: int) -> String:
-	var r: int = randi() % 100
+	var r: int = Dice.randi() % 100
 	var party: int = val(light, "party_surprised_pct")
 	if r < party:
 		return "party"

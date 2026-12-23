@@ -13,13 +13,14 @@
   "init": "layout from data/town.json (tools/town_paint.py compose)",
   "model": "Lykon/dreamshaper-8",
   "generator": "tools/town_paint.py (diffusers)",
-  "timestamp": "2026-11-21T09:28:43+00:00",
+  "timestamp": "2026-12-22T22:43:39+00:00",
   "crop_of": "assets/town/town_painted.png",
+  "alpha_from": "its cut-out in data/town.json",
   "rect": [
     361,
     98,
     189,
     320
   ],
-  "alpha_from": "its cut-out in data/town.json"
+  "state": "repaired"
 }

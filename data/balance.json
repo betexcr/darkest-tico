@@ -108,6 +108,11 @@
     "_doc": "Cementerio (P9-40, doc 02 §14). Once a week, flowers on a grave take flowers_stress stress off every hero in the hacienda. Free.",
     "flowers_stress": 4
   },
+  "town": {
+    "_doc": "How the town looks (P9-42, doc 02 §1.1). The share of a building's upgrade levels that must be bought (rounded up) for its repaired and thriving pictures; a building without upgrades counts regular regions cleared instead. Looks only.",
+    "repaired_share": 0.25,
+    "thriving_share": 0.75
+  },
   "residents": {
     "_doc": "Town residents (P9-41, doc 02 §12.3, data/residents.json). new_per_week: how many of them have something new to say in one week. wait_weeks: weeks between two conversations with the same one, unless the step sets its own wait.",
     "new_per_week": 2,
@@ -145,6 +150,11 @@
   "specializations": {
     "_doc": "P9-31: the resolve level at which a hero picks one of the two paths of their class at the Casa Comunal (data/specializations.json).",
     "min_level": 4
+  },
+  "quests": {
+    "_doc": "P9-30: the resolve level at which a hero has their class's story to tell (data/class_quests.json), and the full weeks to wait before trying again when it was left unfinished.",
+    "min_level": 4,
+    "retry_weeks": 3
   },
   "hunger": {
     "_doc": "Travel hunger (P1-18, DD hunger checks). Every every_moves moves the party stops to eat: 1 gallo pinto per living hero. A hero who doesn't eat loses hp_pct of max PV (never below 1) and gains stress. A camp meal resets the count.",

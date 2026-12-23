@@ -119,8 +119,8 @@ static func gain(hero: Dictionary, kind: String) -> String:
 		var loose: Array = mine.filter(func(id): return not is_locked(hero, id))
 		if loose.is_empty():
 			return ""
-		remove(hero, str(loose[randi() % loose.size()]))
-	var id: String = str(pool[randi() % pool.size()]["id"])
+		remove(hero, str(loose[Dice.randi() % loose.size()]))
+	var id: String = str(pool[Dice.randi() % pool.size()]["id"])
 	add(hero, id)
 	return id
 
@@ -129,9 +129,9 @@ static func gain(hero: Dictionary, kind: String) -> String:
 ## disease chances are rolled in random order and the first hit wins. Returns the new ids.
 static func roll_after_expedition(hero: Dictionary) -> Array:
 	var rolls: Array = [["positive", "quirks.positive_chance"], ["negative", "quirks.negative_chance"], ["disease", "quirks.disease_chance"]]
-	rolls.shuffle()
+	Dice.shuffle(rolls)
 	for pair in rolls:
-		if randf() < BalanceScript.num(str(pair[1])):
+		if Dice.randf() < BalanceScript.num(str(pair[1])):
 			var id: String = gain(hero, str(pair[0]))
 			if id != "":
 				return [id]
@@ -140,9 +140,9 @@ static func roll_after_expedition(hero: Dictionary) -> Array:
 
 ## A recruit at the terminal may arrive with a positive and a negative quirk.
 static func roll_recruit(hero: Dictionary) -> void:
-	if randf() < BalanceScript.num("quirks.recruit_positive_chance"):
+	if Dice.randf() < BalanceScript.num("quirks.recruit_positive_chance"):
 		gain(hero, "positive")
-	if randf() < BalanceScript.num("quirks.recruit_negative_chance"):
+	if Dice.randf() < BalanceScript.num("quirks.recruit_negative_chance"):
 		gain(hero, "negative")
 
 

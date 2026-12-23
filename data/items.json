@@ -3125,6 +3125,401 @@
         "dodge": 3
       },
       "fragmentos": 1
+    },
+    {
+      "id": "cuaderno_saldado",
+      "name": "Cuaderno saldado",
+      "description": "Las cuentas claras pesan menos: +4 PV y +10% de resistencia al estrés; empieza cada pelea con ánimo (+4% protección, 2 turnos).",
+      "price": 0,
+      "max_stack": 1,
+      "uses_per_node": 1,
+      "usable": "equip",
+      "target": "none",
+      "slot": "accessory",
+      "class_only": "campesino",
+      "effects": {},
+      "bonus": {
+        "hp_max": 4,
+        "stress_resist": 10
+      },
+      "start_status": {
+        "status": "chiva",
+        "turns": 2,
+        "mods": {
+          "prot": 4
+        }
+      }
+    },
+    {
+      "id": "sobre_de_jornales",
+      "name": "Sobre de jornales",
+      "description": "Sin abrir. Hay cosas por las que se sigue volteando tierra: +2 daño y +10% de resistencia al golpe de gracia.",
+      "price": 0,
+      "max_stack": 1,
+      "uses_per_node": 1,
+      "usable": "equip",
+      "target": "none",
+      "slot": "accessory",
+      "class_only": "campesino",
+      "effects": {},
+      "bonus": {
+        "damage": 2
+      },
+      "status_resist": {
+        "golpe_de_gracia": 10
+      }
+    },
+    {
+      "id": "bolincha_de_nachito",
+      "name": "Bolincha de Nachito",
+      "description": "Rueda sola hacia donde hay peligro: +2 velocidad y +3 esquiva.",
+      "price": 0,
+      "max_stack": 1,
+      "uses_per_node": 1,
+      "usable": "equip",
+      "target": "none",
+      "slot": "accessory",
+      "class_only": "abuela",
+      "effects": {},
+      "bonus": {
+        "speed": 2,
+        "dodge": 3
+      }
+    },
+    {
+      "id": "cobija_de_retazos",
+      "name": "Cobija de retazos",
+      "description": "Ocho retazos, uno por cada quien: +5 PV y +12% de resistencia al estrés; protege del hielo.",
+      "price": 0,
+      "max_stack": 1,
+      "uses_per_node": 1,
+      "usable": "equip",
+      "target": "none",
+      "slot": "accessory",
+      "class_only": "abuela",
+      "effects": {},
+      "bonus": {
+        "hp_max": 5,
+        "stress_resist": 12
+      },
+      "resist": {
+        "hielo": 0.5
+      }
+    },
+    {
+      "id": "fusible_de_la_central",
+      "name": "Fusible de la central",
+      "description": "Quemado por una buena causa: +2 crítico y +2 daño; protege del rayo.",
+      "price": 0,
+      "max_stack": 1,
+      "uses_per_node": 1,
+      "usable": "equip",
+      "target": "none",
+      "slot": "accessory",
+      "class_only": "tecnologo",
+      "effects": {},
+      "bonus": {
+        "crit": 2,
+        "damage": 2
+      },
+      "resist": {
+        "rayo": 0.5
+      }
+    },
+    {
+      "id": "telefono_de_disco",
+      "name": "Teléfono de disco",
+      "description": "Siempre hay alguien del otro lado que avisa: +2 precisión y +8% de resistencia al estrés; le cuenta los secretos de los enemigos.",
+      "price": 0,
+      "max_stack": 1,
+      "uses_per_node": 1,
+      "usable": "equip",
+      "target": "none",
+      "slot": "accessory",
+      "class_only": "tecnologo",
+      "effects": {},
+      "bonus": {
+        "accuracy": 2,
+        "stress_resist": 8
+      },
+      "scout": true
+    },
+    {
+      "id": "espuela_de_chispa",
+      "name": "Espuela de Chispa",
+      "description": "Ocho segundos completos: +2 daño y +2 crítico.",
+      "price": 0,
+      "max_stack": 1,
+      "uses_per_node": 1,
+      "usable": "equip",
+      "target": "none",
+      "slot": "accessory",
+      "class_only": "montador",
+      "effects": {},
+      "bonus": {
+        "damage": 2,
+        "crit": 2
+      }
+    },
+    {
+      "id": "cencerro_del_tercer_aviso",
+      "name": "Cencerro del Tercer Aviso",
+      "description": "Ya no suena, y así se anda mejor: +4 PV, +3% protección y +40% de resistencia a los empujones.",
+      "price": 0,
+      "max_stack": 1,
+      "uses_per_node": 1,
+      "usable": "equip",
+      "target": "none",
+      "slot": "accessory",
+      "class_only": "montador",
+      "effects": {},
+      "bonus": {
+        "hp_max": 4,
+        "prot": 3
+      },
+      "status_resist": {
+        "movimiento": 40
+      }
+    },
+    {
+      "id": "linterna_del_relevo",
+      "name": "Linterna del relevo",
+      "description": "Alumbra parejo, como quien ya cumplió: +3 precisión y +12% de resistencia al estrés.",
+      "price": 0,
+      "max_stack": 1,
+      "uses_per_node": 1,
+      "usable": "equip",
+      "target": "none",
+      "slot": "accessory",
+      "class_only": "guachiman",
+      "effects": {},
+      "bonus": {
+        "accuracy": 3,
+        "stress_resist": 12
+      }
+    },
+    {
+      "id": "libro_de_novedades",
+      "name": "Libro de novedades",
+      "description": "Todo anotado, con hora y firma. A quien sabe lo que viene no lo agarran: +5% protección, +2 PV y +25% de resistencia a quedar atarantado.",
+      "price": 0,
+      "max_stack": 1,
+      "uses_per_node": 1,
+      "usable": "equip",
+      "target": "none",
+      "slot": "accessory",
+      "class_only": "guachiman",
+      "effects": {},
+      "bonus": {
+        "prot": 5,
+        "hp_max": 2
+      },
+      "status_resist": {
+        "aturdido": 25
+      }
+    },
+    {
+      "id": "expediente_de_don_rafael",
+      "name": "Expediente de don Rafael",
+      "description": "Nunca más un «mañana»: +3 velocidad, +3 PV y +5% de resistencia al estrés.",
+      "price": 0,
+      "max_stack": 1,
+      "uses_per_node": 1,
+      "usable": "equip",
+      "target": "none",
+      "slot": "accessory",
+      "class_only": "medica_josefina",
+      "effects": {},
+      "bonus": {
+        "speed": 3,
+        "hp_max": 3,
+        "stress_resist": 5
+      }
+    },
+    {
+      "id": "ficha_numero_uno",
+      "name": "Ficha número uno",
+      "description": "Dos minutos bien usados: +5 PV y +2% crítico; empieza cada pelea con pie firme (+2 velocidad, 2 turnos).",
+      "price": 0,
+      "max_stack": 1,
+      "uses_per_node": 1,
+      "usable": "equip",
+      "target": "none",
+      "slot": "accessory",
+      "class_only": "medica_josefina",
+      "effects": {},
+      "bonus": {
+        "hp_max": 5,
+        "crit": 2
+      },
+      "start_status": {
+        "status": "chiva",
+        "turns": 2,
+        "mods": {
+          "speed": 2
+        }
+      }
+    },
+    {
+      "id": "botella_vacia",
+      "name": "Botella vacía",
+      "description": "Sin etiqueta y sin mentira. Pesa menos: +15% de resistencia al estrés, +3 PV y +25% de resistencia al susto.",
+      "price": 0,
+      "max_stack": 1,
+      "uses_per_node": 1,
+      "usable": "equip",
+      "target": "none",
+      "slot": "accessory",
+      "class_only": "curandero",
+      "effects": {},
+      "bonus": {
+        "stress_resist": 15,
+        "hp_max": 3
+      },
+      "status_resist": {
+        "susto": 25
+      }
+    },
+    {
+      "id": "recetario_de_amparo",
+      "name": "Recetario de Amparo",
+      "description": "Para la tos, y para nada más. Bueno, para el veneno también: inmune al veneno, +2 precisión y +3 PV.",
+      "price": 0,
+      "max_stack": 1,
+      "uses_per_node": 1,
+      "usable": "equip",
+      "target": "none",
+      "slot": "accessory",
+      "class_only": "curandero",
+      "effects": {},
+      "bonus": {
+        "accuracy": 2,
+        "hp_max": 3
+      },
+      "immune": [
+        "veneno"
+      ]
+    },
+    {
+      "id": "doble_seis_de_memo",
+      "name": "Doble seis de don Memo",
+      "description": "La ficha que cierra el juego: +2 daño y +2 crítico; protege de la oscuridad.",
+      "price": 0,
+      "max_stack": 1,
+      "uses_per_node": 1,
+      "usable": "equip",
+      "target": "none",
+      "slot": "accessory",
+      "class_only": "exorcista",
+      "effects": {},
+      "bonus": {
+        "damage": 2,
+        "crit": 2
+      },
+      "resist": {
+        "oscuridad": 0.75
+      }
+    },
+    {
+      "id": "tiza_del_buen_sello",
+      "name": "Tiza del buen sello",
+      "description": "Un círculo sin un solo error: empieza cada pelea en estado santiguado; +4 PV y +8% de resistencia al estrés.",
+      "price": 0,
+      "max_stack": 1,
+      "uses_per_node": 1,
+      "usable": "equip",
+      "target": "none",
+      "slot": "accessory",
+      "class_only": "exorcista",
+      "effects": {},
+      "bonus": {
+        "hp_max": 4,
+        "stress_resist": 8
+      },
+      "start_status": {
+        "status": "santiguado",
+        "value": 1
+      }
+    },
+    {
+      "id": "diploma_en_blanco",
+      "name": "Diploma en blanco",
+      "description": "Para quien haga falta: +2 velocidad, +2 precisión y +5% de resistencia al estrés.",
+      "price": 0,
+      "max_stack": 1,
+      "uses_per_node": 1,
+      "usable": "equip",
+      "target": "none",
+      "slot": "accessory",
+      "class_only": "maestra_rural",
+      "effects": {},
+      "bonus": {
+        "speed": 2,
+        "accuracy": 2,
+        "stress_resist": 5
+      }
+    },
+    {
+      "id": "campana_de_recreo",
+      "name": "Campana de recreo",
+      "description": "Cuando suena, todos a sus puestos: +4 PV y +10% de resistencia al estrés; empieza cada pelea con impulso (+4 esquiva, 2 turnos).",
+      "price": 0,
+      "max_stack": 1,
+      "uses_per_node": 1,
+      "usable": "equip",
+      "target": "none",
+      "slot": "accessory",
+      "class_only": "maestra_rural",
+      "effects": {},
+      "bonus": {
+        "hp_max": 4,
+        "stress_resist": 10
+      },
+      "start_status": {
+        "status": "chiva",
+        "turns": 2,
+        "mods": {
+          "dodge": 4
+        }
+      }
+    },
+    {
+      "id": "casco_abollado",
+      "name": "Casco abollado",
+      "description": "Se le ven todas las caídas, y la que más pesa no fue de la moto: +4% protección, +4 PV y +6% de resistencia al golpe de gracia.",
+      "price": 0,
+      "max_stack": 1,
+      "uses_per_node": 1,
+      "usable": "equip",
+      "target": "none",
+      "slot": "accessory",
+      "class_only": "pistero_motocross",
+      "effects": {},
+      "bonus": {
+        "prot": 4,
+        "hp_max": 4
+      },
+      "status_resist": {
+        "golpe_de_gracia": 6
+      }
+    },
+    {
+      "id": "bombillo_del_corredor",
+      "name": "Bombillo del corredor",
+      "description": "Alguien dejó la luz encendida: +2 velocidad, +2 esquiva y +5% de resistencia al estrés.",
+      "price": 0,
+      "max_stack": 1,
+      "uses_per_node": 1,
+      "usable": "equip",
+      "target": "none",
+      "slot": "accessory",
+      "class_only": "pistero_motocross",
+      "effects": {},
+      "bonus": {
+        "speed": 2,
+        "dodge": 2,
+        "stress_resist": 5
+      }
     }
   ],
   "elements": [

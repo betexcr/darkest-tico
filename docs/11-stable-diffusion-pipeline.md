@@ -50,3 +50,18 @@ The hub loads `assets/ui_bg/hub_bg.png` with `Image.load()` if present; otherwis
 - Humanoids: all six poses are drawn in **one character-sheet image** (OpenPose skeleton per cell), then cut into six sprites, so outfit and weapon stay the same. Beasts: img2img from the idle image.
 - Every call gets the character's **portrait** (`assets/portraits/<id>.png` or `assets/enemies/<id>.png`) as an IP-Adapter image prompt (`h94/IP-Adapter`, `ip-adapter-plus_sd15`, Apache-2.0) so the sprite looks like the portrait. Strength: `sprites.reference.scale` in the manifest.
 - To compare variants before committing: `python tools/sd_sprites.py --only <id> --try-seeds 2 --ref-scales 0.6 0.8 --preview-dir <dir>`, then set the chosen `seed` / `scale` in the manifest and run `--only <id> --force`.
+
+## The town and its states (P9-42)
+
+`tools/town_paint.py` makes everything in `assets/town/painted/` and `assets/town/people/`:
+
+| Command | What it does | Time on a cloud CPU |
+|---|---|---|
+| `python tools/town_paint.py` | the whole town from `data/town.json`: layout, img2img + ControlNet canny, then the states | about an hour |
+| `python tools/town_paint.py --states` | keeps `town_painted.png`; redoes every crop (repaired, run-down, thriving) and the neighbours | under a minute, no Stable Diffusion |
+| `python tools/town_paint.py --cementerio` | paints the graveyard into today's painting, then `--states` | about 5 minutes |
+
+- **The states are edits of the painting, not new paintings** (`tools/town_states.py`): lamps out or brighter, stains, fallen plaster, boards, moss and weeds, or fresh paint, lit windows and flowers. Where each building has its windows, lamps, walls and roof is in `tools/town_states.json` (design pixels). The composition never moves, so a thriving building fits beside a run-down one. After a full repaint, check those positions against the new painting.
+- Behind a nearer building nothing is changed, and each state's edge runs about 3 px past the cut-out and fades, so no rim of the old light shows.
+- **Small things that must read at once** (the graveyard is 80 px tall) come out wrong from text alone. Draw them by hand on a 3x tile of the painting and let img2img at about 0.4–0.45 paint over the drawing (`tools/town_cementerio.py`).
+- `tools/sd_local.py --bf16` and `tools/town_paint.py` run in bfloat16 on the CPU: about 3 GB instead of 5, and faster on CPUs with AMX (`lscpu | grep amx_bf16`).

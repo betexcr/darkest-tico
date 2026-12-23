@@ -1,6 +1,6 @@
-extends "res://scripts/state/mission_state.gd"
+extends "res://scripts/state/quest_state.gd"
 
-## GameState, layer 5 of 6 (P9-02, doc 13 §2): what a save holds and how any older version loads.
+## GameState, layer 6 of 8 (P9-02, doc 13 §2): what a save holds and how any older version loads.
 ## Files, backups and slots are SaveService's. A new saved key goes in to_save_dict and apply_save_data.
 
 
@@ -74,6 +74,9 @@ func apply_save_data(data: Dictionary) -> void:
 		hints_seen = HintsScript.known_ids(data["hints_seen"])
 	else:
 		hints_seen = HintsScript.hints().map(func(h): return str(h.get("id", "")))
+	# Before the inventory: the Pulpería's Despensa Central decides how much of it fits.
+	if data.get("building_levels", null) is Dictionary:
+		building_levels = BuildingUpgradesScript.sanitize(data["building_levels"])
 	# v25 (P9): the hacienda's records. Older saves start theirs this week.
 	records = RecordsScript.sanitize(data.get("records", null), week)
 	residents = ResidentsScript.sanitize(data.get("residents", null))
@@ -143,7 +146,7 @@ func apply_save_data(data: Dictionary) -> void:
 		refresh_taller()
 	# v24 (P9-10): this week's missions and the one picked. Older saves: fresh offers, the boss hunt.
 	load_mission_offers(data.get("mission_offers", null), str(data.get("selected_mission_id", "")))
-	# Never resume mid-expedition in this slice.
+	# No expedition; the layer above puts back the one in the save (run_state.gd, P9-13).
 	end_mission_abandon()
 	# v11 (P5-01): the week's money in / out so far (older saves: start counting now).
 	var wc = data.get("week_colones", {})
@@ -154,9 +157,7 @@ func apply_save_data(data: Dictionary) -> void:
 	reliquias = maxi(int(data.get("reliquias", 0)), 0)
 	# v21 (P6-05): Fragmentos Infernales (older saves: none).
 	fragmentos = maxi(int(data.get("fragmentos", 0)), 0)
-	if data.get("building_levels", null) is Dictionary:
-		building_levels = BuildingUpgradesScript.sanitize(data["building_levels"])
-	else:
+	if not data.get("building_levels", null) is Dictionary:
 		building_levels = {}
 		var best: int = 1
 		for h in roster + graveyard:
@@ -241,6 +242,8 @@ func _sanitize_runtime_hero(e: Dictionary) -> Dictionary:
 	# v25 (P9-31): the path chosen at the Casa Comunal (older saves, or a path that is not of
 	# the class: none yet).
 	out["spec"] = str(out.get("spec", "")) if not SpecializationsScript.of(out).is_empty() else ""
+	# v25 (P9-30): their class's story (older saves: not told yet).
+	out["quest"] = ClassQuestsScript.clean(out.get("quest", null), str(out.get("hero_id", "")))
 	if not out.has("affliction_id"):
 		out["affliction_id"] = ""
 	if not out.has("virtud_id"):

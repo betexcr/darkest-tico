@@ -101,7 +101,7 @@ func legacy_path() -> String:
 
 ## What is in a slot, for its card on the title screen (only reads):
 ## {slot, state, version, from_backup, saved_at, opened, week, colones, regions_cleared,
-##  regions_total, final_arc, won}. `state`: "empty", "ok", "newer" (from a newer build) or
+##  regions_total, final_arc, won, expedition, fighting}. `state`: "empty", "ok", "newer" (from a newer build) or
 ## "broken" (neither the save nor its `.bak` can be read).
 func slot_info(slot: int) -> Dictionary:
 	var out: Dictionary = {"slot": slot, "state": "empty"}
@@ -133,6 +133,7 @@ func slots() -> Array:
 static func summary_of(data: Dictionary) -> Dictionary:
 	var regular: Array = RegionProgressScript.entries().filter(func(e): return not bool(e.get("final", false)) and not bool(e.get("wip", false)))
 	var cleared: Dictionary = data["regions_cleared"] if data.get("regions_cleared", null) is Dictionary else {}
+	var run: Dictionary = data["run"] if data.get("run", null) is Dictionary else {}
 	var flags: Dictionary = data["story_flags"] if data.get("story_flags", null) is Dictionary else {}
 	return {
 		"version": int(data.get("version", 0)),
@@ -145,6 +146,9 @@ static func summary_of(data: Dictionary) -> Dictionary:
 		"regions_total": regular.size(),
 		"final_arc": bool(flags.get("final_arc_open", false)),
 		"won": bool(flags.get(StoryScript.CAMPAIGN_WON_FLAG, false)),
+		# P9-13: the region of the expedition in progress ("" = in the hacienda) and whether it is in a fight.
+		"expedition": str(run.get("region", "")),
+		"fighting": str(run.get("at", "")) == "fight",
 	}
 
 
@@ -243,8 +247,9 @@ func _enter_slot(slot: int) -> void:
 
 # --- Saving and loading --------------------------------------------------------------------
 
+## Nothing is written during a fight: what is on disk is its start, and it starts over from there (P9-13).
 func save_game() -> void:
-	if not enabled or active_slot == 0:
+	if not enabled or active_slot == 0 or GameState.saves_held:
 		return
 	var data: Dictionary = GameState.to_save_dict()
 	data["saved_at"] = int(Time.get_unix_time_from_system())
