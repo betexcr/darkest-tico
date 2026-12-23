@@ -13930,202 +13930,202 @@ msgstr "Every Sunday {name} goes up the volcano with something to fix. Karol alr
 #: data/combos.json
 msgctxt "data:combos:combos.machete_al_senalado:name"
 msgid "Machete al Señalado"
-msgstr ""
+msgstr "Marked for the Machete"
 
 #: data/combos.json
 msgctxt "data:combos:combos.machete_al_senalado:text"
 msgid "Uno lo apunta y el machete llega sin preguntar."
-msgstr ""
+msgstr "One points, and the machete arrives without asking."
 
 #: data/combos.json
 msgctxt "data:combos:combos.cana_amarrada:name"
 msgid "Caña Amarrada"
-msgstr ""
+msgstr "Bundled Cane"
 
 #: data/combos.json
 msgctxt "data:combos:combos.cana_amarrada:text"
 msgid "Lo que está amarrado se corta parejo."
-msgstr ""
+msgstr "What's tied up cuts evenly."
 
 #: data/combos.json
 msgctxt "data:combos:combos.sal_al_gusto:name"
 msgid "Sal al Gusto"
-msgstr ""
+msgstr "Salt to Taste"
 
 #: data/combos.json
 msgctxt "data:combos:combos.sal_al_gusto:text"
 msgid "«A esto lo que le faltaba era sal». La cuadrilla se ríe y se afloja un poco."
-msgstr ""
+msgstr "“All it needed was salt.” The crew laughs and loosens up a little."
 
 #: data/combos.json
 msgctxt "data:combos:combos.corriente_con_sal:name"
 msgid "Corriente con Sal"
-msgstr ""
+msgstr "Salted Current"
 
 #: data/combos.json
 msgctxt "data:combos:combos.corriente_con_sal:text"
 msgid "La sal conduce: el chispazo le entra hasta los huesos."
-msgstr ""
+msgstr "Salt conducts: the spark goes right in to the bone."
 
 #: data/combos.json
 msgctxt "data:combos:combos.toro_mareado:name"
 msgid "Al Toro Mareado"
-msgstr ""
+msgstr "Dizzy Bull"
 
 #: data/combos.json
 msgctxt "data:combos:combos.toro_mareado:text"
 msgid "Se le entra cuando no sabe ni para dónde queda la barrera."
-msgstr ""
+msgstr "You go in when it can't even tell where the fence is."
 
 #: data/combos.json
 msgctxt "data:combos:combos.sospechoso_habitual:name"
 msgid "Sospechoso de Siempre"
-msgstr ""
+msgstr "The Usual Suspect"
 
 #: data/combos.json
 msgctxt "data:combos:combos.sospechoso_habitual:text"
 msgid "Ya estaba en la libreta: el foco va directo a la cara."
-msgstr ""
+msgstr "It was already in the notebook: the light goes straight in its face."
 
 #: data/combos.json
 msgctxt "data:combos:combos.cirugia_de_campana:name"
 msgid "Cirugía de Campaña"
-msgstr ""
+msgstr "Field Surgery"
 
 #: data/combos.json
 msgctxt "data:combos:combos.cirugia_de_campana:text"
 msgid "Donde ya hay herida se trabaja rápido, y sobra venda para el que la ocupe."
-msgstr ""
+msgstr "Where there's already a wound the work goes fast, with bandage left over for whoever needs it."
 
 #: data/combos.json
 msgctxt "data:combos:combos.deuda_de_sangre:name"
 msgid "Deuda de Sangre"
-msgstr ""
+msgstr "Blood Debt"
 
 #: data/combos.json
 msgctxt "data:combos:combos.deuda_de_sangre:text"
 msgid "Lo que el enemigo pierde se lo cobra el rezo para el más golpeado."
-msgstr ""
+msgstr "What the enemy loses, the prayer collects for whoever is hurt worst."
 
 #: data/combos.json
 msgctxt "data:combos:combos.sal_bendita:name"
 msgid "Sal Bendita"
-msgstr ""
+msgstr "Blessed Salt"
 
 #: data/combos.json
 msgctxt "data:combos:combos.sal_bendita:text"
 msgid "La sal ya estaba puesta: solo faltaba el amén."
-msgstr ""
+msgstr "The salt was already down: all it needed was the amen."
 
 #: data/combos.json
 msgctxt "data:combos:combos.la_montana_responde:name"
 msgid "La Montaña Responde"
-msgstr ""
+msgstr "The Mountain Answers"
 
 #: data/combos.json
 msgctxt "data:combos:combos.la_montana_responde:text"
 msgid "El monte reconoce al herido, y la cuadrilla se siente acompañada."
-msgstr ""
+msgstr "The forest knows a wounded thing when it sees one, and the crew feels less alone."
 
 #: data/combos.json
 msgctxt "data:combos:combos.no_puso_atencion:name"
 msgid "No Puso Atención"
-msgstr ""
+msgstr "Wasn't Paying Attention"
 
 #: data/combos.json
 msgctxt "data:combos:combos.no_puso_atencion:text"
 msgid "Se quedó viendo para el ventanal y le cayó la tarea completa."
-msgstr ""
+msgstr "Staring out the window, and the whole homework landed on top of it."
 
 #: data/combos.json
 msgctxt "data:combos:combos.a_la_direccion:name"
 msgid "A la Dirección"
-msgstr ""
+msgstr "To the Principal's Office"
 
 #: data/combos.json
 msgctxt "data:combos:combos.a_la_direccion:text"
 msgid "Con nombre y apellido, directo a la dirección."
-msgstr ""
+msgstr "First and last name, straight to the principal."
 
 #: data/combos.json
 msgctxt "data:combos:combos.pieza_marcada:name"
 msgid "Pieza Marcada"
-msgstr ""
+msgstr "Marked Piece"
 
 #: data/combos.json
 msgctxt "data:combos:combos.pieza_marcada:text"
 msgid "Con la pieza marcada se sabe dónde apretar."
-msgstr ""
+msgstr "Once the piece is marked, you know where to press."
 
 #: data/combos.json
 msgctxt "data:combos:combos.blanco_quieto:name"
 msgid "Blanco Quieto"
-msgstr ""
+msgstr "Still Target"
 
 #: data/combos.json
 msgctxt "data:combos:combos.blanco_quieto:text"
 msgid "No se mueve ni la hoja: tiro limpio."
-msgstr ""
+msgstr "Not a leaf moves: a clean shot."
 
 #: data/combos.json
 msgctxt "data:combos:combos.madera_curada:name"
 msgid "Madera Curada"
-msgstr ""
+msgstr "Cured Wood"
 
 #: data/combos.json
 msgctxt "data:combos:combos.madera_curada:text"
 msgid "La madera con sal se raja por la veta."
-msgstr ""
+msgstr "Salted wood splits along the grain."
 
 #: data/combos.json
 msgctxt "data:combos:combos.poda_de_raiz:name"
 msgid "Poda de Raíz"
-msgstr ""
+msgstr "Root Pruning"
 
 #: data/combos.json
 msgctxt "data:combos:combos.poda_de_raiz:text"
 msgid "Donde ya hay corte, la podadera termina el trabajo."
-msgstr ""
+msgstr "Where there's already a cut, the pruning blade finishes the job."
 
 #: data/combos.json
 msgctxt "data:combos:combos.pez_en_la_red:name"
 msgid "Pez en la Red"
-msgstr ""
+msgstr "Fish in the Net"
 
 #: data/combos.json
 msgctxt "data:combos:combos.pez_en_la_red:text"
 msgid "Enredado no se va para ningún lado."
-msgstr ""
+msgstr "Tangled up, it isn't going anywhere."
 
 #: data/combos.json
 msgctxt "data:combos:combos.olor_a_carnada:name"
 msgid "Olor a Carnada"
-msgstr ""
+msgstr "Smell of Bait"
 
 #: data/combos.json
 msgctxt "data:combos:combos.olor_a_carnada:text"
 msgid "Con sangre en el agua, la mano ya sabe dónde cortar."
-msgstr ""
+msgstr "With blood in the water, the hand knows where to cut."
 
 #: data/combos.json
 msgctxt "data:combos:combos.res_enlazada:name"
 msgid "Res Enlazada"
-msgstr ""
+msgstr "Roped Steer"
 
 #: data/combos.json
 msgctxt "data:combos:combos.res_enlazada:text"
 msgid "Enlazada la res, la garrocha entra donde tiene que entrar."
-msgstr ""
+msgstr "Once it's roped, the lance pole goes where it has to go."
 
 #: data/combos.json
 msgctxt "data:combos:combos.toro_vencido:name"
 msgid "Toro Vencido"
-msgstr ""
+msgstr "Beaten Bull"
 
 #: data/combos.json
 msgctxt "data:combos:combos.toro_vencido:text"
 msgid "Cuando afloja las patas, se le clava la espuela."
-msgstr ""
+msgstr "When its legs give, in goes the spur."
 
 #: data/curios.json
 msgctxt "data:curios:curios.altar_roto:name"
@@ -29009,612 +29009,612 @@ msgstr "Braces as if to ride a Santa Cruz bull: talking back and fired up, +10 p
 #: data/specializations.json
 msgctxt "data:specializations:paths.filo_de_jornal:name"
 msgid "Filo de jornal"
-msgstr ""
+msgstr "Day Laborer's Edge"
 
 #: data/specializations.json
 msgctxt "data:specializations:paths.filo_de_jornal:desc"
 msgid "Machete bien afilado y surco parejo: tumba lo que tenga adelante, de dos en dos."
-msgstr ""
+msgstr "A sharp machete and a straight row: whatever is in front comes down, two at a time."
 
 #: data/specializations.json
 msgctxt "data:specializations:paths.filo_de_jornal.skills.machetazo:description"
 msgid "De lado a lado, como chapeando parejo: golpea a las posiciones 1 y 2."
-msgstr ""
+msgstr "Side to side, like clearing an even row: hits positions 1 and 2."
 
 #: data/specializations.json
 msgctxt "data:specializations:paths.filo_de_jornal.skills.golpe_de_faena:description"
 msgid "Golpe pesado de jornada larga. Más daño, menos precisión. Casi siempre lo deja sangrando feo."
-msgstr ""
+msgstr "A heavy blow with a long shift behind it. More damage, less accuracy. Almost always leaves them bleeding badly."
 
 #: data/specializations.json
 msgctxt "data:specializations:paths.lomo_de_peon:name"
 msgid "Lomo de peón"
-msgstr ""
+msgstr "Laborer's Back"
 
 #: data/specializations.json
 msgctxt "data:specializations:paths.lomo_de_peon:desc"
 msgid "El que aguanta el sol aguanta los golpes: se pone delante de los compañeros y los levanta."
-msgstr ""
+msgstr "If you can take the sun, you can take the blows: steps in front of the others and lifts them up."
 
 #: data/specializations.json
 msgctxt "data:specializations:paths.lomo_de_peon.skills.aguante_de_campo:description"
 msgid "Se planta delante de un compañero: lo cura, le da ánimo y recibe sus golpes por 2 turnos."
-msgstr ""
+msgstr "Plants themselves in front of a crewmate: heals them, cheers them on and takes their hits for 2 turns."
 
 #: data/specializations.json
 msgctxt "data:specializations:paths.lomo_de_peon.skills.trabajo_duro:description"
 msgid "Se aguanta el cansancio: alivia su propio estrés. Queda chiva: +15% de daño y +15 protección por 3 turnos."
-msgstr ""
+msgstr "Works through the tiredness: relieves their own stress. Leaves them fired up: +15% damage and +15 protection for 3 turns."
 
 #: data/specializations.json
 msgctxt "data:specializations:paths.ocho_segundos:name"
 msgid "Ocho segundos"
-msgstr ""
+msgstr "Eight Seconds"
 
 #: data/specializations.json
 msgctxt "data:specializations:paths.ocho_segundos:desc"
 msgid "Aguantar arriba, pase lo que pase: que le peguen, que igual devuelve."
-msgstr ""
+msgstr "Stay on, whatever happens: let them hit, they'll get it back."
 
 #: data/specializations.json
 msgctxt "data:specializations:paths.ocho_segundos.skills.no_me_tumban:description"
 msgid "Grito de toro que levanta a todos: alivia estrés a toda la cuadrilla. El montador queda respondón y chiva, +15 protección por 3 turnos."
-msgstr ""
+msgstr "A bull's roar that gets everybody up: relieves the whole crew's stress. The rider is talking back and fired up, +15 protection for 3 turns."
 
 #: data/specializations.json
 msgctxt "data:specializations:paths.toro_suelto:name"
 msgid "Toro suelto"
-msgstr ""
+msgstr "Loose Bull"
 
 #: data/specializations.json
 msgctxt "data:specializations:paths.toro_suelto:desc"
 msgid "Puerta abierta y a embestir: entra de frente y no pregunta."
-msgstr ""
+msgstr "Gate open and charge: straight in, no questions."
 
 #: data/specializations.json
 msgctxt "data:specializations:paths.toro_suelto.skills.entrada_brava:description"
 msgid "Embestida de montador con todo el peso: fuerte y a donde duele."
-msgstr ""
+msgstr "A rider's charge with all their weight behind it: strong, and right where it hurts."
 
 #: data/specializations.json
 msgctxt "data:specializations:paths.toro_suelto.skills.patada_de_corral:description"
 msgid "Patada de corral a cualquiera de los dos de adelante: lo manda una posición para atrás y lo puede dejar atarantado."
-msgstr ""
+msgstr "A corral kick for either of the front two: sends them back one position and can leave them dazed."
 
 #: data/specializations.json
 msgctxt "data:specializations:paths.porton_cerrado:name"
 msgid "Portón cerrado"
-msgstr ""
+msgstr "Closed Gate"
 
 #: data/specializations.json
 msgctxt "data:specializations:paths.porton_cerrado:desc"
 msgid "Por aquí no pasa nadie sin cédula: escudo primero, preguntas después."
-msgstr ""
+msgstr "Nobody gets through here without ID: shield first, questions later."
 
 #: data/specializations.json
 msgctxt "data:specializations:paths.porton_cerrado.skills.escudo_de_barrio:description"
 msgid "Se planta delante de un compañero por 3 turnos: recibe los golpes dirigidos a él y queda chiva, con mucha más protección. El aliado queda santiguado: bloquea el próximo golpe."
-msgstr ""
+msgstr "Plants themselves in front of a crewmate for 3 turns: takes the hits meant for them and is fired up, with much more protection. The ally is left warded: blocks the next hit."
 
 #: data/specializations.json
 msgctxt "data:specializations:paths.ronda_de_madrugada:name"
 msgid "Ronda de madrugada"
-msgstr ""
+msgstr "Three A.M. Rounds"
 
 #: data/specializations.json
 msgctxt "data:specializations:paths.ronda_de_madrugada:desc"
 msgid "Ya apuntó la placa. A las tres de la mañana sale a cobrar."
-msgstr ""
+msgstr "The plate number is already written down. At three in the morning, it gets collected on."
 
 #: data/specializations.json
 msgctxt "data:specializations:paths.ronda_de_madrugada.skills.ronda_nocturna:description"
 msgid "Linterna a la cara y golpe certero: +40% de daño a fichados y puede aturdir."
-msgstr ""
+msgstr "Flashlight in the face, then a solid hit: +40% damage to marked enemies, and can daze."
 
 #: data/specializations.json
 msgctxt "data:specializations:paths.ronda_de_madrugada.skills.silbatazo:description"
 msgid "Pitazo y bastonazo con ganas: casi nunca falla. El pitazo deja al enemigo fichado."
-msgstr ""
+msgstr "A blast of the whistle and a baton that means it: almost never misses. The whistle leaves the enemy marked."
 
 #: data/specializations.json
 msgctxt "data:specializations:paths.la_olla_grande:name"
 msgid "La olla grande"
-msgstr ""
+msgstr "The Big Pot"
 
 #: data/specializations.json
 msgctxt "data:specializations:paths.la_olla_grande:desc"
 msgid "Donde comen cuatro comen ocho: más sopa, más hojas y nadie se levanta de la mesa sin repetir."
-msgstr ""
+msgstr "Where four can eat, eight can eat: more soup, more leaves, and nobody leaves the table without seconds."
 
 #: data/specializations.json
 msgctxt "data:specializations:paths.la_olla_grande.skills.sopa_milagrosa:description"
 msgid "Una olla para todos, y con culantro: cura y calma a toda la cuadrilla. Deja a todos sobados: +2 PV por turno durante 3 turnos."
-msgstr ""
+msgstr "One pot for everybody, with culantro: heals and calms the whole crew. Leaves them all mending: +2 HP per turn for 3 turns."
 
 #: data/specializations.json
 msgctxt "data:specializations:paths.la_olla_grande.skills.cataplasma_casero:description"
 msgid "Hojas machacadas y mucha fe: cura muy bien al aliado elegido. Le quita lo salado y el veneno."
-msgstr ""
+msgstr "Crushed leaves and a lot of faith: a very good heal for the chosen ally. Removes jinxed and poisoned."
 
 #: data/specializations.json
 msgctxt "data:specializations:paths.la_chancleta:name"
 msgid "La chancleta"
-msgstr ""
+msgstr "The Flip-Flop"
 
 #: data/specializations.json
 msgctxt "data:specializations:paths.la_chancleta:desc"
 msgid "Se acabó la paciencia: a los espantos los deja atarantados y a los nietos, derechitos."
-msgstr ""
+msgstr "Patience is over: it leaves haunts dazed and grandchildren standing up straight."
 
 #: data/specializations.json
 msgctxt "data:specializations:paths.la_chancleta.skills.cucharonazo:description"
 msgid "Un cucharonazo con toda la autoridad: casi nunca falla, puede dejarlo atarantado y le quita las ganas de pegar (salado, -15% de daño)."
-msgstr ""
+msgstr "A wooden spoon with full authority behind it: almost never misses, can leave them dazed and takes away the urge to hit back (jinxed, -15% damage)."
 
 #: data/specializations.json
 msgctxt "data:specializations:paths.la_chancleta.skills.regano_santo:description"
 msgid "Un regaño de abuela que endereza a cualquiera: alivia mucho estrés al aliado elegido y le quita el susto. Lo deja chiva: +20% de daño por 3 turnos."
-msgstr ""
+msgstr "A grandmother's scolding straightens out anyone: relieves a lot of the chosen ally's stress and they stop being spooked. Leaves them fired up: +20% damage for 3 turns."
 
 #: data/specializations.json
 msgctxt "data:specializations:paths.sala_de_emergencias:name"
 msgid "Sala de emergencias"
-msgstr ""
+msgstr "Emergency Room"
 
 #: data/specializations.json
 msgctxt "data:specializations:paths.sala_de_emergencias:desc"
 msgid "Uno a la vez, el más grave primero: nadie se le muere en el turno."
-msgstr ""
+msgstr "One at a time, worst first: nobody dies on this shift."
 
 #: data/specializations.json
 msgctxt "data:specializations:paths.sala_de_emergencias.skills.triage_urbano:description"
 msgid "Atención de emergencia: cura muchísimo al aliado elegido y lo deja sobado, +3 PV por turno durante 3 turnos, y santiguado: bloquea el próximo golpe."
-msgstr ""
+msgstr "Emergency care: heals the chosen ally an enormous amount and leaves them mending, +3 HP per turn for 3 turns, and warded: blocks the next hit."
 
 #: data/specializations.json
 msgctxt "data:specializations:paths.sala_de_emergencias.skills.desfibrilar:description"
 msgid "Devuelve a la vida al que está Al Borde: lo cura bien y lo calma. Le quita lo atarantado y el susto."
-msgstr ""
+msgstr "Brings back whoever is On the Brink: heals them well and calms them. Removes dazed and spooked."
 
 #: data/specializations.json
 msgctxt "data:specializations:paths.brigada_de_salud:name"
 msgid "Brigada de salud"
-msgstr ""
+msgstr "Health Brigade"
 
 #: data/specializations.json
 msgctxt "data:specializations:paths.brigada_de_salud:desc"
 msgid "Con la hielera al hombro y casa por casa: prevenir a todos sale mejor que remendar a uno."
-msgstr ""
+msgstr "Cooler on the shoulder, door to door: protecting everyone beats patching up one."
 
 #: data/specializations.json
 msgctxt "data:specializations:paths.brigada_de_salud.skills.triage_urbano:description"
 msgid "Atención para toda la fila: cura a toda la cuadrilla y la deja sobada, +1 PV por turno durante 3 turnos."
-msgstr ""
+msgstr "Care for the whole line: heals the whole crew and leaves them mending, +1 HP per turn for 3 turns."
 
 #: data/specializations.json
 msgctxt "data:specializations:paths.brigada_de_salud.skills.antibiotico_de_guardia:description"
 msgid "Una pastilla para cada uno: quita sangrado y veneno a toda la cuadrilla, la cura un poco y la calma."
-msgstr ""
+msgstr "One pill each: stops the whole crew's bleeding and poison, heals them a little and calms them."
 
 #: data/specializations.json
 msgctxt "data:specializations:paths.rezo_de_novena:name"
 msgid "Rezo de novena"
-msgstr ""
+msgstr "Novena"
 
 #: data/specializations.json
 msgctxt "data:specializations:paths.rezo_de_novena:desc"
 msgid "Nueve noches de rezo, y a la novena todos amanecen mejor."
-msgstr ""
+msgstr "Nine nights of prayer, and on the ninth everyone wakes up better."
 
 #: data/specializations.json
 msgctxt "data:specializations:paths.rezo_de_novena.skills.rezo_de_nicoya:description"
 msgid "Un rezo largo y sin apuro: cura y calma a toda la cuadrilla. Deja a todos sobados: +1 PV por turno durante 2 turnos."
-msgstr ""
+msgstr "A long prayer in no hurry: heals and calms the whole crew. Leaves them all mending: +1 HP per turn for 2 turns."
 
 #: data/specializations.json
 msgctxt "data:specializations:paths.cobros_del_mas_alla:name"
 msgid "Cobros del más allá"
-msgstr ""
+msgstr "Collections from Beyond"
 
 #: data/specializations.json
 msgctxt "data:specializations:paths.cobros_del_mas_alla:desc"
 msgid "Lo que se debe se paga: aprieta a los espantos hasta el último cinco."
-msgstr ""
+msgstr "What is owed gets paid: squeezes haunts down to the last cent."
 
 #: data/specializations.json
 msgctxt "data:specializations:paths.cobros_del_mas_alla.skills.deuda_espiritual:description"
 msgid "Cobra la deuda con intereses. Le cuesta un poquito de estrés; si con eso lo tumba, se cura y se calma. Lo puede dejar envenenado y salado (menos precisión y daño)."
-msgstr ""
+msgstr "Collects on the debt, with interest. Costs a little stress; if it brings the enemy down, the healer heals and calms down. Can leave them poisoned and jinxed (less accuracy and damage)."
 
 #: data/specializations.json
 msgctxt "data:specializations:paths.cobros_del_mas_alla.skills.rezo_de_nicoya:description"
 msgid "Reza rapidito y con el cuaderno de cuentas abierto: lo que le cobró al espanto se reparte. Cura a toda la cuadrilla y la calma un poco."
-msgstr ""
+msgstr "A quick prayer with the account book open: whatever came out of the haunt gets shared around. Heals the whole crew and calms them a little."
 
 #: data/specializations.json
 msgctxt "data:specializations:paths.voz_de_la_montana:name"
 msgid "La voz de la montaña"
-msgstr ""
+msgstr "The Mountain's Voice"
 
 #: data/specializations.json
 msgctxt "data:specializations:paths.voz_de_la_montana:desc"
 msgid "Escucha al monte y el monte contesta: raíces en el suelo y truenos en la voz."
-msgstr ""
+msgstr "Listens to the forest, and the forest answers: roots in the ground, thunder in the voice."
 
 #: data/specializations.json
 msgctxt "data:specializations:paths.voz_de_la_montana.skills.raices_vivas:description"
 msgid "Las raíces del monte salen del suelo, lo jalan hacia adelante y lo pueden dejar amarrado y envenenado."
-msgstr ""
+msgstr "The mountain's roots rise from the ground, drag them forward and can leave them tied down and poisoned."
 
 #: data/specializations.json
 msgctxt "data:specializations:paths.voz_de_la_montana.skills.susurro_de_sibu:description"
 msgid "El monte habla por su boca, y el espanto oye. Daño sagrado, +45% a fichados; lo puede dejar atarantado."
-msgstr ""
+msgstr "The forest speaks through them, and the haunt hears it. Holy damage, +45% to marked enemies; can leave them dazed."
 
 #: data/specializations.json
 msgctxt "data:specializations:paths.palabra_de_los_mayores:name"
 msgid "La palabra de los mayores"
-msgstr ""
+msgstr "The Word of the Elders"
 
 #: data/specializations.json
 msgctxt "data:specializations:paths.palabra_de_los_mayores:desc"
 msgid "Lo que enseñaron los mayores es para cuidar a la gente, y así lo usa."
-msgstr ""
+msgstr "What the elders taught is for taking care of people, and that is how it is used."
 
 #: data/specializations.json
 msgctxt "data:specializations:paths.palabra_de_los_mayores.skills.llamado_ancestral:description"
 msgid "Llama a los que cuidaron estas montañas antes: la cuadrilla se calma, pierde el susto y queda chiva, +12 protección por 3 turnos."
-msgstr ""
+msgstr "Calls on those who looked after these mountains before: the crew calms down, is no longer spooked and is fired up, +12 protection for 3 turns."
 
 #: data/specializations.json
 msgctxt "data:specializations:paths.lapicero_rojo:name"
 msgid "El lapicero rojo"
-msgstr ""
+msgstr "The Red Pen"
 
 #: data/specializations.json
 msgctxt "data:specializations:paths.lapicero_rojo:desc"
 msgid "Lo que está malo se marca, se repite y se manda a firmar."
-msgstr ""
+msgstr "Whatever is wrong gets marked, done again and sent home to be signed."
 
 #: data/specializations.json
 msgctxt "data:specializations:paths.lapicero_rojo.skills.tarea_pendiente:description"
 msgid "Tarea larguísima y para mañana temprano: queda salado, -10 precisión y -15% de daño por 3 turnos."
-msgstr ""
+msgstr "Endless homework, due first thing tomorrow: leaves them jinxed, -10 accuracy and -15% damage for 3 turns."
 
 #: data/specializations.json
 msgctxt "data:specializations:paths.lapicero_rojo.skills.regla_en_mano:description"
 msgid "Un reglazo de madera en la mano, como en los tiempos de antes: puede dejarlo atarantado, y seguido."
-msgstr ""
+msgstr "A wooden ruler across the hand, as in the bad old days: can leave them dazed, and often."
 
 #: data/specializations.json
 msgctxt "data:specializations:paths.cuadro_de_honor:name"
 msgid "El cuadro de honor"
-msgstr ""
+msgstr "The Honor Roll"
 
 #: data/specializations.json
 msgctxt "data:specializations:paths.cuadro_de_honor:desc"
 msgid "Una estrella en la frente vale más que veinte regaños: saca lo mejor de cada quien."
-msgstr ""
+msgstr "One gold star on the forehead is worth more than twenty scoldings: brings out the best in everybody."
 
 #: data/specializations.json
 msgctxt "data:specializations:paths.cuadro_de_honor.skills.clase_de_repaso:description"
 msgid "Repasan juntos lo que ya saben hacer bien: la cuadrilla se calma y queda chiva, +6 precisión, +10% de daño y +3% de crítico por 3 turnos."
-msgstr ""
+msgstr "They go over what they already do well: the crew calms down and is fired up, +6 accuracy, +10% damage and +3% crit for 3 turns."
 
 #: data/specializations.json
 msgctxt "data:specializations:paths.cuadro_de_honor.skills.lista_de_asistencia:description"
 msgid "¡Presente! Pasa lista y nadie se queda atrás: toda la cuadrilla se calma y queda chiva, +3 velocidad y +4 esquiva por 3 turnos."
-msgstr ""
+msgstr "Present! Takes attendance and nobody falls behind: the whole crew calms down and is fired up, +3 speed and +4 dodge for 3 turns."
 
 #: data/specializations.json
 msgctxt "data:specializations:paths.exorcismo_mayor:name"
 msgid "Exorcismo mayor"
-msgstr ""
+msgstr "Major Exorcism"
 
 #: data/specializations.json
 msgctxt "data:specializations:paths.exorcismo_mayor:desc"
 msgid "A los infernales no se les reza bajito: se les echa."
-msgstr ""
+msgstr "You don't pray softly at the infernal: you throw them out."
 
 #: data/specializations.json
 msgctxt "data:specializations:paths.exorcismo_mayor.skills.expulsion:description"
 msgid "¡Fuera de aquí! Golpe santo, con daño sagrado, que puede aturdir."
-msgstr ""
+msgstr "Out! A holy blow, with holy damage, that can daze."
 
 #: data/specializations.json
 msgctxt "data:specializations:paths.exorcismo_mayor.skills.liturgia_de_hierro:description"
 msgid "Rosario de hierro en la mano, rezo en la boca: daño sagrado. +40% de daño a fichados."
-msgstr ""
+msgstr "Iron rosary in the hand, prayer in the mouth: holy damage. +40% damage to marked enemies."
 
 #: data/specializations.json
 msgctxt "data:specializations:paths.rosario_en_familia:name"
 msgid "Rosario en familia"
-msgstr ""
+msgstr "Family Rosary"
 
 #: data/specializations.json
 msgctxt "data:specializations:paths.rosario_en_familia:desc"
 msgid "Todos de la mano y contestando: mientras se reza juntos, no entra nada."
-msgstr ""
+msgstr "Everyone holding hands and giving the responses: while they pray together, nothing gets in."
 
 #: data/specializations.json
 msgctxt "data:specializations:paths.rosario_en_familia.skills.circulo_de_tiza:description"
 msgid "Tiza bendita en el piso y todos adentro: alivia el estrés de la cuadrilla, le quita el susto y la deja chiva, +8 protección por 3 turnos."
-msgstr ""
+msgstr "Blessed chalk on the floor and everyone inside: relieves the crew's stress, nobody stays spooked and all are fired up, +8 protection for 3 turns."
 
 #: data/specializations.json
 msgctxt "data:specializations:paths.rosario_en_familia.skills.sal_de_proteccion:description"
 msgid "Un círculo de sal alrededor del aliado elegido: queda en guardia y mucho más tranquilo. Además lo deja santiguado: bloquea el próximo golpe."
-msgstr ""
+msgstr "A ring of salt around the chosen ally: they go on guard and breathe much easier. Also leaves them warded: blocks the next hit."
 
 #: data/specializations.json
 msgctxt "data:specializations:paths.dron_con_colmillos:name"
 msgid "Dron con colmillos"
-msgstr ""
+msgstr "Drone with Fangs"
 
 #: data/specializations.json
 msgctxt "data:specializations:paths.dron_con_colmillos:desc"
 msgid "Le quitó la cámara al dron y le puso hojillas: marca, busca la falla y no perdona."
-msgstr ""
+msgstr "The camera came off and the razor blades went on: it marks, finds the flaw and forgives nothing."
 
 #: data/specializations.json
 msgctxt "data:specializations:paths.dron_con_colmillos.skills.exploit_zero_day:description"
 msgid "Una falla que nadie parchó, explotada con saña. Ignora el 40% de la protección y le hace +75% de daño a fichados; puede dejarlo salado (menos esquiva y protección)."
-msgstr ""
+msgstr "A hole nobody patched, exploited with malice. Ignores 40% of the protection and deals +75% damage to marked enemies; can leave them jinxed (less dodge and protection)."
 
 #: data/specializations.json
 msgctxt "data:specializations:paths.soporte_tecnico:name"
 msgid "Soporte técnico"
-msgstr ""
+msgstr "Tech Support"
 
 #: data/specializations.json
 msgctxt "data:specializations:paths.soporte_tecnico:desc"
 msgid "¿Ya probó apagarlo y volverlo a encender? Cuida a la cuadrilla como si fueran servidores."
-msgstr ""
+msgstr "Have you tried turning it off and on again? Looks after the crew as if they were servers."
 
 #: data/specializations.json
 msgctxt "data:specializations:paths.soporte_tecnico.skills.firewall_humano:description"
 msgid "Se pone en medio y calma al aliado elegido: alivia estrés, lo cura y le quita lo atarantado. Lo deja santiguado: bloquea el próximo golpe."
-msgstr ""
+msgstr "Steps in between and calms the chosen ally: relieves stress, heals them and removes dazed. Leaves them warded: blocks the next hit."
 
 #: data/specializations.json
 msgctxt "data:specializations:paths.soporte_tecnico.skills.dron_casero:description"
 msgid "El dron le zumba en la cara al enemigo. Preciso. Lo deja fichado y lo puede dejar salado: -8 precisión."
-msgstr ""
+msgstr "The drone buzzes in the enemy's face. Accurate. Leaves them marked and can leave them jinxed: -8 accuracy."
 
 #: data/specializations.json
 msgctxt "data:specializations:paths.curva_cerrada:name"
 msgid "Curva cerrada"
-msgstr ""
+msgstr "Hairpin Curve"
 
 #: data/specializations.json
 msgctxt "data:specializations:paths.curva_cerrada:desc"
 msgid "Entrar y salir antes de que lo vean: el golpe va en la curva."
-msgstr ""
+msgstr "In and out before anyone sees: the hit comes in the curve."
 
 #: data/specializations.json
 msgctxt "data:specializations:paths.curva_cerrada.skills.derrape:description"
 msgid "Mete el derrape bien cerrado y entra de frente: golpea donde duele, puede dejarlo sangrando y avanza una posición."
-msgstr ""
+msgstr "Drifts in nice and tight and comes in head-on: hits where it hurts, can leave them bleeding and moves forward one position."
 
 #: data/specializations.json
 msgctxt "data:specializations:paths.nube_de_polvo:name"
 msgid "Nube de polvo"
-msgstr ""
+msgstr "Cloud of Dust"
 
 #: data/specializations.json
 msgctxt "data:specializations:paths.nube_de_polvo:desc"
 msgid "Barro para adelante y polvo para atrás: que nadie sepa a quién pegarle."
-msgstr ""
+msgstr "Mud in front, dust behind: nobody knows who to hit."
 
 #: data/specializations.json
 msgctxt "data:specializations:paths.nube_de_polvo.skills.patinazo:description"
 msgid "Pega y se tira para atrás en un patinazo que embarra a los dos de adelante: retrocede una posición y pueden quedar salados, -8 precisión."
-msgstr ""
+msgstr "Hits and slides away, spraying mud over the front two: moves back one position, and they can end up jinxed, -8 accuracy."
 
 #: data/specializations.json
 msgctxt "data:specializations:paths.nube_de_polvo.skills.pita_de_aviso:description"
 msgid "Pita dos veces y levanta el polvo: la cuadrilla queda chiva, +2 velocidad y +7 esquiva por 3 turnos."
-msgstr ""
+msgstr "Honks twice and kicks up the dust: the crew is fired up, +2 speed and +7 dodge for 3 turns."
 
 #: data/specializations.json
 msgctxt "data:specializations:paths.ojo_de_tigrillo:name"
 msgid "Ojo de tigrillo"
-msgstr ""
+msgstr "Eye of the Tigrillo"
 
 #: data/specializations.json
 msgctxt "data:specializations:paths.ojo_de_tigrillo:desc"
 msgid "Un tiro, una presa. Lo demás es bulla."
-msgstr ""
+msgstr "One shot, one prey. The rest is noise."
 
 #: data/specializations.json
 msgctxt "data:specializations:paths.ojo_de_tigrillo.skills.disparo_de_sendero:description"
 msgid "Un tiro limpio con la escopeta vieja, sin apuro: muy preciso, y +25% de daño a fichados."
-msgstr ""
+msgstr "One clean shot from the old shotgun, in no hurry: very accurate, and +25% damage to marked enemies."
 
 #: data/specializations.json
 msgctxt "data:specializations:paths.ojo_de_tigrillo.skills.marca_de_presa:description"
 msgid "Le apunta a la presa y ya no le quita el ojo: queda fichado, y quien apunta queda chiva, +12% crítico y +10% de daño por 3 turnos."
-msgstr ""
+msgstr "Takes aim and never looks away: the prey is marked, and the hunter is fired up, +12% crit and +10% damage for 3 turns."
 
 #: data/specializations.json
 msgctxt "data:specializations:paths.monte_cerrado:name"
 msgid "Monte cerrado"
-msgstr ""
+msgstr "Deep Brush"
 
 #: data/specializations.json
 msgctxt "data:specializations:paths.monte_cerrado:desc"
 msgid "En el monte cerrado manda quien puso las trampas."
-msgstr ""
+msgstr "In the deep brush, whoever set the traps is in charge."
 
 #: data/specializations.json
 msgctxt "data:specializations:paths.monte_cerrado.skills.trampa_de_lazo:description"
 msgid "Lazo de alambre y estacas debajo de la hojarasca: casi siempre queda amarrado y sangrando feo."
-msgstr ""
+msgstr "A wire loop and stakes under the dead leaves: almost always leaves them tied down and bleeding badly."
 
 #: data/specializations.json
 msgctxt "data:specializations:paths.monte_cerrado.skills.vista_de_aguila:description"
 msgid "Se sube a una piedra y dice por dónde pisar: la cuadrilla queda chiva, +5 precisión y +5 esquiva por 3 turnos, y por 3 peleas tiene 40% de ver las salas de más allá al entrar a una nueva."
-msgstr ""
+msgstr "Climbs a rock and calls out where to step: the crew is fired up, +5 accuracy and +5 dodge for 3 turns, and for 3 fights has a 40% chance to see the rooms beyond when entering a new one."
 
 #: data/specializations.json
 msgctxt "data:specializations:paths.taller_de_carretas:name"
 msgid "El taller de carretas"
-msgstr ""
+msgstr "The Cart Workshop"
 
 #: data/specializations.json
 msgctxt "data:specializations:paths.taller_de_carretas:desc"
 msgid "Cuero, cedro y buena pintura: la cuadrilla sale a pelear bien armada."
-msgstr ""
+msgstr "Leather, cedar and good paint: the crew goes out to fight well equipped."
 
 #: data/specializations.json
 msgctxt "data:specializations:paths.taller_de_carretas.skills.herramienta_fina:description"
 msgid "Reparte las gubias finas y remienda los cueros: la cuadrilla queda chiva, +4 precisión y +10 protección por 3 turnos, y por 3 peleas desarma trampas con +25%."
-msgstr ""
+msgstr "Hands out the good gouges and patches the leathers: the crew is fired up, +4 accuracy and +10 protection for 3 turns, and for 3 fights disarms traps with +25%."
 
 #: data/specializations.json
 msgctxt "data:specializations:paths.taller_de_carretas.skills.pulido_de_reliquia:description"
 msgid "Le saca brillo a los chunches del compañero con cera y un trapito: lo calma y sus accesorios rinden el doble por 3 turnos."
-msgstr ""
+msgstr "Shines up a crewmate's odds and ends with wax and a rag: calms them, and their accessories work twice as well for 3 turns."
 
 #: data/specializations.json
 msgctxt "data:specializations:paths.mazo_pesado:name"
 msgid "El mazo pesado"
-msgstr ""
+msgstr "The Heavy Mallet"
 
 #: data/specializations.json
 msgctxt "data:specializations:paths.mazo_pesado:desc"
 msgid "La madera dura no se convence hablando."
-msgstr ""
+msgstr "Hardwood is not persuaded by talking."
 
 #: data/specializations.json
 msgctxt "data:specializations:paths.mazo_pesado.skills.mazazo_de_taller:description"
 msgid "El mazo grande, el de las ruedas, a dos manos o por el aire: ignora parte de la protección y lo puede dejar atarantado."
-msgstr ""
+msgstr "The big mallet, the one for the wheels, two-handed or through the air: ignores part of the protection and can leave them dazed."
 
 #: data/specializations.json
 msgctxt "data:specializations:paths.mazo_pesado.skills.brochazo_de_carreta:description"
 msgid "Le tira el tarro entero, rojo y amarillo con flores: queda fichado y salado, -8 esquiva. Así no hay quien lo pierda de vista."
-msgstr ""
+msgstr "Throws the whole can, red and yellow, with flowers: leaves them marked and jinxed, -8 dodge. Nobody loses sight of them now."
 
 #: data/specializations.json
 msgctxt "data:specializations:paths.cafe_de_altura:name"
 msgid "Café de altura"
-msgstr ""
+msgstr "Highland Coffee"
 
 #: data/specializations.json
 msgctxt "data:specializations:paths.cafe_de_altura:desc"
 msgid "Del que se guarda para las visitas: un sorbo y se le quita a uno el miedo."
-msgstr ""
+msgstr "The kind that's kept for company: one sip and the fear goes."
 
 #: data/specializations.json
 msgctxt "data:specializations:paths.cafe_de_altura.skills.cafecito_chorreado:description"
 msgid "Café de altura chorreado ahí mismo: la cuadrilla se calma y queda chiva, +3 velocidad, +10% de daño y -20% estrés recibido por 3 turnos."
-msgstr ""
+msgstr "Highland coffee, poured on the spot: the crew calms down and is fired up, +3 speed, +10% damage and -20% stress taken for 3 turns."
 
 #: data/specializations.json
 msgctxt "data:specializations:paths.cafe_de_altura.skills.mano_firme:description"
 msgid "Con la misma mano que escoge el grano bueno: cura y calma al aliado elegido y le quita sangrado, veneno, quemaduras, lo salado, el amarre y el susto."
-msgstr ""
+msgstr "The same hand that sorts the good beans: heals and calms the chosen ally and removes bleeding, poisoned, burning, jinxed, tied down and spooked."
 
 #: data/specializations.json
 msgctxt "data:specializations:paths.cosecha_grande:name"
 msgid "La cosecha grande"
-msgstr ""
+msgstr "The Big Harvest"
 
 #: data/specializations.json
 msgctxt "data:specializations:paths.cosecha_grande:desc"
 msgid "Diciembre, el cafetal rojo y nadie descansa: podadera en mano hasta la última mata."
-msgstr ""
+msgstr "December, the hills red with coffee and nobody resting: pruning blade in hand down to the last bush."
 
 #: data/specializations.json
 msgctxt "data:specializations:paths.cosecha_grande.skills.tajo_de_podadera:description"
 msgid "La podadera de los cafetos, afilada para la temporada y amarrada a una vara: casi siempre lo deja sangrando."
-msgstr ""
+msgstr "The coffee pruning blade, sharpened for the season and lashed to a pole: almost always leaves them bleeding."
 
 #: data/specializations.json
 msgctxt "data:specializations:paths.cosecha_grande.skills.cajuelazo:description"
 msgid "Le tira una cajuela llena de café maduro, bien colmada: lo puede dejar atarantado."
-msgstr ""
+msgstr "Throws a basket full of ripe coffee, heaped to the top: can leave them dazed."
 
 #: data/specializations.json
 msgctxt "data:specializations:paths.marea_roja:name"
 msgid "Marea roja"
-msgstr ""
+msgstr "Red Tide"
 
 #: data/specializations.json
 msgctxt "data:specializations:paths.marea_roja:desc"
 msgid "Cuando el agua se pone roja, ya es tarde para salirse."
-msgstr ""
+msgstr "Once the water turns red, it's too late to get out."
 
 #: data/specializations.json
 msgctxt "data:specializations:paths.marea_roja.skills.corte_de_escama:description"
 msgid "El corte rápido del muelle, pero hondo: casi siempre lo deja sangrando feo."
-msgstr ""
+msgstr "The quick cut from the dock, only deep: almost always leaves them bleeding badly."
 
 #: data/specializations.json
 msgctxt "data:specializations:paths.marea_roja.skills.garfiazo:description"
 msgid "El garfio con que sube los pargos a la lancha, y al sacarlo es peor: puede dejarlo sangrando."
-msgstr ""
+msgstr "The gaff that hauls snappers aboard, and it's worse coming out: can leave them bleeding."
 
 #: data/specializations.json
 msgctxt "data:specializations:paths.nudo_marinero:name"
 msgid "Nudo marinero"
-msgstr ""
+msgstr "Sailor's Knot"
 
 #: data/specializations.json
 msgctxt "data:specializations:paths.nudo_marinero:desc"
 msgid "Lo que se amarra en Puntarenas no se suelta ni con temporal."
-msgstr ""
+msgstr "What gets tied in Puntarenas stays tied, storm or no storm."
 
 #: data/specializations.json
 msgctxt "data:specializations:paths.nudo_marinero.skills.anzuelo_profundo:description"
 msgid "Tira la cuerda con el anzuelo grande y la asegura: lo jala dos posiciones hacia adelante, queda fichado y puede quedar amarrado y salado, -8 precisión."
-msgstr ""
+msgstr "Casts the line with the big hook and makes it fast: pulls them two positions forward, leaves them marked, and can leave them tied down and jinxed, -8 accuracy."
 
 #: data/specializations.json
 msgctxt "data:specializations:paths.nudo_marinero.skills.churchill_del_paseo:description"
 msgid "Churchills del Paseo para todos, con doble leche en polvo: alivia el estrés de la cuadrilla y la deja chiva, +2 velocidad y +6 protección por 3 turnos."
-msgstr ""
+msgstr "Boardwalk churchills for everyone, with double powdered milk: relieves the crew's stress and leaves them fired up, +2 speed and +6 protection for 3 turns."
 
 #: data/specializations.json
 msgctxt "data:specializations:paths.doma_brava:name"
 msgid "Doma brava"
-msgstr ""
+msgstr "Rough Breaking"
 
 #: data/specializations.json
 msgctxt "data:specializations:paths.doma_brava:desc"
 msgid "Entre más grande el animal, más duro cae."
-msgstr ""
+msgstr "The bigger the animal, the harder it falls."
 
 #: data/specializations.json
 msgctxt "data:specializations:paths.doma_brava.skills.espuela_corta:description"
 msgid "Una patada con la espuela por donde no hay cuero: ignora el 80% de la protección, y +30% de daño a enemigos grandes."
-msgstr ""
+msgstr "A kick with the spur where there is no leather: ignores 80% of the protection, and +30% damage to large enemies."
 
 #: data/specializations.json
 msgctxt "data:specializations:paths.doma_brava.skills.garrochazo:description"
 msgid "La garrocha de arrear ganado, punta de hierro por delante: +25% de daño a las bestias y a los enemigos grandes."
-msgstr ""
+msgstr "The cattle driver's lance pole, iron tip first: +25% damage to beasts and to large enemies."
 
 #: data/specializations.json
 msgctxt "data:specializations:paths.canto_de_la_bajura:name"
 msgid "El canto de la bajura"
-msgstr ""
+msgstr "Song of the Lowlands"
 
 #: data/specializations.json
 msgctxt "data:specializations:paths.canto_de_la_bajura:desc"
 msgid "El ganado y la gente siguen al que canta: toda la cuadrilla empuja pareja."
-msgstr ""
+msgstr "Cattle and people both follow whoever sings: the whole crew pushes as one."
 
 #: data/specializations.json
 msgctxt "data:specializations:paths.canto_de_la_bajura.skills.canto_de_arreo:description"
 msgid "El canto largo con que se arrea el ganado al corral, y todos lo siguen: la cuadrilla se calma y queda chiva, +15% de daño y +3 precisión por 4 turnos."
-msgstr ""
+msgstr "The long song that brings the herd in, with everyone joining: the crew calms down and is fired up, +15% damage and +3 accuracy for 4 turns."
 
 #: data/specializations.json
 msgctxt "data:specializations:paths.canto_de_la_bajura.skills.lazo_de_sabana:description"
 msgid "Lo enlaza como a novillo en la bajura: lo jala una posición hacia adelante y casi siempre lo deja amarrado."
-msgstr ""
+msgstr "Ropes them like a calf on the plains: pulls them one position forward and almost always leaves them tied down."
 
 #: data/statuses.json
 msgctxt "data:statuses:statuses.sangrado:name"
