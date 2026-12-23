@@ -36,6 +36,8 @@ func _init() -> void:
 		if action.is_valid() and not disabled:
 			action.call()
 	)
+	# P9-81: the key in the corner and in the tooltip is for the keyboard.
+	Gamepad.device_changed.connect(func(_on): if hotkey != "": set_hotkey(hotkey); set_combo(combo_note))
 
 
 const PIP_ON := Color(0.95, 0.78, 0.35)
@@ -95,8 +97,8 @@ func set_hotkey(key: String) -> void:
 	else:
 		move_child(_key_label, -1)
 	_key_label.text = key
-	_key_label.visible = key != ""
-	tooltip_text = "%s\n%s" % [title, body] + (("\n" + key_hint()) if key != "" else "")
+	_key_label.visible = key != "" and not Gamepad.active
+	tooltip_text = "%s\n%s" % [title, body] + (("\n" + key_hint()) if key_hint() != "" else "")
 
 
 ## Shows or hides the combo mark (call it after `setup`).
@@ -239,4 +241,4 @@ func _make_custom_tooltip(_for_text: String) -> Object:
 
 ## "Tecla: 1 (o Tab y Enter)" for the tooltip's last line; "" with no hotkey.
 func key_hint() -> String:
-	return I18n.t("Tecla: %s (o Tab y Enter)") % hotkey if hotkey != "" else ""
+	return I18n.t("Tecla: %s (o Tab y Enter)") % hotkey if hotkey != "" and not Gamepad.active else ""

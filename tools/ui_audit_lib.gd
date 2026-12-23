@@ -46,7 +46,7 @@ static var _covers: Array = []
 
 
 static func _index(n: Node) -> void:
-	if n is Window and (not (n as Window).visible or (n as Window).theme_type_variation == &"TooltipPanel"):
+	if n is Window and (not (n as Window).visible or (n as Window).theme_type_variation == &"TooltipPanel" or n.name == "FocusCard"):
 		return
 	if n is CanvasItem and not (n as CanvasItem).visible:
 		return
@@ -64,7 +64,7 @@ static func _walk(n: Node, screen: String, out: Array, shown: bool) -> void:
 	if n is Window:
 		var w := n as Window
 		# The tooltip popup itself is not a screen.
-		if w.theme_type_variation == &"TooltipPanel":
+		if w.theme_type_variation == &"TooltipPanel" or w.name == "FocusCard":
 			return
 		if not w.visible:
 			return

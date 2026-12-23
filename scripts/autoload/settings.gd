@@ -37,6 +37,9 @@ const DEFAULTS := {
 const COMBAT_SPEEDS := [[1.0, "Normal"], [1.5, "Rápida (×1.5)"], [2.0, "Muy rápida (×2)"], [3.0, "Relámpago (×3)"]]  # i18n
 const TEXT_SCALES := [[0.9, "Pequeño"], [1.0, "Normal"], [1.15, "Grande"], [1.3, "Muy grande"]]  # i18n
 
+## "Muy grande": the smallest texts keep capitals of 9 px on the Deck's 1280×800 (P9-91).
+const DECK_TEXT_SCALE := 1.3
+
 ## "Reducir movimiento" (P7-10) runs the combat motions and flashes this many times faster.
 const REDUCED_MOTION_SPEED := 2.0
 ## Emitted after a value changes (key, new value).
@@ -224,11 +227,20 @@ func _apply_window_mode() -> void:
 		DisplayServer.window_set_mode(want)
 
 
+## Steam sets this for every game it starts on a Deck.
+static func on_steam_deck() -> bool:
+	return OS.get_environment("SteamDeck") == "1"
+
+
 # --- File ---------------------------------------------------------------------------------
 
 func load_settings() -> void:
 	if not persist:
 		return
+	# P9-91: until the player picks a size, a Steam Deck starts with the text that meets Valve's
+	# minimum on its 7-inch screen.
+	if on_steam_deck():
+		_values["text_scale"] = DECK_TEXT_SCALE
 	var c := ConfigFile.new()
 	if c.load(settings_path) != OK:
 		return

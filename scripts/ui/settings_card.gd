@@ -101,9 +101,19 @@ static func build_settings(col: VBoxContainer) -> void:
 		reset.disabled = true)
 	hints.add_child(reset)
 
+	# P9-81: what every key and gamepad button does. It shares its row with the report, so the card
+	# still fits at the largest text.
+	var more := HBoxContainer.new()
+	more.add_theme_constant_override("separation", 10)
+	col.add_child(more)
+	var controls := Button.new()
+	controls.name = "Controls"
+	controls.text = I18n.t("Controles")
+	controls.tooltip_text = I18n.t("Controles\nQué hace cada tecla y cada botón del mando.")
+	controls.pressed.connect(func(): load("res://scripts/ui/controls_card.gd").open(col))
+	more.add_child(controls)
+
 	# P8-02: the report zip (save, logs, telemetry, version); nothing is sent by itself.
-	col.add_child(CardScript.rule())
-	col.add_child(CardScript.section(I18n.t("Problemas")))
 	var report := Button.new()
 	report.name = "ReportProblem"
 	report.text = I18n.t("Reportar problema")
@@ -111,7 +121,7 @@ static func build_settings(col: VBoxContainer) -> void:
 	report.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
 	# load(): report_card.gd preloads this script.
 	report.pressed.connect(func(): load("res://scripts/ui/report_card.gd").save_report(col))
-	col.add_child(report)
+	more.add_child(report)
 
 
 static func _check(node_name: String, text: String, key: String, tip: String) -> CheckBox:

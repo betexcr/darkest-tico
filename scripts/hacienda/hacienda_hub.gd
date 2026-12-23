@@ -68,7 +68,7 @@ const StatusEffectsScript := preload("res://scripts/domain/status_effects.gd")
 const CampingSystemScript := preload("res://scripts/domain/camping_system.gd")
 const UpgradesScript := preload("res://scripts/domain/building_upgrades.gd")
 ## Pages with a "Mejoras" section (P3-16/P3-18/P3-21) and the container it goes in.
-const UPGRADE_PAGES := {"casa_comunal": "", "iglesia": "Box", "cantina": "Box", "guardabosques": "Box", "feria": "", "taller": "",
+const UPGRADE_PAGES := {"casa_comunal": "Box", "iglesia": "Box", "cantina": "Box", "guardabosques": "Box", "feria": "", "taller": "",
 	"terminal": "Col", "clinica": "Box", "pulperia": ""}
 const GearRanksScript := preload("res://scripts/domain/gear_ranks.gd")
 const ModifiersScript := preload("res://scripts/domain/modifiers.gd")
@@ -111,8 +111,8 @@ var _shop_filter: String = "todo"
 @onready var _roster_title: Label = $Right/VBox/RosterTitle
 @onready var _roster_list: VBoxContainer = $Right/VBox/Scroll/RosterList
 @onready var _btn_start: Button = $BottomBar/Row/BtnStart
-@onready var _skills_title: Label = $Building/VBox/Pages/casa_comunal/SkillsTitle
-@onready var _skills_row: HBoxContainer = $Building/VBox/Pages/casa_comunal/SkillsRow
+@onready var _skills_title: Label = $Building/VBox/Pages/casa_comunal/Box/SkillsTitle
+@onready var _skills_row: HBoxContainer = $Building/VBox/Pages/casa_comunal/Box/SkillsRow
 @onready var _clinic_box: VBoxContainer = $Building/VBox/Pages/clinica/Box
 @onready var _ranger_box: VBoxContainer = $Building/VBox/Pages/guardabosques/Box
 
@@ -230,6 +230,7 @@ func _ready() -> void:
 		dev.pressed.connect(_show_dev_menu)
 		$Banner/Row.add_child(dev)
 	_refresh()
+	add_child(preload("res://scripts/hacienda/hub_pad.gd").new(self))  # P9-81: the gamepad
 	if GameState.run_lost:  # P9-13
 		GameState.run_lost = false
 		_say(tr("La expedición guardada no se pudo recuperar. La cuadrilla está de vuelta en la hacienda."))
@@ -1000,10 +1001,11 @@ static func _side_effect_name(s: Dictionary) -> String:
 func _refresh_equipment() -> void:
 	if _selected.is_empty() or not GameState.roster.has(_selected):
 		_selected = GameState.roster[0] if not GameState.roster.is_empty() else {}
-	_equip_title.text = tr("Arrastre armas, armaduras y accesorios desde la alforja (a la derecha) hasta un espacio, o haga clic en la pieza en la alforja. Clic en un espacio para quitarla. En expedición no se cambia el equipo en plena pelea.")
+	_equip_title.text = Gamepad.say(tr("Arrastre armas, armaduras y accesorios desde la alforja (a la derecha) hasta un espacio, o haga clic en la pieza en la alforja. Clic en un espacio para quitarla. En expedición no se cambia el equipo en plena pelea."),
+		tr("A en un espacio vacío escoge de la alforja lo que le sirve; A en una pieza la quita, y X deja cambiarla. En expedición no se cambia el equipo en plena pelea."))
 	var pack_title: Label = $Right/VBox/PackTitle
 	if _selling():
-		pack_title.text = tr("Vendiendo: clic en un artículo (mitad de precio)")
+		pack_title.text = Gamepad.say(tr("Vendiendo: clic en un artículo (mitad de precio)"), tr("Vendiendo: A en un artículo (mitad de precio)"))
 		pack_title.add_theme_color_override("font_color", Color(1, 0.7, 0.45))
 	else:
 		pack_title.text = tr("Alforja (%d/%d espacios)") % [GameState.inventory.size(), GameState.inventory_slots()]
@@ -1045,8 +1047,7 @@ func _refresh_skills() -> void:
 	if _selected.is_empty():
 		_skills_title.text = tr("Casa Comunal de Oficios")
 		return
-	_skills_title.text = tr("Casa Comunal de Oficios — habilidades de %s (Resolución %d)") % [
-		_selected.get("name", "—"), int(_selected.get("resolve_level", 0))]
+	_skills_title.text = tr("Las 4 habilidades que lleva")
 	var h: Dictionary = _selected
 	var ids: Array = h.get("skill_ids", [])
 	for k in ids.size():
@@ -1127,6 +1128,7 @@ func _skill_column(h: Dictionary, sid: String, known: bool) -> VBoxContainer:
 	if not known:
 		icon.modulate = Color(1, 1, 1, 0.45)
 	top.add_child(icon)
+	icon.size_flags_vertical = Control.SIZE_SHRINK_BEGIN  # a name on three lines must not stretch it
 	var nm := Label.new()
 	var slot: int = (h.get("skill_ids", []) as Array).find(sid)
 	nm.text = str(sk.get("name", sid)) + (tr("\n(básico, siempre va)") if slot == 0 else "")
@@ -1331,7 +1333,7 @@ func _refresh_roster() -> void:
 ## What a click on a roster row does: the full sheet in the town view, else pick the hero
 ## for the open building.
 func _roster_click_hint() -> String:
-	return tr("Clic para ver su ficha completa.") if _open_building == "" else tr("Clic para elegirlo en este edificio.")
+	return Gamepad.say(tr("Clic para ver su ficha completa."), tr("A para ver su ficha completa.")) if _open_building == "" else tr("Clic para elegirlo en este edificio.")
 
 
 ## Resistances in the hero sheet: icon + name + % per category, with a tooltip saying what
@@ -1579,6 +1581,7 @@ func _show_hero_sheet(h: Dictionary) -> void:
 
 func _roster_row(h: Dictionary) -> Control:
 	var outer := VBoxContainer.new()
+	outer.set_meta("hero_uid", int(h.get("uid", 0)))
 	outer.add_theme_constant_override("separation", 2)
 	var row := HBoxContainer.new()
 	row.add_theme_constant_override("separation", 6)
@@ -2126,7 +2129,7 @@ func _refresh_who() -> void:
 	var head: Control = HeroCardScript.header(_selected, 44.0)
 	head.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_who.add_child(head)
-	_who.add_child(CardScript.label(tr("Clic en otro héroe a la derecha para cambiar."), 12, CardScript.HINT, false))
+	_who.add_child(CardScript.label(Gamepad.say(tr("Clic en otro héroe a la derecha para cambiar."), tr("A en otro héroe a la derecha para cambiar.")), 12, CardScript.HINT, false))
 	_who.get_child(1).size_flags_vertical = Control.SIZE_SHRINK_CENTER
 
 
@@ -2212,7 +2215,7 @@ func _refresh_equip_fold() -> void:
 		page.move_child(_equip_bar, 0)
 		_move_equip_to(_open_building if _open_building in EQUIP_PAGES else "taller")
 	var who: String = str(_selected.get("name", "—"))
-	_equip_bar.text = (tr("▾ Equipo de %s  ✕") % who) if _equip_open else (tr("▸ Equipo de %s (clic en un héroe para ponerle o quitarle equipo)") % who)
+	_equip_bar.text = (tr("▾ Equipo de %s  ✕") % who) if _equip_open else (Gamepad.say(tr("▸ Equipo de %s (clic en un héroe para ponerle o quitarle equipo)"), tr("▸ Equipo de %s (A para ponerle o quitarle equipo)")) % who)
 	_equip_title.visible = _equip_open
 	_equip_row.visible = _equip_open
 	_refresh_gear_ranks()

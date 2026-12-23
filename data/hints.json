@@ -2,6 +2,7 @@
   "_doc": "Tutorial hints (P7-02): one-time cards the first time the player meets something. `triggers` lists every trigger id and where the game fires it (HintCard.fire / inline). Each hint: id, trigger, title, text (Tico Spanish, doc 08 tone; numbers only as {balance.path} or {balance.path%} placeholders, filled from balance.json like the Glosario), optional glossary (a Glosario entry id for the \"Ver en el Glosario\" button). A trigger may have several hints: each firing shows the next one not seen yet. Rules: scripts/domain/hints.gd; seen ids: GameState.hints_seen (saved); card: scripts/ui/hint_card.gd. Checked by tools/validate_data.py.",
   "triggers": {
     "town": "the hub opens (hacienda_hub.gd _ready)",
+    "gamepad": "a gamepad is used for the first time (hub_pad.gd, expedition_pad.gd)",
     "week": "the hub opens after a week change (last_week_report)",
     "reliquias": "the hub opens with Reliquias in the purse",
     "resident": "the hub opens and a resident has something new to say (data/residents.json)",
@@ -41,6 +42,13 @@
       "title": "La hacienda del abuelo",
       "text": "Este es el pueblo. Clic en un edificio para entrar: cada uno ayuda a la cuadrilla a su manera. Escoja cuatro héroes, revise la alforja y, cuando esté listo, «Salir de expedición».",
       "glossary": "tiendas"
+    },
+    {
+      "id": "mando",
+      "trigger": "gamepad",
+      "title": "Con el mando",
+      "text": "La cruceta o la palanca izquierda mueven el marco dorado, A escoge y B devuelve. Los gatillos saltan de una parte de la pantalla a otra y la palanca derecha baja los textos largos. En Ajustes, «Controles» tiene la lista completa.",
+      "glossary": "mando"
     },
     {
       "id": "terminal",
