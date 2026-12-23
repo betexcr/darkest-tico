@@ -1,7 +1,7 @@
 {
   "id": "sprite_sabanero_guanacaste_attack",
   "prompt": "character sheet, cowboy, black mustache and goatee, straw sombrero, beige shirt, blue denim vest, coiled lasso at his belt, jeans, leather boots with spurs, six poses, same clothes and a long wooden herding pole in each, full body, plain flat grey background, dark gothic oil painting, folk horror, rim lighting, muted earthy colors, painterly",
-  "negative_prompt": "woman, horse, sword, gun, empty hands, dancing, jungle, plants, foliage, trees, building, scenery, room, multiple characters, duplicate, candle, fire, cropped, close-up, sketch, signature, text, watermark, photo, 3d render, anime, blurry, lowres, deformed face, extra limbs, extra fingers",
+  "negative_prompt": "woman, horse, sword, gun, empty hands, dancing, horse, horses, pony, cattle, cow, saddle, cart, wheel, jungle, plants, foliage, trees, building, scenery, room, multiple characters, duplicate, candle, fire, cropped, close-up, sketch, signature, text, watermark, photo, 3d render, anime, blurry, lowres, deformed face, extra limbs, extra fingers",
   "seed": 5440,
   "steps": 20,
   "cfg_scale": 7.0,
@@ -17,7 +17,7 @@
   "cutout": "isnet-general-use",
   "model": "Lykon/dreamshaper-8",
   "generator": "tools/sd_sprites.py (diffusers)",
-  "timestamp": "2026-12-21T08:27:10+00:00",
+  "timestamp": "2026-12-23T22:39:45+00:00",
   "redo": {
     "prompt": "cowboy, black mustache and goatee, straw sombrero, beige shirt, blue denim vest, coiled lasso at his belt, jeans, leather boots with spurs, facing left, violent lunge, right arm raising a long wooden herding pole toward the left, snarling, full body, plain grey background, dark gothic oil painting, folk horror, rim lighting, muted earthy colors, painterly",
     "seed": 5441,
@@ -29,7 +29,7 @@
     "detector": "opencv/face_detection_yunet/face_detection_yunet_2023mar.onnx",
     "face_box": [
       99,
-      80,
+      82,
       32,
       40
     ],
