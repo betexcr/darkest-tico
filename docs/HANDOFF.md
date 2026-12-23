@@ -17,6 +17,22 @@ Newest entry first. Every agent session ends by adding an entry here (rules: [..
 
 ---
 
+## 2026-12-23 (122) — P9 — everything pending written down before a usage limit
+- **Agent / branch:** Claude Code (orchestrator) / `betomm/kind-shannon-q7eqk0`
+- **Status after session:** every P9 task is built and merged except P9-98 (balance, in progress). Open besides it: pictures, P9-90d and P9-99 (people).
+- **Changed:** 11 pictures (four infernales, five trinket icons, Don Delfín, Nachito); six prompts rewritten in `tools/art_manifest.json`; `tools/art_queue.txt` (new): the ids still to draw, in order.
+- **Verified:** every new picture looked at; validator 0 errors.
+- **Not verified / risks:** the rest of the queue (about 5 minutes a picture on this CPU). Missing pictures have fallbacks, so the game runs without them.
+- **Decided for the owner (all of it can be changed later):**
+  - Pictures: a picture that shows the wrong thing is redrawn, never committed (the monkey as an elf woman, don Pargo as a man, a horseshoe, keys and a radio nobody would recognise, a young Doña Zobeida). One that is only plain stays until its redraw (the haunted stove, the well with castles). The Bailarín de Cascos keeps his dress shoes: the hooves are in his name and text.
+  - Balance (P9-98): whole campaigns decide the owner's bands, not random parties; the enemy side goes up, no path or class skill comes down; a campaign may take about 45 weeks instead of 36–42.
+  - The Pueblo's Campanera calls one Ánimas at a time, two in all, and rings every 4 rounds: that stress, not one attack, was why the Campeón boss there was cleared 2 of 26 times.
+  - Long missions: +1 Reliquia and an item 75% of the time. Long scouting stays level with boss hunts (three random encargos a week, so nobody can farm it).
+  - Otra vuelta gives only the record; signing no clause is allowed. A fall in El Pozo loses the bank, not what fights gave.
+  - The loophole of quitting in mid-fight stays: the fight starts again with the same dice, so nobody gains by it.
+- **Decisions needed:** none to go on. People have to check: the Chamán's quest and lines (a Bribri reader, before release), the English (P9-90d), a real gamepad and a real Steam Deck, the texts, the town's look, and P9-99.
+- **Next step:** P9-98: finish the tuning with the steps in `docs/playtests/2026-12-23-p9-98.md` (interim work on this branch). Pictures: draw the ids of `tools/art_queue.txt`, look at each one, commit it and take its line out. Then the full suite and P9-99.
+
 ## 2026-12-23 (121) — P9-90e — English for all the new texts
 - **Agent / branch:** Claude Code (orchestrator + task agent) / `betomm/kind-shannon-q7eqk0`
 - **Status after session:** P9-90e done.
