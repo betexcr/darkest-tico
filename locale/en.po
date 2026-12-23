@@ -15917,7 +15917,7 @@ msgstr "Where the trail ends there are people waiting, sitting and talking, in n
 #: data/class_quests.json
 msgctxt "data:class_quests:quests.chaman_bribri.mission.rooms.lindero:text"
 msgid "Hay una mesa, bancas y personas de todas las edades. Aquí no decide {name}, ni decide la hacienda: se conversa. Unos piden un papel nuevo, con el lindero donde iba, firmado por la hacienda, porque sin papel vendrá otro con estacas. Otros dicen que el bosque nunca necesitó una raya, y que lo que hace falta es gente que lo cuide y lo camine. Al final le preguntan a la cuadrilla qué está dispuesta a cumplir."
-msgstr "There is a table, benches and people of every age. Here {name} doesn't decide, and neither does the hacienda: it gets talked over. Some ask for a new paper, with the boundary where it used to be, signed by the hacienda, because without a paper someone else will come along with stakes. Others say that the forest never needed a line, and that what it needs is people to look after it and walk it. At the end, they ask the crew what they are prepared to keep to."
+msgstr "There is a table, benches and people of every age. Here {name} doesn't decide, and neither does the hacienda: it gets talked over. Some ask for a new paper, with the boundary where it used to be, signed by the hacienda: without one, somebody else will come along with stakes. Others say the forest never needed a line; it needs people to look after it and walk it. At the end, they ask the crew what they are prepared to keep to."
 
 #: data/class_quests.json
 msgctxt "data:class_quests:quests.chaman_bribri.mission.rooms.lindero.options.sin_raya:label"
