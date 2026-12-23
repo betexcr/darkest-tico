@@ -8630,1882 +8630,1882 @@ msgstr "Pitch Black"
 #: data/barks.json
 msgctxt "data:barks:lines.todos_crit_dealt_1:text"
 msgid "¡Tome, pa' que lleve!"
-msgstr ""
+msgstr "There, one to take home!"
 
 #: data/barks.json
 msgctxt "data:barks:lines.todos_crit_dealt_2:text"
 msgid "¡Ese sí le llegó al alma! Si es que tiene."
-msgstr ""
+msgstr "That one touched the soul! If there is one."
 
 #: data/barks.json
 msgctxt "data:barks:lines.todos_crit_dealt_3:text"
 msgid "¡Diay, salió!"
-msgstr ""
+msgstr "Diay, it worked!"
 
 #: data/barks.json
 msgctxt "data:barks:lines.todos_crit_dealt_4:text"
 msgid "¡Pura vida! Para mí, no para usted."
-msgstr ""
+msgstr "Pura vida! For me, not for you."
 
 #: data/barks.json
 msgctxt "data:barks:lines.todos_crit_dealt_5:text"
 msgid "¡Ese golpe lo cuento yo en la pulpería!"
-msgstr ""
+msgstr "I'm telling that one at the pulpería!"
 
 #: data/barks.json
 msgctxt "data:barks:lines.todos_crit_dealt_6:text"
 msgid "¡Con permiso, que voy pasando!"
-msgstr ""
+msgstr "Pardon me, coming through!"
 
 #: data/barks.json
 msgctxt "data:barks:lines.todos_crit_taken_1:text"
 msgid "¡Achará costillas! Estaban casi nuevas."
-msgstr ""
+msgstr "Poor ribs! They were almost new."
 
 #: data/barks.json
 msgctxt "data:barks:lines.todos_crit_taken_2:text"
 msgid "¡Ay, juepucha!"
-msgstr ""
+msgstr "Ay, juepucha!"
 
 #: data/barks.json
 msgctxt "data:barks:lines.todos_crit_taken_3:text"
 msgid "Diay, con permiso, por lo menos."
-msgstr ""
+msgstr "Diay, a “pardon me” would be nice."
 
 #: data/barks.json
 msgctxt "data:barks:lines.todos_crit_taken_4:text"
 msgid "Eso me dolió hasta en la cédula."
-msgstr ""
+msgstr "I felt that all the way down to my ID card."
 
 #: data/barks.json
 msgctxt "data:barks:lines.todos_crit_taken_5:text"
 msgid "¡Qué golpe más vulgar!"
-msgstr ""
+msgstr "What a tacky way to hit someone!"
 
 #: data/barks.json
 msgctxt "data:barks:lines.todos_crit_taken_6:text"
 msgid "¡Eso fue de gratis!"
-msgstr ""
+msgstr "That was uncalled for!"
 
 #: data/barks.json
 msgctxt "data:barks:lines.todos_al_borde_1:text"
 msgid "Estoy bien. Es un decir."
-msgstr ""
+msgstr "I'm fine. In a manner of speaking."
 
 #: data/barks.json
 msgctxt "data:barks:lines.todos_al_borde_2:text"
 msgid "Veo una luz… ah, no. Es la candela."
-msgstr ""
+msgstr "I see a light… oh, no. It's the candle."
 
 #: data/barks.json
 msgctxt "data:barks:lines.todos_al_borde_3:text"
 msgid "Todavía no. Debo dos meses de alquiler."
-msgstr ""
+msgstr "Not yet. I'm two months behind on the rent."
 
 #: data/barks.json
 msgctxt "data:barks:lines.todos_al_borde_4:text"
 msgid "No me recen todavía, que los oigo."
-msgstr ""
+msgstr "Don't start praying yet, I can hear you."
 
 #: data/barks.json
 msgctxt "data:barks:lines.todos_al_borde_5:text"
 msgid "Hoy no me toca. Vuelva el lunes."
-msgstr ""
+msgstr "Not today. Come back Monday."
 
 #: data/barks.json
 msgctxt "data:barks:lines.todos_ally_dead_1:text"
 msgid "{name}… no, no. Levántese. ¡Levántese!"
-msgstr ""
+msgstr "{name}… no, no. Get up. Get up!"
 
 #: data/barks.json
 msgctxt "data:barks:lines.todos_ally_dead_2:text"
 msgid "Alguien tiene que avisarle a la mamá de {name}."
-msgstr ""
+msgstr "Somebody has to tell {name}'s mother."
 
 #: data/barks.json
 msgctxt "data:barks:lines.todos_ally_dead_3:text"
 msgid "Descanse, {name}. Esto lo cobramos nosotros."
-msgstr ""
+msgstr "Rest, {name}. We'll collect on this one."
 
 #: data/barks.json
 msgctxt "data:barks:lines.todos_ally_dead_4:text"
 msgid "{name} me debía un café. Ya no me debe nada."
-msgstr ""
+msgstr "{name} owed me a coffee. Not anymore."
 
 #: data/barks.json
 msgctxt "data:barks:lines.todos_ally_dead_5:text"
 msgid "No lo digan. No digan que {name} ya no está."
-msgstr ""
+msgstr "Don't say it. Don't say {name} is gone."
 
 #: data/barks.json
 msgctxt "data:barks:lines.todos_light_low_1:text"
 msgid "¿Alguien más oyó eso?"
-msgstr ""
+msgstr "Did anybody else hear that?"
 
 #: data/barks.json
 msgctxt "data:barks:lines.todos_light_low_2:text"
 msgid "Esa candela está pidiendo vacaciones."
-msgstr ""
+msgstr "That candle is asking for time off."
 
 #: data/barks.json
 msgctxt "data:barks:lines.todos_light_low_3:text"
 msgid "Aquí la oscuridad respira. Ojalá sea yo."
-msgstr ""
+msgstr "The dark is breathing in here. I hope it's me."
 
 #: data/barks.json
 msgctxt "data:barks:lines.todos_light_low_4:text"
 msgid "No se separen. Conté uno de más."
-msgstr ""
+msgstr "Stay together. I counted one too many."
 
 #: data/barks.json
 msgctxt "data:barks:lines.todos_light_low_5:text"
 msgid "Con esta luz no se ve ni la deuda."
-msgstr ""
+msgstr "In this light I can't even see what I owe."
 
 #: data/barks.json
 msgctxt "data:barks:lines.todos_hunger_1:text"
 msgid "Me suena la panza más duro que los espantos."
-msgstr ""
+msgstr "My belly is louder than the haunts."
 
 #: data/barks.json
 msgctxt "data:barks:lines.todos_hunger_2:text"
 msgid "Un pinto, o empiezo a ver tamales en las paredes."
-msgstr ""
+msgstr "Gallo pinto, or I start seeing tamales on the walls."
 
 #: data/barks.json
 msgctxt "data:barks:lines.todos_hunger_3:text"
 msgid "Con hambre no hay valentía que aguante."
-msgstr ""
+msgstr "No courage holds up on an empty stomach."
 
 #: data/barks.json
 msgctxt "data:barks:lines.todos_hunger_4:text"
 msgid "Daría el alma por un casado. Con maduro."
-msgstr ""
+msgstr "I'd give my soul for a casado. With plantains."
 
 #: data/barks.json
 msgctxt "data:barks:lines.todos_hunger_5:text"
 msgid "¿Eso fue un espanto o fue mi estómago?"
-msgstr ""
+msgstr "Was that a haunt or my stomach?"
 
 #: data/barks.json
 msgctxt "data:barks:lines.todos_camp_1:text"
 msgid "Fueguito. Por fin algo que no quiere matarnos."
-msgstr ""
+msgstr "A little fire. At last, something that's on our side."
 
 #: data/barks.json
 msgctxt "data:barks:lines.todos_camp_2:text"
 msgid "Quien ronque hace la primera guardia."
-msgstr ""
+msgstr "Whoever snores takes first watch."
 
 #: data/barks.json
 msgctxt "data:barks:lines.todos_camp_3:text"
 msgid "Si oyen llorar, no es de nosotros. Creo."
-msgstr ""
+msgstr "If you hear crying, it isn't one of us. I think."
 
 #: data/barks.json
 msgctxt "data:barks:lines.todos_camp_4:text"
 msgid "Un rato de paz. No lo digan muy duro."
-msgstr ""
+msgstr "A bit of peace. Don't say it too loud."
 
 #: data/barks.json
 msgctxt "data:barks:lines.todos_camp_5:text"
 msgid "¿Quién se sienta de espaldas a lo oscuro? Yo no."
-msgstr ""
+msgstr "Who's sitting with their back to the dark? Not me."
 
 #: data/barks.json
 msgctxt "data:barks:lines.todos_victory_1:text"
 msgid "Uno menos. Faltan todos."
-msgstr ""
+msgstr "One down. All of them to go."
 
 #: data/barks.json
 msgctxt "data:barks:lines.todos_victory_2:text"
 msgid "¿Eso era todo? No contesten."
-msgstr ""
+msgstr "Was that all? Don't answer."
 
 #: data/barks.json
 msgctxt "data:barks:lines.todos_victory_3:text"
 msgid "Nadie nos va a creer esto en la pulpería."
-msgstr ""
+msgstr "Nobody at the pulpería is going to believe this."
 
 #: data/barks.json
 msgctxt "data:barks:lines.todos_victory_4:text"
 msgid "Ganamos. Se siente como perder, pero con plata."
-msgstr ""
+msgstr "We won. It feels like losing, but with money."
 
 #: data/barks.json
 msgctxt "data:barks:lines.todos_victory_5:text"
 msgid "Respiren hondo. No, mejor no: huele feo."
-msgstr ""
+msgstr "Deep breaths. No, better not: it stinks."
 
 #: data/barks.json
 msgctxt "data:barks:lines.todos_retreat_1:text"
 msgid "¡Jalemos, jalemos, jalemos!"
-msgstr ""
+msgstr "Let's go, let's go, let's go!"
 
 #: data/barks.json
 msgctxt "data:barks:lines.todos_retreat_2:text"
 msgid "No es huir: es querer llegar a viejos."
-msgstr ""
+msgstr "It's not running away: it's planning to get old."
 
 #: data/barks.json
 msgctxt "data:barks:lines.todos_retreat_3:text"
 msgid "¡Corran! ¡El orgullo lo recogemos después!"
-msgstr ""
+msgstr "Run! We'll come back for our pride later!"
 
 #: data/barks.json
 msgctxt "data:barks:lines.todos_retreat_4:text"
 msgid "¡Sálvese quien deba!"
-msgstr ""
+msgstr "Run for it! Debtors and children first!"
 
 #: data/barks.json
 msgctxt "data:barks:lines.todos_retreat_5:text"
 msgid "Mañana volvemos. O pasado. O nunca."
-msgstr ""
+msgstr "We'll come back tomorrow. Or the day after. Or never."
 
 #: data/barks.json
 msgctxt "data:barks:lines.todos_boss_1:text"
 msgid "Ese es el que manda. Se le ve en lo feo."
-msgstr ""
+msgstr "That's the one in charge. You can tell by the ugly."
 
 #: data/barks.json
 msgctxt "data:barks:lines.todos_boss_2:text"
 msgid "Diay… en los cuentos era más chiquito."
-msgstr ""
+msgstr "Diay… in the stories it was smaller."
 
 #: data/barks.json
 msgctxt "data:barks:lines.todos_boss_3:text"
 msgid "Si alguien sabe rezar, ahora es cuando."
-msgstr ""
+msgstr "If anyone knows how to pray, now's the time."
 
 #: data/barks.json
 msgctxt "data:barks:lines.todos_boss_4:text"
 msgid "A mí nadie me avisó que era de ese tamaño."
-msgstr ""
+msgstr "Nobody told me it came in that size."
 
 #: data/barks.json
 msgctxt "data:barks:lines.todos_boss_5:text"
 msgid "Buenas… ¿llegamos en mal momento?"
-msgstr ""
+msgstr "Evening… is this a bad time?"
 
 #: data/barks.json
 msgctxt "data:barks:lines.todos_quebranto_paranoia_1:text"
 msgid "Hablan de mí. Los oigo con la boca cerrada."
-msgstr ""
+msgstr "You're talking about me. I hear it, mouths shut and all."
 
 #: data/barks.json
 msgctxt "data:barks:lines.todos_quebranto_paranoia_2:text"
 msgid "¿Quién apagó la candela? ¿Quién fue?"
-msgstr ""
+msgstr "Who put out the candle? Who was it?"
 
 #: data/barks.json
 msgctxt "data:barks:lines.todos_quebranto_paranoia_3:text"
 msgid "Uno de ustedes no venía cuando salimos."
-msgstr ""
+msgstr "One of you wasn't with us when we set out."
 
 #: data/barks.json
 msgctxt "data:barks:lines.todos_quebranto_paranoia_4:text"
 msgid "No me toquen. Ya sé para quién trabajan."
-msgstr ""
+msgstr "Don't touch me. I know who you work for."
 
 #: data/barks.json
 msgctxt "data:barks:lines.todos_quebranto_cobardia_1:text"
 msgid "Yo hasta aquí llego. Déjenme en la parada."
-msgstr ""
+msgstr "This is as far as I go. Drop me at the bus stop."
 
 #: data/barks.json
 msgctxt "data:barks:lines.todos_quebranto_cobardia_2:text"
 msgid "Esto no venía en el contrato. ¡No hay contrato!"
-msgstr ""
+msgstr "This wasn't in the contract. There is no contract!"
 
 #: data/barks.json
 msgctxt "data:barks:lines.todos_quebranto_cobardia_3:text"
 msgid "Me quiero ir para la casa. Ya."
-msgstr ""
+msgstr "I want to go home. Now."
 
 #: data/barks.json
 msgctxt "data:barks:lines.todos_quebranto_cobardia_4:text"
 msgid "Ustedes sigan. Yo les cuido los bultos."
-msgstr ""
+msgstr "You all go on. I'll watch the bags."
 
 #: data/barks.json
 msgctxt "data:barks:lines.todos_quebranto_ira_ciega_1:text"
 msgid "¡Al que se me atraviese le doy! ¡Al que sea!"
-msgstr ""
+msgstr "Anyone in my way gets it! Anyone!"
 
 #: data/barks.json
 msgctxt "data:barks:lines.todos_quebranto_ira_ciega_2:text"
 msgid "¡Se acabó! ¡Se acabó la paciencia!"
-msgstr ""
+msgstr "That's it! I'm all out of patience!"
 
 #: data/barks.json
 msgctxt "data:barks:lines.todos_quebranto_ira_ciega_3:text"
 msgid "¡Quítense, que ya no distingo!"
-msgstr ""
+msgstr "Move! I can't tell you apart anymore!"
 
 #: data/barks.json
 msgctxt "data:barks:lines.todos_quebranto_ira_ciega_4:text"
 msgid "¡Toda la vida tragando! ¡Hoy no!"
-msgstr ""
+msgstr "A whole life of biting my tongue! Not today!"
 
 #: data/barks.json
 msgctxt "data:barks:lines.todos_quebranto_bravata_1:text"
 msgid "¿Miedo? ¡Que me lo presenten!"
-msgstr ""
+msgstr "Fear? Never met. Introduce us!"
 
 #: data/barks.json
 msgctxt "data:barks:lines.todos_quebranto_bravata_2:text"
 msgid "¡Alumbren bien, que quiero que me vean!"
-msgstr ""
+msgstr "More light over here! I want them to see me!"
 
 #: data/barks.json
 msgctxt "data:barks:lines.todos_quebranto_bravata_3:text"
 msgid "¡Yo puedo con todos! ¡Háganse a un lado!"
-msgstr ""
+msgstr "I can take them all! Step aside!"
 
 #: data/barks.json
 msgctxt "data:barks:lines.todos_quebranto_bravata_4:text"
 msgid "¡A mí la muerte me pide permiso!"
-msgstr ""
+msgstr "Death asks MY permission!"
 
 #: data/barks.json
 msgctxt "data:barks:lines.todos_quebranto_desesperanza_1:text"
 msgid "Ya estamos en el hueco. Solo falta la tierra."
-msgstr ""
+msgstr "We're already in the hole. All it needs is the dirt."
 
 #: data/barks.json
 msgctxt "data:barks:lines.todos_quebranto_desesperanza_2:text"
 msgid "¿Para qué? Díganme para qué."
-msgstr ""
+msgstr "What for? Somebody tell me what for."
 
 #: data/barks.json
 msgctxt "data:barks:lines.todos_quebranto_desesperanza_3:text"
 msgid "Nadie va a venir por nosotros. Nadie."
-msgstr ""
+msgstr "Nobody is coming for us. Nobody."
 
 #: data/barks.json
 msgctxt "data:barks:lines.todos_quebranto_desesperanza_4:text"
 msgid "Esta casa nos mastica despacito."
-msgstr ""
+msgstr "This house chews us nice and slow."
 
 #: data/barks.json
 msgctxt "data:barks:lines.todos_quebranto_nervios_1:text"
 msgid "Las manos no me hacen caso. No me hacen caso."
-msgstr ""
+msgstr "My hands won't listen. They won't listen."
 
 #: data/barks.json
 msgctxt "data:barks:lines.todos_quebranto_nervios_2:text"
 msgid "¿Oyeron? ¿Oyeron? ¿Nadie oyó?"
-msgstr ""
+msgstr "Did you hear? Did you hear? Nobody heard?"
 
 #: data/barks.json
 msgctxt "data:barks:lines.todos_quebranto_nervios_3:text"
 msgid "Uno, dos, tres… uno, dos… ¿por dónde iba?"
-msgstr ""
+msgstr "One, two, three… one, two… where was I?"
 
 #: data/barks.json
 msgctxt "data:barks:lines.todos_quebranto_nervios_4:text"
 msgid "Aquí no hay aire. ¿Por qué no hay aire?"
-msgstr ""
+msgstr "There's no air in here. Why is there no air?"
 
 #: data/barks.json
 msgctxt "data:barks:lines.todos_quebranto_fatalismo_1:text"
 msgid "Ya me vi en el cajón. Me quedaba bien."
-msgstr ""
+msgstr "I saw myself in the coffin. It suited me."
 
 #: data/barks.json
 msgctxt "data:barks:lines.todos_quebranto_fatalismo_2:text"
 msgid "Esto estaba escrito. Y con mala letra."
-msgstr ""
+msgstr "It was written. In terrible handwriting, too."
 
 #: data/barks.json
 msgctxt "data:barks:lines.todos_quebranto_fatalismo_3:text"
 msgid "Al que nace pa' tamal, del cielo le caen las hojas."
-msgstr ""
+msgstr "Born to be a tamal? Heaven sends down the leaves."
 
 #: data/barks.json
 msgctxt "data:barks:lines.todos_quebranto_fatalismo_4:text"
 msgid "No se apuren por mí. Ya saqué ficha."
-msgstr ""
+msgstr "Don't rush on my account. I've taken a number."
 
 #: data/barks.json
 msgctxt "data:barks:lines.todos_quebrado_paranoia_1:text"
 msgid "¿Por qué me mira así?"
-msgstr ""
+msgstr "Why are you looking at me like that?"
 
 #: data/barks.json
 msgctxt "data:barks:lines.todos_quebrado_paranoia_2:text"
 msgid "Ese remedio huele raro."
-msgstr ""
+msgstr "That medicine smells funny."
 
 #: data/barks.json
 msgctxt "data:barks:lines.todos_quebrado_paranoia_3:text"
 msgid "Conté los cuchillos. Falta uno."
-msgstr ""
+msgstr "I counted the knives. One's missing."
 
 #: data/barks.json
 msgctxt "data:barks:lines.todos_quebrado_cobardia_1:text"
 msgid "¿Y si nos hacemos los muertos?"
-msgstr ""
+msgstr "What if we play dead?"
 
 #: data/barks.json
 msgctxt "data:barks:lines.todos_quebrado_cobardia_2:text"
 msgid "Vaya usted adelante. Insisto."
-msgstr ""
+msgstr "You go first. I insist."
 
 #: data/barks.json
 msgctxt "data:barks:lines.todos_quebrado_cobardia_3:text"
 msgid "Se me olvidó algo. Allá afuera."
-msgstr ""
+msgstr "I forgot something. Outside."
 
 #: data/barks.json
 msgctxt "data:barks:lines.todos_quebrado_ira_ciega_1:text"
 msgid "¡¿Quién sigue?!"
-msgstr ""
+msgstr "Who's next?!"
 
 #: data/barks.json
 msgctxt "data:barks:lines.todos_quebrado_ira_ciega_2:text"
 msgid "¡No me pidan calma!"
-msgstr ""
+msgstr "Don't tell me to calm down!"
 
 #: data/barks.json
 msgctxt "data:barks:lines.todos_quebrado_ira_ciega_3:text"
 msgid "¡Todo lo que respire me debe algo!"
-msgstr ""
+msgstr "Everything that breathes owes me!"
 
 #: data/barks.json
 msgctxt "data:barks:lines.todos_quebrado_bravata_1:text"
 msgid "¡Fíjense bien, que no repito!"
-msgstr ""
+msgstr "Watch closely, I won't do it twice!"
 
 #: data/barks.json
 msgctxt "data:barks:lines.todos_quebrado_bravata_2:text"
 msgid "¡Con una mano! ¡Miren, con una mano!"
-msgstr ""
+msgstr "One hand! Look, just one hand!"
 
 #: data/barks.json
 msgctxt "data:barks:lines.todos_quebrado_bravata_3:text"
 msgid "Cuando cuenten esto, exageren."
-msgstr ""
+msgstr "When you tell this story, exaggerate."
 
 #: data/barks.json
 msgctxt "data:barks:lines.todos_quebrado_desesperanza_1:text"
 msgid "Da igual dónde pegue."
-msgstr ""
+msgstr "Doesn't matter where I hit."
 
 #: data/barks.json
 msgctxt "data:barks:lines.todos_quebrado_desesperanza_2:text"
 msgid "Qué largo se hace esto."
-msgstr ""
+msgstr "This is taking so long."
 
 #: data/barks.json
 msgctxt "data:barks:lines.todos_quebrado_desesperanza_3:text"
 msgid "Ya ni el miedo me hace compañía."
-msgstr ""
+msgstr "Not even the fear keeps me company now."
 
 #: data/barks.json
 msgctxt "data:barks:lines.todos_quebrado_nervios_1:text"
 msgid "Ya casi, ya casi, ya casi."
-msgstr ""
+msgstr "Almost, almost, almost."
 
 #: data/barks.json
 msgctxt "data:barks:lines.todos_quebrado_nervios_2:text"
 msgid "No me hablen, que se me cae todo."
-msgstr ""
+msgstr "Don't talk to me, I'll drop everything."
 
 #: data/barks.json
 msgctxt "data:barks:lines.todos_quebrado_nervios_3:text"
 msgid "¡¿Qué fue eso?! Ah. Fui yo."
-msgstr ""
+msgstr "What was that?! Oh. It was me."
 
 #: data/barks.json
 msgctxt "data:barks:lines.todos_quebrado_fatalismo_1:text"
 msgid "Si me toca, me toca."
-msgstr ""
+msgstr "If it's my turn, it's my turn."
 
 #: data/barks.json
 msgctxt "data:barks:lines.todos_quebrado_fatalismo_2:text"
 msgid "En mi vela, que no falte el café."
-msgstr ""
+msgstr "At my wake, don't run out of coffee."
 
 #: data/barks.json
 msgctxt "data:barks:lines.todos_quebrado_fatalismo_3:text"
 msgid "Hoy es buen día. Para irse al otro lado."
-msgstr ""
+msgstr "It's a lovely day. For crossing over."
 
 #: data/barks.json
 msgctxt "data:barks:lines.todos_virtud_serenidad_1:text"
 msgid "Despacio. El miedo también se cansa."
-msgstr ""
+msgstr "Easy. Fear gets tired too."
 
 #: data/barks.json
 msgctxt "data:barks:lines.todos_virtud_serenidad_2:text"
 msgid "Ya oí lo peor. Ahora oigo el río."
-msgstr ""
+msgstr "I've heard the worst. Now I hear the river."
 
 #: data/barks.json
 msgctxt "data:barks:lines.todos_virtud_serenidad_3:text"
 msgid "Respiro. Sigo aquí. Sigamos."
-msgstr ""
+msgstr "I breathe. I'm still here. On we go."
 
 #: data/barks.json
 msgctxt "data:barks:lines.todos_virtud_firmeza_1:text"
 msgid "De aquí no me mueve ni el abuelo."
-msgstr ""
+msgstr "Not even the old man could move me from here."
 
 #: data/barks.json
 msgctxt "data:barks:lines.todos_virtud_firmeza_2:text"
 msgid "Que pegue. Yo estaba aquí primero."
-msgstr ""
+msgstr "Let it hit me. I was here first."
 
 #: data/barks.json
 msgctxt "data:barks:lines.todos_virtud_firmeza_3:text"
 msgid "Tengo raíces de higuerón. Empuje, pues."
-msgstr ""
+msgstr "I have roots like a fig tree. Go on, push."
 
 #: data/barks.json
 msgctxt "data:barks:lines.todos_virtud_valentia_1:text"
 msgid "Tengo miedo. Y voy igual."
-msgstr ""
+msgstr "I'm scared. And I'm going anyway."
 
 #: data/barks.json
 msgctxt "data:barks:lines.todos_virtud_valentia_2:text"
 msgid "¡Vengan en fila, que hay para todos!"
-msgstr ""
+msgstr "Form a line! There's enough for everybody!"
 
 #: data/barks.json
 msgctxt "data:barks:lines.todos_virtud_valentia_3:text"
 msgid "Si alguien tiene que entrar, entro yo."
-msgstr ""
+msgstr "If somebody has to go in, it'll be me."
 
 #: data/barks.json
 msgctxt "data:barks:lines.todos_virtud_punteria_1:text"
 msgid "Ya le vi el hueco. Ahí mismo."
-msgstr ""
+msgstr "I see the gap. Right there."
 
 #: data/barks.json
 msgctxt "data:barks:lines.todos_virtud_punteria_2:text"
 msgid "Se me aclaró todo. Hasta la puntería."
-msgstr ""
+msgstr "It all came clear. Even my aim."
 
 #: data/barks.json
 msgctxt "data:barks:lines.todos_virtud_punteria_3:text"
 msgid "Yo no parpadeo. Que parpadee el otro."
-msgstr ""
+msgstr "I don't blink. Let the other one blink."
 
 #: data/barks.json
 msgctxt "data:barks:lines.todos_virtud_esperanza_1:text"
 msgid "Vamos a salir. Y lo vamos a contar mal."
-msgstr ""
+msgstr "We'll get out. And we'll tell it all wrong."
 
 #: data/barks.json
 msgctxt "data:barks:lines.todos_virtud_esperanza_2:text"
 msgid "Afuera está amaneciendo. Créanme."
-msgstr ""
+msgstr "It's getting light outside. Trust me."
 
 #: data/barks.json
 msgctxt "data:barks:lines.todos_virtud_esperanza_3:text"
 msgid "Falta menos que ayer. ¡Arriba!"
-msgstr ""
+msgstr "Less to go than yesterday. Up!"
 
 #: data/barks.json
 msgctxt "data:barks:lines.todos_virtud_vigor_1:text"
 msgid "¡Me volvió el alma al cuerpo! Y con hambre."
-msgstr ""
+msgstr "My soul's back in my body! And it's hungry."
 
 #: data/barks.json
 msgctxt "data:barks:lines.todos_virtud_vigor_2:text"
 msgid "¡Ni me duele! Mañana sí, pero hoy no."
-msgstr ""
+msgstr "Doesn't even hurt! Tomorrow it will. Not today."
 
 #: data/barks.json
 msgctxt "data:barks:lines.todos_virtud_vigor_3:text"
 msgid "Segundo aire. El primero estaba malo."
-msgstr ""
+msgstr "Second wind. The first one was no good."
 
 #: data/barks.json
 msgctxt "data:barks:lines.todos_virtud_abnegacion_1:text"
 msgid "Detrás de mí. Todos."
-msgstr ""
+msgstr "Behind me. All of you."
 
 #: data/barks.json
 msgctxt "data:barks:lines.todos_virtud_abnegacion_2:text"
 msgid "Ese golpe es mío. Ustedes sigan."
-msgstr ""
+msgstr "That hit is mine. You keep going."
 
 #: data/barks.json
 msgctxt "data:barks:lines.todos_virtud_abnegacion_3:text"
 msgid "Si alguien paga, pago yo."
-msgstr ""
+msgstr "If somebody pays, I pay."
 
 #: data/barks.json
 msgctxt "data:barks:lines.todos_bond_compadres_1:text"
 msgid "{name}, usted y yo salimos de esta."
-msgstr ""
+msgstr "{name}, you and I are getting out of this."
 
 #: data/barks.json
 msgctxt "data:barks:lines.todos_bond_compadres_2:text"
 msgid "Con {name} voy hasta donde se acabe la calle."
-msgstr ""
+msgstr "With {name}, I'll go till the road runs out."
 
 #: data/barks.json
 msgctxt "data:barks:lines.todos_bond_compadres_3:text"
 msgid "{name} me cuida la espalda. Y yo la suya."
-msgstr ""
+msgstr "{name} has my back. And the other way round."
 
 #: data/barks.json
 msgctxt "data:barks:lines.todos_bond_compadres_4:text"
 msgid "Cuando salgamos, {name}, invito yo."
-msgstr ""
+msgstr "When we get out, {name}, I'm buying."
 
 #: data/barks.json
 msgctxt "data:barks:lines.todos_bond_pleito_1:text"
 msgid "{name}, usted y yo vamos a hablar. Afuera."
-msgstr ""
+msgstr "{name}, you and I are going to talk. Outside."
 
 #: data/barks.json
 msgctxt "data:barks:lines.todos_bond_pleito_2:text"
 msgid "Con {name} no vuelvo a compartir ni el café."
-msgstr ""
+msgstr "I'm never sharing even a coffee with {name} again."
 
 #: data/barks.json
 msgctxt "data:barks:lines.todos_bond_pleito_3:text"
 msgid "Díganle a {name} que no le hablo."
-msgstr ""
+msgstr "Somebody tell {name} we're not speaking."
 
 #: data/barks.json
 msgctxt "data:barks:lines.todos_bond_pleito_4:text"
 msgid "Si {name} vuelve a tocar mis cosas, arde Troya."
-msgstr ""
+msgstr "If {name} touches my things again, Troy burns."
 
 #: data/barks.json
 msgctxt "data:barks:lines.todos_ally_dead_compadres_1:text"
 msgid "¡{name}! ¡No, no! ¡Teníamos un trato!"
-msgstr ""
+msgstr "{name}! No, no! We had a deal!"
 
 #: data/barks.json
 msgctxt "data:barks:lines.todos_ally_dead_compadres_2:text"
 msgid "Me dejó la mitad del camino, {name}. La más larga."
-msgstr ""
+msgstr "You left me half the road, {name}. The longer half."
 
 #: data/barks.json
 msgctxt "data:barks:lines.todos_ally_dead_compadres_3:text"
 msgid "Mitad de lo mío era de {name}. Mitad de mí también."
-msgstr ""
+msgstr "Half of all I had was {name}'s. Half of me, too."
 
 #: data/barks.json
 msgctxt "data:barks:lines.todos_ally_dead_pleito_1:text"
 msgid "{name}… ni para el pleito me esperó."
-msgstr ""
+msgstr "{name}… you couldn't even wait to finish the fight."
 
 #: data/barks.json
 msgctxt "data:barks:lines.todos_ally_dead_pleito_2:text"
 msgid "Yo quería ganarle la discusión, {name}. No esto."
-msgstr ""
+msgstr "I wanted to win the argument, {name}. Not this."
 
 #: data/barks.json
 msgctxt "data:barks:lines.todos_ally_dead_pleito_3:text"
 msgid "{name}, yo le iba a pedir perdón. Mañana."
-msgstr ""
+msgstr "{name}, I was going to say I'm sorry. Tomorrow."
 
 #: data/barks.json
 msgctxt "data:barks:lines.campesino_crit_dealt_1:text"
 msgid "¡Chapeado, y sin cobrar el jornal!"
-msgstr ""
+msgstr "Field cleared, and I haven't even been paid!"
 
 #: data/barks.json
 msgctxt "data:barks:lines.campesino_crit_dealt_2:text"
 msgid "¡La mala hierba se arranca de raíz!"
-msgstr ""
+msgstr "You pull a weed up by the root!"
 
 #: data/barks.json
 msgctxt "data:barks:lines.campesino_crit_taken_1:text"
 msgid "¡Upa! Más duro pega el sol de marzo."
-msgstr ""
+msgstr "Oof! The March sun hits harder."
 
 #: data/barks.json
 msgctxt "data:barks:lines.campesino_al_borde_1:text"
 msgid "Todavía no, que dejé frijoles en el fuego."
-msgstr ""
+msgstr "Not yet, I left beans on the fire."
 
 #: data/barks.json
 msgctxt "data:barks:lines.campesino_al_borde_2:text"
 msgid "La tierra me llama. Dígale que llame mañana."
-msgstr ""
+msgstr "The earth is calling me. Tell it to try tomorrow."
 
 #: data/barks.json
 msgctxt "data:barks:lines.campesino_ally_dead_1:text"
 msgid "Vaya con Dios, {name}. Yo le cuido la milpa."
-msgstr ""
+msgstr "Go with God, {name}. I'll mind your cornfield."
 
 #: data/barks.json
 msgctxt "data:barks:lines.campesino_light_low_1:text"
 msgid "En mi finca hay noches así. Nadie sale."
-msgstr ""
+msgstr "We get nights like this on my farm. Nobody goes out."
 
 #: data/barks.json
 msgctxt "data:barks:lines.campesino_hunger_1:text"
 msgid "Ni una tortilla. Ni el recuerdo de una tortilla."
-msgstr ""
+msgstr "Not one tortilla. Not the memory of a tortilla."
 
 #: data/barks.json
 msgctxt "data:barks:lines.campesino_camp_1:text"
 msgid "Arrimen los pies, que el fuego no muerde."
-msgstr ""
+msgstr "Bring your feet in close. This fire doesn't bite."
 
 #: data/barks.json
 msgctxt "data:barks:lines.campesino_camp_2:text"
 msgid "Traigo un tamal. Es uno. Somos varios."
-msgstr ""
+msgstr "I brought a tamal. One. There are several of us."
 
 #: data/barks.json
 msgctxt "data:barks:lines.campesino_victory_1:text"
 msgid "Terreno limpio. Mañana sembramos."
-msgstr ""
+msgstr "Ground's clear. Tomorrow we plant."
 
 #: data/barks.json
 msgctxt "data:barks:lines.campesino_victory_2:text"
 msgid "Cumplido el jornal. ¿Quién paga? Nadie, ¿verdad?"
-msgstr ""
+msgstr "Day's work done. Who's paying? Nobody, right?"
 
 #: data/barks.json
 msgctxt "data:barks:lines.campesino_retreat_1:text"
 msgid "¡Al monte, que el monte sí nos conoce!"
-msgstr ""
+msgstr "To the brush! At least the brush knows us!"
 
 #: data/barks.json
 msgctxt "data:barks:lines.campesino_boss_1:text"
 msgid "Con peores capataces he tratado."
-msgstr ""
+msgstr "I've worked for worse foremen."
 
 #: data/barks.json
 msgctxt "data:barks:lines.campesino_virtud_1:text"
 msgid "A mí me ha llovido más feo, y coseché."
-msgstr ""
+msgstr "I've seen worse rain, and I got the crop in."
 
 #: data/barks.json
 msgctxt "data:barks:lines.abuela_crit_dealt_1:text"
 msgid "¡Y todavía me queda la otra chancleta!"
-msgstr ""
+msgstr "And I've still got the other flip-flop!"
 
 #: data/barks.json
 msgctxt "data:barks:lines.abuela_crit_dealt_2:text"
 msgid "¡Eso le pasa por no saludar!"
-msgstr ""
+msgstr "That's what you get for not saying hello!"
 
 #: data/barks.json
 msgctxt "data:barks:lines.abuela_crit_taken_1:text"
 msgid "¡Igualado! ¿Así le enseñaron en su casa?"
-msgstr ""
+msgstr "The nerve! Is that how they raised you?"
 
 #: data/barks.json
 msgctxt "data:barks:lines.abuela_al_borde_1:text"
 msgid "Yo no me muero sin dejar la cocina limpia."
-msgstr ""
+msgstr "I'm not dying and leaving a dirty kitchen."
 
 #: data/barks.json
 msgctxt "data:barks:lines.abuela_al_borde_2:text"
 msgid "Tranquilos, mis amores. Solo me estoy sentando."
-msgstr ""
+msgstr "It's all right, my loves. I'm only sitting down."
 
 #: data/barks.json
 msgctxt "data:barks:lines.abuela_ally_dead_1:text"
 msgid "Ay, {name}… y ni almorzó."
-msgstr ""
+msgstr "Ay, {name}… and without any lunch."
 
 #: data/barks.json
 msgctxt "data:barks:lines.abuela_light_low_1:text"
 msgid "Prendan algo, que se me enfría el alma."
-msgstr ""
+msgstr "Light something. My soul is catching cold."
 
 #: data/barks.json
 msgctxt "data:barks:lines.abuela_hunger_1:text"
 msgid "¿Y aquí nadie ha comido? ¡Qué vergüenza!"
-msgstr ""
+msgstr "And nobody here has eaten? For shame!"
 
 #: data/barks.json
 msgctxt "data:barks:lines.abuela_camp_1:text"
 msgid "El que no come no duerme. Hay sopa."
-msgstr ""
+msgstr "Nobody sleeps on an empty stomach. There's soup."
 
 #: data/barks.json
 msgctxt "data:barks:lines.abuela_camp_2:text"
 msgid "Pónganse suéter. Los espantos, pase; el sereno, no."
-msgstr ""
+msgstr "Sweaters on. Haunts I'll allow; the night air, no."
 
 #: data/barks.json
 msgctxt "data:barks:lines.abuela_victory_1:text"
 msgid "¿Ve? Con buenos modales todo se arregla."
-msgstr ""
+msgstr "You see? Good manners fix everything."
 
 #: data/barks.json
 msgctxt "data:barks:lines.abuela_victory_2:text"
 msgid "Recojan ese reguero antes de irnos."
-msgstr ""
+msgstr "Pick up this mess before we go."
 
 #: data/barks.json
 msgctxt "data:barks:lines.abuela_retreat_1:text"
 msgid "¡Nos vamos! ¡Y no me corran con cuchillos!"
-msgstr ""
+msgstr "We're leaving! And no running with knives!"
 
 #: data/barks.json
 msgctxt "data:barks:lines.abuela_boss_1:text"
 msgid "Lo que a usted le faltó de chiquito fue sopa."
-msgstr ""
+msgstr "What you never got as a child was soup."
 
 #: data/barks.json
 msgctxt "data:barks:lines.abuela_virtud_1:text"
 msgid "Yo crié a siete. Esto es un martes."
-msgstr ""
+msgstr "I raised seven. This is a Tuesday."
 
 #: data/barks.json
 msgctxt "data:barks:lines.tecnologo_crit_dealt_1:text"
 msgid "¡Crítico en producción, mae!"
-msgstr ""
+msgstr "Critical in production, mae!"
 
 #: data/barks.json
 msgctxt "data:barks:lines.tecnologo_crit_dealt_2:text"
 msgid "¡Exploit confirmado! Ni lo documenten."
-msgstr ""
+msgstr "Exploit confirmed! Don't even document it."
 
 #: data/barks.json
 msgctxt "data:barks:lines.tecnologo_crit_taken_1:text"
 msgid "¡Mae, eso no salió en el testing!"
-msgstr ""
+msgstr "Mae, that never came up in testing!"
 
 #: data/barks.json
 msgctxt "data:barks:lines.tecnologo_al_borde_1:text"
 msgid "Batería al uno por ciento. No me apaguen."
-msgstr ""
+msgstr "Battery at one percent. Don't turn me off."
 
 #: data/barks.json
 msgctxt "data:barks:lines.tecnologo_al_borde_2:text"
 msgid "Si me muero, bórrenme el historial."
-msgstr ""
+msgstr "If I die, delete my history."
 
 #: data/barks.json
 msgctxt "data:barks:lines.tecnologo_ally_dead_1:text"
 msgid "{name}, respondé. {name}… perdimos la señal."
-msgstr ""
+msgstr "{name}, answer me. {name}… we lost the signal."
 
 #: data/barks.json
 msgctxt "data:barks:lines.tecnologo_light_low_1:text"
 msgid "Modo oscuro, y sin botón para quitarlo."
-msgstr ""
+msgstr "Dark mode, and no button to turn it off."
 
 #: data/barks.json
 msgctxt "data:barks:lines.tecnologo_hunger_1:text"
 msgid "Ando en modo ahorro. Ocupo un pinto urgente."
-msgstr ""
+msgstr "I'm on power saving. I need gallo pinto, urgently."
 
 #: data/barks.json
 msgctxt "data:barks:lines.tecnologo_camp_1:text"
 msgid "¿Fuego sin enchufe? Qué tecnología, mae."
-msgstr ""
+msgstr "Fire without a plug? What technology, mae."
 
 #: data/barks.json
 msgctxt "data:barks:lines.tecnologo_camp_2:text"
 msgid "Cero barras de señal. Qué paz y qué susto."
-msgstr ""
+msgstr "Zero bars. So peaceful. So terrifying."
 
 #: data/barks.json
 msgctxt "data:barks:lines.tecnologo_victory_1:text"
 msgid "Bug cerrado. Que nadie lo vuelva a abrir."
-msgstr ""
+msgstr "Bug closed. Nobody reopen it."
 
 #: data/barks.json
 msgctxt "data:barks:lines.tecnologo_victory_2:text"
 msgid "Funcionó y no sé por qué. No toquen nada."
-msgstr ""
+msgstr "It worked and I don't know why. Touch nothing."
 
 #: data/barks.json
 msgctxt "data:barks:lines.tecnologo_retreat_1:text"
 msgid "¡Abortar, abortar! ¡Control zeta a todo!"
-msgstr ""
+msgstr "Abort, abort! Control-Z everything!"
 
 #: data/barks.json
 msgctxt "data:barks:lines.tecnologo_boss_1:text"
 msgid "Mae, ¿y a ese quién le dio permisos de admin?"
-msgstr ""
+msgstr "Mae, who gave that thing admin rights?"
 
 #: data/barks.json
 msgctxt "data:barks:lines.tecnologo_virtud_1:text"
 msgid "Reinicié por dentro. Ahora sí corro fino."
-msgstr ""
+msgstr "Rebooted myself. Running smooth now."
 
 #: data/barks.json
 msgctxt "data:barks:lines.montador_crit_dealt_1:text"
 msgid "¡Ocho segundos! ¡Y me sobraron seis!"
-msgstr ""
+msgstr "Eight seconds! And I had six to spare!"
 
 #: data/barks.json
 msgctxt "data:barks:lines.montador_crit_dealt_2:text"
 msgid "¡Uepa! ¡Que suene la cimarrona!"
-msgstr ""
+msgstr "Uepa! Strike up the band!"
 
 #: data/barks.json
 msgctxt "data:barks:lines.montador_crit_taken_1:text"
 msgid "Más feo me han botado, y con público."
-msgstr ""
+msgstr "I've been thrown uglier, and with a crowd watching."
 
 #: data/barks.json
 msgctxt "data:barks:lines.montador_al_borde_1:text"
 msgid "¡No me saquen del redondel, que me agarro!"
-msgstr ""
+msgstr "Don't carry me out of the ring, I'll hang on!"
 
 #: data/barks.json
 msgctxt "data:barks:lines.montador_al_borde_2:text"
 msgid "Caí de pie. Más o menos. Bueno, caí."
-msgstr ""
+msgstr "I landed on my feet. More or less. Fine, I landed."
 
 #: data/barks.json
 msgctxt "data:barks:lines.montador_ally_dead_1:text"
 msgid "Quítense el sombrero. Se nos fue {name}."
-msgstr ""
+msgstr "Hats off. We've lost {name}."
 
 #: data/barks.json
 msgctxt "data:barks:lines.montador_light_low_1:text"
 msgid "Toro que no se ve, toro que embiste."
-msgstr ""
+msgstr "The bull you can't see is the one that charges."
 
 #: data/barks.json
 msgctxt "data:barks:lines.montador_hunger_1:text"
 msgid "Me comería el toro con todo y mecate."
-msgstr ""
+msgstr "I could eat the bull, rope and all."
 
 #: data/barks.json
 msgctxt "data:barks:lines.montador_camp_1:text"
 msgid "En Zapote a esta hora apenas empieza la fiesta."
-msgstr ""
+msgstr "In Zapote, the party's just starting at this hour."
 
 #: data/barks.json
 msgctxt "data:barks:lines.montador_camp_2:text"
 msgid "Cada cicatriz tiene su cuento. Siéntense."
-msgstr ""
+msgstr "Every scar has its story. Have a seat."
 
 #: data/barks.json
 msgctxt "data:barks:lines.montador_victory_1:text"
 msgid "¡Otro que mordió el polvo! ¡Música!"
-msgstr ""
+msgstr "Another one bites the dust! Music!"
 
 #: data/barks.json
 msgctxt "data:barks:lines.montador_victory_2:text"
 msgid "Saluden a la gradería. ¿No hay? Igual saluden."
-msgstr ""
+msgstr "Wave to the stands. No stands? Wave anyway."
 
 #: data/barks.json
 msgctxt "data:barks:lines.montador_retreat_1:text"
 msgid "¡A la barrera, a la barrera!"
-msgstr ""
+msgstr "Over the fence! Over the fence!"
 
 #: data/barks.json
 msgctxt "data:barks:lines.montador_boss_1:text"
 msgid "A ese toro lo monto yo. O él a mí."
-msgstr ""
+msgstr "I'm riding that bull. Or it's riding me."
 
 #: data/barks.json
 msgctxt "data:barks:lines.montador_virtud_1:text"
 msgid "Se me quitó el temblor. ¡Abran el portón!"
-msgstr ""
+msgstr "I've stopped shaking. Open the gate!"
 
 #: data/barks.json
 msgctxt "data:barks:lines.guachiman_crit_dealt_1:text"
 msgid "¡Circulando! ¡Aquí no se puede parquear!"
-msgstr ""
+msgstr "Move along! No parking here!"
 
 #: data/barks.json
 msgctxt "data:barks:lines.guachiman_crit_dealt_2:text"
 msgid "¡Eso queda anotado en la bitácora!"
-msgstr ""
+msgstr "That's going in the duty log!"
 
 #: data/barks.json
 msgctxt "data:barks:lines.guachiman_crit_taken_1:text"
 msgid "Eso es agresión a la autoridad. Casi autoridad."
-msgstr ""
+msgstr "That's assaulting an officer. Nearly an officer."
 
 #: data/barks.json
 msgctxt "data:barks:lines.guachiman_al_borde_1:text"
 msgid "No puedo caer: nadie me ha firmado el relevo."
-msgstr ""
+msgstr "I can't go down: nobody has signed my relief."
 
 #: data/barks.json
 msgctxt "data:barks:lines.guachiman_al_borde_2:text"
 msgid "Central, aquí unidad uno… ¿Central?"
-msgstr ""
+msgstr "Control, this is unit one… Control?"
 
 #: data/barks.json
 msgctxt "data:barks:lines.guachiman_ally_dead_1:text"
 msgid "Anoto la hora. {name}, aquí termina su turno."
-msgstr ""
+msgstr "Noting the time. {name}, your shift ends here."
 
 #: data/barks.json
 msgctxt "data:barks:lines.guachiman_light_low_1:text"
 msgid "Linterna en mano. De noche cobro igual."
-msgstr ""
+msgstr "Flashlight in hand. Nights pay the same."
 
 #: data/barks.json
 msgctxt "data:barks:lines.guachiman_hunger_1:text"
 msgid "Doce horas de turno y ni un pancito, jefe."
-msgstr ""
+msgstr "Twelve hours on shift and not one bun, chief."
 
 #: data/barks.json
 msgctxt "data:barks:lines.guachiman_camp_1:text"
 msgid "Duerman ustedes. Yo de noche no sé cómo."
-msgstr ""
+msgstr "You sleep. At night, I don't know how."
 
 #: data/barks.json
 msgctxt "data:barks:lines.guachiman_camp_2:text"
 msgid "Café hay. Del termo. De ayer."
-msgstr ""
+msgstr "There's coffee. From the thermos. From yesterday."
 
 #: data/barks.json
 msgctxt "data:barks:lines.guachiman_victory_1:text"
 msgid "Sin novedad. Bueno, una: ganamos."
-msgstr ""
+msgstr "Nothing to report. Well, one thing: we won."
 
 #: data/barks.json
 msgctxt "data:barks:lines.guachiman_victory_2:text"
 msgid "Despejado. Con gusto les cuido el carro."
-msgstr ""
+msgstr "All clear. Happy to keep an eye on your car."
 
 #: data/barks.json
 msgctxt "data:barks:lines.guachiman_retreat_1:text"
 msgid "¡Evacúen en orden! ¡Qué orden, corran!"
-msgstr ""
+msgstr "Evacuate in an orderly fashion! Never mind orderly, run!"
 
 #: data/barks.json
 msgctxt "data:barks:lines.guachiman_boss_1:text"
 msgid "Buenas noches. ¿Usted con quién viene?"
-msgstr ""
+msgstr "Good evening. And you're here with…?"
 
 #: data/barks.json
 msgctxt "data:barks:lines.guachiman_virtud_1:text"
 msgid "Turno doble. Esto ya ni me asusta: me aburre."
-msgstr ""
+msgstr "Double shift. This doesn't scare me now: it bores me."
 
 #: data/barks.json
 msgctxt "data:barks:lines.medica_josefina_crit_dealt_1:text"
 msgid "Incisión limpia. Pronóstico: reservado."
-msgstr ""
+msgstr "Clean incision. Prognosis: guarded."
 
 #: data/barks.json
 msgctxt "data:barks:lines.medica_josefina_crit_dealt_2:text"
 msgid "Eso no se lo cubre el seguro."
-msgstr ""
+msgstr "Your insurance won't cover that."
 
 #: data/barks.json
 msgctxt "data:barks:lines.medica_josefina_crit_taken_1:text"
 msgid "Costilla fisurada. La mía. Qué interesante."
-msgstr ""
+msgstr "Cracked rib. Mine. How interesting."
 
 #: data/barks.json
 msgctxt "data:barks:lines.medica_josefina_al_borde_1:text"
 msgid "Me autodiagnostico: mal. Sigamos."
-msgstr ""
+msgstr "Self-diagnosis: poor. Let's continue."
 
 #: data/barks.json
 msgctxt "data:barks:lines.medica_josefina_al_borde_2:text"
 msgid "Presión baja, sarcasmo estable."
-msgstr ""
+msgstr "Blood pressure low, sarcasm stable."
 
 #: data/barks.json
 msgctxt "data:barks:lines.medica_josefina_ally_dead_1:text"
 msgid "Hora de la muerte… no. No la digo. {name}…"
-msgstr ""
+msgstr "Time of death… no. I won't say it. {name}…"
 
 #: data/barks.json
 msgctxt "data:barks:lines.medica_josefina_light_low_1:text"
 msgid "Con menos luz he suturado en un EBAIS."
-msgstr ""
+msgstr "I've stitched people up at the EBAIS with less light."
 
 #: data/barks.json
 msgctxt "data:barks:lines.medica_josefina_hunger_1:text"
 msgid "Glicemia baja. En cristiano: hambre."
-msgstr ""
+msgstr "Low blood sugar. In plain language: hunger."
 
 #: data/barks.json
 msgctxt "data:barks:lines.medica_josefina_camp_1:text"
 msgid "A ver esas heridas. No, “ahí va” no es un síntoma."
-msgstr ""
+msgstr "Show me those wounds. No, “so-so” is not a symptom."
 
 #: data/barks.json
 msgctxt "data:barks:lines.medica_josefina_camp_2:text"
 msgid "Agua, vendaje y a dormir. Hoy sí me entendieron la letra."
-msgstr ""
+msgstr "Water, bandages, bed. For once you could read my writing."
 
 #: data/barks.json
 msgctxt "data:barks:lines.medica_josefina_victory_1:text"
 msgid "Seguimos con pulso. Estadísticamente, una rareza."
-msgstr ""
+msgstr "We still have a pulse. Statistically, a rarity."
 
 #: data/barks.json
 msgctxt "data:barks:lines.medica_josefina_victory_2:text"
 msgid "Alta médica para todos. Hasta la próxima sala."
-msgstr ""
+msgstr "You're all discharged. Until the next room."
 
 #: data/barks.json
 msgctxt "data:barks:lines.medica_josefina_retreat_1:text"
 msgid "¡Traslado de urgencia! ¡La urgencia somos nosotros!"
-msgstr ""
+msgstr "Emergency transfer! The emergency is us!"
 
 #: data/barks.json
 msgctxt "data:barks:lines.medica_josefina_boss_1:text"
 msgid "Eso no tiene cura. Tiene cirugía."
-msgstr ""
+msgstr "There's no cure for that. There's surgery."
 
 #: data/barks.json
 msgctxt "data:barks:lines.medica_josefina_virtud_1:text"
 msgid "Pulso firme. Que pase el siguiente."
-msgstr ""
+msgstr "Steady hands. Send in the next one."
 
 #: data/barks.json
 msgctxt "data:barks:lines.curandero_crit_dealt_1:text"
 msgid "¡Andaba salado, y ahora además golpeado!"
-msgstr ""
+msgstr "You were jinxed before. Now you're jinxed and bruised!"
 
 #: data/barks.json
 msgctxt "data:barks:lines.curandero_crit_dealt_2:text"
 msgid "Eso le arde hoy y le pica hasta enero."
-msgstr ""
+msgstr "That burns today and itches until January."
 
 #: data/barks.json
 msgctxt "data:barks:lines.curandero_crit_taken_1:text"
 msgid "¡Ay! Para eso no traje monte."
-msgstr ""
+msgstr "Ow! I didn't pack an herb for that."
 
 #: data/barks.json
 msgctxt "data:barks:lines.curandero_al_borde_1:text"
 msgid "Úntenme guaro. Por fuera, y un poquito por dentro."
-msgstr ""
+msgstr "Rub me with guaro. Outside, and a little bit inside."
 
 #: data/barks.json
 msgctxt "data:barks:lines.curandero_al_borde_2:text"
 msgid "Ya soñé esto. Al final me levanto."
-msgstr ""
+msgstr "I've dreamed this one. I get up at the end."
 
 #: data/barks.json
 msgctxt "data:barks:lines.curandero_ally_dead_1:text"
 msgid "No hay mata para esto, {name}. Perdóneme."
-msgstr ""
+msgstr "There's no herb for this, {name}. Forgive me."
 
 #: data/barks.json
 msgctxt "data:barks:lines.curandero_light_low_1:text"
 msgid "Lo que anda en lo oscuro no quiere que lo nombre."
-msgstr ""
+msgstr "The thing in the dark would rather I didn't name it."
 
 #: data/barks.json
 msgctxt "data:barks:lines.curandero_hunger_1:text"
 msgid "Un tecito de zacate de limón engaña la panza."
-msgstr ""
+msgstr "A little lemongrass tea will fool a belly."
 
 #: data/barks.json
 msgctxt "data:barks:lines.curandero_camp_1:text"
 msgid "Ruda en la puerta. No hay puerta, pero se intenta."
-msgstr ""
+msgstr "Rue over the door. There's no door, but one tries."
 
 #: data/barks.json
 msgctxt "data:barks:lines.curandero_camp_2:text"
 msgid "De un trago, y no pregunten qué es."
-msgstr ""
+msgstr "All in one gulp, and don't ask what it is."
 
 #: data/barks.json
 msgctxt "data:barks:lines.curandero_victory_1:text"
 msgid "Se le salió lo malo. Y todo lo demás."
-msgstr ""
+msgstr "That got the evil out. And everything else."
 
 #: data/barks.json
 msgctxt "data:barks:lines.curandero_victory_2:text"
 msgid "Limpia completa. Son dos rojos. Mentira, tres."
-msgstr ""
+msgstr "Full cleansing. That's two thousand. I lied: three."
 
 #: data/barks.json
 msgctxt "data:barks:lines.curandero_retreat_1:text"
 msgid "¡Nos echaron mal de ojo! ¡Vámonos!"
-msgstr ""
+msgstr "We've been given the evil eye! Let's go!"
 
 #: data/barks.json
 msgctxt "data:barks:lines.curandero_boss_1:text"
 msgid "Uy. A ese no le alcanza con una limpia."
-msgstr ""
+msgstr "Ooh. One cleansing won't be enough for that one."
 
 #: data/barks.json
 msgctxt "data:barks:lines.curandero_virtud_1:text"
 msgid "Se me quitó el peso. Alguien rezó por mí."
-msgstr ""
+msgstr "The weight is gone. Somebody prayed for me."
 
 #: data/barks.json
 msgctxt "data:barks:lines.exorcista_crit_dealt_1:text"
 msgid "¡Fuera de aquí, y llévese lo que trajo!"
-msgstr ""
+msgstr "Out, and take what you brought with you!"
 
 #: data/barks.json
 msgctxt "data:barks:lines.exorcista_crit_dealt_2:text"
 msgid "¡Agua bendita del tubo! ¡Igual sirve!"
-msgstr ""
+msgstr "Holy water, from the tap! Works just the same!"
 
 #: data/barks.json
 msgctxt "data:barks:lines.exorcista_crit_taken_1:text"
 msgid "Me han insultado en latín. Esto duele más."
-msgstr ""
+msgstr "I've been insulted in Latin. This hurts more."
 
 #: data/barks.json
 msgctxt "data:barks:lines.exorcista_al_borde_1:text"
 msgid "Aún no, Señor. Me falta papeleo."
-msgstr ""
+msgstr "Not yet, Lord. I still have paperwork."
 
 #: data/barks.json
 msgctxt "data:barks:lines.exorcista_al_borde_2:text"
 msgid "Si caigo, que alguien me cierre el círculo de tiza."
-msgstr ""
+msgstr "If I fall, somebody close the chalk circle."
 
 #: data/barks.json
 msgctxt "data:barks:lines.exorcista_ally_dead_1:text"
 msgid "Descanse, {name}. La puerta se la cuido yo."
-msgstr ""
+msgstr "Rest, {name}. I'll watch the door for you."
 
 #: data/barks.json
 msgctxt "data:barks:lines.exorcista_light_low_1:text"
 msgid "Apagan la luz para que uno les pregunte quién es."
-msgstr ""
+msgstr "They put out the light so you'll ask who's there."
 
 #: data/barks.json
 msgctxt "data:barks:lines.exorcista_hunger_1:text"
 msgid "El ayuno es virtud. Esto ya es exageración."
-msgstr ""
+msgstr "Fasting is a virtue. This is overdoing it."
 
 #: data/barks.json
 msgctxt "data:barks:lines.exorcista_camp_1:text"
 msgid "Tiza alrededor. Y que a nadie le dé por barrer."
-msgstr ""
+msgstr "Chalk all around. And nobody get the urge to sweep."
 
 #: data/barks.json
 msgctxt "data:barks:lines.exorcista_camp_2:text"
 msgid "Si les hablan con mi voz, no soy yo."
-msgstr ""
+msgstr "If something speaks in my voice, it isn't me."
 
 #: data/barks.json
 msgctxt "data:barks:lines.exorcista_victory_1:text"
 msgid "Despachado. Sin factura y sin regreso."
-msgstr ""
+msgstr "Sent off. No receipt and no returns."
 
 #: data/barks.json
 msgctxt "data:barks:lines.exorcista_victory_2:text"
 msgid "Amén. Y que no se repita."
-msgstr ""
+msgstr "Amen. And let it not happen again."
 
 #: data/barks.json
 msgctxt "data:barks:lines.exorcista_retreat_1:text"
 msgid "¡Vámonos! ¡La fe no es terquedad!"
-msgstr ""
+msgstr "Let's go! Faith isn't stubbornness!"
 
 #: data/barks.json
 msgctxt "data:barks:lines.exorcista_boss_1:text"
 msgid "Diga su nombre. El de verdad."
-msgstr ""
+msgstr "Say your name. The real one."
 
 #: data/barks.json
 msgctxt "data:barks:lines.exorcista_virtud_1:text"
 msgid "Dudas tengo. Miedo ya no."
-msgstr ""
+msgstr "Doubts I have. Fear, not anymore."
 
 #: data/barks.json
 msgctxt "data:barks:lines.chaman_bribri_crit_dealt_1:text"
 msgid "El bosque también sabe defenderse."
-msgstr ""
+msgstr "The forest, too, knows how to defend itself."
 
 #: data/barks.json
 msgctxt "data:barks:lines.chaman_bribri_crit_dealt_2:text"
 msgid "Vuelva al lugar de donde lo sacaron."
-msgstr ""
+msgstr "Go back to the place they took you from."
 
 #: data/barks.json
 msgctxt "data:barks:lines.chaman_bribri_crit_taken_1:text"
 msgid "Duele. El árbol se dobla y sigue de pie."
-msgstr ""
+msgstr "It hurts. The tree bends, and goes on standing."
 
 #: data/barks.json
 msgctxt "data:barks:lines.chaman_bribri_al_borde_1:text"
 msgid "Todavía no es mi camino."
-msgstr ""
+msgstr "This is not my road yet."
 
 #: data/barks.json
 msgctxt "data:barks:lines.chaman_bribri_al_borde_2:text"
 msgid "Me sostiene lo que sembraron mis abuelas."
-msgstr ""
+msgstr "What my grandmothers planted is holding me up."
 
 #: data/barks.json
 msgctxt "data:barks:lines.chaman_bribri_ally_dead_1:text"
 msgid "{name}, aquí queda quien diga su nombre."
-msgstr ""
+msgstr "{name}, there will be someone here to say your name."
 
 #: data/barks.json
 msgctxt "data:barks:lines.chaman_bribri_light_low_1:text"
 msgid "La noche no es mala. Lo que hoy anda en ella, sí."
-msgstr ""
+msgstr "The night isn't bad. What walks in it tonight is."
 
 #: data/barks.json
 msgctxt "data:barks:lines.chaman_bribri_hunger_1:text"
 msgid "El bosque alcanza para todos. Aquí lo talaron."
-msgstr ""
+msgstr "The forest feeds everyone. Here, they cut it down."
 
 #: data/barks.json
 msgctxt "data:barks:lines.chaman_bribri_camp_1:text"
 msgid "Traje cacao. Se toma despacio y se comparte."
-msgstr ""
+msgstr "I brought cacao. We drink it slowly, and we share it."
 
 #: data/barks.json
 msgctxt "data:barks:lines.chaman_bribri_camp_2:text"
 msgid "Escuchen. Antes de esta casa, aquí hubo bosque."
-msgstr ""
+msgstr "Listen. Before this house, there was forest here."
 
 #: data/barks.json
 msgctxt "data:barks:lines.chaman_bribri_victory_1:text"
 msgid "Ya se fue. Dejemos este lugar en paz."
-msgstr ""
+msgstr "It has gone. Let us leave this place in peace."
 
 #: data/barks.json
 msgctxt "data:barks:lines.chaman_bribri_victory_2:text"
 msgid "Ganar es la mitad. Falta sanar."
-msgstr ""
+msgstr "Winning is half. The other half is healing."
 
 #: data/barks.json
 msgctxt "data:barks:lines.chaman_bribri_retreat_1:text"
 msgid "Regresar también es parte del camino."
-msgstr ""
+msgstr "Turning back is part of the road, too."
 
 #: data/barks.json
 msgctxt "data:barks:lines.chaman_bribri_boss_1:text"
 msgid "Su enfermedad es vieja: todo lo quiso suyo."
-msgstr ""
+msgstr "Its sickness is an old one: it wanted everything."
 
 #: data/barks.json
 msgctxt "data:barks:lines.chaman_bribri_virtud_1:text"
 msgid "Sibú puso cada cosa en su lugar. Este es el mío."
-msgstr ""
+msgstr "Sibú put each thing in its place. This one is mine."
 
 #: data/barks.json
 msgctxt "data:barks:lines.maestra_rural_crit_dealt_1:text"
 msgid "¡Reprobado! ¡Y sin convocatoria!"
-msgstr ""
+msgstr "You fail! And there are no retakes!"
 
 #: data/barks.json
 msgctxt "data:barks:lines.maestra_rural_crit_dealt_2:text"
 msgid "¡Saque una hoja! Examen sorpresa."
-msgstr ""
+msgstr "Take out a sheet of paper! Pop quiz."
 
 #: data/barks.json
 msgctxt "data:barks:lines.maestra_rural_crit_taken_1:text"
 msgid "¡Eso va para el cuaderno de comunicaciones!"
-msgstr ""
+msgstr "That is going in a note to your parents!"
 
 #: data/barks.json
 msgctxt "data:barks:lines.maestra_rural_al_borde_1:text"
 msgid "No he terminado la lección. Siéntense."
-msgstr ""
+msgstr "I haven't finished the lesson. Sit down."
 
 #: data/barks.json
 msgctxt "data:barks:lines.maestra_rural_al_borde_2:text"
 msgid "He cuidado recreos peores que este."
-msgstr ""
+msgstr "I've had recess duty worse than this."
 
 #: data/barks.json
 msgctxt "data:barks:lines.maestra_rural_ally_dead_1:text"
 msgid "{name}… ¿{name}? …No contesta la lista."
-msgstr ""
+msgstr "{name}… {name}? …Doesn't answer the roll."
 
 #: data/barks.json
 msgctxt "data:barks:lines.maestra_rural_light_low_1:text"
 msgid "Todos de la mano. Y nadie se suelta."
-msgstr ""
+msgstr "Everyone hold hands. And nobody lets go."
 
 #: data/barks.json
 msgctxt "data:barks:lines.maestra_rural_hunger_1:text"
 msgid "Con hambre nadie aprende. ¿Quién trajo merienda?"
-msgstr ""
+msgstr "Nobody learns hungry. Who brought a snack?"
 
 #: data/barks.json
 msgctxt "data:barks:lines.maestra_rural_camp_1:text"
 msgid "Repasemos. ¿Qué aprendimos hoy? ¿A correr?"
-msgstr ""
+msgstr "Let's review. What did we learn today? To run?"
 
 #: data/barks.json
 msgctxt "data:barks:lines.maestra_rural_camp_2:text"
 msgid "Un cuento y a dormir. El final triste me lo salto."
-msgstr ""
+msgstr "One story, then bed. I'll skip the sad ending."
 
 #: data/barks.json
 msgctxt "data:barks:lines.maestra_rural_victory_1:text"
 msgid "Carita feliz para todos. Se la ganaron."
-msgstr ""
+msgstr "Smiley faces for everyone. You earned them."
 
 #: data/barks.json
 msgctxt "data:barks:lines.maestra_rural_victory_2:text"
 msgid "Muy bien. Ahora recojan y hagan fila."
-msgstr ""
+msgstr "Very good. Now tidy up and get in line."
 
 #: data/barks.json
 msgctxt "data:barks:lines.maestra_rural_retreat_1:text"
 msgid "¡En fila y sin correr! Bueno, ¡corran!"
-msgstr ""
+msgstr "Single file and no running! All right, run!"
 
 #: data/barks.json
 msgctxt "data:barks:lines.maestra_rural_boss_1:text"
 msgid "Usted, el grande. Pase al frente."
-msgstr ""
+msgstr "You, the big one. Come up to the front."
 
 #: data/barks.json
 msgctxt "data:barks:lines.maestra_rural_virtud_1:text"
 msgid "He dado clases sin techo y sin tiza. Puedo con esto."
-msgstr ""
+msgstr "I've taught with no roof and no chalk. I can do this."
 
 #: data/barks.json
 msgctxt "data:barks:lines.pistero_motocross_crit_dealt_1:text"
 msgid "¡A fondo, mae! ¡Ni frené!"
-msgstr ""
+msgstr "Flat out, mae! Didn't even brake!"
 
 #: data/barks.json
 msgctxt "data:barks:lines.pistero_motocross_crit_dealt_2:text"
 msgid "¡Ahí le quedó la llanta marcada!"
-msgstr ""
+msgstr "That tire track is going to stay!"
 
 #: data/barks.json
 msgctxt "data:barks:lines.pistero_motocross_crit_taken_1:text"
 msgid "¡Mae, me sacaron de la pista!"
-msgstr ""
+msgstr "Mae, they ran me off the track!"
 
 #: data/barks.json
 msgctxt "data:barks:lines.pistero_motocross_al_borde_1:text"
 msgid "Fundí el motor, pero todavía rueda."
-msgstr ""
+msgstr "Blew the engine, but it still rolls."
 
 #: data/barks.json
 msgctxt "data:barks:lines.pistero_motocross_al_borde_2:text"
 msgid "No me quiten el casco. ¿Cuál casco? ¡Ay!"
-msgstr ""
+msgstr "Leave my helmet on. What helmet? Ow!"
 
 #: data/barks.json
 msgctxt "data:barks:lines.pistero_motocross_ally_dead_1:text"
 msgid "{name}, mae… esa curva no era tuya."
-msgstr ""
+msgstr "{name}, mae… that curve wasn't yours."
 
 #: data/barks.json
 msgctxt "data:barks:lines.pistero_motocross_light_low_1:text"
 msgid "Sin foco y sin freno. Un domingo normal."
-msgstr ""
+msgstr "No headlight, no brakes. A normal Sunday."
 
 #: data/barks.json
 msgctxt "data:barks:lines.pistero_motocross_hunger_1:text"
 msgid "Voy en reserva, mae. ¿Quién trae un gallo?"
-msgstr ""
+msgstr "Running on fumes, mae. Who's got a gallo?"
 
 #: data/barks.json
 msgctxt "data:barks:lines.pistero_motocross_camp_1:text"
 msgid "Apaguen todo menos el fuego. Y mi moto."
-msgstr ""
+msgstr "Turn everything off but the fire. And my bike."
 
 #: data/barks.json
 msgctxt "data:barks:lines.pistero_motocross_camp_2:text"
 msgid "Sueño con una calle sin huecos. Soñar es gratis."
-msgstr ""
+msgstr "I dream of a road with no potholes. Dreams are free."
 
 #: data/barks.json
 msgctxt "data:barks:lines.pistero_motocross_victory_1:text"
 msgid "¡Primer lugar! ¿Y el trofeo?"
-msgstr ""
+msgstr "First place! Where's the trophy?"
 
 #: data/barks.json
 msgctxt "data:barks:lines.pistero_motocross_victory_2:text"
 msgid "¡Bandera a cuadros, mae! ¡Jalemos!"
-msgstr ""
+msgstr "Checkered flag, mae! Let's roll!"
 
 #: data/barks.json
 msgctxt "data:barks:lines.pistero_motocross_retreat_1:text"
 msgid "¡Vuelta en U! ¡Gas, gas, gas!"
-msgstr ""
+msgstr "U-turn! Gas, gas, gas!"
 
 #: data/barks.json
 msgctxt "data:barks:lines.pistero_motocross_boss_1:text"
 msgid "Mae, eso no es un rival: es un tráiler."
-msgstr ""
+msgstr "Mae, that's not a rival: that's an eighteen-wheeler."
 
 #: data/barks.json
 msgctxt "data:barks:lines.pistero_motocross_virtud_1:text"
 msgid "Se me limpió el visor. Ya vi por dónde."
-msgstr ""
+msgstr "My visor's clear. I can see the line now."
 
 #: data/barks.json
 msgctxt "data:barks:lines.cazadora_cerro_crit_dealt_1:text"
 msgid "Un tiro. No gasto dos."
-msgstr ""
+msgstr "One shot. I don't spend two."
 
 #: data/barks.json
 msgctxt "data:barks:lines.cazadora_cerro_crit_dealt_2:text"
 msgid "Quieto ahí. Eso."
-msgstr ""
+msgstr "Hold still. That's it."
 
 #: data/barks.json
 msgctxt "data:barks:lines.cazadora_cerro_crit_taken_1:text"
 msgid "Me oyó llegar. No vuelve a pasar."
-msgstr ""
+msgstr "It heard me coming. That won't happen again."
 
 #: data/barks.json
 msgctxt "data:barks:lines.cazadora_cerro_al_borde_1:text"
 msgid "Encontré un rastro de sangre. Es el mío."
-msgstr ""
+msgstr "Found a blood trail. It's mine."
 
 #: data/barks.json
 msgctxt "data:barks:lines.cazadora_cerro_al_borde_2:text"
 msgid "He visto presas peores seguir caminando."
-msgstr ""
+msgstr "I've seen prey in worse shape keep walking."
 
 #: data/barks.json
 msgctxt "data:barks:lines.cazadora_cerro_ally_dead_1:text"
 msgid "{name}. Te llevo al cerro, donde hay viento."
-msgstr ""
+msgstr "{name}. I'll take you up the hill, where there's wind."
 
 #: data/barks.json
 msgctxt "data:barks:lines.cazadora_cerro_light_low_1:text"
 msgid "Cierren la boca y abran los oídos."
-msgstr ""
+msgstr "Close your mouths. Open your ears."
 
 #: data/barks.json
 msgctxt "data:barks:lines.cazadora_cerro_hunger_1:text"
 msgid "Tres días aguanto sin comer. Ustedes, no sé."
-msgstr ""
+msgstr "I can go three days without food. You, I don't know."
 
 #: data/barks.json
 msgctxt "data:barks:lines.cazadora_cerro_camp_1:text"
 msgid "Fuego chiquito. El grande llama visitas."
-msgstr ""
+msgstr "Small fire. A big one calls visitors."
 
 #: data/barks.json
 msgctxt "data:barks:lines.cazadora_cerro_camp_2:text"
 msgid "Duermo con un ojo. Escojan cuál."
-msgstr ""
+msgstr "I sleep with one eye open. Guess which."
 
 #: data/barks.json
 msgctxt "data:barks:lines.cazadora_cerro_victory_1:text"
 msgid "No se toca. Esa carne no es de Dios."
-msgstr ""
+msgstr "Don't touch it. That meat isn't God's."
 
 #: data/barks.json
 msgctxt "data:barks:lines.cazadora_cerro_victory_2:text"
 msgid "Cayó. Esperen. …Ahora sí cayó."
-msgstr ""
+msgstr "It's down. Wait. …Now it's down."
 
 #: data/barks.json
 msgctxt "data:barks:lines.cazadora_cerro_retreat_1:text"
 msgid "Contra el viento. Sin bulla. Ya."
-msgstr ""
+msgstr "Against the wind. No noise. Now."
 
 #: data/barks.json
 msgctxt "data:barks:lines.cazadora_cerro_boss_1:text"
 msgid "Huella grande, dueño grande. Igual sangra."
-msgstr ""
+msgstr "Big track, big owner. Bleeds the same."
 
 #: data/barks.json
 msgctxt "data:barks:lines.cazadora_cerro_virtud_1:text"
 msgid "Aquí la presa ya no soy yo."
-msgstr ""
+msgstr "I'm not the prey here anymore."
 
 #: data/barks.json
 msgctxt "data:barks:lines.artesano_sarchi_crit_dealt_1:text"
 msgid "¡Tallado a mano y sin garantía!"
-msgstr ""
+msgstr "Hand-carved, and no warranty!"
 
 #: data/barks.json
 msgctxt "data:barks:lines.artesano_sarchi_crit_dealt_2:text"
 msgid "¡Ese acabado no se lo da cualquiera!"
-msgstr ""
+msgstr "You won't get that finish just anywhere!"
 
 #: data/barks.json
 msgctxt "data:barks:lines.artesano_sarchi_crit_taken_1:text"
 msgid "¡Cuidado con la pieza, que es única!"
-msgstr ""
+msgstr "Careful with the piece, it's one of a kind!"
 
 #: data/barks.json
 msgctxt "data:barks:lines.artesano_sarchi_al_borde_1:text"
 msgid "Me rajé, pero siguiendo la veta."
-msgstr ""
+msgstr "I've split, but along the grain."
 
 #: data/barks.json
 msgctxt "data:barks:lines.artesano_sarchi_al_borde_2:text"
 msgid "Con cola y prensa esto pega. Creo."
-msgstr ""
+msgstr "Glue and a clamp will fix this. I think."
 
 #: data/barks.json
 msgctxt "data:barks:lines.artesano_sarchi_ally_dead_1:text"
 msgid "El cajón de {name} lo hago yo. Del mejor cedro."
-msgstr ""
+msgstr "I'll make {name}'s coffin. From the best cedar."
 
 #: data/barks.json
 msgctxt "data:barks:lines.artesano_sarchi_light_low_1:text"
 msgid "Así no se pinta ni un pétalo."
-msgstr ""
+msgstr "You couldn't paint one petal in this."
 
 #: data/barks.json
 msgctxt "data:barks:lines.artesano_sarchi_hunger_1:text"
 msgid "Me comería el aserrín con un poquito de sal."
-msgstr ""
+msgstr "I'd eat the sawdust with a little salt."
 
 #: data/barks.json
 msgctxt "data:barks:lines.artesano_sarchi_camp_1:text"
 msgid "Esta leña es cedro. Que el cedro me perdone."
-msgstr ""
+msgstr "This firewood is cedar. May the cedar forgive me."
 
 #: data/barks.json
 msgctxt "data:barks:lines.artesano_sarchi_camp_2:text"
 msgid "Oigan el fuego. Canta casi como una carreta."
-msgstr ""
+msgstr "Listen to the fire. Sings almost like an oxcart."
 
 #: data/barks.json
 msgctxt "data:barks:lines.artesano_sarchi_victory_1:text"
 msgid "Quedó fino. ¿A cómo lo vendemos?"
-msgstr ""
+msgstr "Nice finish. How much do we sell it for?"
 
 #: data/barks.json
 msgctxt "data:barks:lines.artesano_sarchi_victory_2:text"
 msgid "Obra terminada. No acepto devoluciones."
-msgstr ""
+msgstr "Work completed. I don't take returns."
 
 #: data/barks.json
 msgctxt "data:barks:lines.artesano_sarchi_retreat_1:text"
 msgid "¡Den vuelta a la carreta! ¡Rápido!"
-msgstr ""
+msgstr "Turn the cart around! Quick!"
 
 #: data/barks.json
 msgctxt "data:barks:lines.artesano_sarchi_boss_1:text"
 msgid "Está podrido por dentro. Hay que botarlo todo."
-msgstr ""
+msgstr "It's rotten inside. The whole thing has to come down."
 
 #: data/barks.json
 msgctxt "data:barks:lines.artesano_sarchi_virtud_1:text"
 msgid "Despacio y parejo. Así se hace una rueda."
-msgstr ""
+msgstr "Slow and even. That's how you make a wheel."
 
 #: data/barks.json
 msgctxt "data:barks:lines.cafetalera_crit_dealt_1:text"
 msgid "¡Ese ya estaba maduro!"
-msgstr ""
+msgstr "That one was ripe!"
 
 #: data/barks.json
 msgctxt "data:barks:lines.cafetalera_crit_dealt_2:text"
 msgid "¡A la cajuela! ¿Quién sigue?"
-msgstr ""
+msgstr "Into the basket! Who's next?"
 
 #: data/barks.json
 msgctxt "data:barks:lines.cafetalera_crit_taken_1:text"
 msgid "¡Así no, que me riega el café!"
-msgstr ""
+msgstr "Not like that, you'll spill my coffee!"
 
 #: data/barks.json
 msgctxt "data:barks:lines.cafetalera_al_borde_1:text"
 msgid "Me falta media cajuela. Nadie se va."
-msgstr ""
+msgstr "I'm half a basket short. Nobody leaves."
 
 #: data/barks.json
 msgctxt "data:barks:lines.cafetalera_al_borde_2:text"
 msgid "Un cafecito y me levanto. Cargado."
-msgstr ""
+msgstr "One little coffee and I'm up. Make it strong."
 
 #: data/barks.json
 msgctxt "data:barks:lines.cafetalera_ally_dead_1:text"
 msgid "Hoy se chorrea un café para {name}. Y se le sirve."
-msgstr ""
+msgstr "Today we pour a coffee for {name}. And we serve it."
 
 #: data/barks.json
 msgctxt "data:barks:lines.cafetalera_light_low_1:text"
 msgid "Peores madrugadas he visto, y con el canasto lleno."
-msgstr ""
+msgstr "I've seen worse small hours, with a full basket on me."
 
 #: data/barks.json
 msgctxt "data:barks:lines.cafetalera_hunger_1:text"
 msgid "Café hay. Con qué acompañarlo, jamás."
-msgstr ""
+msgstr "There's coffee. Something to go with it? Never."
 
 #: data/barks.json
 msgctxt "data:barks:lines.cafetalera_camp_1:text"
 msgid "El agua ya hierve. Traigan el jarro."
-msgstr ""
+msgstr "The water's boiling. Bring your mugs."
 
 #: data/barks.json
 msgctxt "data:barks:lines.cafetalera_camp_2:text"
 msgid "Chorreado y sin azúcar, como la vida."
-msgstr ""
+msgstr "Through the sock and no sugar, like life."
 
 #: data/barks.json
 msgctxt "data:barks:lines.cafetalera_victory_1:text"
 msgid "Cosecha recogida. ¿Quién paga la cajuela?"
-msgstr ""
+msgstr "Harvest's in. Who's paying by the basket?"
 
 #: data/barks.json
 msgctxt "data:barks:lines.cafetalera_victory_2:text"
 msgid "Patio barrido. Ahora sí: café."
-msgstr ""
+msgstr "Yard's swept. Now, then: coffee."
 
 #: data/barks.json
 msgctxt "data:barks:lines.cafetalera_retreat_1:text"
 msgid "¡Dejen el canasto y corran!"
-msgstr ""
+msgstr "Drop your baskets and run!"
 
 #: data/barks.json
 msgctxt "data:barks:lines.cafetalera_boss_1:text"
 msgid "Otro patrón. A ese también se le acaba la cosecha."
-msgstr ""
+msgstr "One more boss. This one's harvest runs out, too."
 
 #: data/barks.json
 msgctxt "data:barks:lines.cafetalera_virtud_1:text"
 msgid "Tengo café por dentro. Nada me tumba."
-msgstr ""
+msgstr "I'm coffee on the inside. Nothing knocks me down."
 
 #: data/barks.json
 msgctxt "data:barks:lines.pescador_pacifico_crit_dealt_1:text"
 msgid "¡Picó! ¡Y era de los grandes!"
-msgstr ""
+msgstr "Got a bite! And it was a big one!"
 
 #: data/barks.json
 msgctxt "data:barks:lines.pescador_pacifico_crit_dealt_2:text"
 msgid "¡Al hielo con ese, primo!"
-msgstr ""
+msgstr "On the ice with that one, cousin!"
 
 #: data/barks.json
 msgctxt "data:barks:lines.pescador_pacifico_crit_taken_1:text"
 msgid "¡Me agarró la ola de frente!"
-msgstr ""
+msgstr "Caught that wave right in the face!"
 
 #: data/barks.json
 msgctxt "data:barks:lines.pescador_pacifico_al_borde_1:text"
 msgid "El mar ya me escupió dos veces. Va la tercera."
-msgstr ""
+msgstr "The sea's spat me out twice. Here goes the third."
 
 #: data/barks.json
 msgctxt "data:barks:lines.pescador_pacifico_al_borde_2:text"
 msgid "Todavía floto. No me suelten."
-msgstr ""
+msgstr "Still floating. Don't let go of me."
 
 #: data/barks.json
 msgctxt "data:barks:lines.pescador_pacifico_ally_dead_1:text"
 msgid "Marea mansa, {name}. Ahora remamos nosotros."
-msgstr ""
+msgstr "Calm tide, {name}. We'll do the rowing now."
 
 #: data/barks.json
 msgctxt "data:barks:lines.pescador_pacifico_light_low_1:text"
 msgid "Sin luna se pesca mejor. También a nosotros."
-msgstr ""
+msgstr "Fishing's better with no moon. For them, too."
 
 #: data/barks.json
 msgctxt "data:barks:lines.pescador_pacifico_hunger_1:text"
 msgid "Cambio el anzuelo por un ceviche. O un churchill."
-msgstr ""
+msgstr "I'd trade my hook for a ceviche. Or a churchill."
 
 #: data/barks.json
 msgctxt "data:barks:lines.pescador_pacifico_camp_1:text"
 msgid "Duerman. Yo siento cuando sube la marea."
-msgstr ""
+msgstr "You sleep. I can feel the tide coming up."
 
 #: data/barks.json
 msgctxt "data:barks:lines.pescador_pacifico_camp_2:text"
 msgid "En la panga se duerme peor, y con más mosquito."
-msgstr ""
+msgstr "It's worse sleeping in the boat. More mosquitoes."
 
 #: data/barks.json
 msgctxt "data:barks:lines.pescador_pacifico_victory_1:text"
 msgid "Buena pesca. Eso sí: esto no se come."
-msgstr ""
+msgstr "Good catch. Mind you, nobody's eating this."
 
 #: data/barks.json
 msgctxt "data:barks:lines.pescador_pacifico_victory_2:text"
 msgid "Jalen la red, que ya estuvo."
-msgstr ""
+msgstr "Haul in the net, that's the lot."
 
 #: data/barks.json
 msgctxt "data:barks:lines.pescador_pacifico_retreat_1:text"
 msgid "¡Motor, motor! ¡Que se nos viene la mar!"
-msgstr ""
+msgstr "Motor, motor! The sea's coming in on top of us!"
 
 #: data/barks.json
 msgctxt "data:barks:lines.pescador_pacifico_boss_1:text"
 msgid "Ese no cabe en la panga, primo."
-msgstr ""
+msgstr "That one won't fit in the boat, cousin."
 
 #: data/barks.json
 msgctxt "data:barks:lines.pescador_pacifico_virtud_1:text"
 msgid "Se me calmó el mar por dentro."
-msgstr ""
+msgstr "The sea's gone calm inside me."
 
 #: data/barks.json
 msgctxt "data:barks:lines.sabanero_guanacaste_crit_dealt_1:text"
 msgid "¡Uyuyuy, bajura!"
-msgstr ""
+msgstr "Uyuyuy, bajura!"
 
 #: data/barks.json
 msgctxt "data:barks:lines.sabanero_guanacaste_crit_dealt_2:text"
 msgid "¡Enlazado y al corral!"
-msgstr ""
+msgstr "Roped, and into the corral!"
 
 #: data/barks.json
 msgctxt "data:barks:lines.sabanero_guanacaste_crit_taken_1:text"
 msgid "¡Patea como mula ajena!"
-msgstr ""
+msgstr "Kicks like somebody else's mule!"
 
 #: data/barks.json
 msgctxt "data:barks:lines.sabanero_guanacaste_al_borde_1:text"
 msgid "Del caballo me bajo; de esta vida, no."
-msgstr ""
+msgstr "I'll get off the horse; out of this life, no."
 
 #: data/barks.json
 msgctxt "data:barks:lines.sabanero_guanacaste_al_borde_2:text"
 msgid "Si me caigo, me amarran a la montura."
-msgstr ""
+msgstr "If I fall, tie me to the saddle."
 
 #: data/barks.json
 msgctxt "data:barks:lines.sabanero_guanacaste_ally_dead_1:text"
 msgid "Suelten el caballo de {name}. Que corra."
-msgstr ""
+msgstr "Let {name}'s horse loose. Let it run."
 
 #: data/barks.json
 msgctxt "data:barks:lines.sabanero_guanacaste_light_low_1:text"
 msgid "Cuando el ganado se queda quieto, algo anda."
-msgstr ""
+msgstr "When the cattle go still, something's about."
 
 #: data/barks.json
 msgctxt "data:barks:lines.sabanero_guanacaste_hunger_1:text"
 msgid "Una rosquilla con café, y les arreo la casa entera."
-msgstr ""
+msgstr "One rosquilla and a coffee, and I'll herd the whole house."
 
 #: data/barks.json
 msgctxt "data:barks:lines.sabanero_guanacaste_camp_1:text"
 msgid "Falta la marimba, pero el fuego hace lo suyo."
-msgstr ""
+msgstr "We're short a marimba, but the fire does its part."
 
 #: data/barks.json
 msgctxt "data:barks:lines.sabanero_guanacaste_camp_2:text"
 msgid "En la bajura se oyen los congos. Aquí, nada."
-msgstr ""
+msgstr "Back home you hear the howlers. Here, nothing."
 
 #: data/barks.json
 msgctxt "data:barks:lines.sabanero_guanacaste_victory_1:text"
 msgid "Ganado bravo, pero ganado al fin."
-msgstr ""
+msgstr "Wild cattle, but cattle in the end."
 
 #: data/barks.json
 msgctxt "data:barks:lines.sabanero_guanacaste_victory_2:text"
 msgid "¡Güipipía! ¡Que se oiga hasta en Liberia!"
-msgstr ""
+msgstr "Güipipía! Let them hear it in Liberia!"
 
 #: data/barks.json
 msgctxt "data:barks:lines.sabanero_guanacaste_retreat_1:text"
 msgid "¡Arreen, que se vino la estampida!"
-msgstr ""
+msgstr "Drive them on! It's a stampede!"
 
 #: data/barks.json
 msgctxt "data:barks:lines.sabanero_guanacaste_boss_1:text"
 msgid "Toro viejo, cacho gacho. Ya le sé la maña."
-msgstr ""
+msgstr "Old bull, drooping horn. I know that one's tricks."
 
 #: data/barks.json
 msgctxt "data:barks:lines.sabanero_guanacaste_virtud_1:text"
 msgid "Rienda corta y vista larga. Vamos."
-msgstr ""
+msgstr "Short rein, long eyes. Let's go."
 
 #: data/bestiary.json
 msgctxt "data:bestiary:lore.espanto:text"
