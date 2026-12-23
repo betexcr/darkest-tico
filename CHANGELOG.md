@@ -51,8 +51,10 @@ Add your lines under `## [Sin publicar]` in the same commit as the change.
 - Veterano y Campeón vuelven a costar: los enemigos aguantan y pegan más, para que los caminos, los combos y los compadres hagan falta de verdad. Aprendiz queda casi igual: el Bosque, el Pueblo Fantasma, las Ruinas y el Portón están un poco más duros; los Sótanos y los Cañaverales, un poco más suaves.
 - La Campanera Sin Rostro en Campeón repica menos seguido y llama menos ánimas.
 - Mes de los difuntos: los espantos traen un poco menos de PV extra.
+- En Campeón, los encargos traen enemigos más duros (pagan lo mismo): siguen siendo más seguros que ir por el jefe, pero ya no son un paseo.
 
 ### Dev notes
+- P9-98b: `difficulty_mods` in `data/missions.json` (enemy factors of the encargos per difficulty; Campeón ×1.2), checked by the validator.
 - P9-98: Veterano and Campeón enemies raised to the owner's bands for the whole P9 game, `difficulty_mods` in every region, bot checkpoints (`--checkpoints` / `--from`) and `mission_report.py --bands`.
 - P9-90e: English for all P9 texts (7,117 of 7,117); doc 16 §12; `ClassQuestsScript.fill(value, name, sex)` resolves `{he|she}` forms.
 - P9-10e: the campaign bot plays every mission type and length (`--mission`, `--length`, `--tier`, `--rows`), `tools/mission_report.py` tabulates them against the boss hunt, and `data/missions.json` was tuned from it.

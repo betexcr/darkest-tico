@@ -17,6 +17,21 @@ Newest entry first. Every agent session ends by adding an entry here (rules: [..
 
 ---
 
+## 2026-12-23 (124) — P9-98b — Campeón encargos
+- **Agent / branch:** Claude Code (orchestrator + task agent) / `betomm/kind-shannon-q7eqk0`
+- **Status after session:** P9-98b done.
+- **P9-98b:**
+  Changed: data/missions.json, scripts/domain/missions.gd, scripts/state/mission_state.gd, tools/validate_data.py, tests/test_missions.gd, docs 01 §5.2 and §6.1, 04 §2.1, 13 §3.9, docs/playtests/2026-12-23-p9-98.md.
+  Verified:
+  - ×1.2, ×1.25 and ×1.3 with the parties that arrive (table in the report). ×1.25 takes the long one to 63% and 93% of a boss hunt, so the smaller factor stays.
+  - 80 whole campaigns: Aprendiz 90 ± 1, Veterano 73 ± 3, Campeón 61 ± 3 (66 before); median 45 weeks to the ending (43 in the last run, 46 in the last four together); 75 of 80 finished; deaths per expedition 0.045, as before.
+  - Suite 73 of 73; validator 0 errors.
+  Not verified: nobody has played it. Tired parties: the bot takes short encargos on Campeón when its party is stressed, and there it now clears 29 of 47 (28 of 29 before).
+  Decided for the owner:
+  - One factor for the three lengths, and the smaller of the two that fit.
+  - Short encargos on Campeón are no longer a free week for a tired party. If they should be, give `corta` its own softer factor.
+- **Next step:** Draw the ids of tools/art_queue.txt (look at each one before committing); then the last full suite and the owner's checks (P9-99).
+
 ## 2026-12-23 (123) — P9-98 — balance pass over all of P9
 - **Agent / branch:** Claude Code (orchestrator + task agent) / `betomm/kind-shannon-q7eqk0`
 - **Status after session:** P9-98 review.

@@ -1,21 +1,12 @@
 # Pictures still to draw or redraw (P9), next first. Redraws have a picture already, so --only is needed:
 #   python tools/sd_local.py --only <ids>     (prompts in tools/art_manifest.json; look at each one before committing)
-# Remove a line when its picture is committed. Redraws: bg_pozo (castles in it), enemy_fogon_endemoniado (looks like an ordinary stove), item_cencerro_de_la_carreta (looks like a bucket).
-item_doble_seis_de_memo
-item_tiza_del_buen_sello
-item_diploma_en_blanco
-item_campana_de_recreo
-item_as_del_tahur
-item_clavo_de_ataud
-item_espuela_de_chispa
-item_herradura_al_reves
-item_llavero_de_guachiman
-item_radio_de_transistores
-item_cencerro_de_la_carreta
+# Remove a line when its picture is committed. Redraws: bg_pozo (castles in it), enemy_fogon_endemoniado (looks like an ordinary stove).
 item_cencerro_del_tercer_aviso
 item_casco_abollado
 item_bombillo_del_corredor
 item_mechon_del_manchado
+item_campana_de_recreo
+item_tiza_del_buen_sello
 item_cartucho_sin_usar
 item_pincel_de_la_firma
 item_astilla_de_cedro

@@ -1720,7 +1720,9 @@ Every P9 task follows AGENTS §2 and §4, and also:
 - Done when: [x] Aprendiz, Veterano and Campeón in band in every region with what a party of that level really has; [x] campaign soak over 10 seeds with missions, seasons and bonds (weeks to the ending, deaths, colones); [x] report in `docs/playtests/`
 
 ### P9-98b · S · Encargos on Campeón as hard as they should be
-- Status: `in-progress (Claude Code, p9/balance, 2026-12-23)` · Depends: P9-98 · Spec: `01` §5–6, `04` §2.1, docs/playtests/2026-12-23-p9-98.md
+- Status: `done` (Claude Code, `betomm/kind-shannon-q7eqk0`, 2026-12-23: measured with the bot; a person has not played it. - [x] Campeón encargos safer than bosses but not free: corta 91 ± 2, media 86 ± 2, larga 74 ± 2 (325 each; the first two are 1 point over the target, inside the error) - [x] a long one worth 101% of a boss hunt (was 134%) - [x] Campeón still in 55–70 over whole campaigns: 61 ± 3 (80 campaigns) - [x] Aprendiz and Veterano unchanged (no row in the data; the test checks it)) · Depends: P9-98 · Spec: `01` §5–6, `04` §2.1, docs/playtests/2026-12-23-p9-98.md
+  - Built:
+    - `data/missions.json` `difficulty_mods`: per difficulty, factors for the enemies of an encargo. Only Campeón: ×1.2 PV, damage and stress. `Missions.harden()` applies them to the week's five types, never to the boss hunt, class stories or the Pozo. The hub's difficulty tooltip shows the numbers of the picked mission.
 - After P9-98 the encargos on Campeón clear 92–98% (boss hunts 63%) and a long one is worth 134% of a boss hunt. Make them harder on that tier (data, per difficulty), not poorer.
 - Done when: [x] Campeón encargos safer than bosses but not free: corta ~85–90, media ~78–85, larga ~65–75; [x] a long one worth 100–120% of a boss hunt; [x] Campeón still in 55–70 over whole campaigns; [x] Aprendiz and Veterano unchanged
 

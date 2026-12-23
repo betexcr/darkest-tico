@@ -196,11 +196,40 @@ def spur():
     return p.done()
 
 
-SKETCHES = {"domino": domino, "ace": ace, "horseshoe": horseshoe, "nail": nail, "keys": keys, "radio": radio, "cowbell": cowbell, "spur": spur}
+def handbell():
+    p = Pad()
+    p.line([(256, 56), (256, 176)], (62, 38, 24), 34)
+    p.line([(248, 62), (248, 170)], (112, 74, 46), 9)
+    p.oval(256, 178, 30, 14, BRASS_DARK)
+    p.oval(256, 414, 24, 30, IRON_LIGHT)
+    right = [(256 + x, y) for x, y in ((40, 184), (68, 206), (80, 260), (90, 316), (112, 362), (146, 396))]
+    left = [(512 - x, y) for x, y in reversed(right)]
+    p.poly(right + left, BRASS_DARK)
+    p.poly([(x - 34 if x > 256 else x + 4, y) for x, y in right + left], BRASS)
+    p.poly([(206, 200), (228, 194), (196, 392), (132, 392)], BRASS_LIGHT)
+    p.oval(256, 396, 147, 24, INK, BRASS, 8)
+    p.oval(256, 410, 22, 26, IRON)
+    return p.done(12)
+
+
+def chalk():
+    p = Pad()
+    p.oval(256, 256, 176, 176, None, (150, 150, 144), 9)  # the circle it drew
+    p.poly([(148, 330), (330, 148), (366, 184), (184, 366)], (178, 174, 164))
+    p.poly([(148, 330), (330, 148), (348, 166), (166, 348)], (236, 232, 222))
+    p.oval(348, 166, 25, 25, (248, 246, 238))
+    p.oval(166, 348, 24, 24, (160, 156, 146))
+    for x, y in ((130, 392), (152, 404), (112, 372), (176, 398), (140, 420)):
+        p.oval(x, y, 5, 4, (200, 196, 186))
+    return p.done()
+
+
+SKETCHES = {"domino": domino, "ace": ace, "horseshoe": horseshoe, "nail": nail, "keys": keys, "radio": radio, "cowbell": cowbell, "spur": spur,
+            "handbell": handbell, "chalk": chalk}
 
 
 if __name__ == "__main__":
-    sheet = Image.new("RGB", (4 * 260, 2 * 260))
+    sheet = Image.new("RGB", (4 * 260, -(-len(SKETCHES) // 4) * 260))
     for i, f in enumerate(SKETCHES.values()):
         sheet.paste(f().resize((256, 256)), ((i % 4) * 260, (i // 4) * 260))
     sheet.save(sys.argv[1])

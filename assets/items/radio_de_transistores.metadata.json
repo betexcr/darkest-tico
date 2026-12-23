@@ -1,0 +1,20 @@
+{
+  "id": "item_radio_de_transistores",
+  "prompt": "dark fantasy painting, a vintage red portable transistor radio, round speaker grille, tuning dial, two knobs, antenna, plain black background, dark gothic oil painting, folk horror, dramatic rim lighting, deep shadows, muted earthy colors, painterly, game item icon",
+  "negative_prompt": "round frame, plate, circle, clock, candle, candles, fire, flame, table, scenery, text, letters, person, photograph, portrait photography, white background, sketch, pen drawing, lineart, signature, watermark, text, logo, photo, photorealistic, 3d render, anime, cartoon, blurry, lowres, deformed face, extra limbs, extra fingers, frame, border",
+  "seed": 10313,
+  "steps": 25,
+  "cfg_scale": 7.0,
+  "sampler": "DPM++ 2M Karras",
+  "resolution": "512x512",
+  "output_resolution": "128x128",
+  "post": {
+    "brightness": 1.4,
+    "contrast": 1.15
+  },
+  "sketch": "radio",
+  "sketch_strength": 0.55,
+  "model": "Lykon/dreamshaper-8",
+  "generator": "tools/sd_local.py (diffusers)",
+  "timestamp": "2026-12-23T09:37:39+00:00"
+}
