@@ -75,7 +75,7 @@ static func percents(s: String) -> String:
 const DATA_FIELDS := ["name", "description", "desc", "text", "title", "label", "fail_text",
 	"key_text", "missing_text", "boss_name", "boss_label", "intro", "after", "choice", "hint",
 	"ready_text", "key_name", "encounter_text", "date", "epilogue_title", "sealed_text",
-	"objective", "tracker", "tracker_back", "done_text", "tally"]
+	"objective", "tracker", "tracker_back", "done_text", "tally", "carry_note", "tax_note", "again", "lost_text"]
 ## Keys whose value is a map or a list of texts ({m, f}, {family: name}, room labels, bullets).
 const DATA_MAPS := ["class_names", "note_by", "families", "element_text", "family_text", "labels",
 	"bullets", "level_names", "landings"]

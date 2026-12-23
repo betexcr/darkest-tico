@@ -1,6 +1,6 @@
 extends "res://scripts/state/campaign_save.gd"
 
-## GameState, layer 7 of 8 (P9-13, doc 13 §2.2): the expedition in progress, in the save. `run_point` says
+## GameState, layer 8 of 9 (P9-13, doc 13 §2.2): the expedition in progress, in the save. `run_point` says
 ## where the expedition screen is (scripts/expedition/run_keeper.gd marks it and comes back to it); the rest is
 ## the running mission's variables (RUN_VARS), the party exactly as it is, and the dice.
 ## - The state is kept byte for byte (var_to_bytes, compressed), not as JSON: a fight that starts over must

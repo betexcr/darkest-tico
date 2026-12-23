@@ -1,6 +1,6 @@
 extends SceneTree
 
-## The descent, El Pozo sin Fondo (P9-12b, docs 05 §6 and 13 §3.10): when it opens, how its floors grow, what
+## The descent, El Pozo sin Fondo (P9-12b, docs 05 §6 and 13 §3.11): when it opens, how its floors grow, what
 ## the bank pays and when it is lost, the record, and that it leaves the week's offers, the region clears and
 ## the story alone. Fights are won on the spot; the last part walks two floors on the real screen.
 ##   godot --headless --path . -s tests/test_descent.gd

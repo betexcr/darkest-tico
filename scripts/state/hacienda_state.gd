@@ -1,6 +1,6 @@
 extends "res://scripts/state/state_core.gd"
 
-## GameState, layer 2 of 8 (P9-02, doc 13 §1): the hacienda between expeditions. Shops and their weekly
+## GameState, layer 2 of 9 (P9-02, doc 13 §1): the hacienda between expeditions. Shops and their weekly
 ## stock, skills and gear ranks, recruits, the party, EBAIS, bookings, building upgrades, the week, town events.
 
 
@@ -1249,9 +1249,10 @@ func _apply_event_now(ev: Dictionary) -> PackedStringArray:
 		out.append(tr("%s (%s) se une a la hacienda.") % [fr.get("name", "?"), fr.get("class_name", "")])
 	var steal: int = int(fx.get("steal_items", 0))
 	for _k in steal:
-		if inventory.is_empty():
+		var loose: Array = inventory.filter(func(s): return not get_item(str(s["id"])).has("class_only"))  # P9-30: nobody steals a story
+		if loose.is_empty():
 			break
-		var slot_d: Dictionary = inventory[randi() % inventory.size()]
+		var slot_d: Dictionary = loose[randi() % loose.size()]
 		var sid: String = str(slot_d["id"])
 		remove_item(sid, 1)
 		stolen_items.append(sid)

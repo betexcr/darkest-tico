@@ -425,6 +425,8 @@ Rules:
 - **"One new hacienda event type" per boss** is P6-30's.
 - **Save:** v22 (`story_flags`, `journal_read`). Older saves find the memories of bosses already beaten, unread.
 
+**Personal quests (P9-30):** every class has a story in one of the five regular regions, played as its own mission (doc 03 "Las historias de cada oficio", doc 13 §3.10). They use the region's ordinary enemies and elites; the Montador hunts a named bull (*Tercer Aviso*, a Buey de Ceniza). They clear nothing and don't touch the main story.
+
 - Final arc conditions:
   - Minimum 4 regional apex clears
   - Portal key assembled from 3 ritual components

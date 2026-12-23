@@ -108,6 +108,7 @@ static func open(hub) -> AcceptDialog:
 		row.add_child(_offer_card(o, pick))
 	col.add_child(row)
 	col.add_child(CardScript.rule())
+	hub.QuestCardScript.board_rows(hub, dlg, col, width)  # P9-30
 	col.add_child(CardScript.section(I18n.t("Jefes de región")))
 	col.add_child(CardScript.label(I18n.t("Solo al vencer a su jefe se limpia una región, se abren las que siguen y aparecen los recuerdos del abuelo."), 12, CardScript.MUTED, true, width))
 	for r in GameState.region_rows():

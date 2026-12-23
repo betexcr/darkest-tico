@@ -1,0 +1,26 @@
+{
+  "_doc": "P9-42 (doc 02 §1.1): how the town changes, looks only. `ground`: the patch of plaza in front of a building [x, y, width, height] in the 1280x720 design space, with the colour laid over it when the building is run-down (a shadow) and when it is thriving (added light). `decor`: what the plaza gains with `regions` regular regions cleared (at any difficulty), drawn over the buildings in this order: bulbs (a string of lights) and papel (papel picado) hang from `from` to `to`, `sag` pixels lower in the middle, with `n` pieces; people are a small picture (tools/town_paint.py --people) standing at x / bottom, `height` tall. States by share of upgrades: balance.json `town`. Rules: scripts/domain/town_growth.gd; drawing: scripts/hacienda/town_look.gd and town_decor.gd.",
+  "ground": {
+    "terminal": {"rect": [0, 606, 300, 80], "rundown": "#05040699", "thriving": "#ffb04a30"},
+    "pulperia": {"rect": [250, 606, 300, 96], "rundown": "#050406b8", "thriving": "#ffb04a48"},
+    "cantina": {"rect": [590, 620, 260, 80], "rundown": "#050406b0", "thriving": "#ffb04a48"},
+    "guardabosques": {"rect": [800, 612, 130, 48], "rundown": "#05040670", "thriving": "#ffb04a28"}
+  },
+  "decor": [
+    {"regions": 1, "kind": "bulbs", "from": [236, 508], "to": [292, 484], "sag": 9, "n": 5},
+    {"regions": 1, "kind": "bulbs", "from": [506, 492], "to": [634, 520], "sag": 14, "n": 9},
+    {"regions": 1, "kind": "people", "art": "res://assets/town/people/abuela.png", "x": 264, "bottom": 650, "height": 70},
+    {"regions": 2, "kind": "papel", "from": [317, 314], "to": [376, 306], "sag": 8, "n": 5},
+    {"regions": 2, "kind": "papel", "from": [508, 306], "to": [592, 304], "sag": 10, "n": 7},
+    {"regions": 2, "kind": "people", "art": "res://assets/town/people/campesino.png", "x": 552, "bottom": 650, "height": 74},
+    {"regions": 2, "kind": "people", "art": "res://assets/town/people/maestra_rural.png", "x": 578, "bottom": 653, "height": 70, "flip": true},
+    {"regions": 3, "kind": "papel", "from": [0, 470], "to": [140, 412], "sag": 22, "n": 10},
+    {"regions": 3, "kind": "bulbs", "from": [776, 306], "to": [870, 336], "sag": 8, "n": 6},
+    {"regions": 3, "kind": "people", "art": "res://assets/town/people/cafetalera.png", "x": 296, "bottom": 400, "height": 38},
+    {"regions": 4, "kind": "papel", "from": [292, 486], "to": [474, 482], "sag": 14, "n": 13},
+    {"regions": 4, "kind": "people", "art": "res://assets/town/people/montador.png", "x": 818, "bottom": 652, "height": 74},
+    {"regions": 5, "kind": "bulbs", "from": [40, 508], "to": [218, 516], "sag": 6, "n": 12},
+    {"regions": 5, "kind": "papel", "from": [622, 520], "to": [812, 546], "sag": 14, "n": 13},
+    {"regions": 5, "kind": "people", "art": "res://assets/town/people/maestra_rural_m.png", "x": 238, "bottom": 653, "height": 74, "flip": true}
+  ]
+}

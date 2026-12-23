@@ -17,6 +17,31 @@ Newest entry first. Every agent session ends by adding an entry here (rules: [..
 
 ---
 
+## 2026-12-22 (116) — P9-30a, P9-30b — personal quests: ten of sixteen classes
+- **Agent / branch:** Claude Code (orchestrator + task agent) / `betomm/kind-shannon-q7eqk0`
+- **Status after session:** P9-30a review; P9-30b review.
+- **P9-30a:**
+  - Changed: small hooks in `mission_state.gd` / `missions.gd` (a type's own labels, flavors and notes; fights with exact enemies; `no_carry`, `chase.always`), `game_state.gd` (equip rules, tooltip), `hacienda_hub.gd`, `mission_board.gd`, `hero_card.gd`, `mission_flow.gd`, `expedition_screen.gd` (texts over 260 characters get a wider panel and a slightly smaller font), `campaign_save.gd`, `smoke_check.gd`.
+  - Verified: suite 66 of 67 with the merged branch; `test_perf_budget` failed once on load time (title 3.4 s over 3.0 s, machine at load 10 with other agents) and passed on a rerun; 70 of 70 together with P9-30b; `test_class_quests` plays every quest to both endings on 8 seeds, both sexes, plus abandoning, death, dismissal and old saves; every room looked at on screen at text size 1.0 and 1.3. Accessories: 200 chains of 3 fights per item and region (bosque, pueblo fantasma; Campeón, level 6, ranks 4, gear) against reloj del abuelo / collar de lagarto / estampita de San Isidro on the same hero: averages over both regions from −1.2 to +5.4 points of the reference mean (Montador's espuela highest; the largest single reading is Tecnólogo's fusible, +10 in the bosque with seed 1, +2.7 over two seeds and both regions).
+  - Not verified: a human playing one from start to end; the real icons; the texts are not in English yet.
+  - Decided for the owner: the story is once per hero, not per campaign (two Campesinos may end it differently); a failed try can be repeated 3 full weeks later, as often as needed (`quests.retry_weeks`); death or dismissal ends it, a dismissed hero leaves the memento in the hacienda; if the hero dies but the others finish, they are paid and there is no memento.
+- **P9-30b:**
+  - Changed: data, manifest, doc 03 table, doc 13 §3.10, `QUEST_CLASSES_PENDING` in `tools/validate_data.py` (six classes left for P9-30c); `tests/test_resume.gd` `_run` split into `_run` and `_tests` so the new test can reuse its helpers and bot.
+  - Verified: full suite 70 of 70 on the final merged branch (an earlier run failed only `test_perf_budget`, title load time with the machine at load 12; it passes on both this branch and the main one when rerun); `test_class_quests` (10 quests, 8 seeds, both endings, both sexes); every room looked at on screen at text size 1.3. Accessories: 200 chains per item and region, as in P9-30a: averages over both regions from −4.2 (Campana de recreo) to +6.0 points (Linterna del relevo) of the reference mean; largest single reading +9.3 (Linterna, bosque), about 3 points of noise each. Expediente de don Rafael was −5.9 and got +3 PV (now −0.9).
+  - Not verified: a human playing one from start to end; the real icons; the texts are not in English yet.
+  - Decided for the owner: in the Pistero's and the Curandero's stories one ending leaves someone believing a kind lie; the game doesn't say which ending is right. The Guachimán's unsigned relief is close in theme to the resident Danilo and his partner Víquez (P9-41): one is about guilt and a logbook, the other about waiting; both kept.
+- **Next step:** P9-30c (the last six stories), being written on p9/quests.
+
+## 2026-12-22 (115) — P9-42 — the town changes as you improve it
+- **Agent / branch:** Claude Code (orchestrator + task agent) / `betomm/kind-shannon-q7eqk0`
+- **Status after session:** P9-42 review.
+- **P9-42:**
+  - Changed: see BUILT. Also: the hub has four small hooks (`_look`); `town.json` `clip_right` cuts the Taller's and Cantina's crops where another building begins (the Taller's hover outline no longer has a stray blob on its right); `town_cementerio` left `tools/art_manifest.json` (its tool is `tools/town_cementerio.py`) and `assets/town/fallback/` is gone; `tools/sd_local.py --bf16`; glossary entry `aspecto_pueblo`.
+  - Verified: the suite on the merged branch: 67 of 68; the one failure was a wrong pixel probe (the check, not the picture) in the new `test_town_look`, fixed and passing since (run again alone with test_hub, test_keyboard, test_residents, test_glossary). `validate_data.py` 0 errors. Imported pictures with the export settings: 38.6 MB of 60 (the 20 new state crops are 0.9 MB). Looked at every state, mixed, hover, rain and the buying moment at 1280x720 (text 1.0) and at 1920x1080 (text 1.3).
+  - Not verified: a real GPU or Windows; English texts of the new strings (locale not regenerated here).
+  - Decided for the owner: a new campaign starts with the whole town run-down, with one weak light in every building because all services are open from week 1. Thresholds 25% / 75%. No Stable Diffusion pass over the states: the edited painting kept the composition and looked cleaner. The filler houses never change, so the lit annex beside the Clínica stays lit when the Clínica is in ruins. The title screen keeps the repaired town.
+- **Next step:** P9-12, P9-30, P9-10e and P9-81 are being finished; then P9-98 (balance) and the English of the new texts.
+
 ## 2026-12-22 (114) — P9-13 — an expedition in progress is saved and resumed
 - **Agent / branch:** Claude Code (orchestrator + task agent) / `betomm/kind-shannon-q7eqk0`
 - **Status after session:** P9-13 done.

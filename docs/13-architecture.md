@@ -33,7 +33,8 @@ Units are plain dictionaries everywhere. A hero is one dictionary that lives in 
 | `scripts/state/hacienda_state.gd` | The town between expeditions: shops and weekly stock, skill / gear / camp ranks, recruits, the party list, EBAIS and Clínica, Iglesia/Cantina bookings, building upgrades, `end_of_expedition_week`, drawing and applying town events |
 | `scripts/state/expedition_state.gd` | One expedition: the mission variables, `start_mission` … `complete_mission`, moving, Luz, hunger, curios and event outcomes, hazards, the roaming mini-boss, `build_combat_context_for_node`, rewards |
 | `scripts/state/mission_state.gd` | What the party is sent to do (P9-10, §3.9): the week's offers and the pick, the running `mission`, its rooms and choices, its pay. A mission type hooks in by overriding a function of the layer below |
-| `scripts/state/descent_state.gd` | El Pozo sin Fondo (P9-12b, §3.10): when it is open, its floors, bank and mark. Overrides the same functions as the layer below, for the mission type `pozo` only |
+| `scripts/state/quest_state.gd` | The heroes' personal quests (P9-30, §3.10): who has one, the pick, what a story changes in the running mission, its reward |
+| `scripts/state/descent_state.gd` | El Pozo sin Fondo (P9-12b, §3.11): when it is open, its floors, bank and mark. Overrides the same functions as the layer below, for the mission type `pozo` only |
 | `scripts/state/campaign_save.gd` | `SAVE_VERSION`, `to_save_dict`, `apply_save_data` and its migrations, `_sanitize_runtime_hero` |
 | `scripts/state/run_state.gd` | The expedition in progress inside the save (P9-13, §2.2): which variables, where the screen is, checking and restoring it |
 | `scripts/autoload/game_state.gd` | The autoload: boot and catalogs, hero creation and art, item cards, equipping, story and diary, hints, the dev menu |
@@ -294,7 +295,30 @@ What the party is sent to do. Four pieces:
 
 **Adding a type:** a row in `types`, its labels in every region, and, if it bends the expedition, an override in `mission_state.gd`. The validator (`check_missions`) and `tests/test_missions.gd` pick it up by themselves.
 
-### 3.10 El Pozo sin Fondo (P9-12b)
+### 3.10 Personal quests (P9-30)
+
+One story per class, lived once by each hero of it (doc 03 "Las historias de cada oficio"). A quest is a mission, so everything of §3.9 applies; only this is new:
+
+| File | Holds |
+|---|---|
+| `data/class_quests.json` | One quest per class: `region`, `length`, `text` (the card), `again` (after a failed try), `mission` (a mission type), `endings` {a, b: {item, text, after}} |
+| `scripts/domain/class_quests.gd` | Pure rules: who has a story, the wait, the offer, `{name}` in the texts, `hero.quest` cleaned |
+| `scripts/state/quest_state.gd` | The GameState layer above `mission_state.gd`: overrides for the offer, the rooms, the ending, the reward and the week's report |
+| `scripts/ui/quest_card.gd`, `quest_notice.gd` | The card, the chip, the hero sheet's section, the board's rows; the note over the town |
+
+**The mission** has the keys of a type in `missions.json` with plain numbers (a quest has one length), its own `labels` and `flavors`, and:
+- `bullets`: the tracker's line for each step; `goal` = the rooms that are not `optional` (plus the prey).
+- `rooms.<kind>`: `opens_at` (steps needed first) with `sealed_text`; `optional` (not a step); `no_carry` (a step here loads nothing).
+- Options: `ending` (a | b, only in the last room), `if_took` / `if_not` (another option of the quest), `pick` (which row of its `flavors` it is about from here on), `effect.hero` {stress, damage, heal}, `effect.unload`.
+- Fights: `enemy_ids` (exactly these), `elite`, `name`. Also `chase.always`, `carry_note`, `tax_note`, `fail_text`, `guest.lost_text`.
+
+**State:** `hero["quest"]` = {retry, tries, ending, owed, seen, told} (v25; missing = fresh), and in the running `mission` `hero` (uid) and `ending`. The type id is `historia_<class>`, the offer id `historia:<uid>`; `MissionsScript.type_of` knows both kinds, so the Bitácora, the victory screen and the tracker need nothing special. Nothing has to be undone when a try fails: starting it already set `retry`. A story in progress is saved like any expedition (§2.2): everything it needs is in `mission` and in the hero, it rolls with `Dice`, and its cards go through `mission_flow.gd`; `tests/test_quest_resume.gd` closes the game at every step and at every ending.
+
+**The mementos** (`class_only` in `items.json`) are in `_items_by_id` but not in `_item_order`, which every shop, drop, gift and bot draws from. `equip` refuses other classes and a second one on the same hero.
+
+**Adding or changing a quest:** edit the data; `check_class_quests` (validator) checks that it can be finished and `tests/test_class_quests.gd` plays it to both endings.
+
+### 3.11 El Pozo sin Fondo (P9-12b)
 
 The descent (doc 05 §6) is one mission whose map is replaced again and again. It is the row `pozo` of `missions.json` **`special`**: types that `Missions.type_of()` knows but the week never draws (`offer_types()` leaves them out, `clean_offer()` rejects them).
 
@@ -357,7 +381,7 @@ Every file has a `_doc` string that explains its fields; the validator is the st
 | `camp_skills.json` | Respite points, firewood, ambush chances, meals, 19 camp skills | `CampingSystem` |
 | `curios.json` | Curios: `text`, `blind` outcome, `key_item` + `key_outcome` | `GameState` |
 | `missions.json` | Mission types, lengths, offers a week and each region's names for their rooms (§3.9) | `Missions` |
-| `descent.json` | El Pozo sin Fondo: growth, pay, camps and guardians per floor (§3.10) | `Descent` |
+| `descent.json` | El Pozo sin Fondo: growth, pay, camps and guardians per floor (§3.11) | `Descent` |
 | `clauses.json` | Otra vuelta's clauses: `level` and `effects` (doc 04 §10) | `Clauses` |
 | `traps.json` | Disarm settings and traps (`difficulty`, `effects` in the outcome vocabulary) | `TrapRules` |
 | `progression.json` | Resolve levels and XP, Casa Comunal skill rank costs, region scaling, the 3 difficulties | `ResolveSystem` |

@@ -1,6 +1,6 @@
-extends "res://scripts/state/mission_state.gd"
+extends "res://scripts/state/quest_state.gd"
 
-## GameState, layer 5 of 8 (P9-12b, doc 05 §6): the descent, El Pozo sin Fondo. A mission made of floors: each
+## GameState, layer 6 of 9 (P9-12b, doc 05 §6): the descent, El Pozo sin Fondo. A mission made of floors: each
 ## one is a small map of its own (`_lay_out_map`), harder than the last. What finished floors are worth waits in
 ## `mission.bank` until the party leaves by the stairs; a fall or giving up loses it. All of it is in `mission`,
 ## plain data: {floor, route: [region ids], bank: {colones, xp, reliquias}, landed (the stairs of this floor are

@@ -58,7 +58,11 @@ const ResidentButtonScript := preload("res://scripts/hacienda/resident_button.gd
 const HintCardScript := preload("res://scripts/ui/hint_card.gd")
 const SettingsCardScript := preload("res://scripts/ui/settings_card.gd")
 const MissionBoardScript := preload("res://scripts/hacienda/mission_board.gd")
+const QuestCardScript := preload("res://scripts/ui/quest_card.gd")
+const QuestNoticeScript := preload("res://scripts/ui/quest_notice.gd")
 const TownBuildingScript := preload("res://scripts/hacienda/town_building.gd")
+const TownLookScript := preload("res://scripts/hacienda/town_look.gd")
+const TownGrowthScript := preload("res://scripts/domain/town_growth.gd")
 const TownWeatherScript := preload("res://scripts/hacienda/town_weather.gd")
 const ItemHoverScript := preload("res://scripts/ui/item_hover.gd")
 const StatusEffectsScript := preload("res://scripts/domain/status_effects.gd")
@@ -146,6 +150,8 @@ var _equip_open: bool = false
 ## Building id -> whether its "Mejoras" fold is open (closed by default, owner 2026-11-23).
 var _mejoras_open: Dictionary = {}
 var _equip_bar: Button
+var _quest_notice: Button
+const NOTICE_Y := 118.0
 var _painted_rects: Dictionary = {}
 
 
@@ -203,6 +209,9 @@ func _ready() -> void:
 		Sfx.play("week")
 	_build_event_button()
 	_build_journal_button()
+	_quest_notice = QuestNoticeScript.new(self)  # P9-30
+	add_child(_quest_notice)
+	move_child(_quest_notice, $Building.get_index())
 	# P9: the Archivo Familiar (Bitácora…).
 	var archive := ArchiveButtonScript.new()
 	archive.host = self
@@ -252,6 +261,9 @@ func _ready() -> void:
 
 ## P9-10: the mission board opened from the bottom bar picked something.
 func mission_picked() -> void:
+	for i in _difficulty_option.item_count:  # a hero's story may raise it (GameState.pick_quest)
+		if str(ResolveSystemScript.difficulties()[i].get("id", "")) == GameState.selected_difficulty_id:
+			_difficulty_option.select(i)
 	_refresh_difficulty_labels()
 	_say("")
 
@@ -379,6 +391,7 @@ func _refresh() -> void:
 	_refresh_who()
 	_refresh_event_button()
 	_refresh_journal_button()
+	refresh_quests()
 	_refresh_recruits()
 	_refresh_roster()
 	MissionBoardScript.label_button(_btn_mission)
@@ -389,7 +402,16 @@ func _refresh() -> void:
 	if not refusing.is_empty():
 		_btn_start.text = tr("No quieren ir")
 		_btn_start.tooltip_text = tr("%s no quiere ir a una expedición tan fácil: suba la dificultad o cambie la cuadrilla.") % ", ".join(refusing.map(func(h): return str(h.get("name", "?"))))
+	elif GameState.expedition_block_reason() != "":  # P9-30: a story without its hero
+		_btn_start.disabled = true
+		_btn_start.tooltip_text = GameState.expedition_block_reason()
 	_fit_bars()
+
+
+## P9-30: the note about a story nobody has read, in the sky next to the heroes' panel.
+func refresh_quests() -> void:
+	_quest_notice.refresh()
+	_quest_notice.position = Vector2($Right.get_global_rect().position.x - _quest_notice.size.x - 14.0, NOTICE_Y)
 
 
 ## P7-04: the banner and the bottom bar stay inside the screen at every text size. The
@@ -711,7 +733,8 @@ func _refresh_upgrades() -> void:
 		bar.set_meta("mejoras_bar", true)
 		bar.text = tr_n("%s Mejoras del edificio (%d/%d) — %d Reliquia del Abuelo", "%s Mejoras del edificio (%d/%d) — %d Reliquias del Abuelo",
 			GameState.reliquias) % ["▾" if open else "▸", lv_sum, lv_top, GameState.reliquias]
-		bar.tooltip_text = tr("Mejoras del edificio\nClic para %s la lista.") % (tr("cerrar") if open else tr("abrir"))
+		bar.tooltip_text = tr("Mejoras del edificio\nClic para %s la lista.") % (tr("cerrar") if open else tr("abrir")) \
+			+ "\n" + TownGrowthScript.progress_line(bid, GameState.building_levels, GameState.regions_cleared)
 		bar.pressed.connect(func():
 			_mejoras_open[bid] = not bool(_mejoras_open.get(bid, false))
 			_refresh_upgrades()
@@ -1414,9 +1437,9 @@ func _show_hero_sheet(h: Dictionary) -> void:
 		chips.add_child(CardScript.chip(tr("Virtud: %s") % StressSystemScript.virtud_name(str(h["virtud_id"])), Color(0.45, 0.72, 0.4), 11))
 	if GameState.is_in_party(h):
 		chips.add_child(CardScript.chip(tr("Cuadrilla · posición %d") % (GameState.party.find(h) + 1), Color(0.72, 0.56, 0.3), 11))
-	var path_chip: Control = SpecBoxScript.chip(h)
-	if path_chip != null:
-		chips.add_child(path_chip)
+	for extra_chip in [SpecBoxScript.chip(h), QuestCardScript.chip(h)]:
+		if extra_chip != null:
+			chips.add_child(extra_chip)
 	if GameState.busy_place(h) != "":
 		chips.add_child(CardScript.chip(tr("Esta semana en %s") % GameState.busy_place(h), Color(0.5, 0.55, 0.7), 11))
 	titles.add_child(chips)
@@ -1425,6 +1448,10 @@ func _show_hero_sheet(h: Dictionary) -> void:
 	top.add_child(titles)
 	col.add_child(top)
 	col.add_child(CardScript.rule())
+	var story: Control = QuestCardScript.sheet_section(self, dlg, h)  # P9-30
+	if story != null:
+		col.add_child(story)
+		col.add_child(CardScript.rule())
 	# Stats.
 	col.add_child(CardScript.section(tr("Estadísticas")))
 	var grid := GridContainer.new()
@@ -1618,6 +1645,8 @@ func _roster_row(h: Dictionary) -> Control:
 		extra = tr(" · Quebranto: %s") % StressSystemScript.affliction_name(aff)
 	elif str(h.get("virtud_id", "")) != "":
 		extra = tr(" · Virtud: %s") % StressSystemScript.virtud_name(str(h["virtud_id"]))
+	if GameState.quest_heroes().has(h):  # P9-30
+		extra += tr(" · Tiene algo que contar")
 	if GameState.in_clinic(h):
 		extra += tr(" · En la Clínica esta semana")
 	elif HubActivitiesScript.is_busy(h):
@@ -1746,6 +1775,9 @@ func _on_start_pressed() -> void:
 		return
 	if not GameState.party_refusals().is_empty():
 		_hub_status.text = tr("Héroes de mucha resolución no salen a expediciones fáciles: sube la dificultad o cambia la cuadrilla.")
+		return
+	if GameState.expedition_block_reason() != "":
+		_hub_status.text = GameState.expedition_block_reason()
 		return
 	# Covered for exploring every room: nothing to ask.
 	if GameState.missing_provisions("", "full").is_empty():
@@ -1947,6 +1979,9 @@ func _build_town() -> void:
 		_town.add_child(b)
 		_buildings[str(row.get("id", ""))] = b
 	_chain_building_focus()
+	# P9-42: run-down, repaired or thriving; lights and people as regions are cleared.
+	_look = TownLookScript.new()
+	_look.setup(_town, _buildings, _painted_rects, _load_texture)
 	_town.resized.connect(_layout_town)
 	_layout_town()
 
@@ -1964,6 +1999,8 @@ func _chain_building_focus() -> void:
 			b.focus_previous = b.get_path_to(order[i - 1])
 
 
+var _look: Control = null
+
 ## The building to come back to when its window closes (P7-10: it was opened with the keyboard).
 var _focus_return: Control = null
 
@@ -1978,6 +2015,8 @@ func _layout_town() -> void:
 	if pic != null:
 		pic.position = Vector2.ZERO
 		pic.size = Vector2(float(design[0]), float(design[1])) * k
+	if _look != null:
+		_look.layout(k)
 	var ground: Control = _town.get_node_or_null("Ground")
 	if ground != null:
 		var top: float = float(_town_data.get("ground_top", 360)) * k
@@ -2020,6 +2059,7 @@ func _refresh_town() -> void:
 		b.set_closed(closed, " · ".join(notes))
 		b.set_news(ResidentButtonScript.news_at(bid))
 	_resident_btn.show_for(_open_building)
+	_look.refresh(_window.visible)
 
 
 ## Opens a building's window (its page of the hub). Clicking the same one again closes it.
@@ -2076,6 +2116,7 @@ func close_building() -> void:
 		Sfx.play("ui_close")
 	_open_building = ""
 	_window.visible = false
+	_look.refresh()  # P9-42: what was bought in there shows now
 	if _focus_return != null and is_instance_valid(_focus_return):
 		_focus_return.grab_focus()
 	_focus_return = null

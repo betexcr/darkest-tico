@@ -57,6 +57,10 @@ static func header(h: Dictionary, side: float = 56.0) -> Control:
 	var path_chip: Control = SpecBoxScript.chip(h)
 	if path_chip != null:
 		chips.add_child(path_chip)
+	# P9-30: their story, waiting or told (loaded here: the card itself uses the hub's parts).
+	var story_chip: Control = load("res://scripts/ui/quest_card.gd").chip(h)
+	if story_chip != null:
+		chips.add_child(story_chip)
 	# P8-06: trinket sets ("Juego: X (2/2)"), green once the bonus is on.
 	for st in GameState.hero_sets(h):
 		var sc: Control = C.chip(I18n.t("Juego: %s (%d/%d)") % [st["name"], int(st["worn"]), int(st["pieces"])], C.GOOD if bool(st["on"]) else C.MUTED)
