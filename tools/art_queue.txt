@@ -1,23 +1,6 @@
 # Pictures still to draw or redraw (P9), next first. Redraws have a picture already, so --only is needed:
 #   python tools/sd_local.py --only <ids>     (prompts in tools/art_manifest.json; look at each one before committing)
 # Remove a line when its picture is committed. Redraws: bg_pozo (castles in it), enemy_fogon_endemoniado (looks like an ordinary stove).
-enemy_mico_malo
-portrait_dona_zobeida
-portrait_nury
-portrait_don_arcadio
-portrait_vecino_don_pargo
-item_linterna_tragaluz
-item_pagare_del_prestamista
-item_trapo_de_torear
-item_rencor_embotellado
-item_muneca_de_la_llorona
-item_clavo_de_ataud
-item_cuaderno_saldado
-item_sobre_de_jornales
-item_bolincha_de_nachito
-item_cobija_de_retazos
-item_fusible_de_la_central
-item_telefono_de_disco
 item_espuela_de_chispa
 item_cencerro_del_tercer_aviso
 item_linterna_del_relevo
@@ -50,3 +33,4 @@ item_llavero_de_guachiman
 item_radio_de_transistores
 enemy_fogon_endemoniado
 item_as_del_tahur
+item_clavo_de_ataud
