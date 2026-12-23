@@ -1,5 +1,5 @@
 {
-  "_doc": "Mission types and lengths (P9-10, doc 01 §5, doc 13 §3.9). Rules: scripts/domain/missions.gd (pure) and scripts/state/mission_state.gd (the running mission); screens: scripts/hacienda/mission_board.gd, scripts/expedition/mission_flow.gd, scripts/expedition/mission_tracker.gd. offers: how many a week (never for a `final` region; the boss hunt `jefe` is always on offer apart from these). lengths: rooms [min, max], camps, firewood, elites, min_combat, extra_links and min_far (least distance to the farthest dead end) replace the region generator's; xp_mult on the difficulty's XP, reward_mult on the region's objective_reward_colones, reliquias added to the difficulty's, provisions_mult on the region's kits, item_pct = chance that the pay includes a piece of equipment (picked and shown when the offer is made), weight and min_week for the weekly draw. types: name, text (the hub card), objective (with the number that has to be done), tracker (short line on the expedition screen), done_text, goal {length: N} or goal_pct {length: % of the rooms}, provisions (extra items per goal step), reward_mult, spots (rooms the map keeps for the mission: kind, count {length: N} or 'goal', min_share = least distance from the entrance as a share of the farthest room, far = the first one is the farthest dead end, shown = on the map from the start), rooms {kind: {name, text, options}}; light_tax {length: Luz that each step still to do takes on every move}, carry_slots (alforja spaces each step done takes until they go home), chase (something catches up in cleared rooms: per_carried % each, max {length: times}, count [min, max] enemies, text). flavor names the region's rows this type picks from (regions.<id>.presa: enemy_id, name, text); prey {clues {length: needed to track it}, escort {length: N}, hp_pct, move_every (party moves), flee_after (rounds), hurt_max_pct (the wounds it keeps when it runs)}. guest {hp (× the difficulty's enemy damage), hit_pct (single-target attacks that go to the neighbour), carried_dmg_pct, carry_mods (on who carries), camp_heal_pct, heal_item, heal_pct, death_stress, leave_stress, whole_min_pct / whole_bonus_pct (extra pay for bringing them back well)} with vecino rows (name, sex, text) and tracker_back; chase also takes per_move (% per move since the rescue). Room options (also for class quests and the descent): id, label, text, optional item + qty and light (what it costs), effect {survey: N steps seen from here | clue: N | lure: the prey comes near | call: it attacks now | rescue: % of PV the neighbour has lost}, outcome (curio vocabulary, GameState.apply_event_outcome), risk {pct, text, outcome, effect, pay_pct, fight} (what may go wrong instead of the option's own result: text and effect replace it when given, the rest is added), fight {pool: enemy_pool | elite_pool, count, extra, surprise} (won first, then the option counts), advance (a step of the objective), pay_pct (changes the objective's pay), tally (the line on the victory screen). Every room needs one option without item or Luz cost, so no mission can get stuck. regions: names per region. Player texts in Tico Spanish, doc 08 tone. special (P9-12b): types that are never a weekly offer and have rules of their own; `pozo` is the descent (data/descent.json).",
+  "_doc": "Mission types and lengths (P9-10, doc 01 §5, doc 13 §3.9). Rules: scripts/domain/missions.gd (pure) and scripts/state/mission_state.gd (the running mission); screens: scripts/hacienda/mission_board.gd, scripts/expedition/mission_flow.gd, scripts/expedition/mission_tracker.gd. offers: how many a week (never for a `final` region; the boss hunt `jefe` is always on offer apart from these). lengths: rooms [min, max], camps, firewood, elites, min_combat, extra_links and min_far (least distance to the farthest dead end) replace the region generator's; xp_mult on the difficulty's XP, reward_mult on the region's objective_reward_colones, reliquias added to the difficulty's, provisions_mult on the region's kits, item_pct = chance that the pay includes a piece of equipment (picked and shown when the offer is made), weight and min_week for the weekly draw. types: name, text (the hub card), objective (with the number that has to be done), tracker (short line on the expedition screen), done_text, goal {length: N} or goal_pct {length: % of the rooms}, provisions (extra items per goal step), reward_mult, spots (rooms the map keeps for the mission: kind, count {length: N} or 'goal', min_share = least distance from the entrance as a share of the farthest room, far = the first one is the farthest dead end, shown = on the map from the start), rooms {kind: {name, text, options}}; light_tax {length: Luz that each step still to do takes on every move}, carry_slots (alforja spaces each step done takes until they go home), chase (something catches up in cleared rooms: per_carried % each, max {length: times}, count [min, max] enemies, text). flavor names the region's rows this type picks from (regions.<id>.presa: enemy_id, name, text); prey {clues {length: needed to track it}, escort {length: N}, hp_pct, move_every (party moves), flee_after (rounds; one more every time it has run), hurt_max_pct (the wounds it keeps when it runs)}. guest {hp (× the difficulty's enemy damage), hit_pct (single-target attacks that go to the neighbour), carried_dmg_pct, carry_mods (on who carries), camp_heal_pct, heal_item, heal_pct, death_stress, leave_stress, whole_min_pct / whole_bonus_pct (extra pay for bringing them back well)} with vecino rows (name, sex, text) and tracker_back; chase also takes per_move (% per move since the rescue). Room options (also for class quests and the descent): id, label, text, optional item + qty and light (what it costs), effect {survey: N steps seen from here | clue: N | lure: the prey comes near | call: it attacks now | rescue: % of PV the neighbour has lost}, outcome (curio vocabulary, GameState.apply_event_outcome), risk {pct, text, outcome, effect, pay_pct, fight} (what may go wrong instead of the option's own result: text and effect replace it when given, the rest is added), fight {pool: enemy_pool | elite_pool, count, extra, surprise} (won first, then the option counts), advance (a step of the objective), pay_pct (changes the objective's pay), tally (the line on the victory screen). Every room needs one option without item or Luz cost, so no mission can get stuck. regions: names per region. Player texts in Tico Spanish, doc 08 tone. special (P9-12b): types that are never a weekly offer and have rules of their own; `pozo` is the descent (data/descent.json).",
   "offers": {
     "per_week": 3
   },
@@ -39,9 +39,9 @@
       "extra_links": 2,
       "min_far": 6,
       "xp_mult": 1.0,
-      "reward_mult": 1.2,
+      "reward_mult": 1.0,
       "reliquias": 1,
-      "provisions_mult": 1.2,
+      "provisions_mult": 1.4,
       "item_pct": 40,
       "weight": 40,
       "min_week": 1
@@ -55,15 +55,15 @@
       ],
       "camps": 2,
       "firewood": 2,
-      "elites": 2,
+      "elites": 3,
       "min_combat": 7,
       "extra_links": 3,
       "min_far": 7,
       "xp_mult": 1.5,
-      "reward_mult": 1.8,
-      "reliquias": 2,
-      "provisions_mult": 1.8,
-      "item_pct": 100,
+      "reward_mult": 1.4,
+      "reliquias": 1,
+      "provisions_mult": 2.2,
+      "item_pct": 75,
       "weight": 25,
       "min_week": 3
     }
@@ -89,7 +89,7 @@
         "media": 80,
         "larga": 75
       },
-      "reward_mult": 0.9,
+      "reward_mult": 0.75,
       "spots": [
         {
           "kind": "mirador",
@@ -250,7 +250,7 @@
         "media": 4,
         "larga": 6
       },
-      "reward_mult": 1.05,
+      "reward_mult": 1.2,
       "carry_slots": 2,
       "chase": {
         "per_carried": 4,
@@ -341,7 +341,7 @@
         "escort": {
           "corta": 0,
           "media": 1,
-          "larga": 1
+          "larga": 2
         },
         "hp_pct": 120,
         "move_every": 3,
@@ -415,14 +415,16 @@
         "media": 1,
         "larga": 1
       },
-      "reward_mult": 1.15,
+      "reward_mult": 1.0,
       "flavor": "vecino",
       "provisions": {
-        "venda_manta": 2
+        "venda_manta": 2,
+        "gallo_pinto": 4,
+        "candela_sebo": 1
       },
       "guest": {
-        "hp": 26,
-        "hit_pct": 22,
+        "hp": 34,
+        "hit_pct": 18,
         "carried_dmg_pct": 50,
         "carry_mods": {
           "speed": -2,
@@ -437,15 +439,15 @@
         "whole_bonus_pct": 15
       },
       "chase": {
-        "per_move": 7,
+        "per_move": 5,
         "max": {
           "corta": 1,
           "media": 2,
-          "larga": 3
+          "larga": 2
         },
         "count": [
           2,
-          3
+          2
         ],
         "text": "Los guardianes volvieron a contar y les falta alguien. Vienen a emparejar la cuenta."
       },

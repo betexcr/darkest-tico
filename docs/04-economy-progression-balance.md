@@ -71,7 +71,20 @@ Built (P6-05, 2026-11-29): a hacienda counter beside the colones and Reliquias (
 
 ## 2.1 Base Reward by Mission Length
 
-Built in P9-10 as multipliers of the region's objective pay (doc 01 §5.2, `data/missions.json` `lengths`: `reward_mult`, `xp_mult`, `reliquias`, `item_pct`); Fragmentos come only from bosses. The bands below are the first draft, kept for reference.
+Built in P9-10 as multipliers of the region's objective pay (doc 01 §5.2, `data/missions.json` `lengths`: `reward_mult`, `xp_mult`, `reliquias`, `item_pct`); Fragmentos come only from bosses.
+
+Measured in P9-10e with the campaign bot, against the boss hunt of the same difficulty with the same kind of party ([playtests/2026-12-22-p9-10e.md](playtests/2026-12-22-p9-10e.md)). Net = colones found, paid and from selling the loot, less items spent and the EBAIS:
+
+| Length | Net ₡ Aprendiz / Veterano / Campeón | Worth against the boss hunt (with Reliquias, Fragmentos and XP) | Cleared | Deaths per expedition |
+|---|---:|---:|---:|---:|
+| Boss hunt | 5,600 / 9,400 / 10,700 | 100% | 95 / 97 / 58% | 0.01 / 0.01 / 0.05 |
+| Corta | 3,000 / 5,500 / 7,900 | 57 / 55 / 72% | 100 / 100 / 97% | 0.00 / 0.00 / 0.02 |
+| Media | 3,600 / 7,200 / 10,100 | 77 / 74 / 93% | 99 / 99 / 92% | 0.01 / 0.00 / 0.04 |
+| Larga | 5,500 / 10,400 / 13,300 | 112 / 102 / 119% | 97 / 96 / 78% | 0.04 / 0.05 / 0.15 |
+
+What to keep when these numbers change: short ones safest and worst paid; long ones best paid and deadliest; and no mission taken every week may clearly beat hunting bosses over a campaign (today the best, long scouting, nets 5,200 ₡ a week against 5,900, and comes level once its Reliquias count).
+
+The bands below are the first draft, kept for reference.
 
 | Length | Colones | Reliquias | Fragmentos |
 |---|---:|---:|---:|

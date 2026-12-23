@@ -402,7 +402,8 @@ func _show_prey() -> void:
 		scouted_node_ids.append(roaming_node())
 
 
-## Tracked or baited, the party strikes first; with no trail at all, or after shouting for it, it does.
+## Tracked or baited, the party strikes first; with no trail at all, or after shouting for it, it does. Every
+## time it has run it is more tired and holds out a round longer before the next one, so no party can chase it for ever.
 func build_roaming_context(node_id: String) -> void:
 	super.build_roaming_context(node_id)
 	if not mission.has("prey"):
@@ -414,7 +415,7 @@ func build_roaming_context(node_id: String) -> void:
 	e["name"] = _mission_subject(mission)
 	e["hp_max"] = int(ceil(int(e["hp_max"]) * int(p["hp_pct"]) / 100.0))
 	e["hp"] = maxi(int(ceil(int(e["hp_max"]) * (100 - int(prey["hurt"])) / 100.0)), 1)
-	e["flee_after"] = int(p["flee_after"])
+	e["flee_after"] = int(p["flee_after"]) + int(prey.get("escapes", 0))
 	if bool(prey["called"]):
 		combat_context["surprise"] = "party"
 	elif not bool(prey["alert"]):
@@ -435,6 +436,7 @@ func finish_roaming(killed: bool) -> PackedStringArray:
 	if not left.is_empty():
 		var e: Dictionary = left[0]
 		prey["hurt"] = clampi(100 - int(ceil(100.0 * int(e["hp"]) / maxi(int(e["hp_max"]), 1))), int(prey["hurt"]), maxi(int(_mission_type()["prey"]["hurt_max_pct"]), int(prey["hurt"])))
+		prey["escapes"] = int(prey.get("escapes", 0)) + 1
 		mission_roaming["node"] = _far_prey_room()
 		_show_prey()
 		out.append(ResultTone.bad(tr("%s se escapó, pero va dejando rastro: quedó marcado en el mapa.") % _mission_subject(mission)))

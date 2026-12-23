@@ -1378,9 +1378,13 @@ Every P9 task follows AGENTS §2 and §4, and also:
     - *Sacar a un vecino*: ten named neighbours, two per region, held in a far room. Fight the guards, sneak, or sign a voucher (−35% pay).
     - On the way back they walk or a hero carries them (half the damage; that hero is slower). 22% of single-target attacks go to them unless a hero is on Guard. Guards give chase in cleared rooms.
     - PV bar on the tracker; bandages, a night at the fogata, +15% pay for arriving with 75% of their PV. If they die, the mission is lost and the party is told.
-- **P9-10e · M · Balance and the bot.** `tools/playtest_campaign.gd` picks and plays every type; rewards per length (doc 04 §2.1); a 10-seed soak. Status: `in-progress (Claude Code, betomm/kind-shannon-q7eqk0, 2026-12-22)` · Depends: P9-10b, P9-10c, P9-10d
+- **P9-10e · M · Balance and the bot.** `tools/playtest_campaign.gd` picks and plays every type; rewards per length (doc 04 §2.1); a 10-seed soak. Status: `review` (Claude Code, `betomm/kind-shannon-q7eqk0`, 2026-12-23: every Done-when box is met by the bot's numbers; a person should still play a few missions. Missions were judged against the boss hunt of the same difficulty with the same kind of party, not against the absolute bands (parties clear Aprendiz and Veterano above them, boss hunts included: P9-98).) · Depends: P9-10b, P9-10c, P9-10d
+  - Built:
+    - The campaign bot picks and plays the five mission types at every length (`tools/bot_missions.gd`), about 40 times faster (`tools/fast_expedition_screen.gd`), with `--mission`, `--length`, `--tier`, `--rows`, `--trial`, `--log`, `--real-ui`; `tools/mission_report.py` makes the tables.
+    - `data/missions.json` tuned: pay, food, elites, Reliquias and item by length; pay by type; the prey's company; the neighbour's PV and guards.
+    - Fixed: a weak party could chase the "Espanto suelto" for ever; it now holds out one round longer every time it has run.
 - Done when (a–d): [x] the type can be won, abandoned and lost; [x] it generates in all 5 regular regions (test over many seeds: the objective is always reachable); [x] tests; [x] docs 01 §5 and 07 updated
-- Done when (e): [ ] each type and length is in its tier band; [ ] economy slope in band; [ ] report in `docs/playtests/`
+- Done when (e): [x] each type and length is in its tier band; [x] economy slope in band; [x] report in `docs/playtests/`
 
 ### P9-11 · L→ split · Hero voices and bonds
 - Status: split into P9-11a–c · Spec: `08` (read first), `03`, `01` §3

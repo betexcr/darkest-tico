@@ -309,6 +309,7 @@ func _hunt() -> void:
 	gs.build_roaming_context(gs.roaming_node())
 	var e: Dictionary = gs.combat_context["enemy"]
 	_check(e["name"] == "Tata Barbas" and gs.combat_context["enemies"].size() == 2 and int(e["flee_after"]) > 0 and gs.combat_context["surprise"] == "party", "found with no trail read: it strikes first, with company")
+	var holds: int = int(e["flee_after"])
 	e["fled"] = true
 	e["dead"] = true
 	e["hp"] = int(e["hp_max"]) / 2
@@ -319,6 +320,7 @@ func _hunt() -> void:
 	gs.build_roaming_context(gs.roaming_node())
 	e = gs.combat_context["enemy"]
 	_check(int(e["hp"]) < int(e["hp_max"]) * 0.6 and gs.combat_context["surprise"] == "", "…so the next fight starts with them, and nobody is surprised")
+	_check(int(e["flee_after"]) == holds + 1, "…and it holds out a round longer before running again")
 	gs.fragmentos = 0
 	gs.finish_roaming(true)
 	_check(gs.mission_update() and gs.fragmentos == 0, "killed: the mission is done, with no Fragmentos")
