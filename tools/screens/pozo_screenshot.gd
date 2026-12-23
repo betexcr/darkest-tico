@@ -30,6 +30,8 @@ func _run() -> void:
 		_gs.regions_cleared[r] = {"aprendiz": 1}
 	_gs.story_flags = {"campaign_won": true}
 	_gs.refresh_mission_offers()
+	for h in _gs.party:  # someone has a personal quest to tell, so the board has every kind of row
+		h["resolve_level"] = 4
 	root.get_node("Records").set_record("pozo", {"floor": 4, "week": 46, "condena": 5, "heroes": _gs.party.map(func(h):
 		return {"name": h["name"], "hero_id": h["hero_id"], "sex": h["sex"], "level": 3})})
 	var hub = load(HubScene).instantiate()
