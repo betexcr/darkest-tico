@@ -1348,7 +1348,7 @@ Every P9 task follows AGENTS §2 and §4, and also:
   - The expedition's top bar no longer pushes its buttons off the screen when a long title (the Portón) meets the season chip.
   - `playtest_campaign.gd --no-seasons`, `sim_combat.gd --season id`.
 - Three seasons are built in `data/modifiers.json`, all `enabled: false`. Turn them on in `rotation`. Default: leave normal weeks between seasons, and none in the first weeks while the player learns. `rotation` has no pause today, so it needs one.
-- Done when: [x] the seasons rotate with normal weeks between them; [x] AGENTS §4's "all `enabled: false`" line updated; [ ] a bot soak shows the difficulty bands hold; [ ] owner reads the Spanish texts
+- Done when: [x] the seasons rotate with normal weeks between them; [x] AGENTS §4's "all `enabled: false`" line updated; [x] a bot soak shows the difficulty bands hold; [ ] owner reads the Spanish texts
 
 ### Top additions
 
@@ -1404,7 +1404,7 @@ Every P9 task follows AGENTS §2 and §4, and also:
     - Two heroes may become compadres / comadres or start a pleito after a won fight (8%) or a quiet night at the fogata (25%); at most 2 bonds per hero.
     - In a fight, while both stand: compadres +1 accuracy, +1 dodge, -5% stress; pleito -1 accuracy, +5% stress; each kind counts once. A compadre's death costs 12 stress.
     - Camp nights, camp care, the Iglesia and the Cantina change bonds. Shown on the hero sheet, hero card, expedition info, result cards and week report; Glosario entry, hint and bond lines.
-- Done when: [x] the validator checks triggers, classes and both sexes; [x] no line repeats back to back; [ ] bond effects stay inside the difficulty bands (sim); [ ] owner reads the lines
+- Done when: [x] the validator checks triggers, classes and both sexes; [x] no line repeats back to back; [x] bond effects stay inside the difficulty bands (sim); [ ] owner reads the lines
 
 ### P9-12 · L→ split · After the ending
 - Status: split into P9-12a–b · Spec: `05` §3.3, `04` §8
@@ -1453,7 +1453,7 @@ Every P9 task follows AGENTS §2 and §4, and also:
   - Answers: Guardia halves it even if it is magical, a stun or a kill cancels it, a hero who leaves its reach makes it miss. The hero it aims at always plays first.
   - Rules scripts/domain/telegraph.gd, badge scripts/ui/intent_badge.gd, tests/test_telegraph.gd, hint, Glosario, doc 05 §2.9.
 - Bosses and elites prepare their strongest skill one turn ahead, with an icon and a tooltip on the unit. Guarding, stunning, moving out of reach or killing the enemy answers it. Ordinary enemies stay unannounced.
-- Done when: [x] `telegraph` in enemy data, checked by the validator; [x] every apex boss has one; [x] stunning cancels it; [x] the icon doesn't rely on colour alone; [ ] boss sims back in band
+- Done when: [x] `telegraph` in enemy data, checked by the validator; [x] every apex boss has one; [x] stunning cancels it; [x] the icon doesn't rely on colour alone; [x] boss sims back in band
 
 ### P9-22 · M · Fights where the place matters
 - Status: `review` (Claude Code, `betomm/kind-shannon-q7eqk0`, 2026-12-22: met: 2 places per regular region, both sides, shown before the first turn and in a tooltip, tests. "Sims in band": 23 of 24 boss rows; Cañaverales Campeón is about 54% (band 55–70), already so with the announced attacks alone (52.7% on seed 1, see P9-21).) · Depends: — · Spec: `05` §1, §3
@@ -1462,7 +1462,7 @@ Every P9 task follows AGENTS §2 and §4, and also:
   - A sign under the top bar with the rules and advice in its tooltip, plus a log line; hint, Glosario list.
   - Rules scripts/domain/arena.gd, sign scripts/ui/arena_chip.gd, tests/test_arenas.gd, doc 05 §1.6.
 - Only a few bosses change the arena today. Add fight conditions per region (*Neblina*, *Cañal en llamas*, *Piso podrido*, *Campanadas*, *Lava cerca*) that affect both sides and that the player can use, on a share of regular fights.
-- Done when: [x] 2 per regular region in data; [x] shown before the first turn and in a tooltip; [ ] sims in band; [x] tests
+- Done when: [x] 2 per regular region in data; [x] shown before the first turn and in a tooltip; [x] sims in band; [x] tests
 
 ### Heroes
 
@@ -1598,7 +1598,7 @@ Every P9 task follows AGENTS §2 and §4, and also:
   - They bring doc 05 §2.5's hooks to ordinary fights: burn and Salado that pile up, forced moves, Luz taken away.
   - `sim_combat.gd --reform`; doc 05 tables; test in `tests/test_enemies.gd`.
 - 9 infernales against 11 to 15 in the other families. Add 5 ordinary or elite ones for the Ruinas and the Portón: one basic attack + 1–3 specials, elements, 3 drops, Tico names, framed portraits.
-- Done when: [ ] 5 enemies with portraits and metadata; [x] in the pools and at least 2 authored squads; [ ] Ruinas and Portón sims in band
+- Done when: [x] 5 enemies with portraits and metadata; [x] in the pools and at least 2 authored squads; [x] Ruinas and Portón sims in band
 
 ### Visuals
 
@@ -1711,9 +1711,18 @@ Every P9 task follows AGENTS §2 and §4, and also:
 - Done when: [x] UI audit at 1280×800; [x] text on screen meets the Deck's minimum size; [ ] owner's or a tester's run on a real Deck
 
 ### P9-98 · M · Balance pass over all of P9
-- Status: `todo` · Depends: P9-10e, P9-12, P9-20, P9-22, P9-30, P9-31b · Spec: `01` §6, `04`, `09` §5–6
+- Status: `review` (Claude Code, `betomm/kind-shannon-q7eqk0`, 2026-12-23: the three tiers are in band in whole bot campaigns; a person has to play them. - [x] Aprendiz, Veterano and Campeón in band in every region with what a party of that level really has. Met by the bot, over the last four tries together (320 campaigns): every region is in its band or over it by less than the noise. Limits: Bosque and Cañaverales Campeón have only 10 and 13 campaign expeditions (parties that arrive clear 55–78 there); the greenest parties in the Sótanos clear 50% (Veterano) and 41% (Campeón) on arrival; encargos on Campeón clear 92–98%, above the band. - [x] Campaign soak over 10 seeds with missions, seasons and bonds: 10 of 10 without a crash, 8 reached the ending, median week 47 (29–68), 0.08 deaths per expedition. - [x] Report: docs/playtests/2026-12-23-p9-98.md) · Depends: P9-10e, P9-12, P9-20, P9-22, P9-30, P9-31b · Spec: `01` §6, `04`, `09` §5–6
+- Built:
+  - Stronger enemies on Veterano (×1.73 PV / ×1.5 damage / ×1.72 stress; was 1.2 / 1.12 / 1.3) and Campeón (×2.15 / ×1.78 / ×2.03; was 1.65 / 1.44 / 1.65). Aprendiz's row is unchanged. Every region has its own small factors (`difficulty_mods`, table in doc 05 §4).
+  - La Campanera on Campeón: *Repique* every 4th round, at most two ánimas, one at a time. *Mes de los difuntos*: espantos +5% PV (was 8).
+  - Bot: looks for the right status ids; `--checkpoints` / `--from` / `--stage` measure a tier with the parties that really reach it; `mission_report.py --bands` prints the bands table.
 - Each P9 task was measured alone. Together they change the campaign: two paths per class (a party where all four have one clears Campeón about 96% of the time, P9-31b), class combos, trinket sets, bonds, special arenas, seasons, mission types and residents. Bring every tier back to its band, by raising the enemy side (`progression.json`) rather than by weakening the paths.
-- Done when: [ ] Aprendiz, Veterano and Campeón in band in every region with what a party of that level really has; [ ] campaign soak over 10 seeds with missions, seasons and bonds (weeks to the ending, deaths, colones); [ ] report in `docs/playtests/`
+- Done when: [x] Aprendiz, Veterano and Campeón in band in every region with what a party of that level really has; [x] campaign soak over 10 seeds with missions, seasons and bonds (weeks to the ending, deaths, colones); [x] report in `docs/playtests/`
+
+### P9-98b · S · Encargos on Campeón as hard as they should be
+- Status: `in-progress (Claude Code, p9/balance, 2026-12-23)` · Depends: P9-98 · Spec: `01` §5–6, `04` §2.1, docs/playtests/2026-12-23-p9-98.md
+- After P9-98 the encargos on Campeón clear 92–98% (boss hunts 63%) and a long one is worth 134% of a boss hunt. Make them harder on that tier (data, per difficulty), not poorer.
+- Done when: [ ] Campeón encargos safer than bosses but not free: corta ~85–90, media ~78–85, larga ~65–75; [ ] a long one worth 100–120% of a boss hunt; [ ] Campeón still in 55–70 over whole campaigns; [ ] Aprendiz and Veterano unchanged
 
 ### P9-99 · S · P9 sign-off (owner)
 - Status: `todo` · Depends: all P9

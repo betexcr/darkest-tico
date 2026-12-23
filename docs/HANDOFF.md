@@ -17,6 +17,25 @@ Newest entry first. Every agent session ends by adding an entry here (rules: [..
 
 ---
 
+## 2026-12-23 (123) — P9-98 — balance pass over all of P9
+- **Agent / branch:** Claude Code (orchestrator + task agent) / `betomm/kind-shannon-q7eqk0`
+- **Status after session:** P9-98 review.
+- **P9-98:**
+  Changed: data/progression.json, data/regions/*.json, data/enemies.json (La Campanera), data/modifiers.json, tools/playtest_campaign.gd, tools/sim_policy.gd, tools/mission_report.py, docs 01 §6.1, 04, 05 §1.5 and §4, 09 §11, 10.
+  Verified:
+  - Whole campaigns, before (54) and after (80): Aprendiz 90 → 88 ± 1, Veterano 96 → 75 ± 3, Campeón 92 → 66 ± 3. Weeks to the ending, median 35 → 43 (7 of 80 not finished in 90 weeks). Deaths per expedition 0.03 → 0.05. Colones in week 24, median 13,899 → 11,176.
+  - Parties that arrive, boss hunts: Veterano 72 ± 2, Campeón 57 ± 3; 8 or more weeks later 75 ± 2 and 68 ± 4.
+  - The four-path party that cleared Campeón 96% now clears 57–70% (94.5% in the Sótanos).
+  - Pozo: median 8 floors, unchanged. Condena 0 / 10: 77 / 41% (78 / 53 on the old numbers). El Mico Malo: 98.7% won, like the other elites. Escama de don Pargo: +2 to +4.
+  - Suite 73 of 73; validator 0 errors.
+  Not verified: no person has played it. After the last campaign run Bosque Veterano went down 1% and Difuntos from +8% to +5%; the first was then played from checkpoints and in the 10-seed soak, the second only in the chain sim.
+  Decided for the owner:
+  - The band is measured on every expedition of whole campaigns, not on the old 8 and 24-week windows.
+  - Longer campaigns are the price of the bands. To shorten them, ease Veterano first.
+  - Encargos on Campeón were left alone: they clear 92–98% against 63% for bosses, and a long one is worth 134% of a boss hunt. Suggested new task: a difficulty factor for encargos on Campeón, or a softer Campeón boss with stronger ordinary fights.
+  - Pisteros are in the weakest Campeón parties (49% of 144): not changed, small sample.
+- **Next step:** P9-98b (encargos on Campeón are safer and pay better than bosses); draw the ids of tools/art_queue.txt; then the last full suite and the owner's checks (P9-99).
+
 ## 2026-12-23 (122) — P9 — everything pending written down before a usage limit
 - **Agent / branch:** Claude Code (orchestrator) / `betomm/kind-shannon-q7eqk0`
 - **Status after session:** every P9 task is built and merged except P9-98 (balance, in progress). Open besides it: pictures, P9-90d and P9-99 (people).
