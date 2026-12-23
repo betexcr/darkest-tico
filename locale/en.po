@@ -612,7 +612,7 @@ msgstr[1] ""
 msgid "%d camas en la hacienda"
 msgstr "%d beds at the hacienda"
 
-#: scripts/state/mission_state.gd:850
+#: scripts/state/mission_state.gd:852
 #, c-format
 msgid "%d cuarto más en el mapa."
 msgid_plural "%d cuartos más en el mapa."
@@ -734,7 +734,7 @@ msgstr "%d%% %s"
 msgid "%d%% de dejarlo %s"
 msgstr ""
 
-#: scripts/state/mission_state.gd:751
+#: scripts/state/mission_state.gd:753
 #, c-format
 msgid "%d%% de la paga"
 msgstr ""
@@ -1047,7 +1047,7 @@ msgstr ""
 msgid "%s desarma la trampa. ¡Qué nivel!"
 msgstr "%s disarms the trap. Now that is class!"
 
-#: scripts/state/mission_state.gd:628
+#: scripts/state/mission_state.gd:630
 #, c-format
 msgid "%s descansa: +%d PV."
 msgstr ""
@@ -1122,7 +1122,7 @@ msgstr "%s has fallen. The rot in the cellar pulls back… for now."
 msgid "%s le guarda rencor a %s por curar (+%d%% de daño contra él)."
 msgstr "%s holds a grudge against %s for healing (+%d%% damage against them)."
 
-#: scripts/state/mission_state.gd:901
+#: scripts/state/mission_state.gd:903
 #, c-format
 msgid "%s llegó con %d de %d PV"
 msgstr ""
@@ -1144,7 +1144,7 @@ msgstr[1] "%s Building upgrades (%d/%d) — %d Grandfather's Relics"
 msgid "%s no actúa (cobardía)."
 msgstr "%s does nothing (cowardice)."
 
-#: scripts/state/mission_state.gd:647
+#: scripts/state/mission_state.gd:649
 #, c-format
 msgid "%s no aguantó. El encargo se perdió."
 msgstr ""
@@ -1209,7 +1209,7 @@ msgstr "%s has nothing to cancel."
 msgid "%s no tiene rasgos ni enfermedades."
 msgstr "%s has no traits or illnesses."
 
-#: scripts/state/mission_state.gd:679
+#: scripts/state/mission_state.gd:681
 #, c-format
 msgid "%s no va a volver a la hacienda."
 msgstr ""
@@ -1354,7 +1354,7 @@ msgstr "%s changes gear and loses the turn."
 msgid "%s se despide de la hacienda y se va en el bus."
 msgstr "%s says goodbye to the hacienda and takes the bus."
 
-#: scripts/state/mission_state.gd:440
+#: scripts/state/mission_state.gd:442
 #, c-format
 msgid "%s se escapó, pero va dejando rastro: quedó marcado en el mapa."
 msgstr ""
@@ -1471,7 +1471,7 @@ msgstr "%s uses %s."
 msgid "%s va a usar %s en cada fogata (-%d ₡)."
 msgstr "%s will have %s at every campfire (-%d ₡)."
 
-#: scripts/state/mission_state.gd:565
+#: scripts/state/mission_state.gd:567
 #, c-format
 msgid "%s va con la cuadrilla. Ahora, a la entrada."
 msgstr ""
@@ -2012,7 +2012,7 @@ msgstr ", reaches %s"
 msgid "-%d estrés"
 msgstr "-%d stress"
 
-#: scripts/state/mission_state.gd:749
+#: scripts/state/mission_state.gd:751
 #, c-format
 msgid "-%d Luz"
 msgstr ""
@@ -2390,7 +2390,7 @@ msgstr "relieves %d stress"
 msgid "alivia %d de estrés a la cuadrilla"
 msgstr ""
 
-#: scripts/state/mission_state.gd:463
+#: scripts/state/mission_state.gd:465
 #, c-format
 msgid "Anda hacia el %s, a %d cuarto de aquí."
 msgid_plural "Anda hacia el %s, a %d cuartos de aquí."
@@ -3112,7 +3112,7 @@ msgstr "With %d pieces: "
 msgid "Con %d piezas: %s"
 msgstr "With %d pieces: %s"
 
-#: scripts/state/mission_state.gd:589
+#: scripts/state/mission_state.gd:591
 msgid "Con alguien a cuestas"
 msgstr ""
 
@@ -3531,7 +3531,7 @@ msgstr ""
 msgid "Dejar %d × %s"
 msgstr ""
 
-#: scripts/state/mission_state.gd:685
+#: scripts/state/mission_state.gd:687
 #, c-format
 msgid "Dejar atrás a %s le pesa a toda la cuadrilla: +%d de estrés."
 msgstr ""
@@ -4364,7 +4364,7 @@ msgstr "Not for sale this week: %s (%s)."
 msgid "Estadísticas"
 msgstr "Statistics"
 
-#: scripts/state/mission_state.gd:469
+#: scripts/state/mission_state.gd:471
 msgid "este"
 msgstr ""
 
@@ -4685,7 +4685,7 @@ msgstr "wins money"
 msgid "ganó"
 msgstr "gained"
 
-#: scripts/state/mission_state.gd:747
+#: scripts/state/mission_state.gd:749
 #, c-format
 msgid "gasta %s"
 msgstr ""
@@ -5339,7 +5339,7 @@ msgstr "the darkness"
 msgid "La paga cambió %+d%%"
 msgstr ""
 
-#: scripts/state/mission_state.gd:811
+#: scripts/state/mission_state.gd:813
 #, c-format
 msgid "La paga del encargo: %+d%%."
 msgstr ""
@@ -5676,7 +5676,7 @@ msgstr ""
 "Light %d · %s\n"
 "%s"
 
-#: scripts/expedition/expedition_screen.gd:1518 scripts/state/mission_state.gd:778
+#: scripts/expedition/expedition_screen.gd:1518 scripts/state/mission_state.gd:780
 #, c-format
 msgid "Luz -%d"
 msgstr "Light -%d"
@@ -6105,7 +6105,7 @@ msgstr[1] "It doesn't fit in the saddlebag: %d slots short. Sell some loot at th
 msgid "No cabe en la alforja: haga campo primero."
 msgstr ""
 
-#: scripts/state/mission_state.gd:763
+#: scripts/state/mission_state.gd:765
 #, c-format
 msgid "No cabe en la alforja: ocupa %d espacios."
 msgstr ""
@@ -6168,11 +6168,11 @@ msgstr "No more candidates this week."
 msgid "No la conoce"
 msgstr "Not known"
 
-#: scripts/state/mission_state.gd:761
+#: scripts/state/mission_state.gd:763
 msgid "No les alcanza la Luz."
 msgstr ""
 
-#: scripts/expedition/mission_flow.gd:218 scripts/state/expedition_state.gd:174 scripts/state/mission_state.gd:759
+#: scripts/expedition/mission_flow.gd:218 scripts/state/expedition_state.gd:174 scripts/state/mission_state.gd:761
 #, c-format
 msgid "No llevan %s."
 msgstr "You don't have %s."
@@ -6255,7 +6255,7 @@ msgstr ""
 msgid "Normal"
 msgstr "Normal"
 
-#: scripts/state/mission_state.gd:470
+#: scripts/state/mission_state.gd:472
 msgid "norte"
 msgstr ""
 
@@ -6310,7 +6310,7 @@ msgstr "Target:"
 msgid "Objetivo: %s"
 msgstr "Target: %s"
 
-#: scripts/state/mission_state.gd:469
+#: scripts/state/mission_state.gd:471
 msgid "oeste"
 msgstr ""
 
@@ -6949,7 +6949,7 @@ msgstr ""
 "Report page\n"
 "Opens the browser at the form for reporting a problem."
 
-#: scripts/state/mission_state.gd:540
+#: scripts/state/mission_state.gd:542
 msgid "Que camine por su cuenta"
 msgstr ""
 
@@ -7792,7 +7792,7 @@ msgstr "Event"
 msgid "Suma %d de estrés"
 msgstr "Adds %d stress"
 
-#: scripts/state/mission_state.gd:470
+#: scripts/state/mission_state.gd:472
 msgid "sur"
 msgstr ""
 
@@ -8457,7 +8457,7 @@ msgstr "Already equipped there."
 msgid "Ya la sabe."
 msgstr "Already known."
 
-#: scripts/state/mission_state.gd:461
+#: scripts/state/mission_state.gd:463
 msgid "Ya le tienen el paso medido: quedó marcado en el mapa."
 msgstr ""
 
@@ -8465,7 +8465,7 @@ msgstr ""
 msgid "Ya no está entre los vivos."
 msgstr "No longer among the living."
 
-#: scripts/state/mission_state.gd:680
+#: scripts/state/mission_state.gd:682
 msgid "Ya no hay paga que cobrar, pero lo que encuentren sigue siendo de ustedes."
 msgstr ""
 
@@ -8533,7 +8533,7 @@ msgstr "Back!"
 msgid "¡Avanza!"
 msgstr "Forward!"
 
-#: scripts/state/mission_state.gd:445
+#: scripts/state/mission_state.gd:447
 #, c-format
 msgid "¡Cayó %s!"
 msgstr ""

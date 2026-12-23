@@ -17,6 +17,17 @@ Newest entry first. Every agent session ends by adding an entry here (rules: [..
 
 ---
 
+## 2026-12-23 (120) — P9-10e — mission balance and the bot that plays missions
+- **Agent / branch:** Claude Code (orchestrator + task agent) / `betomm/kind-shannon-q7eqk0`
+- **Status after session:** P9-10e review.
+- **P9-10e:**
+  **Changed:** the files above, `tools/playtest_campaign.gd`, `scripts/state/mission_state.gd` (`prey.escapes`), `tests/test_missions.gd`, `tools/playtest_campaign.gd` now creates its mission side in `_new_campaign`, for `tools/sim_descent.gd`; `--fast` is accepted and ignored (nothing is drawn unless `--real-ui`), docs 01 §5, 04 §2.1, 09 §10, 10, `docs/playtests/2026-12-22-p9-10e.md` (one command per tier for P9-98). No combat number and no `balance.json` key changed.
+  **Verified** (final data, bot merged with P7-07's rested-party and healer rules): 1,760 expeditions on the full route, 960 on the direct one. Worth against the boss hunt (Aprendiz / Veterano / Campeón): corta 57 / 55 / 72%, media 77 / 74 / 93%, larga 112 / 102 / 119%. Cleared: 100 / 100 / 97%, 99 / 99 / 92%, 97 / 96 / 78%; boss hunts 95 / 97 / 58%. The same mission every week for 24 weeks earned fewer colones than bosses in all five cases tried; counting Reliquias, long scouting comes level (7,700 ± 1,000 against 7,100 ± 1,100). 20 mixed and 20 boss-only campaigns, all finished: median 42 against 36 weeks, 5,027 ± 418 against 4,600 ± 316 ₡ a week, 0.06 against 0.02 deaths per expedition, no stuck expedition. Suite on the final merge: 73 of 73; validator 0 errors.
+  **Not verified:** no human playtest. A single type × length cell has 30 runs (about ±10 points on its clear rate). How much missions delay the ending is not settled (an older bot gave 34 against 34 weeks). The bot does not play personal quests. The numbers are from before merging P9-12 and P9-30c (smoke-tested after).
+  **For P9-98:** the Pueblo Fantasma's Campeón boss hunt was cleared 2 of 26 times by parties that had just reached it (50–88% in the other regions); this makes Campeón missions look better against bosses than they are. Long Campeón missions there and in the Ruinas: 50% and 53%.
+  **Decided for the owner:** a long mission gives +1 Reliquia (was +2) and an item 75% of the time (was always).
+- **Next step:** P9-98 (balance pass over all of P9): start from docs/playtests/2026-12-22-p9-10e.md, section For P9-98. P9-90e (English) is being finished.
+
 ## 2026-12-23 (119) — P9-30c — the last six personal quests
 - **Agent / branch:** Claude Code (orchestrator + task agent) / `betomm/kind-shannon-q7eqk0`
 - **Status after session:** P9-30c review.
