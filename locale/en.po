@@ -8064,372 +8064,372 @@ msgstr "◆ %s (%d pts) — %s"
 #: data/achievements.json
 msgctxt "data:achievements:achievements.primer_regreso:name"
 msgid "Volvimos, que ya es algo"
-msgstr ""
+msgstr "We Came Back, Which Is Something"
 
 #: data/achievements.json
 msgctxt "data:achievements:achievements.primer_regreso:text"
 msgid "Cumplan el objetivo de una expedición."
-msgstr ""
+msgstr "Complete an expedition's objective."
 
 #: data/achievements.json
 msgctxt "data:achievements:achievements.cuadrilla_de_confianza:name"
 msgid "Cuadrilla de confianza"
-msgstr ""
+msgstr "A Crew You Can Count On"
 
 #: data/achievements.json
 msgctxt "data:achievements:achievements.cuadrilla_de_confianza:text"
 msgid "Cumplan diez expediciones en una misma campaña."
-msgstr ""
+msgstr "Complete ten expeditions in a single campaign."
 
 #: data/achievements.json
 msgctxt "data:achievements:achievements.quince_semanas:name"
 msgid "Heredero terco"
-msgstr ""
+msgstr "Stubborn Heir"
 
 #: data/achievements.json
 msgctxt "data:achievements:achievements.quince_semanas:text"
 msgid "Lleguen a la semana 15 sin vender la hacienda."
-msgstr ""
+msgstr "Reach week 15 without selling the hacienda."
 
 #: data/achievements.json
 msgctxt "data:achievements:achievements.carta_de_despido:name"
 msgid "Carta de despido"
-msgstr ""
+msgstr "Letter of Dismissal"
 
 #: data/achievements.json
 msgctxt "data:achievements:achievements.carta_de_despido:text"
 msgid "Venzan a El Mayordomo Hundido, en los Sótanos de la Hacienda."
-msgstr ""
+msgstr "Defeat the Sunken Butler, in the Hacienda Cellars."
 
 #: data/achievements.json
 msgctxt "data:achievements:achievements.no_era_yegua:name"
 msgid "Mejor me voy a pie"
-msgstr ""
+msgstr "I'll Walk, Thanks"
 
 #: data/achievements.json
 msgctxt "data:achievements:achievements.no_era_yegua:text"
 msgid "Venzan a La Segua de Niebla, en el Bosque Nuboso Maldito."
-msgstr ""
+msgstr "Defeat the Segua of the Mist, in the Cursed Cloud Forest."
 
 #: data/achievements.json
 msgctxt "data:achievements:achievements.fin_de_zafra:name"
 msgid "Fin de zafra"
-msgstr ""
+msgstr "End of the Cane Harvest"
 
 #: data/achievements.json
 msgctxt "data:achievements:achievements.fin_de_zafra:text"
 msgid "Venzan a El Capataz de Ceniza, en los Cañaverales Profanados."
-msgstr ""
+msgstr "Defeat the Ash Foreman, in the Profaned Cane Fields."
 
 #: data/achievements.json
 msgctxt "data:achievements:achievements.ultima_misa:name"
 msgid "La última campanada"
-msgstr ""
+msgstr "The Last Toll"
 
 #: data/achievements.json
 msgctxt "data:achievements:achievements.ultima_misa:text"
 msgid "Venzan a La Campanera Sin Rostro, en el Pueblo Fantasma."
-msgstr ""
+msgstr "Defeat the Faceless Bell Ringer, in the Ghost Town."
 
 #: data/achievements.json
 msgctxt "data:achievements:achievements.se_apago_la_fragua:name"
 msgid "Se apagó la fragua"
-msgstr ""
+msgstr "The Forge Goes Cold"
 
 #: data/achievements.json
 msgctxt "data:achievements:achievements.se_apago_la_fragua:text"
 msgid "Venzan a El Herrero del Cráter, en las Ruinas Volcánicas."
-msgstr ""
+msgstr "Defeat the Crater Smith, in the Volcanic Ruins."
 
 #: data/achievements.json
 msgctxt "data:achievements:achievements.grado_campeon:name"
 msgid "Esto ya es otra cosa"
-msgstr ""
+msgstr "Now It's Another Story"
 
 #: data/achievements.json
 msgctxt "data:achievements:achievements.grado_campeon:text"
 msgid "Cumplan una expedición en Campeón."
-msgstr ""
+msgstr "Complete an expedition on Champion."
 
 #: data/achievements.json
 msgctxt "data:achievements:achievements.comarca_en_paz:name"
 msgid "La comarca duerme"
-msgstr ""
+msgstr "The Countryside Sleeps"
 
 #: data/achievements.json
 msgctxt "data:achievements:achievements.comarca_en_paz:text"
 msgid "Venzan en Campeón al jefe de cada región."
-msgstr ""
+msgstr "Defeat every region's boss on Champion."
 
 #: data/achievements.json
 msgctxt "data:achievements:achievements.la_llave:name"
 msgid "La Llave del Portón"
-msgstr ""
+msgstr "The Key to the Gate"
 
 #: data/achievements.json
 msgctxt "data:achievements:achievements.la_llave:text"
 msgid "Completen la llave que el abuelo mandó a hacer pedazos."
-msgstr ""
+msgstr "Put together the key that Grandfather had broken to pieces."
 
 #: data/achievements.json
 msgctxt "data:achievements:achievements.las_memorias:name"
 msgid "Lo que calló el abuelo"
-msgstr ""
+msgstr "What Grandfather Never Said"
 
 #: data/achievements.json
 msgctxt "data:achievements:achievements.las_memorias:text"
 msgid "Encuentren todas las memorias del abuelo."
-msgstr ""
+msgstr "Find all of Grandfather's memories."
 
 #: data/achievements.json
 msgctxt "data:achievements:achievements.planilla_completa:name"
 msgid "Planilla completa"
-msgstr ""
+msgstr "Full Payroll"
 
 #: data/achievements.json
 msgctxt "data:achievements:achievements.planilla_completa:text"
 msgid "Abran todos los oficios en la Terminal de Buses."
-msgstr ""
+msgstr "Open every trade at the Bus Terminal."
 
 #: data/achievements.json
 msgctxt "data:achievements:achievements.mil_sustos:name"
 msgid "Curtido en sustos"
-msgstr ""
+msgstr "Seasoned in Scares"
 
 #: data/achievements.json
 msgctxt "data:achievements:achievements.mil_sustos:text"
 msgid "Lleven a alguien al nivel más alto de Resolución."
-msgstr ""
+msgstr "Take someone to the highest level of Resolve."
 
 #: data/achievements.json
 msgctxt "data:achievements:achievements.siete_manas:name"
 msgid "Siete mañas"
-msgstr ""
+msgstr "Seven Tricks"
 
 #: data/achievements.json
 msgctxt "data:achievements:achievements.siete_manas:text"
 msgid "Que alguien aprenda en la Casa Comunal todas las habilidades de su oficio."
-msgstr ""
+msgstr "Have someone learn every skill of their trade at the Trades Hall."
 
 #: data/achievements.json
 msgctxt "data:achievements:achievements.filo_que_canta:name"
 msgid "Filo que canta"
-msgstr ""
+msgstr "An Edge That Sings"
 
 #: data/achievements.json
 msgctxt "data:achievements:achievements.filo_que_canta:text"
 msgid "Lleven un arma o una armadura al rango más alto del Taller."
-msgstr ""
+msgstr "Bring a weapon or a suit of armor to the workshop's highest rank."
 
 #: data/achievements.json
 msgctxt "data:achievements:achievements.botija_llena:name"
 msgid "Botija llena"
-msgstr ""
+msgstr "Pot of Buried Gold"
 
 #: data/achievements.json
 msgctxt "data:achievements:achievements.botija_llena:text"
 msgid "Junten 10 000 colones."
-msgstr ""
+msgstr "Save up 10,000 colones."
 
 #: data/achievements.json
 msgctxt "data:achievements:achievements.obra_terminada:name"
 msgid "Obra terminada"
-msgstr ""
+msgstr "Work Completed"
 
 #: data/achievements.json
 msgctxt "data:achievements:achievements.obra_terminada:text"
 msgid "Compren todas las mejoras de un edificio."
-msgstr ""
+msgstr "Buy every upgrade for one building."
 
 #: data/achievements.json
 msgctxt "data:achievements:achievements.hacienda_de_antes:name"
 msgid "La hacienda, como era antes"
-msgstr ""
+msgstr "The Hacienda, As It Used to Be"
 
 #: data/achievements.json
 msgctxt "data:achievements:achievements.hacienda_de_antes:text"
 msgid "Compren todas las mejoras de todos los edificios."
-msgstr ""
+msgstr "Buy every upgrade for every building."
 
 #: data/achievements.json
 msgctxt "data:achievements:achievements.bien_vestido:name"
 msgid "De pies a cabeza"
-msgstr ""
+msgstr "Head to Toe"
 
 #: data/achievements.json
 msgctxt "data:achievements:achievements.bien_vestido:text"
 msgid "Que alguien lleve puesto un juego completo de accesorios."
-msgstr ""
+msgstr "Have someone wear a complete set of accessories."
 
 #: data/achievements.json
 msgctxt "data:achievements:achievements.flores_en_la_tumba:name"
 msgid "Aquí nadie se olvida"
-msgstr ""
+msgstr "Nobody Is Forgotten Here"
 
 #: data/achievements.json
 msgctxt "data:achievements:achievements.flores_en_la_tumba:text"
 msgid "Dejen flores en una tumba del Cementerio."
-msgstr ""
+msgstr "Leave flowers on a grave in the Cemetery."
 
 #: data/achievements.json
 msgctxt "data:achievements:achievements.cuaderno_de_campo:name"
 msgid "Cuaderno de campo"
-msgstr ""
+msgstr "Field Notebook"
 
 #: data/achievements.json
 msgctxt "data:achievements:achievements.cuaderno_de_campo:text"
 msgid "Tópense con 40 enemigos distintos en una misma campaña."
-msgstr ""
+msgstr "Run into 40 different enemies in a single campaign."
 
 #: data/achievements.json
 msgctxt "data:achievements:achievements.los_conocemos:name"
 msgid "Ya nos conocemos"
-msgstr ""
+msgstr "We've Met"
 
 #: data/achievements.json
 msgctxt "data:achievements:achievements.los_conocemos:text"
 msgid "Completen 15 páginas del Bestiario en una misma campaña."
-msgstr ""
+msgstr "Complete 15 pages of the Bestiary in a single campaign."
 
 #: data/achievements.json
 msgctxt "data:achievements:achievements.el_que_andaba_suelto:name"
 msgid "El que andaba suelto"
-msgstr ""
+msgstr "The One on the Loose"
 
 #: data/achievements.json
 msgctxt "data:achievements:achievements.el_que_andaba_suelto:text"
 msgid "Venzan a un mini-jefe errante."
-msgstr ""
+msgstr "Defeat a roaming mini-boss."
 
 #: data/achievements.json
 msgctxt "data:achievements:achievements.ni_tiempo_de_asustarse:name"
 msgid "Ni tiempo de asustarse"
-msgstr ""
+msgstr "No Time to Be Scared"
 
 #: data/achievements.json
 msgctxt "data:achievements:achievements.ni_tiempo_de_asustarse:text"
 msgid "Venzan a un jefe en cuatro rondas o menos."
-msgstr ""
+msgstr "Defeat a boss in four rounds or fewer."
 
 #: data/achievements.json
 msgctxt "data:achievements:achievements.de_un_tiron:name"
 msgid "De un tirón"
-msgstr ""
+msgstr "All in One Go"
 
 #: data/achievements.json
 msgctxt "data:achievements:achievements.de_un_tiron:text"
 msgid "Cumplan una expedición sin acampar y con al menos ocho salas visitadas."
-msgstr ""
+msgstr "Complete an expedition without camping and with at least eight rooms visited."
 
 #: data/achievements.json
 msgctxt "data:achievements:achievements.se_crecio:name"
 msgid "Se creció"
-msgstr ""
+msgstr "Rose to the Occasion"
 
 #: data/achievements.json
 msgctxt "data:achievements:achievements.se_crecio:text"
 msgid "Terminen una expedición con alguien que sacó una Virtud del miedo."
-msgstr ""
+msgstr "Finish an expedition with someone who found a Virtue in the fear."
 
 #: data/achievements.json
 msgctxt "data:achievements:achievements.se_acabo_el_pacto:name"
 msgid "Se acabó el pacto"
-msgstr ""
+msgstr "The Pact Is Over"
 
 #: data/achievements.json
 msgctxt "data:achievements:achievements.se_acabo_el_pacto:text"
 msgid "Lleguen al final de la historia."
-msgstr ""
+msgstr "Reach the end of the story."
 
 #: data/achievements.json
 msgctxt "data:achievements:achievements.cuentas_claras:name"
 msgid "Cuentas claras"
-msgstr ""
+msgstr "All Squared Away"
 
 #: data/achievements.json
 msgctxt "data:achievements:achievements.cuentas_claras:text"
 msgid "Cierren el Portón para siempre."
-msgstr ""
+msgstr "Close the Gate forever."
 
 #: data/achievements.json
 msgctxt "data:achievements:achievements.todos_a_la_mesa:name"
 msgid "Todos a la mesa"
-msgstr ""
+msgstr "Everyone to the Table"
 
 #: data/achievements.json
 msgctxt "data:achievements:achievements.todos_a_la_mesa:text"
 msgid "Lleguen al final con tres tumbas o menos."
-msgstr ""
+msgstr "Reach the end with three graves or fewer."
 
 #: data/achievements.json
 msgctxt "data:achievements:achievements.con_la_luz_apagada:name"
 msgid "Con la luz apagada"
-msgstr ""
+msgstr "With the Lights Off"
 
 #: data/achievements.json
 msgctxt "data:achievements:achievements.con_la_luz_apagada:text"
 msgid "Ganen una pelea con la Luz en cero."
-msgstr ""
+msgstr "Win a fight with Light at zero."
 
 #: data/achievements.json
 msgctxt "data:achievements:achievements.ultimo_en_pie:name"
 msgid "Alguien tenía que contarlo"
-msgstr ""
+msgstr "Somebody Had to Tell the Story"
 
 #: data/achievements.json
 msgctxt "data:achievements:achievements.ultimo_en_pie:text"
 msgid "Venzan a un jefe con una sola persona en pie."
-msgstr ""
+msgstr "Defeat a boss with only one person left standing."
 
 #: data/achievements.json
 msgctxt "data:achievements:achievements.a_un_pelo:name"
 msgid "A un pelo"
-msgstr ""
+msgstr "By a Hair"
 
 #: data/achievements.json
 msgctxt "data:achievements:achievements.a_un_pelo:text"
 msgid "Ganen una pelea con dos personas Al Borde."
-msgstr ""
+msgstr "Win a fight with two people On the Brink."
 
 #: data/achievements.json
 msgctxt "data:achievements:achievements.pleito_largo:name"
 msgid "Pleito de vecinos"
-msgstr ""
+msgstr "Feuding Neighbors"
 
 #: data/achievements.json
 msgctxt "data:achievements:achievements.pleito_largo:text"
 msgid "Ganen una pelea de doce rondas o más."
-msgstr ""
+msgstr "Win a fight that lasts twelve rounds or more."
 
 #: data/achievements.json
 msgctxt "data:achievements:achievements.correr_es_vivir:name"
 msgid "El que corre vive"
-msgstr ""
+msgstr "Those Who Run, Live"
 
 #: data/achievements.json
 msgctxt "data:achievements:achievements.correr_es_vivir:text"
 msgid "Abandonen una expedición con la cuadrilla completa y viva."
-msgstr ""
+msgstr "Abandon an expedition with the whole crew present and alive."
 
 #: data/achievements.json
 msgctxt "data:achievements:achievements.nadie_volvio:name"
 msgid "La mesa vacía"
-msgstr ""
+msgstr "The Empty Table"
 
 #: data/achievements.json
 msgctxt "data:achievements:achievements.nadie_volvio:text"
 msgid "Pierdan una cuadrilla entera."
-msgstr ""
+msgstr "Lose an entire crew."
 
 #: data/achievements.json
 msgctxt "data:achievements:achievements.de_tal_palo:name"
 msgid "De tal palo"
-msgstr ""
+msgstr "Chip off the Old Block"
 
 #: data/achievements.json
 msgctxt "data:achievements:achievements.de_tal_palo:text"
 msgid "Firmen el contrato, como lo firmó el abuelo."
-msgstr ""
+msgstr "Sign the contract, as Grandfather signed it."
 
 #: data/arenas.json
 msgctxt "data:arenas:arenas.piso_podrido:name"
@@ -10509,347 +10509,347 @@ msgstr "Short rein, long eyes. Let's go."
 #: data/bestiary.json
 msgctxt "data:bestiary:lore.espanto:text"
 msgid "Un muerto de los sótanos que ya no se acuerda de su nombre. Pega gritos para que alguien se lo diga."
-msgstr ""
+msgstr "A dead man from the cellars who can't remember his own name. He screams in the hope that someone will tell him."
 
 #: data/bestiary.json
 msgctxt "data:bestiary:lore.sombra_cuadrilla:text"
 msgid "Lo que quedó de una cuadrilla que el abuelo mandó a cavar y nunca mandó a subir. Todavía cavan."
-msgstr ""
+msgstr "What is left of a crew Grandfather sent down to dig and never sent for again. They are still digging."
 
 #: data/bestiary.json
 msgctxt "data:bestiary:lore.mayordomo_hundido:text"
 msgid "Sirvió la mesa hasta con el agua al cuello, porque nadie le dijo que parara. Si las candelas se apagan, el servicio es otro."
-msgstr ""
+msgstr "He waited at table with the water up to his neck, because nobody told him to stop. When the candles go out, it's a different kind of service."
 
 #: data/bestiary.json
 msgctxt "data:bestiary:lore.nuboso_spectre:text"
 msgid "La neblina del cerro con antojo de compañía. Al que se pierde le enseña otro camino, también perdido."
-msgstr ""
+msgstr "The mountain mist with a craving for company. If you're lost, it will show you another way, just as lost."
 
 #: data/bestiary.json
 msgctxt "data:bestiary:lore.cadejo_negro:text"
 msgid "Perro grande, ojos de brasa y cadena arrastrada. El blanco cuida a los borrachos; este viene por los que andan sobrios y con miedo."
-msgstr ""
+msgstr "Big dog, eyes like coals, dragging a chain. The white one looks after drunks; this one comes for people who are sober and afraid."
 
 #: data/bestiary.json
 msgctxt "data:bestiary:lore.segua_boss:text"
 msgid "De largo, una muchacha preciosa pidiendo que la lleven. De cerca, una calavera de yegua. En la niebla nunca se sabe a cuál distancia está uno."
-msgstr ""
+msgstr "From far off, a lovely girl asking for a ride. Up close, the skull of a mare. In the mist, you never know which distance you're at."
 
 #: data/bestiary.json
 msgctxt "data:bestiary:lore.peon_penado:text"
 msgid "Murió debiendo en la pulpería de la hacienda. La cadena no se la pusieron a él: se la pusieron a la cuenta."
-msgstr ""
+msgstr "He died owing money at the hacienda's store. The chain wasn't put on him: it was put on the account."
 
 #: data/bestiary.json
 msgctxt "data:bestiary:lore.mandador_en_pena:text"
 msgid "En vida apuntaba las faltas ajenas. En muerte sigue apuntando, y la libreta no se le acaba."
-msgstr ""
+msgstr "In life he wrote down other people's faults. In death he is still writing, and the notebook never runs out."
 
 #: data/bestiary.json
 msgctxt "data:bestiary:lore.rata_de_troje:text"
 msgid "Engordaron con el maíz del abuelo y con lo que cayó después. Una da lástima; ocho dan pleito."
-msgstr ""
+msgstr "They got fat on Grandfather's corn, and on what fell in afterward. One is pitiful; eight are a problem."
 
 #: data/bestiary.json
 msgctxt "data:bestiary:lore.murcielago_bodega:text"
 msgid "No le interesa la sangre tanto como la candela. A oscuras son mayoría."
-msgstr ""
+msgstr "It isn't half as interested in blood as in your candle. In the dark, it has the majority."
 
 #: data/bestiary.json
 msgctxt "data:bestiary:lore.monaguillo_porton:text"
 msgid "Entró al Culto porque daban café con pan. Se quedó porque nadie le explicó cómo se renuncia."
-msgstr ""
+msgstr "He joined the Cult because there was coffee and bread. He stayed because nobody ever explained how you resign."
 
 #: data/bestiary.json
 msgctxt "data:bestiary:lore.vigia_porton:text"
 msgid "Pasa la noche en la esquina con un pito y una lista. Si pita, vienen los de la lista."
-msgstr ""
+msgstr "Spends the night on the corner with a whistle and a list. When the whistle blows, the people on the list come."
 
 #: data/bestiary.json
 msgctxt "data:bestiary:lore.susurro_aljibe:text"
 msgid "Alguien se asomó al aljibe a pedir un deseo y el aljibe contestó. Desde entonces no se calla."
-msgstr ""
+msgstr "Somebody leaned over the cistern to make a wish, and the cistern answered. It hasn't shut up since."
 
 #: data/bestiary.json
 msgctxt "data:bestiary:lore.duende_sotano:text"
 msgid "Esconde herramientas, trenza crines y se roba el menudo. No es malo: es insoportable. A veces es lo mismo."
-msgstr ""
+msgstr "He hides tools, braids manes and steals the loose change. He isn't evil: he's unbearable. Sometimes that's the same thing."
 
 #: data/bestiary.json
 msgctxt "data:bestiary:lore.sirviente_ahogado:text"
 msgid "Bajó por una botella la noche de la inundación. Sigue trayéndola, con la bandeja derecha."
-msgstr ""
+msgstr "He went down for a bottle on the night of the flood. He is still bringing it, tray perfectly level."
 
 #: data/bestiary.json
 msgctxt "data:bestiary:lore.tigrillo_bruma:text"
 msgid "Salta de helecho en helecho y casi no pesa. Los guardaparques lo quieren contar; él los cuenta a ellos."
-msgstr ""
+msgstr "It leaps from fern to fern and hardly weighs a thing. The park rangers would like to count them; it counts the rangers."
 
 #: data/bestiary.json
 msgctxt "data:bestiary:lore.danta_embrujada:text"
 msgid "El animal más manso del monte, hasta que la niebla se le metió adentro. Abre trillo donde no había, y si uno está en medio, también."
-msgstr ""
+msgstr "The gentlest animal in the forest, until the mist got inside it. It opens trails where there weren't any, and if you're in the way, it opens you too."
 
 #: data/bestiary.json
 msgctxt "data:bestiary:lore.mono_congo_poseido:text"
 msgid "El congo avisa la lluvia. Este avisa otra cosa, y todavía nadie se ha quedado a averiguar cuál."
-msgstr ""
+msgstr "The howler announces rain. This one announces something else, and so far nobody has stayed to find out what."
 
 #: data/bestiary.json
 msgctxt "data:bestiary:lore.sapo_quebrada:text"
 msgid "La abuela decía que la leche del sapo deja ciego al curioso. La abuela tenía razón."
-msgstr ""
+msgstr "Grandma used to say that toad's milk blinds the curious. Grandma was right."
 
 #: data/bestiary.json
 msgctxt "data:bestiary:lore.llorona_del_rio:text"
 msgid "Baja por la quebrada llamando a sus hijos. No busca pelea: busca a quién abrazar, y no suelta."
-msgstr ""
+msgstr "She comes down the stream calling for her children. She isn't looking for a fight: she's looking for someone to hold, and she doesn't let go."
 
 #: data/bestiary.json
 msgctxt "data:bestiary:lore.viejo_del_monte:text"
 msgid "Cuida el cerro de los que cazan de más. Con mucha cortesía le indica el camino al que se pierde: siempre el que no es."
-msgstr ""
+msgstr "He protects the hills from those who hunt too much. Very politely, he shows the lost which way to go: always the wrong one."
 
 #: data/bestiary.json
 msgctxt "data:bestiary:lore.brujo_de_la_montana:text"
 msgid "Prometía amarres en tres días y sacaba anuncio en el poste. El Portón le pagó por adelantado."
-msgstr ""
+msgstr "He promised love spells in three days and advertised on a lamppost. The Gate paid him in advance."
 
 #: data/bestiary.json
 msgctxt "data:bestiary:lore.lenador_penado:text"
 msgid "Botó un árbol que le habían pedido que dejara quieto. Desde entonces le toca botarlo todas las noches."
-msgstr ""
+msgstr "He cut down a tree he had been asked to leave alone. Ever since, he has had to cut it down every night."
 
 #: data/bestiary.json
 msgctxt "data:bestiary:lore.machetero_de_zafra:text"
 msgid "Cobraba por tonelada y murió antes del pesaje. Corta todo lo que esté parado, por si suma."
-msgstr ""
+msgstr "He was paid by the ton and died before the weighing. He cuts anything that's standing, in case it counts."
 
 #: data/bestiary.json
 msgctxt "data:bestiary:lore.quemador_de_cana:text"
 msgid "La quema era para limpiar el cañal. El Culto le cambió la oración y ahora limpia parejo."
-msgstr ""
+msgstr "The fire was for clearing the cane. The Cult changed the prayer that goes with it, and now it clears everything."
 
 #: data/bestiary.json
 msgctxt "data:bestiary:lore.rata_canera:text"
 msgid "Viven entre las cañas y comen dulce todo el día. Eso explica la energía; el odio, no."
-msgstr ""
+msgstr "They live in the cane and eat sugar all day. That explains the energy; not the hatred."
 
 #: data/bestiary.json
 msgctxt "data:bestiary:lore.zompopas_de_mayo:text"
 msgid "Salen con las primeras lluvias y cargan veinte veces su peso. Entre todas, a un cristiano."
-msgstr ""
+msgstr "They come out with the first rains and carry twenty times their own weight. Between them, a grown person."
 
 #: data/bestiary.json
 msgctxt "data:bestiary:lore.boyero_maldito:text"
 msgid "Perdió la yunta por apurarla y la sigue llamando a gritos. Lo que contesta no son bueyes."
-msgstr ""
+msgstr "He lost his oxen by rushing them and still calls to them, shouting. What answers isn't oxen."
 
 #: data/bestiary.json
 msgctxt "data:bestiary:lore.espantapajaros_del_canal:text"
 msgid "Lo vistieron con la camisa de un peón que no volvió. A los pájaros ya no los asusta: les da órdenes."
-msgstr ""
+msgstr "They dressed it in the shirt of a farmhand who never came back. It doesn't scare the birds anymore: it gives them orders."
 
 #: data/bestiary.json
 msgctxt "data:bestiary:lore.buey_de_ceniza:text"
 msgid "Murió jalando y nadie le avisó. Todavía arrastra una carreta que se quemó hace años."
-msgstr ""
+msgstr "It died pulling and nobody told it. It still drags a cart that burned years ago."
 
 #: data/bestiary.json
 msgctxt "data:bestiary:lore.rezadora_del_porton:text"
 msgid "Se sabe las novenas de memoria, pero al revés. La pagan por misterio."
-msgstr ""
+msgstr "She knows her novenas by heart, only backward. She is paid by the mystery."
 
 #: data/bestiary.json
 msgctxt "data:bestiary:lore.tulevieja:text"
 msgid "Sombrero de palma, garras de ave y una pena vieja de madre. Si oye llorar a un niño llega volando; si no lo encuentra, se enoja."
-msgstr ""
+msgstr "A palm hat, a bird's claws and a mother's old sorrow. If she hears a child crying she comes flying; if she can't find it, she gets angry."
 
 #: data/bestiary.json
 msgctxt "data:bestiary:lore.capataz_de_ceniza:text"
 msgid "Pasó lista en el cañal el día del incendio y no dejó salir a nadie sin permiso. La fila sigue ahí, de ceniza, y él también."
-msgstr ""
+msgstr "He called the roll in the cane field on the day of the fire and let nobody leave without permission. The line is still there, made of ash, and so is he."
 
 #: data/bestiary.json
 msgctxt "data:bestiary:lore.animas_procesion:text"
 msgid "Van en fila, de blanco, cada una con su vela. Si le ofrecen una, no la agarre: por la mañana es un hueso."
-msgstr ""
+msgstr "They walk in line, in white, each with a candle. If one offers you hers, don't take it: by morning it's a bone."
 
 #: data/bestiary.json
 msgctxt "data:bestiary:lore.sacristan_del_terremoto:text"
 msgid "Tenía las llaves de la parroquia cuando se vino abajo. Las sigue teniendo. La puerta es la que falta."
-msgstr ""
+msgstr "He had the keys to the parish church when it came down. He still has them. It's the door that's missing."
 
 #: data/bestiary.json
 msgctxt "data:bestiary:lore.mujer_de_la_ventana:text"
 msgid "En Cartago Viejo siempre hubo una vecina que lo veía todo. La casa se cayó; la ventana y ella, no."
-msgstr ""
+msgstr "Old Cartago always had a neighbor who saw everything. The house fell down; the window and the neighbor did not."
 
 #: data/bestiary.json
 msgctxt "data:bestiary:lore.murcielagos_campanario:text"
 msgid "Dormían en la campana hasta que alguien la tocó sin cuerda. No se les ha pasado el susto, y lo reparten."
-msgstr ""
+msgstr "They used to sleep in the bell, until somebody rang it without a rope. They never got over the fright, and they share it around."
 
 #: data/bestiary.json
 msgctxt "data:bestiary:lore.perro_de_la_ruina:text"
 msgid "Aulló un minuto antes del terremoto y nadie le hizo caso. Desde entonces muerde primero y avisa después."
-msgstr ""
+msgstr "It howled a minute before the earthquake and nobody listened. Since then it bites first and warns you after."
 
 #: data/bestiary.json
 msgctxt "data:bestiary:lore.escribano_del_cabildo:text"
 msgid "Copió tantas actas de defunción que ya las trae listas. Solo le falta el nombre, y pregunta."
-msgstr ""
+msgstr "He has copied so many death certificates that he brings them ready-made. All that's missing is the name, so he asks."
 
 #: data/bestiary.json
 msgctxt "data:bestiary:lore.cofrade_del_porton:text"
 msgid "Compró túnica, cirio y puesto en la primera fila. El miedo de los demás se lo devuelven en salud."
-msgstr ""
+msgstr "He bought a robe, a candle and a place in the front row. Other people's fear is paid back to him in health."
 
 #: data/bestiary.json
 msgctxt "data:bestiary:lore.carreta_sin_bueyes:text"
 msgid "Se oye venir de lejos, rechinando, y no la jala nadie. La hicieron con madera robada de una iglesia, y hasta hoy no la dejan parar."
-msgstr ""
+msgstr "You hear it coming from far away, creaking, with nothing pulling it. It was built from wood stolen from a church, and to this day it isn't allowed to stop."
 
 #: data/bestiary.json
 msgctxt "data:bestiary:lore.padre_sin_cabeza:text"
 msgid "Da la misa de medianoche a quien se haya quedado afuera. El sermón es corto, porque no tiene con qué."
-msgstr ""
+msgstr "He says midnight mass for anyone left outside. The sermon is short, for lack of anything to say it with."
 
 #: data/bestiary.json
 msgctxt "data:bestiary:lore.santo_poseido:text"
 msgid "Le rezaron tanto que algo le contestó desde adentro, y no fue el santo. Llora cera caliente."
-msgstr ""
+msgstr "It was prayed to so much that something answered from inside, and it wasn't the saint. It weeps hot wax."
 
 #: data/bestiary.json
 msgctxt "data:bestiary:lore.campanera_sin_rostro:text"
 msgid "Tocaba a muerto en Cartago Viejo hasta que no quedó a quién avisarle. Con cada campanada se le olvida otra cara; la suya fue la primera."
-msgstr ""
+msgstr "She tolled for the dead of Old Cartago until there was no one left to tell. With every toll she forgets another face; her own was the first."
 
 #: data/bestiary.json
 msgctxt "data:bestiary:lore.diablillo_del_crater:text"
 msgid "Salen del cráter como chispas y se ríen de todo. Hacen mandados para los de abajo, siempre mal hechos."
-msgstr ""
+msgstr "They pop out of the crater like sparks and laugh at everything. They run errands for the ones below, always badly."
 
 #: data/bestiary.json
 msgctxt "data:bestiary:lore.minero_del_azufre:text"
 msgid "Subió al volcán por azufre con un pañuelo por mascarilla. La empresa todavía dice que fue descuido suyo."
-msgstr ""
+msgstr "He went up the volcano for sulfur with a handkerchief for a mask. The company still says it was his own carelessness."
 
 #: data/bestiary.json
 msgctxt "data:bestiary:lore.zopilote_de_ceniza:text"
 msgid "Dan vueltas sobre el cráter esperando que alguien se siente a descansar. Tienen paciencia y muy mal aliento."
-msgstr ""
+msgstr "They circle above the crater, waiting for somebody to sit down and rest. They have patience, and terrible breath."
 
 #: data/bestiary.json
 msgctxt "data:bestiary:lore.guardian_de_obsidiana:text"
 msgid "La lava se enfrió con una orden adentro: que no pase nadie. Vidrio negro, filo por todo lado y ninguna conversación."
-msgstr ""
+msgstr "The lava cooled with an order inside it: nobody gets through. Black glass, sharp on every side, and no conversation at all."
 
 #: data/bestiary.json
 msgctxt "data:bestiary:lore.salamandra_del_arenal:text"
 msgid "Duerme entre las brasas y se despierta con hambre. El agua fría le cae peor que cualquier machete."
-msgstr ""
+msgstr "It sleeps in the embers and wakes up hungry. Cold water sits worse with it than any machete."
 
 #: data/bestiary.json
 msgctxt "data:bestiary:lore.sacerdote_de_la_lava:text"
 msgid "Le ofrece sangre al volcán para que siga dormido. El volcán nunca se la ha pedido."
-msgstr ""
+msgstr "He offers the volcano blood so that it will stay asleep. The volcano never asked him for any."
 
 #: data/bestiary.json
 msgctxt "data:bestiary:lore.fuellero_del_herrero:text"
 msgid "Sopla el fuelle desde antes de que hubiera volcán. Si para, el Herrero voltea a ver."
-msgstr ""
+msgstr "He has been working the bellows since before there was a volcano. If he stops, the Smith looks round."
 
 #: data/bestiary.json
 msgctxt "data:bestiary:lore.penitente_del_irazu:text"
 msgid "Subió el Irazú de rodillas para que le perdonaran algo. Llegó, no había nadie, y se puso a repartir la penitencia."
-msgstr ""
+msgstr "He climbed Irazú on his knees to be forgiven for something. He got there, nobody was in, and he started handing out the penance."
 
 #: data/bestiary.json
 msgctxt "data:bestiary:lore.toro_de_magma:text"
 msgid "Lo soltaron en unas fiestas y el redondel no aguantó. Donde pisa, el zacate no vuelve a crecer."
-msgstr ""
+msgstr "They let it loose at a town fiesta and the bullring didn't hold. Where it steps, the grass doesn't grow back."
 
 #: data/bestiary.json
 msgctxt "data:bestiary:lore.boticario_del_azufre:text"
 msgid "Vende un elixir para todo mal. Cura rápido, eso sí: al otro día no queda enfermo a quién preguntarle."
-msgstr ""
+msgstr "He sells an elixir for every ill. It works fast, he'll give you that: by the next day there's no patient left to ask."
 
 #: data/bestiary.json
 msgctxt "data:bestiary:lore.coloso_de_basalto:text"
 msgid "Media montaña que se levantó a ver qué era la bulla. Lento, pesado y sin ganas de disculparse."
-msgstr ""
+msgstr "Half a mountain that got up to see what all the noise was. Slow, heavy and in no mood to apologize."
 
 #: data/bestiary.json
 msgctxt "data:bestiary:lore.herrero_del_crater:text"
 msgid "Forjó las bisagras del Portón y las cobró en almas. Trabaja de noche, y el martillo se oye hasta en la hacienda."
-msgstr ""
+msgstr "He forged the hinges of the Gate and charged for them in souls. He works nights, and you can hear the hammer all the way to the hacienda."
 
 #: data/bestiary.json
 msgctxt "data:bestiary:lore.monje_del_filo:text"
 msgid "Hizo voto de silencio y de no perdonar. Reza un rosario de navajas y contesta cada golpe con otro."
-msgstr ""
+msgstr "He took a vow of silence, and another of never forgiving. He prays a rosary of razors and answers every blow with one of his own."
 
 #: data/bestiary.json
 msgctxt "data:bestiary:lore.recolector_de_diezmos:text"
 msgid "Va de casa en casa cobrando lo que el abuelo prometió a nombre de todos. Da recibo."
-msgstr ""
+msgstr "He goes from house to house collecting what Grandfather promised in everybody's name. He gives receipts."
 
 #: data/bestiary.json
 msgctxt "data:bestiary:lore.notario_de_la_tinta:text"
 msgid "Redacta. Lo que él escribe pasa, y lo que uno no leyó pasa también. La tinta es de otro color cuando se seca."
-msgstr ""
+msgstr "He drafts. What he writes happens, and what you didn't read happens too. The ink is a different color once it dries."
 
 #: data/bestiary.json
 msgctxt "data:bestiary:lore.notario_del_sello:text"
 msgid "Un sellazo y la mentira queda en firme. Cobra timbres hasta por el susto."
-msgstr ""
+msgstr "One stamp of the seal and the lie is official. He charges revenue stamps on everything, even the scare."
 
 #: data/bestiary.json
 msgctxt "data:bestiary:lore.notario_de_la_firma:text"
 msgid "Tiene la firma del abuelo, la suya y la de alguien que todavía no nace. Todas auténticas."
-msgstr ""
+msgstr "He has Grandfather's signature, your own, and that of someone who hasn't been born yet. All of them authentic."
 
 #: data/bestiary.json
 msgctxt "data:bestiary:lore.custodio_del_porton:text"
 msgid "Prometió cuidar la reja una noche, a cambio de un favor. El favor venció; la noche, no."
-msgstr ""
+msgstr "He promised to watch the gate for one night, in exchange for a favor. The favor ran out; the night didn't."
 
 #: data/bestiary.json
 msgctxt "data:bestiary:lore.fogon_endemoniado:text"
 msgid "Era el fogón de una casa donde nadie volvió a comer. Sigue pidiendo leña, y ya no pregunta de dónde sale."
-msgstr ""
+msgstr "It was the stove of a house where nobody ever ate again. It still asks for wood, and no longer asks where the wood comes from."
 
 #: data/bestiary.json
 msgctxt "data:bestiary:lore.bailarin_de_cascos:text"
 msgid "Llegó sin invitación al mejor baile de Cartago y bailó con todas. Al amanecer alguien le miró los pies y se acabó la música."
-msgstr ""
+msgstr "He came uninvited to the best ball in Cartago and danced with every girl there. At dawn somebody looked at his feet, and that was the end of the music."
 
 #: data/bestiary.json
 msgctxt "data:bestiary:lore.cachudo_de_la_reja:text"
 msgid "Lleva siglos en la misma ventanilla. No es malo por gusto: es que falta un papel, y siempre es otro."
-msgstr ""
+msgstr "He has been at the same window for centuries. He isn't cruel for the fun of it: there's just one paper missing, and it's always a different one."
 
 #: data/bestiary.json
 msgctxt "data:bestiary:lore.testaferro_del_pacto:text"
 msgid "Prestó la firma una vez, por hacer el favor. Desde entonces todo está a nombre de él, menos la culpa."
-msgstr ""
+msgstr "He lent his signature once, as a favor. Since then everything is in his name, except the blame."
 
 #: data/bestiary.json
 msgctxt "data:bestiary:lore.mico_malo:text"
 msgid "Las abuelas lo contaban para que en la casa no se pelearan: donde hay gritos, baja del palo a escuchar. Y si le gusta el pleito, se queda."
-msgstr ""
+msgstr "Grandmothers told of him so that nobody would quarrel in the house: where there's shouting, he comes down from the tree to listen. And if he likes the fight, he stays."
 
 #: data/bestiary.json
 msgctxt "data:bestiary:lore.corazon_del_porton:text"
 msgid "Las puertas no laten. Esta sí. Cada deuda firmada en la hacienda le agregó una vena."
-msgstr ""
+msgstr "Doors don't have a pulse. This one does. Every debt signed at the hacienda gave it another vein."
 
 #: data/bestiary.json
 msgctxt "data:bestiary:lore.pacto_del_abuelo:text"
 msgid "El trato con sombrero y buenos modales. Da la mano, sonríe con la cara del abuelo y no suelta."
-msgstr ""
+msgstr "The deal, in a hat and with good manners. It shakes your hand, smiles with Grandfather's face and doesn't let go."
 
 #: data/camp_skills.json
 msgctxt "data:camp_skills:meals.festin:name"
