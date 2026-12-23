@@ -40,8 +40,12 @@ Add your lines under `## [Sin publicar]` in the same commit as the change.
 - La Casa Comunal de Oficios ya no se sale de su ventana.
 - **Steam Deck:** el juego arranca con el texto grande y se juega entero con los controles de la consola. En Ajustes se cambia el tamaño.
 - Las letras y la leyenda del mapa también crecen con «Tamaño del texto».
+- **Otra vuelta:** quien ya terminó una campaña puede empezar otra con cláusulas nuevas en el contrato del abuelo. Hay diez y se firman una por una: menos Luz, precios de turista, espantos más duros, la muerte sin apelación. Cada una suma a la *Condena*, que queda anotada con el final. Necesita una partida libre y no se trae nada de la anterior.
+- **El Pozo sin Fondo:** al terminar la campaña, el pozo del patio amanece seco y con escalera. Pisos sin fin, cada uno más duro, con espantos de todas las regiones: fogata cada tres, un jefe cuidando la escalera cada cinco. En cada descanso se decide: bajar más o salir con lo ganado. Si la cuadrilla cae, lo guardado se queda abajo. El piso más hondo queda de marca para todas las partidas. También sirve en campañas ya ganadas.
 
 ### Dev notes
+- P9-12a: `data/clauses.json`, `clauses.gd`, `GameState.clauses` (saved in v25), Records `wins` / `round_open`, `playtest_campaign.gd --clauses`.
+- P9-12b: the descent (`data/descent.json`, `descent.gd`, `descent_state.gd`, `descent_flow.gd`), `missions.json` `special`, `tools/sim_descent.gd`, `tools/sim_screen.gd`, `playtest_campaign.gd --fast`.
 - Gamepad support (P9-81): `Gamepad` autoload, `PadHost` per screen, `tests/test_gamepad.gd`.
 - Steam Deck pass (P9-91): `tools/ui_audit.gd -- --size 1280x800 --pad --min-cap 9`, first text size on a Deck, inputs released after a sleep.
 - P9-30a: personal quests (`data/class_quests.json`, `scripts/domain/class_quests.gd`, `scripts/state/quest_state.gd`), `class_only` accessories, `check_class_quests` in the validator, `tests/test_class_quests.gd`.

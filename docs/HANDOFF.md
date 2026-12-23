@@ -17,6 +17,25 @@ Newest entry first. Every agent session ends by adding an entry here (rules: [..
 
 ---
 
+## 2026-12-23 (118) — P9-12a, P9-12b — Otra vuelta and El Pozo sin Fondo
+- **Agent / branch:** Claude Code (orchestrator + task agent) / `betomm/kind-shannon-q7eqk0`
+- **Status after session:** P9-12a done; P9-12b done.
+- **P9-12a:**
+  - Changed: new `data/clauses.json`, `scripts/domain/clauses.gd`, `scripts/ui/round_card.gd`, `tests/test_clauses.gd`, `tools/screens/after_screenshot.gd`; save key `clauses` (v25, none by default); Records keys `wins` and `round_open`; validator `check_clauses`; bot option `--clauses`.
+  - Verified: whole suite 73 of 73 on the merged code (fab905c), validator 0 errors; `tests/test_clauses.gd` (every clause's effect, an older won save, three slots taken, the ending recorded, no resident, personal quest, memento or saved run left over from the old campaign). Bot, Aprendiz, 5 campaigns × 20 weeks per seed: objective reached 87% / 69% / 50% / 37% / 35% at Condena 0 / 5 / 10 / 15 / 20 (3 seeds; 2 for 10 and 20), deaths per campaign 0.9 / 2.4 / 1.9 / 3.6 / 6.3. The last step is within the noise in missions reached. `docs/playtests/2026-12-22-p9-after.md`
+  - Not verified: a whole Otra vuelta to its ending under clauses (bots played 20 weeks, before the personal quests were merged); the three retuned clauses alone, after their change; the English text; a human playing it.
+  - Decided for the owner: "cláusulas" and "Condena" instead of "maldiciones", which is the cursed trinkets' word; signing none is allowed; tutorial hints count as seen in an Otra vuelta; the reward is only the record.
+- **P9-12b:**
+  - Changed: new `data/descent.json`, `scripts/domain/descent.gd`, `scripts/state/descent_state.gd` (a GameState layer between `quest_state.gd` and `campaign_save.gd`; the chain is now nine scripts), `scripts/expedition/descent_flow.gd`, `tests/test_descent.gd`, `tools/sim_descent.gd`, `tools/sim_screen.gd`, `tools/screens/pozo_screenshot.gd`; `missions.json` has a `special` list (mission types the week never draws). `playtest_campaign.gd` has `--fast` (nothing drawn, several times faster).
+  - Verified: whole suite 73 of 73 on the merged code (fab905c), validator 0 errors; screens looked at at text size 1.0 and 1.3. Bot, going down until they fall, 100 descents each: median floors finished 3 (resolve 0), 5 (resolve 3), 8 (resolve 6); best 5 / 10 / 13. Leaving when somebody is dead, badly hurt or past 100 stress (30 descents each), 10 to 14 of 30 get out with the bank; the rest fall in the middle of a floor. `docs/playtests/2026-12-22-p9-after.md`
+  - Not verified: the real pictures (not generated); the English text (locale/ not committed); a human playing it.
+  - Saved and resumed (P9-13): quitting on any floor, card or landing comes back to the same place; the run points are `landing` and `floor`, and all of its state is in `GameState.mission` (tested floor by floor).
+  - The descent sits above the personal quests in the chain (`quest_state.gd` → `descent_state.gd` → `campaign_save.gd`): a story neither holds it back nor advances in it (tested).
+  - Decided for the owner: the bank is lost on a fall, but what fights and curios gave stays, as in every expedition; no Fragmentos down there; it counts as the week's expedition; a floor counts for the mark once its stairs are reached, also if the party falls later.
+  - Art queue: `node_bajada` (`assets/map_nodes/bajada.png`, fallback: the curiosity's icon) and `bg_pozo` (`assets/ui_bg/pozo_bg.png`, fallback: the Sótanos).
+  - Watch out: `tests/test_gamepad.gd` stops its expedition after 200 s of real time; on a very busy machine a long fight can run past it (seen once here, passed on the rerun and in the suite).
+- **Next step:** P9-30c, P9-10e and P9-90e are being finished; then P9-98 (balance).
+
 ## 2026-12-23 (117) — P9-81, P9-91 — gamepad and Steam Deck
 - **Agent / branch:** Claude Code (orchestrator + task agent) / `betomm/kind-shannon-q7eqk0`
 - **Status after session:** P9-81 review; P9-91 review.
