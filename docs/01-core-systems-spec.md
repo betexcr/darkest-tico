@@ -334,7 +334,7 @@ Built in P9-10 (2026-12-22). Numbers and texts: `data/missions.json`; rules: `sc
 
 The pay is the region's objective pay × the length × the type (`reward_mult`) × the difficulty. By type: explorar ×0.75, altares and vecino ×1, caza ×1.1, santos ×1.2. The recommended provisions scale with the length too (×0.75 / ×1.4 / ×2.2), plus what the type needs.
 
-**What each length is for** (P9-10e, measured with the campaign bot against the boss hunt of the same difficulty with the same party; numbers in doc 04 §2.1): a short one is the safest week and brings a little over half of a boss hunt; a medium one a bit less than a boss hunt; a long one a bit more, for about twice the walking, more Luz and food, and the most deaths. No type or length earns more over a campaign than hunting bosses, because the bosses are what opens the richer regions.
+**What each length is for** (P9-10e, measured with the campaign bot against the boss hunt of the same difficulty with the same party; numbers in doc 04 §2.1): a short one is the safest week and brings a little over half of a boss hunt; a medium one a bit less than a boss hunt; a long one a bit more, for about twice the walking, more Luz and food, and the most deaths. No type or length clearly earns more over a campaign than hunting bosses, because the bosses are what opens the richer regions.
 
 ### 5.3 Failure/Retreat
 

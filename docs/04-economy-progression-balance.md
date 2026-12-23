@@ -77,12 +77,12 @@ Measured in P9-10e with the campaign bot, against the boss hunt of the same diff
 
 | Length | Net ₡ Aprendiz / Veterano / Campeón | Worth against the boss hunt (with Reliquias, Fragmentos and XP) | Cleared | Deaths per expedition |
 |---|---:|---:|---:|---:|
-| Boss hunt | 5,300 / 9,200 / 9,700 | 100% | 97 / 96 / 55% | 0.01 / 0.02 / 0.08 |
-| Corta | 2,900 / 5,300 / 7,600 | 60 / 55 / 75% | 99 / 100 / 93% | 0.01 / 0.00 / 0.04 |
-| Media | 3,700 / 7,400 / 11,000 | 82 / 76 / 109% | 99 / 100 / 95% | 0.01 / 0.00 / 0.04 |
-| Larga | 5,500 / 11,300 / 14,900 | 115 / 112 / 142% | 94 / 97 / 79% | 0.08 / 0.06 / 0.13 |
+| Boss hunt | 5,600 / 9,400 / 10,700 | 100% | 95 / 97 / 58% | 0.01 / 0.01 / 0.05 |
+| Corta | 3,000 / 5,500 / 7,900 | 57 / 55 / 72% | 100 / 100 / 97% | 0.00 / 0.00 / 0.02 |
+| Media | 3,600 / 7,200 / 10,100 | 77 / 74 / 93% | 99 / 99 / 92% | 0.01 / 0.00 / 0.04 |
+| Larga | 5,500 / 10,400 / 13,300 | 112 / 102 / 119% | 97 / 96 / 78% | 0.04 / 0.05 / 0.15 |
 
-What to keep when these numbers change: short ones safest and worst paid; long ones best paid and deadliest; and no mission taken every week may beat hunting bosses over a campaign (today the best, long scouting, nets 4,700 ₡ a week against 5,900).
+What to keep when these numbers change: short ones safest and worst paid; long ones best paid and deadliest; and no mission taken every week may clearly beat hunting bosses over a campaign (today the best, long scouting, nets 5,200 ₡ a week against 5,900, and comes level once its Reliquias count).
 
 The bands below are the first draft, kept for reference.
 
