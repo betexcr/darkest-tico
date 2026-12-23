@@ -415,15 +415,16 @@
         "media": 1,
         "larga": 1
       },
-      "reward_mult": 1.15,
+      "reward_mult": 1.0,
       "flavor": "vecino",
       "provisions": {
         "venda_manta": 2,
-        "gallo_pinto": 4
+        "gallo_pinto": 4,
+        "candela_sebo": 1
       },
       "guest": {
-        "hp": 26,
-        "hit_pct": 22,
+        "hp": 34,
+        "hit_pct": 18,
         "carried_dmg_pct": 50,
         "carry_mods": {
           "speed": -2,
@@ -446,7 +447,7 @@
         },
         "count": [
           2,
-          3
+          2
         ],
         "text": "Los guardianes volvieron a contar y les falta alguien. Vienen a emparejar la cuenta."
       },
