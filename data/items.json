@@ -3633,7 +3633,7 @@
     {
       "id": "escama_de_don_pargo",
       "name": "Escama de don Pargo",
-      "description": "No da suerte. Es de recuerdo: +2 daño y +3 PV; protege del agua.",
+      "description": "No da suerte. Es de recuerdo: +1 daño y +3 PV; protege del agua.",
       "price": 0,
       "max_stack": 1,
       "uses_per_node": 1,
@@ -3643,7 +3643,7 @@
       "class_only": "pescador_pacifico",
       "effects": {},
       "bonus": {
-        "damage": 2,
+        "damage": 1,
         "hp_max": 3
       },
       "resist": {
@@ -3653,7 +3653,7 @@
     {
       "id": "cuerda_de_los_nudos",
       "name": "Cuerda de los treinta y siete nudos",
-      "description": "Un nudo por cada quien: +4% protección y +4 PV; empieza cada pelea con ganas (+2 velocidad, 2 turnos).",
+      "description": "Un nudo por cada quien: +3% protección y +2 PV; empieza cada pelea con ganas (+2 velocidad, 2 turnos).",
       "price": 0,
       "max_stack": 1,
       "uses_per_node": 1,
@@ -3663,8 +3663,8 @@
       "class_only": "pescador_pacifico",
       "effects": {},
       "bonus": {
-        "prot": 4,
-        "hp_max": 4
+        "prot": 3,
+        "hp_max": 2
       },
       "start_status": {
         "status": "chiva",
