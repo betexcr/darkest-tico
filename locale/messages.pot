@@ -1196,7 +1196,7 @@ msgstr ""
 msgid "%s no va en ese espacio."
 msgstr ""
 
-#: scripts/state/quest_state.gd:307
+#: scripts/state/quest_state.gd:308
 #, c-format
 msgid "%s no volvió. Lo que había que hacer se hizo; contarlo le toca a los demás."
 msgstr ""
@@ -1403,7 +1403,7 @@ msgstr ""
 msgid "%s tiene algo que contar"
 msgstr ""
 
-#: scripts/state/quest_state.gd:327
+#: scripts/state/quest_state.gd:328
 #, c-format
 msgid "%s tiene algo que contar."
 msgstr ""
@@ -5145,7 +5145,7 @@ msgstr ""
 msgid "La historia de %s"
 msgstr ""
 
-#: scripts/state/quest_state.gd:323
+#: scripts/state/quest_state.gd:324
 #, c-format
 msgid "La historia de %s quedó a medias; en %d semana puede volver a intentarlo."
 msgid_plural "La historia de %s quedó a medias; en %d semanas puede volver a intentarlo."
