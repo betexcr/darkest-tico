@@ -325,7 +325,7 @@ def draw_weapon(cfg: dict, c: dict, sid: str, size):
     return im
 
 
-def sprite_reference(cid: str, sid: str = "idle", crop: float = 1.0):
+def sprite_reference(cid: str, sid: str = "idle", crop: float = 1.0, erase: list | None = None):
     """The character's own finished sprite (e.g. idle), padded to a square on grey, as an
     IP-Adapter reference. The portrait is a close-up: redrawing a full-body pose from it
     smears big features (a wide hat brim) across the figure. None if the sprite is missing."""
@@ -335,6 +335,10 @@ def sprite_reference(cid: str, sid: str = "idle", crop: float = 1.0):
     if not p.exists():
         return None
     im = Image.open(p).convert("RGBA")
+    # Boxes [x0, y0, x1, y1] (fractions) blanked out: a prop in the reference (a whisk, a pan) comes
+    # back in the new pose as a tail or a floating object.
+    for x0, y0, x1, y1 in erase or []:
+        im.paste((0, 0, 0, 0), (int(x0 * im.width), int(y0 * im.height), int(x1 * im.width), int(y1 * im.height)))
     if crop < 1.0:  # keep only the top part (e.g. drop a weapon hanging at the side)
         im = im.crop((0, 0, im.width, int(im.height * crop)))
     side = max(im.size)
@@ -464,7 +468,8 @@ def generate_sheet(pipes, cfg, manifest, c, negative, steps, guidance, control_s
         ref_scale = c.get("redo_ref_scale", {}).get(sid)
         ref_from = c.get("redo_reference", cfg["sheet"].get("redo_reference", "portrait"))
         if ref_kw and ref_from != "portrait":
-            own = sprite_reference(c["id"], ref_from, float(c.get("redo_reference_crop", 1.0)))
+            own = sprite_reference(c["id"], ref_from, float(c.get("redo_reference_crop", 1.0)),
+                                   c.get("redo_reference_erase"))
             if own is not None:
                 ref_kw = {"ip_adapter_image": own}
         if ref_kw and ref_scale is not None:
@@ -647,7 +652,8 @@ def main() -> int:
                             if draw_weapon(cfg, ck, sid, (64, 96)) is not None else None,
                             "reference": reference_note(cfg, c)
                             if c.get("redo_reference", cfg["sheet"].get("redo_reference", "portrait")) == "portrait"
-                            else {"image": f"assets/sprites/{cid}/{c.get('redo_reference', cfg['sheet'].get('redo_reference'))}.png (padded square on grey)",
+                            else {"image": f"assets/sprites/{cid}/{c.get('redo_reference', cfg['sheet'].get('redo_reference'))}.png (padded square on grey"
+                                  + (", props erased)" if c.get("redo_reference_erase") else ")"),
                                   "ip_adapter": reference_note(cfg, c)["ip_adapter"] if reference_note(cfg, c) else None},
                             "cutout": None if remover is None else cfg.get("cutout_model", "isnet-general-use"),
                             **({"precision": "bfloat16 (--cpu-bf16)"} if bf16 else {}),
