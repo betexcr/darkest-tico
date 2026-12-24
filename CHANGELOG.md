@@ -6,16 +6,7 @@ Add your lines under `## [Sin publicar]` in the same commit as the change.
 
 ## [Sin publicar]
 
-### Para jugadores
-- **Arreglado:** los símbolos del juego (₡, ✔, ⚠, las flechas) se ven igual en todas las computadoras; ya no dependen de las letras instaladas en cada una.
-- La Pistera y el Sabanero tienen poses de pelea nuevas, más parecidas a su retrato.
-- **Arreglado:** cinco poses de pelea que salían con cosas raras (ropa suelta, sombras, objetos en el aire): la Cafetalera, el Cafetalero, la Artesana de Sarchí y la Pescadora.
-
-### Dev notes
-- P8-11: symbol font cut from DejaVu Sans (`assets/fonts/`, `tools/build_symbol_font.py`), behind Godot's default font.
-- P6-22, P6-23: last five broken hero poses redrawn. `tools/sd_sprites.py`: `--cpu-bf16` (2 to 3 times faster on a CPU with AMX), `redo_reference_erase` in the manifest.
-
-## [0.8.1-beta] — 2026-12-23
+## [0.8.1-beta] — 2026-12-24
 
 Segunda versión de prueba, con mucho nuevo: también hay versión para Mac, la expedición se guarda sola, se puede jugar con mando y todo está en inglés. Las partidas de la 0.8.0 siguen sirviendo; una partida abierta en esta versión ya no se abre en la anterior.
 
@@ -71,8 +62,13 @@ Sigue en construcción:
 - La Campanera Sin Rostro en Campeón repica menos seguido y llama menos ánimas.
 - Mes de los difuntos: los espantos traen un poco menos de PV extra.
 - En Campeón, los encargos traen enemigos más duros (pagan lo mismo): siguen siendo más seguros que ir por el jefe, pero ya no son un paseo.
+- **Arreglado:** los símbolos del juego (₡, ✔, ⚠, las flechas) se ven igual en todas las computadoras; ya no dependen de las letras instaladas en cada una.
+- La Pistera y el Sabanero tienen poses de pelea nuevas, más parecidas a su retrato.
+- **Arreglado:** cinco poses de pelea que salían con cosas raras (ropa suelta, sombras, objetos en el aire): la Cafetalera, el Cafetalero, la Artesana de Sarchí y la Pescadora.
 
 ### Dev notes
+- P8-11: symbol font cut from DejaVu Sans (`assets/fonts/`, `tools/build_symbol_font.py`), behind Godot's default font.
+- P6-22, P6-23: last five broken hero poses redrawn. `tools/sd_sprites.py`: `--cpu-bf16` (2 to 3 times faster on a CPU with AMX), `redo_reference_erase` in the manifest.
 - P9-98b: `difficulty_mods` in `data/missions.json` (enemy factors of the encargos per difficulty; Campeón ×1.2), checked by the validator.
 - P9-98: Veterano and Campeón enemies raised to the owner's bands for the whole P9 game, `difficulty_mods` in every region, bot checkpoints (`--checkpoints` / `--from`) and `mission_report.py --bands`.
 - P8-12: macOS build (universal `.app`, ad-hoc signature, no notarization) in `export_presets.cfg`, `tools/build.sh` and `release.yml`, started on an Apple-chip and an Intel Mac; `import_etc2_astc` on in `project.godot`.

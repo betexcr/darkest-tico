@@ -1297,12 +1297,12 @@ Broken down 2026-12-19 (same mandate). Doc 06 §5: a stable day-1 patch, a hotfi
 - Done when: [x] each cause is known; [ ] the suite passes on Windows and on GitHub
 
 ### P8-12 · S · A Mac build, and 0.8.1-beta
-- Status: `review` (Claude Code, `release/0.8.1-beta`, 2026-12-23: somebody plays it on a real Mac; merged into `main`; the owner tries the Windows zip and publishes) · Depends: P8-09 · Spec: `14` §2, `10` "Builds"
+- Status: `review` (Claude Code, `release/0.8.1-beta`, 2026-12-24: draft rebuilt with the new poses and the symbol font; somebody plays it on a real Mac; the owner tries the Windows zip and publishes) · Depends: P8-09 · Spec: `14` §2, `10` "Builds"
 - Owner 2026-12-23: testers with a Mac need their own build (free: no Apple Developer account), and the next beta, numbered 0.8.1, brings everything in `main` for Windows, Linux and Mac.
 - Done when: [x] the workflow builds the three and starts each one on its own system; [x] the draft release holds the three downloads and the steps for Mac; [ ] somebody played it on a real Mac; [ ] the owner published it
 
 ### P8-11 · S · The game brings its own symbols
-- Status: `review` (Claude Code, `betomm/blissful-dijkstra-f06pdx`, 2026-12-23: looked at on Linux with system fonts off; the owner looks at it on Windows) · Depends: P8-10 · Spec: `10` "Accessibility"
+- Status: `review` (Claude Code, `betomm/blissful-dijkstra-f06pdx`, 2026-12-24: looked at on Linux with system fonts off, its test passes on Windows; the owner looks at it on Windows) · Depends: P8-10 · Spec: `10` "Accessibility"
 - Built: `assets/fonts/tico_symbols.ttf` (22 symbols, 17 KB, cut from DejaVu Sans by `tools/build_symbol_font.py`), put behind the default font by `ui_theme.gd` `add_symbols()`; `tests/test_symbol_font.gd` reads every script, scene, data and locale text.
 - Found by P8-10: the game has no font of its own (Godot's Open Sans), and it lacks ₡ ⚠ ✔ ✕ ✗ ▲ ▼ ▸ ▾ ◆ ◇ ○ ● and the arrows. Each system lends its own font, so they look different per machine (⚠ and ✔ come from the emoji font on Windows), cost 17 MB there, and may be missing on a Linux without such fonts. Bundle a small font with only these symbols as a fallback, with its licence in the credits.
 - Done when: [x] every symbol the game shows comes from a bundled font (a test checks it); [x] the licence is credited; [ ] looked at on Windows and Linux (Linux yes)
