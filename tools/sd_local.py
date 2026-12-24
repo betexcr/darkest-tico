@@ -39,6 +39,8 @@ def load_pipeline(model: str, bf16: bool = False):
     from diffusers import DPMSolverMultistepScheduler, StableDiffusionPipeline
 
     device = "cuda" if torch.cuda.is_available() else "cpu"
+    if device == "cuda" and "GTX 16" in torch.cuda.get_device_name(0):
+        torch.backends.cudnn.enabled = False  # half precision gives NaN (black pictures) with cuDNN on these cards
     dtype = torch.float16 if device == "cuda" else (torch.bfloat16 if bf16 else torch.float32)
     kwargs = {"torch_dtype": dtype, "safety_checker": None, "requires_safety_checker": False}
     try:

@@ -1039,7 +1039,7 @@ Every region task includes: the generator and pools; 8–10 enemies following do
 - Result: `chaman_bribri` (Chamán / Chamana Bribri) and `maestra_rural` (Maestra / Maestro de Escuela Rural) in `data/heroes.json`, 14 skills, 12 camp skills, names (doc 03 notes). Sim (Campeón, level 5, ranks 4, gear): with the Abuela, Chamán 98.7% boss (as the base party, shorter fights) and Maestra 97.5% (after +1 damage on her two attacks); in a no-healer slot the Chamán beats the existing options (69.6% vs 38–47%). Portraits and battle sprites for both sexes (owner picks; three sprite passes: the staff and ruler needed a weapon guide).
 
 ### P6-21 · M · Classes: Pistero de Motocross + Cazadora de Cerro
-- Status: `review` (Claude Code, betomm/blissful-dijkstra-f06pdx, 2026-12-21: sprites redone without the bike (owner 2026-12-05) and face-passed; the male Pistero's attack pose and the female Pistero's hair colour are being redone; the owner looks at the sprites in a fight) · Depends: P6-04 · Spec: `03` nos. 11, 12
+- Status: `review` (Claude Code, betomm/blissful-dijkstra-f06pdx, 2026-12-21: sprites redone without the bike (owner 2026-12-05) and face-passed; 2026-12-24: the Pistero's attack pose and the Pistera's hair colour redone too; the owner looks at the sprites in a fight) · Depends: P6-04 · Spec: `03` nos. 11, 12
 - Done when: [x] the class checklist for both
 - So far:
   - `pistero_motocross` (Pistero / Pistera de Motocross) and `cazadora_cerro` (Cazadora / Cazador de Cerro) in `data/heroes.json`, with 14 skills using the P6-04 keys (self_move, after_move, target enemies, expedition_buff scout_pct), 12 camp skills and names (doc 03 notes).
@@ -1050,8 +1050,8 @@ Every region task includes: the generator and pools; 8–10 enemies following do
   - Portraits are in (owner picks). Battle sprites are in (2026-12-21, no bike, face pass; P6-25 checks them).
 
 ### P6-22 · M · Classes: Artesano de Sarchí + Cafetalera
-- Status: `in-progress (Claude Code, betomm/blissful-dijkstra-f06pdx, 2026-12-17)` · Depends: P6-04 · Spec: `03` nos. 13, 14
-- Done when: [ ] the class checklist for both
+- Status: `review` (Claude Code, betomm/blissful-dijkstra-f06pdx, 2026-12-24: the last four broken poses redrawn (Cafetalera dead, Cafetalero ailment and hurt, Artesana dead); the owner looks at the sprites in a fight) · Depends: P6-04 · Spec: `03` nos. 13, 14
+- Done when: [x] the class checklist for both
 - So far: `artesano_sarchi` (Artesano / Artesana de Sarchí) and `cafetalera` (Cafetalera / Cafetalero) in `data/heroes.json`, 14 skills (trinket_boost_pct, expedition_buff trap_pct / loot_pct, pierce_pct), 12 camp skills, names (doc 03 notes).
   - Sims, boss fights at Campeón, level 5, ranks 4, with gear, 2000 runs each. The base party wins 98.6%:
     - Artesano in position 4 / 3: 98.0 / 97.0%; in 3 with Formón Certero: 97.1%.
@@ -1061,8 +1061,8 @@ Every region task includes: the generator and pools; 8–10 enemies following do
   - Portraits in (owner picks 2026-12-17: Artesano B 1461, Artesana D 1473, Cafetalera D 1483, Cafetalero A 1490); sprite looks match them. Sprites queued after the P6-21 redo.
 
 ### P6-23 · M · Classes: Pescador del Pacífico + Sabanero de Guanacaste
-- Status: `in-progress (Claude Code, betomm/blissful-dijkstra-f06pdx, 2026-12-17)` · Depends: P6-03, P6-04 · Spec: `03` nos. 15, 16
-- Done when: [ ] the class checklist for both
+- Status: `review` (Claude Code, betomm/blissful-dijkstra-f06pdx, 2026-12-24: the Pescadora's hurt pose redrawn; the owner looks at the sprites in a fight and says whether the Sabanero's vest should be tan or blue) · Depends: P6-03, P6-04 · Spec: `03` nos. 15, 16
+- Done when: [x] the class checklist for both
 - So far: `pescador_pacifico` (Pescador / Pescadora del Pacífico) and `sabanero_guanacaste` (Sabanero / Sabanera de Guanacaste) in `data/heroes.json`, 14 skills (move_target pulls, target enemies, on_kill, pierce_pct, vs_large_pct, vs_family bestias), 12 camp skills, names (doc 03 notes). Portrait and sprite entries in `tools/art_manifest.json`.
   - Sims, boss fights at Campeón, level 5, ranks 4, with gear, 2000 runs each. The base party wins 98.6%:
     - Pescador in position 1 / 2: 97.1 / 98.1%; in 2 with Aguas Tranquilas / Red Enredada: 98.5 / 98.3%.
@@ -1077,17 +1077,18 @@ Every region task includes: the generator and pools; 8–10 enemies following do
 - Result: the list is in doc 03 "Unlock and Progression Notes". Story-beat unlocks wait for P6-40; the Pescador uses "any 3 regions" until then.
 
 ### P6-25 · M · Face and deformity pass (CPU art)
-- Status: `in-progress (Claude Code, betomm/blissful-dijkstra-f06pdx, 2026-12-05)` · Depends: P6-21 sprites · Spec: owner 2026-12-05 ("improve their faces, revise the face of all characters, portrait AND sprites, check for deformities")
+- Status: `review` (Claude Code, betomm/blissful-dijkstra-f06pdx, 2026-12-24: every hero sprite has had its face pass, dead poses left out on purpose; the owner looks at them in a fight; the zompopas portrait stays the old one) · Depends: P6-21 sprites · Spec: owner 2026-12-05 ("improve their faces, revise the face of all characters, portrait AND sprites, check for deformities")
 - Owner-approved list (2026-12-05):
   - Portraits to redo (A–D grids): `campesino` (black smeared face, glowing eyes), `cazadora_cerro_m` (double moustache), `guachiman` (moustache ends in rings), `pistero_motocross` / `_f` (full body, tiny face; reframe waist-up), enemies `murcielagos_campanario` (third fused head), `herrero_del_crater` (featureless red face), `zompopas_de_mayo` (muddled ant, photo style).
   - Every hero sprite: `tools/sd_faces.py` face pass (YuNet detect → head crop ×4 → img2img with the portrait face as IP-Adapter reference → feathered oval blend; alpha unchanged).
 - Not on the list (owner to decide): borderline portraits `exorcista`, `exorcista_m`, `curandero_m`; old portraits with candles; small full-body enemy portraits.
-- Done when: [ ] the 8 portraits replaced (owner picks); [ ] face pass on every hero sprite, before/after checked; [ ] sprites of redone portraits regenerated
+- Done when: [ ] the 8 portraits replaced (owner picks); [x] face pass on every hero sprite, before/after checked; [ ] sprites of redone portraits regenerated
 - So far (2026-12-17):
   - Portraits installed (owner picks): Campesino B (1401), Cazador B (1411), Guachimán B (1421), Pistera D (1443), Pistero B (1451), murciélagos A (2540).
   - Zompopas: no new grid showed ants, so the old portrait stays. Herrero: face-only repair of the old portrait (`sd_faces.py --asset enemy_herrero_del_crater --face 213 148 62 64 --strength 0.6`), owner pick B (seed 7301), installed.
   - Face pass done and committed: campesino, montador, abuela, tecnologo, guachiman, medica_josefina, curandero, exorcista. Running on the rest. Before/after sheets were sent to the owner.
   - Queued after it: Pistero / Pistera / Cazadora / Cazador sprite redo (bike cropped out of the reference with `ref_crop`), then their face pass.
+- 2026-12-24: face pass on the last redrawn poses (Cafetalero hurt and ailment, Pescadora hurt). Every hero's five standing poses now have a `face_pass` entry in their metadata.
 
 ### P6-30 · M · Events to 120+
 - Status: `done` (owner 2026-12-17: "events look good"; the *Callan las campanas* (7063) and *El yunque frío* (7065) retries are installed) · Depends: P6-10–P6-13 · Spec: `07`, `05` §5
@@ -1206,7 +1207,7 @@ Order: P7-01 → P7-02 / P7-03 / P7-04 → P7-05 → P7-06 → P7-07 → P7-08 /
 - Class parity across 16 classes (sim, every class within a band of the median), boss difficulty ramps across regions and tiers, economy faucet/sink equilibrium over a whole campaign (bank slope, Reliquias and Fragmentos spent), class diversity in the bot's winning parties. Reports in `docs/playtests/`.
 - Built (2026-12-21): `progression.json` `max_level_cap` (Aprendiz 4, Veterano 5: level 6 moves up to Campeón in every region); region `difficulty_mods` (Pueblo Aprendiz ×1.2 / ×1.1, Portón Aprendiz ×1.1, Portón Campeón ×0.85, Bosque Veterano stress ×0.85); skill numbers for the Pistero, Artesano and Médica, and *Triage Urbano* leaves the ally sobado (orchestrator's choice for the Médica as the only healer); the campaign bot keeps 8 heroes, rotates them, hires for class mix, upgrades gear and keeps 2 000 ₡. 10-seed soak: Aprendiz 83%, Veterano 76%, Campeón 57%, 9 of 10 campaigns to the finale, every `--targets` band passes. Doc 01 §6, doc 04 §3.6 / §9.
 - Done when: [x] class band (all 16 within ±8 of the median; the Médica as the only healer 75.9 after Triage's sobado); [x] boss ramp table; [x] economy slope chart (bank by week, +284 ₡/week); [x] report (`docs/playtests/2026-12-21-p7-07.md`)
-- Left over: fresh level-0 B-teams flee the Sótanos for weeks (Sótanos Aprendiz 70%); the full 10-seed soak predates Bosque Veterano ×0.85 stress (Bosque-only A/B 0 of 22 → 10 of 28); the next full soak should confirm it lands in 70–80.
+- Left over: fresh level-0 B-teams flee the Sótanos for weeks (Sótanos Aprendiz 70%); the full 10-seed soak predates Bosque Veterano ×0.85 stress (Bosque-only A/B 0 of 22 → 10 of 28); the next full soak should confirm it lands in 70–80. **Superseded (2026-12-23):** a confirming soak failed on Bosque Veterano and class spread, and P9-98 then rebalanced every tier; nothing is left to do here.
 
 ### P7-08 · M · QA regression suite
 - Status: `review` (Claude Code, `betomm/blissful-dijkstra-f06pdx`, 2026-12-19: the owner runs the screenshot diff once against a real release baseline, doc 14 §2 step 4) · Depends: P7-01–P7-04 · Spec: `06` §4
@@ -1301,9 +1302,10 @@ Broken down 2026-12-19 (same mandate). Doc 06 §5: a stable day-1 patch, a hotfi
 - Done when: [x] the workflow builds the three and starts each one on its own system; [x] the draft release holds the three downloads and the steps for Mac; [ ] somebody played it on a real Mac; [ ] the owner published it
 
 ### P8-11 · S · The game brings its own symbols
-- Status: `todo` · Depends: P8-10 · Spec: `10` "Accessibility"
+- Status: `review` (Claude Code, `betomm/blissful-dijkstra-f06pdx`, 2026-12-23: looked at on Linux with system fonts off; the owner looks at it on Windows) · Depends: P8-10 · Spec: `10` "Accessibility"
+- Built: `assets/fonts/tico_symbols.ttf` (22 symbols, 17 KB, cut from DejaVu Sans by `tools/build_symbol_font.py`), put behind the default font by `ui_theme.gd` `add_symbols()`; `tests/test_symbol_font.gd` reads every script, scene, data and locale text.
 - Found by P8-10: the game has no font of its own (Godot's Open Sans), and it lacks ₡ ⚠ ✔ ✕ ✗ ▲ ▼ ▸ ▾ ◆ ◇ ○ ● and the arrows. Each system lends its own font, so they look different per machine (⚠ and ✔ come from the emoji font on Windows), cost 17 MB there, and may be missing on a Linux without such fonts. Bundle a small font with only these symbols as a fallback, with its licence in the credits.
-- Done when: [ ] every symbol the game shows comes from a bundled font (a test checks it); [ ] the licence is credited; [ ] looked at on Windows and Linux
+- Done when: [x] every symbol the game shows comes from a bundled font (a test checks it); [x] the licence is credited; [ ] looked at on Windows and Linux (Linux yes)
 
 ---
 

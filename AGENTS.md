@@ -92,6 +92,7 @@ Do this before you stop for **any** reason: task finished, context running out, 
   - `scripts/ui/ui_theme.gd` is the game-wide theme (buttons, dialogs, dropdowns, check boxes, scroll bars); `TooltipStyler` sets it on the root window. Don't restyle those per screen.
   - Build menus and cards from `tooltip_card.gd` parts: `new_card`, `title_label`, `chip`, `picture`, `section`, `rule`, `bullet_list` (bad lines turn red via `is_bad_line`).
   - Font sizes (P7-04): never call `add_theme_font_size_override` directly; use `TooltipCard.set_font_size(control, base)` (or `fit_font_size` for a caption in a fixed box) so "Tamaño del texto" reaches it. Icons, picture buttons and bare numbers need a tooltip. `tests/test_ui_audit.gd` checks key screens; `tools/ui_audit.gd` (xvfb) audits every screen at text size 1.0 and 1.3 and writes a report.
+  - Symbols (P8-11): Godot's default font lacks ₡, ✔, ⚠, the arrows…; they come from `assets/fonts/tico_symbols.ttf`. A new symbol in any text goes in `SYMBOLS` of `tools/build_symbol_font.py` (run it); `tests/test_symbol_font.gd` names the missing one.
   - Accessibility (P7-10, doc 10): never tell good from bad by colour alone (`TooltipCard.tone_mark` ▲/▼, `chip(…, mark)`); new text colours must pass `tests/test_contrast.gd` (4.5:1); new buttons stay keyboard-reachable (don't set `FOCUS_NONE`), new combat actions get a hotkey in `expedition_screen.BAR_KEYS`.
   - Hero cards: `scripts/ui/hero_card.gd`.
   - A button with a card on hover: `scripts/ui/card_button.gd` (set `card` to a Callable).

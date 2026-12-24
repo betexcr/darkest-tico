@@ -1601,7 +1601,7 @@ msgstr "%s · floor %d"
 msgid "%s · rango %d/%d"
 msgstr "%s · rank %d/%d"
 
-#: scripts/ui/settings_card.gd:215
+#: scripts/ui/settings_card.gd:216
 #, c-format
 msgid "%s — %s (%s, OpenGameArt)"
 msgstr "%s — %s (%s, OpenGameArt)"
@@ -4865,7 +4865,7 @@ msgstr[1] "They have to wait %d weeks to try again."
 msgid "Hecho"
 msgstr "Done"
 
-#: scripts/ui/settings_card.gd:197
+#: scripts/ui/settings_card.gd:198
 msgid "Herramientas"
 msgstr "Tools"
 
@@ -5506,6 +5506,10 @@ msgstr "Comes up at every campfire%s."
 #: scripts/ui/quest_card.gd:180
 msgid "Leer"
 msgstr "Read"
+
+#: scripts/ui/settings_card.gd:197
+msgid "Letra"
+msgstr "Font"
 
 #: scripts/expedition/expedition_screen.gd:1595
 #, c-format
@@ -6809,7 +6813,7 @@ msgstr "They have to learn it first."
 msgid "Probabilidad de golpe crítico; cada crítico le quita estrés a la cuadrilla."
 msgstr "Chance of a critical hit; every crit takes some stress off the crew."
 
-#: scripts/ui/settings_card.gd:197
+#: scripts/ui/settings_card.gd:198
 msgid "Programado con ayuda de Claude Code (Anthropic)."
 msgstr "Programmed with help from Claude Code (Anthropic)."
 
@@ -7846,6 +7850,10 @@ msgstr "Adds %d stress"
 #: scripts/state/mission_state.gd:482
 msgid "sur"
 msgstr "south"
+
+#: scripts/ui/settings_card.gd:197
+msgid "Símbolos recortados de DejaVu Sans, de Bitstream y el proyecto DejaVu (licencia Bitstream Vera), dejavu-fonts.github.io."
+msgstr "Symbols cut from DejaVu Sans, by Bitstream and the DejaVu project (Bitstream Vera license), dejavu-fonts.github.io."
 
 #: scripts/expedition/map_view.gd:185
 msgctxt "map_letter:trap"

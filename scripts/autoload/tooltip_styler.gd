@@ -15,6 +15,7 @@ const UiThemeScript := preload("res://scripts/ui/ui_theme.gd")
 
 func _ready() -> void:
 	get_tree().node_added.connect(_on_node_added)
+	UiThemeScript.add_symbols()
 	# P4-15: buttons, dialogs and dropdowns in the item-card palette, for every screen.
 	get_tree().root.theme = UiThemeScript.build(Settings.text_scale())
 

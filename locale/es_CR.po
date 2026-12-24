@@ -1568,7 +1568,7 @@ msgstr ""
 msgid "%s · rango %d/%d"
 msgstr ""
 
-#: scripts/ui/settings_card.gd:215
+#: scripts/ui/settings_card.gd:216
 #, c-format
 msgid "%s — %s (%s, OpenGameArt)"
 msgstr ""
@@ -4761,7 +4761,7 @@ msgstr[1] ""
 msgid "Hecho"
 msgstr ""
 
-#: scripts/ui/settings_card.gd:197
+#: scripts/ui/settings_card.gd:198
 msgid "Herramientas"
 msgstr ""
 
@@ -5395,6 +5395,10 @@ msgstr ""
 
 #: scripts/ui/quest_card.gd:180
 msgid "Leer"
+msgstr ""
+
+#: scripts/ui/settings_card.gd:197
+msgid "Letra"
 msgstr ""
 
 #: scripts/expedition/expedition_screen.gd:1595
@@ -6676,7 +6680,7 @@ msgstr ""
 msgid "Probabilidad de golpe crítico; cada crítico le quita estrés a la cuadrilla."
 msgstr ""
 
-#: scripts/ui/settings_card.gd:197
+#: scripts/ui/settings_card.gd:198
 msgid "Programado con ayuda de Claude Code (Anthropic)."
 msgstr ""
 
@@ -7686,6 +7690,10 @@ msgstr ""
 
 #: scripts/state/mission_state.gd:482
 msgid "sur"
+msgstr ""
+
+#: scripts/ui/settings_card.gd:197
+msgid "Símbolos recortados de DejaVu Sans, de Bitstream y el proyecto DejaVu (licencia Bitstream Vera), dejavu-fonts.github.io."
 msgstr ""
 
 #: scripts/expedition/map_view.gd:185

@@ -194,6 +194,7 @@ static func credits_sections() -> Array:
 		sounds = [I18n.t("Efectos de sonido de paquetes CC0 (dominio público) de OpenGameArt.")]
 	out.append([I18n.t("Sonido"), sounds])
 	out.append([I18n.t("Motor"), [I18n.t("Godot Engine 4.7 (licencia MIT), godotengine.org.")]])
+	out.append([I18n.t("Letra"), [I18n.t("Símbolos recortados de DejaVu Sans, de Bitstream y el proyecto DejaVu (licencia Bitstream Vera), dejavu-fonts.github.io.")]])
 	out.append([I18n.t("Herramientas"), [I18n.t("Programado con ayuda de Claude Code (Anthropic).")]])
 	return out
 

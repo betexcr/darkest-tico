@@ -199,6 +199,8 @@ def load_pipelines(model: str, control_model: str, ref: dict | None = None, weap
     )
 
     device = "cuda" if torch.cuda.is_available() else "cpu"
+    if device == "cuda" and "GTX 16" in torch.cuda.get_device_name(0):
+        torch.backends.cudnn.enabled = False  # half precision gives NaN (black pictures) with cuDNN on these cards
     dtype = torch.float16 if device == "cuda" else torch.float32
     kwargs = {"torch_dtype": dtype, "safety_checker": None, "requires_safety_checker": False}
     try:
@@ -232,6 +234,33 @@ def load_pipelines(model: str, control_model: str, ref: dict | None = None, weap
     for p in pipes.values():
         p.set_progress_bar_config(disable=True)
     return pipes, device, torch
+
+
+def fit_small_gpu(pipe, torch):
+    """On a card with under 8 GB the models spill into slow shared memory: keep on the card only
+    the one being used. The picture is the same."""
+    if not torch.cuda.is_available() or torch.cuda.get_device_properties(0).total_memory > 8e9:
+        return
+    if not getattr(pipe, "_fits_small_gpu", False):
+        pipe.enable_model_cpu_offload()
+        torch.cuda.empty_cache()
+        pipe._fits_small_gpu = True
+
+
+def cpu_bf16(pipes, torch):
+    """--cpu-bf16: run the UNet and the ControlNets in bfloat16, several times faster on a CPU with AMX or
+    AVX512-BF16. The picture differs a little from the full-precision one of the same seed, so the
+    metadata says which was used."""
+    from accelerate.utils import convert_outputs_to_fp32
+
+    seen = set()
+    for p in pipes.values():
+        cn = getattr(p, "controlnet", None)
+        for net in [p.unet, *(getattr(cn, "nets", None) or [cn])]:
+            if net is None or id(net) in seen:
+                continue
+            seen.add(id(net))
+            net.forward = convert_outputs_to_fp32(torch.autocast("cpu", dtype=torch.bfloat16)(net.forward))
 
 
 def draw_weapon(cfg: dict, c: dict, sid: str, size):
@@ -296,7 +325,7 @@ def draw_weapon(cfg: dict, c: dict, sid: str, size):
     return im
 
 
-def sprite_reference(cid: str, sid: str = "idle", crop: float = 1.0):
+def sprite_reference(cid: str, sid: str = "idle", crop: float = 1.0, erase: list | None = None):
     """The character's own finished sprite (e.g. idle), padded to a square on grey, as an
     IP-Adapter reference. The portrait is a close-up: redrawing a full-body pose from it
     smears big features (a wide hat brim) across the figure. None if the sprite is missing."""
@@ -306,12 +335,33 @@ def sprite_reference(cid: str, sid: str = "idle", crop: float = 1.0):
     if not p.exists():
         return None
     im = Image.open(p).convert("RGBA")
+    # Boxes [x0, y0, x1, y1] (fractions) blanked out: a prop in the reference (a whisk, a pan) comes
+    # back in the new pose as a tail or a floating object.
+    for x0, y0, x1, y1 in erase or []:
+        im.paste((0, 0, 0, 0), (int(x0 * im.width), int(y0 * im.height), int(x1 * im.width), int(y1 * im.height)))
     if crop < 1.0:  # keep only the top part (e.g. drop a weapon hanging at the side)
         im = im.crop((0, 0, im.width, int(im.height * crop)))
     side = max(im.size)
     sq = Image.new("RGBA", (side, side), (128, 128, 128, 255))
     sq.alpha_composite(im, ((side - im.width) // 2, (side - im.height) // 2))
     return sq.convert("RGB")
+
+
+def sheet_from_sprites(cfg: dict, cid: str):
+    """Stand-in for a raw sheet that is no longer in the cache: the finished poses put back on the
+    sheet's grey, so one pose can be redrawn without drawing the other five again. None if one is missing."""
+    from PIL import Image
+
+    cols, rows = int(cfg["sheet"]["cols"]), int(cfg["sheet"]["rows"])
+    cw, ch = cfg["sheet"]["cell"]
+    im = Image.new("RGBA", (cols * cw, rows * ch), (128, 128, 128, 255))
+    for i, s in enumerate(cfg["states"]):
+        p = ROOT / cfg["out_dir"] / cid / f"{s['id']}.png"
+        if not p.exists():
+            return None
+        pose = Image.open(p).convert("RGBA").resize((cw, ch))
+        im.alpha_composite(pose, ((i % cols) * cw, (i // cols) * ch))
+    return im.convert("RGB")
 
 
 def redo_prompt(cfg: dict, manifest: dict, c: dict, sid: str) -> str:
@@ -340,8 +390,9 @@ def redo_seed(cfg: dict, c: dict, sid: str) -> int:
 
 
 def generate_sheet(pipes, cfg, manifest, c, negative, steps, guidance, control_scale, torch, ref_kw=None,
-                   raw_sheet=None):
-    """All states of one humanoid in one image. Returns {state_id: PIL.Image}, sheet."""
+                   raw_sheet=None, only=None):
+    """All states of one humanoid in one image. Returns {state_id: PIL.Image}, sheet.
+    `only`: redraw just these redo states (the others keep their sheet cell)."""
     from PIL import Image
 
     sheet = cfg["sheet"]
@@ -373,6 +424,8 @@ def generate_sheet(pipes, cfg, manifest, c, negative, steps, guidance, control_s
     w, h = cfg["size"]
     states = {s["id"]: s for s in cfg["states"]}
     for sid in redo_states(cfg, c):
+        if only and sid not in only:
+            continue
         st = states[sid]
         p = redo_prompt(cfg, manifest, c, sid)
         # redo_mode "txt": draw from scratch (pose + portrait only) so the old cell's weapon
@@ -415,11 +468,13 @@ def generate_sheet(pipes, cfg, manifest, c, negative, steps, guidance, control_s
         ref_scale = c.get("redo_ref_scale", {}).get(sid)
         ref_from = c.get("redo_reference", cfg["sheet"].get("redo_reference", "portrait"))
         if ref_kw and ref_from != "portrait":
-            own = sprite_reference(c["id"], ref_from, float(c.get("redo_reference_crop", 1.0)))
+            own = sprite_reference(c["id"], ref_from, float(c.get("redo_reference_crop", 1.0)),
+                                   c.get("redo_reference_erase"))
             if own is not None:
                 ref_kw = {"ip_adapter_image": own}
         if ref_kw and ref_scale is not None:
             pipes["txt"].set_ip_adapter_scale(float(ref_scale))
+        fit_small_gpu(pipe, torch)
         big = pipe(
             prompt=p, **src, controlnet_conditioning_scale=scale,
             negative_prompt=negative, num_inference_steps=steps, guidance_scale=guidance,
@@ -451,6 +506,8 @@ def main() -> int:
     ap.add_argument("--redo-tries", type=int, default=0,
                     help="with --states <redo state(s)> and --preview-dir: write N variants (redo seed, +1, ...) "
                          "into <preview-dir>/<id>/ instead of assets; then set redo_seeds and run --force")
+    ap.add_argument("--cpu-bf16", action="store_true",
+                    help="CPU with AMX / AVX512-BF16: draw in bfloat16, several times faster")
     ap.add_argument("--ref-scales", nargs="*", type=float, help="--try-seeds: portrait strengths to compare")
     args = ap.parse_args()
 
@@ -518,8 +575,16 @@ def main() -> int:
         print("Nothing to generate. Use --force to redo.")
         return 0
 
+    # The weapon model is big: leave it out when every state asked for is a redo without a weapon.
+    guide = cfg.get("weapon_guide", {})
+    no_weapon = bool(args.states) and not set(args.states) & set(guide.get("states", [])) and all(
+        set(args.states) <= set(redo_states(cfg, c))
+        and ((CACHE / f"{c['id']}_sheet_raw.png").exists() or sheet_from_sprites(cfg, c["id"]) is not None) for c in chars)
     pipes, device, torch = load_pipelines(manifest["model"], cfg["control_model"], cfg.get("reference"),
-                                           cfg.get("weapon_guide", {}).get("control_model"))
+                                           None if no_weapon else guide.get("control_model"))
+    bf16 = args.cpu_bf16 and device == "cpu"
+    if bf16:
+        cpu_bf16(pipes, torch)
     control_scale = float(cfg.get("control_scale", 1.0))
     skeletons = cfg.get("skeletons", {})
     remover = None
@@ -552,7 +617,9 @@ def main() -> int:
             # reuse it instead of drawing the whole sheet again.
             raw_path = CACHE / f"{cid}_sheet_raw.png"
             redo_only = bool(args.states) and set(args.states) <= set(redo_states(cfg, c))
-            raw_sheet = Image.open(raw_path).convert("RGB") if redo_only and raw_path.exists() else None
+            raw_sheet = None
+            if redo_only:
+                raw_sheet = Image.open(raw_path).convert("RGB") if raw_path.exists() else sheet_from_sprites(cfg, cid)
             neg_c = f'{c["negative_extra"]}, {negative}' if c.get("negative_extra") else negative
             if args.redo_tries and raw_sheet is not None:
                 prev = Path(args.preview_dir) / cid
@@ -563,6 +630,7 @@ def main() -> int:
                     crops_k, *_ = generate_sheet(
                         pipes, cfg, manifest, ck, neg_c, steps, guidance, control_scale, torch,
                         {"ip_adapter_image": ref_img} if ref_img is not None else None, raw_sheet,
+                        only=args.states,
                     )
                     for sid in args.states:
                         im = remover(crops_k[sid]) if remover is not None else crops_k[sid]
@@ -584,9 +652,11 @@ def main() -> int:
                             if draw_weapon(cfg, ck, sid, (64, 96)) is not None else None,
                             "reference": reference_note(cfg, c)
                             if c.get("redo_reference", cfg["sheet"].get("redo_reference", "portrait")) == "portrait"
-                            else {"image": f"assets/sprites/{cid}/{c.get('redo_reference', cfg['sheet'].get('redo_reference'))}.png (padded square on grey)",
+                            else {"image": f"assets/sprites/{cid}/{c.get('redo_reference', cfg['sheet'].get('redo_reference'))}.png (padded square on grey"
+                                  + (", props erased)" if c.get("redo_reference_erase") else ")"),
                                   "ip_adapter": reference_note(cfg, c)["ip_adapter"] if reference_note(cfg, c) else None},
                             "cutout": None if remover is None else cfg.get("cutout_model", "isnet-general-use"),
+                            **({"precision": "bfloat16 (--cpu-bf16)"} if bf16 else {}),
                             "model": manifest["model"], "generator": "tools/sd_sprites.py (diffusers)",
                             "timestamp": datetime.now(timezone.utc).isoformat(timespec="seconds"),
                         }
@@ -601,6 +671,7 @@ def main() -> int:
             crops, sheet_img, prompt, raw = generate_sheet(
                 pipes, cfg, manifest, c, neg_c, steps, guidance, control_scale, torch,
                 {"ip_adapter_image": ref_img} if ref_img is not None else None, raw_sheet,
+                only=args.states if raw_sheet is not None else None,
             )
             CACHE.mkdir(parents=True, exist_ok=True)
             sheet_img.save(CACHE / f"{cid}_sheet.png")
@@ -629,6 +700,7 @@ def main() -> int:
                     "reference": reference_note(cfg, c),
                     "cutout": None if remover is None else cfg.get("cutout_model", "isnet-general-use"),
                     "model": manifest["model"],
+                    **({"precision": "bfloat16 (--cpu-bf16)"} if bf16 else {}),
                     "generator": "tools/sd_sprites.py (diffusers)",
                     "timestamp": datetime.now(timezone.utc).isoformat(timespec="seconds"),
                 }
@@ -761,6 +833,7 @@ def main() -> int:
             "reference": reference_note(cfg, c),
             "cutout": None if remover is None else cfg.get("cutout_model", "isnet-general-use"),
             "model": manifest["model"],
+            **({"precision": "bfloat16 (--cpu-bf16)"} if bf16 else {}),
             "generator": "tools/sd_sprites.py (diffusers)",
             "timestamp": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         }
