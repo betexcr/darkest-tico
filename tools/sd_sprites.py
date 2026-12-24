@@ -327,6 +327,23 @@ def sprite_reference(cid: str, sid: str = "idle", crop: float = 1.0):
     return sq.convert("RGB")
 
 
+def sheet_from_sprites(cfg: dict, cid: str):
+    """Stand-in for a raw sheet that is no longer in the cache: the finished poses put back on the
+    sheet's grey, so one pose can be redrawn without drawing the other five again. None if one is missing."""
+    from PIL import Image
+
+    cols, rows = int(cfg["sheet"]["cols"]), int(cfg["sheet"]["rows"])
+    cw, ch = cfg["sheet"]["cell"]
+    im = Image.new("RGBA", (cols * cw, rows * ch), (128, 128, 128, 255))
+    for i, s in enumerate(cfg["states"]):
+        p = ROOT / cfg["out_dir"] / cid / f"{s['id']}.png"
+        if not p.exists():
+            return None
+        pose = Image.open(p).convert("RGBA").resize((cw, ch))
+        im.alpha_composite(pose, ((i % cols) * cw, (i // cols) * ch))
+    return im.convert("RGB")
+
+
 def redo_prompt(cfg: dict, manifest: dict, c: dict, sid: str) -> str:
     st = {s["id"]: s for s in cfg["states"]}[sid]
     pose_text = c.get("redo_poses", {}).get(sid) or st.get("redo_pose", st["pose"])
@@ -538,7 +555,8 @@ def main() -> int:
     # The weapon model is big: leave it out when every state asked for is a redo without a weapon.
     guide = cfg.get("weapon_guide", {})
     no_weapon = bool(args.states) and not set(args.states) & set(guide.get("states", [])) and all(
-        set(args.states) <= set(redo_states(cfg, c)) and (CACHE / f"{c['id']}_sheet_raw.png").exists() for c in chars)
+        set(args.states) <= set(redo_states(cfg, c))
+        and ((CACHE / f"{c['id']}_sheet_raw.png").exists() or sheet_from_sprites(cfg, c["id"]) is not None) for c in chars)
     pipes, device, torch = load_pipelines(manifest["model"], cfg["control_model"], cfg.get("reference"),
                                            None if no_weapon else guide.get("control_model"))
     control_scale = float(cfg.get("control_scale", 1.0))
@@ -573,7 +591,9 @@ def main() -> int:
             # reuse it instead of drawing the whole sheet again.
             raw_path = CACHE / f"{cid}_sheet_raw.png"
             redo_only = bool(args.states) and set(args.states) <= set(redo_states(cfg, c))
-            raw_sheet = Image.open(raw_path).convert("RGB") if redo_only and raw_path.exists() else None
+            raw_sheet = None
+            if redo_only:
+                raw_sheet = Image.open(raw_path).convert("RGB") if raw_path.exists() else sheet_from_sprites(cfg, cid)
             neg_c = f'{c["negative_extra"]}, {negative}' if c.get("negative_extra") else negative
             if args.redo_tries and raw_sheet is not None:
                 prev = Path(args.preview_dir) / cid

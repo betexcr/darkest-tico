@@ -1050,7 +1050,7 @@ Every region task includes: the generator and pools; 8–10 enemies following do
   - Portraits are in (owner picks). Battle sprites are in (2026-12-21, no bike, face pass; P6-25 checks them).
 
 ### P6-22 · M · Classes: Artesano de Sarchí + Cafetalera
-- Status: `in-progress (Claude Code, betomm/blissful-dijkstra-f06pdx, 2026-12-17)` · Depends: P6-04 · Spec: `03` nos. 13, 14
+- Status: `in-progress (Claude Code, betomm/blissful-dijkstra-f06pdx, 2026-12-17)` 2026-12-24: Cafetalera dead, Cafetalero ailment and hurt, Artesana dead are left; settings ready, drawing in the cloud (handoff 128) · Depends: P6-04 · Spec: `03` nos. 13, 14
 - Done when: [ ] the class checklist for both
 - So far: `artesano_sarchi` (Artesano / Artesana de Sarchí) and `cafetalera` (Cafetalera / Cafetalero) in `data/heroes.json`, 14 skills (trinket_boost_pct, expedition_buff trap_pct / loot_pct, pierce_pct), 12 camp skills, names (doc 03 notes).
   - Sims, boss fights at Campeón, level 5, ranks 4, with gear, 2000 runs each. The base party wins 98.6%:
@@ -1061,7 +1061,7 @@ Every region task includes: the generator and pools; 8–10 enemies following do
   - Portraits in (owner picks 2026-12-17: Artesano B 1461, Artesana D 1473, Cafetalera D 1483, Cafetalero A 1490); sprite looks match them. Sprites queued after the P6-21 redo.
 
 ### P6-23 · M · Classes: Pescador del Pacífico + Sabanero de Guanacaste
-- Status: `in-progress (Claude Code, betomm/blissful-dijkstra-f06pdx, 2026-12-17)` · Depends: P6-03, P6-04 · Spec: `03` nos. 15, 16
+- Status: `in-progress (Claude Code, betomm/blissful-dijkstra-f06pdx, 2026-12-17)` 2026-12-24: Pescadora hurt is left; settings ready, drawing in the cloud (handoff 128) · Depends: P6-03, P6-04 · Spec: `03` nos. 15, 16
 - Done when: [ ] the class checklist for both
 - So far: `pescador_pacifico` (Pescador / Pescadora del Pacífico) and `sabanero_guanacaste` (Sabanero / Sabanera de Guanacaste) in `data/heroes.json`, 14 skills (move_target pulls, target enemies, on_kill, pierce_pct, vs_large_pct, vs_family bestias), 12 camp skills, names (doc 03 notes). Portrait and sprite entries in `tools/art_manifest.json`.
   - Sims, boss fights at Campeón, level 5, ranks 4, with gear, 2000 runs each. The base party wins 98.6%:

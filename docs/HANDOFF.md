@@ -17,6 +17,16 @@ Newest entry first. Every agent session ends by adding an entry here (rules: [..
 
 ---
 
+## 2026-12-24 (128) — P6-22, P6-23 — art tools ready for the last five poses; the drawing moves to the cloud
+- **Agent / branch:** Claude Code (owner's Windows PC) / `betomm/blissful-dijkstra-f06pdx`
+- **Status after session:** P6-22, P6-23, P6-25 in-progress. No sprite changed in this session.
+- **Changed:** `tools/sd_sprites.py`: `--states` redraws only the states asked for; a raw sheet missing from `tools/.sprite_cache/` is rebuilt from the committed poses (`sheet_from_sprites`), so the whole sheet need not be drawn again; the weapon model is not loaded when no weapon is drawn; `fit_small_gpu` keeps one model at a time on cards under 8 GB. `sd_sprites.py`, `sd_local.py`: cuDNN off on GTX 16xx cards (half precision gave black pictures). `sd_faces.py`: uses the fp16 files. `tools/art_manifest.json`: the five poses are drawn from pose + idle reference (`redo_modes: txt`), plain work clothes and `redo_ref_scale` 0.4 for the Cafetalera's dead pose.
+- **Verified:** one trial of `cafetalera` dead (seed 5405) on the GPU: right style and clothes, but a second hat and a floating basket, so not kept. The rebuilt sheets are the size and layout the tool expects. Validator 0 errors, 2 warnings (press pictures).
+- **Not verified / risks:** `fit_small_gpu` and the new `redo_ref_scale` have not drawn a picture yet. The owner's PC blue-screened (0x50, Ntfs.sys) as the batch started; its C: drive had logged resets for weeks. Don't draw on that PC until the owner says so. Godot tests not run: no game file changed.
+- **Decided for the owner:** none.
+- **Decisions needed:** still open from 127: is the Sabanero's tan vest fine, or should it be blue?
+- **Next step:** in the cloud, one Stable Diffusion process at a time: `sd_sprites.py --only cafetalera artesano_sarchi_f --states dead --force --redo-tries 5 --preview-dir <dir>`, the same with `--only cafetalera_m pescador_pacifico_f --states hurt` and `--only cafetalera_m --states ailment`. Look at every try, copy each pick with its metadata, set `redo_seeds`, then `sd_faces.py --only <id> --states hurt ailment` (never `dead`). Then P8-08's armor icons and the press key art, as entry 127 says.
+
 ## 2026-12-23 (127) — P8-11, P6-21/23 — bundled symbols; Pistera and Sabanero sprites
 - **Agent / branch:** Claude Code / `betomm/blissful-dijkstra-f06pdx` (sprites merged into `main` at b249b41 on the owner's word; P8-11 is not in `main` yet)
 - **Status after session:** P8-11 review. P6-21, P6-22, P6-23, P6-25, P8-08 still open: the art queue is running.
