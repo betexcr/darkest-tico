@@ -17,6 +17,20 @@ Newest entry first. Every agent session ends by adding an entry here (rules: [..
 
 ---
 
+## 2026-12-24 (129) — P6-22, P6-23, P6-25 — the last five hero poses are redrawn
+- **Agent / branch:** Claude Code (cloud, CPU) / `betomm/blissful-dijkstra-f06pdx`
+- **Status after session:** P6-22, P6-23, P6-25 review.
+- **Changed:**
+  - Sprites: `cafetalera` dead (seed 5405), `artesano_sarchi_f` dead (5411), `cafetalera_m` hurt (5420) and ailment (5423), `pescador_pacifico_f` hurt (5433). Face pass on the last three; none on the dead poses.
+  - By hand, alpha only, noted as `touch_up` in the metadata: a draped cloth under the Cafetalero's hands (ailment) cut out, faint background smears cleared on all but the Cafetalera's.
+  - `tools/art_manifest.json`: settings and seeds of the five; own skeletons for the Artesana (dead, so the boots stay in the picture), the Cafetalero and the Pescadora.
+  - `tools/sd_sprites.py`: `--cpu-bf16` (2 to 3 minutes a picture instead of 6 on a CPU with AMX; the metadata says `precision`), and `redo_reference_erase` in the manifest: boxes blanked out of the idle reference, because its props came back as a tail or a floating pan.
+- **Verified:** every try looked at next to idle; faces before and after; validator 0 errors, 2 warnings (press pictures); Godot 4.7.2 import and full suite 74 of 74 (three parts at once).
+- **Not verified / risks:** nobody has seen the five poses in a fight. The five were drawn with `--cpu-bf16`: without it the same seed gives a slightly different picture. The `touch_up` steps are not repeated by the tools: running `sd_sprites.py --force` on these poses brings the cloth and smears back.
+- **Decided for the owner:** the Pescadora keeps the dark red leggings of her idle pose, not black trousers. The Cafetalera wears a plain closed work blouse when dead, not the off-shoulder one of idle. No basket, whisk or pan in the redrawn poses.
+- **Decisions needed:** still open from 127: is the Sabanero's tan vest fine, or should it be blue? P6-25: the zompopas portrait is still the old one (no try showed ants).
+- **Next step:** the owner looks at P6-22, P6-23 and P6-25 in a fight, and says whether to merge this branch into `main`. Then an agent takes P8-08's 37 armor icons and the press key art, as entry 127 says (`sd_local.py`, one process at a time).
+
 ## 2026-12-24 (128) — P6-22, P6-23 — art tools ready for the last five poses; the drawing moves to the cloud
 - **Agent / branch:** Claude Code (owner's Windows PC) / `betomm/blissful-dijkstra-f06pdx`
 - **Status after session:** P6-22, P6-23, P6-25 in-progress. No sprite changed in this session.
