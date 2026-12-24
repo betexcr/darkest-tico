@@ -247,6 +247,22 @@ def fit_small_gpu(pipe, torch):
         pipe._fits_small_gpu = True
 
 
+def cpu_bf16(pipes, torch):
+    """--cpu-bf16: run the UNet and the ControlNets in bfloat16, several times faster on a CPU with AMX or
+    AVX512-BF16. The picture differs a little from the full-precision one of the same seed, so the
+    metadata says which was used."""
+    from accelerate.utils import convert_outputs_to_fp32
+
+    seen = set()
+    for p in pipes.values():
+        cn = getattr(p, "controlnet", None)
+        for net in [p.unet, *(getattr(cn, "nets", None) or [cn])]:
+            if net is None or id(net) in seen:
+                continue
+            seen.add(id(net))
+            net.forward = convert_outputs_to_fp32(torch.autocast("cpu", dtype=torch.bfloat16)(net.forward))
+
+
 def draw_weapon(cfg: dict, c: dict, sid: str, size):
     """Scribble image (white on black) of the character's weapon for one state, or None.
     The weapon starts at the hands (mean of both wrists) and points along `angle`
@@ -485,6 +501,8 @@ def main() -> int:
     ap.add_argument("--redo-tries", type=int, default=0,
                     help="with --states <redo state(s)> and --preview-dir: write N variants (redo seed, +1, ...) "
                          "into <preview-dir>/<id>/ instead of assets; then set redo_seeds and run --force")
+    ap.add_argument("--cpu-bf16", action="store_true",
+                    help="CPU with AMX / AVX512-BF16: draw in bfloat16, several times faster")
     ap.add_argument("--ref-scales", nargs="*", type=float, help="--try-seeds: portrait strengths to compare")
     args = ap.parse_args()
 
@@ -559,6 +577,9 @@ def main() -> int:
         and ((CACHE / f"{c['id']}_sheet_raw.png").exists() or sheet_from_sprites(cfg, c["id"]) is not None) for c in chars)
     pipes, device, torch = load_pipelines(manifest["model"], cfg["control_model"], cfg.get("reference"),
                                            None if no_weapon else guide.get("control_model"))
+    bf16 = args.cpu_bf16 and device == "cpu"
+    if bf16:
+        cpu_bf16(pipes, torch)
     control_scale = float(cfg.get("control_scale", 1.0))
     skeletons = cfg.get("skeletons", {})
     remover = None
@@ -629,6 +650,7 @@ def main() -> int:
                             else {"image": f"assets/sprites/{cid}/{c.get('redo_reference', cfg['sheet'].get('redo_reference'))}.png (padded square on grey)",
                                   "ip_adapter": reference_note(cfg, c)["ip_adapter"] if reference_note(cfg, c) else None},
                             "cutout": None if remover is None else cfg.get("cutout_model", "isnet-general-use"),
+                            **({"precision": "bfloat16 (--cpu-bf16)"} if bf16 else {}),
                             "model": manifest["model"], "generator": "tools/sd_sprites.py (diffusers)",
                             "timestamp": datetime.now(timezone.utc).isoformat(timespec="seconds"),
                         }
@@ -672,6 +694,7 @@ def main() -> int:
                     "reference": reference_note(cfg, c),
                     "cutout": None if remover is None else cfg.get("cutout_model", "isnet-general-use"),
                     "model": manifest["model"],
+                    **({"precision": "bfloat16 (--cpu-bf16)"} if bf16 else {}),
                     "generator": "tools/sd_sprites.py (diffusers)",
                     "timestamp": datetime.now(timezone.utc).isoformat(timespec="seconds"),
                 }
@@ -804,6 +827,7 @@ def main() -> int:
             "reference": reference_note(cfg, c),
             "cutout": None if remover is None else cfg.get("cutout_model", "isnet-general-use"),
             "model": manifest["model"],
+            **({"precision": "bfloat16 (--cpu-bf16)"} if bf16 else {}),
             "generator": "tools/sd_sprites.py (diffusers)",
             "timestamp": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         }
