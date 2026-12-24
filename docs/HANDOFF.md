@@ -17,6 +17,16 @@ Newest entry first. Every agent session ends by adding an entry here (rules: [..
 
 ---
 
+## 2026-12-24 (130) — P8-12 — the 0.8.1-beta draft rebuilt with the new poses and the symbol font
+- **Agent / branch:** Claude Code (owner's Windows PC) / `release/0.8.1-beta` (8791730, what the draft holds); this entry is on `betomm/blissful-dijkstra-f06pdx`, because a push to the release branch rebuilds the draft.
+- **Status after session:** P8-12, P8-11, P6-21, P6-22, P6-23, P6-25 review.
+- **Changed:** `betomm/blissful-dijkstra-f06pdx` merged into `main` (b6b1fb4) and `release/0.8.1-beta` moved up to it, both on the owner's word. `CHANGELOG.md`: the unreleased lines went into 0.8.1-beta, dated 2026-12-24; that commit is not in `main` yet.
+- **Verified:** full suite 74 of 74 on Windows (three parts at once), `test_symbol_font` included; validator 0 errors, 2 warnings (press pictures). GitHub: checks pass; the Windows, Linux and both Mac builds end in `SMOKE PASS`; the draft holds the three downloads and the new notes.
+- **Not verified / risks:** nobody has looked at the symbols on Windows by eye, nor played the Mac build on a real Mac. Not run: `--long`, `--seed random`, the screenshot diff and the soak of doc 14 §2.
+- **Decided for the owner:** the number stays 0.8.1-beta, since it was never published.
+- **Decisions needed:** still open from 127: is the Sabanero's tan vest fine, or should it be blue? P6-25: the zompopas portrait is still the old one.
+- **Next step:** the owner opens the Windows zip of the draft (doc 14 §2.8), merges this branch into `main` (changelog and this entry) and publishes. Then an agent takes P8-08's 37 armor icons and the press key art, as entry 127 says, not on the owner's PC (entry 128).
+
 ## 2026-12-24 (129) — P6-22, P6-23, P6-25 — the last five hero poses are redrawn
 - **Agent / branch:** Claude Code (cloud, CPU) / `betomm/blissful-dijkstra-f06pdx`
 - **Status after session:** P6-22, P6-23, P6-25 review.
