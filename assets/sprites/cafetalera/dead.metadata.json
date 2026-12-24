@@ -1,21 +1,23 @@
 {
   "id": "sprite_cafetalera_dead",
-  "prompt": "character sheet, woman coffee picker, wide straw hat, long black braid, brown blouse with puffed sleeves, dark laced bodice, woven basket at her waist, long dark skirt, rubber boots, six poses, same clothes and a curved pruning knife in each, full body, plain flat grey background, dark gothic oil painting, folk horror, rim lighting, muted earthy colors, painterly",
-  "negative_prompt": "man, beard, sword, gun, empty hands, dancing, jungle, plants, foliage, trees, building, scenery, room, multiple characters, duplicate, candle, fire, cropped, close-up, sketch, signature, text, watermark, photo, 3d render, anime, blurry, lowres, deformed face, extra limbs, extra fingers",
-  "seed": 5400,
+  "prompt": "woman coffee picker, wide straw hat, long black braid, modest brown long-sleeve work blouse buttoned to the neck, long dark skirt, rubber boots, lying dead on the ground, collapsed body, full body, plain grey background, dark gothic oil painting, folk horror, rim lighting, muted earthy colors, painterly",
+  "negative_prompt": "man, beard, sword, gun, empty hands, dancing, lingerie, lace, bra, cleavage, jungle, plants, foliage, trees, building, scenery, room, multiple characters, duplicate, candle, fire, cropped, close-up, sketch, signature, text, watermark, photo, 3d render, anime, blurry, lowres, deformed face, extra limbs, extra fingers",
+  "seed": 5405,
+  "sheet_seed": 5400,
   "steps": 20,
   "cfg_scale": 7.0,
   "sampler": "DPM++ 2M Karras",
-  "resolution": "960x960 sheet, cell 6 of 6",
-  "mode": "sheet",
+  "resolution": "512x768, scaled into a 320x480 cell",
+  "mode": "txt2img",
   "pose_control": "lllyasviel/control_v11p_sd15_openpose",
+  "weapon_control": null,
   "reference": {
-    "image": "assets/portraits/cafetalera.png",
-    "ip_adapter": "h94/IP-Adapter/models/ip-adapter-plus_sd15.safetensors",
-    "scale": 0.6
+    "image": "assets/sprites/cafetalera/idle.png (padded square on grey)",
+    "ip_adapter": "h94/IP-Adapter/models/ip-adapter-plus_sd15.safetensors"
   },
   "cutout": "isnet-general-use",
+  "precision": "bfloat16 (--cpu-bf16)",
   "model": "Lykon/dreamshaper-8",
   "generator": "tools/sd_sprites.py (diffusers)",
-  "timestamp": "2026-12-21T04:04:47+00:00"
+  "timestamp": "2026-12-24T07:19:36+00:00"
 }
