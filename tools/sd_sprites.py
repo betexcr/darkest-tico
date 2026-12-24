@@ -199,6 +199,8 @@ def load_pipelines(model: str, control_model: str, ref: dict | None = None, weap
     )
 
     device = "cuda" if torch.cuda.is_available() else "cpu"
+    if device == "cuda" and "GTX 16" in torch.cuda.get_device_name(0):
+        torch.backends.cudnn.enabled = False  # half precision gives NaN (black pictures) with cuDNN on these cards
     dtype = torch.float16 if device == "cuda" else torch.float32
     kwargs = {"torch_dtype": dtype, "safety_checker": None, "requires_safety_checker": False}
     try:
@@ -232,6 +234,17 @@ def load_pipelines(model: str, control_model: str, ref: dict | None = None, weap
     for p in pipes.values():
         p.set_progress_bar_config(disable=True)
     return pipes, device, torch
+
+
+def fit_small_gpu(pipe, torch):
+    """On a card with under 8 GB the models spill into slow shared memory: keep on the card only
+    the one being used. The picture is the same."""
+    if not torch.cuda.is_available() or torch.cuda.get_device_properties(0).total_memory > 8e9:
+        return
+    if not getattr(pipe, "_fits_small_gpu", False):
+        pipe.enable_model_cpu_offload()
+        torch.cuda.empty_cache()
+        pipe._fits_small_gpu = True
 
 
 def draw_weapon(cfg: dict, c: dict, sid: str, size):
@@ -340,8 +353,9 @@ def redo_seed(cfg: dict, c: dict, sid: str) -> int:
 
 
 def generate_sheet(pipes, cfg, manifest, c, negative, steps, guidance, control_scale, torch, ref_kw=None,
-                   raw_sheet=None):
-    """All states of one humanoid in one image. Returns {state_id: PIL.Image}, sheet."""
+                   raw_sheet=None, only=None):
+    """All states of one humanoid in one image. Returns {state_id: PIL.Image}, sheet.
+    `only`: redraw just these redo states (the others keep their sheet cell)."""
     from PIL import Image
 
     sheet = cfg["sheet"]
@@ -373,6 +387,8 @@ def generate_sheet(pipes, cfg, manifest, c, negative, steps, guidance, control_s
     w, h = cfg["size"]
     states = {s["id"]: s for s in cfg["states"]}
     for sid in redo_states(cfg, c):
+        if only and sid not in only:
+            continue
         st = states[sid]
         p = redo_prompt(cfg, manifest, c, sid)
         # redo_mode "txt": draw from scratch (pose + portrait only) so the old cell's weapon
@@ -420,6 +436,7 @@ def generate_sheet(pipes, cfg, manifest, c, negative, steps, guidance, control_s
                 ref_kw = {"ip_adapter_image": own}
         if ref_kw and ref_scale is not None:
             pipes["txt"].set_ip_adapter_scale(float(ref_scale))
+        fit_small_gpu(pipe, torch)
         big = pipe(
             prompt=p, **src, controlnet_conditioning_scale=scale,
             negative_prompt=negative, num_inference_steps=steps, guidance_scale=guidance,
@@ -518,8 +535,12 @@ def main() -> int:
         print("Nothing to generate. Use --force to redo.")
         return 0
 
+    # The weapon model is big: leave it out when every state asked for is a redo without a weapon.
+    guide = cfg.get("weapon_guide", {})
+    no_weapon = bool(args.states) and not set(args.states) & set(guide.get("states", [])) and all(
+        set(args.states) <= set(redo_states(cfg, c)) and (CACHE / f"{c['id']}_sheet_raw.png").exists() for c in chars)
     pipes, device, torch = load_pipelines(manifest["model"], cfg["control_model"], cfg.get("reference"),
-                                           cfg.get("weapon_guide", {}).get("control_model"))
+                                           None if no_weapon else guide.get("control_model"))
     control_scale = float(cfg.get("control_scale", 1.0))
     skeletons = cfg.get("skeletons", {})
     remover = None
@@ -563,6 +584,7 @@ def main() -> int:
                     crops_k, *_ = generate_sheet(
                         pipes, cfg, manifest, ck, neg_c, steps, guidance, control_scale, torch,
                         {"ip_adapter_image": ref_img} if ref_img is not None else None, raw_sheet,
+                        only=args.states,
                     )
                     for sid in args.states:
                         im = remover(crops_k[sid]) if remover is not None else crops_k[sid]
@@ -601,6 +623,7 @@ def main() -> int:
             crops, sheet_img, prompt, raw = generate_sheet(
                 pipes, cfg, manifest, c, neg_c, steps, guidance, control_scale, torch,
                 {"ip_adapter_image": ref_img} if ref_img is not None else None, raw_sheet,
+                only=args.states if raw_sheet is not None else None,
             )
             CACHE.mkdir(parents=True, exist_ok=True)
             sheet_img.save(CACHE / f"{cid}_sheet.png")

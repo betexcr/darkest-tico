@@ -105,7 +105,10 @@ def load_pipe(manifest, cfg, torch):
 
     ref = cfg["reference"]
     kw = {"torch_dtype": torch.float32, "safety_checker": None, "requires_safety_checker": False}
-    pipe = StableDiffusionImg2ImgPipeline.from_pretrained(manifest["model"], **kw)
+    try:  # the half-precision files are the ones sd_local.py and sd_sprites.py download
+        pipe = StableDiffusionImg2ImgPipeline.from_pretrained(manifest["model"], variant="fp16", **kw)
+    except (OSError, ValueError):
+        pipe = StableDiffusionImg2ImgPipeline.from_pretrained(manifest["model"], **kw)
     pipe.load_ip_adapter(ref["repo"], subfolder=ref["subfolder"], weight_name=ref["weight"])
     pipe.set_progress_bar_config(disable=True)
     return pipe
