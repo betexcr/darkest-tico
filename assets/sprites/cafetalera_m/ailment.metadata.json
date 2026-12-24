@@ -20,5 +20,24 @@
   "model": "Lykon/dreamshaper-8",
   "generator": "tools/sd_sprites.py (diffusers)",
   "timestamp": "2026-12-24T09:20:21+00:00",
-  "touch_up": "a draped cloth drawn under his hands cut out by hand (alpha only), and faint background smears made transparent"
+  "touch_up": "a draped cloth drawn under his hands cut out by hand (alpha only), and faint background smears made transparent",
+  "face_pass": {
+    "tool": "tools/sd_faces.py",
+    "detector": "opencv/face_detection_yunet/face_detection_yunet_2023mar.onnx",
+    "face_box": [
+      106,
+      100,
+      31,
+      35
+    ],
+    "prompt": "close-up of the face of man coffee picker, black wide-brimmed hat, thick black mustache, black long-sleeve shirt, brown suspenders, brown sash, woven basket at his waist, dark trousers, rubber boots, detailed face, clear eyes, dark gothic oil painting, folk horror, rim lighting, muted earthy colors, painterly",
+    "negative_prompt": "deformed face, asymmetric eyes, extra eyes, melted face, blurry, lowres, bad anatomy, text, watermark, signature, photo, 3d render, anime, mask",
+    "seed": 7100,
+    "strength": 0.5,
+    "steps": 30,
+    "cfg_scale": 6.0,
+    "reference": "assets/portraits/cafetalera_m.png (face crop)",
+    "ref_scale": 0.5,
+    "model": "Lykon/dreamshaper-8"
+  }
 }

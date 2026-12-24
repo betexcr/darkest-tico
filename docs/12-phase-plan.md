@@ -1050,8 +1050,8 @@ Every region task includes: the generator and pools; 8–10 enemies following do
   - Portraits are in (owner picks). Battle sprites are in (2026-12-21, no bike, face pass; P6-25 checks them).
 
 ### P6-22 · M · Classes: Artesano de Sarchí + Cafetalera
-- Status: `in-progress (Claude Code, betomm/blissful-dijkstra-f06pdx, 2026-12-17)` 2026-12-24: Cafetalera dead, Cafetalero ailment and hurt, Artesana dead are left; settings ready, drawing in the cloud (handoff 128) · Depends: P6-04 · Spec: `03` nos. 13, 14
-- Done when: [ ] the class checklist for both
+- Status: `review` (Claude Code, betomm/blissful-dijkstra-f06pdx, 2026-12-24: the last four broken poses redrawn (Cafetalera dead, Cafetalero ailment and hurt, Artesana dead); the owner looks at the sprites in a fight) · Depends: P6-04 · Spec: `03` nos. 13, 14
+- Done when: [x] the class checklist for both
 - So far: `artesano_sarchi` (Artesano / Artesana de Sarchí) and `cafetalera` (Cafetalera / Cafetalero) in `data/heroes.json`, 14 skills (trinket_boost_pct, expedition_buff trap_pct / loot_pct, pierce_pct), 12 camp skills, names (doc 03 notes).
   - Sims, boss fights at Campeón, level 5, ranks 4, with gear, 2000 runs each. The base party wins 98.6%:
     - Artesano in position 4 / 3: 98.0 / 97.0%; in 3 with Formón Certero: 97.1%.
@@ -1061,8 +1061,8 @@ Every region task includes: the generator and pools; 8–10 enemies following do
   - Portraits in (owner picks 2026-12-17: Artesano B 1461, Artesana D 1473, Cafetalera D 1483, Cafetalero A 1490); sprite looks match them. Sprites queued after the P6-21 redo.
 
 ### P6-23 · M · Classes: Pescador del Pacífico + Sabanero de Guanacaste
-- Status: `in-progress (Claude Code, betomm/blissful-dijkstra-f06pdx, 2026-12-17)` 2026-12-24: Pescadora hurt is left; settings ready, drawing in the cloud (handoff 128) · Depends: P6-03, P6-04 · Spec: `03` nos. 15, 16
-- Done when: [ ] the class checklist for both
+- Status: `review` (Claude Code, betomm/blissful-dijkstra-f06pdx, 2026-12-24: the Pescadora's hurt pose redrawn; the owner looks at the sprites in a fight and says whether the Sabanero's vest should be tan or blue) · Depends: P6-03, P6-04 · Spec: `03` nos. 15, 16
+- Done when: [x] the class checklist for both
 - So far: `pescador_pacifico` (Pescador / Pescadora del Pacífico) and `sabanero_guanacaste` (Sabanero / Sabanera de Guanacaste) in `data/heroes.json`, 14 skills (move_target pulls, target enemies, on_kill, pierce_pct, vs_large_pct, vs_family bestias), 12 camp skills, names (doc 03 notes). Portrait and sprite entries in `tools/art_manifest.json`.
   - Sims, boss fights at Campeón, level 5, ranks 4, with gear, 2000 runs each. The base party wins 98.6%:
     - Pescador in position 1 / 2: 97.1 / 98.1%; in 2 with Aguas Tranquilas / Red Enredada: 98.5 / 98.3%.
@@ -1077,17 +1077,18 @@ Every region task includes: the generator and pools; 8–10 enemies following do
 - Result: the list is in doc 03 "Unlock and Progression Notes". Story-beat unlocks wait for P6-40; the Pescador uses "any 3 regions" until then.
 
 ### P6-25 · M · Face and deformity pass (CPU art)
-- Status: `in-progress (Claude Code, betomm/blissful-dijkstra-f06pdx, 2026-12-05)` · Depends: P6-21 sprites · Spec: owner 2026-12-05 ("improve their faces, revise the face of all characters, portrait AND sprites, check for deformities")
+- Status: `review` (Claude Code, betomm/blissful-dijkstra-f06pdx, 2026-12-24: every hero sprite has had its face pass, dead poses left out on purpose; the owner looks at them in a fight; the zompopas portrait stays the old one) · Depends: P6-21 sprites · Spec: owner 2026-12-05 ("improve their faces, revise the face of all characters, portrait AND sprites, check for deformities")
 - Owner-approved list (2026-12-05):
   - Portraits to redo (A–D grids): `campesino` (black smeared face, glowing eyes), `cazadora_cerro_m` (double moustache), `guachiman` (moustache ends in rings), `pistero_motocross` / `_f` (full body, tiny face; reframe waist-up), enemies `murcielagos_campanario` (third fused head), `herrero_del_crater` (featureless red face), `zompopas_de_mayo` (muddled ant, photo style).
   - Every hero sprite: `tools/sd_faces.py` face pass (YuNet detect → head crop ×4 → img2img with the portrait face as IP-Adapter reference → feathered oval blend; alpha unchanged).
 - Not on the list (owner to decide): borderline portraits `exorcista`, `exorcista_m`, `curandero_m`; old portraits with candles; small full-body enemy portraits.
-- Done when: [ ] the 8 portraits replaced (owner picks); [ ] face pass on every hero sprite, before/after checked; [ ] sprites of redone portraits regenerated
+- Done when: [ ] the 8 portraits replaced (owner picks); [x] face pass on every hero sprite, before/after checked; [ ] sprites of redone portraits regenerated
 - So far (2026-12-17):
   - Portraits installed (owner picks): Campesino B (1401), Cazador B (1411), Guachimán B (1421), Pistera D (1443), Pistero B (1451), murciélagos A (2540).
   - Zompopas: no new grid showed ants, so the old portrait stays. Herrero: face-only repair of the old portrait (`sd_faces.py --asset enemy_herrero_del_crater --face 213 148 62 64 --strength 0.6`), owner pick B (seed 7301), installed.
   - Face pass done and committed: campesino, montador, abuela, tecnologo, guachiman, medica_josefina, curandero, exorcista. Running on the rest. Before/after sheets were sent to the owner.
   - Queued after it: Pistero / Pistera / Cazadora / Cazador sprite redo (bike cropped out of the reference with `ref_crop`), then their face pass.
+- 2026-12-24: face pass on the last redrawn poses (Cafetalero hurt and ailment, Pescadora hurt). Every hero's five standing poses now have a `face_pass` entry in their metadata.
 
 ### P6-30 · M · Events to 120+
 - Status: `done` (owner 2026-12-17: "events look good"; the *Callan las campanas* (7063) and *El yunque frío* (7065) retries are installed) · Depends: P6-10–P6-13 · Spec: `07`, `05` §5
