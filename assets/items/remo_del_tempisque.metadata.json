@@ -1,18 +1,21 @@
 {
   "id": "item_remo_del_tempisque",
-  "prompt": "dark fantasy painting, wooden boat oar dripping water, isolated object, close-up, plain black background, dark gothic oil painting, folk horror, dramatic rim lighting, deep shadows, muted earthy colors, painterly, game item icon",
-  "negative_prompt": "candle, candles, fire, flame, table, scenery, photograph, portrait photography, white background, sketch, pen drawing, lineart, signature, watermark, text, logo, photo, photorealistic, 3d render, anime, cartoon, blurry, lowres, deformed face, extra limbs, extra fingers, frame, border",
-  "seed": 6206,
+  "prompt": "dark fantasy painting, long wooden rowing paddle, flat narrow blade with painted blue and white bands, rope grip, wet, single object against a dark wall, still life, nobody, plain black background, dark gothic oil painting, folk horror, dramatic rim lighting, deep shadows, muted earthy colors, painterly, game item icon",
+  "negative_prompt": "boat, canoe, ship, water, sea, person, man, woman, face, head, hands, body, table, scenery, photograph, portrait photography, white background, sketch, pen drawing, lineart, signature, watermark, text, logo, photo, photorealistic, 3d render, anime, cartoon, blurry, lowres, deformed face, extra limbs, extra fingers, frame, border",
+  "seed": 6208,
   "steps": 25,
   "cfg_scale": 7.0,
   "sampler": "DPM++ 2M Karras",
   "resolution": "512x512",
   "output_resolution": "128x128",
   "post": {
-    "brightness": 1.4,
-    "contrast": 1.15
+    "brightness": 1.25,
+    "contrast": 1.1
   },
+  "sketch": "oar",
+  "sketch_strength": 0.45,
+  "precision": "bfloat16 (--bf16)",
   "model": "Lykon/dreamshaper-8",
   "generator": "tools/sd_local.py (diffusers)",
-  "timestamp": "2026-11-07T05:20:17+00:00"
+  "timestamp": "2026-12-25T10:13:24+00:00"
 }

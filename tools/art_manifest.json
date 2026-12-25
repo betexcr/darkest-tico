@@ -963,9 +963,9 @@
         "brightness": 1.25,
         "contrast": 1.1
       },
-      "seed": 6206,
-      "sketch_strength": 0.45,
+      "seed": 6208,
       "sketch": "oar",
+      "sketch_strength": 0.45,
       "subject": "long wooden rowing paddle, flat narrow blade with painted blue and white bands, rope grip, wet, single object against a dark wall, still life, nobody, plain black background",
       "style": "dark gothic oil painting, folk horror, dramatic rim lighting, deep shadows, muted earthy colors, painterly, game item icon",
       "negative_extra": "boat, canoe, ship, water, sea, person, man, woman, face, head, hands, body, table, scenery"
@@ -982,12 +982,12 @@
         128
       ],
       "post": {
-        "brightness": 1.25,
-        "contrast": 1.1
+        "brightness": 1.45,
+        "contrast": 1.12
       },
       "seed": 6207,
-      "sketch_strength": 0.45,
       "sketch": "shovel",
+      "sketch_strength": 0.45,
       "subject": "old round point garden shovel, smooth iron blade stained with soil, wooden D handle, single object against a dark wall, still life, nobody, plain black background",
       "style": "dark gothic oil painting, folk horror, dramatic rim lighting, deep shadows, muted earthy colors, painterly, game item icon",
       "negative_extra": "teeth, spikes, holes, axe, person, man, woman, face, head, hands, body, table, scenery"
@@ -1026,10 +1026,10 @@
         128
       ],
       "post": {
-        "brightness": 1.25,
+        "brightness": 1.2,
         "contrast": 1.1
       },
-      "seed": 6209,
+      "seed": 6210,
       "sketch": "knotted_club",
       "sketch_strength": 0.5,
       "subject": "heavy gnarled tree branch club, rough bark, thick knotted head, cord grip, single object against a dark wall, still life, nobody, plain black background",
@@ -3787,10 +3787,10 @@
         128
       ],
       "post": {
-        "brightness": 1.25,
+        "brightness": 1.2,
         "contrast": 1.1
       },
-      "seed": 7600,
+      "seed": 7602,
       "sketch": "machete_holy_water",
       "sketch_strength": 0.5,
       "subject": "polished silver machete with an engraved silver cross on the wet blade, pale blue glow, single object against a dark wall, still life, nobody, plain black background",
@@ -3831,10 +3831,10 @@
         128
       ],
       "post": {
-        "brightness": 1.25,
+        "brightness": 1.2,
         "contrast": 1.1
       },
-      "seed": 7620,
+      "seed": 7622,
       "sketch": "sulfur_blunderbuss",
       "sketch_strength": 0.5,
       "subject": "antique brass blunderbuss with flared barrel, cloud of yellow sulfur dust, smoke, single object against a dark wall, still life, nobody, plain black background",
@@ -3853,8 +3853,8 @@
         128
       ],
       "post": {
-        "brightness": 1.25,
-        "contrast": 1.1
+        "brightness": 1.45,
+        "contrast": 1.12
       },
       "seed": 7630,
       "sketch": "quill_dagger",
@@ -4029,10 +4029,10 @@
         128
       ],
       "post": {
-        "brightness": 1.25,
-        "contrast": 1.1
+        "brightness": 1.35,
+        "contrast": 1.12
       },
-      "seed": 6826,
+      "seed": 6828,
       "sketch": "cadejo_chain",
       "sketch_strength": 0.5,
       "subject": "coiled black iron chain attached to a spiked iron collar, some links glowing red hot, single object against a dark wall, still life, nobody, plain black background",
