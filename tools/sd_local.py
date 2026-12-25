@@ -15,7 +15,7 @@ Usage (from repo root):
   python tools/sd_local.py --only enemy_espanto portrait_abuela
   python tools/sd_local.py --steps 12           # quick draft pass
   python tools/sd_local.py --only enemy_espanto --try-seeds 3 --preview-dir /tmp/previews
-      # 3 candidates (seed, seed+1, seed+2); copy the best PNG + .metadata.json into
+      # 3 candidates (seed, seed+1, seed+2), also at full size in <preview-dir>/full; copy the best PNG + .metadata.json into
       # assets/ and set that seed in the manifest so it stays reproducible
 
 Game code never calls this; it only writes files under assets/.
@@ -133,6 +133,7 @@ def main() -> int:
             image = pipe(width=w, height=h, **common).images[0]
         from PIL import Image, ImageEnhance
 
+        full = image
         out_size = a.get("out_size")
         if out_size and tuple(out_size) != (w, h):
             image = image.resize(tuple(out_size), Image.LANCZOS)
@@ -144,6 +145,9 @@ def main() -> int:
             image = ImageEnhance.Contrast(image).enhance(float(post["contrast"]))
         out.parent.mkdir(parents=True, exist_ok=True)
         image.save(out, format="PNG")
+        if args.try_seeds and full.size != image.size:  # to judge the details; never copied into assets/
+            (out.parent / "full").mkdir(exist_ok=True)
+            full.save(out.parent / "full" / out.name)
         meta = {
             "id": a["id"],
             "prompt": prompt,
@@ -156,6 +160,7 @@ def main() -> int:
             "output_resolution": f"{image.width}x{image.height}",
             "post": post or None,
             **({"sketch": a["sketch"], "sketch_strength": float(a.get("sketch_strength", 0.55))} if a.get("sketch") else {}),
+            **({"precision": "bfloat16 (--bf16)"} if args.bf16 and device == "cpu" else {}),
             "model": manifest["model"],
             "generator": "tools/sd_local.py (diffusers)",
             "timestamp": datetime.now(timezone.utc).isoformat(timespec="seconds"),
