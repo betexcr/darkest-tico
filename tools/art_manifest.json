@@ -1293,9 +1293,9 @@
         "brightness": 1.25,
         "contrast": 1.1
       },
-      "seed": 6221,
-      "sketch_strength": 0.42,
+      "seed": 6222,
       "sketch": "deer_eye",
+      "sketch_strength": 0.42,
       "subject": "one smooth polished round brown seed pendant, red beads, red cord and tassel, hanging on an iron hook, dark wall, still life, nobody, plain black background",
       "style": "dark gothic oil painting, folk horror, dramatic rim lighting, deep shadows, muted earthy colors, painterly, game item icon",
       "negative_extra": "flower, coin, compass, engraving, face, person, man, woman, body, hands, candle, table, scenery, landscape"
@@ -1359,9 +1359,9 @@
         "brightness": 1.45,
         "contrast": 1.12
       },
-      "seed": 6224,
-      "sketch_strength": 0.42,
+      "seed": 6225,
       "sketch": "black_fang",
+      "sketch_strength": 0.42,
       "subject": "one big curved black wolf fang tooth in a brass cap, leather cord, red beads, hanging on an iron hook, dark wall, still life, nobody, plain black background",
       "style": "dark gothic oil painting, folk horror, dramatic rim lighting, deep shadows, muted earthy colors, painterly, game item icon",
       "negative_extra": "knife, blade, sheath, cloth, face, skull, person, man, woman, body, hands, candle, table, scenery, landscape"
@@ -1531,9 +1531,9 @@
         "brightness": 1.25,
         "contrast": 1.1
       },
-      "seed": 9513,
-      "sketch_strength": 0.42,
+      "seed": 9514,
       "sketch": "goblin_spoon",
+      "sketch_strength": 0.42,
       "subject": "carved wooden spoon, handle end carved as a grinning goblin head with pointed ears, single object against a dark wall, still life, nobody, plain black background",
       "style": "dark gothic oil painting, folk horror, dramatic rim lighting, deep shadows, muted earthy colors, painterly, game item icon",
       "negative_extra": "real skin, metal, person, man, woman, body, hands, candle, table, scenery, landscape"
@@ -1700,12 +1700,12 @@
         128
       ],
       "post": {
-        "brightness": 1.45,
-        "contrast": 1.12
+        "brightness": 1.6,
+        "contrast": 1.15
       },
-      "seed": 6225,
-      "sketch_strength": 0.45,
+      "seed": 6227,
       "sketch": "rubber_boots",
+      "sketch_strength": 0.45,
       "subject": "pair of empty tall black rubber boots, muddy, single object against a dark wall, still life, nobody, plain black background",
       "style": "dark gothic oil painting, folk horror, dramatic rim lighting, deep shadows, muted earthy colors, painterly, game item icon",
       "negative_extra": "pedestal, block, box, stand, legs, face, person, man, woman, body, hands, candle, table, scenery, landscape"
@@ -2696,9 +2696,9 @@
         "brightness": 1.15,
         "contrast": 1.08
       },
-      "seed": 6602,
-      "sketch_strength": 0.45,
+      "seed": 6603,
       "sketch": "negrita_medal",
+      "sketch_strength": 0.45,
       "subject": "oval gold religious medal, small crowned virgin statue in a golden gown, rays, chain, hanging on an iron hook, dark wall, still life, nobody, plain black background",
       "style": "dark painted game item icon, single object, centered, muted earthy colors, painterly",
       "negative_extra": "pyramid, triangle, person, man, woman, body, hands, candle, table, scenery, landscape"
@@ -2718,7 +2718,7 @@
         "brightness": 1.25,
         "contrast": 1.1
       },
-      "seed": 6612,
+      "seed": 6613,
       "sketch": "red_ribbon",
       "sketch_strength": 0.5,
       "subject": "red satin ribbon tied in a bow, single object against a dark wall, still life, nobody, plain black background",
@@ -2743,7 +2743,7 @@
       "seed": 6621,
       "sketch_strength": 0.42,
       "sketch": "sea_bean",
-      "subject": "one big smooth polished round brown tropical seed with a black band, single object against a dark wall, still life, nobody, plain black background",
+      "subject": "one big smooth polished brown tropical seed with a black band around its middle, single object against a dark wall, still life, nobody, plain black background",
       "style": "dark gothic oil painting, folk horror, dramatic rim lighting, deep shadows, muted earthy colors, painterly, game item icon",
       "negative_extra": "plate, bowl, button, leaf, face, person, man, woman, body, hands, candle, table, scenery, landscape"
     },
@@ -2762,7 +2762,7 @@
         "brightness": 1.2,
         "contrast": 1.1
       },
-      "seed": 6632,
+      "seed": 6634,
       "sketch": "bandana",
       "sketch_strength": 0.5,
       "subject": "red cotton bandana with white paisley print, hanging on an iron hook, dark wall, still life, nobody, plain black background",
@@ -2894,7 +2894,7 @@
         "brightness": 1.2,
         "contrast": 1.1
       },
-      "seed": 9502,
+      "seed": 9504,
       "sketch": "carbide_lamp",
       "sketch_strength": 0.5,
       "subject": "old brass miner headlamp with a bright orange flame in its round bowl, leather strap, single object against a dark wall, still life, nobody, plain black background",
@@ -4491,8 +4491,8 @@
         128
       ],
       "post": {
-        "brightness": 1.4,
-        "contrast": 1.12
+        "brightness": 1.6,
+        "contrast": 1.15
       },
       "seed": 6847,
       "sketch": "griddle_armor",
@@ -6941,9 +6941,9 @@
     },
     {"id": "portrait_vecino_nachito", "out": "assets/portraits/vecino_nachito.png", "size": [512, 512], "seed": 9222, "subject": "a small Costa Rican boy of six, waist up, old fashioned buttoned shirt, messy dark hair, curious shy smile, peeking from behind a mossy tree trunk, misty cloud forest behind, soft lantern light", "negative_extra": "adult, beard, girl, candle, close-up, face only"},
     {"id": "portrait_vecino_don_pargo", "out": "assets/portraits/vecino_don_pargo.png", "size": [512, 512], "seed": 9254, "subject": "a big old red snapper fish with its head out of a wooden bucket of water, facing the viewer, wise dignified expression, wet stone cellar, warm lantern light, still life, animal only", "negative_extra": "beard, hands, humanoid, fisherman, person, human, man, candle, close-up, text"},
-    {"id": "item_cuaderno_saldado", "out": "assets/items/cuaderno_saldado.png", "size": [512, 512], "out_size": [128, 128], "post": {"brightness": 1.25, "contrast": 1.1}, "seed": 10472, "sketch": "twine_notebook", "sketch_strength": 0.5, "subject": "old brown ledger notebook tied with twine, tally marks on the label, single object against a dark wall, still life, nobody, plain black background", "style": "dark gothic oil painting, folk horror, dramatic rim lighting, deep shadows, muted earthy colors, painterly, game item icon", "negative_extra": "person, man, woman, face, head, hands, body, skull, text, letters, candle, table, scenery, landscape"},
-    {"id": "item_sobre_de_jornales", "out": "assets/items/sobre_de_jornales.png", "size": [512, 512], "out_size": [128, 128], "post": {"brightness": 1.15, "contrast": 1.08}, "seed": 10592, "sketch": "pay_envelope", "sketch_strength": 0.5, "subject": "brown paper envelope with a red wax seal, single object against a dark wall, still life, nobody, plain black background", "style": "dark gothic oil painting, folk horror, dramatic rim lighting, deep shadows, muted earthy colors, painterly, game item icon", "negative_extra": "person, man, woman, face, head, hands, body, skull, text, letters, candle, table, scenery, landscape"},
-    {"id": "item_bolincha_de_nachito", "out": "assets/items/bolincha_de_nachito.png", "size": [512, 512], "out_size": [128, 128], "post": {"brightness": 1.2, "contrast": 1.1}, "seed": 9865, "sketch": "glass_marble", "sketch_strength": 0.5, "subject": "big glass marble with orange, green and yellow swirl inside, single object against a dark wall, still life, nobody, plain black background", "style": "dark gothic oil painting, folk horror, dramatic rim lighting, deep shadows, muted earthy colors, painterly, game item icon", "negative_extra": "person, man, woman, face, head, hands, body, skull, candle, table, scenery, landscape"},
+    {"id": "item_cuaderno_saldado", "out": "assets/items/cuaderno_saldado.png", "size": [512, 512], "out_size": [128, 128], "post": {"brightness": 1.25, "contrast": 1.1}, "seed": 10474, "sketch": "twine_notebook", "sketch_strength": 0.5, "subject": "old brown ledger notebook tied with twine, tally marks on the label, single object against a dark wall, still life, nobody, plain black background", "style": "dark gothic oil painting, folk horror, dramatic rim lighting, deep shadows, muted earthy colors, painterly, game item icon", "negative_extra": "person, man, woman, face, head, hands, body, skull, text, letters, candle, table, scenery, landscape"},
+    {"id": "item_sobre_de_jornales", "out": "assets/items/sobre_de_jornales.png", "size": [512, 512], "out_size": [128, 128], "post": {"brightness": 1.15, "contrast": 1.08}, "seed": 10594, "sketch": "pay_envelope", "sketch_strength": 0.5, "subject": "brown paper envelope with a red wax seal, single object against a dark wall, still life, nobody, plain black background", "style": "dark gothic oil painting, folk horror, dramatic rim lighting, deep shadows, muted earthy colors, painterly, game item icon", "negative_extra": "person, man, woman, face, head, hands, body, skull, text, letters, candle, table, scenery, landscape"},
+    {"id": "item_bolincha_de_nachito", "out": "assets/items/bolincha_de_nachito.png", "size": [512, 512], "out_size": [128, 128], "post": {"brightness": 1.2, "contrast": 1.1}, "seed": 9867, "sketch": "glass_marble", "sketch_strength": 0.5, "subject": "big glass marble with orange, green and yellow swirl inside, single object against a dark wall, still life, nobody, plain black background", "style": "dark gothic oil painting, folk horror, dramatic rim lighting, deep shadows, muted earthy colors, painterly, game item icon", "negative_extra": "person, man, woman, face, head, hands, body, skull, candle, table, scenery, landscape"},
     {"id": "item_cobija_de_retazos", "out": "assets/items/cobija_de_retazos.png", "size": [512, 512], "out_size": [128, 128], "post": {"brightness": 1.15, "contrast": 1.08}, "seed": 10583, "sketch": "patch_quilt", "sketch_strength": 0.5, "subject": "patchwork quilt of eight colorful fabric squares, hanging on an iron hook, dark wall, still life, nobody, plain black background", "style": "dark gothic oil painting, folk horror, dramatic rim lighting, deep shadows, muted earthy colors, painterly, game item icon", "negative_extra": "person, man, woman, face, head, hands, body, skull, candle, table, scenery, landscape"},
     {"id": "item_fusible_de_la_central", "out": "assets/items/fusible_de_la_central.png", "size": [512, 512], "out_size": [128, 128], "post": {"brightness": 1.2, "contrast": 1.1}, "seed": 10082, "sketch": "burnt_fuse", "sketch_strength": 0.5, "subject": "large old ceramic electric fuse with copper caps, burnt black, single object against a dark wall, still life, nobody, plain black background", "style": "dark gothic oil painting, folk horror, dramatic rim lighting, deep shadows, muted earthy colors, painterly, game item icon", "negative_extra": "person, man, woman, face, head, hands, body, skull, candle, table, scenery, landscape"},
     {"id": "item_telefono_de_disco", "out": "assets/items/telefono_de_disco.png", "size": [512, 512], "out_size": [128, 128], "post": {"brightness": 1.5, "contrast": 1.12}, "seed": 10581, "sketch": "dial_phone", "sketch_strength": 0.5, "subject": "old black rotary dial telephone, single object against a dark wall, still life, nobody, plain black background", "style": "dark gothic oil painting, folk horror, dramatic rim lighting, deep shadows, muted earthy colors, painterly, game item icon", "negative_extra": "person, man, woman, face, head, hands, body, skull, candle, table, scenery, landscape"},

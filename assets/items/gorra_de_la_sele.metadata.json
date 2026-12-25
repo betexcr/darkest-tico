@@ -1,7 +1,7 @@
 {
   "id": "item_gorra_de_la_sele",
-  "prompt": "dark fantasy painting, a red baseball cap lying on its side, object only, plain black background, dark painted game item icon, single object, centered, muted earthy colors, painterly",
-  "negative_prompt": "person, man, woman, girl, face, portrait, figure, body, hands, building, frame, candle, fire, text, letters, photograph, portrait photography, white background, sketch, pen drawing, lineart, signature, watermark, text, logo, photo, photorealistic, 3d render, anime, cartoon, blurry, lowres, deformed face, extra limbs, extra fingers, frame, border",
+  "prompt": "dark fantasy painting, empty red baseball cap with blue brim and a small plain shield patch, hanging on an iron hook, dark wall, still life, nobody, plain black background, dark painted game item icon, single object, centered, muted earthy colors, painterly",
+  "negative_prompt": "text, letters, logo, stripe on brim, face, head, person, man, woman, body, hands, candle, table, scenery, landscape, photograph, portrait photography, white background, sketch, pen drawing, lineart, signature, watermark, text, logo, photo, photorealistic, 3d render, anime, cartoon, blurry, lowres, deformed face, extra limbs, extra fingers, frame, border",
   "seed": 6662,
   "steps": 25,
   "cfg_scale": 7.0,
@@ -9,10 +9,13 @@
   "resolution": "512x512",
   "output_resolution": "128x128",
   "post": {
-    "brightness": 1.4,
-    "contrast": 1.15
+    "brightness": 1.2,
+    "contrast": 1.1
   },
+  "sketch": "red_cap",
+  "sketch_strength": 0.5,
+  "precision": "bfloat16 (--bf16)",
   "model": "Lykon/dreamshaper-8",
   "generator": "tools/sd_local.py (diffusers)",
-  "timestamp": "2026-11-08T23:18:53+00:00"
+  "timestamp": "2026-12-25T10:29:40+00:00"
 }

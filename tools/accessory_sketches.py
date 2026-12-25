@@ -190,14 +190,16 @@ def deer_eye():
 
 def sea_bean():
     p = Pad()
-    p.oval(256, 262, 170, 160, (28, 15, 12))
-    p.oval(254, 259, 163, 153, (116, 60, 32))
-    _soft(p, (50, 25, 17), 24, lambda d: d.ellipse([130 * K, 300 * K, 390 * K, 430 * K], fill=200))  # a fat polished seed, dark below
-    _soft(p, (190, 118, 68), 22, lambda d: d.ellipse([150 * K, 150 * K, 300 * K, 240 * K], fill=190))
-    p.line(_arc(256, 262, 147, 137, -62, 78), (20, 13, 12), 37)  # the wide black band round its edge
-    p.line(_arc(256, 262, 124, 115, -58, 74), (168, 104, 62), 5)
-    p.oval(190, 180, 30, 17, (250, 222, 190))
-    p.oval(226, 164, 9, 6, (250, 222, 190))
+    p.oval(256, 256, 178, 146, (30, 16, 12))
+    p.oval(256, 256, 172, 140, (132, 72, 40))
+    _soft(p, (196, 124, 74), 20, lambda d: d.ellipse([140 * K, 126 * K, 330 * K, 206 * K], fill=210))  # a fat polished seed
+    _soft(p, (74, 38, 24), 18, lambda d: d.ellipse([130 * K, 330 * K, 390 * K, 420 * K], fill=210))
+    band = _arc(256, 236, 170, 56, 4, 176)
+    p.line(band, (214, 164, 104), 58)  # the black band round its middle, between two pale lines
+    p.line(band, (24, 16, 16), 44)
+    p.line(_arc(256, 230, 166, 54, 60, 120), (74, 62, 62), 6)
+    p.oval(186, 160, 34, 15, (252, 228, 200))
+    p.oval(232, 148, 10, 6, (252, 228, 200))
     return p.done(-14)
 
 
