@@ -6,6 +6,12 @@ Add your lines under `## [Sin publicar]` in the same commit as the change.
 
 ## [Sin publicar]
 
+### Para jugadores
+- **Arreglado:** los dibujos del equipo ahora muestran lo que es cada cosa. Las armaduras se ven vacías, colgadas de un gancho y no puestas en una persona; el remo ya no es un bote, la pala ya no es un martillo y cada accesorio se reconoce de un vistazo.
+
+### Dev notes
+- P8-08, P8-13: 144 item icons redrawn (40 armors, 41 weapons, 63 accessories), each painted by `tools/sd_local.py` over its own rough drawing in `tools/item_sketches.py`, `weapon_sketches.py` or `accessory_sketches.py`. How to add one: `.cursor/rules/stable-diffusion-assets.mdc`.
+
 ## [0.8.1-beta] — 2026-12-24
 
 Segunda versión de prueba, con mucho nuevo: también hay versión para Mac, la expedición se guarda sola, se puede jugar con mando y todo está en inglés. Las partidas de la 0.8.0 siguen sirviendo; una partida abierta en esta versión ya no se abre en la anterior.
