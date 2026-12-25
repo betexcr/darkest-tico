@@ -1043,26 +1043,43 @@ def vest_tactical():
 def shirt_chain():
     p = Pad()
     _hanger(p)
-    dark, link = (34, 34, 40), (138, 138, 146)
-    shape = [(208, 108), (170, 126), (116, 160), (84, 262), (138, 282), (160, 220), (156, 420), (356, 420), (352, 220), (374, 282), (428, 262), (396, 160), (342, 126), (304, 108), (286, 146), (226, 146)]
-    p.poly(shape, dark)
+    link = (150, 150, 158)
+    shape = [(208, 108), (170, 126), (116, 160), (84, 262), (138, 282), (160, 220), (152, 410), (360, 410), (352, 220), (374, 282), (428, 262), (396, 160), (342, 126), (304, 108), (286, 150), (226, 150)]
+    p.poly(shape, (30, 30, 34))
     mask = Image.new("L", p.im.size, 0)
     ImageDraw.Draw(mask).polygon(_xy(shape), fill=255)
     mail = p.im.copy()
     d = ImageDraw.Draw(mail)
-    for x in range(84, 440, 27):  # gate chains side by side, their links flat and edge-on by turns
-        for k, y in enumerate(range(104 + (x // 27 % 2) * 14, 430, 28)):
-            t = 1.25 if (k + x // 27) % 4 == 0 else 0.95
-            d.rounded_rectangle([(x - 5) * K, (y + 8) * K, (x + 5) * K, (y + 34) * K], 5 * K, fill=_tone(link, t * 0.6))
-            d.rounded_rectangle([(x - 11) * K, (y - 13) * K, (x + 11) * K, (y + 15) * K], 11 * K, outline=_tone(link, t), width=6 * K)
+    for r, y in enumerate(range(104, 416, 7)):  # fine mail, shaded like cloth so it does not come out as a print
+        for x in range(80 + (r % 2) * 5, 440, 10):
+            t = 0.62 + 0.3 * math.sin(x / 17 + y / 90) - (0.18 if x > 256 else 0)
+            d.arc([(x - 6) * K, (y - 5) * K, (x + 6) * K, (y + 6) * K], 0, 200, fill=_tone(link, t), width=3 * K)
     p.im.paste(mail, (0, 0), mask)
-    p.line([(208, 108), (226, 146), (286, 146), (304, 108)], (180, 180, 188), 8)
-    for i, x in enumerate(range(164, 352, 23)):  # chain ends hanging from the hem
-        for k in range(2 + i % 3):
-            p.oval(x, 430 + k * 18, 7 if k % 2 else 4, 11, None, link, 4)
-    p.box(236, 270, 276, 312, 5, (120, 82, 44), (196, 160, 90), 4)  # the padlock of the gate
-    p.d.arc([242 * K, 246 * K, 270 * K, 290 * K], 180, 360, fill=(170, 170, 176), width=6 * K)
-    p.oval(256, 288, 5, 6, INK)
+
+    def chain(pts, n):  # heavy gate chain: links flat and edge-on by turns
+        seg = [math.dist(u, v) for u, v in zip(pts, pts[1:])]
+        for i in range(n):
+            t = sum(seg) * i / (n - 1)
+            for (u, v), l in zip(zip(pts, pts[1:]), seg):
+                if t <= l + 0.01:
+                    break
+                t -= l
+            x, y = u[0] + (v[0] - u[0]) * t / l, u[1] + (v[1] - u[1]) * t / l
+            dx, dy = (v[0] - u[0]) / l * 13, (v[1] - u[1]) / l * 13
+            if i % 2:
+                p.line([(x - dx, y - dy), (x + dx, y + dy)], (92, 88, 90), 9)
+            else:
+                p.line([(x - dx, y - dy), (x + dx, y + dy)], (24, 22, 24), 25)
+                p.line([(x - dx, y - dy), (x + dx, y + dy)], (188, 184, 186), 21)
+                p.line([(x - dx * 0.8, y - dy * 0.8), (x + dx * 0.8, y + dy * 0.8)], (34, 32, 36), 8)
+
+    chain([(166, 134), (214, 236), (256, 286)], 11)
+    chain([(346, 134), (298, 236), (256, 286)], 11)
+    chain([(154, 372), (256, 390), (358, 372)], 13)
+    p.box(228, 288, 284, 344, 6, (150, 104, 48), (214, 172, 92), 5)  # the padlock of the gate
+    p.d.arc([238 * K, 258 * K, 274 * K, 316 * K], 180, 360, fill=(190, 190, 196), width=8 * K)
+    p.oval(256, 312, 7, 8, INK)
+    p.line([(256, 314), (256, 328)], INK, 6)
     return p.done()
 
 
@@ -1180,8 +1197,11 @@ def tunic_sack():
         x, y = rnd.randint(150, 360), rnd.randint(140, 458)
         p.line([(x, y), (x + rnd.choice((0, 7)), y + rnd.choice((0, 7)))], _tone(c, rnd.uniform(0.75, 1.2)), 1)
     for s in (-1, 1):  # holes cut for the arms
-        p.oval(256 + s * 108, 186, 13, 40, (22, 17, 13))
-        p.line([(256 + s * 92, 150), (256 + s * 88, 186), (256 + s * 92, 224)], _tone(c, 0.6), 5)
+        p.oval(256 + s * 88, 204, 23, 42, _tone(c, 0.6))
+        p.oval(256 + s * 88, 204, 17, 36, (16, 12, 10))
+        for i in range(8):  # frayed edge
+            t = i * math.pi / 4
+            p.line([(256 + s * 88 + 19 * math.cos(t), 204 + 38 * math.sin(t)), (256 + s * 88 + 28 * math.cos(t), 204 + 48 * math.sin(t))], _tone(c, 1.2), 3)
     green = (52, 74, 50)  # a faded coffee branch, no words
     p.line([(256, 262), (250, 390)], green, 8)
     for x, y, k in ((226, 300, -1), (282, 292, 1), (222, 346, -1), (284, 340, 1)):

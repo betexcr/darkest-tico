@@ -1,18 +1,21 @@
 {
   "id": "item_chaqueta_de_tope",
-  "prompt": "dark fantasy painting, waist-up portrait of a man standing, wearing an embroidered short black bolero jacket with silver buttons, plain dark background, dark gothic oil painting, folk horror, dramatic rim lighting, deep shadows, muted earthy colors, painterly, game item icon",
-  "negative_prompt": "horse, rider, saddle, reins, animal, riding, candle, candles, fire, flame, table, scenery, photograph, portrait photography, white background, sketch, pen drawing, lineart, signature, watermark, text, logo, photo, photorealistic, 3d render, anime, cartoon, blurry, lowres, deformed face, extra limbs, extra fingers, frame, border",
-  "seed": 6913,
+  "prompt": "dark fantasy painting, black charro jacket with silver embroidery and silver buttons, empty, hanging on an iron hook, still life, nobody, plain black background, dark gothic oil painting, folk horror, dramatic rim lighting, deep shadows, muted earthy colors, painterly, game item icon",
+  "negative_prompt": "skirt, dress, person, man, woman, face, head, hands, body, mannequin, portrait, wearing, horse, animal, candle, fire, table, scenery, photograph, portrait photography, white background, sketch, pen drawing, lineart, signature, watermark, text, logo, photo, photorealistic, 3d render, anime, cartoon, blurry, lowres, deformed face, extra limbs, extra fingers, frame, border",
+  "seed": 6914,
   "steps": 25,
   "cfg_scale": 7.0,
   "sampler": "DPM++ 2M Karras",
   "resolution": "512x512",
   "output_resolution": "128x128",
   "post": {
-    "brightness": 1.4,
-    "contrast": 1.15
+    "brightness": 1.45,
+    "contrast": 1.12
   },
+  "sketch": "jacket_bolero",
+  "sketch_strength": 0.5,
+  "precision": "bfloat16 (--bf16)",
   "model": "Lykon/dreamshaper-8",
   "generator": "tools/sd_local.py (diffusers)",
-  "timestamp": "2026-11-23T02:48:27+00:00"
+  "timestamp": "2026-12-25T08:12:46+00:00"
 }

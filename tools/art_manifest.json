@@ -1160,10 +1160,10 @@
         128
       ],
       "post": {
-        "brightness": 1.4,
-        "contrast": 1.15
+        "brightness": 1.5,
+        "contrast": 1.12
       },
-      "seed": 6216,
+      "seed": 6217,
       "sketch": "cassock",
       "sketch_strength": 0.5,
       "subject": "old black cassock robe with sewn cloth patches and white collar, empty, hanging on an iron hook, still life, nobody, plain black background",
@@ -3882,8 +3882,8 @@
       },
       "seed": 6827,
       "sketch": "tunic_sack",
-      "sketch_strength": 0.5,
-      "subject": "rough brown burlap coffee sack with arm holes, printed coffee branch, empty, hanging on an iron hook, still life, nobody, plain black background",
+      "sketch_strength": 0.42,
+      "subject": "rough brown burlap coffee sack tunic with two torn arm holes, printed coffee branch, empty, hanging on an iron hook, still life, nobody, plain black background",
       "style": "dark gothic oil painting, folk horror, dramatic rim lighting, deep shadows, muted earthy colors, painterly, game item icon",
       "negative_extra": "net, lace, crochet, text, signature, person, man, woman, face, head, hands, body, mannequin, portrait, wearing, candle, fire, table, scenery"
     },
@@ -4141,10 +4141,10 @@
         128
       ],
       "post": {
-        "brightness": 1.4,
-        "contrast": 1.15
+        "brightness": 1.45,
+        "contrast": 1.12
       },
-      "seed": 6913,
+      "seed": 6914,
       "sketch": "jacket_bolero",
       "sketch_strength": 0.5,
       "subject": "black charro jacket with silver embroidery and silver buttons, empty, hanging on an iron hook, still life, nobody, plain black background",
@@ -4362,7 +4362,7 @@
         "brightness": 1.5,
         "contrast": 1.12
       },
-      "seed": 6849,
+      "seed": 6850,
       "sketch": "vest_tactical",
       "sketch_strength": 0.5,
       "subject": "black tactical bulletproof vest with pouches, empty, hanging on an iron hook, still life, nobody, plain black background",
@@ -4407,9 +4407,9 @@
       "seed": 6851,
       "sketch": "shirt_chain",
       "sketch_strength": 0.5,
-      "subject": "shirt made of heavy iron gate chains, big metal chain links, brass padlock, empty, hanging on an iron hook, still life, nobody, plain black background",
+      "subject": "steel chainmail shirt with heavy iron chains and a brass padlock across the chest, empty, hanging on an iron hook, still life, nobody, plain black background",
       "style": "dark gothic oil painting, folk horror, dramatic rim lighting, deep shadows, muted earthy colors, painterly, game item icon",
-      "negative_extra": "knitted, wool, person, man, woman, face, head, hands, body, mannequin, portrait, wearing, candle, fire, table, scenery"
+      "negative_extra": "cotton, print, knitted, person, man, woman, face, head, hands, body, mannequin, portrait, wearing, candle, fire, table, scenery"
     },
     {
       "id": "item_casulla_de_la_basilica",
@@ -4426,7 +4426,7 @@
         "brightness": 1.05,
         "contrast": 1.05
       },
-      "seed": 6852,
+      "seed": 6854,
       "sketch": "chasuble",
       "sketch_strength": 0.55,
       "subject": "white silk liturgical chasuble with gold embroidery, empty, hanging on an iron hook, still life, nobody, plain black background",
