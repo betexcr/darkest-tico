@@ -470,10 +470,208 @@ def land_map():
     return p.done(-5)
 
 
+# --- Empty garments on an iron hook (P8-08): from words alone the model puts a person inside them. ---
+
+WOOD, WOOD_DARK = (128, 78, 42), (70, 40, 24)
+
+
+def _hanger(p, y=96, half=96):
+    """An iron hook at the top with a wooden clothes hanger on it; the garment is drawn over it."""
+    p.line([(256, 6), (256, 40)], IRON, 9)
+    p.d.arc([238 * K, 34 * K, 274 * K, 74 * K], 270, 170, fill=IRON_LIGHT, width=6 * K)
+    p.line([(256, 72), (256, y)], IRON, 5)
+    p.line([(256 - half, y + 44), (256, y), (256 + half, y + 44)], WOOD_DARK, 18)
+    p.line([(256 - half, y + 40), (256, y - 4), (256 + half, y + 40)], WOOD, 10)
+
+
+def _tone(c, k):
+    return tuple(max(0, min(255, int(v * k))) for v in c)
+
+
+def _folds(p, xs, y0, y1, color, spread=1.0):
+    """Hanging folds: a dark line with a lit edge next to it."""
+    for i, x in enumerate(xs):
+        x1 = 256 + (x - 256) * spread
+        p.line([(x, y0), ((x + x1) / 2 + 5, (y0 + y1) / 2), (x1, y1)], _tone(color, 0.55), 9)
+        p.line([(x + 9, y0 + 8), ((x + x1) / 2 + 14, (y0 + y1) / 2), (x1 + 10, y1 - 6)], _tone(color, 1.35), 5)
+
+
+VEST_L = [(214, 112), (168, 134), (150, 150), (166, 214), (150, 262), (146, 440), (254, 452), (254, 236)]
+VEST_R = [(512 - x, y) for x, y in VEST_L]
+
+
+def _vest(color, inside):
+    p = Pad()
+    _hanger(p)
+    p.poly([(206, 118), (306, 118), (300, 250), (212, 250)], inside)
+    p.poly(VEST_L, color)
+    p.poly(VEST_R, _tone(color, 0.86))
+    return p
+
+
+def vest_quilted():
+    c = (44, 62, 108)
+    p = _vest(c, (22, 26, 40))
+    for y in range(166, 446, 34):  # padded rows
+        for a, b in ((156, 250), (262, 356)):
+            p.line([(a, y), (b, y + 3)], _tone(c, 0.5), 5)
+            p.line([(a, y + 8), (b, y + 11)], _tone(c, 1.4), 4)
+    p.line([(256, 240), (256, 450)], (16, 18, 28), 5)
+    for y in (270, 320, 370, 420):
+        p.oval(264, y, 6, 6, BRASS_LIGHT)
+    p.poly([(296, 196), (326, 196), (326, 222), (311, 238), (296, 222)], BRASS_LIGHT)
+    return p.done()
+
+
+def vest_adobe():
+    p = _vest((92, 58, 40), (36, 24, 20))
+    rnd = random.Random(3)
+    for r, y in enumerate(range(150, 440, 48)):
+        for x0 in (160, 208, 260, 308):
+            t = rnd.uniform(0.82, 1.12)
+            j = rnd.randint(-3, 3)
+            p.box(x0 + j, y, x0 + 42 + j, y + 42, 5, _tone((104, 52, 32), t))
+            p.box(x0 + j, y, x0 + 38 + j, y + 37, 5, _tone((178, 96, 58), t))
+            p.line([(x0 + 8, y + 9), (x0 + 20, y + 7)], (214, 140, 96), 3)
+            p.line([(x0 + 19 + j, y + 38), (x0 + 19 + j, y + 49)], (216, 190, 140), 3)  # stitches
+    return p.done()
+
+
+def _poncho(color, edge, bands):
+    p = Pad()
+    _hanger(p, half=80)
+    left, right, tip = (62, 344), (450, 344), (256, 452)
+    body = [(228, 112), (170, 138), (110, 220), left, (150, 420), tip, (362, 420), right, (402, 220), (342, 138), (284, 112), (256, 150)]
+    for i in range(26):  # fringe
+        t = i / 25
+        x = 62 + 388 * t
+        y = 344 + (108 - abs(t - 0.5) * 216) * 1.0
+        p.line([(x, y - 6), (x + (-3 if i % 2 else 3), y + 30)], edge, 5)
+    p.poly(body, color)
+    for f, c, w in bands:  # stripes that follow the hem
+        a, b = (256 - 194 * f, 130 + 214 * f), (256 + 194 * f, 130 + 214 * f)
+        m = (256, 150 + 302 * f)
+        p.line([a, ((a[0] + m[0]) / 2 - 6, (a[1] + m[1]) / 2 + 10), m, ((b[0] + m[0]) / 2 + 6, (b[1] + m[1]) / 2 + 10), b], c, w)
+    p.poly([(228, 112), (284, 112), (256, 158)], (18, 15, 16))  # the empty neck
+    _folds(p, (206, 304), 170, 400, color, 1.6)
+    return p
+
+
+def poncho_striped():
+    red, cream = (138, 40, 36), (214, 198, 164)
+    return _poncho(red, cream, [(0.42, cream, 20), (0.6, (70, 22, 24), 14), (0.76, cream, 26), (0.92, (70, 22, 24), 12)]).done()
+
+
+def poncho_ash():
+    p = _poncho((112, 110, 110), (150, 146, 142), [(0.62, (78, 76, 78), 14), (0.8, (150, 146, 142), 12), (0.95, (62, 60, 62), 12)])
+    for x, y, k in ((120, 210, 1), (392, 190, -1), (330, 90, 1)):  # smoke
+        p.line([(x, y), (x + 16 * k, y - 40), (x - 10 * k, y - 84), (x + 14 * k, y - 124)], (120, 118, 122), 8)
+    rnd = random.Random(5)
+    for _ in range(60):
+        x, y = rnd.randint(130, 380), rnd.randint(170, 400)
+        p.oval(x, y, 3, 2, (190, 186, 180))
+    return p.done()
+
+
+def cape_rubber():
+    c = (40, 44, 50)
+    p = Pad()
+    _hanger(p, half=86)
+    p.poly([(226, 108), (164, 138), (120, 250), (84, 430), (170, 452), (256, 444), (342, 452), (428, 430), (392, 250), (348, 138), (286, 108)], c)
+    p.poly([(214, 104), (298, 104), (320, 150), (256, 196), (192, 150)], _tone(c, 1.5))  # collar, hood folded back
+    p.poly([(230, 108), (282, 108), (256, 146)], (8, 8, 10))
+    for x, x1 in ((176, 126), (216, 196), (300, 318), (338, 386)):
+        p.line([(x, 170), ((x + x1) / 2 + 4, 300), (x1, 436)], (14, 15, 18), 12)
+        p.line([(x + 10, 176), ((x + x1) / 2 + 15, 300), (x1 + 12, 430)], (178, 190, 200), 6)
+    p.line([(256, 196), (256, 444)], (12, 12, 14), 5)
+    for y in (220, 262, 304):
+        p.oval(264, y, 5, 5, (190, 196, 200))
+    for x, y in ((112, 462), (180, 474), (262, 466), (344, 476), (404, 462)):  # drops
+        p.oval(x, y, 3, 7, (170, 184, 196))
+    return p.done()
+
+
+def _cloak(color, edge):
+    """A long open cloak on a hook, its empty hood fallen flat behind the hook."""
+    p = Pad()
+    p.poly([(196, 170), (206, 104), (256, 62), (306, 104), (316, 170), (256, 206)], _tone(color, 0.75))
+    p.poly([(212, 168), (222, 116), (256, 84), (290, 116), (300, 168), (256, 192)], _tone(color, 0.45))
+    p.line([(224, 124), (256, 152), (288, 124)], _tone(color, 1.2), 5)
+    p.line([(256, 6), (256, 44)], IRON, 9)
+    p.d.arc([234 * K, 40 * K, 278 * K, 88 * K], 270, 170, fill=IRON_LIGHT, width=8 * K)
+    p.poly([(200, 166), (150, 212), (112, 330), (92, 462), (238, 470), (250, 200)], color)
+    p.poly([(312, 166), (362, 212), (400, 330), (420, 462), (274, 470), (262, 200)], _tone(color, 0.86))
+    p.poly([(250, 200), (262, 200), (276, 470), (236, 470)], (8, 7, 9))
+    _folds(p, (176, 214, 300, 338), 220, 456, color, 1.35)
+    p.line([(250, 204), (238, 468)], edge, 5)
+    p.line([(262, 204), (274, 468)], edge, 5)
+    return p
+
+
+def cloak_cofradia():
+    p = _cloak((46, 42, 52), (30, 27, 34))
+    v = (134, 58, 168)
+    p.line([(204, 186), (256, 216), (308, 186)], v, 10)
+    p.line([(250, 216), (240, 300)], v, 7)
+    p.line([(262, 216), (272, 300)], v, 7)
+    for x in (240, 272):
+        p.poly([(x - 8, 300), (x + 8, 300), (x + 12, 336), (x - 12, 336)], v)
+    p.line([(256, 222), (256, 274)], (216, 218, 224), 8)
+    p.line([(240, 238), (272, 238)], (216, 218, 224), 8)
+    return p.done()
+
+
+def cloak_waxed():
+    c = (112, 76, 44)
+    p = _cloak(c, _tone(c, 0.6))
+    for y in (226, 262, 298):
+        p.box(242, y, 270, y + 8, 3, BRASS_LIGHT)
+    return p.done()
+
+
+def plate_basalt():
+    p = Pad()
+    p.line([(256, 6), (256, 44)], IRON, 9)
+    p.d.arc([234 * K, 40 * K, 278 * K, 88 * K], 270, 170, fill=IRON_LIGHT, width=8 * K)
+    for a, b in (((250, 84), (166, 150)), ((262, 84), (346, 150))):
+        p.line([a, b], (52, 30, 20), 24)
+        p.line([a, b], (112, 66, 38), 14)
+    p.poly([(150, 138), (208, 128), (256, 176), (304, 128), (362, 138), (392, 210), (380, 330), (330, 430), (256, 462), (182, 430), (132, 330), (120, 210)], (226, 92, 24))
+    for pts in ([(154, 144), (206, 134), (250, 180), (250, 236), (128, 222)], [(358, 144), (306, 134), (262, 180), (262, 236), (384, 222)],
+                [(126, 232), (196, 236), (190, 326), (138, 330)], [(204, 240), (308, 240), (316, 322), (198, 326)],
+                [(386, 232), (316, 236), (324, 326), (374, 330)], [(142, 340), (250, 334), (250, 452), (186, 424)], [(370, 340), (262, 334), (262, 452), (326, 424)]):
+        p.poly(pts, (50, 50, 54))
+        cx, cy = sum(x for x, _ in pts) / len(pts), sum(y for _, y in pts) / len(pts)
+        p.poly([(cx + (x - cx) * 0.8, cy + (y - cy) * 0.8 - 3) for x, y in pts], (82, 82, 88))
+    for y in (232, 336):
+        p.line([(122, y), (78, y + 14)], (112, 66, 38), 13)
+        p.line([(390, y), (434, y + 14)], (112, 66, 38), 13)
+    return p.done()
+
+
+def vest_fur():
+    c = (38, 36, 42)
+    p = _vest(c, (12, 10, 12))
+    rnd = random.Random(9)
+    for y in range(150, 456, 12):  # shaggy locks, hanging down
+        for x in list(range(150, 252, 11)) + list(range(264, 366, 11)):
+            if y < 236 and abs(x - 256) < 36 - (y - 150) * 0.35:
+                continue
+            j = rnd.randint(-5, 5)
+            p.line([(x + j, y), (x + j + rnd.randint(-7, 7), y + 24)], _tone(c, rnd.uniform(0.5, 2.3)), 4)
+    for sx in (-1, 1):  # chains over the shoulders
+        for i in range(7):
+            x, y = 256 + sx * (48 + i * 10), 118 + i * 9 + (i % 2) * 2
+            p.oval(x, y, 9, 6, None, IRON_LIGHT, 4)
+    return p.done()
+
+
 SKETCHES = {"domino": domino, "ace": ace, "horseshoe": horseshoe, "nail": nail, "keys": keys, "radio": radio, "cowbell": cowbell, "spur": spur,
             "handbell": handbell, "chalk": chalk, "bulb": bulb, "cartridge": cartridge, "brush": brush, "candy": candy,
             "mallet": mallet, "gourd": gourd, "splinter": splinter, "dark_cowbell": dark_cowbell,
-            "scale": scale, "tuft": tuft, "knots": knots, "well_shaft": well_shaft, "stove_monster": stove_monster, "land_map": land_map}
+            "scale": scale, "tuft": tuft, "knots": knots, "well_shaft": well_shaft, "stove_monster": stove_monster, "land_map": land_map,
+            "vest_quilted": vest_quilted, "vest_adobe": vest_adobe, "poncho_striped": poncho_striped, "poncho_ash": poncho_ash,
+            "cape_rubber": cape_rubber, "cloak_cofradia": cloak_cofradia, "cloak_waxed": cloak_waxed, "plate_basalt": plate_basalt, "vest_fur": vest_fur}
 
 
 if __name__ == "__main__":
