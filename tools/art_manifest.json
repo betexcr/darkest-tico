@@ -1034,6 +1034,8 @@
         "contrast": 1.15
       },
       "seed": 6210,
+      "sketch": "shirt_cotton",
+      "sketch_strength": 0.55,
       "subject": "coarse cream cotton peasant shirt with long sleeves, empty, hanging on an iron hook, still life, nobody, plain black background",
       "style": "dark gothic oil painting, folk horror, dramatic rim lighting, deep shadows, muted earthy colors, painterly, game item icon",
       "negative_extra": "person, man, woman, face, head, hands, body, mannequin, portrait, wearing, candle, fire, table, scenery"
@@ -1946,6 +1948,8 @@
         "contrast": 1.15
       },
       "seed": 6315,
+      "sketch": "jacket_wind",
+      "sketch_strength": 0.55,
       "subject": "light turquoise nylon windbreaker jacket with a zipper, empty, hanging on an iron hook, still life, nobody, plain black background",
       "style": "dark gothic oil painting, folk horror, dramatic rim lighting, deep shadows, muted earthy colors, painterly, game item icon",
       "negative_extra": "person, man, woman, face, head, hands, body, mannequin, portrait, wearing, candle, fire, table, scenery"
@@ -1966,6 +1970,8 @@
         "contrast": 1.15
       },
       "seed": 6316,
+      "sketch": "cloak_procession",
+      "sketch_strength": 0.55,
       "subject": "purple velvet procession cloak with gold trim, empty, hanging on an iron hook, still life, nobody, plain black background",
       "style": "dark gothic oil painting, folk horror, dramatic rim lighting, deep shadows, muted earthy colors, painterly, game item icon",
       "negative_extra": "person, man, woman, face, head, hands, body, mannequin, portrait, wearing, candle, fire, table, scenery"
@@ -3875,7 +3881,9 @@
         "contrast": 1.15
       },
       "seed": 6827,
-      "subject": "sleeveless tunic made from a burlap coffee sack, empty, hanging on an iron hook, still life, nobody, plain black background",
+      "sketch": "tunic_sack",
+      "sketch_strength": 0.55,
+      "subject": "sleeveless burlap coffee sack tunic with a printed coffee branch, empty, hanging on an iron hook, still life, nobody, plain black background",
       "style": "dark gothic oil painting, folk horror, dramatic rim lighting, deep shadows, muted earthy colors, painterly, game item icon",
       "negative_extra": "person, man, woman, face, head, hands, body, mannequin, portrait, wearing, candle, fire, table, scenery"
     },
@@ -3917,6 +3925,8 @@
         "contrast": 1.15
       },
       "seed": 6829,
+      "sketch": "jacket_denim",
+      "sketch_strength": 0.55,
       "subject": "worn blue denim jacket, empty, hanging on an iron hook, still life, nobody, plain black background",
       "style": "dark gothic oil painting, folk horror, dramatic rim lighting, deep shadows, muted earthy colors, painterly, game item icon",
       "negative_extra": "person, man, woman, face, head, hands, body, mannequin, portrait, wearing, candle, fire, table, scenery"
@@ -4179,6 +4189,8 @@
         "contrast": 1.15
       },
       "seed": 6842,
+      "sketch": "overalls_ice",
+      "sketch_strength": 0.55,
       "subject": "dark blue electrician coveralls with a tool belt, empty, hanging on an iron hook, still life, nobody, plain black background",
       "style": "dark gothic oil painting, folk horror, dramatic rim lighting, deep shadows, muted earthy colors, painterly, game item icon",
       "negative_extra": "person, man, woman, face, head, hands, body, mannequin, portrait, wearing, candle, fire, table, scenery"
@@ -4221,6 +4233,8 @@
         "contrast": 1.15
       },
       "seed": 6843,
+      "sketch": "coat_trench",
+      "sketch_strength": 0.55,
       "subject": "long beige belted detective trench coat, empty, hanging on an iron hook, still life, nobody, plain black background",
       "style": "dark gothic oil painting, folk horror, dramatic rim lighting, deep shadows, muted earthy colors, painterly, game item icon",
       "negative_extra": "person, man, woman, face, head, hands, body, mannequin, portrait, wearing, candle, fire, table, scenery"
@@ -4263,7 +4277,9 @@
         "contrast": 1.15
       },
       "seed": 6845,
-      "subject": "firefighter turnout coat with yellow reflective stripes, empty, hanging on an iron hook, still life, nobody, plain black background",
+      "sketch": "coat_fire",
+      "sketch_strength": 0.55,
+      "subject": "black firefighter turnout coat with yellow reflective stripes, empty, hanging on an iron hook, still life, nobody, plain black background",
       "style": "dark gothic oil painting, folk horror, dramatic rim lighting, deep shadows, muted earthy colors, painterly, game item icon",
       "negative_extra": "person, man, woman, face, head, hands, body, mannequin, portrait, wearing, candle, fire, table, scenery"
     },
