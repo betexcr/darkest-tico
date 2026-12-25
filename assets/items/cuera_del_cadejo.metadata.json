@@ -1,8 +1,8 @@
 {
   "id": "item_cuera_del_cadejo",
-  "prompt": "dark fantasy painting, black shaggy leather jerkin made of dog hide, chain links on the shoulders, single object lying diagonally, isolated, close-up, plain black background, dark gothic oil painting, folk horror, dramatic rim lighting, deep shadows, muted earthy colors, painterly, game item icon",
-  "negative_prompt": "person, man, woman, face, hands, candle, candles, fire, flame, table, scenery, photograph, portrait photography, white background, sketch, pen drawing, lineart, signature, watermark, text, logo, photo, photorealistic, 3d render, anime, cartoon, blurry, lowres, deformed face, extra limbs, extra fingers, frame, border",
-  "seed": 7670,
+  "prompt": "dark fantasy painting, sleeveless black shaggy fur vest with iron chains on the shoulders, empty, hanging on an iron hook, still life, nobody, plain black background, dark gothic oil painting, folk horror, dramatic rim lighting, deep shadows, muted earthy colors, painterly, game item icon",
+  "negative_prompt": "person, man, woman, face, head, hands, body, mannequin, portrait, wearing, dog, wolf, animal, candle, fire, table, scenery, photograph, portrait photography, white background, sketch, pen drawing, lineart, signature, watermark, text, logo, photo, photorealistic, 3d render, anime, cartoon, blurry, lowres, deformed face, extra limbs, extra fingers, frame, border",
+  "seed": 7671,
   "steps": 25,
   "cfg_scale": 7.0,
   "sampler": "DPM++ 2M Karras",
@@ -12,7 +12,10 @@
     "brightness": 1.4,
     "contrast": 1.15
   },
+  "sketch": "vest_fur",
+  "sketch_strength": 0.55,
+  "precision": "bfloat16 (--bf16)",
   "model": "Lykon/dreamshaper-8",
   "generator": "tools/sd_local.py (diffusers)",
-  "timestamp": "2026-12-19T05:53:19+00:00"
+  "timestamp": "2026-12-25T07:20:28+00:00"
 }

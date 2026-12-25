@@ -1099,7 +1099,7 @@
         "brightness": 1.4,
         "contrast": 1.15
       },
-      "seed": 6213,
+      "seed": 6214,
       "sketch": "cape_rubber",
       "sketch_strength": 0.6,
       "subject": "shiny black rubber rain poncho dripping with rain, empty, hanging on an iron hook, still life, nobody, plain black background",
@@ -1123,7 +1123,7 @@
       },
       "seed": 6214,
       "sketch": "poncho_striped",
-      "sketch_strength": 0.55,
+      "sketch_strength": 0.6,
       "subject": "thick wool poncho with red and cream stripes, empty, hanging on an iron hook, still life, nobody, plain black background",
       "style": "dark gothic oil painting, folk horror, dramatic rim lighting, deep shadows, muted earthy colors, painterly, game item icon",
       "negative_extra": "person, man, woman, face, head, hands, body, mannequin, portrait, wearing, candle, fire, table, scenery"
@@ -1925,7 +1925,7 @@
         "brightness": 1.4,
         "contrast": 1.15
       },
-      "seed": 6314,
+      "seed": 6315,
       "sketch": "vest_adobe",
       "sketch_strength": 0.55,
       "subject": "vest made of square terracotta clay plates sewn together, empty, hanging on an iron hook, still life, nobody, plain black background",
@@ -3714,8 +3714,8 @@
       },
       "seed": 7640,
       "sketch": "plate_basalt",
-      "sketch_strength": 0.55,
-      "subject": "heavy breastplate of black basalt stone slabs tied with leather straps, glowing cracks, empty, hanging on an iron hook, still life, nobody, plain black background",
+      "sketch_strength": 0.6,
+      "subject": "body armor cuirass of black basalt stone slabs with leather straps, glowing cracks, empty, hanging on an iron hook, still life, nobody, plain black background",
       "style": "dark gothic oil painting, folk horror, dramatic rim lighting, deep shadows, muted earthy colors, painterly, game item icon",
       "negative_extra": "person, man, woman, face, head, hands, body, mannequin, portrait, wearing, candle, fire, table, scenery"
     },
@@ -3736,8 +3736,8 @@
       },
       "seed": 7650,
       "sketch": "poncho_ash",
-      "sketch_strength": 0.55,
-      "subject": "grey woven wool poncho dusted with ash, smoke curling from it, empty, hanging on an iron hook, still life, nobody, plain black background",
+      "sketch_strength": 0.6,
+      "subject": "grey woven wool poncho dusted with ash, wisps of smoke, empty, hanging on an iron hook, still life, nobody, plain black background",
       "style": "dark gothic oil painting, folk horror, dramatic rim lighting, deep shadows, muted earthy colors, painterly, game item icon",
       "negative_extra": "person, man, woman, face, head, hands, body, mannequin, portrait, wearing, candle, fire, table, scenery"
     },
@@ -3778,7 +3778,7 @@
         "brightness": 1.4,
         "contrast": 1.15
       },
-      "seed": 7670,
+      "seed": 7671,
       "sketch": "vest_fur",
       "sketch_strength": 0.55,
       "subject": "sleeveless black shaggy fur vest with iron chains on the shoulders, empty, hanging on an iron hook, still life, nobody, plain black background",
@@ -3968,7 +3968,7 @@
         "brightness": 1.4,
         "contrast": 1.15
       },
-      "seed": 6832,
+      "seed": 6833,
       "sketch": "cloak_waxed",
       "sketch_strength": 0.55,
       "subject": "long brown waxed canvas hooded rain cloak, empty, hanging on an iron hook, still life, nobody, plain black background",

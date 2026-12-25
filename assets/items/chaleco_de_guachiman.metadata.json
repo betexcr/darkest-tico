@@ -1,7 +1,7 @@
 {
   "id": "item_chaleco_de_guachiman",
-  "prompt": "dark fantasy painting, padded night watchman vest, isolated object, close-up, plain black background, dark gothic oil painting, folk horror, dramatic rim lighting, deep shadows, muted earthy colors, painterly, game item icon",
-  "negative_prompt": "candle, candles, fire, flame, table, scenery, photograph, portrait photography, white background, sketch, pen drawing, lineart, signature, watermark, text, logo, photo, photorealistic, 3d render, anime, cartoon, blurry, lowres, deformed face, extra limbs, extra fingers, frame, border",
+  "prompt": "dark fantasy painting, sleeveless quilted navy blue padded vest with a brass badge, empty, hanging on an iron hook, still life, nobody, plain black background, dark gothic oil painting, folk horror, dramatic rim lighting, deep shadows, muted earthy colors, painterly, game item icon",
+  "negative_prompt": "person, man, woman, face, head, hands, body, mannequin, portrait, wearing, candle, fire, table, scenery, photograph, portrait photography, white background, sketch, pen drawing, lineart, signature, watermark, text, logo, photo, photorealistic, 3d render, anime, cartoon, blurry, lowres, deformed face, extra limbs, extra fingers, frame, border",
   "seed": 6212,
   "steps": 25,
   "cfg_scale": 7.0,
@@ -12,7 +12,10 @@
     "brightness": 1.4,
     "contrast": 1.15
   },
+  "sketch": "vest_quilted",
+  "sketch_strength": 0.6,
+  "precision": "bfloat16 (--bf16)",
   "model": "Lykon/dreamshaper-8",
   "generator": "tools/sd_local.py (diffusers)",
-  "timestamp": "2026-11-07T05:35:05+00:00"
+  "timestamp": "2026-12-25T07:10:11+00:00"
 }

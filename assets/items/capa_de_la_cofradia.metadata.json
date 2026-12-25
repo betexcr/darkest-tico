@@ -1,7 +1,7 @@
 {
   "id": "item_capa_de_la_cofradia",
-  "prompt": "dark fantasy painting, folded black hooded cloak with a purple cord and small silver cross, single object lying diagonally, isolated, close-up, plain black background, dark gothic oil painting, folk horror, dramatic rim lighting, deep shadows, muted earthy colors, painterly, game item icon",
-  "negative_prompt": "person, man, woman, face, hands, candle, candles, fire, flame, table, scenery, photograph, portrait photography, white background, sketch, pen drawing, lineart, signature, watermark, text, logo, photo, photorealistic, 3d render, anime, cartoon, blurry, lowres, deformed face, extra limbs, extra fingers, frame, border",
+  "prompt": "dark fantasy painting, black hooded cloak with a purple cord and small silver cross, empty, hanging on an iron hook, still life, nobody, plain black background, dark gothic oil painting, folk horror, dramatic rim lighting, deep shadows, muted earthy colors, painterly, game item icon",
+  "negative_prompt": "person, man, woman, face, head, hands, body, mannequin, portrait, wearing, candle, fire, table, scenery, photograph, portrait photography, white background, sketch, pen drawing, lineart, signature, watermark, text, logo, photo, photorealistic, 3d render, anime, cartoon, blurry, lowres, deformed face, extra limbs, extra fingers, frame, border",
   "seed": 7660,
   "steps": 25,
   "cfg_scale": 7.0,
@@ -12,7 +12,10 @@
     "brightness": 1.4,
     "contrast": 1.15
   },
+  "sketch": "cloak_cofradia",
+  "sketch_strength": 0.55,
+  "precision": "bfloat16 (--bf16)",
   "model": "Lykon/dreamshaper-8",
   "generator": "tools/sd_local.py (diffusers)",
-  "timestamp": "2026-12-19T05:51:29+00:00"
+  "timestamp": "2026-12-25T07:18:22+00:00"
 }
