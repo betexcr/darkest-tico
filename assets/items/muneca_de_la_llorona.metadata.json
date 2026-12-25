@@ -1,18 +1,21 @@
 {
   "id": "item_muneca_de_la_llorona",
-  "prompt": "dark fantasy painting, an old wet cloth rag doll with button eyes and long black yarn hair, river mud stains, isolated object, close-up, plain black background, dark gothic oil painting, folk horror, dramatic rim lighting, deep shadows, muted earthy colors, painterly, game item icon",
-  "negative_prompt": "candle, candles, fire, flame, table, scenery, child, person, porcelain, photograph, portrait photography, white background, sketch, pen drawing, lineart, signature, watermark, text, logo, photo, photorealistic, 3d render, anime, cartoon, blurry, lowres, deformed face, extra limbs, extra fingers, frame, border",
-  "seed": 9519,
+  "prompt": "dark fantasy painting, old wet rag doll toy with button eyes, stitched mouth, black yarn hair, blue dress, single object against a dark wall, still life, nobody, plain black background, dark gothic oil painting, folk horror, dramatic rim lighting, deep shadows, muted earthy colors, painterly, game item icon",
+  "negative_prompt": "person, man, woman, face, head, hands, body, skull, candle, table, scenery, landscape, photograph, portrait photography, white background, sketch, pen drawing, lineart, signature, watermark, text, logo, photo, photorealistic, 3d render, anime, cartoon, blurry, lowres, deformed face, extra limbs, extra fingers, frame, border",
+  "seed": 9520,
   "steps": 25,
   "cfg_scale": 7.0,
   "sampler": "DPM++ 2M Karras",
   "resolution": "512x512",
   "output_resolution": "128x128",
   "post": {
-    "brightness": 1.4,
-    "contrast": 1.15
+    "brightness": 1.25,
+    "contrast": 1.1
   },
+  "sketch": "rag_doll",
+  "sketch_strength": 0.5,
+  "precision": "bfloat16 (--bf16)",
   "model": "Lykon/dreamshaper-8",
   "generator": "tools/sd_local.py (diffusers)",
-  "timestamp": "2026-12-23T06:10:46+00:00"
+  "timestamp": "2026-12-25T09:18:38+00:00"
 }

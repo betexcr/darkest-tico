@@ -169,14 +169,19 @@ def deer_eye():
     p = Pad()
     red = (178, 30, 34)
     _hook(p)
-    _necklace(p, red, 210, 88, 8)
-    _beads(p, [(256, 206), (256, 232)], 12, red)
-    p.oval(256, 326, 82, 78, (40, 22, 16))
-    p.oval(254, 324, 76, 72, (124, 66, 36))
-    p.line(_arc(256, 326, 78, 74, 20, 160), (20, 14, 14), 25)  # the dark band of the seed
-    p.line(_arc(256, 312, 78, 74, 30, 150), (206, 150, 90), 5)
-    p.oval(226, 288, 20, 13, (232, 180, 130))
-    _beads(p, [(256, 418)], 12, red)
+    _necklace(p, red, 176, 74, 8)
+    _beads(p, [(256, 176), (256, 204)], 13, red)
+    p.oval(256, 312, 106, 94, (34, 18, 14))
+    p.oval(256, 310, 99, 87, (112, 56, 30))
+
+    def shade(d):  # one round polished seed, darker below
+        d.ellipse([172 * K, 330 * K, 340 * K, 410 * K], fill=190)
+
+    _soft(p, (54, 26, 18), 16, shade)
+    _soft(p, (196, 122, 70), 12, lambda d: d.ellipse([190 * K, 240 * K, 280 * K, 290 * K], fill=190))
+    p.line(_arc(256, 310, 90, 79, -58, 58), (22, 15, 14), 19)  # the dark band round its edge
+    p.oval(218, 262, 17, 11, (246, 214, 176))
+    _beads(p, [(256, 416)], 13, red)
     for i in range(-4, 5):  # tassel
         p.line([(256, 430), (256 + i * 5, 456), (256 + i * 7, 498)], _tone(red, 0.75 + (i % 3) * 0.25), 6)
     return p.done()
@@ -261,12 +266,21 @@ def _fang(p, x, y, l, w, color, bend=26):
 def black_fang():
     p = Pad()
     _hook(p)
-    _necklace(p, LEATHER, 206, 92, 9)
-    _fang(p, 256, 228, 236, 41, (52, 50, 60))
-    p.box(210, 204, 302, 246, 9, IRON, IRON_DARK, 5)
-    for y in (216, 230):
-        p.line([(214, y), (298, y)], IRON_LIGHT, 4)
-    _beads(p, [(196, 178), (316, 178)], 14, (160, 24, 28))
+    _necklace(p, LEATHER, 176, 86, 9)
+    ts = [i / 16 for i in range(17)]
+
+    def side(s):
+        return [(238 + s * 50 * math.cos(t * 1.54) + 78 * t * t, 206 + 270 * t) for t in ts]  # a thick curved tooth, black at the root, worn pale at the tip
+    p.poly(side(-1) + side(1)[::-1], INK)
+    for i, t in enumerate(ts[:-1]):
+        k = 40 + 130 * t ** 1.6
+        a, b = side(-0.88), side(0.88)
+        p.poly([a[i], b[i], b[i + 1], a[i + 1]], (int(k * 1.02), int(k), int(k * 1.04)))
+    p.line(side(-0.5)[1:12], (178, 176, 190), 8)
+    p.box(182, 184, 296, 234, 11, BRASS_DARK)
+    p.box(186, 188, 288, 228, 9, BRASS)
+    p.line([(194, 198), (280, 198)], BRASS_LIGHT, 6)
+    _beads(p, [(190, 156), (322, 156)], 15, (170, 24, 28))
     return p.done()
 
 
@@ -454,10 +468,10 @@ def rubber_boots():
         q = lambda pts: [(x + dx, y - (18 if dx else 0)) for x, y in pts]
         p.poly(q([(126, 78), (232, 78), (228, 300), (250, 348), (322, 380), (344, 420), (338, 452), (120, 452), (116, 400), (130, 300)]), _tone(c, 0.4 * k))
         p.poly(q([(132, 84), (224, 84), (220, 304), (244, 356), (316, 388), (334, 424), (124, 424), (124, 400), (138, 300)]), _tone(c, k))
-        p.poly(q([(146, 100), (166, 100), (168, 300), (160, 400), (142, 400), (150, 300)]), _tone(c, 2.9 * k))
+        p.poly(q([(150, 108), (160, 108), (162, 300), (156, 380), (150, 380), (154, 300)]), _tone(c, 2.3 * k))
         p.line(q([(262, 372), (308, 396)]), _tone(c, 2.9 * k), 9)
-        p.line(q([(130, 92), (226, 92)]), (152, 44, 36), 13)
-        p.poly(q([(118, 424), (338, 424), (342, 452), (116, 452)]), (132, 110, 76))
+        p.line(q([(130, 92), (226, 92)]), _tone(c, 1.8), 13)
+        p.poly(q([(118, 428), (338, 428), (342, 454), (242, 454), (236, 442), (190, 442), (184, 456), (116, 456)]), (24, 24, 28))
         mud = (100, 70, 44)
         p.poly(q([(124, 424), (130, 388), (160, 404), (190, 380), (220, 402), (262, 392), (290, 408), (330, 412), (334, 428)]), _tone(mud, k))
         for x, y in ((180, 340), (150, 320), (210, 352), (240, 376)):
@@ -928,27 +942,25 @@ def devil_coin():
 
 def goblin_spoon():
     p = Pad()
-    c = (156, 104, 60)
-    path = [(250, 210), (268, 268), (240, 330), (262, 390)]
-    p.line(path, _tone(c, 0.4), 41)
-    p.line(path, c, 31)
-    p.line([(x - 8, y) for x, y in path], _tone(c, 1.4), 6)
-    p.oval(250, 124, 76, 104, _tone(c, 0.4))
-    p.oval(248, 122, 70, 97, c)
-    p.oval(250, 128, 53, 78, _tone(c, 0.5))
-    p.oval(236, 118, 25, 48, _tone(c, 0.72))
-    p.line(_arc(248, 122, 64, 90, 170, 270), _tone(c, 1.5), 6)
-    p.poly([(224, 396), (176, 376), (222, 432)], c)  # pointed ears of the carved head
-    p.poly([(300, 396), (348, 376), (302, 432)], _tone(c, 0.85))
-    p.oval(262, 424, 48, 50, _tone(c, 0.45))
-    p.oval(260, 422, 43, 45, _tone(c, 1.1))
-    for x in (244, 278):
-        p.oval(x, 414, 8, 6, INK)
-        p.line([(x - 11, 402 + (4 if x < 260 else -2)), (x + 11, 402 + (-2 if x < 260 else 4))], WOOD_DARK, 5)
-    p.poly([(258, 416), (270, 436), (254, 436)], _tone(c, 0.65))
-    p.line(_arc(261, 436, 22, 14, 10, 170), INK, 7)
-    p.poly([(224, 390), (300, 390), (276, 370), (246, 370)], _tone(c, 0.7))
-    return p.done(-28)
+    c = (160, 108, 62)
+    path = [(256, 190), (270, 232), (246, 276), (258, 316)]
+    p.line(path, _tone(c, 0.4), 39)
+    p.line(path, c, 29)
+    p.oval(256, 108, 70, 92, _tone(c, 0.4))
+    p.oval(254, 106, 64, 85, c)
+    p.oval(256, 112, 47, 66, _tone(c, 0.5))
+    p.line(_arc(254, 106, 58, 78, 170, 270), _tone(c, 1.5), 6)
+    p.poly([(212, 380), (118, 330), (194, 440)], _tone(c, 0.95))  # the carved head, with long pointed ears
+    p.poly([(300, 380), (394, 330), (318, 440)], _tone(c, 0.8))
+    p.oval(256, 408, 78, 80, _tone(c, 0.45))
+    p.oval(254, 405, 72, 74, _tone(c, 1.1))
+    p.poly([(196, 366), (258, 296), (314, 366), (256, 350)], (112, 44, 34))  # pointed cap
+    for x in (226, 284):
+        p.oval(x, 394, 17, 14, (236, 220, 170), WOOD_DARK, 4)
+        p.oval(x + 2, 396, 6, 7, INK)
+    p.poly([(250, 398), (278, 432), (240, 432)], _tone(c, 0.72))
+    p.line(_arc(255, 440, 40, 21, 5, 175), INK, 9)
+    return p.done(-22)
 
 
 def black_lantern():
