@@ -3902,7 +3902,7 @@
         "brightness": 1.15,
         "contrast": 1.1
       },
-      "seed": 6828,
+      "seed": 6830,
       "sketch": "apron",
       "sketch_strength": 0.42,
       "subject": "light blue cotton shopkeeper apron, a ballpoint pen in the chest pocket, empty, hanging on an iron hook, still life, nobody, plain black background",
@@ -4031,10 +4031,10 @@
         128
       ],
       "post": {
-        "brightness": 1.4,
-        "contrast": 1.15
+        "brightness": 1.3,
+        "contrast": 1.12
       },
-      "seed": 6835,
+      "seed": 6836,
       "sketch": "vest_tins",
       "sketch_strength": 0.45,
       "subject": "leather vest armored with rusty flattened sardine tins, tied with wire, empty, hanging on an iron hook, still life, nobody, plain black background",

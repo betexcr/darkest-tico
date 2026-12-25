@@ -1287,6 +1287,11 @@ Broken down 2026-12-19 (same mandate). Doc 06 §5: a stable day-1 patch, a hotfi
 - Owner 2026-12-22: release an `.exe` so people can help test. A push to `release/**` builds Windows and Linux, starts both with `-- --smoke` (the `.exe` on Windows) and leaves a draft release with the changelog's notes. First version: 0.8.0-beta. `tools/build.sh` also works in Git Bash on Windows.
 - Done when: [x] the workflow passes on GitHub; [x] the draft release holds both downloads; [ ] the owner opened the Windows zip (doc 14 §2.8) and published it
 
+### P8-13 · M · Every weapon and accessory icon shows the right object
+- Status: `in-progress (Claude Code, betomm/blissful-dijkstra-f06pdx, 2026-12-25)` · Depends: P8-08 · Spec: `.cursor/rules/stable-diffusion-assets.mdc`
+- Owner 2026-12-25, on seeing the P8-08 armor icons: use the same style, with the correct design, for all other armor, accessories and weapons. That is 41 weapons, 83 accessories and the 3 armors P8-08 kept (delantal de herrería, coraza de comal, coraza de carreta). Many showed the wrong object (the oar was a boat, the shovel a hammer, the pickaxe a sword) or a person (scapular, spectacles, scarf, hat). Each is one whole object on the same dark wall, painted over its own rough drawing (`sketch` in the manifest); what can hang, hangs on the iron hook. Icons that already came from a rough drawing and show the right object may stay.
+- Done when: [ ] every weapon; [ ] every accessory; [ ] the 3 armors; [ ] metadata; [ ] validator clean
+
 ### P8-10 · S · Three tests fail on the owner's Windows PC
 - Status: `review` (Claude Code, `p8-10/windows-tests`, 2026-12-22: 56 of 56 on Windows; done once GitHub's checks pass on the pull request) · Depends: — · Spec: `10` "QA"
 - Found by P8-09: on Windows (Godot 4.7.2, headless) `test_sfx` ("the same id right away is throttled"), `test_ui` ("each portrait's frame hugs its picture") and `test_perf_budget` (`static_mb` grows 16–17 MB over 1 expedition, budget 12) fail every time, also on `main` b4108b3. The same commit passes on GitHub (Linux). Find out whether each is the test or the game on Windows; the memory growth matters most, because players are on Windows.
