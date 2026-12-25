@@ -1,8 +1,8 @@
 {
   "id": "item_coraza_de_basalto",
-  "prompt": "dark fantasy painting, heavy breastplate of black basalt stone slabs tied with leather straps, glowing cracks, single object lying diagonally, isolated, close-up, plain black background, dark gothic oil painting, folk horror, dramatic rim lighting, deep shadows, muted earthy colors, painterly, game item icon",
-  "negative_prompt": "person, man, woman, face, hands, candle, candles, fire, flame, table, scenery, photograph, portrait photography, white background, sketch, pen drawing, lineart, signature, watermark, text, logo, photo, photorealistic, 3d render, anime, cartoon, blurry, lowres, deformed face, extra limbs, extra fingers, frame, border",
-  "seed": 7640,
+  "prompt": "dark fantasy painting, body armor cuirass of black basalt stone slabs with leather straps, glowing cracks, empty, hanging on an iron hook, still life, nobody, plain black background, dark gothic oil painting, folk horror, dramatic rim lighting, deep shadows, muted earthy colors, painterly, game item icon",
+  "negative_prompt": "person, man, woman, face, head, hands, body, mannequin, portrait, wearing, candle, fire, table, scenery, photograph, portrait photography, white background, sketch, pen drawing, lineart, signature, watermark, text, logo, photo, photorealistic, 3d render, anime, cartoon, blurry, lowres, deformed face, extra limbs, extra fingers, frame, border",
+  "seed": 7642,
   "steps": 25,
   "cfg_scale": 7.0,
   "sampler": "DPM++ 2M Karras",
@@ -12,7 +12,10 @@
     "brightness": 1.4,
     "contrast": 1.15
   },
+  "sketch": "plate_basalt",
+  "sketch_strength": 0.6,
+  "precision": "bfloat16 (--bf16)",
   "model": "Lykon/dreamshaper-8",
   "generator": "tools/sd_local.py (diffusers)",
-  "timestamp": "2026-12-19T05:47:38+00:00"
+  "timestamp": "2026-12-25T08:00:11+00:00"
 }

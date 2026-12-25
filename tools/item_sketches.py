@@ -686,14 +686,16 @@ def apron():
     p.line([(372, 262), (408, 330), (416, 410)], _tone(c, 0.7), 9)
     p.poly([(196, 146), (316, 146), (328, 226), (378, 262), (392, 470), (120, 470), (134, 262), (184, 226)], c)
     p.line([(196, 150), (316, 150)], _tone(c, 1.3), 6)
-    p.box(218, 176, 294, 236, 5, _tone(c, 1.15), _tone(c, 0.55), 4)
-    for x, c1 in ((272, (190, 34, 30)), (244, (24, 34, 96))):  # two pens sticking out of the pocket
-        p.line([(x, 150), (x, 192)], c1, 13)
-        p.line([(x + 7, 156), (x + 7, 186)], BRASS_LIGHT, 4)
-    p.box(160, 312, 352, 410, 6, _tone(c, 1.12), _tone(c, 0.55), 4)
-    p.line([(256, 312), (256, 410)], _tone(c, 0.55), 4)
-    p.line([(146, 280), (136, 460)], _tone(c, 0.6), 7)
-    p.line([(366, 280), (376, 460)], _tone(c, 0.6), 7)
+    p.line([(270, 158), (270, 200)], (236, 236, 230), 13)  # a pen standing in the pocket: white barrel, dark blue cap and clip
+    p.line([(270, 158), (270, 180)], (20, 30, 90), 15)
+    p.line([(280, 164), (280, 196)], (20, 30, 90), 4)
+    p.box(212, 188, 300, 252, 6, _tone(c, 1.12), _tone(c, 0.78), 4)
+    p.line([(214, 194), (298, 194)], _tone(c, 1.3), 7)
+    p.box(160, 316, 352, 410, 6, _tone(c, 1.1), _tone(c, 0.78), 4)
+    p.line([(256, 316), (256, 410)], _tone(c, 0.78), 4)
+    p.line([(162, 321), (350, 321)], _tone(c, 1.3), 6)
+    for x0, x1 in ((150, 142), (362, 372)):
+        p.line([(x0, 284), (x1, 460)], _tone(c, 0.85), 8)
     return p.done()
 
 
@@ -826,20 +828,24 @@ def suit_beekeeper():
 
 
 def vest_tins():
-    p = _vest((58, 44, 36), (20, 16, 14))
-    rnd = random.Random(11)
-    for r, y in enumerate(range(140, 440, 62)):  # flattened sardine tins: wide, with a ridge and a pull ring
+    hide = (104, 74, 50)
+    p = _vest(hide, (20, 16, 14))
+    for s in (-1, 1):  # a clear vest shape: bound edges, shoulders and arm holes stay free of tins
+        k = 1.0 if s < 0 else 0.86
+        p.poly([(256 + s * 46, 104), (256 + s * 100, 128), (256 + s * 122, 156), (256 + s * 104, 226), (256 + s * 124, 270), (256 + s * 126, 456), (256 + s * 3, 464), (256 + s * 3, 246)], _tone(hide, k))
+        p.line([(256 + s * 46, 106), (256 + s * 4, 246), (256 + s * 4, 460)], _tone(hide, 0.5), 9)
+        p.line([(256 + s * 122, 156), (256 + s * 104, 226), (256 + s * 124, 270)], _tone(hide, 0.5), 9)
+    metal = [(158, 154, 146), (168, 98, 54), (142, 138, 132), (186, 126, 74)]
+    for r, y in enumerate((168, 216, 264, 312, 360, 408)):  # flattened sardine tins, overlapping like scales
         for s in (-1, 1):
-            c = [(158, 152, 142), (164, 96, 54), (146, 140, 130), (178, 120, 70)][(r + 2 * (r % 2) + (s > 0)) % 4]
-            x = 256 + s * 53
-            j = rnd.randint(-3, 3)
-            p.box(x - 49, y + j, x + 49, y + 56 + j, 20, _tone(c, 0.4))
-            p.box(x - 48, y + j, x + 47, y + 51 + j, 19, c, _tone(c, 1.4), 4)
-            p.box(x - 37, y + 10 + j, x + 36, y + 41 + j, 12, _tone(c, 0.85), _tone(c, 0.6), 3)
-            p.oval(x - 20, y + 25 + j, 9, 9, None, (224, 220, 210), 4)
-            p.line([(x - 11, y + 25 + j), (x + 4, y + 25 + j)], (224, 220, 210), 5)
-            for k in (-30, 30):  # wire
-                p.line([(x + k, y + 46 + j), (x + k + 4, y + 70 + j)], (206, 200, 190), 4)
+            for q in range(2 if r > 1 else 1):
+                x = 256 + s * ((76 if r == 0 else 70) if r < 2 else 36 + q * 54)
+                c = metal[(r * 3 + q + (s > 0) * 2) % 4]
+                p.box(x - 27, y + 3, x + 27, y + 49, 12, _tone(c, 0.35))
+                p.box(x - 27, y, x + 26, y + 45, 12, c, _tone(c, 1.35), 3)
+                p.box(x - 18, y + 9, x + 17, y + 36, 7, _tone(c, 0.82), _tone(c, 0.55), 2)
+                p.line([(x - 23, y + 2), (x - 23, y - 7)], (210, 204, 194), 3)  # wire
+                p.line([(x + 22, y + 2), (x + 22, y - 7)], (210, 204, 194), 3)
     return p.done()
 
 

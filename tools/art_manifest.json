@@ -1118,10 +1118,10 @@
         128
       ],
       "post": {
-        "brightness": 1.4,
-        "contrast": 1.15
+        "brightness": 1.25,
+        "contrast": 1.1
       },
-      "seed": 6214,
+      "seed": 6215,
       "sketch": "poncho_striped",
       "sketch_strength": 0.6,
       "subject": "thick wool poncho with red and cream stripes, empty, hanging on an iron hook, still life, nobody, plain black background",
@@ -3712,7 +3712,7 @@
         "brightness": 1.4,
         "contrast": 1.15
       },
-      "seed": 7640,
+      "seed": 7642,
       "sketch": "plate_basalt",
       "sketch_strength": 0.6,
       "subject": "body armor cuirass of black basalt stone slabs with leather straps, glowing cracks, empty, hanging on an iron hook, still life, nobody, plain black background",
@@ -3731,10 +3731,10 @@
         128
       ],
       "post": {
-        "brightness": 1.4,
-        "contrast": 1.15
+        "brightness": 1.3,
+        "contrast": 1.12
       },
-      "seed": 7650,
+      "seed": 7652,
       "sketch": "poncho_ash",
       "sketch_strength": 0.6,
       "subject": "grey woven wool poncho dusted with ash, wisps of smoke, empty, hanging on an iron hook, still life, nobody, plain black background",
@@ -3904,10 +3904,10 @@
       },
       "seed": 6828,
       "sketch": "apron",
-      "sketch_strength": 0.5,
-      "subject": "light blue shopkeeper apron with red and blue pens in the chest pocket, empty, hanging on an iron hook, still life, nobody, plain black background",
+      "sketch_strength": 0.42,
+      "subject": "light blue cotton shopkeeper apron, a ballpoint pen in the chest pocket, empty, hanging on an iron hook, still life, nobody, plain black background",
       "style": "dark gothic oil painting, folk horror, dramatic rim lighting, deep shadows, muted earthy colors, painterly, game item icon",
-      "negative_extra": "person, man, woman, face, head, hands, body, mannequin, portrait, wearing, candle, fire, table, scenery"
+      "negative_extra": "ribbon, flag, person, man, woman, face, head, hands, body, mannequin, portrait, wearing, candle, fire, table, scenery"
     },
     {
       "id": "item_chaqueta_de_mezclilla",
@@ -4036,8 +4036,8 @@
       },
       "seed": 6835,
       "sketch": "vest_tins",
-      "sketch_strength": 0.55,
-      "subject": "crude vest armor of flattened rusty sardine tins tied with wire, empty, hanging on an iron hook, still life, nobody, plain black background",
+      "sketch_strength": 0.45,
+      "subject": "leather vest armored with rusty flattened sardine tins, tied with wire, empty, hanging on an iron hook, still life, nobody, plain black background",
       "style": "dark gothic oil painting, folk horror, dramatic rim lighting, deep shadows, muted earthy colors, painterly, game item icon",
       "negative_extra": "person, man, woman, face, head, hands, body, mannequin, portrait, wearing, knight, helmet, candle, fire, table, scenery"
     },
@@ -4097,8 +4097,8 @@
         128
       ],
       "post": {
-        "brightness": 1.4,
-        "contrast": 1.15
+        "brightness": 1.25,
+        "contrast": 1.1
       },
       "seed": 6840,
       "sketch": "jacket_fringe",
