@@ -1052,8 +1052,8 @@
         128
       ],
       "post": {
-        "brightness": 1.4,
-        "contrast": 1.15
+        "brightness": 1.15,
+        "contrast": 1.1
       },
       "seed": 6211,
       "sketch": "vest_cowhide",
@@ -1165,8 +1165,8 @@
       },
       "seed": 6216,
       "sketch": "cassock",
-      "sketch_strength": 0.55,
-      "subject": "old black cassock robe with sewn patches and white collar, empty, hanging on an iron hook, still life, nobody, plain black background",
+      "sketch_strength": 0.5,
+      "subject": "old black cassock robe with sewn cloth patches and white collar, empty, hanging on an iron hook, still life, nobody, plain black background",
       "style": "dark gothic oil painting, folk horror, dramatic rim lighting, deep shadows, muted earthy colors, painterly, game item icon",
       "negative_extra": "person, man, woman, face, head, hands, body, mannequin, portrait, wearing, candle, fire, table, scenery"
     },
@@ -4146,10 +4146,10 @@
       },
       "seed": 6913,
       "sketch": "jacket_bolero",
-      "sketch_strength": 0.55,
-      "subject": "short black bolero jacket with silver embroidery and silver buttons, empty, hanging on an iron hook, still life, nobody, plain black background",
+      "sketch_strength": 0.5,
+      "subject": "black charro jacket with silver embroidery and silver buttons, empty, hanging on an iron hook, still life, nobody, plain black background",
       "style": "dark gothic oil painting, folk horror, dramatic rim lighting, deep shadows, muted earthy colors, painterly, game item icon",
-      "negative_extra": "person, man, woman, face, head, hands, body, mannequin, portrait, wearing, horse, animal, candle, fire, table, scenery"
+      "negative_extra": "skirt, dress, person, man, woman, face, head, hands, body, mannequin, portrait, wearing, horse, animal, candle, fire, table, scenery"
     },
     {
       "id": "item_chaqueta_de_chirripo",
@@ -4163,10 +4163,10 @@
         128
       ],
       "post": {
-        "brightness": 1.4,
-        "contrast": 1.15
+        "brightness": 1.25,
+        "contrast": 1.1
       },
-      "seed": 6840,
+      "seed": 6841,
       "sketch": "coat_frost",
       "sketch_strength": 0.55,
       "subject": "thick green wool coat with fleece collar, frost and icicles, empty, hanging on an iron hook, still life, nobody, plain black background",
@@ -4207,8 +4207,8 @@
         128
       ],
       "post": {
-        "brightness": 1.4,
-        "contrast": 1.15
+        "brightness": 1.35,
+        "contrast": 1.12
       },
       "seed": 6842,
       "sketch": "wetsuit",
@@ -4251,10 +4251,10 @@
         128
       ],
       "post": {
-        "brightness": 1.4,
-        "contrast": 1.15
+        "brightness": 1.05,
+        "contrast": 1.05
       },
-      "seed": 6844,
+      "seed": 6845,
       "sketch": "costume_mascarada",
       "sketch_strength": 0.55,
       "subject": "colorful striped carnival gown with ruffles and ribbons, empty, hanging on an iron hook, still life, nobody, plain black background",
@@ -4295,10 +4295,10 @@
         128
       ],
       "post": {
-        "brightness": 1.4,
-        "contrast": 1.15
+        "brightness": 1.15,
+        "contrast": 1.1
       },
-      "seed": 6846,
+      "seed": 6847,
       "sketch": "plate_leather",
       "sketch_strength": 0.55,
       "subject": "thick hardened brown leather breastplate with buckles, empty, hanging on an iron hook, still life, nobody, plain black background",
@@ -4337,10 +4337,10 @@
         128
       ],
       "post": {
-        "brightness": 1.4,
-        "contrast": 1.15
+        "brightness": 1.3,
+        "contrast": 1.12
       },
-      "seed": 6848,
+      "seed": 6849,
       "sketch": "robe_monk",
       "sketch_strength": 0.55,
       "subject": "brown monk robe with a white rope belt, empty, hanging on an iron hook, still life, nobody, plain black background",
@@ -4359,15 +4359,15 @@
         128
       ],
       "post": {
-        "brightness": 1.4,
-        "contrast": 1.15
+        "brightness": 1.5,
+        "contrast": 1.12
       },
       "seed": 6849,
       "sketch": "vest_tactical",
-      "sketch_strength": 0.55,
+      "sketch_strength": 0.5,
       "subject": "black tactical bulletproof vest with pouches, empty, hanging on an iron hook, still life, nobody, plain black background",
       "style": "dark gothic oil painting, folk horror, dramatic rim lighting, deep shadows, muted earthy colors, painterly, game item icon",
-      "negative_extra": "person, man, woman, face, head, hands, body, mannequin, portrait, wearing, candle, fire, table, scenery"
+      "negative_extra": "shirt, sleeves, person, man, woman, face, head, hands, body, mannequin, portrait, wearing, candle, fire, table, scenery"
     },
     {
       "id": "item_coraza_de_carreta",
@@ -4406,10 +4406,10 @@
       },
       "seed": 6851,
       "sketch": "shirt_chain",
-      "sketch_strength": 0.55,
-      "subject": "chainmail shirt made of heavy iron gate chains, empty, hanging on an iron hook, still life, nobody, plain black background",
+      "sketch_strength": 0.5,
+      "subject": "shirt made of heavy iron gate chains, big metal chain links, brass padlock, empty, hanging on an iron hook, still life, nobody, plain black background",
       "style": "dark gothic oil painting, folk horror, dramatic rim lighting, deep shadows, muted earthy colors, painterly, game item icon",
-      "negative_extra": "person, man, woman, face, head, hands, body, mannequin, portrait, wearing, candle, fire, table, scenery"
+      "negative_extra": "knitted, wool, person, man, woman, face, head, hands, body, mannequin, portrait, wearing, candle, fire, table, scenery"
     },
     {
       "id": "item_casulla_de_la_basilica",
@@ -4423,8 +4423,8 @@
         128
       ],
       "post": {
-        "brightness": 1.4,
-        "contrast": 1.15
+        "brightness": 1.05,
+        "contrast": 1.05
       },
       "seed": 6852,
       "sketch": "chasuble",

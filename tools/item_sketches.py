@@ -879,21 +879,21 @@ def vest_safety():
 
 
 def jacket_bolero():
-    c, silver = (44, 42, 52), (206, 208, 216)
-    p = _coat(c, (96, 24, 28), 322, 0.96, silver, 356)
-    p.poly([(214, 110), (298, 110), (276, 330), (236, 330)], (96, 24, 28))  # open front, red lining
+    c, silver = (52, 50, 62), (206, 208, 216)
+    p = _coat(c, (96, 24, 28), 430, 1.04, None, 424)
+    p.poly([(214, 110), (298, 110), (280, 428), (232, 428)], (20, 16, 18))  # open front, nothing inside
     for s in (-1, 1):
-        for i in range(9):  # silver scrolls down both edges
-            y = 136 + i * 21
-            p.oval(256 + s * (40 - i * 1.4 + 14), y, 10, 9, None, silver, 4)
-            p.oval(256 + s * (40 - i * 1.4 + 32), y + 9, 6, 6, None, silver, 3)
-        p.line([(256 + s * 44, 112), (256 + s * 24, 322)], silver, 6)
-        p.line([(256 + s * 24, 322), (256 + s * 96, 316)], silver, 6)
-        for i in range(5):
-            p.oval(256 + s * (40 - i * 3), 180 + i * 32, 6, 6, silver, (120, 120, 128), 2)
+        for i in range(13):  # silver embroidery down both edges
+            y = 136 + i * 22
+            p.oval(256 + s * (56 - i * 1.4), y, 10, 9, None, silver, 4)
+            p.oval(256 + s * (74 - i * 1.4), y + 10, 5, 5, silver)
+        p.line([(256 + s * 44, 112), (256 + s * 26, 426)], silver, 5)
+        for i in range(4):  # silver buttons
+            p.oval(256 + s * 36, 250 + i * 44, 8, 8, silver, (110, 110, 118), 3)
         for i in range(4):  # shoulder and cuff
             p.oval(256 + s * (100 + i * 7), 146 + i * 20, 8, 8, None, silver, 3)
-            p.oval(256 + s * 138, 338 - i * 17, 8, 7, None, silver, 3)
+            p.oval(256 + s * 137, 404 - i * 19, 9, 8, None, silver, 3)
+        p.line([(256 + s * 114, 420), (256 + s * 160, 416)], silver, 6)
     return p.done()
 
 
@@ -1018,7 +1018,6 @@ def vest_tactical():
     for s in (-1, 1):
         p.line([(256 + s * 62, 112), (256 + s * 66, 190)], _tone(c, 0.8), 40)
         p.box(256 + s * 65 - 17, 150, 256 + s * 65 + 17, 168, 3, (30, 32, 34), (130, 134, 138), 3)
-        p.line([(256 + s * 100, 330), (256 + s * 122, 330)], _tone(c, 0.7), 62)  # side bands
     p.poly([(182, 172), (330, 172), (362, 214), (362, 440), (150, 440), (150, 214)], c)
     p.box(188, 188, 324, 250, 6, _tone(c, 1.35), _tone(c, 0.5), 4)
     p.box(206, 202, 306, 234, 3, (28, 30, 32))
@@ -1045,10 +1044,11 @@ def shirt_chain():
     ImageDraw.Draw(mask).polygon(_xy(shape), fill=255)
     mail = p.im.copy()
     d = ImageDraw.Draw(mail)
-    for r, y in enumerate(range(112, 424, 17)):  # rows of big gate links
-        for x in range(78 + (r % 2) * 12, 440, 24):
-            t = 1.35 if (r + x // 24) % 5 == 0 else 1.0
-            d.ellipse([(x - 13) * K, (y - 8) * K, (x + 13) * K, (y + 8) * K], outline=_tone(link, t), width=5 * K)
+    for x in range(84, 440, 27):  # gate chains side by side, their links flat and edge-on by turns
+        for k, y in enumerate(range(104 + (x // 27 % 2) * 14, 430, 28)):
+            t = 1.25 if (k + x // 27) % 4 == 0 else 0.95
+            d.rounded_rectangle([(x - 5) * K, (y + 8) * K, (x + 5) * K, (y + 34) * K], 5 * K, fill=_tone(link, t * 0.6))
+            d.rounded_rectangle([(x - 11) * K, (y - 13) * K, (x + 11) * K, (y + 15) * K], 11 * K, outline=_tone(link, t), width=6 * K)
     p.im.paste(mail, (0, 0), mask)
     p.line([(208, 108), (226, 146), (286, 146), (304, 108)], (180, 180, 188), 8)
     for i, x in enumerate(range(164, 352, 23)):  # chain ends hanging from the hem
@@ -1067,7 +1067,8 @@ def chasuble():
     p.poly([(224, 110), (160, 140), (92, 290), (104, 400), (172, 468), (256, 482), (340, 468), (408, 400), (420, 290), (352, 140), (288, 110), (256, 146)], c)
     rim = [(160, 142), (94, 290), (106, 400), (174, 466), (256, 480), (338, 466), (406, 400), (418, 290), (352, 142)]
     p.line(rim, gold, 13)
-    _folds(p, (176, 206, 306, 336), 190, 430, (190, 182, 160), 1.35)
+    for x, x1 in ((178, 142), (206, 186), (306, 326), (334, 370)):  # soft folds: dark ones come out as ribbons
+        p.line([(x, 200), (x1, 440)], (206, 198, 178), 8)
     p.line([(256, 150), (256, 474)], gold_dark, 50)
     p.line([(256, 150), (256, 474)], gold, 42)
     p.line([(160, 148), (256, 246), (352, 148)], gold_dark, 34)
@@ -1091,12 +1092,11 @@ def cassock():
     for y in range(142, 470, 21):
         p.oval(263, y, 4, 4, (150, 150, 156))
     for x, y, w, h, t in ((176, 300, 50, 54, (104, 84, 66)), (288, 366, 58, 50, (84, 96, 112)), (182, 408, 44, 40, (122, 108, 88)), (292, 196, 40, 42, (96, 74, 62))):
-        p.box(x, y, x + w, y + h, 2, t)  # patches with big stitches
-        for i in range(5):
-            for yy in (y, y + h):
-                p.line([(x + 4 + i * (w - 8) / 4, yy - 6), (x + 4 + i * (w - 8) / 4, yy + 6)], (206, 198, 180), 3)
-            for xx in (x, x + w):
-                p.line([(xx - 6, y + 4 + i * (h - 8) / 4), (xx + 6, y + 4 + i * (h - 8) / 4)], (206, 198, 180), 3)
+        p.box(x, y, x + w, y + h, 3, t, _tone(t, 0.55), 4)  # patches, a few stitches inside the edge
+        for i in range(4):
+            xx, yy = x + 9 + i * (w - 18) / 3, y + 9 + i * (h - 18) / 3
+            for q in ([(xx - 3, y + 8), (xx + 3, y + 8)], [(xx - 3, y + h - 8), (xx + 3, y + h - 8)], [(x + 8, yy - 3), (x + 8, yy + 3)], [(x + w - 8, yy - 3), (x + w - 8, yy + 3)]):
+                p.line(q, _tone(t, 1.6), 3)
     return p.done()
 
 
