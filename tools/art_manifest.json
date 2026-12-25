@@ -3391,10 +3391,10 @@
         128
       ],
       "post": {
-        "brightness": 1.25,
-        "contrast": 1.1
+        "brightness": 1.4,
+        "contrast": 1.12
       },
-      "seed": 6808,
+      "seed": 6809,
       "sketch": "palm_spear",
       "sketch_strength": 0.5,
       "subject": "spear made of dark palm wood covered in long black thorns, single object against a dark wall, still life, nobody, plain black background",
@@ -3419,9 +3419,9 @@
       "seed": 6809,
       "sketch": "ice_pick",
       "sketch_strength": 0.5,
-      "subject": "frosted steel ice pick with wooden handle, red syrup dripping from the spike, single object against a dark wall, still life, nobody, plain black background",
+      "subject": "ice pick tool, one long thin steel spike, round turned wooden handle, red syrup on the tip, single object against a dark wall, still life, nobody, plain black background",
       "style": "dark gothic oil painting, folk horror, dramatic rim lighting, deep shadows, muted earthy colors, painterly, game item icon",
-      "negative_extra": "person, man, woman, face, head, hands, body, portrait, candle, fire, table, scenery, landscape"
+      "negative_extra": "brush, blood, person, man, woman, face, head, hands, body, fire, table, scenery"
     },
     {
       "id": "item_bate_de_guayacan",
@@ -3435,10 +3435,10 @@
         128
       ],
       "post": {
-        "brightness": 1.25,
+        "brightness": 1.35,
         "contrast": 1.1
       },
-      "seed": 6810,
+      "seed": 6811,
       "sketch": "dark_bat",
       "sketch_strength": 0.5,
       "subject": "heavy polished dark hardwood bat with a cord grip, single object against a dark wall, still life, nobody, plain black background",
@@ -3460,7 +3460,7 @@
         "brightness": 1.25,
         "contrast": 1.1
       },
-      "seed": 6921,
+      "seed": 6922,
       "sketch": "pilgrim_staff",
       "sketch_strength": 0.5,
       "subject": "wooden pilgrim staff topped by a cross, blue and white ribbons, small brass medal, single object against a dark wall, still life, nobody, plain black background",
@@ -3482,7 +3482,7 @@
         "brightness": 1.25,
         "contrast": 1.1
       },
-      "seed": 6812,
+      "seed": 6813,
       "sketch": "cattle_lance",
       "sketch_strength": 0.5,
       "subject": "long wooden cattle lance with steel point and red wool tassels, single object against a dark wall, still life, nobody, plain black background",
@@ -3501,10 +3501,10 @@
         128
       ],
       "post": {
-        "brightness": 1.25,
-        "contrast": 1.1
+        "brightness": 1.15,
+        "contrast": 1.08
       },
-      "seed": 6813,
+      "seed": 6814,
       "sketch": "straight_razor",
       "sketch_strength": 0.5,
       "subject": "open straight razor, wide steel blade, bone handle, single object against a dark wall, still life, nobody, plain black background",
@@ -3523,8 +3523,8 @@
         128
       ],
       "post": {
-        "brightness": 1.25,
-        "contrast": 1.1
+        "brightness": 1.15,
+        "contrast": 1.08
       },
       "seed": 6816,
       "sketch": "oil_torch",
@@ -3548,7 +3548,7 @@
         "brightness": 1.25,
         "contrast": 1.1
       },
-      "seed": 6815,
+      "seed": 6816,
       "sketch": "felling_axe",
       "sketch_strength": 0.5,
       "subject": "woodcutter axe with steel head and worn wooden handle, single object against a dark wall, still life, nobody, plain black background",
@@ -3592,7 +3592,7 @@
         "brightness": 1.25,
         "contrast": 1.1
       },
-      "seed": 6817,
+      "seed": 6818,
       "sketch": "sickle",
       "sketch_strength": 0.5,
       "subject": "curved harvest sickle with wooden handle, single object against a dark wall, still life, nobody, plain black background",
@@ -3614,7 +3614,7 @@
         "brightness": 1.25,
         "contrast": 1.1
       },
-      "seed": 6818,
+      "seed": 6819,
       "sketch": "harpoon",
       "sketch_strength": 0.5,
       "subject": "fishing harpoon with barbed steel head, wooden shaft and rope, single object against a dark wall, still life, nobody, plain black background",
@@ -3655,7 +3655,7 @@
         128
       ],
       "post": {
-        "brightness": 1.25,
+        "brightness": 1.35,
         "contrast": 1.1
       },
       "seed": 6820,
@@ -3699,10 +3699,10 @@
         128
       ],
       "post": {
-        "brightness": 1.25,
+        "brightness": 1.3,
         "contrast": 1.1
       },
-      "seed": 6822,
+      "seed": 6823,
       "sketch": "lightning_rod",
       "sketch_strength": 0.5,
       "subject": "iron lightning rod with a copper ball, blue lightning sparks, single object against a dark wall, still life, nobody, plain black background",
@@ -3721,7 +3721,7 @@
         128
       ],
       "post": {
-        "brightness": 1.25,
+        "brightness": 1.2,
         "contrast": 1.1
       },
       "seed": 6823,
@@ -3743,8 +3743,8 @@
         128
       ],
       "post": {
-        "brightness": 1.25,
-        "contrast": 1.1
+        "brightness": 1.4,
+        "contrast": 1.12
       },
       "seed": 6824,
       "sketch": "iron_cross",
@@ -3765,10 +3765,10 @@
         128
       ],
       "post": {
-        "brightness": 1.25,
+        "brightness": 1.35,
         "contrast": 1.1
       },
-      "seed": 6825,
+      "seed": 6826,
       "sketch": "blunderbuss",
       "sketch_strength": 0.5,
       "subject": "antique flintlock blunderbuss with flared steel barrel and wooden stock, single object against a dark wall, still life, nobody, plain black background",
@@ -3793,7 +3793,7 @@
       "seed": 7600,
       "sketch": "machete_holy_water",
       "sketch_strength": 0.5,
-      "subject": "silvery polished steel machete with drops of holy water, small etched cross, single object against a dark wall, still life, nobody, plain black background",
+      "subject": "polished silver machete with an engraved silver cross on the wet blade, pale blue glow, single object against a dark wall, still life, nobody, plain black background",
       "style": "dark gothic oil painting, folk horror, dramatic rim lighting, deep shadows, muted earthy colors, painterly, game item icon",
       "negative_extra": "person, man, woman, face, head, hands, body, portrait, candle, fire, table, scenery, landscape"
     },
@@ -3809,10 +3809,10 @@
         128
       ],
       "post": {
-        "brightness": 1.25,
+        "brightness": 1.3,
         "contrast": 1.1
       },
-      "seed": 7610,
+      "seed": 7611,
       "sketch": "barbed_whip",
       "sketch_strength": 0.5,
       "subject": "coiled leather bullwhip braided with rusty barbed wire, single object against a dark wall, still life, nobody, plain black background",
@@ -3837,9 +3837,9 @@
       "seed": 7620,
       "sketch": "sulfur_blunderbuss",
       "sketch_strength": 0.5,
-      "subject": "antique brass blunderbuss with flared barrel full of yellow sulfur powder, yellow smoke, single object against a dark wall, still life, nobody, plain black background",
+      "subject": "antique brass blunderbuss with flared barrel, cloud of yellow sulfur dust, smoke, single object against a dark wall, still life, nobody, plain black background",
       "style": "dark gothic oil painting, folk horror, dramatic rim lighting, deep shadows, muted earthy colors, painterly, game item icon",
-      "negative_extra": "person, man, woman, face, head, hands, body, portrait, candle, fire, table, scenery, landscape"
+      "negative_extra": "paint, liquid, splash, person, man, woman, face, head, hands, body, fire, table, scenery"
     },
     {
       "id": "item_pluma_del_notario",
@@ -3859,9 +3859,9 @@
       "seed": 7630,
       "sketch": "quill_dagger",
       "sketch_strength": 0.5,
-      "subject": "iron feather quill pen shaped like a dagger, sharp black nib, purple ink, single object against a dark wall, still life, nobody, plain black background",
+      "subject": "iron feather quill pen shaped like a dagger, sharp black metal nib with purple ink, single object against a dark wall, still life, nobody, plain black background",
       "style": "dark gothic oil painting, folk horror, dramatic rim lighting, deep shadows, muted earthy colors, painterly, game item icon",
-      "negative_extra": "person, man, woman, face, head, hands, body, portrait, candle, fire, table, scenery, landscape"
+      "negative_extra": "butterfly, flower, person, man, woman, face, head, hands, body, fire, table, scenery"
     },
     {
       "id": "item_coraza_de_basalto",
@@ -4035,7 +4035,7 @@
       "seed": 6826,
       "sketch": "cadejo_chain",
       "sketch_strength": 0.5,
-      "subject": "coiled black iron chain with a spiked collar, some links glowing red hot, single object against a dark wall, still life, nobody, plain black background",
+      "subject": "coiled black iron chain attached to a spiked iron collar, some links glowing red hot, single object against a dark wall, still life, nobody, plain black background",
       "style": "dark gothic oil painting, folk horror, dramatic rim lighting, deep shadows, muted earthy colors, painterly, game item icon",
       "negative_extra": "person, man, woman, face, head, hands, body, portrait, candle, fire, table, scenery, landscape"
     },

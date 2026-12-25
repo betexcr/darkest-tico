@@ -147,13 +147,17 @@ def machete_blessed():
 
 def machete_holy_water():
     p = Pad()
-    _machete(p, (184, 196, 208))
-    p.line([(262, 60), (268, 330)], (232, 242, 250), 6)
-    p.line([(258, 296), (258, 344)], (60, 70, 84), 6)  # small etched cross
-    p.line([(246, 310), (270, 310)], (60, 70, 84), 6)
-    _grip(p, 352, 486, 19, (94, 58, 36))
-    for x, y, s in ((290, 120, 1.3), (300, 190, 1.0), (288, 250, 1.5), (296, 320, 1.0), (244, 90, 0.9), (250, 220, 1.0)):
-        _drop(p, x, y, s)
+    _glow(p, [(256, 60), (256, 340)], (110, 170, 230), 90, 34, 120)
+    _machete(p, (190, 204, 220))
+    p.line([(250, 60), (254, 320)], (236, 244, 252), 6)
+    for w, c in ((15, (60, 74, 96)), (8, (232, 240, 250))):  # a silver cross set in the blade
+        p.line([(260, 150), (260, 262)], c, w)
+        p.line([(236, 184), (284, 184)], c, w)
+    p.box(222, 346, 298, 362, 5, (200, 206, 214), (90, 96, 108), 4)
+    _grip(p, 358, 486, 19, (70, 48, 40))
+    for x, y, r in ((276, 70, 6), (246, 116, 5), (272, 300, 7), (250, 286, 5), (280, 120, 5), (274, 230, 5)):  # wet
+        p.oval(x, y, r, r * 1.3, (120, 160, 200))
+        p.oval(x - 1, y - 2, r * 0.5, r * 0.6, (244, 250, 255))
     return p.done(TILT)
 
 
@@ -291,8 +295,7 @@ def quill_dagger():
     p.poly([(236, 374), (276, 374), (268, 430), (256, 496), (244, 430)], (44, 44, 54))  # the nib, wet with ink
     p.line([(256, 420), (256, 480)], (190, 194, 206), 4)
     p.oval(256, 414, 6, 6, (12, 10, 14))
-    _drop(p, 288, 470, 1.4, (60, 30, 92))
-    _drop(p, 226, 440, 1.0, (60, 30, 92))
+    p.poly([(250, 470), (262, 470), (256, 498)], (92, 50, 140))  # wet with ink
     return p.done(TILT)
 
 
@@ -488,19 +491,18 @@ def palm_spear():
 
 def ice_pick():
     p = Pad()
-    p.poly([(248, 280), (264, 280), (259, 60), (256, 28), (253, 60)], (150, 170, 186))
-    p.line([(253, 70), (252, 276)], (232, 244, 250), 4)
-    syrup = (186, 24, 44)
-    p.line([(256, 34), (258, 130)], syrup, 11)
-    _drop(p, 270, 150, 1.7, syrup)
-    _drop(p, 246, 190, 1.2, syrup)
-    p.box(236, 272, 276, 300, 5, IRON_LIGHT, IRON_DARK, 4)
-    side = [(18, 298), (30, 340), (32, 400), (26, 450), (30, 480)]
-    p.poly([(256 - x, y) for x, y in side] + [(256 + x, y) for x, y in side[::-1]], WOOD_DARK)
-    p.poly([(256 - x + 5, y) for x, y in side] + [(256 + x * 0.5, y) for x, y in side[::-1]], WOOD)
-    p.line([(238, 320), (234, 400), (240, 466)], WOOD_LIGHT, 6)
-    for x, y in ((244, 260), (268, 240), (250, 222), (262, 268)):  # frost
-        p.oval(x, y, 9, 6, (210, 232, 244))
+    p.poly([(247, 300), (265, 300), (260, 60), (256, 20), (252, 60)], (156, 172, 186))
+    p.line([(253, 60), (252, 296)], (236, 246, 252), 4)
+    syrup = (190, 24, 44)
+    p.line([(256, 26), (258, 120)], syrup, 11)
+    _drop(p, 266, 142, 1.5, syrup)
+    p.box(232, 290, 280, 322, 7, BRASS, BRASS_DARK, 4)
+    p.oval(256, 398, 38, 86, WOOD_DARK)  # a smooth turned handle
+    p.oval(256, 398, 33, 81, WOOD)
+    p.oval(246, 380, 9, 52, WOOD_LIGHT)
+    for y in (366, 430):
+        p.line([(224, y), (288, y)], WOOD_DARK, 5)
+    p.oval(256, 478, 21, 11, WOOD_DARK)
     return p.done(TILT)
 
 
@@ -696,8 +698,8 @@ def cadejo_chain():
     path = _arc(256, 210, 160, 120, 60, 400, 60) + _arc(262, 226, 92, 66, 40, 330, 40)
     _glow(p, _arc(256, 210, 160, 120, 150, 300), (240, 70, 16), 50, 22, 150)
     _links(p, path, 41, c, 1.25, hot=(8, 9, 10, 15, 16, 17, 18, 24, 34, 35))
-    p.line([(336, 316), (372, 380)], _tone(c, 0.5), 22)
-    pts = _arc(382, 418, 54, 46, 0, 360)  # the broken collar
+    _links(p, [(330, 314), (352, 370)], 3, c, 1.25)  # holds the broken collar
+    pts = _arc(382, 418, 54, 46, 0, 360)
     p.line(pts, (28, 26, 30), 27)
     p.line(pts, _tone(c, 1.2), 17)
     for a in range(0, 360, 45):
@@ -773,10 +775,14 @@ def sulfur_blunderbuss():
     p = Pad()
     _glow(p, [(30, 225), (20, 225)], (226, 196, 40), 100, 26, 170)
     _blunderbuss(p, (178, 132, 58), (78, 44, 32))
-    p.oval(32, 225, 12, 44, (240, 200, 60))
-    rnd = random.Random(6)
-    for _ in range(40):
-        p.oval(rnd.randint(14, 110), 262 + rnd.randint(-10, 40), 5, 4, (224, 200, 62))
+
+    def dust(d):  # yellow powder hanging in front of the mouth
+        rnd = random.Random(6)
+        for _ in range(70):
+            x, y, r = rnd.randint(4, 74), rnd.randint(170, 300), rnd.randint(5, 13)
+            d.ellipse([(x - r) * K, (y - r) * K, (x + r) * K, (y + r) * K], fill=rnd.randint(70, 190))
+
+    _soft(p, (222, 192, 60), 7, dust)
     _smoke(p, 60, 170, 9, 1, (186, 178, 110))
     _smoke(p, 330, 150, 7, -1, (170, 164, 120))
     return p.done(-26)

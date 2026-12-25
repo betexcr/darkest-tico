@@ -1,7 +1,7 @@
 {
   "id": "item_crucifijo_de_hierro",
-  "prompt": "dark fantasy painting, heavy wrought iron cross used as a mace, isolated object, close-up, plain black background, dark gothic oil painting, folk horror, dramatic rim lighting, deep shadows, muted earthy colors, painterly, game item icon",
-  "negative_prompt": "candle, candles, fire, flame, table, scenery, photograph, portrait photography, white background, sketch, pen drawing, lineart, signature, watermark, text, logo, photo, photorealistic, 3d render, anime, cartoon, blurry, lowres, deformed face, extra limbs, extra fingers, frame, border",
+  "prompt": "dark fantasy painting, heavy ornate wrought iron cross with scrolls, leather wrapped grip, single object against a dark wall, still life, nobody, plain black background, dark gothic oil painting, folk horror, dramatic rim lighting, deep shadows, muted earthy colors, painterly, game item icon",
+  "negative_prompt": "person, man, woman, face, head, hands, body, portrait, candle, fire, table, scenery, landscape, photograph, portrait photography, white background, sketch, pen drawing, lineart, signature, watermark, text, logo, photo, photorealistic, 3d render, anime, cartoon, blurry, lowres, deformed face, extra limbs, extra fingers, frame, border",
   "seed": 6824,
   "steps": 25,
   "cfg_scale": 7.0,
@@ -10,9 +10,12 @@
   "output_resolution": "128x128",
   "post": {
     "brightness": 1.4,
-    "contrast": 1.15
+    "contrast": 1.12
   },
+  "sketch": "iron_cross",
+  "sketch_strength": 0.5,
+  "precision": "bfloat16 (--bf16)",
   "model": "Lykon/dreamshaper-8",
   "generator": "tools/sd_local.py (diffusers)",
-  "timestamp": "2026-11-22T22:40:35+00:00"
+  "timestamp": "2026-12-25T08:55:12+00:00"
 }
