@@ -1302,9 +1302,9 @@ Broken down 2026-12-19 (same mandate). Doc 06 §5: a stable day-1 patch, a hotfi
 - Done when: [x] each cause is known; [ ] the suite passes on Windows and on GitHub
 
 ### P8-14 · S · 0.8.2-beta, the new item icons
-- Status: `in-progress (Claude Code, release/0.8.2-beta, 2026-12-25)` · Depends: P8-08, P8-12, P8-13 · Spec: `14` §2
+- Status: `review` (Claude Code, `release/0.8.2-beta`, 2026-12-25: the draft is up; the owner tries the Windows zip and publishes) · Depends: P8-08, P8-12, P8-13 · Spec: `14` §2
 - Owner 2026-12-25: get the new icons to the testers. 0.8.1-beta was already published, so its number is not used again (doc 14 §1). Only pictures changed since 0.8.1; save version 25, unchanged.
-- Done when: [x] doc 14 §2 steps 1–6; [ ] the draft release holds the three downloads; [ ] the owner opened the Windows zip and published it
+- Done when: [x] doc 14 §2 steps 1–6; [x] the draft release holds the three downloads; [ ] the owner opened the Windows zip and published it
 
 ### P8-12 · S · A Mac build, and 0.8.1-beta
 - Status: `review` (Claude Code, `release/0.8.1-beta`, 2026-12-24: draft rebuilt with the new poses and the symbol font; somebody plays it on a real Mac. Published 2026-12-25) · Depends: P8-09 · Spec: `14` §2, `10` "Builds"

@@ -19,13 +19,13 @@ Newest entry first. Every agent session ends by adding an entry here (rules: [..
 
 ## 2026-12-25 (132) — P8-14 — 0.8.2-beta, the new item icons for the testers
 - **Agent / branch:** Claude Code (cloud) / `release/0.8.2-beta`, same commit as `main` and `betomm/blissful-dijkstra-f06pdx`
-- **Status after session:** P8-14 in-progress until GitHub leaves the draft; then the owner tries it and publishes.
+- **Status after session:** P8-14 review. The draft `v0.8.2-beta` is up, built from 8e369c9.
 - **Changed:** version 0.8.2-beta in `project.godot`, `export_presets.cfg`, the bug report form and the press kit; `CHANGELOG.md`; plan (P8-14 new; P8-12 notes that 0.8.1-beta was published on 2026-12-25).
-- **Verified (doc 14 §2 steps 1–6):** validator 0 errors, 2 warnings (press pictures); 74 of 74 with the fixed seed and 74 of 74 with random ones (308714, 205134, 432427, one per part); performance probe PASS; soak 24 whole campaigns, 1,312 expeditions, every region at every difficulty, 24 ok, no SCRIPT ERROR; screenshot diff against 0.8.1-beta: only the Taller (2.67%) and the Feria (1.57%) changed, both looked at, both are the new icons.
+- **Verified (doc 14 §2 steps 1–6):** validator 0 errors, 2 warnings (press pictures); 74 of 74 with the fixed seed and 74 of 74 with random ones (308714, 205134, 432427, one per part); performance probe PASS; soak 24 whole campaigns, 1,312 expeditions, every region at every difficulty, 24 ok, no SCRIPT ERROR; screenshot diff against 0.8.1-beta: only the Taller (2.67%) and the Feria (1.57%) changed, both looked at, both are the new icons. On GitHub the Linux, Windows and both Mac builds end in `SMOKE PASS`; the Apple-chip job had to be run again because GitHub had no machine free (`gh api -X POST …/rerun-failed-jobs`).
 - **Not verified / risks:** no real player save was loaded (none here; the save shape is the same as in 0.8.1). Nobody has played the Mac build on a real Mac.
 - **Decided for the owner:** none. The owner asked to move `release/0.8.1-beta` to `main`; 0.8.1-beta was already published, so they agreed to a new number.
 - **Decisions needed:** still open from 127: is the Sabanero's tan vest fine, or should it be blue?
-- **Next step:** check that the "Release build" run of `release/0.8.2-beta` is green and the draft `v0.8.2-beta` holds the three downloads. The owner tries the Windows zip (doc 14 §2.8) and presses Publish release. Then the press key art, as entry 127 says.
+- **Next step:** the owner tries the Windows zip (doc 14 §2.8) and presses Publish release. Then the press key art, as entry 127 says.
 
 ## 2026-12-25 (131) — P8-08, P8-13 — every armor, weapon and accessory icon shows the right object
 - **Agent / branch:** Claude Code (cloud, CPU) / `betomm/blissful-dijkstra-f06pdx`
