@@ -17,6 +17,23 @@ Newest entry first. Every agent session ends by adding an entry here (rules: [..
 
 ---
 
+## 2026-12-25 (131) — P8-08, P8-13 — every armor, weapon and accessory icon shows the right object
+- **Agent / branch:** Claude Code (cloud, CPU) / `betomm/blissful-dijkstra-f06pdx`
+- **Status after session:** P8-08, P8-13 review.
+- **Changed:**
+  - `assets/items`: 144 icons redrawn: the 37 armors that showed people (P8-08), then 41 weapons, 63 accessories and the other 3 armors (P8-13, which the owner asked for on seeing the first ones). One whole object on the same dark wall; clothes and what has a cord hang on the iron hook.
+  - Each icon is painted over its own rough drawing: 37 clothes in `tools/item_sketches.py`, 41 in the new `tools/weapon_sketches.py`, 66 in the new `tools/accessory_sketches.py`. `tools/art_manifest.json` has the drawing, strength, seed, prompt and brightness of each.
+  - `tools/sd_local.py`: reads the three files; `--try-seeds` also keeps each try at 512 px; the metadata says `precision`. `.cursor/rules/stable-diffusion-assets.mdc` step 4 tells how to add an icon. `CHANGELOG.md` under `[Sin publicar]`.
+- **Verified:** every pick looked at large and all of them at icon size; size, metadata, seed and prompt of the 144 checked against the manifest by script; validator 0 errors, 2 warnings (press pictures). Godot 4.7.2 import and full suite 74 of 74 (three parts at once).
+- **Not verified / risks:** nobody has seen the icons inside the game (Taller, Feria, hero sheet). They were drawn with `--bf16`: without it the same seed gives a slightly different picture.
+- **Decided for the owner:**
+  - The new icons are brighter and more colourful than the old ones, so that the object reads at 128 px. Brightness is set per icon (`post`).
+  - 20 accessories stay as they were (radio, keys, horseshoe, two cowbells, ace, nail, Chispa's spur, domino, chalk, school bell, bulb, cartridge, paintbrush, splinter, mint, knotted rope, marimba mallet, gourd, map): they already came from a rough drawing and show the right thing.
+  - Traje de mascarada is the gown only, without the giant head: a face would read as a person. The Medallita de la Negrita shows a crowned little statue with no features.
+  - Expediente de don Rafael has a blue stamp, not a red cross: that emblem is protected and games have been asked to remove it.
+- **Decisions needed:** still open from 127: is the Sabanero's tan vest fine, or should it be blue? P6-25: the zompopas portrait is still the old one.
+- **Next step:** the owner looks at the icons in the Taller, the Feria and a hero sheet, and says whether to merge this branch into `main`. An icon to change: edit its drawing in the sketch file, then `sd_local.py --bf16 --only item_<id> --try-seeds 3 --preview-dir <dir>`, copy the pick with its metadata and set its `seed`. Then the press key art, as entry 127 says (`--only press_key_art press_capsule_tall --try-seeds 4`).
+
 ## 2026-12-24 (130) — P8-12 — the 0.8.1-beta draft rebuilt with the new poses and the symbol font
 - **Agent / branch:** Claude Code (owner's Windows PC) / `release/0.8.1-beta` (8791730, what the draft holds); this entry is on `betomm/blissful-dijkstra-f06pdx`, because a push to the release branch rebuilds the draft.
 - **Status after session:** P8-12, P8-11, P6-21, P6-22, P6-23, P6-25 review.

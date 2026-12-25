@@ -1278,9 +1278,9 @@ Broken down 2026-12-19 (same mandate). Doc 06 §5: a stable day-1 patch, a hotfi
 - Done when: [ ] the owner runs the release checklist in doc 14 on a release candidate build
 
 ### P8-08 · S · Armor icons show the garment
-- Status: `in-progress (Claude Code, betomm/blissful-dijkstra-f06pdx, 2026-12-25)` · Depends: — · Spec: `.cursor/rules/stable-diffusion-assets.mdc`
-- Found by P8-04: 37 of 40 armor icons in `assets/items` show a person wearing the garment instead of the garment itself, so they read badly on the hero sheet and in the Taller. Their manifest subjects now ask for the empty garment hanging on an iron hook (still life), with person/face/body in the negative; regenerated on CPU with the same seeds. The three that already showed the object (delantal de herrería, coraza de comal, coraza de carreta) are kept.
-- Done when: [ ] every armor icon shows the object; [ ] metadata; [ ] validator clean
+- Status: `review` (Claude Code, `betomm/blissful-dijkstra-f06pdx`, 2026-12-25: the owner looks at the icons in the Taller and on the hero sheet) · Depends: — · Spec: `.cursor/rules/stable-diffusion-assets.mdc`
+- Found by P8-04: 37 of 40 armor icons in `assets/items` show a person wearing the garment instead of the garment itself, so they read badly on the hero sheet and in the Taller. Their manifest subjects now ask for the empty garment hanging on an iron hook (still life), with person/face/body in the negative; each is painted over its own rough drawing (2026-12-25; words alone kept putting people into the clothes). The other three (delantal de herrería, coraza de comal, coraza de carreta) are in P8-13.
+- Done when: [x] every armor icon shows the object; [x] metadata; [x] validator clean
 
 ### P8-09 · S · Release builds on GitHub
 - Status: `review` (Claude Code, `release/0.8.0-beta`, 2026-12-22: the owner opens the Windows zip from the draft release, merges the branch and publishes) · Depends: P8-01, P8-03 · Spec: `14` §2
@@ -1288,9 +1288,9 @@ Broken down 2026-12-19 (same mandate). Doc 06 §5: a stable day-1 patch, a hotfi
 - Done when: [x] the workflow passes on GitHub; [x] the draft release holds both downloads; [ ] the owner opened the Windows zip (doc 14 §2.8) and published it
 
 ### P8-13 · M · Every weapon and accessory icon shows the right object
-- Status: `in-progress (Claude Code, betomm/blissful-dijkstra-f06pdx, 2026-12-25)` · Depends: P8-08 · Spec: `.cursor/rules/stable-diffusion-assets.mdc`
+- Status: `review` (Claude Code, `betomm/blissful-dijkstra-f06pdx`, 2026-12-25: the owner looks at the icons in the shops and on the hero sheet) · Depends: P8-08 · Spec: `.cursor/rules/stable-diffusion-assets.mdc`
 - Owner 2026-12-25, on seeing the P8-08 armor icons: use the same style, with the correct design, for all other armor, accessories and weapons. That is 41 weapons, 83 accessories and the 3 armors P8-08 kept (delantal de herrería, coraza de comal, coraza de carreta). Many showed the wrong object (the oar was a boat, the shovel a hammer, the pickaxe a sword) or a person (scapular, spectacles, scarf, hat). Each is one whole object on the same dark wall, painted over its own rough drawing (`sketch` in the manifest); what can hang, hangs on the iron hook. Icons that already came from a rough drawing and show the right object may stay.
-- Done when: [ ] every weapon; [ ] every accessory; [ ] the 3 armors; [ ] metadata; [ ] validator clean
+- Done when: [x] every weapon; [x] every accessory; [x] the 3 armors; [x] metadata; [x] validator clean. 107 of the 127 were redrawn; 20 accessories already came from their own drawing and show the right thing
 
 ### P8-10 · S · Three tests fail on the owner's Windows PC
 - Status: `review` (Claude Code, `p8-10/windows-tests`, 2026-12-22: 56 of 56 on Windows; done once GitHub's checks pass on the pull request) · Depends: — · Spec: `10` "QA"
