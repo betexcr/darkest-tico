@@ -1431,45 +1431,55 @@ def chayo_flower():
 
 def fish_scale():
     p = Pad()
+    red = (190, 62, 60)
 
-    def shape(k, col):
-        pts = [(256 + 172 * k * math.cos(a) * (1 + 0.02 * math.sin(a * 9)), 262 - 170 * k * math.sin(a)) for a in [math.pi * i / 30 for i in range(-9, 40)]]
-        low = [(256 - 120 * k, 262 + 150 * k), (256 - 66 * k, 262 + 170 * k), (256 - 28 * k, 262 + 154 * k), (256, 262 + 176 * k), (256 + 28 * k, 262 + 154 * k), (256 + 66 * k, 262 + 170 * k), (256 + 120 * k, 262 + 150 * k)]
-        p.poly(pts + low, col)
+    def shape(k):  # broad and round, the root scalloped; every growth ring shares the root
+        cx, cy = 256, 376
+        pts = [(cx + k * (x - cx), cy + k * (y - cy)) for x, y in _arc(256, 236, 168, 176, 150, 390, 50)]
+        root = [(392, 366), (352, 420), (322, 396), (290, 440), (256, 408), (222, 440), (190, 396), (160, 420), (120, 366)]
+        return pts + [(cx + k * (x - cx), cy + k * (y - cy)) for x, y in root]
 
-    _glow(p, _arc(256, 262, 120, 120, 0, 360), (150, 40, 44), 90, 26, 110)
-    for i, k in enumerate((1.0, 0.95, 0.86, 0.77, 0.68, 0.59, 0.5, 0.41, 0.32, 0.23, 0.14)):  # growth rings, like a tree
-        shape(k, (96, 26, 32) if i == 0 else ((198, 78, 72), (226, 122, 106))[i % 2])
-    p.line(_arc(256, 262, 146, 144, 195, 262), (255, 236, 228), 13)
-    p.oval(334, 200, 25, 13, (250, 214, 204))
-    for x, y in ((400, 440), (430, 410), (110, 440)):
-        _drop(p, x, y, 1.3)
-    return p.done(12)
+    p.poly(shape(1.04), (88, 26, 30))
+    p.poly(shape(1.0), red)
+    _soft(p, (238, 150, 130), 26, lambda d: d.ellipse([150 * K, 90 * K, 330 * K, 230 * K], fill=190))
+    _soft(p, (120, 30, 40), 24, lambda d: d.ellipse([180 * K, 330 * K, 340 * K, 430 * K], fill=200))
+    for k in (0.92, 0.84, 0.76, 0.68, 0.6, 0.52, 0.44, 0.36, 0.28):  # fine growth rings
+        p.line(shape(k)[:51], (222, 110, 98), 3)
+    for x in range(-5, 6):  # ridges fanning from the root
+        p.line([(256 + x * 9, 392), (256 + x * 22, 330)], (150, 42, 48), 4)
+    p.line(_arc(256, 236, 152, 160, 196, 262), (255, 226, 214), 9)
+    p.oval(330, 150, 18, 9, (250, 214, 204))
+    return p.done(16)
 
 
 def hair_lock():
     p = Pad()
     rnd = random.Random(3)
-    for k in range(210):  # a lock of soft hair, tied at the top and curling at the end
-        t = rnd.uniform(-1, 1)
-        c = rnd.choice([(196, 142, 80), (214, 166, 104), (168, 112, 58), (142, 90, 48), (228, 194, 142)])
-        w = 60 + 26 * rnd.random()
-        pts = [(256 + t * 24, 142), (256 + t * w - 26, 240), (262 + t * w, 330), (300 + t * w * 0.62, 410), (352 + t * w * 0.24, 470 - t * 18)]
-        p.line(pts, c, 4)
-    for x, y, r in ((226, 232, 17), (276, 262, 19), (232, 310, 18), (300, 332, 17), (266, 374, 15), (322, 398, 13)):  # the dark spots of the coat
+    tones = [(196, 142, 80), (214, 166, 104), (168, 112, 58), (142, 90, 48), (228, 194, 142)]
+    for k in range(15):  # wisps of soft fur, each ending in its own point
+        t = -1 + 2 * ((k * 7) % 15) / 14
+        ex, ey = 256 + t * 128 + rnd.randint(-10, 10), 452 - abs(t) * 96 + rnd.randint(-16, 16)
+        mx, my = 256 + t * 112, 290
+        w = 27
+        c = tones[k % 5]
+        p.poly([(256 + t * 26 - 6, 150), (mx - w, my - 20), (mx - w * 0.6, my + 60), (ex, ey), (mx + w * 0.8, my + 50), (mx + w, my - 30), (256 + t * 26 + 6, 150)], _tone(c, 0.72))
+        for j in range(9):
+            u = -1 + j / 4
+            p.line([(256 + t * 26 + u * 5, 152), (mx + u * w * 0.85, my), (ex + u * 5, ey - 14 - abs(u) * 26)], _tone(rnd.choice(tones), rnd.uniform(0.85, 1.12)), 3)
+    for x, y, r in ((206, 262, 17), (262, 244, 15), (312, 274, 17), (234, 324, 16), (288, 340, 16), (186, 338, 12), (334, 344, 12), (256, 396, 12)):  # the dark spots of the coat
 
         def spot(d, x=x, y=y, r=r):
-            d.ellipse([(x - r) * K, (y - r * 1.4) * K, (x + r) * K, (y + r * 1.4) * K], fill=200)
+            d.ellipse([(x - r) * K, (y - r * 1.4) * K, (x + r) * K, (y + r * 1.4) * K], fill=215)
 
-        _soft(p, (52, 32, 22), 4, spot)
-    for k in range(60):
+        _soft(p, (48, 30, 22), 5, spot)
+    for k in range(46):
         t = rnd.uniform(-1, 1)
-        p.line([(256 + t * 20, 130), (256 + t * 42, 70 + rnd.randint(-14, 20))], rnd.choice([(196, 142, 80), (168, 112, 58), (228, 194, 142)]), 4)
-    for y in (112, 124, 136, 148):
+        p.line([(256 + t * 20, 134), (256 + t * 46, 78 + abs(t) * 16 + rnd.randint(-12, 12))], rnd.choice(tones), 4)
+    for y in (120, 132, 144, 156):
         p.line([(222, y + 3), (290, y - 3)], (104, 52, 32), 11)
-    p.line([(286, 130), (346, 156), (356, 214)], (104, 52, 32), 8)
-    p.line([(286, 134), (326, 178), (318, 230)], (104, 52, 32), 8)
-    return p.done()
+    p.line([(288, 140), (344, 160), (366, 210)], (104, 52, 32), 7)
+    p.line([(288, 144), (336, 182), (340, 236)], (104, 52, 32), 7)
+    return p.done(8)
 
 
 # --- The three armors that showed the wrong thing ---
