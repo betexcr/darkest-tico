@@ -2141,7 +2141,7 @@
         "brightness": 1.25,
         "contrast": 1.1
       },
-      "seed": 6321,
+      "seed": 6322,
       "sketch": "leather_belt",
       "sketch_strength": 0.5,
       "subject": "rolled wide brown leather belt with brass buckle, single object against a dark wall, still life, nobody, plain black background",
@@ -2163,7 +2163,7 @@
         "brightness": 1.2,
         "contrast": 1.1
       },
-      "seed": 6322,
+      "seed": 6323,
       "sketch": "metal_whistle",
       "sketch_strength": 0.5,
       "subject": "shiny metal referee whistle on a black cord, hanging on an iron hook, dark wall, still life, nobody, plain black background",
@@ -2207,7 +2207,7 @@
         "brightness": 1.25,
         "contrast": 1.1
       },
-      "seed": 6324,
+      "seed": 6325,
       "sketch": "thermos",
       "sketch_strength": 0.5,
       "subject": "dented green steel thermos flask with handle, steam, single object against a dark wall, still life, nobody, plain black background",
@@ -2229,7 +2229,7 @@
         "brightness": 1.2,
         "contrast": 1.1
       },
-      "seed": 6325,
+      "seed": 6326,
       "sketch": "croc_teeth",
       "sketch_strength": 0.5,
       "subject": "necklace of ivory crocodile teeth and green beads on a leather cord, hanging on an iron hook, dark wall, still life, nobody, plain black background",
@@ -2697,11 +2697,11 @@
         "contrast": 1.08
       },
       "seed": 6602,
+      "sketch_strength": 0.45,
       "sketch": "negrita_medal",
-      "sketch_strength": 0.5,
-      "subject": "oval gold religious medal with a small golden triangular statue, chain, hanging on an iron hook, dark wall, still life, nobody, plain black background",
+      "subject": "oval gold religious medal, small crowned virgin statue in a golden gown, rays, chain, hanging on an iron hook, dark wall, still life, nobody, plain black background",
       "style": "dark painted game item icon, single object, centered, muted earthy colors, painterly",
-      "negative_extra": "person, man, woman, face, head, hands, body, skull, candle, table, scenery, landscape"
+      "negative_extra": "pyramid, triangle, person, man, woman, body, hands, candle, table, scenery, landscape"
     },
     {
       "id": "item_cinta_roja",
@@ -2723,7 +2723,7 @@
       "sketch_strength": 0.5,
       "subject": "red satin ribbon tied in a bow, single object against a dark wall, still life, nobody, plain black background",
       "style": "dark painted game item icon, single object, centered, muted earthy colors, painterly",
-      "negative_extra": "person, man, woman, face, head, hands, body, skull, candle, table, scenery, landscape"
+      "negative_extra": "black, face, head, person, man, woman, body, hands, candle, table, scenery, landscape"
     },
     {
       "id": "item_ojo_de_buey",
@@ -2741,11 +2741,11 @@
         "contrast": 1.1
       },
       "seed": 6621,
+      "sketch_strength": 0.42,
       "sketch": "sea_bean",
-      "sketch_strength": 0.5,
-      "subject": "large round glossy brown sea bean seed with a black band, single object against a dark wall, still life, nobody, plain black background",
+      "subject": "one big smooth polished round brown tropical seed with a black band, single object against a dark wall, still life, nobody, plain black background",
       "style": "dark gothic oil painting, folk horror, dramatic rim lighting, deep shadows, muted earthy colors, painterly, game item icon",
-      "negative_extra": "person, man, woman, face, head, hands, body, skull, candle, table, scenery, landscape"
+      "negative_extra": "plate, bowl, button, leaf, face, person, man, woman, body, hands, candle, table, scenery, landscape"
     },
     {
       "id": "item_panuelo_de_sabanero",
@@ -2784,7 +2784,7 @@
         "brightness": 1.15,
         "contrast": 1.08
       },
-      "seed": 6642,
+      "seed": 6643,
       "sketch": "rope_coil",
       "sketch_strength": 0.5,
       "subject": "coiled bundle of pale agave fiber rope, hanging on an iron hook, dark wall, still life, nobody, plain black background",
@@ -2806,7 +2806,7 @@
         "brightness": 1.1,
         "contrast": 1.06
       },
-      "seed": 6652,
+      "seed": 6653,
       "sketch": "holy_card",
       "sketch_strength": 0.5,
       "subject": "old printed holy card with two oxen plowing a field under the sun, scalloped gold border, single object against a dark wall, still life, nobody, plain black background",
@@ -2833,7 +2833,7 @@
       "sketch_strength": 0.5,
       "subject": "empty red baseball cap with blue brim and a small plain shield patch, hanging on an iron hook, dark wall, still life, nobody, plain black background",
       "style": "dark painted game item icon, single object, centered, muted earthy colors, painterly",
-      "negative_extra": "person, man, woman, face, head, hands, body, skull, text, letters, candle, table, scenery, landscape"
+      "negative_extra": "text, letters, logo, stripe on brim, face, head, person, man, woman, body, hands, candle, table, scenery, landscape"
     },
     {
       "id": "item_corbata_de_luto",
@@ -2872,7 +2872,7 @@
         "brightness": 1.2,
         "contrast": 1.1
       },
-      "seed": 9501,
+      "seed": 9502,
       "sketch": "canvas_shoes",
       "sketch_strength": 0.5,
       "subject": "pair of worn canvas sneakers tied together by white laces, hanging on an iron hook, dark wall, still life, nobody, plain black background",
@@ -2897,9 +2897,9 @@
       "seed": 9502,
       "sketch": "carbide_lamp",
       "sketch_strength": 0.5,
-      "subject": "brass miner carbide headlamp with round reflector, small flame, leather head strap, single object against a dark wall, still life, nobody, plain black background",
+      "subject": "old brass miner headlamp with a bright orange flame in its round bowl, leather strap, single object against a dark wall, still life, nobody, plain black background",
       "style": "dark gothic oil painting, folk horror, dramatic rim lighting, deep shadows, muted earthy colors, painterly, game item icon",
-      "negative_extra": "person, man, woman, face, head, hands, body, skull, candle, table, scenery, landscape"
+      "negative_extra": "clock, gauge, dial, needle, face, person, man, woman, body, hands, candle, table, scenery, landscape"
     },
     {
       "id": "item_radio_de_transistores",
@@ -3988,7 +3988,7 @@
         "brightness": 1.4,
         "contrast": 1.12
       },
-      "seed": 7690,
+      "seed": 7691,
       "sketch": "scapular_ash",
       "sketch_strength": 0.5,
       "subject": "two small burnt cloth squares on a cord, grey ash crosses, embers, smoke, hanging on an iron hook, dark wall, still life, nobody, plain black background",
@@ -4010,7 +4010,7 @@
         "brightness": 1.2,
         "contrast": 1.1
       },
-      "seed": 7700,
+      "seed": 7701,
       "sketch": "notary_watch",
       "sketch_strength": 0.5,
       "subject": "open tarnished bronze pocket watch with cracked glass, single object against a dark wall, still life, nobody, plain black background",
@@ -4499,7 +4499,7 @@
       "sketch_strength": 0.5,
       "subject": "two round black iron griddles strapped with leather belts as a breastplate, empty, hanging on an iron hook, dark wall, still life, nobody, plain black background",
       "style": "dark gothic oil painting, folk horror, dramatic rim lighting, deep shadows, muted earthy colors, painterly, game item icon",
-      "negative_extra": "person, man, woman, face, head, hands, body, skull, candle, table, scenery, landscape"
+      "negative_extra": "face, eyes, mouth, mask, head, person, man, woman, body, hands, candle, table, scenery, landscape"
     },
     {
       "id": "item_habito_franciscano",

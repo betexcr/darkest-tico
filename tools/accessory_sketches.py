@@ -153,12 +153,13 @@ def negrita_medal():
     p.oval(256, 344, 92, 116, GOLD_DARK)
     p.oval(256, 342, 86, 110, GOLD)
     p.oval(256, 342, 68, 91, (26, 24, 30), GOLD_LIGHT, 4)
-    p.poly([(256, 296), (214, 398), (298, 398)], GOLD)  # the robe seen from afar, a small dark stone above it
-    p.poly([(256, 296), (238, 398), (274, 398)], GOLD_LIGHT)
-    p.oval(256, 292, 13, 15, (60, 56, 60))
-    for i in range(9):
-        a = math.pi * (1 + i / 8)
-        p.line([(256 + 22 * math.cos(a), 290 + 22 * math.sin(a)), (256 + 36 * math.cos(a), 290 + 36 * math.sin(a))], GOLD_LIGHT, 4)
+    for i in range(22):  # a crowned little statue in a bell-shaped gown, rays all round it, no face
+        a = 2 * math.pi * i / 22
+        p.line([(256 + 40 * math.cos(a), 336 + 54 * math.sin(a)), (256 + 56 * math.cos(a), 336 + 76 * math.sin(a))], GOLD, 5)
+    p.poly([(244, 304), (268, 304), (280, 330), (288, 362), (302, 396), (256, 406), (210, 396), (224, 362), (232, 330)], GOLD_LIGHT)
+    p.poly([(250, 310), (262, 310), (268, 350), (274, 396), (238, 396), (244, 350)], (72, 104, 168))
+    p.oval(256, 292, 13, 15, (74, 66, 66))
+    p.poly([(242, 284), (238, 262), (248, 272), (256, 256), (264, 272), (274, 262), (270, 284)], GOLD_LIGHT)
     for i in range(24):
         a = math.pi * i / 12
         p.oval(256 + 77 * math.cos(a), 342 + 100 * math.sin(a), 4, 4, GOLD_LIGHT)
@@ -189,16 +190,15 @@ def deer_eye():
 
 def sea_bean():
     p = Pad()
-    p.oval(256, 268, 172, 160, (30, 16, 12))
-    p.oval(252, 262, 164, 152, (112, 58, 32))
-    p.oval(244, 246, 134, 116, (142, 78, 44))
-    p.line(_arc(256, 264, 160, 148, 8, 172, 60), (18, 12, 12), 32)
-    p.line(_arc(256, 244, 160, 148, 14, 166, 60), (206, 158, 96), 6)
-    p.oval(256, 414, 19, 9, (150, 110, 74))  # where it held to the pod
-    p.oval(192, 190, 40, 20, (240, 196, 150))
-    for a in (200, 230, 260, 290, 320):
-        p.line(_arc(248, 250, 60 + a % 40, 50 + a % 30, a, a + 40), (100, 50, 28), 4)
-    return p.done(-8)
+    p.oval(256, 262, 170, 160, (28, 15, 12))
+    p.oval(254, 259, 163, 153, (116, 60, 32))
+    _soft(p, (50, 25, 17), 24, lambda d: d.ellipse([130 * K, 300 * K, 390 * K, 430 * K], fill=200))  # a fat polished seed, dark below
+    _soft(p, (190, 118, 68), 22, lambda d: d.ellipse([150 * K, 150 * K, 300 * K, 240 * K], fill=190))
+    p.line(_arc(256, 262, 147, 137, -62, 78), (20, 13, 12), 37)  # the wide black band round its edge
+    p.line(_arc(256, 262, 124, 115, -58, 74), (168, 104, 62), 5)
+    p.oval(190, 180, 30, 17, (250, 222, 190))
+    p.oval(226, 164, 9, 6, (250, 222, 190))
+    return p.done(-14)
 
 
 def jet_bracelet():
@@ -226,7 +226,6 @@ def red_ribbon():
         p.line(tail, _tone(red, 0.4), 40)
         p.line(tail, _tone(red, 0.92), 31)
         p.line([(x - 8, y) for x, y in tail[:-1]], _tone(red, 1.45), 5)
-        p.poly([(256 + s * 52, 470), (256 + s * 96, 444), (256 + s * 74, 440)], (16, 13, 14))
     p.box(226, 200, 286, 262, 17, _tone(red, 0.45))
     p.box(230, 202, 280, 256, 15, _tone(red, 1.1))
     p.line([(240, 210), (246, 246)], _tone(red, 1.6), 6)
@@ -430,7 +429,6 @@ def red_cap():
     p.oval(240, 106, 13, 8, _tone(red, 0.8))
     p.poly([(126, 284), (362, 284), (440, 316), (470, 356), (440, 372), (340, 346), (220, 330), (124, 318)], _tone(red, 0.4))  # brim
     p.poly([(130, 286), (360, 286), (434, 320), (458, 352), (430, 360), (340, 334), (220, 318), (130, 308)], (34, 62, 140))
-    p.line([(140, 294), (350, 296), (430, 332)], (226, 226, 222), 7)
     p.poly([(214, 190), (290, 190), (290, 236), (252, 266), (214, 236)], (226, 226, 222))  # a plain crest in the flag's colours
     p.poly([(222, 198), (282, 198), (282, 232), (252, 256), (222, 232)], (34, 62, 140))
     p.line([(224, 220), (280, 220)], (226, 226, 222), 15)
@@ -605,8 +603,8 @@ def bandana():
     for x, y in ((256, 230), (196, 226), (316, 226), (226, 292), (286, 292), (256, 350)):  # paisley dots
         p.oval(x, y, 15, 19, None, white, 5)
         p.oval(x, y + 3, 5, 6, white)
-    for x0, x1 in ((236, 200), (276, 312)):
-        p.line([(x0, 130), (x1, 210)], _tone(red, 0.55), 9)
+    for x0, x1 in ((240, 196), (272, 316)):
+        _soft(p, _tone(red, 0.5), 5, lambda d, x0=x0, x1=x1: d.line([x0 * K, 130 * K, x1 * K, 206 * K], fill=170, width=9 * K))
     p.oval(256, 112, 30, 25, _tone(red, 0.75), _tone(red, 0.4), 5)
     return p.done()
 
@@ -780,23 +778,24 @@ def thermos():
 def carbide_lamp():
     p = Pad()
     strap = (110, 66, 38)
-    p.line(_arc(256, 210, 186, 130, 180, 360), _tone(strap, 0.4), 43)
-    p.line(_arc(256, 210, 186, 130, 180, 360), strap, 33)
-    p.line(_arc(256, 204, 180, 124, 190, 350), _tone(strap, 1.5), 4)
-    p.line([(70, 214), (90, 330), (150, 420)], _tone(strap, 0.75), 27)
-    p.line([(442, 214), (422, 330), (362, 420)], _tone(strap, 0.75), 27)
-    p.box(200, 344, 312, 470, 15, BRASS_DARK)  # the water and carbide can
-    p.box(206, 348, 300, 464, 13, BRASS)
-    p.line([(222, 360), (222, 452)], BRASS_LIGHT, 9)
-    p.line([(206, 404), (302, 404)], BRASS_DARK, 6)
-    p.oval(256, 262, 124, 124, BRASS_DARK)
-    p.oval(256, 260, 116, 116, BRASS)
-    for r, c in ((98, (122, 96, 54)), (80, (178, 146, 84)), (58, (222, 192, 122)), (36, (250, 228, 170))):
-        p.oval(256, 260, r, r, c)
-    p.line(_arc(256, 260, 106, 106, 190, 290), BRASS_LIGHT, 8)
-    _glow(p, [(256, 258), (256, 259)], (255, 236, 170), 90, 18, 170)
-    p.poly([(244, 268), (268, 268), (262, 236), (256, 206), (250, 236)], (255, 252, 232))
-    p.oval(256, 272, 13, 11, IRON, IRON_DARK, 4)
+    pts = _arc(256, 236, 196, 148, 170, 370)
+    p.line(pts, _tone(strap, 0.4), 45)
+    p.line(pts, strap, 35)
+    p.line(_arc(256, 230, 190, 142, 190, 350), _tone(strap, 1.5), 4)
+    p.box(196, 350, 316, 478, 15, BRASS_DARK)  # the water and carbide can
+    p.box(202, 354, 304, 472, 13, BRASS)
+    p.line([(220, 366), (220, 460)], BRASS_LIGHT, 9)
+    for y in (386, 440):
+        p.line([(202, y), (306, y)], BRASS_DARK, 6)
+    p.oval(256, 256, 128, 128, BRASS_DARK)
+    p.oval(256, 254, 120, 120, BRASS)
+    p.oval(256, 256, 98, 98, (92, 70, 40))  # a deep polished bowl
+    _soft(p, (226, 190, 110), 20, lambda d: d.ellipse([186 * K, 186 * K, 326 * K, 326 * K], fill=220))
+    p.line(_arc(256, 254, 109, 109, 190, 290), BRASS_LIGHT, 9)
+    p.oval(256, 312, 15, 12, IRON, IRON_DARK, 4)
+    _glow(p, [(256, 250), (256, 280)], (255, 180, 60), 60, 14, 220)
+    p.poly([(238, 304), (226, 276), (240, 246), (252, 196), (268, 240), (286, 276), (274, 304)], (246, 146, 36))
+    p.poly([(246, 304), (240, 282), (254, 244), (270, 282), (264, 304)], (255, 240, 170))
     return p.done()
 
 
@@ -1514,8 +1513,7 @@ def griddle_armor():
         p.line(_arc(256, y, r * 0.93, r * 0.88, 195, 285), (186, 186, 194), 8)
         for s in (-1, 1):  # their loop handles
             p.d.arc([(256 + s * r - 23) * K, (y - 23) * K, (256 + s * r + 23) * K, (y + 23) * K], 0, 360, fill=_tone(iron, 1.4), width=9 * K)
-        for x, yy, q in ((236, y + 14, 25), (290, y - 20, 17), (216, y - 24, 13)):
-            p.oval(x, yy, q, q * 0.6, RUST)
+        _soft(p, RUST, 9, lambda d, y=y, r=r: d.ellipse([(286 - r * 0.3) * K, (y + r * 0.05) * K, (286 + r * 0.3) * K, (y + r * 0.6) * K], fill=150))
     return p.done()
 
 

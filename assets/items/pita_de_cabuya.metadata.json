@@ -1,18 +1,21 @@
 {
   "id": "item_pita_de_cabuya",
-  "prompt": "dark fantasy painting, a coiled rope of rough natural fiber, object only, plain black background, dark painted game item icon, single object, centered, muted earthy colors, painterly",
-  "negative_prompt": "person, man, woman, girl, face, portrait, figure, body, hands, building, frame, candle, fire, text, letters, photograph, portrait photography, white background, sketch, pen drawing, lineart, signature, watermark, text, logo, photo, photorealistic, 3d render, anime, cartoon, blurry, lowres, deformed face, extra limbs, extra fingers, frame, border",
-  "seed": 6642,
+  "prompt": "dark fantasy painting, coiled bundle of pale agave fiber rope, hanging on an iron hook, dark wall, still life, nobody, plain black background, dark painted game item icon, single object, centered, muted earthy colors, painterly",
+  "negative_prompt": "person, man, woman, face, head, hands, body, skull, candle, table, scenery, landscape, photograph, portrait photography, white background, sketch, pen drawing, lineart, signature, watermark, text, logo, photo, photorealistic, 3d render, anime, cartoon, blurry, lowres, deformed face, extra limbs, extra fingers, frame, border",
+  "seed": 6643,
   "steps": 25,
   "cfg_scale": 7.0,
   "sampler": "DPM++ 2M Karras",
   "resolution": "512x512",
   "output_resolution": "128x128",
   "post": {
-    "brightness": 1.4,
-    "contrast": 1.15
+    "brightness": 1.15,
+    "contrast": 1.08
   },
+  "sketch": "rope_coil",
+  "sketch_strength": 0.5,
+  "precision": "bfloat16 (--bf16)",
   "model": "Lykon/dreamshaper-8",
   "generator": "tools/sd_local.py (diffusers)",
-  "timestamp": "2026-11-08T23:14:18+00:00"
+  "timestamp": "2026-12-25T09:33:04+00:00"
 }
