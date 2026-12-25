@@ -3,6 +3,8 @@ What can hang, hangs on the same iron hook as the armor."""
 import math
 import random
 
+from PIL import Image, ImageDraw
+
 from item_sketches import BONE, BONE_DARK, BRASS, BRASS_DARK, BRASS_LIGHT, INK, IRON, IRON_DARK, IRON_LIGHT, K, RUST, Pad, _hanger, _tone, _vest
 from weapon_sketches import LEATHER, WOOD, WOOD_DARK, WOOD_LIGHT, _arc, _drop, _glow, _smoke, _soft
 
@@ -194,10 +196,15 @@ def sea_bean():
     p.oval(256, 256, 172, 140, (132, 72, 40))
     _soft(p, (196, 124, 74), 20, lambda d: d.ellipse([140 * K, 126 * K, 330 * K, 206 * K], fill=210))  # a fat polished seed
     _soft(p, (74, 38, 24), 18, lambda d: d.ellipse([130 * K, 330 * K, 390 * K, 420 * K], fill=210))
-    band = _arc(256, 236, 170, 56, 4, 176)
-    p.line(band, (214, 164, 104), 58)  # the black band round its middle, between two pale lines
-    p.line(band, (24, 16, 16), 44)
-    p.line(_arc(256, 230, 166, 54, 60, 120), (74, 62, 62), 6)
+    seed = Image.new("L", p.im.size, 0)
+    ImageDraw.Draw(seed).ellipse([84 * K, 116 * K, 428 * K, 396 * K], fill=255)
+    bare = p.im.copy()
+    band = _arc(256, 232, 200, 40, 0, 180)
+    p.line(band, (218, 168, 108), 74)  # the black band all round its middle, between two pale lines
+    p.line(band, (54, 40, 38), 58)
+    p.line(_arc(256, 226, 180, 38, 50, 130), (120, 100, 96), 7)
+    p.im = Image.composite(p.im, bare, seed)
+    p.d = ImageDraw.Draw(p.im)
     p.oval(186, 160, 34, 15, (252, 228, 200))
     p.oval(232, 148, 10, 6, (252, 228, 200))
     return p.done(-14)
