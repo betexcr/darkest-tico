@@ -36,7 +36,7 @@ class Pad:
         self.d.polygon(_xy(pts), fill=fill)
 
     def line(self, pts, fill, w):
-        self.d.line(_xy(pts), fill=fill, width=w * K, joint="curve")
+        self.d.line(_xy(pts), fill=fill, width=int(w * K), joint="curve")
         for x, y in (pts[0], pts[-1]):
             self.oval(x, y, w / 2, w / 2, fill)
 
@@ -1314,8 +1314,20 @@ SKETCHES = {"domino": domino, "ace": ace, "horseshoe": horseshoe, "nail": nail, 
             "jacket_denim": jacket_denim, "overalls_ice": overalls_ice, "coat_trench": coat_trench, "coat_fire": coat_fire}
 
 
+
+def all_sketches():
+    """These, the weapons (weapon_sketches.py) and the accessories (accessory_sketches.py)."""
+    import accessory_sketches
+    import weapon_sketches
+
+    return {**SKETCHES, **weapon_sketches.SKETCHES, **accessory_sketches.SKETCHES}
+
+
 if __name__ == "__main__":
-    sheet = Image.new("RGB", (4 * 260, -(-len(SKETCHES) // 4) * 260))
-    for i, f in enumerate(SKETCHES.values()):
-        sheet.paste(f().resize((256, 256)), ((i % 4) * 260, (i // 4) * 260))
+    from item_sketches import all_sketches as every  # the weapons and accessories import this file by name
+
+    found = every()
+    sheet = Image.new("RGB", (12 * 260, -(-len(found) // 12) * 260))
+    for i, f in enumerate(found.values()):
+        sheet.paste(f().resize((256, 256)), ((i % 12) * 260, (i // 12) * 260))
     sheet.save(sys.argv[1])

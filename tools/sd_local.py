@@ -121,13 +121,13 @@ def main() -> int:
         gen = torch.Generator(device="cpu").manual_seed(seed)
         common = dict(prompt=prompt, negative_prompt=negative, num_inference_steps=steps, guidance_scale=cfg, generator=gen)
         if a.get("sketch"):
-            # Paint over a rough drawing (tools/item_sketches.py) instead of starting from noise.
+            # Paint over a rough drawing (tools/item_sketches.py, weapon_sketches.py, accessory_sketches.py) instead of starting from noise.
             from diffusers import StableDiffusionImg2ImgPipeline
-            from item_sketches import SKETCHES
+            from item_sketches import all_sketches
 
             painter = StableDiffusionImg2ImgPipeline(**pipe.components, requires_safety_checker=False)
             painter.set_progress_bar_config(disable=True)
-            start = SKETCHES[a["sketch"]]().resize((w, h))
+            start = all_sketches()[a["sketch"]]().resize((w, h))
             image = painter(image=start, strength=float(a.get("sketch_strength", 0.55)), **common).images[0]
         else:
             image = pipe(width=w, height=h, **common).images[0]

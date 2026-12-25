@@ -1,18 +1,21 @@
 {
   "id": "item_saco_de_gangoche",
-  "prompt": "dark fantasy painting, burlap coffee sack worn as a tunic, isolated object, close-up, plain black background, dark gothic oil painting, folk horror, dramatic rim lighting, deep shadows, muted earthy colors, painterly, game item icon",
-  "negative_prompt": "candle, candles, fire, flame, table, scenery, photograph, portrait photography, white background, sketch, pen drawing, lineart, signature, watermark, text, logo, photo, photorealistic, 3d render, anime, cartoon, blurry, lowres, deformed face, extra limbs, extra fingers, frame, border",
-  "seed": 6827,
+  "prompt": "dark fantasy painting, rough brown burlap coffee sack tunic with two torn arm holes, printed coffee branch, empty, hanging on an iron hook, still life, nobody, plain black background, dark gothic oil painting, folk horror, dramatic rim lighting, deep shadows, muted earthy colors, painterly, game item icon",
+  "negative_prompt": "net, lace, crochet, text, signature, person, man, woman, face, head, hands, body, mannequin, portrait, wearing, candle, fire, table, scenery, photograph, portrait photography, white background, sketch, pen drawing, lineart, signature, watermark, text, logo, photo, photorealistic, 3d render, anime, cartoon, blurry, lowres, deformed face, extra limbs, extra fingers, frame, border",
+  "seed": 6828,
   "steps": 25,
   "cfg_scale": 7.0,
   "sampler": "DPM++ 2M Karras",
   "resolution": "512x512",
   "output_resolution": "128x128",
   "post": {
-    "brightness": 1.4,
-    "contrast": 1.15
+    "brightness": 1.2,
+    "contrast": 1.1
   },
+  "sketch": "tunic_sack",
+  "sketch_strength": 0.42,
+  "precision": "bfloat16 (--bf16)",
   "model": "Lykon/dreamshaper-8",
   "generator": "tools/sd_local.py (diffusers)",
-  "timestamp": "2026-11-22T22:47:14+00:00"
+  "timestamp": "2026-12-25T08:21:52+00:00"
 }

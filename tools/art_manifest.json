@@ -850,13 +850,15 @@
         128
       ],
       "post": {
-        "brightness": 1.4,
-        "contrast": 1.15
+        "brightness": 1.25,
+        "contrast": 1.1
       },
       "seed": 6201,
-      "subject": "long steel machete with wooden handle, isolated object, close-up, plain black background",
+      "sketch": "machete",
+      "sketch_strength": 0.5,
+      "subject": "long steel machete with a riveted wooden handle, a little rust, single object against a dark wall, still life, nobody, plain black background",
       "style": "dark gothic oil painting, folk horror, dramatic rim lighting, deep shadows, muted earthy colors, painterly, game item icon",
-      "negative_extra": "candle, candles, fire, flame, table, scenery"
+      "negative_extra": "person, man, woman, face, head, hands, body, portrait, candle, fire, table, scenery, landscape"
     },
     {
       "id": "item_machete_bendito",
@@ -870,13 +872,15 @@
         128
       ],
       "post": {
-        "brightness": 1.4,
-        "contrast": 1.15
+        "brightness": 1.25,
+        "contrast": 1.1
       },
       "seed": 6202,
-      "subject": "steel machete with a small cross on the blade, faint holy glow, isolated object, close-up, plain black background",
+      "sketch": "machete_blessed",
+      "sketch_strength": 0.5,
+      "subject": "steel machete with a small golden cross inlaid in the blade, white ribbon, holy golden glow, single object against a dark wall, still life, nobody, plain black background",
       "style": "dark gothic oil painting, folk horror, dramatic rim lighting, deep shadows, muted earthy colors, painterly, game item icon",
-      "negative_extra": "candle, candles, fire, flame, table, scenery"
+      "negative_extra": "person, man, woman, face, head, hands, body, portrait, candle, fire, table, scenery, landscape"
     },
     {
       "id": "item_tizon_de_fogon",
@@ -890,13 +894,15 @@
         128
       ],
       "post": {
-        "brightness": 1.4,
-        "contrast": 1.15
+        "brightness": 1.25,
+        "contrast": 1.1
       },
       "seed": 6203,
-      "subject": "burning wooden log torch with flames, isolated object, close-up, plain black background",
+      "sketch": "burning_log",
+      "sketch_strength": 0.5,
+      "subject": "burning firewood log, charred glowing end, bright orange flames, single object against a dark wall, still life, nobody, plain black background",
       "style": "dark gothic oil painting, folk horror, dramatic rim lighting, deep shadows, muted earthy colors, painterly, game item icon",
-      "negative_extra": "table, scenery"
+      "negative_extra": "person, man, woman, face, head, hands, body, portrait, candle, table, scenery, landscape"
     },
     {
       "id": "item_cuchillo_del_irazu",
@@ -910,13 +916,15 @@
         128
       ],
       "post": {
-        "brightness": 1.4,
-        "contrast": 1.15
+        "brightness": 1.25,
+        "contrast": 1.1
       },
       "seed": 6204,
-      "subject": "frosty steel knife covered in ice crystals, isolated object, close-up, plain black background",
+      "sketch": "frost_knife",
+      "sketch_strength": 0.5,
+      "subject": "steel knife covered in ice crystals, frozen blue blade, icicles, cold mist, single object against a dark wall, still life, nobody, plain black background",
       "style": "dark gothic oil painting, folk horror, dramatic rim lighting, deep shadows, muted earthy colors, painterly, game item icon",
-      "negative_extra": "candle, candles, fire, flame, table, scenery"
+      "negative_extra": "person, man, woman, face, head, hands, body, portrait, candle, fire, table, scenery, landscape"
     },
     {
       "id": "item_varilla_de_tendido",
@@ -930,13 +938,15 @@
         128
       ],
       "post": {
-        "brightness": 1.4,
-        "contrast": 1.15
+        "brightness": 1.25,
+        "contrast": 1.1
       },
       "seed": 6205,
-      "subject": "metal rod crackling with electric sparks, isolated object, close-up, plain black background",
+      "sketch": "power_rod",
+      "sketch_strength": 0.5,
+      "subject": "steel power line rod with brown ceramic insulators, blue electric sparks, single object against a dark wall, still life, nobody, plain black background",
       "style": "dark gothic oil painting, folk horror, dramatic rim lighting, deep shadows, muted earthy colors, painterly, game item icon",
-      "negative_extra": "candle, candles, fire, flame, table, scenery"
+      "negative_extra": "person, man, woman, face, head, hands, body, portrait, candle, fire, table, scenery, landscape"
     },
     {
       "id": "item_remo_del_tempisque",
@@ -950,13 +960,15 @@
         128
       ],
       "post": {
-        "brightness": 1.4,
-        "contrast": 1.15
+        "brightness": 1.25,
+        "contrast": 1.1
       },
       "seed": 6206,
-      "subject": "wooden boat oar dripping water, isolated object, close-up, plain black background",
+      "sketch": "oar",
+      "sketch_strength": 0.5,
+      "subject": "wooden boat oar with a wide paddle, blue painted band, dripping water, single object against a dark wall, still life, nobody, plain black background",
       "style": "dark gothic oil painting, folk horror, dramatic rim lighting, deep shadows, muted earthy colors, painterly, game item icon",
-      "negative_extra": "candle, candles, fire, flame, table, scenery"
+      "negative_extra": "person, man, woman, face, head, hands, body, portrait, candle, fire, table, scenery, landscape"
     },
     {
       "id": "item_pala_de_cafetal",
@@ -970,13 +982,15 @@
         128
       ],
       "post": {
-        "brightness": 1.4,
-        "contrast": 1.15
+        "brightness": 1.25,
+        "contrast": 1.1
       },
       "seed": 6207,
-      "subject": "old iron shovel with dirt, isolated object, close-up, plain black background",
+      "sketch": "shovel",
+      "sketch_strength": 0.5,
+      "subject": "old iron shovel with a wooden handle, dirt on the blade, single object against a dark wall, still life, nobody, plain black background",
       "style": "dark gothic oil painting, folk horror, dramatic rim lighting, deep shadows, muted earthy colors, painterly, game item icon",
-      "negative_extra": "candle, candles, fire, flame, table, scenery"
+      "negative_extra": "person, man, woman, face, head, hands, body, portrait, candle, fire, table, scenery, landscape"
     },
     {
       "id": "item_honda_de_jicaro",
@@ -990,13 +1004,15 @@
         128
       ],
       "post": {
-        "brightness": 1.4,
-        "contrast": 1.15
+        "brightness": 1.25,
+        "contrast": 1.1
       },
       "seed": 6208,
-      "subject": "wooden slingshot with rubber band, isolated object, close-up, plain black background",
+      "sketch": "slingshot",
+      "sketch_strength": 0.5,
+      "subject": "Y shaped wooden slingshot, red rubber bands, leather pouch holding a stone, single object against a dark wall, still life, nobody, plain black background",
       "style": "dark gothic oil painting, folk horror, dramatic rim lighting, deep shadows, muted earthy colors, painterly, game item icon",
-      "negative_extra": "candle, candles, fire, flame, table, scenery"
+      "negative_extra": "person, man, woman, face, head, hands, body, portrait, candle, fire, table, scenery, landscape"
     },
     {
       "id": "item_garrote_de_guayabo",
@@ -1010,13 +1026,15 @@
         128
       ],
       "post": {
-        "brightness": 1.4,
-        "contrast": 1.15
+        "brightness": 1.25,
+        "contrast": 1.1
       },
       "seed": 6209,
-      "subject": "heavy knotted wooden club, isolated object, close-up, plain black background",
+      "sketch": "knotted_club",
+      "sketch_strength": 0.5,
+      "subject": "heavy knotted hardwood club with a cord grip, single object against a dark wall, still life, nobody, plain black background",
       "style": "dark gothic oil painting, folk horror, dramatic rim lighting, deep shadows, muted earthy colors, painterly, game item icon",
-      "negative_extra": "candle, candles, fire, flame, table, scenery"
+      "negative_extra": "person, man, woman, face, head, hands, body, portrait, candle, fire, table, scenery, landscape"
     },
     {
       "id": "item_camisa_de_manta",
@@ -1902,13 +1920,15 @@
         128
       ],
       "post": {
-        "brightness": 1.4,
-        "contrast": 1.15
+        "brightness": 1.25,
+        "contrast": 1.1
       },
       "seed": 6313,
-      "subject": "black cultist dagger with red gem, isolated object, close-up, plain black background",
+      "sketch": "gate_dagger",
+      "sketch_strength": 0.5,
+      "subject": "black iron cult dagger with horned guard and a red gem, single object against a dark wall, still life, nobody, plain black background",
       "style": "dark gothic oil painting, folk horror, dramatic rim lighting, deep shadows, muted earthy colors, painterly, game item icon",
-      "negative_extra": "candle, candles, fire, flame, table, scenery"
+      "negative_extra": "person, man, woman, face, head, hands, body, portrait, candle, fire, table, scenery, landscape"
     },
     {
       "id": "item_peto_de_adobe",
@@ -3109,13 +3129,15 @@
         128
       ],
       "post": {
-        "brightness": 1.4,
-        "contrast": 1.15
+        "brightness": 1.25,
+        "contrast": 1.1
       },
       "seed": 6900,
-      "subject": "masonry trowel with flat diamond-shaped steel blade and short wooden handle, smeared with grey cement, lying on red bricks, still life, plain black background",
+      "sketch": "trowel",
+      "sketch_strength": 0.5,
+      "subject": "mason trowel, pointed steel blade with wet grey cement, short wooden handle, single object against a dark wall, still life, nobody, plain black background",
       "style": "dark gothic oil painting, folk horror, dramatic rim lighting, deep shadows, muted earthy colors, painterly, game item icon",
-      "negative_extra": "person, man, woman, face, hands, knife, dagger, sword, blade weapon, spear, bowl, plate, spoon, candle, candles, fire, flame, scenery"
+      "negative_extra": "person, man, woman, face, head, hands, body, portrait, candle, fire, table, scenery, landscape"
     },
     {
       "id": "item_cuchillo_cebollero",
@@ -3129,13 +3151,15 @@
         128
       ],
       "post": {
-        "brightness": 1.4,
-        "contrast": 1.15
+        "brightness": 1.25,
+        "contrast": 1.1
       },
       "seed": 6801,
-      "subject": "kitchen knife with worn wooden handle, isolated object, close-up, plain black background",
+      "sketch": "kitchen_knife",
+      "sketch_strength": 0.5,
+      "subject": "plain kitchen chef knife with worn wooden handle, single object against a dark wall, still life, nobody, plain black background",
       "style": "dark gothic oil painting, folk horror, dramatic rim lighting, deep shadows, muted earthy colors, painterly, game item icon",
-      "negative_extra": "candle, candles, fire, flame, table, scenery"
+      "negative_extra": "person, man, woman, face, head, hands, body, portrait, candle, fire, table, scenery, landscape"
     },
     {
       "id": "item_rejo_de_cuero",
@@ -3149,13 +3173,15 @@
         128
       ],
       "post": {
-        "brightness": 1.4,
-        "contrast": 1.15
+        "brightness": 1.25,
+        "contrast": 1.1
       },
       "seed": 6802,
-      "subject": "coiled braided leather whip, isolated object, close-up, plain black background",
+      "sketch": "leather_whip",
+      "sketch_strength": 0.5,
+      "subject": "coiled braided brown leather bullwhip with wooden handle, single object against a dark wall, still life, nobody, plain black background",
       "style": "dark gothic oil painting, folk horror, dramatic rim lighting, deep shadows, muted earthy colors, painterly, game item icon",
-      "negative_extra": "candle, candles, fire, flame, table, scenery"
+      "negative_extra": "person, man, woman, face, head, hands, body, portrait, candle, fire, table, scenery, landscape"
     },
     {
       "id": "item_chuzo_de_boyero",
@@ -3169,13 +3195,15 @@
         128
       ],
       "post": {
-        "brightness": 1.4,
-        "contrast": 1.15
+        "brightness": 1.25,
+        "contrast": 1.1
       },
       "seed": 6803,
-      "subject": "long wooden ox goad stick with iron tip, isolated object, close-up, plain black background",
+      "sketch": "ox_goad",
+      "sketch_strength": 0.5,
+      "subject": "long wooden ox goad pole with iron spike, painted colorful bands, single object against a dark wall, still life, nobody, plain black background",
       "style": "dark gothic oil painting, folk horror, dramatic rim lighting, deep shadows, muted earthy colors, painterly, game item icon",
-      "negative_extra": "candle, candles, fire, flame, table, scenery"
+      "negative_extra": "person, man, woman, face, head, hands, body, portrait, candle, fire, table, scenery, landscape"
     },
     {
       "id": "item_cadena_de_porton",
@@ -3189,13 +3217,15 @@
         128
       ],
       "post": {
-        "brightness": 1.4,
-        "contrast": 1.15
+        "brightness": 1.25,
+        "contrast": 1.1
       },
       "seed": 6804,
-      "subject": "heavy rusty iron chain with padlock, isolated object, close-up, plain black background",
+      "sketch": "gate_chain",
+      "sketch_strength": 0.5,
+      "subject": "heavy rusty iron gate chain with a brass padlock, single object against a dark wall, still life, nobody, plain black background",
       "style": "dark gothic oil painting, folk horror, dramatic rim lighting, deep shadows, muted earthy colors, painterly, game item icon",
-      "negative_extra": "candle, candles, fire, flame, table, scenery"
+      "negative_extra": "person, man, woman, face, head, hands, body, portrait, candle, fire, table, scenery, landscape"
     },
     {
       "id": "item_tijera_de_podar",
@@ -3209,13 +3239,15 @@
         128
       ],
       "post": {
-        "brightness": 1.4,
-        "contrast": 1.15
+        "brightness": 1.25,
+        "contrast": 1.1
       },
       "seed": 6805,
-      "subject": "pruning shears with red handles, isolated object, close-up, plain black background",
+      "sketch": "garden_shears",
+      "sketch_strength": 0.5,
+      "subject": "garden pruning shears with red handles, open steel blades, single object against a dark wall, still life, nobody, plain black background",
       "style": "dark gothic oil painting, folk horror, dramatic rim lighting, deep shadows, muted earthy colors, painterly, game item icon",
-      "negative_extra": "candle, candles, fire, flame, table, scenery"
+      "negative_extra": "person, man, woman, face, head, hands, body, portrait, candle, fire, table, scenery, landscape"
     },
     {
       "id": "item_papalote_de_navajillas",
@@ -3229,13 +3261,15 @@
         128
       ],
       "post": {
-        "brightness": 1.4,
-        "contrast": 1.15
+        "brightness": 1.25,
+        "contrast": 1.1
       },
       "seed": 6806,
-      "subject": "diamond shaped paper kite with long string tail tied with small razor blades, single object, plain black background",
+      "sketch": "razor_kite",
+      "sketch_strength": 0.5,
+      "subject": "diamond paper kite in red, blue, yellow and white, razor blades tied on its string tail, single object against a dark wall, still life, nobody, plain black background",
       "style": "dark gothic oil painting, folk horror, dramatic rim lighting, deep shadows, muted earthy colors, painterly, game item icon",
-      "negative_extra": "person, man, woman, face, hands, bird, bat, wings, animal, candle, candles, fire, flame, table, scenery"
+      "negative_extra": "person, man, woman, face, head, hands, body, portrait, candle, fire, table, scenery, landscape"
     },
     {
       "id": "item_cutacha_de_monte",
@@ -3249,13 +3283,15 @@
         128
       ],
       "post": {
-        "brightness": 1.4,
-        "contrast": 1.15
+        "brightness": 1.25,
+        "contrast": 1.1
       },
       "seed": 6807,
-      "subject": "short curved machete with leather grip, isolated object, close-up, plain black background",
+      "sketch": "bush_knife",
+      "sketch_strength": 0.5,
+      "subject": "short curved machete with wrapped leather grip, single object against a dark wall, still life, nobody, plain black background",
       "style": "dark gothic oil painting, folk horror, dramatic rim lighting, deep shadows, muted earthy colors, painterly, game item icon",
-      "negative_extra": "candle, candles, fire, flame, table, scenery"
+      "negative_extra": "person, man, woman, face, head, hands, body, portrait, candle, fire, table, scenery, landscape"
     },
     {
       "id": "item_lanza_de_pejibaye",
@@ -3269,13 +3305,15 @@
         128
       ],
       "post": {
-        "brightness": 1.4,
-        "contrast": 1.15
+        "brightness": 1.25,
+        "contrast": 1.1
       },
       "seed": 6808,
-      "subject": "spear made of spiny palm trunk, isolated object, close-up, plain black background",
+      "sketch": "palm_spear",
+      "sketch_strength": 0.5,
+      "subject": "spear made of dark palm wood covered in long black thorns, single object against a dark wall, still life, nobody, plain black background",
       "style": "dark gothic oil painting, folk horror, dramatic rim lighting, deep shadows, muted earthy colors, painterly, game item icon",
-      "negative_extra": "candle, candles, fire, flame, table, scenery"
+      "negative_extra": "person, man, woman, face, head, hands, body, portrait, candle, fire, table, scenery, landscape"
     },
     {
       "id": "item_picahielos_de_raspados",
@@ -3289,13 +3327,15 @@
         128
       ],
       "post": {
-        "brightness": 1.4,
-        "contrast": 1.15
+        "brightness": 1.25,
+        "contrast": 1.1
       },
       "seed": 6809,
-      "subject": "frosted ice pick with wooden handle, isolated object, close-up, plain black background",
+      "sketch": "ice_pick",
+      "sketch_strength": 0.5,
+      "subject": "frosted steel ice pick with wooden handle, red syrup dripping from the spike, single object against a dark wall, still life, nobody, plain black background",
       "style": "dark gothic oil painting, folk horror, dramatic rim lighting, deep shadows, muted earthy colors, painterly, game item icon",
-      "negative_extra": "candle, candles, fire, flame, table, scenery"
+      "negative_extra": "person, man, woman, face, head, hands, body, portrait, candle, fire, table, scenery, landscape"
     },
     {
       "id": "item_bate_de_guayacan",
@@ -3309,13 +3349,15 @@
         128
       ],
       "post": {
-        "brightness": 1.4,
-        "contrast": 1.15
+        "brightness": 1.25,
+        "contrast": 1.1
       },
       "seed": 6810,
-      "subject": "heavy dark hardwood club bat, isolated object, close-up, plain black background",
+      "sketch": "dark_bat",
+      "sketch_strength": 0.5,
+      "subject": "heavy polished dark hardwood bat with a cord grip, single object against a dark wall, still life, nobody, plain black background",
       "style": "dark gothic oil painting, folk horror, dramatic rim lighting, deep shadows, muted earthy colors, painterly, game item icon",
-      "negative_extra": "candle, candles, fire, flame, table, scenery"
+      "negative_extra": "person, man, woman, face, head, hands, body, portrait, candle, fire, table, scenery, landscape"
     },
     {
       "id": "item_bordon_de_peregrino",
@@ -3329,13 +3371,15 @@
         128
       ],
       "post": {
-        "brightness": 1.4,
-        "contrast": 1.15
+        "brightness": 1.25,
+        "contrast": 1.1
       },
       "seed": 6921,
-      "subject": "long wooden pilgrim staff with a small cross carved on top, lying flat on a stone floor, top-down view, still life, plain black background",
+      "sketch": "pilgrim_staff",
+      "sketch_strength": 0.5,
+      "subject": "wooden pilgrim staff topped by a cross, blue and white ribbons, small brass medal, single object against a dark wall, still life, nobody, plain black background",
       "style": "dark gothic oil painting, folk horror, dramatic rim lighting, deep shadows, muted earthy colors, painterly, game item icon",
-      "negative_extra": "person, man, woman, figure, hood, cloak, robe, monk, nun, face, hands, candle, candles, fire, flame, table, scenery"
+      "negative_extra": "person, man, woman, face, head, hands, body, portrait, candle, fire, table, scenery, landscape"
     },
     {
       "id": "item_garrocha_de_sabanero",
@@ -3349,13 +3393,15 @@
         128
       ],
       "post": {
-        "brightness": 1.4,
-        "contrast": 1.15
+        "brightness": 1.25,
+        "contrast": 1.1
       },
       "seed": 6812,
-      "subject": "long wooden cattle lance with iron point, isolated object, close-up, plain black background",
+      "sketch": "cattle_lance",
+      "sketch_strength": 0.5,
+      "subject": "long wooden cattle lance with steel point and red wool tassels, single object against a dark wall, still life, nobody, plain black background",
       "style": "dark gothic oil painting, folk horror, dramatic rim lighting, deep shadows, muted earthy colors, painterly, game item icon",
-      "negative_extra": "candle, candles, fire, flame, table, scenery"
+      "negative_extra": "person, man, woman, face, head, hands, body, portrait, candle, fire, table, scenery, landscape"
     },
     {
       "id": "item_navaja_de_barberia",
@@ -3369,13 +3415,15 @@
         128
       ],
       "post": {
-        "brightness": 1.4,
-        "contrast": 1.15
+        "brightness": 1.25,
+        "contrast": 1.1
       },
       "seed": 6813,
-      "subject": "folding straight razor with bone handle, isolated object, close-up, plain black background",
+      "sketch": "straight_razor",
+      "sketch_strength": 0.5,
+      "subject": "open straight razor, wide steel blade, bone handle, single object against a dark wall, still life, nobody, plain black background",
       "style": "dark gothic oil painting, folk horror, dramatic rim lighting, deep shadows, muted earthy colors, painterly, game item icon",
-      "negative_extra": "candle, candles, fire, flame, table, scenery"
+      "negative_extra": "person, man, woman, face, head, hands, body, portrait, candle, fire, table, scenery, landscape"
     },
     {
       "id": "item_antorcha_de_canfin",
@@ -3389,13 +3437,15 @@
         128
       ],
       "post": {
-        "brightness": 1.4,
-        "contrast": 1.15
+        "brightness": 1.25,
+        "contrast": 1.1
       },
       "seed": 6816,
-      "subject": "wooden torch with a burning oily rag wrapped at the top, bright orange flame, single object lying diagonally, isolated, close-up, plain black background",
+      "sketch": "oil_torch",
+      "sketch_strength": 0.5,
+      "subject": "wooden torch wrapped in an oily burning rag, bright orange flames, single object against a dark wall, still life, nobody, plain black background",
       "style": "dark gothic oil painting, folk horror, dramatic rim lighting, deep shadows, muted earthy colors, painterly, game item icon",
-      "negative_extra": "person, man, woman, face, hands, candle, candles, can, jar, table, scenery"
+      "negative_extra": "person, man, woman, face, head, hands, body, portrait, candle, table, scenery, landscape"
     },
     {
       "id": "item_hacha_de_lenatero",
@@ -3409,13 +3459,15 @@
         128
       ],
       "post": {
-        "brightness": 1.4,
-        "contrast": 1.15
+        "brightness": 1.25,
+        "contrast": 1.1
       },
       "seed": 6815,
-      "subject": "woodcutter axe with worn wooden handle, isolated object, close-up, plain black background",
+      "sketch": "felling_axe",
+      "sketch_strength": 0.5,
+      "subject": "woodcutter axe with steel head and worn wooden handle, single object against a dark wall, still life, nobody, plain black background",
       "style": "dark gothic oil painting, folk horror, dramatic rim lighting, deep shadows, muted earthy colors, painterly, game item icon",
-      "negative_extra": "candle, candles, fire, flame, table, scenery"
+      "negative_extra": "person, man, woman, face, head, hands, body, portrait, candle, fire, table, scenery, landscape"
     },
     {
       "id": "item_machete_de_zafra",
@@ -3429,13 +3481,15 @@
         128
       ],
       "post": {
-        "brightness": 1.4,
-        "contrast": 1.15
+        "brightness": 1.25,
+        "contrast": 1.1
       },
       "seed": 6816,
-      "subject": "wide heavy steel sugarcane machete blade with wooden grip, single object lying diagonally, isolated, close-up, plain black background",
+      "sketch": "cane_knife",
+      "sketch_strength": 0.5,
+      "subject": "wide heavy sugarcane machete with a hook on the back, wooden grip, single object against a dark wall, still life, nobody, plain black background",
       "style": "dark gothic oil painting, folk horror, dramatic rim lighting, deep shadows, muted earthy colors, painterly, game item icon",
-      "negative_extra": "person, man, woman, face, hands, candle, candles, fire, flame, table, scenery"
+      "negative_extra": "person, man, woman, face, head, hands, body, portrait, candle, fire, table, scenery, landscape"
     },
     {
       "id": "item_hoz_de_arrozal",
@@ -3449,13 +3503,15 @@
         128
       ],
       "post": {
-        "brightness": 1.4,
-        "contrast": 1.15
+        "brightness": 1.25,
+        "contrast": 1.1
       },
       "seed": 6817,
-      "subject": "curved harvest sickle, isolated object, close-up, plain black background",
+      "sketch": "sickle",
+      "sketch_strength": 0.5,
+      "subject": "curved harvest sickle with wooden handle, single object against a dark wall, still life, nobody, plain black background",
       "style": "dark gothic oil painting, folk horror, dramatic rim lighting, deep shadows, muted earthy colors, painterly, game item icon",
-      "negative_extra": "candle, candles, fire, flame, table, scenery"
+      "negative_extra": "person, man, woman, face, head, hands, body, portrait, candle, fire, table, scenery, landscape"
     },
     {
       "id": "item_arpon_de_tarcoles",
@@ -3469,13 +3525,15 @@
         128
       ],
       "post": {
-        "brightness": 1.4,
-        "contrast": 1.15
+        "brightness": 1.25,
+        "contrast": 1.1
       },
       "seed": 6818,
-      "subject": "fishing harpoon with barbed iron tip and rope, isolated object, close-up, plain black background",
+      "sketch": "harpoon",
+      "sketch_strength": 0.5,
+      "subject": "fishing harpoon with barbed steel head, wooden shaft and rope, single object against a dark wall, still life, nobody, plain black background",
       "style": "dark gothic oil painting, folk horror, dramatic rim lighting, deep shadows, muted earthy colors, painterly, game item icon",
-      "negative_extra": "candle, candles, fire, flame, table, scenery"
+      "negative_extra": "person, man, woman, face, head, hands, body, portrait, candle, fire, table, scenery, landscape"
     },
     {
       "id": "item_cuchillo_de_matanza",
@@ -3489,13 +3547,15 @@
         128
       ],
       "post": {
-        "brightness": 1.4,
-        "contrast": 1.15
+        "brightness": 1.25,
+        "contrast": 1.1
       },
       "seed": 6819,
-      "subject": "large butcher knife with wooden handle, isolated object, close-up, plain black background",
+      "sketch": "butcher_knife",
+      "sketch_strength": 0.5,
+      "subject": "large butcher knife with dark red blood on the blade, wooden handle, single object against a dark wall, still life, nobody, plain black background",
       "style": "dark gothic oil painting, folk horror, dramatic rim lighting, deep shadows, muted earthy colors, painterly, game item icon",
-      "negative_extra": "candle, candles, fire, flame, table, scenery"
+      "negative_extra": "person, man, woman, face, head, hands, body, portrait, candle, fire, table, scenery, landscape"
     },
     {
       "id": "item_pico_de_abangares",
@@ -3509,13 +3569,15 @@
         128
       ],
       "post": {
-        "brightness": 1.4,
-        "contrast": 1.15
+        "brightness": 1.25,
+        "contrast": 1.1
       },
       "seed": 6820,
-      "subject": "old rusty mining pickaxe, isolated object, close-up, plain black background",
+      "sketch": "pickaxe",
+      "sketch_strength": 0.5,
+      "subject": "old rusty mining pickaxe with wooden handle, single object against a dark wall, still life, nobody, plain black background",
       "style": "dark gothic oil painting, folk horror, dramatic rim lighting, deep shadows, muted earthy colors, painterly, game item icon",
-      "negative_extra": "candle, candles, fire, flame, table, scenery"
+      "negative_extra": "person, man, woman, face, head, hands, body, portrait, candle, fire, table, scenery, landscape"
     },
     {
       "id": "item_mazo_de_trapiche",
@@ -3529,13 +3591,15 @@
         128
       ],
       "post": {
-        "brightness": 1.4,
-        "contrast": 1.15
+        "brightness": 1.25,
+        "contrast": 1.1
       },
       "seed": 6821,
-      "subject": "huge wooden sledgehammer mallet with long handle, single object lying diagonally, isolated, close-up, plain black background",
+      "sketch": "wooden_mallet",
+      "sketch_strength": 0.5,
+      "subject": "huge wooden sledge mallet with iron bands, long handle, single object against a dark wall, still life, nobody, plain black background",
       "style": "dark gothic oil painting, folk horror, dramatic rim lighting, deep shadows, muted earthy colors, painterly, game item icon",
-      "negative_extra": "person, man, woman, face, hands, chair, furniture, candle, candles, fire, flame, table, scenery"
+      "negative_extra": "person, man, woman, face, head, hands, body, portrait, candle, fire, table, scenery, landscape"
     },
     {
       "id": "item_pararrayos_de_campanario",
@@ -3549,13 +3613,15 @@
         128
       ],
       "post": {
-        "brightness": 1.4,
-        "contrast": 1.15
+        "brightness": 1.25,
+        "contrast": 1.1
       },
       "seed": 6822,
-      "subject": "iron lightning rod spear with sparks, isolated object, close-up, plain black background",
+      "sketch": "lightning_rod",
+      "sketch_strength": 0.5,
+      "subject": "iron lightning rod with a copper ball, blue lightning sparks, single object against a dark wall, still life, nobody, plain black background",
       "style": "dark gothic oil painting, folk horror, dramatic rim lighting, deep shadows, muted earthy colors, painterly, game item icon",
-      "negative_extra": "candle, candles, fire, flame, table, scenery"
+      "negative_extra": "person, man, woman, face, head, hands, body, portrait, candle, fire, table, scenery, landscape"
     },
     {
       "id": "item_cuchilla_del_rincon",
@@ -3569,13 +3635,15 @@
         128
       ],
       "post": {
-        "brightness": 1.4,
-        "contrast": 1.15
+        "brightness": 1.25,
+        "contrast": 1.1
       },
       "seed": 6823,
-      "subject": "glowing red hot blade dagger smoking, isolated object, close-up, plain black background",
+      "sketch": "hot_blade",
+      "sketch_strength": 0.5,
+      "subject": "red hot glowing steel blade, dark handle, smoke, single object against a dark wall, still life, nobody, plain black background",
       "style": "dark gothic oil painting, folk horror, dramatic rim lighting, deep shadows, muted earthy colors, painterly, game item icon",
-      "negative_extra": "candle, candles, fire, flame, table, scenery"
+      "negative_extra": "person, man, woman, face, head, hands, body, portrait, candle, fire, table, scenery, landscape"
     },
     {
       "id": "item_crucifijo_de_hierro",
@@ -3589,13 +3657,15 @@
         128
       ],
       "post": {
-        "brightness": 1.4,
-        "contrast": 1.15
+        "brightness": 1.25,
+        "contrast": 1.1
       },
       "seed": 6824,
-      "subject": "heavy wrought iron cross used as a mace, isolated object, close-up, plain black background",
+      "sketch": "iron_cross",
+      "sketch_strength": 0.5,
+      "subject": "heavy ornate wrought iron cross with scrolls, leather wrapped grip, single object against a dark wall, still life, nobody, plain black background",
       "style": "dark gothic oil painting, folk horror, dramatic rim lighting, deep shadows, muted earthy colors, painterly, game item icon",
-      "negative_extra": "candle, candles, fire, flame, table, scenery"
+      "negative_extra": "person, man, woman, face, head, hands, body, portrait, candle, fire, table, scenery, landscape"
     },
     {
       "id": "item_trabuco_del_abuelo",
@@ -3609,13 +3679,15 @@
         128
       ],
       "post": {
-        "brightness": 1.4,
-        "contrast": 1.15
+        "brightness": 1.25,
+        "contrast": 1.1
       },
       "seed": 6825,
-      "subject": "antique flintlock blunderbuss gun with flared barrel and wooden stock, single object lying diagonally, isolated, close-up, plain black background",
+      "sketch": "blunderbuss",
+      "sketch_strength": 0.5,
+      "subject": "antique flintlock blunderbuss with flared steel barrel and wooden stock, single object against a dark wall, still life, nobody, plain black background",
       "style": "dark gothic oil painting, folk horror, dramatic rim lighting, deep shadows, muted earthy colors, painterly, game item icon",
-      "negative_extra": "person, man, woman, face, hands, candle, candles, fire, flame, table, scenery"
+      "negative_extra": "person, man, woman, face, head, hands, body, portrait, candle, fire, table, scenery, landscape"
     },
     {
       "id": "item_machete_templado",
@@ -3629,13 +3701,15 @@
         128
       ],
       "post": {
-        "brightness": 1.4,
-        "contrast": 1.15
+        "brightness": 1.25,
+        "contrast": 1.1
       },
       "seed": 7600,
-      "subject": "long steel machete with a silvery blade dripping holy water, small cross etched near the wooden handle, single object lying diagonally, isolated, close-up, plain black background",
+      "sketch": "machete_holy_water",
+      "sketch_strength": 0.5,
+      "subject": "silvery polished steel machete with drops of holy water, small etched cross, single object against a dark wall, still life, nobody, plain black background",
       "style": "dark gothic oil painting, folk horror, dramatic rim lighting, deep shadows, muted earthy colors, painterly, game item icon",
-      "negative_extra": "person, man, woman, face, hands, candle, candles, fire, flame, table, scenery"
+      "negative_extra": "person, man, woman, face, head, hands, body, portrait, candle, fire, table, scenery, landscape"
     },
     {
       "id": "item_mandador_del_porton",
@@ -3649,13 +3723,15 @@
         128
       ],
       "post": {
-        "brightness": 1.4,
-        "contrast": 1.15
+        "brightness": 1.25,
+        "contrast": 1.1
       },
       "seed": 7610,
-      "subject": "coiled leather bullwhip braided with rusty barbed wire, wooden handle, single object lying diagonally, isolated, close-up, plain black background",
+      "sketch": "barbed_whip",
+      "sketch_strength": 0.5,
+      "subject": "coiled leather bullwhip braided with rusty barbed wire, single object against a dark wall, still life, nobody, plain black background",
       "style": "dark gothic oil painting, folk horror, dramatic rim lighting, deep shadows, muted earthy colors, painterly, game item icon",
-      "negative_extra": "person, man, woman, face, hands, candle, candles, fire, flame, table, scenery"
+      "negative_extra": "person, man, woman, face, head, hands, body, portrait, candle, fire, table, scenery, landscape"
     },
     {
       "id": "item_trabuco_de_azufre",
@@ -3669,13 +3745,15 @@
         128
       ],
       "post": {
-        "brightness": 1.4,
-        "contrast": 1.15
+        "brightness": 1.25,
+        "contrast": 1.1
       },
       "seed": 7620,
-      "subject": "antique flintlock blunderbuss with a brass flared barrel, yellow sulfur powder and smoke at the muzzle, single object lying diagonally, isolated, close-up, plain black background",
+      "sketch": "sulfur_blunderbuss",
+      "sketch_strength": 0.5,
+      "subject": "antique brass blunderbuss with flared barrel full of yellow sulfur powder, yellow smoke, single object against a dark wall, still life, nobody, plain black background",
       "style": "dark gothic oil painting, folk horror, dramatic rim lighting, deep shadows, muted earthy colors, painterly, game item icon",
-      "negative_extra": "person, man, woman, face, hands, candle, candles, fire, flame, table, scenery"
+      "negative_extra": "person, man, woman, face, head, hands, body, portrait, candle, fire, table, scenery, landscape"
     },
     {
       "id": "item_pluma_del_notario",
@@ -3689,13 +3767,15 @@
         128
       ],
       "post": {
-        "brightness": 1.4,
-        "contrast": 1.15
+        "brightness": 1.25,
+        "contrast": 1.1
       },
       "seed": 7630,
-      "subject": "long sharp iron quill pen like a dagger, ink-stained black nib, single object lying diagonally, isolated, close-up, plain black background",
+      "sketch": "quill_dagger",
+      "sketch_strength": 0.5,
+      "subject": "iron feather quill pen shaped like a dagger, sharp black nib, purple ink, single object against a dark wall, still life, nobody, plain black background",
       "style": "dark gothic oil painting, folk horror, dramatic rim lighting, deep shadows, muted earthy colors, painterly, game item icon",
-      "negative_extra": "person, man, woman, face, hands, candle, candles, fire, flame, table, scenery"
+      "negative_extra": "person, man, woman, face, head, hands, body, portrait, candle, fire, table, scenery, landscape"
     },
     {
       "id": "item_coraza_de_basalto",
@@ -3857,13 +3937,15 @@
         128
       ],
       "post": {
-        "brightness": 1.4,
-        "contrast": 1.15
+        "brightness": 1.25,
+        "contrast": 1.1
       },
       "seed": 6826,
-      "subject": "heavy black iron chain in a coil, glowing red hot links, single object lying diagonally, isolated, close-up, plain black background",
+      "sketch": "cadejo_chain",
+      "sketch_strength": 0.5,
+      "subject": "coiled black iron chain with a spiked collar, some links glowing red hot, single object against a dark wall, still life, nobody, plain black background",
       "style": "dark gothic oil painting, folk horror, dramatic rim lighting, deep shadows, muted earthy colors, painterly, game item icon",
-      "negative_extra": "person, man, woman, face, hands, demon, creature, eyes, skull, candle, candles, fire, flame, table, scenery"
+      "negative_extra": "person, man, woman, face, head, hands, body, portrait, candle, fire, table, scenery, landscape"
     },
     {
       "id": "item_saco_de_gangoche",
@@ -3880,7 +3962,7 @@
         "brightness": 1.2,
         "contrast": 1.1
       },
-      "seed": 6827,
+      "seed": 6828,
       "sketch": "tunic_sack",
       "sketch_strength": 0.42,
       "subject": "rough brown burlap coffee sack tunic with two torn arm holes, printed coffee branch, empty, hanging on an iron hook, still life, nobody, plain black background",
@@ -4401,10 +4483,10 @@
         128
       ],
       "post": {
-        "brightness": 1.4,
-        "contrast": 1.15
+        "brightness": 1.5,
+        "contrast": 1.12
       },
-      "seed": 6851,
+      "seed": 6852,
       "sketch": "shirt_chain",
       "sketch_strength": 0.5,
       "subject": "steel chainmail shirt with heavy iron chains and a brass padlock across the chest, empty, hanging on an iron hook, still life, nobody, plain black background",
