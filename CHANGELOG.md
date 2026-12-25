@@ -15,6 +15,8 @@ Versión chica: solo cambian los dibujos del equipo. Las partidas de la 0.8.1 si
 
 ### Dev notes
 - P8-08, P8-13: 144 item icons redrawn (40 armors, 41 weapons, 63 accessories), each painted by `tools/sd_local.py` over its own rough drawing in `tools/item_sketches.py`, `weapon_sketches.py` or `accessory_sketches.py`. How to add one: `.cursor/rules/stable-diffusion-assets.mdc`.
+- P8-14: nothing else in the game changed since 0.8.1-beta: no code, no data. Save version 25 (unchanged).
+- Verified (doc 14 §2): validator 0 errors, 2 known picture warnings; 74/74 tests with the fixed seed and 74/74 with random ones; performance probe within budget; soak 24 whole campaigns, 1,312 expeditions over every region and difficulty, 100% crash-free; screenshot diff against 0.8.1-beta: 27 of 29 screens the same, the Taller and the Feria changed (the new icons). Not verified: a real player save, a person playing the builds.
 
 ## [0.8.1-beta] — 2026-12-24
 
