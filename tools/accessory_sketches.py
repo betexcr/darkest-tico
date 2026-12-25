@@ -1199,8 +1199,9 @@ def medical_folder():
     p.poly([(140, 146), (222, 139), (226, 204), (144, 211)], (236, 230, 214))
     for i in range(3):
         p.line([(152, 160 + i * 15), (214 - i * 9, 155 + i * 15)], (90, 86, 80), 4)
-    p.line([(300, 150), (300, 206)], (176, 34, 36), 17)  # a red cross stamp
-    p.line([(272, 178), (328, 178)], (176, 34, 36), 17)
+    p.oval(312, 182, 46, 34, None, (48, 84, 140), 7)  # a blue office stamp (never a red cross: the emblem is protected)
+    p.line([(284, 174), (340, 170)], (48, 84, 140), 6)
+    p.line([(284, 192), (340, 188)], (48, 84, 140), 6)
     p.line(_arc(168, 100, 13, 32, 180, 360), IRON_LIGHT, 6)
     p.line([(155, 100), (155, 140)], IRON_LIGHT, 6)
     p.line([(181, 100), (181, 128)], IRON_LIGHT, 6)
