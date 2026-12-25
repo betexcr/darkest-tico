@@ -32,7 +32,8 @@ Newest entry first. Every agent session ends by adding an entry here (rules: [..
   - Traje de mascarada is the gown only, without the giant head: a face would read as a person. The Medallita de la Negrita shows a crowned little statue with no features.
   - Expediente de don Rafael has a blue stamp, not a red cross: that emblem is protected and games have been asked to remove it.
 - **Decisions needed:** still open from 127: is the Sabanero's tan vest fine, or should it be blue? P6-25: the zompopas portrait is still the old one.
-- **Next step:** the owner looks at the icons in the Taller, the Feria and a hero sheet, and says whether to merge this branch into `main`. An icon to change: edit its drawing in the sketch file, then `sd_local.py --bf16 --only item_<id> --try-seeds 3 --preview-dir <dir>`, copy the pick with its metadata and set its `seed`. Then the press key art, as entry 127 says (`--only press_key_art press_capsule_tall --try-seeds 4`).
+- **Merged:** into `main` on the owner's word (2026-12-25, fast-forward). `release/0.8.1-beta` was not touched, so its draft does not have these icons.
+- **Next step:** the owner looks at the icons in the Taller, the Feria and a hero sheet. An icon to change: edit its drawing in the sketch file, then `sd_local.py --bf16 --only item_<id> --try-seeds 3 --preview-dir <dir>`, copy the pick with its metadata and set its `seed`. Then the press key art, as entry 127 says (`--only press_key_art press_capsule_tall --try-seeds 4`).
 
 ## 2026-12-24 (130) — P8-12 — the 0.8.1-beta draft rebuilt with the new poses and the symbol font
 - **Agent / branch:** Claude Code (owner's Windows PC) / `release/0.8.1-beta` (8791730, what the draft holds); this entry is on `betomm/blissful-dijkstra-f06pdx`, because a push to the release branch rebuilds the draft.
