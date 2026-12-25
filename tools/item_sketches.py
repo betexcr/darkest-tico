@@ -1169,12 +1169,13 @@ def tunic_sack():
     _hanger(p, half=92)
     p.poly([(150, 128), (362, 128), (372, 210), (360, 236), (376, 462), (136, 462), (152, 236), (140, 210)], c)
     p.poly([(214, 122), (298, 122), (280, 160), (256, 168), (232, 160)], (24, 18, 14))
-    for s in (-1, 1):  # torn arm holes
-        p.oval(256 + s * 98, 190, 17, 34, (26, 20, 16), _tone(c, 0.6), 4)
-    for y in range(146, 460, 9):  # the coarse weave
-        p.line([(150, y), (362, y)], _tone(c, 0.86), 2)
-    for x in range(150, 368, 9):
-        p.line([(x, 240), (x, 458)], _tone(c, 1.12), 2)
+    rnd = random.Random(2)
+    for _ in range(2600):  # rough cloth: short loose threads, a drawn grid comes out as a net
+        x, y = rnd.randint(150, 360), rnd.randint(140, 458)
+        p.line([(x, y), (x + rnd.choice((0, 7)), y + rnd.choice((0, 7)))], _tone(c, rnd.uniform(0.75, 1.2)), 1)
+    for s in (-1, 1):  # holes cut for the arms
+        p.oval(256 + s * 108, 186, 13, 40, (22, 17, 13))
+        p.line([(256 + s * 92, 150), (256 + s * 88, 186), (256 + s * 92, 224)], _tone(c, 0.6), 5)
     green = (52, 74, 50)  # a faded coffee branch, no words
     p.line([(256, 262), (250, 390)], green, 8)
     for x, y, k in ((226, 300, -1), (282, 292, 1), (222, 346, -1), (284, 340, 1)):

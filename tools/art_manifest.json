@@ -1030,8 +1030,8 @@
         128
       ],
       "post": {
-        "brightness": 1.4,
-        "contrast": 1.15
+        "brightness": 1.1,
+        "contrast": 1.05
       },
       "seed": 6210,
       "sketch": "shirt_cotton",
@@ -1944,10 +1944,10 @@
         128
       ],
       "post": {
-        "brightness": 1.4,
-        "contrast": 1.15
+        "brightness": 1.2,
+        "contrast": 1.1
       },
-      "seed": 6315,
+      "seed": 6316,
       "sketch": "jacket_wind",
       "sketch_strength": 0.55,
       "subject": "light turquoise nylon windbreaker jacket with a zipper, empty, hanging on an iron hook, still life, nobody, plain black background",
@@ -1966,8 +1966,8 @@
         128
       ],
       "post": {
-        "brightness": 1.4,
-        "contrast": 1.15
+        "brightness": 1.25,
+        "contrast": 1.1
       },
       "seed": 6316,
       "sketch": "cloak_procession",
@@ -3877,15 +3877,15 @@
         128
       ],
       "post": {
-        "brightness": 1.4,
-        "contrast": 1.15
+        "brightness": 1.2,
+        "contrast": 1.1
       },
       "seed": 6827,
       "sketch": "tunic_sack",
-      "sketch_strength": 0.55,
-      "subject": "sleeveless burlap coffee sack tunic with a printed coffee branch, empty, hanging on an iron hook, still life, nobody, plain black background",
+      "sketch_strength": 0.5,
+      "subject": "rough brown burlap coffee sack with arm holes, printed coffee branch, empty, hanging on an iron hook, still life, nobody, plain black background",
       "style": "dark gothic oil painting, folk horror, dramatic rim lighting, deep shadows, muted earthy colors, painterly, game item icon",
-      "negative_extra": "person, man, woman, face, head, hands, body, mannequin, portrait, wearing, candle, fire, table, scenery"
+      "negative_extra": "net, lace, crochet, text, signature, person, man, woman, face, head, hands, body, mannequin, portrait, wearing, candle, fire, table, scenery"
     },
     {
       "id": "item_gabacha_de_pulperia",
@@ -3921,10 +3921,10 @@
         128
       ],
       "post": {
-        "brightness": 1.4,
-        "contrast": 1.15
+        "brightness": 1.25,
+        "contrast": 1.1
       },
-      "seed": 6829,
+      "seed": 6830,
       "sketch": "jacket_denim",
       "sketch_strength": 0.55,
       "subject": "worn blue denim jacket, empty, hanging on an iron hook, still life, nobody, plain black background",
@@ -4185,10 +4185,10 @@
         128
       ],
       "post": {
-        "brightness": 1.4,
-        "contrast": 1.15
+        "brightness": 1.25,
+        "contrast": 1.1
       },
-      "seed": 6842,
+      "seed": 6843,
       "sketch": "overalls_ice",
       "sketch_strength": 0.55,
       "subject": "dark blue electrician coveralls with a tool belt, empty, hanging on an iron hook, still life, nobody, plain black background",
@@ -4229,10 +4229,10 @@
         128
       ],
       "post": {
-        "brightness": 1.4,
-        "contrast": 1.15
+        "brightness": 1.15,
+        "contrast": 1.08
       },
-      "seed": 6843,
+      "seed": 6844,
       "sketch": "coat_trench",
       "sketch_strength": 0.55,
       "subject": "long beige belted detective trench coat, empty, hanging on an iron hook, still life, nobody, plain black background",
@@ -4273,8 +4273,8 @@
         128
       ],
       "post": {
-        "brightness": 1.4,
-        "contrast": 1.15
+        "brightness": 1.25,
+        "contrast": 1.08
       },
       "seed": 6845,
       "sketch": "coat_fire",
