@@ -863,6 +863,246 @@ def vest_safety():
     return p.done()
 
 
+def jacket_bolero():
+    c, silver = (44, 42, 52), (206, 208, 216)
+    p = _coat(c, (96, 24, 28), 322, 0.96, silver, 356)
+    p.poly([(214, 110), (298, 110), (276, 330), (236, 330)], (96, 24, 28))  # open front, red lining
+    for s in (-1, 1):
+        for i in range(9):  # silver scrolls down both edges
+            y = 136 + i * 21
+            p.oval(256 + s * (40 - i * 1.4 + 14), y, 10, 9, None, silver, 4)
+            p.oval(256 + s * (40 - i * 1.4 + 32), y + 9, 6, 6, None, silver, 3)
+        p.line([(256 + s * 44, 112), (256 + s * 24, 322)], silver, 6)
+        p.line([(256 + s * 24, 322), (256 + s * 96, 316)], silver, 6)
+        for i in range(5):
+            p.oval(256 + s * (40 - i * 3), 180 + i * 32, 6, 6, silver, (120, 120, 128), 2)
+        for i in range(4):  # shoulder and cuff
+            p.oval(256 + s * (100 + i * 7), 146 + i * 20, 8, 8, None, silver, 3)
+            p.oval(256 + s * 138, 338 - i * 17, 8, 7, None, silver, 3)
+    return p.done()
+
+
+def coat_frost():
+    c, wool, ice = (62, 92, 66), (208, 200, 180), (206, 226, 238)
+    p = _coat(c, wool, 440, 1.1, wool)
+    rnd = random.Random(4)
+    for s in (-1, 1):  # fleece collar
+        for i in range(12):
+            for _ in range(3):
+                p.oval(256 + s * (52 - i * 3.6) + rnd.randint(-9, 9), 112 + i * 11 + rnd.randint(-5, 5), 11, 10, _tone(wool, rnd.uniform(0.75, 1.1)))
+    for y in (280, 326, 372):
+        p.line([(238, y), (274, y)], (110, 72, 40), 11)  # toggles
+    for x in (172, 282):
+        p.box(x, 340, x + 56, 396, 5, _tone(c, 1.15), _tone(c, 0.5), 4)
+    for s in (-1, 1):  # frost on the shoulders, icicles at the hems
+        for _ in range(45):
+            t = rnd.random()
+            p.oval(256 + s * (60 + 70 * t), 128 + 62 * t + rnd.randint(-4, 24), 4, 3, ice)
+    for i in range(16):
+        x = 156 + i * 13
+        p.poly([(x - 5, 440), (x + 5, 440), (x, 456 + (i * 7) % 24)], ice)
+    return p.done()
+
+
+def wetsuit():
+    c, blue = (46, 50, 58), (52, 128, 190)
+    p = Pad()
+    _hanger(p, half=74)
+    for s in (-1, 1):
+        p.poly([(256 + s * 60, 116), (256 + s * 92, 138), (256 + s * 122, 250), (256 + s * 132, 340), (256 + s * 100, 344), (256 + s * 80, 240)], _tone(c, 0.95))
+        p.line([(256 + s * 98, 160), (256 + s * 114, 332)], blue, 9)
+        p.poly([(256 + s * 1, 320), (256 + s * 72, 300), (256 + s * 74, 400), (256 + s * 62, 490), (256 + s * 22, 490)], _tone(c, 0.95))
+        p.line([(256 + s * 64, 306), (256 + s * 66, 400), (256 + s * 56, 484)], blue, 9)
+        p.line([(256 + s * 40, 330), (256 + s * 40, 470)], (120, 128, 140), 5)
+    p.poly([(222, 100), (290, 100), (346, 136), (326, 240), (330, 318), (256, 338), (182, 318), (186, 240), (166, 136)], c)
+    p.poly([(228, 96), (284, 96), (276, 128), (236, 128)], (14, 14, 16))
+    p.line([(228, 98), (236, 128), (276, 128), (284, 98)], (110, 116, 126), 7)
+    p.line([(256, 130), (256, 270)], (176, 182, 190), 5)
+    for s in (-1, 1):
+        p.line([(256 + s * 62, 130), (256 + s * 46, 220), (256 + s * 62, 312)], blue, 11)
+        p.line([(256 + s * 24, 150), (256 + s * 22, 240)], (112, 120, 132), 5)
+    return p.done()
+
+
+def costume_mascarada():
+    p = Pad()
+    _hanger(p, y=76, half=70)
+    red, yellow, green, blue = (184, 44, 40), (222, 176, 48), (52, 134, 76), (50, 92, 168)
+    for s in (-1, 1):  # empty puffed sleeves with ribbons
+        p.poly([(256 + s * 50, 112), (256 + s * 104, 122), (256 + s * 132, 176), (256 + s * 156, 280), (256 + s * 164, 336), (256 + s * 114, 342), (256 + s * 90, 230)], blue)
+        p.oval(256 + s * 96, 154, 34, 36, _tone(blue, 1.25))
+        p.line([(256 + s * 166, 332), (256 + s * 112, 340)], yellow, 15)
+        p.line([(256 + s * 134, 232), (256 + s * 98, 244)], yellow, 9)
+        for i, c in enumerate((red, yellow, green)):
+            p.line([(256 + s * (124 + i * 14), 340), (256 + s * (120 + i * 17), 402 + i * 7)], c, 8)
+    p.poly([(202, 112), (310, 112), (334, 244), (424, 488), (88, 488), (178, 244)], red)
+    for i, c in enumerate((yellow, green, blue, yellow)):  # flounces
+        y = 298 + i * 48
+        w = 78 + (y - 244) * 0.37
+        p.line([(256 - w, y), (256 + w, y)], c, 20)
+        for k in range(int(w * 2 / 24) + 1):
+            p.oval(256 - w + 6 + k * 24, y + 11, 12, 9, _tone(c, 0.8))
+    p.line([(180, 246), (332, 246)], yellow, 13)
+    p.line([(256, 140), (256, 240)], yellow, 9)
+    for y in (160, 188, 216):
+        p.oval(256, y, 11, 11, green, yellow, 4)
+    for i in range(8):  # collar ruffle round an empty neck
+        a = math.pi * i / 7
+        p.oval(256 - 56 * math.cos(a), 114 + 24 * math.sin(a), 15, 14, (226, 214, 190) if i % 2 else yellow)
+    p.oval(256, 110, 36, 14, (14, 10, 12))
+    return p.done()
+
+
+def plate_leather():
+    c = (134, 80, 42)
+    p = Pad()
+    p.line([(256, 6), (256, 44)], IRON, 9)
+    p.d.arc([234 * K, 40 * K, 278 * K, 88 * K], 270, 170, fill=IRON_LIGHT, width=8 * K)
+    for s in (-1, 1):
+        p.line([(256 + s * 4, 84), (256 + s * 84, 150)], _tone(c, 0.6), 30)
+        p.line([(256 + s * 4, 84), (256 + s * 84, 150)], _tone(c, 0.95), 20)
+        p.box(256 + s * 58 - 13, 118, 256 + s * 58 + 13, 142, 4, None, BRASS_LIGHT, 5)
+        for y in (250, 330):  # side straps with buckles
+            p.line([(256 + s * 120, y), (256 + s * 168, y + 12)], _tone(c, 0.7), 18)
+            p.box(256 + s * 148 - 11, y - 6, 256 + s * 148 + 11, y + 24, 4, None, BRASS_LIGHT, 5)
+    body = [(152, 142), (206, 134), (256, 186), (306, 134), (360, 142), (382, 220), (368, 340), (346, 440), (166, 440), (144, 340), (130, 220)]
+    p.poly(body, _tone(c, 0.5))
+    p.poly([(256 + (x - 256) * 0.95, 290 + (y - 290) * 0.96) for x, y in body], c)
+    p.line([(256, 196), (256, 432)], _tone(c, 0.5), 7)
+    p.line([(264, 200), (264, 430)], _tone(c, 1.4), 4)
+    for s in (-1, 1):
+        p.line([(256 + s * 22, 250), (256 + s * 70, 274), (256 + s * 114, 240)], _tone(c, 0.5), 7)
+        p.line([(256 + s * 22, 258), (256 + s * 70, 282), (256 + s * 114, 248)], _tone(c, 1.4), 4)
+    for y in (330, 384):
+        p.line([(146, y), (366, y)], _tone(c, 0.55), 6)
+    for x, y in ((160, 160), (352, 160), (146, 220), (366, 220), (152, 310), (360, 310), (166, 362), (346, 362), (174, 424), (338, 424)):
+        p.oval(x, y, 6, 6, BRASS_LIGHT, BRASS_DARK, 2)
+    return p.done()
+
+
+def robe_monk():
+    c, cord = (112, 76, 50), (222, 212, 184)
+    p = _coat(c, _tone(c, 0.35), 480, 1.2, None, 372, under=False)
+    p.poly([(206, 112), (306, 112), (340, 440), (354, 484), (158, 484), (172, 440)], c)
+    p.poly([(178, 118), (212, 96), (300, 96), (334, 118), (320, 170), (256, 206), (192, 170)], _tone(c, 1.2))  # hood fallen back
+    p.poly([(216, 104), (296, 104), (282, 146), (256, 160), (230, 146)], _tone(c, 0.3))
+    _folds(p, (196, 228, 284, 312), 330, 474, c, 1.25)
+    p.line([(172, 306), (256, 314), (340, 306)], _tone(cord, 0.6), 17)
+    p.line([(172, 304), (256, 312), (340, 304)], cord, 11)
+    for x, y in ((226, 446), (244, 420)):
+        p.line([(236, 314), (x, y)], cord, 9)
+        for k in (0.45, 0.65, 0.85):  # the three knots
+            p.oval(236 + (x - 236) * k, 314 + (y - 314) * k, 9, 8, _tone(cord, 0.85), _tone(cord, 0.5), 2)
+    return p.done()
+
+
+def vest_tactical():
+    c = (62, 66, 68)
+    p = Pad()
+    _hanger(p, half=80)
+    for s in (-1, 1):
+        p.line([(256 + s * 62, 112), (256 + s * 66, 190)], _tone(c, 0.8), 40)
+        p.box(256 + s * 65 - 17, 150, 256 + s * 65 + 17, 168, 3, (30, 32, 34), (130, 134, 138), 3)
+        p.line([(256 + s * 100, 330), (256 + s * 122, 330)], _tone(c, 0.7), 62)  # side bands
+    p.poly([(182, 172), (330, 172), (362, 214), (362, 440), (150, 440), (150, 214)], c)
+    p.box(188, 188, 324, 250, 6, _tone(c, 1.35), _tone(c, 0.5), 4)
+    p.box(206, 202, 306, 234, 3, (28, 30, 32))
+    for y in (262, 276):
+        p.line([(158, y), (354, y)], _tone(c, 1.5), 6)
+    for i in range(3):  # magazine pouches
+        x = 160 + i * 66
+        p.box(x, 296, x + 58, 376, 6, _tone(c, 1.25), _tone(c, 0.45), 4)
+        p.box(x - 2, 290, x + 60, 322, 6, _tone(c, 1.5), _tone(c, 0.45), 4)
+        p.oval(x + 29, 314, 4, 4, (170, 174, 178))
+    for x in (160, 262):
+        p.box(x, 388, x + 90, 432, 6, _tone(c, 1.2), _tone(c, 0.45), 4)
+        p.line([(x + 6, 402), (x + 84, 402)], _tone(c, 0.5), 4)
+    return p.done()
+
+
+def shirt_chain():
+    p = Pad()
+    _hanger(p)
+    dark, link = (34, 34, 40), (138, 138, 146)
+    shape = [(208, 108), (170, 126), (116, 160), (84, 262), (138, 282), (160, 220), (156, 420), (356, 420), (352, 220), (374, 282), (428, 262), (396, 160), (342, 126), (304, 108), (286, 146), (226, 146)]
+    p.poly(shape, dark)
+    mask = Image.new("L", p.im.size, 0)
+    ImageDraw.Draw(mask).polygon(_xy(shape), fill=255)
+    mail = p.im.copy()
+    d = ImageDraw.Draw(mail)
+    for r, y in enumerate(range(112, 424, 17)):  # rows of big gate links
+        for x in range(78 + (r % 2) * 12, 440, 24):
+            t = 1.35 if (r + x // 24) % 5 == 0 else 1.0
+            d.ellipse([(x - 13) * K, (y - 8) * K, (x + 13) * K, (y + 8) * K], outline=_tone(link, t), width=5 * K)
+    p.im.paste(mail, (0, 0), mask)
+    p.line([(208, 108), (226, 146), (286, 146), (304, 108)], (180, 180, 188), 8)
+    for i, x in enumerate(range(164, 352, 23)):  # chain ends hanging from the hem
+        for k in range(2 + i % 3):
+            p.oval(x, 430 + k * 18, 7 if k % 2 else 4, 11, None, link, 4)
+    p.box(236, 270, 276, 312, 5, (120, 82, 44), (196, 160, 90), 4)  # the padlock of the gate
+    p.d.arc([242 * K, 246 * K, 270 * K, 290 * K], 180, 360, fill=(170, 170, 176), width=6 * K)
+    p.oval(256, 288, 5, 6, INK)
+    return p.done()
+
+
+def chasuble():
+    c, gold, gold_dark = (232, 226, 208), (216, 172, 74), (140, 98, 34)
+    p = Pad()
+    _hanger(p, half=88)
+    p.poly([(224, 110), (160, 140), (92, 290), (104, 400), (172, 468), (256, 482), (340, 468), (408, 400), (420, 290), (352, 140), (288, 110), (256, 146)], c)
+    rim = [(160, 142), (94, 290), (106, 400), (174, 466), (256, 480), (338, 466), (406, 400), (418, 290), (352, 142)]
+    p.line(rim, gold, 13)
+    _folds(p, (176, 206, 306, 336), 190, 430, (190, 182, 160), 1.35)
+    p.line([(256, 150), (256, 474)], gold_dark, 50)
+    p.line([(256, 150), (256, 474)], gold, 42)
+    p.line([(160, 148), (256, 246), (352, 148)], gold_dark, 34)
+    p.line([(160, 148), (256, 246), (352, 148)], gold, 27)
+    for y in range(290, 470, 34):
+        p.oval(256, y, 11, 11, None, gold_dark, 4)
+    p.oval(256, 238, 38, 38, (244, 238, 220), gold_dark, 5)
+    p.line([(256, 212), (256, 264)], (150, 36, 34), 11)
+    p.line([(236, 230), (276, 230)], (150, 36, 34), 11)
+    p.poly([(224, 108), (288, 108), (256, 144)], (20, 16, 16))
+    return p.done()
+
+
+def cassock():
+    c = (52, 52, 58)
+    p = _coat(c, INK, 482, 1.18, (222, 220, 212), under=False)
+    p.poly([(210, 108), (302, 108), (300, 300), (212, 300)], c)
+    p.box(222, 98, 290, 124, 5, (34, 34, 38))
+    p.box(242, 98, 270, 124, 2, (232, 230, 222))  # the white collar
+    p.line([(256, 126), (256, 480)], (18, 18, 20), 5)
+    for y in range(142, 470, 21):
+        p.oval(263, y, 4, 4, (150, 150, 156))
+    for x, y, w, h, t in ((176, 300, 50, 54, (104, 84, 66)), (288, 366, 58, 50, (84, 96, 112)), (182, 408, 44, 40, (122, 108, 88)), (292, 196, 40, 42, (96, 74, 62))):
+        p.box(x, y, x + w, y + h, 2, t)  # patches with big stitches
+        for i in range(5):
+            for yy in (y, y + h):
+                p.line([(x + 4 + i * (w - 8) / 4, yy - 6), (x + 4 + i * (w - 8) / 4, yy + 6)], (206, 198, 180), 3)
+            for xx in (x, x + w):
+                p.line([(xx - 6, y + 4 + i * (h - 8) / 4), (xx + 6, y + 4 + i * (h - 8) / 4)], (206, 198, 180), 3)
+    return p.done()
+
+
+def vest_cowhide():
+    c = (142, 88, 46)
+    p = _vest(c, (40, 26, 18))
+    for s in (-1, 1):
+        k = 1.0 if s < 0 else 0.86
+        p.line([(256 + s * 42, 114), (256 + s * 3, 236), (256 + s * 3, 446)], _tone(c, 0.55), 9)
+        for i in range(13):  # rough stitching
+            y = 246 + i * 15.5
+            p.line([(256 + s * 12, y), (256 + s * 22, y + 7)], (222, 194, 146), 4)
+        p.box(256 + s * 58 - 34, 330, 256 + s * 58 + 34, 392, 5, _tone(c, 1.15 * k), _tone(c, 0.5), 4)
+        p.poly([(256 + s * 58 - 36, 326), (256 + s * 58 + 36, 326), (256 + s * 58 + 30, 350), (256 + s * 58, 360), (256 + s * 58 - 30, 350)], _tone(c, 1.3 * k))
+        p.oval(256 + s * 58, 348, 5, 5, BRASS_LIGHT)
+        p.line([(256 + s * 98, 170), (256 + s * 90, 260), (256 + s * 104, 430)], _tone(c, 0.6), 6)
+    for y in (270, 312):
+        p.line([(236, y), (278, y + 6)], (90, 54, 30), 9)
+    return p.done()
+
+
 SKETCHES = {"domino": domino, "ace": ace, "horseshoe": horseshoe, "nail": nail, "keys": keys, "radio": radio, "cowbell": cowbell, "spur": spur,
             "handbell": handbell, "chalk": chalk, "bulb": bulb, "cartridge": cartridge, "brush": brush, "candy": candy,
             "mallet": mallet, "gourd": gourd, "splinter": splinter, "dark_cowbell": dark_cowbell,
@@ -870,7 +1110,10 @@ SKETCHES = {"domino": domino, "ace": ace, "horseshoe": horseshoe, "nail": nail, 
             "vest_quilted": vest_quilted, "vest_adobe": vest_adobe, "poncho_striped": poncho_striped, "poncho_ash": poncho_ash,
             "cape_rubber": cape_rubber, "cloak_cofradia": cloak_cofradia, "cloak_waxed": cloak_waxed, "plate_basalt": plate_basalt, "vest_fur": vest_fur,
             "apron": apron, "vest_rope": vest_rope, "lace_veil": lace_veil, "coat_doctor": coat_doctor, "jacket_fringe": jacket_fringe,
-            "suit_beekeeper": suit_beekeeper, "vest_tins": vest_tins, "bib_overalls": bib_overalls, "vest_safety": vest_safety}
+            "suit_beekeeper": suit_beekeeper, "vest_tins": vest_tins, "bib_overalls": bib_overalls, "vest_safety": vest_safety,
+            "jacket_bolero": jacket_bolero, "coat_frost": coat_frost, "wetsuit": wetsuit, "costume_mascarada": costume_mascarada,
+            "plate_leather": plate_leather, "robe_monk": robe_monk, "vest_tactical": vest_tactical, "shirt_chain": shirt_chain,
+            "chasuble": chasuble, "cassock": cassock, "vest_cowhide": vest_cowhide}
 
 
 if __name__ == "__main__":

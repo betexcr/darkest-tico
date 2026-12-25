@@ -1054,7 +1054,9 @@
         "contrast": 1.15
       },
       "seed": 6211,
-      "subject": "sleeveless tanned brown cowhide vest with rough stitching, empty, hanging on an iron hook, still life, nobody, plain black background",
+      "sketch": "vest_cowhide",
+      "sketch_strength": 0.55,
+      "subject": "sleeveless brown leather vest with rough stitching, empty, hanging on an iron hook, still life, nobody, plain black background",
       "style": "dark gothic oil painting, folk horror, dramatic rim lighting, deep shadows, muted earthy colors, painterly, game item icon",
       "negative_extra": "person, man, woman, face, head, hands, body, mannequin, portrait, wearing, candle, fire, table, scenery"
     },
@@ -1160,7 +1162,9 @@
         "contrast": 1.15
       },
       "seed": 6216,
-      "subject": "old patched black priest cassock with white collar, empty, hanging on an iron hook, still life, nobody, plain black background",
+      "sketch": "cassock",
+      "sketch_strength": 0.55,
+      "subject": "old black cassock robe with sewn patches and white collar, empty, hanging on an iron hook, still life, nobody, plain black background",
       "style": "dark gothic oil painting, folk horror, dramatic rim lighting, deep shadows, muted earthy colors, painterly, game item icon",
       "negative_extra": "person, man, woman, face, head, hands, body, mannequin, portrait, wearing, candle, fire, table, scenery"
     },
@@ -4131,6 +4135,8 @@
         "contrast": 1.15
       },
       "seed": 6913,
+      "sketch": "jacket_bolero",
+      "sketch_strength": 0.55,
       "subject": "short black bolero jacket with silver embroidery and silver buttons, empty, hanging on an iron hook, still life, nobody, plain black background",
       "style": "dark gothic oil painting, folk horror, dramatic rim lighting, deep shadows, muted earthy colors, painterly, game item icon",
       "negative_extra": "person, man, woman, face, head, hands, body, mannequin, portrait, wearing, horse, animal, candle, fire, table, scenery"
@@ -4151,7 +4157,9 @@
         "contrast": 1.15
       },
       "seed": 6840,
-      "subject": "thick green wool mountain coat with fleece collar, covered in frost, empty, hanging on an iron hook, still life, nobody, plain black background",
+      "sketch": "coat_frost",
+      "sketch_strength": 0.55,
+      "subject": "thick green wool coat with fleece collar, frost and icicles, empty, hanging on an iron hook, still life, nobody, plain black background",
       "style": "dark gothic oil painting, folk horror, dramatic rim lighting, deep shadows, muted earthy colors, painterly, game item icon",
       "negative_extra": "person, man, woman, face, head, hands, body, mannequin, portrait, wearing, candle, fire, table, scenery"
     },
@@ -4191,6 +4199,8 @@
         "contrast": 1.15
       },
       "seed": 6842,
+      "sketch": "wetsuit",
+      "sketch_strength": 0.55,
       "subject": "black neoprene diving wetsuit with blue stripes, empty, hanging on an iron hook, still life, nobody, plain black background",
       "style": "dark gothic oil painting, folk horror, dramatic rim lighting, deep shadows, muted earthy colors, painterly, game item icon",
       "negative_extra": "person, man, woman, face, head, hands, body, mannequin, portrait, wearing, candle, fire, table, scenery"
@@ -4231,9 +4241,11 @@
         "contrast": 1.15
       },
       "seed": 6844,
-      "subject": "colorful giant carnival gown with ribbons and a papier mache mask, empty, hanging on an iron hook, still life, nobody, plain black background",
+      "sketch": "costume_mascarada",
+      "sketch_strength": 0.55,
+      "subject": "colorful striped carnival gown with ruffles and ribbons, empty, hanging on an iron hook, still life, nobody, plain black background",
       "style": "dark gothic oil painting, folk horror, dramatic rim lighting, deep shadows, muted earthy colors, painterly, game item icon",
-      "negative_extra": "person, man, woman, hands, body, mannequin, portrait, wearing, candle, fire, table, scenery"
+      "negative_extra": "person, man, woman, face, head, hands, body, mannequin, portrait, wearing, mask, candle, fire, table, scenery"
     },
     {
       "id": "item_uniforme_de_bombero",
@@ -4271,6 +4283,8 @@
         "contrast": 1.15
       },
       "seed": 6846,
+      "sketch": "plate_leather",
+      "sketch_strength": 0.55,
       "subject": "thick hardened brown leather breastplate with buckles, empty, hanging on an iron hook, still life, nobody, plain black background",
       "style": "dark gothic oil painting, folk horror, dramatic rim lighting, deep shadows, muted earthy colors, painterly, game item icon",
       "negative_extra": "person, man, woman, face, head, hands, body, mannequin, portrait, wearing, candle, fire, table, scenery"
@@ -4311,6 +4325,8 @@
         "contrast": 1.15
       },
       "seed": 6848,
+      "sketch": "robe_monk",
+      "sketch_strength": 0.55,
       "subject": "brown monk robe with a white rope belt, empty, hanging on an iron hook, still life, nobody, plain black background",
       "style": "dark gothic oil painting, folk horror, dramatic rim lighting, deep shadows, muted earthy colors, painterly, game item icon",
       "negative_extra": "person, man, woman, face, head, hands, body, mannequin, portrait, wearing, candle, fire, table, scenery"
@@ -4331,6 +4347,8 @@
         "contrast": 1.15
       },
       "seed": 6849,
+      "sketch": "vest_tactical",
+      "sketch_strength": 0.55,
       "subject": "black tactical bulletproof vest with pouches, empty, hanging on an iron hook, still life, nobody, plain black background",
       "style": "dark gothic oil painting, folk horror, dramatic rim lighting, deep shadows, muted earthy colors, painterly, game item icon",
       "negative_extra": "person, man, woman, face, head, hands, body, mannequin, portrait, wearing, candle, fire, table, scenery"
@@ -4371,6 +4389,8 @@
         "contrast": 1.15
       },
       "seed": 6851,
+      "sketch": "shirt_chain",
+      "sketch_strength": 0.55,
       "subject": "chainmail shirt made of heavy iron gate chains, empty, hanging on an iron hook, still life, nobody, plain black background",
       "style": "dark gothic oil painting, folk horror, dramatic rim lighting, deep shadows, muted earthy colors, painterly, game item icon",
       "negative_extra": "person, man, woman, face, head, hands, body, mannequin, portrait, wearing, candle, fire, table, scenery"
@@ -4391,7 +4411,9 @@
         "contrast": 1.15
       },
       "seed": 6852,
-      "subject": "white priest chasuble with gold embroidered cross, empty, hanging on an iron hook, still life, nobody, plain black background",
+      "sketch": "chasuble",
+      "sketch_strength": 0.55,
+      "subject": "white silk liturgical chasuble with gold embroidery, empty, hanging on an iron hook, still life, nobody, plain black background",
       "style": "dark gothic oil painting, folk horror, dramatic rim lighting, deep shadows, muted earthy colors, painterly, game item icon",
       "negative_extra": "person, man, woman, face, head, hands, body, mannequin, portrait, wearing, candle, fire, table, scenery"
     },
