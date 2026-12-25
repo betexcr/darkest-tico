@@ -3891,6 +3891,8 @@
         "contrast": 1.15
       },
       "seed": 6828,
+      "sketch": "apron",
+      "sketch_strength": 0.55,
       "subject": "light blue shopkeeper apron with a pen in the chest pocket, empty, hanging on an iron hook, still life, nobody, plain black background",
       "style": "dark gothic oil painting, folk horror, dramatic rim lighting, deep shadows, muted earthy colors, painterly, game item icon",
       "negative_extra": "person, man, woman, face, head, hands, body, mannequin, portrait, wearing, candle, fire, table, scenery"
@@ -3931,6 +3933,8 @@
         "contrast": 1.15
       },
       "seed": 6830,
+      "sketch": "vest_rope",
+      "sketch_strength": 0.55,
       "subject": "vest woven from thick beige rope with knots, empty, hanging on an iron hook, still life, nobody, plain black background",
       "style": "dark gothic oil painting, folk horror, dramatic rim lighting, deep shadows, muted earthy colors, painterly, game item icon",
       "negative_extra": "person, man, woman, face, head, hands, body, mannequin, portrait, wearing, candle, fire, table, scenery"
@@ -3973,6 +3977,8 @@
         "contrast": 1.15
       },
       "seed": 6832,
+      "sketch": "lace_veil",
+      "sketch_strength": 0.55,
       "subject": "black lace church veil shawl, empty, hanging on an iron hook, still life, nobody, plain black background",
       "style": "dark gothic oil painting, folk horror, dramatic rim lighting, deep shadows, muted earthy colors, painterly, game item icon",
       "negative_extra": "person, man, woman, face, head, hands, body, mannequin, portrait, wearing, candle, fire, table, scenery"
@@ -3993,6 +3999,8 @@
         "contrast": 1.15
       },
       "seed": 6833,
+      "sketch": "suit_beekeeper",
+      "sketch_strength": 0.55,
       "subject": "white beekeeper suit with round mesh veil hat, empty, hanging on an iron hook, still life, nobody, plain black background",
       "style": "dark gothic oil painting, folk horror, dramatic rim lighting, deep shadows, muted earthy colors, painterly, game item icon",
       "negative_extra": "person, man, woman, face, head, hands, body, mannequin, portrait, wearing, candle, fire, table, scenery"
@@ -4013,6 +4021,8 @@
         "contrast": 1.15
       },
       "seed": 6835,
+      "sketch": "vest_tins",
+      "sketch_strength": 0.55,
       "subject": "crude vest made of flattened rusty sardine tins tied with wire, empty, hanging on an iron hook, still life, nobody, plain black background",
       "style": "dark gothic oil painting, folk horror, dramatic rim lighting, deep shadows, muted earthy colors, painterly, game item icon",
       "negative_extra": "person, man, woman, face, head, hands, body, mannequin, portrait, wearing, knight, helmet, candle, fire, table, scenery"
@@ -4033,6 +4043,8 @@
         "contrast": 1.15
       },
       "seed": 6835,
+      "sketch": "bib_overalls",
+      "sketch_strength": 0.55,
       "subject": "yellow rubber bib overalls, empty, hanging on an iron hook, still life, nobody, plain black background",
       "style": "dark gothic oil painting, folk horror, dramatic rim lighting, deep shadows, muted earthy colors, painterly, game item icon",
       "negative_extra": "person, man, woman, face, head, hands, body, mannequin, portrait, wearing, candle, fire, table, scenery"
@@ -4053,6 +4065,8 @@
         "contrast": 1.15
       },
       "seed": 6836,
+      "sketch": "vest_safety",
+      "sketch_strength": 0.55,
       "subject": "fluorescent orange safety vest with silver reflective stripes, empty, hanging on an iron hook, still life, nobody, plain black background",
       "style": "dark gothic oil painting, folk horror, dramatic rim lighting, deep shadows, muted earthy colors, painterly, game item icon",
       "negative_extra": "person, man, woman, face, head, hands, body, mannequin, portrait, wearing, candle, fire, table, scenery"
@@ -4073,6 +4087,8 @@
         "contrast": 1.15
       },
       "seed": 6837,
+      "sketch": "jacket_fringe",
+      "sketch_strength": 0.55,
       "subject": "tan suede cowboy jacket with long fringes, empty, hanging on an iron hook, still life, nobody, plain black background",
       "style": "dark gothic oil painting, folk horror, dramatic rim lighting, deep shadows, muted earthy colors, painterly, game item icon",
       "negative_extra": "person, man, woman, face, head, hands, body, mannequin, portrait, wearing, candle, fire, table, scenery"
@@ -4093,6 +4109,8 @@
         "contrast": 1.15
       },
       "seed": 6838,
+      "sketch": "coat_doctor",
+      "sketch_strength": 0.55,
       "subject": "long white doctor lab coat with a stethoscope in the pocket, empty, hanging on an iron hook, still life, nobody, plain black background",
       "style": "dark gothic oil painting, folk horror, dramatic rim lighting, deep shadows, muted earthy colors, painterly, game item icon",
       "negative_extra": "person, man, woman, face, head, hands, body, mannequin, portrait, wearing, skull, candle, fire, table, scenery"

@@ -666,12 +666,211 @@ def vest_fur():
     return p.done()
 
 
+def apron():
+    c = (112, 152, 184)
+    p = Pad()
+    p.line([(256, 6), (256, 34)], IRON, 9)
+    p.d.arc([238 * K, 28 * K, 274 * K, 68 * K], 270, 170, fill=IRON_LIGHT, width=6 * K)
+    p.line([(204, 150), (232, 90), (256, 62), (280, 90), (308, 150)], _tone(c, 0.8), 11)  # neck strap over the hook
+    p.line([(140, 262), (104, 330), (96, 410)], _tone(c, 0.7), 9)
+    p.line([(372, 262), (408, 330), (416, 410)], _tone(c, 0.7), 9)
+    p.poly([(196, 146), (316, 146), (328, 226), (378, 262), (392, 470), (120, 470), (134, 262), (184, 226)], c)
+    p.line([(196, 150), (316, 150)], _tone(c, 1.3), 6)
+    p.box(218, 176, 294, 236, 5, _tone(c, 1.15), _tone(c, 0.55), 4)
+    p.line([(276, 150), (276, 200)], (26, 40, 120), 8)  # the pen
+    p.line([(276, 146), (276, 154)], BRASS_LIGHT, 8)
+    p.box(160, 312, 352, 410, 6, _tone(c, 1.12), _tone(c, 0.55), 4)
+    p.line([(256, 312), (256, 410)], _tone(c, 0.55), 4)
+    p.line([(146, 280), (136, 460)], _tone(c, 0.6), 7)
+    p.line([(366, 280), (376, 460)], _tone(c, 0.6), 7)
+    return p.done()
+
+
+def vest_rope():
+    c = (176, 142, 92)
+    p = _vest(_tone(c, 0.5), (30, 24, 18))
+    for r, y in enumerate(range(146, 446, 26)):  # braids: slanted strands, the slant turning every row
+        for x in list(range(156, 250, 19)) + list(range(268, 360, 19)):
+            if y < 230 and abs(x - 256) < 42 - (y - 146) * 0.4:
+                continue
+            d = 9 if r % 2 else -9
+            p.line([(x - d, y), (x + d, y + 20)], _tone(c, 0.6), 15)
+            p.line([(x - d, y), (x + d, y + 20)], c, 10)
+            p.line([(x - d + 2, y + 2), (x + d - 2, y + 14)], _tone(c, 1.35), 3)
+    for x in (170, 200, 230, 282, 312, 342):  # loose ends with a knot
+        p.line([(x, 446), (x, 482)], c, 9)
+        p.oval(x, 462, 9, 8, _tone(c, 1.2))
+    return p.done()
+
+
+def lace_veil():
+    c = (34, 34, 40)
+    lace = (112, 112, 122)
+    p = Pad()
+    p.line([(256, 6), (256, 54)], IRON, 9)
+    p.d.arc([232 * K, 46 * K, 280 * K, 100 * K], 270, 170, fill=IRON_LIGHT, width=8 * K)
+    body = [(238, 96), (274, 96), (320, 190), (372, 300), (432, 392), (344, 440), (256, 474), (168, 440), (80, 392), (140, 300), (192, 190)]
+    p.poly(body, c)
+    hem = [(80, 392), (168, 440), (256, 474), (344, 440), (432, 392)]
+    for (x0, y0), (x1, y1) in zip(hem, hem[1:]):  # scalloped edge
+        for i in range(6):
+            t = i / 6
+            p.oval(x0 + (x1 - x0) * t, y0 + (y1 - y0) * t, 13, 13, c, lace, 4)
+    for x0, y0, x1, y1 in ((238, 100, 80, 392), (274, 100, 432, 392)):
+        for i in range(1, 20):
+            t = i / 20
+            p.oval(x0 + (x1 - x0) * t, y0 + (y1 - y0) * t, 8, 8, None, lace, 3)
+    for x, y in ((256, 190), (222, 262), (290, 262), (186, 334), (256, 334), (326, 334), (150, 396), (221, 410), (291, 410), (362, 396)):
+        for k in range(6):  # lace flowers
+            a = k * math.pi / 3
+            p.oval(x + 12 * math.cos(a), y + 12 * math.sin(a), 7, 7, None, lace, 3)
+        p.oval(x, y, 4, 4, (150, 150, 160))
+    _folds(p, (246, 266), 120, 440, (52, 52, 60), 6.0)
+    return p.done()
+
+
+def _coat(color, inside, length=440, flare=1.0, cuff=None, sleeve=390, under=True):
+    """An open-necked coat with its empty sleeves hanging straight down."""
+    p = Pad()
+    _hanger(p)
+    hem = 96 * flare
+    for s in (-1, 1):  # sleeves
+        c = _tone(color, 0.92 if s < 0 else 0.76)
+        p.poly([(256 + s * 78, 122), (256 + s * 112, 146), (256 + s * 150, 270), (256 + s * 160, sleeve), (256 + s * 114, sleeve + 6), (256 + s * 100, 250)], c)
+        p.poly([(256 + s * 160, sleeve - 16), (256 + s * 114, sleeve - 10), (256 + s * 114, sleeve + 6), (256 + s * 160, sleeve)], cuff or _tone(color, 0.55))
+        p.line([(256 + s * 122, 190), (256 + s * 136, sleeve - 30)], _tone(color, 1.25), 5)
+    if under:
+        p.poly([(212, 112), (300, 112), (262, 250), (250, 250)], inside)
+    p.poly([(210, 108), (172, 128), (150, 170), (158, 280), (256 - hem - 4, length), (254, length + 8), (254, 240)], color)
+    p.poly([(302, 108), (340, 128), (362, 170), (354, 280), (256 + hem + 4, length), (258, length + 8), (258, 240)], _tone(color, 0.86))
+    p.line([(256, 240), (256, length + 6)], _tone(color, 0.4), 5)
+    for s in (-1, 1):
+        p.line([(256 + s * 98, 180), (256 + s * 92, 300), (256 + s * (hem - 6), length - 6)], _tone(color, 0.5), 6)
+    return p
+
+
+def _lapels(p, color):
+    for s in (-1, 1):
+        p.poly([(256 + s * 46, 106), (256 + s * 66, 158), (256 + s * 48, 172), (256 + s * 56, 186), (256 + s * 2, 256)], color)
+        p.line([(256 + s * 66, 158), (256 + s * 48, 172), (256 + s * 56, 186), (256 + s * 2, 256)], _tone(color, 0.5), 4)
+
+
+def coat_doctor():
+    c = (206, 204, 196)
+    p = _coat(c, (40, 40, 44), 466, 1.12)
+    _lapels(p, (228, 226, 218))
+    for x in (178, 278):
+        p.box(x, 330, x + 58, 392, 4, _tone(c, 1.08), _tone(c, 0.55), 4)
+    p.line([(200, 340), (196, 290), (212, 262), (230, 290), (226, 340)], (40, 44, 52), 8)  # stethoscope in the pocket
+    p.line([(226, 336), (236, 400), (222, 428)], (40, 44, 52), 7)
+    p.oval(220, 436, 13, 13, (190, 194, 200), (70, 72, 78), 4)
+    p.box(286, 214, 332, 252, 3, _tone(c, 1.08), _tone(c, 0.55), 3)
+    for y in (280, 320, 360, 400):
+        p.oval(264, y, 5, 5, (120, 116, 108))
+    return p.done()
+
+
+def jacket_fringe():
+    c = (152, 98, 52)
+    p = _coat(c, (30, 22, 18), 372, 0.98)
+    _lapels(p, _tone(c, 1.12))
+    for s in (-1, 1):
+        for i in range(12):  # fringe from the yoke and along the sleeves
+            x = 256 + s * (28 + i * 6.4)
+            p.line([(x, 218), (x + (i % 3 - 1) * 2, 276)], _tone(c, 1.3 if i % 2 else 0.6), 4)
+        p.line([(256 + s * 22, 216), (256 + s * 104, 212)], _tone(c, 0.5), 6)
+        for i in range(17):
+            y = 176 + i * 12.5
+            x = 256 + s * (118 + i * 2.6)
+            p.line([(x, y), (x + s * 30, y + 28)], _tone(c, 1.25 if i % 2 else 0.6), 4)
+    for i in range(27):
+        x = 160 + i * 7.4
+        p.line([(x, 368), (x + (i % 3 - 1) * 2, 418)], _tone(c, 1.25 if i % 2 else 0.6), 4)
+    return p.done()
+
+
+def suit_beekeeper():
+    c = (214, 210, 196)
+    p = Pad()
+    p.line([(256, 0), (256, 14)], IRON, 9)
+    p.oval(256, 60, 100, 17, (150, 122, 74))  # straw hat on the hook, veil hanging empty under it
+    p.poly([(212, 58), (220, 18), (292, 18), (300, 58)], (184, 152, 96))
+    p.poly([(178, 66), (334, 66), (322, 158), (190, 158)], (34, 34, 34))
+    for x in range(186, 334, 12):
+        p.line([(x, 70), (x + (256 - x) * 0.09, 156)], (92, 92, 88), 2)
+    for y in range(78, 156, 12):
+        p.line([(182, y), (330, y)], (92, 92, 88), 2)
+    for s in (-1, 1):
+        p.poly([(256 + s * 60, 160), (256 + s * 96, 172), (256 + s * 136, 280), (256 + s * 142, 352), (256 + s * 104, 356), (256 + s * 84, 260)], _tone(c, 0.86))
+        p.line([(256 + s * 142, 344), (256 + s * 104, 348)], (120, 112, 92), 10)
+        p.poly([(256 + s * 2, 330), (256 + s * 78, 330), (256 + s * 80, 486), (256 + s * 18, 486)], _tone(c, 0.94))
+        p.line([(256 + s * 80, 480), (256 + s * 18, 480)], (120, 112, 92), 10)
+        p.line([(256 + s * 48, 350), (256 + s * 50, 470)], _tone(c, 0.65), 6)
+    p.poly([(190, 156), (322, 156), (346, 180), (336, 344), (176, 344), (166, 180)], c)
+    p.line([(256, 160), (256, 350)], (110, 104, 88), 7)
+    p.line([(176, 300), (336, 300)], (150, 142, 118), 9)
+    for x in (190, 278):
+        p.box(x, 212, x + 46, 256, 4, _tone(c, 1.08), _tone(c, 0.6), 3)
+    return p.done()
+
+
+def vest_tins():
+    p = _vest((58, 44, 36), (20, 16, 14))
+    rnd = random.Random(11)
+    for r, y in enumerate(range(146, 440, 50)):
+        for x0 in (152, 203, 262, 313):
+            c = rnd.choice([(150, 142, 128), (164, 96, 54), (138, 132, 124), (178, 120, 70)])
+            p.box(x0, y, x0 + 47, y + 45, 11, _tone(c, 0.45))
+            p.box(x0, y, x0 + 44, y + 41, 11, c, _tone(c, 1.4), 3)
+            p.box(x0 + 8, y + 8, x0 + 36, y + 33, 7, _tone(c, 0.8), _tone(c, 1.2), 2)
+            p.line([(x0 + 20, y + 40), (x0 + 24, y + 54)], (206, 200, 190), 3)  # wire
+            p.line([(x0 + 43, y + 18), (x0 + 53, y + 22)], (206, 200, 190), 3)
+    return p.done()
+
+
+def bib_overalls(c=(214, 172, 40), done=True):
+    p = Pad()
+    _hanger(p, half=80)
+    for s in (-1, 1):
+        p.line([(256 + s * 46, 104), (256 + s * 44, 176)], _tone(c, 0.8), 17)
+        p.poly([(256 + s * 2, 330), (256 + s * 84, 300), (256 + s * 92, 486), (256 + s * 16, 486)], _tone(c, 0.95 if s < 0 else 0.8))
+        p.line([(256 + s * 58, 340), (256 + s * 60, 474)], _tone(c, 1.35), 6)
+        p.line([(256 + s * 34, 350), (256 + s * 38, 474)], _tone(c, 0.55), 7)
+        p.line([(256 + s * 92, 480), (256 + s * 16, 480)], _tone(c, 0.6), 9)
+    p.poly([(204, 170), (308, 170), (322, 244), (342, 280), (342, 344), (256, 356), (170, 344), (170, 280), (190, 244)], c)
+    p.line([(204, 172), (308, 172)], _tone(c, 1.35), 7)
+    p.box(220, 196, 292, 246, 5, _tone(c, 1.12), _tone(c, 0.55), 4)
+    p.line([(172, 284), (340, 284)], _tone(c, 0.55), 6)
+    p.line([(256, 290), (256, 356)], _tone(c, 0.5), 5)
+    for s in (-1, 1):
+        p.box(256 + s * 44 - 11, 168, 256 + s * 44 + 11, 188, 3, (196, 196, 190), (80, 78, 72), 3)
+        p.line([(256 + s * 72, 300), (256 + s * 46, 326)], _tone(c, 0.5), 6)
+    return p.done() if done else p
+
+
+def vest_safety():
+    c = (232, 92, 26)
+    p = _vest(c, (24, 18, 16))
+    silver = (206, 210, 212)
+    for y in (300, 372):
+        for a, b in ((160, 252), (260, 352)):
+            p.line([(a, y), (b, y)], (222, 220, 60), 34)
+            p.line([(a, y), (b, y)], silver, 20)
+    for s in (-1, 1):
+        p.line([(256 + s * 66, 132), (256 + s * 66, 284)], (222, 220, 60), 30)
+        p.line([(256 + s * 66, 132), (256 + s * 66, 284)], silver, 17)
+    p.line([(256, 238), (256, 450)], (40, 26, 20), 6)
+    return p.done()
+
+
 SKETCHES = {"domino": domino, "ace": ace, "horseshoe": horseshoe, "nail": nail, "keys": keys, "radio": radio, "cowbell": cowbell, "spur": spur,
             "handbell": handbell, "chalk": chalk, "bulb": bulb, "cartridge": cartridge, "brush": brush, "candy": candy,
             "mallet": mallet, "gourd": gourd, "splinter": splinter, "dark_cowbell": dark_cowbell,
             "scale": scale, "tuft": tuft, "knots": knots, "well_shaft": well_shaft, "stove_monster": stove_monster, "land_map": land_map,
             "vest_quilted": vest_quilted, "vest_adobe": vest_adobe, "poncho_striped": poncho_striped, "poncho_ash": poncho_ash,
-            "cape_rubber": cape_rubber, "cloak_cofradia": cloak_cofradia, "cloak_waxed": cloak_waxed, "plate_basalt": plate_basalt, "vest_fur": vest_fur}
+            "cape_rubber": cape_rubber, "cloak_cofradia": cloak_cofradia, "cloak_waxed": cloak_waxed, "plate_basalt": plate_basalt, "vest_fur": vest_fur,
+            "apron": apron, "vest_rope": vest_rope, "lace_veil": lace_veil, "coat_doctor": coat_doctor, "jacket_fringe": jacket_fringe,
+            "suit_beekeeper": suit_beekeeper, "vest_tins": vest_tins, "bib_overalls": bib_overalls, "vest_safety": vest_safety}
 
 
 if __name__ == "__main__":
