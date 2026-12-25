@@ -1456,16 +1456,20 @@ def hair_lock():
     p = Pad()
     rnd = random.Random(3)
     tones = [(196, 142, 80), (214, 166, 104), (168, 112, 58), (142, 90, 48), (228, 194, 142)]
-    for k in range(15):  # wisps of soft fur, each ending in its own point
-        t = -1 + 2 * ((k * 7) % 15) / 14
-        ex, ey = 256 + t * 128 + rnd.randint(-10, 10), 452 - abs(t) * 96 + rnd.randint(-16, 16)
-        mx, my = 256 + t * 112, 290
-        w = 27
+
+    def curve(a, b, c, n=12):
+        ts = [i / n for i in range(n + 1)]
+        return [((1 - t) ** 2 * a[0] + 2 * t * (1 - t) * b[0] + t * t * c[0], (1 - t) ** 2 * a[1] + 2 * t * (1 - t) * b[1] + t * t * c[1]) for t in ts]
+
+    for k in range(21):  # soft wisps of fur, each curling into its own point
+        t = -1 + 2 * ((k * 8) % 21) / 20
+        tip = (270 + t * 104 + rnd.randint(-8, 8), 470 - abs(t) * 90 + rnd.randint(-24, 12))
+        mid = (244 + t * 176, 270)
         c = tones[k % 5]
-        p.poly([(256 + t * 26 - 6, 150), (mx - w, my - 20), (mx - w * 0.6, my + 60), (ex, ey), (mx + w * 0.8, my + 50), (mx + w, my - 30), (256 + t * 26 + 6, 150)], _tone(c, 0.72))
-        for j in range(9):
-            u = -1 + j / 4
-            p.line([(256 + t * 26 + u * 5, 152), (mx + u * w * 0.85, my), (ex + u * 5, ey - 14 - abs(u) * 26)], _tone(rnd.choice(tones), rnd.uniform(0.85, 1.12)), 3)
+        for j in range(22):
+            u = -1 + 2 * j / 21
+            pts = curve((256 + t * 26 + u * 4, 150), (mid[0] + u * 34, mid[1] + rnd.randint(-8, 8)), (tip[0] + u * 2, tip[1] - abs(u) * 14))
+            p.line(pts, _tone(c, (0.62 if abs(u) > 0.8 else rnd.uniform(0.85, 1.15))), 3)
     for x, y, r in ((206, 262, 17), (262, 244, 15), (312, 274, 17), (234, 324, 16), (288, 340, 16), (186, 338, 12), (334, 344, 12), (256, 396, 12)):  # the dark spots of the coat
 
         def spot(d, x=x, y=y, r=r):
