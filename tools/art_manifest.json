@@ -3899,13 +3899,13 @@
         128
       ],
       "post": {
-        "brightness": 1.4,
-        "contrast": 1.15
+        "brightness": 1.15,
+        "contrast": 1.1
       },
       "seed": 6828,
       "sketch": "apron",
-      "sketch_strength": 0.55,
-      "subject": "light blue shopkeeper apron with a pen in the chest pocket, empty, hanging on an iron hook, still life, nobody, plain black background",
+      "sketch_strength": 0.5,
+      "subject": "light blue shopkeeper apron with red and blue pens in the chest pocket, empty, hanging on an iron hook, still life, nobody, plain black background",
       "style": "dark gothic oil painting, folk horror, dramatic rim lighting, deep shadows, muted earthy colors, painterly, game item icon",
       "negative_extra": "person, man, woman, face, head, hands, body, mannequin, portrait, wearing, candle, fire, table, scenery"
     },
@@ -3943,8 +3943,8 @@
         128
       ],
       "post": {
-        "brightness": 1.4,
-        "contrast": 1.15
+        "brightness": 1.15,
+        "contrast": 1.1
       },
       "seed": 6830,
       "sketch": "vest_rope",
@@ -3987,10 +3987,10 @@
         128
       ],
       "post": {
-        "brightness": 1.4,
+        "brightness": 1.6,
         "contrast": 1.15
       },
-      "seed": 6832,
+      "seed": 6833,
       "sketch": "lace_veil",
       "sketch_strength": 0.55,
       "subject": "black lace church veil shawl, empty, hanging on an iron hook, still life, nobody, plain black background",
@@ -4009,8 +4009,8 @@
         128
       ],
       "post": {
-        "brightness": 1.4,
-        "contrast": 1.15
+        "brightness": 1.05,
+        "contrast": 1.05
       },
       "seed": 6833,
       "sketch": "suit_beekeeper",
@@ -4037,7 +4037,7 @@
       "seed": 6835,
       "sketch": "vest_tins",
       "sketch_strength": 0.55,
-      "subject": "crude vest made of flattened rusty sardine tins tied with wire, empty, hanging on an iron hook, still life, nobody, plain black background",
+      "subject": "crude vest armor of flattened rusty sardine tins tied with wire, empty, hanging on an iron hook, still life, nobody, plain black background",
       "style": "dark gothic oil painting, folk horror, dramatic rim lighting, deep shadows, muted earthy colors, painterly, game item icon",
       "negative_extra": "person, man, woman, face, head, hands, body, mannequin, portrait, wearing, knight, helmet, candle, fire, table, scenery"
     },
@@ -4053,8 +4053,8 @@
         128
       ],
       "post": {
-        "brightness": 1.4,
-        "contrast": 1.15
+        "brightness": 1.15,
+        "contrast": 1.1
       },
       "seed": 6835,
       "sketch": "bib_overalls",
@@ -4075,8 +4075,8 @@
         128
       ],
       "post": {
-        "brightness": 1.4,
-        "contrast": 1.15
+        "brightness": 1.1,
+        "contrast": 1.05
       },
       "seed": 6836,
       "sketch": "vest_safety",
@@ -4100,12 +4100,12 @@
         "brightness": 1.4,
         "contrast": 1.15
       },
-      "seed": 6837,
+      "seed": 6840,
       "sketch": "jacket_fringe",
-      "sketch_strength": 0.55,
+      "sketch_strength": 0.5,
       "subject": "tan suede cowboy jacket with long fringes, empty, hanging on an iron hook, still life, nobody, plain black background",
       "style": "dark gothic oil painting, folk horror, dramatic rim lighting, deep shadows, muted earthy colors, painterly, game item icon",
-      "negative_extra": "person, man, woman, face, head, hands, body, mannequin, portrait, wearing, candle, fire, table, scenery"
+      "negative_extra": "gloves, person, man, woman, face, head, hands, body, mannequin, portrait, wearing, candle, fire, table, scenery"
     },
     {
       "id": "item_bata_del_san_juan",
@@ -4119,10 +4119,10 @@
         128
       ],
       "post": {
-        "brightness": 1.4,
-        "contrast": 1.15
+        "brightness": 1.1,
+        "contrast": 1.05
       },
-      "seed": 6838,
+      "seed": 6839,
       "sketch": "coat_doctor",
       "sketch_strength": 0.55,
       "subject": "long white doctor lab coat with a stethoscope in the pocket, empty, hanging on an iron hook, still life, nobody, plain black background",

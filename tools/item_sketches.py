@@ -687,8 +687,9 @@ def apron():
     p.poly([(196, 146), (316, 146), (328, 226), (378, 262), (392, 470), (120, 470), (134, 262), (184, 226)], c)
     p.line([(196, 150), (316, 150)], _tone(c, 1.3), 6)
     p.box(218, 176, 294, 236, 5, _tone(c, 1.15), _tone(c, 0.55), 4)
-    p.line([(276, 150), (276, 200)], (26, 40, 120), 8)  # the pen
-    p.line([(276, 146), (276, 154)], BRASS_LIGHT, 8)
+    for x, c1 in ((272, (190, 34, 30)), (244, (24, 34, 96))):  # two pens sticking out of the pocket
+        p.line([(x, 150), (x, 192)], c1, 13)
+        p.line([(x + 7, 156), (x + 7, 186)], BRASS_LIGHT, 4)
     p.box(160, 312, 352, 410, 6, _tone(c, 1.12), _tone(c, 0.55), 4)
     p.line([(256, 312), (256, 410)], _tone(c, 0.55), 4)
     p.line([(146, 280), (136, 460)], _tone(c, 0.6), 7)
@@ -827,14 +828,18 @@ def suit_beekeeper():
 def vest_tins():
     p = _vest((58, 44, 36), (20, 16, 14))
     rnd = random.Random(11)
-    for r, y in enumerate(range(146, 440, 50)):
-        for x0 in (152, 203, 262, 313):
-            c = rnd.choice([(150, 142, 128), (164, 96, 54), (138, 132, 124), (178, 120, 70)])
-            p.box(x0, y, x0 + 47, y + 45, 11, _tone(c, 0.45))
-            p.box(x0, y, x0 + 44, y + 41, 11, c, _tone(c, 1.4), 3)
-            p.box(x0 + 8, y + 8, x0 + 36, y + 33, 7, _tone(c, 0.8), _tone(c, 1.2), 2)
-            p.line([(x0 + 20, y + 40), (x0 + 24, y + 54)], (206, 200, 190), 3)  # wire
-            p.line([(x0 + 43, y + 18), (x0 + 53, y + 22)], (206, 200, 190), 3)
+    for r, y in enumerate(range(140, 440, 62)):  # flattened sardine tins: wide, with a ridge and a pull ring
+        for s in (-1, 1):
+            c = [(158, 152, 142), (164, 96, 54), (146, 140, 130), (178, 120, 70)][(r + 2 * (r % 2) + (s > 0)) % 4]
+            x = 256 + s * 53
+            j = rnd.randint(-3, 3)
+            p.box(x - 49, y + j, x + 49, y + 56 + j, 20, _tone(c, 0.4))
+            p.box(x - 48, y + j, x + 47, y + 51 + j, 19, c, _tone(c, 1.4), 4)
+            p.box(x - 37, y + 10 + j, x + 36, y + 41 + j, 12, _tone(c, 0.85), _tone(c, 0.6), 3)
+            p.oval(x - 20, y + 25 + j, 9, 9, None, (224, 220, 210), 4)
+            p.line([(x - 11, y + 25 + j), (x + 4, y + 25 + j)], (224, 220, 210), 5)
+            for k in (-30, 30):  # wire
+                p.line([(x + k, y + 46 + j), (x + k + 4, y + 70 + j)], (206, 200, 190), 4)
     return p.done()
 
 
