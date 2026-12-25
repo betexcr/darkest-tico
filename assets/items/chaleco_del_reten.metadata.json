@@ -9,7 +9,7 @@
   "resolution": "512x512",
   "output_resolution": "128x128",
   "post": {
-    "brightness": 1.5,
+    "brightness": 1.25,
     "contrast": 1.12
   },
   "sketch": "vest_tactical",

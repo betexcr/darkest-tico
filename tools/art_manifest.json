@@ -1160,7 +1160,7 @@
         128
       ],
       "post": {
-        "brightness": 1.5,
+        "brightness": 1.2,
         "contrast": 1.12
       },
       "seed": 6217,
@@ -4359,7 +4359,7 @@
         128
       ],
       "post": {
-        "brightness": 1.5,
+        "brightness": 1.25,
         "contrast": 1.12
       },
       "seed": 6850,
