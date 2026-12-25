@@ -6,6 +6,10 @@ Add your lines under `## [Sin publicar]` in the same commit as the change.
 
 ## [Sin publicar]
 
+## [0.8.2-beta] — 2026-12-25
+
+Versión chica: solo cambian los dibujos del equipo. Las partidas de la 0.8.1 siguen sirviendo igual.
+
 ### Para jugadores
 - **Arreglado:** los dibujos del equipo ahora muestran lo que es cada cosa. Las armaduras se ven vacías, colgadas de un gancho y no puestas en una persona; el remo ya no es un bote, la pala ya no es un martillo y cada accesorio se reconoce de un vistazo.
 

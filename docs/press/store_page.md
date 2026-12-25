@@ -1,6 +1,6 @@
 # Store page texts (P8-04)
 
-Draft texts for a store page (Steam, itch.io), version **0.8.1-beta**. The owner reviews them
+Draft texts for a store page (Steam, itch.io), version **0.8.2-beta**. The owner reviews them
 before they go anywhere. The Spanish text is the original and the English one is a translation,
 not a word-for-word copy. Both follow [doc 08](../08-content-standards-satire.md): the jokes go
 up (bureaucracy, bosses, the hacienda's own greed) or sideways, folklore figures are antagonists
