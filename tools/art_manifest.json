@@ -853,7 +853,7 @@
         "brightness": 1.25,
         "contrast": 1.1
       },
-      "seed": 6201,
+      "seed": 6202,
       "sketch": "machete",
       "sketch_strength": 0.5,
       "subject": "long steel machete with a riveted wooden handle, a little rust, single object against a dark wall, still life, nobody, plain black background",
@@ -872,10 +872,10 @@
         128
       ],
       "post": {
-        "brightness": 1.25,
-        "contrast": 1.1
+        "brightness": 1.15,
+        "contrast": 1.08
       },
-      "seed": 6202,
+      "seed": 6203,
       "sketch": "machete_blessed",
       "sketch_strength": 0.5,
       "subject": "steel machete with a small golden cross inlaid in the blade, white ribbon, holy golden glow, single object against a dark wall, still life, nobody, plain black background",
@@ -894,10 +894,10 @@
         128
       ],
       "post": {
-        "brightness": 1.25,
-        "contrast": 1.1
+        "brightness": 1.15,
+        "contrast": 1.08
       },
-      "seed": 6203,
+      "seed": 6204,
       "sketch": "burning_log",
       "sketch_strength": 0.5,
       "subject": "burning firewood log, charred glowing end, bright orange flames, single object against a dark wall, still life, nobody, plain black background",
@@ -916,10 +916,10 @@
         128
       ],
       "post": {
-        "brightness": 1.25,
+        "brightness": 1.2,
         "contrast": 1.1
       },
-      "seed": 6204,
+      "seed": 6205,
       "sketch": "frost_knife",
       "sketch_strength": 0.5,
       "subject": "steel knife covered in ice crystals, frozen blue blade, icicles, cold mist, single object against a dark wall, still life, nobody, plain black background",
@@ -941,7 +941,7 @@
         "brightness": 1.25,
         "contrast": 1.1
       },
-      "seed": 6205,
+      "seed": 6206,
       "sketch": "power_rod",
       "sketch_strength": 0.5,
       "subject": "steel power line rod with brown ceramic insulators, blue electric sparks, single object against a dark wall, still life, nobody, plain black background",
@@ -964,11 +964,11 @@
         "contrast": 1.1
       },
       "seed": 6206,
+      "sketch_strength": 0.45,
       "sketch": "oar",
-      "sketch_strength": 0.5,
-      "subject": "wooden boat oar with a wide paddle, blue painted band, dripping water, single object against a dark wall, still life, nobody, plain black background",
+      "subject": "long wooden rowing paddle, flat narrow blade with painted blue and white bands, rope grip, wet, single object against a dark wall, still life, nobody, plain black background",
       "style": "dark gothic oil painting, folk horror, dramatic rim lighting, deep shadows, muted earthy colors, painterly, game item icon",
-      "negative_extra": "person, man, woman, face, head, hands, body, portrait, candle, fire, table, scenery, landscape"
+      "negative_extra": "boat, canoe, ship, water, sea, person, man, woman, face, head, hands, body, table, scenery"
     },
     {
       "id": "item_pala_de_cafetal",
@@ -986,11 +986,11 @@
         "contrast": 1.1
       },
       "seed": 6207,
+      "sketch_strength": 0.45,
       "sketch": "shovel",
-      "sketch_strength": 0.5,
-      "subject": "old iron shovel with a wooden handle, dirt on the blade, single object against a dark wall, still life, nobody, plain black background",
+      "subject": "old round point garden shovel, smooth iron blade stained with soil, wooden D handle, single object against a dark wall, still life, nobody, plain black background",
       "style": "dark gothic oil painting, folk horror, dramatic rim lighting, deep shadows, muted earthy colors, painterly, game item icon",
-      "negative_extra": "person, man, woman, face, head, hands, body, portrait, candle, fire, table, scenery, landscape"
+      "negative_extra": "teeth, spikes, holes, axe, person, man, woman, face, head, hands, body, table, scenery"
     },
     {
       "id": "item_honda_de_jicaro",
@@ -1032,9 +1032,9 @@
       "seed": 6209,
       "sketch": "knotted_club",
       "sketch_strength": 0.5,
-      "subject": "heavy knotted hardwood club with a cord grip, single object against a dark wall, still life, nobody, plain black background",
+      "subject": "heavy gnarled tree branch club, rough bark, thick knotted head, cord grip, single object against a dark wall, still life, nobody, plain black background",
       "style": "dark gothic oil painting, folk horror, dramatic rim lighting, deep shadows, muted earthy colors, painterly, game item icon",
-      "negative_extra": "person, man, woman, face, head, hands, body, portrait, candle, fire, table, scenery, landscape"
+      "negative_extra": "metal, studs, rings, spikes, person, man, woman, face, head, hands, body, table, scenery"
     },
     {
       "id": "item_camisa_de_manta",
@@ -1962,8 +1962,8 @@
         128
       ],
       "post": {
-        "brightness": 1.25,
-        "contrast": 1.1
+        "brightness": 1.45,
+        "contrast": 1.12
       },
       "seed": 6313,
       "sketch": "gate_dagger",
@@ -3240,7 +3240,7 @@
         "brightness": 1.25,
         "contrast": 1.1
       },
-      "seed": 6801,
+      "seed": 6802,
       "sketch": "kitchen_knife",
       "sketch_strength": 0.5,
       "subject": "plain kitchen chef knife with worn wooden handle, single object against a dark wall, still life, nobody, plain black background",
@@ -3262,7 +3262,7 @@
         "brightness": 1.25,
         "contrast": 1.1
       },
-      "seed": 6802,
+      "seed": 6803,
       "sketch": "leather_whip",
       "sketch_strength": 0.5,
       "subject": "coiled braided brown leather bullwhip with wooden handle, single object against a dark wall, still life, nobody, plain black background",
@@ -3284,7 +3284,7 @@
         "brightness": 1.25,
         "contrast": 1.1
       },
-      "seed": 6803,
+      "seed": 6804,
       "sketch": "ox_goad",
       "sketch_strength": 0.5,
       "subject": "long wooden ox goad pole with iron spike, painted colorful bands, single object against a dark wall, still life, nobody, plain black background",
@@ -3306,7 +3306,7 @@
         "brightness": 1.25,
         "contrast": 1.1
       },
-      "seed": 6804,
+      "seed": 6805,
       "sketch": "gate_chain",
       "sketch_strength": 0.5,
       "subject": "heavy rusty iron gate chain with a brass padlock, single object against a dark wall, still life, nobody, plain black background",
@@ -3325,10 +3325,10 @@
         128
       ],
       "post": {
-        "brightness": 1.25,
+        "brightness": 1.2,
         "contrast": 1.1
       },
-      "seed": 6805,
+      "seed": 6806,
       "sketch": "garden_shears",
       "sketch_strength": 0.5,
       "subject": "garden pruning shears with red handles, open steel blades, single object against a dark wall, still life, nobody, plain black background",
@@ -3347,10 +3347,10 @@
         128
       ],
       "post": {
-        "brightness": 1.25,
-        "contrast": 1.1
+        "brightness": 1.15,
+        "contrast": 1.08
       },
-      "seed": 6806,
+      "seed": 6807,
       "sketch": "razor_kite",
       "sketch_strength": 0.5,
       "subject": "diamond paper kite in red, blue, yellow and white, razor blades tied on its string tail, single object against a dark wall, still life, nobody, plain black background",
