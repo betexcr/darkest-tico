@@ -59,6 +59,21 @@ def load_pipeline(model: str, bf16: bool = False):
     return pipe, device, torch
 
 
+def weighted_prompt(pipe, prompt, negative, weight):
+    """Prompt embeddings with the first clause (up to the first comma) `weight` times stronger, so the scene does not swallow the subject."""
+    import torch
+
+    def ids(text):
+        return pipe.tokenizer(text, padding="max_length", max_length=77, truncation=True, return_tensors="pt").input_ids.to(pipe.device)
+
+    with torch.no_grad():
+        words, other = pipe.text_encoder(ids(prompt))[0], pipe.text_encoder(ids(negative))[0]
+    count = len(pipe.tokenizer(prompt.split(",")[0]).input_ids) - 2
+    scaled = words.clone()
+    scaled[:, 1 : 1 + count] *= weight
+    return dict(prompt_embeds=scaled * (words.mean() / scaled.mean()), negative_prompt_embeds=other)
+
+
 def outline(image, size):
     """White contours of a rough drawing on black, for ControlNet scribble. Brick, grain and other small marks are left out."""
     import cv2
@@ -159,7 +174,9 @@ def main() -> int:
         w, h = a["size"]
         t0 = time.time()
         gen = torch.Generator(device="cpu").manual_seed(seed)
-        common = dict(prompt=prompt, negative_prompt=negative, num_inference_steps=steps, guidance_scale=cfg, generator=gen)
+        weight = float(a.get("subject_weight", 1))
+        words = dict(prompt=prompt, negative_prompt=negative) if weight == 1 else weighted_prompt(pipe, prompt, negative, weight)
+        common = dict(**words, num_inference_steps=steps, guidance_scale=cfg, generator=gen)
         outlined = bool(a.get("sketch") and a.get("outline"))
         if outlined:
             # Paint a whole scene from the words; the rough drawing only says where its main shapes go.
@@ -215,6 +232,7 @@ def main() -> int:
             **({"sketch": a["sketch"], "sketch_strength": float(a.get("sketch_strength", 0.55))} if a.get("sketch") and not outlined else {}),
             **({"sketch": a["sketch"], "outline": float(a["outline"]), "outline_end": float(a.get("outline_end", 0.6)), "controlnet": SCRIBBLE} if outlined else {}),
             **({"sketch_strength": float(a["sketch_strength"])} if outlined and a.get("sketch_strength") else {}),
+            **({"subject_weight": weight} if weight != 1 else {}),
             **({"precision": "bfloat16 (--bf16)"} if args.bf16 and device == "cpu" else {}),
             "model": manifest["model"],
             "generator": "tools/sd_local.py (diffusers)",
