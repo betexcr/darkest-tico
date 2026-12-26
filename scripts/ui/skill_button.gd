@@ -1,7 +1,8 @@
 extends Button
 
 ## Icon-only action button for the combat bar: a SkillIcon fills the button and hovering
-## shows a tooltip with the action's name (bold) and what it does.
+## shows a tooltip with the action's name (bold) and what it does. In a fight (`set_brief`) that
+## is a card of two lines, and the whole tooltip comes with a right click (P8-30).
 
 const SkillIconScript := preload("res://scripts/ui/skill_icon.gd")
 const TooltipCardScript := preload("res://scripts/ui/tooltip_card.gd")
@@ -10,9 +11,12 @@ const StatusEffectsScript := preload("res://scripts/domain/status_effects.gd")
 const FormationScript := preload("res://scripts/domain/formation.gd")
 const CombosScript := preload("res://scripts/domain/combos.gd")
 const CampingSystemScript := preload("res://scripts/domain/camping_system.gd")
+const DetailCardScript := preload("res://scripts/ui/detail_card.gd")
 const SIZE := Vector2(52, 52)
 ## How an effects line starts (see `body_for`).
 const EFFECT_PREFIXES := ["Ataque:", "Cura ", "Alivia ", "Objetivo:", "Desde posición"]  # i18n
+## Effects named in the short card.
+const BRIEF_EFFECTS := 3
 
 var title: String = ""
 var body: String = ""
@@ -25,6 +29,11 @@ var hotkey: String = ""
 ## P9-20: "¡Combo listo: X, contra Y!" when this skill can finish a combo now ("" none): a gold
 ## frame and a linked-rings mark on the button, and the first row of the tooltip.
 var combo_note: String = ""
+## P8-30: true = hovering shows `brief_title` and `brief_lines` only (see `set_brief`).
+var compact: bool = false
+var brief_title: String = ""
+var brief_lines: Array = []
+var details: DetailCardScript = null
 var _combo_mark: Control = null
 var _icon: Control = null
 var _pips: Control = null
@@ -117,6 +126,22 @@ func set_combo(note: String) -> void:
 		tooltip_text = "%s\n%s" % [note, tooltip_text]
 
 
+## P8-30 (owner 2026-12-26): in a fight the hover card is the name and one short line (a second one
+## when it can't be used now). A right click, or T, shows the whole card. Call it after `setup`.
+func set_brief(p_title: String, p_lines: Array) -> void:
+	brief_title = p_title
+	brief_lines = p_lines.filter(func(l): return str(l) != "")
+	compact = true
+	if details == null:
+		details = DetailCardScript.new(self)
+	details.refresh()
+
+
+## Godot's own tooltip opens at the mouse, over the other buttons: the short card has its own place.
+func _get_tooltip(_at_position: Vector2) -> String:
+	return "" if compact else tooltip_text
+
+
 func _draw_combo_mark() -> void:
 	_combo_mark.draw_rect(Rect2(Vector2.ONE, _combo_mark.size - Vector2(2, 2)), PIP_ON, false, 3.0)
 	# Two linked rings on a dark plate, top left.
@@ -148,6 +173,37 @@ func _add_pips(rank: int, max_rank: int) -> void:
 ## Tooltip body for a hero skill (already at the hero's rank, see GameState.hero_skill):
 ## "description\neffect · effect · …". Used by the combat bar and the Casa Comunal.
 static func body_for(sk: Dictionary) -> String:
+	var parts: PackedStringArray = _effects(sk)
+	var desc: String = str(sk.get("description", ""))
+	return "%s\n%s" % [desc, " · ".join(parts)] if desc != "" else " · ".join(parts)
+
+
+## The short card's line for a skill (P8-30): the numbers and the statuses, nothing else.
+static func brief_for(sk: Dictionary) -> String:
+	var parts: PackedStringArray = PackedStringArray()
+	if str(sk.get("kind", "")) == "attack":
+		parts.append(I18n.t("%d–%d de daño") % [int(sk.get("damage_min", 0)), int(sk.get("damage_max", 0))])
+	if sk.has("heal_min"):
+		parts.append(I18n.t("Cura %d–%d PV") % [int(sk.get("heal_min", 0)), int(sk.get("heal_max", 0))])
+	var rel: int = int(sk.get("stress_relief", sk.get("self_stress_relief", 0)))
+	if rel > 0:
+		parts.append(I18n.t("Alivia %d de estrés") % rel)
+	for key in ["applies", "self_applies"]:
+		for ap in SkillRanksScript.as_list(sk.get(key, null)):
+			var nm: String = StatusEffectsScript.display_name(str(ap.get("status", "")))
+			var chance: float = float(ap.get("chance", 1.0))
+			parts.append(nm if chance >= 1.0 else "%s %d%%" % [nm, int(round(chance * 100.0))])
+	if parts.is_empty():
+		parts = _effects(sk).slice(0, 1)
+	parts = parts.slice(0, BRIEF_EFFECTS)
+	var who: String = {"self": I18n.t("a sí mismo"), "party": I18n.t("a toda la cuadrilla"), "enemies": I18n.t("a varios enemigos")}.get(str(sk.get("target", "")), "")
+	if who != "":
+		parts.append(who)
+	return " · ".join(parts)
+
+
+## One text per effect of the skill, in the order the card lists them.
+static func _effects(sk: Dictionary) -> PackedStringArray:
 	var parts: PackedStringArray = PackedStringArray()
 	if str(sk.get("kind", "")) == "attack":
 		parts.append(I18n.t("Ataque: %d–%d de daño") % [int(sk.get("damage_min", 0)), int(sk.get("damage_max", 0))])
@@ -160,16 +216,21 @@ static func body_for(sk: Dictionary) -> String:
 	var rel: int = int(sk.get("stress_relief", sk.get("self_stress_relief", 0)))
 	if rel > 0:
 		parts.append(I18n.t("Alivia %d de estrés") % rel)
+	if int(sk.get("self_stress", 0)) > 0:
+		parts.append(I18n.t("Le cuesta %d de estrés") % int(sk["self_stress"]))
 	for key in ["applies", "self_applies"]:
 		for ap in SkillRanksScript.as_list(sk.get(key, null)):
-			var nm: String = StatusEffectsScript.display_name(str(ap.get("status", "")))
+			# One row per status: "Salado: 60%, -6 de precisión, -20 % de daño".
+			var bits: PackedStringArray = PackedStringArray()
 			var chance: float = float(ap.get("chance", 1.0))
 			if chance < 1.0:
-				parts.append("%s: %d%%" % [nm, int(round(chance * 100.0))])
+				bits.append("%d%%" % int(round(chance * 100.0)))
 			if ap.get("mods") is Dictionary:
 				for m in ap["mods"]:
 					if ap["mods"][m] is float or ap["mods"][m] is int:
-						parts.append(I18n.percents("%s: %+d %s" % [nm, int(ap["mods"][m]), I18n.t(str(SkillRanksScript.MOD_NAMES.get(str(m), str(m))))]))
+						bits.append(I18n.percents("%+d %s" % [int(ap["mods"][m]), I18n.t(str(SkillRanksScript.MOD_NAMES.get(str(m), str(m))))]))
+			if not bits.is_empty():
+				parts.append("%s: %s" % [StatusEffectsScript.display_name(str(ap.get("status", ""))), ", ".join(bits)])
 	var who: String = {"self": I18n.t("a sí mismo"), "ally": I18n.t("al aliado elegido"), "party": I18n.t("a toda la cuadrilla"),
 		"enemies": I18n.t("todos los enemigos a su alcance")}.get(str(sk.get("target", "")), "")
 	if who != "":
@@ -222,13 +283,14 @@ static func body_for(sk: Dictionary) -> String:
 		if sk.has("target_ranks"):
 			where += I18n.t(", alcanza %s") % FormationScript.ranks_text(FormationScript.target_ranks(sk))
 		parts.append(where)
-	var desc: String = str(sk.get("description", ""))
-	return "%s\n%s" % [desc, " · ".join(parts)] if desc != "" else " · ".join(parts)
+	return parts
 
 
 ## `body` is "description\neffect · effect · effect" (or just one of the two): the
 ## description is plain text and each effect gets its own row.
 func _make_custom_tooltip(_for_text: String) -> Object:
+	if compact and not details.shows_full():
+		return TooltipCardScript.brief_card(brief_title, brief_lines, I18n.t("¡Combo listo!") if combo_note != "" else "")
 	var lines: Array = Array(body.split("\n", false))
 	var bullets: Array = []
 	var last: String = str(lines[-1]) if not lines.is_empty() else ""
@@ -236,7 +298,9 @@ func _make_custom_tooltip(_for_text: String) -> Object:
 		bullets = Array(str(lines.pop_back()).split(" · ", false))
 	if combo_note != "":
 		bullets.push_front(combo_note)
-	return TooltipCardScript.text_card(title, lines, bullets, key_hint())
+	# What a skill leaves on an enemy is good news, however many minus signs it has.
+	var good: Array = bullets.filter(func(b): return StatusEffectsScript.names_harm(str(b).get_slice(":", 0)))
+	return TooltipCardScript.text_card(title, lines, bullets, key_hint(), good)
 
 
 ## "Tecla: 1 (o Tab y Enter)" for the tooltip's last line; "" with no hotkey.

@@ -1301,6 +1301,24 @@ Broken down 2026-12-19 (same mandate). Doc 06 §5: a stable day-1 patch, a hotfi
   - `test_perf_budget`, title load: 2.4–4.0 s on the owner's PC, idle, around the 3 s limit, so it failed now and then. It is loading the scripts from source; packed, the whole start is about 2.7 s. `load_ms_windows` gives Windows 8 s; Linux keeps 3 s.
 - Done when: [x] each cause is known; [ ] the suite passes on Windows and on GitHub
 
+### P8-29 · S · The tracker still names a carrier who died in the last fight
+- Status: `todo` · Depends: — · Spec: `13` §3.9 (P8-19 is the Pulpería drawings; P8-20 to P8-28 are left for that session and the voices one, P4-04c)
+- Found by P8-30: `test_resume` failed once in three runs with the same seed. "Sacar a un vecino", at the end of the expedition: the screen says "La carga: Mariana." and, opened again, "Camina por su cuenta.", because `GameState._guest_carrier()` skips the dead and the tracker is not redrawn when the carrier dies. Only a text; nothing is lost.
+- Done when: [ ] the tracker redraws when the carrier dies; [ ] `tests/test_resume.gd` covers it
+
+### P8-31 · S · Two colours for skills that heal PV and stress
+- Status: `review` (Claude Code, `betomm/blissful-dijkstra-f06pdx`, 2026-12-26: the owner looks at it in the game) · Depends: — · Spec: owner request
+- Owner 2026-12-26: "Green are moves that heal HP and Blue are moves that heal Stress, moves that heal both HP and Stress should have both colors".
+- `SkillIcon.kind_of(sk)`: green and blue split by the diagonal, with both corner marks (+ and ^). Ten skills: nine that heal PV and stress, and Vacuna de Refuerzo, a blue boost that also heals PV. Everywhere a skill icon shows (fight, Casa Comunal, hero sheet, Terminal, paths).
+- Done when: [x] both colours; [x] told apart without colour (two marks); [x] `tests/test_action_cards.gd` checks every skill; [ ] the owner looks at it
+
+### P8-30 · S · Short cards for the actions of a fight, the whole one on right click
+- Status: `review` (Claude Code, `betomm/blissful-dijkstra-f06pdx`, 2026-12-26: the owner tries it) · Depends: P4-16 · Spec: owner request, `10` "Accessibility" and "Gamepad"
+- Owner 2026-12-26: the tooltips in battle are too distracting and take too much space; "show a very minimal tooltip and if right clicked show the full tooltip".
+- Hover: name and one line (numbers and statuses), plus why it can't be used or "¡Combo listo!", under the button over the log. Right click, T (hovered or focused action) or R3 (short, whole, none): the whole card. Also the Alforja's items in a fight. The side panel's Alforja, equipment and status badges keep their cards.
+- Whole card: one row per status, the stress a skill costs its hero, and what it does to an enemy no longer in red.
+- Done when: [x] mouse, keyboard and gamepad (`tests/test_action_cards.gd`); [x] looked at with text 1.0 and 1.3; [ ] the owner tries it
+
 ### P8-16 · S · The victory screen is too wide for some parties at the largest text
 - Status: `todo` · Depends: — · Spec: `10` "Accessibility"
 - Found by P8-15: `tools/ui_audit.gd -- --scale 1.3` sometimes reports "¡Victoria!" and the subtitle 16 px past the right edge at 1280x720 (2 of 5 runs; it depends on the random party).

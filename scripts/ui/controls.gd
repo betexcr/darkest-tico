@@ -26,7 +26,7 @@ const PAD_ROWS := [  # i18n
 	[["pad_tab_prev", "pad_tab_next"], "En una tarjeta, otra pestaña. En el pueblo, otro edificio. En el mapa, otro héroe. En la pelea, otro objetivo."],
 	[["pad_zone_prev", "pad_zone_next"], "Saltar a otra parte de la pantalla. En una tarjeta larga, pasar página."],
 	[["scroll"], "Subir y bajar los textos largos."],
-	[["pad_tips"], "Esconder o mostrar la tarjeta de lo que está marcado."],
+	[["pad_tips"], "La tarjeta de lo que está marcado: esconderla o mostrarla. En la pelea: corta, completa o ninguna."],
 	[["pad_menu"], "El menú."],
 	[["pad_help"], "El Glosario. Si hay un consejo en pantalla, lo cierra."],
 ]
@@ -37,6 +37,7 @@ const KEY_ROWS := [  # i18n
 	["Flechas", "En el mapa, caminar. En la pelea, cambiar de objetivo."],
 	["1–4", "La ficha de cada héroe; en la pelea, las habilidades."],
 	["5–9", "En la pelea: Alforja, Moverse, Guardia, Retirada, Pasar."],
+	["Clic derecho · T", "En la pelea: la tarjeta completa de una acción."],
 	["M · I · B", "En la expedición: mapa, alforja, Bestiario."],
 	["F1 · F2", "Glosario; en el pueblo, Archivo Familiar."],
 ]

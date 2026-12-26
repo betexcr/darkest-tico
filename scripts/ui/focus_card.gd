@@ -1,12 +1,14 @@
 extends RefCounted
 
 ## The hover card of the control the gamepad is on (P9-81): the same card the mouse gets, in a window of
-## its own beside the control, so it shows over dialogs too. It takes no input.
+## its own beside the control, so it shows over dialogs too. It takes no input. The mouse uses it too for
+## the short cards of a fight (scripts/ui/detail_card.gd).
 
 const C := preload("res://scripts/ui/tooltip_card.gd")
 
 const DELAY_MS := 300
 const GAP := 10.0  # structural
+const SHORT_GAP := 5.0  # structural
 
 var window: Window = null
 var _of: Control = null
@@ -59,13 +61,13 @@ func _open(c: Control) -> void:
 	var card: Control = null
 	if c.has_method("_make_custom_tooltip") and c.tooltip_text.strip_edges() != "":
 		card = c._make_custom_tooltip(c.tooltip_text)
-		if card != null and c.has_method("pad_hint") and c.pad_hint() != "":
+		if card != null and Gamepad.active and c.has_method("pad_hint") and c.pad_hint() != "":
 			var col: Node = card.get_child(0)
 			col.add_child(C.label(c.pad_hint(), 12, C.HINT))
 	if card == null:
 		card = C.from_text(_text)
 	for l in card.find_children("*", "Label", true, false):
-		l.text = for_pad(l.text)
+		l.text = for_pad(l.text) if Gamepad.active else l.text
 		l.visible = l.text != ""
 	window = Window.new()
 	window.name = "FocusCard"
@@ -109,6 +111,8 @@ static func screen_rect(c: Control) -> Rect2:
 ## Beside the control: right, left, under or over it, wherever the card fits. Low on the screen it goes
 ## over the control, so the row the player is walking along (the actions, the alforja) stays in sight.
 func _place(c: Control) -> void:
+	if window == null:
+		return
 	var card: Control = window.get_child(0)
 	var want: Vector2 = card.get_combined_minimum_size().ceil()
 	if Vector2(window.size) != want:
@@ -117,6 +121,10 @@ func _place(c: Control) -> void:
 	var r: Rect2 = screen_rect(c)
 	var top: float = clampf(r.position.y, 4.0, maxf(4.0, area.size.y - want.y - 4.0))
 	var left: float = clampf(r.position.x, 4.0, maxf(4.0, area.size.x - want.x - 4.0))
+	# The short card of a fight (P8-30) goes under its button: over the log, never over the fighters.
+	if "details" in c and c.details != null and not c.details.shows_full() and r.end.y + SHORT_GAP + want.y <= area.size.y - 4.0:
+		window.position = Vector2i(Vector2(left, r.end.y + SHORT_GAP).round())
+		return
 	var at := Vector2(r.end.x + GAP, top)
 	if r.position.y > area.size.y * 0.55 and r.position.y - GAP - want.y >= 4.0:
 		window.position = Vector2i(Vector2(left, r.position.y - GAP - want.y).round())

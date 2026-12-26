@@ -53,6 +53,11 @@ static func display_name(id: String) -> String:
 	return str(def(id).get("name", id))
 
 
+## Whether `shown` is the shown name of a negative status ("Salado", "Sangrado"…).
+static func names_harm(shown: String) -> bool:
+	return defs().keys().any(func(id): return is_negative(str(id)) and display_name(str(id)) == shown)
+
+
 static func is_negative(id: String) -> bool:
 	return str(def(id).get("kind", "negative")) == "negative"
 

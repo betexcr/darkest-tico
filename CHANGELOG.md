@@ -6,6 +6,11 @@ Add your lines under `## [Sin publicar]` in the same commit as the change.
 
 ## [Sin publicar]
 
+### Para jugadores
+- **Cambio:** en la pelea, pasar el mouse sobre una acción muestra solo el nombre y lo esencial, debajo del botón y sin tapar a nadie. Con clic derecho (o la T, o R3 con control) sale la tarjeta completa.
+- **Cambio:** las habilidades que curan PV y también alivian estrés llevan los dos colores, verde y azul.
+- **Arreglado:** la tarjeta de una habilidad dice cuánto estrés le cuesta al héroe, y lo que le quita al enemigo ya no sale en rojo como si fuera malo para usted.
+
 ## [0.8.3-beta] — 2026-12-26
 
 Versión chica: dibujos nuevos en las expediciones. Las partidas de la 0.8.2 siguen sirviendo igual.
