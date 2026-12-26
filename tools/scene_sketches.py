@@ -1028,16 +1028,15 @@ def piso_hundido():
 
 @scene
 def pared_de_bahareque():
-    """A mud wall between two rough posts, swollen in the middle; low on the right the mud has fallen off crooked, tied canes."""
+    """A mud wall, nothing else: swollen, rough, evenly lit; low on the right the mud has fallen off crooked, tied canes."""
     s = Scene((74, 52, 34), (58, 40, 26))
     mud = (134, 94, 58)
     r = random.Random(8)
-    s.oval(350, 180, 330, 220, _tone(mud, 0.8))
-    s.oval(320, 176, 236, 170, _tone(mud, 0.98))
-    s.oval(292, 150, 150, 104, _tone(mud, 1.16))
-    for _ in range(150):  # trowel marks, straw and damp
-        x, y = r.randint(70, 700), r.randint(30, 350)
-        s.oval(x, y, r.randint(8, 34), r.randint(3, 10), _tone(mud, r.uniform(0.62, 1.15)))
+    s.d.rectangle([0, 0, W * K, 360 * K], fill=_tone(mud, 0.84))
+    s.add(lambda d: d.ellipse([90 * K, 60 * K, 420 * K, 330 * K], fill=(26, 18, 10)), 60)
+    for _ in range(420):  # trowel marks, straw and damp
+        x, y = r.randint(0, 768), r.randint(0, 356)
+        s.oval(x, y, r.randint(8, 30), r.randint(4, 12), _tone(mud, r.uniform(0.7, 1.02)))
         if _ % 3 == 0:
             s.line([(x, y), (x + r.randint(-12, 12), y + r.randint(-7, 7))], (186, 154, 92), 2)
     hole = [(470, 196), (500, 160), (548, 172), (590, 138), (640, 158), (668, 210), (650, 262), (676, 316), (636, 352), (560, 350), (520, 330), (470, 340), (440, 296), (462, 250)]
@@ -1053,10 +1052,6 @@ def pared_de_bahareque():
             s.line([(x - 8, y - 9), (x + 8, y + 15)], (196, 170, 118), 4)
     for x, y, w, h in ((500, 186, 30, 20), (640, 190, 26, 30), (560, 340, 60, 20), (462, 314, 24, 26), (654, 330, 26, 22), (580, 160, 26, 14)):
         s.oval(x, y, w, h, _tone(mud, 0.85))
-    for x in (34, 734):
-        s.poly([(x - 34, 0), (x + 28, 0), (x + 34, 372), (x - 30, 372)], WOOD_DARK)
-        s.line([(x - 8, 0), (x - 4, 366)], WOOD, 16)
-    s.line([(0, 12), (384, 20), (768, 8)], WOOD_DARK, 34)
     s.d.rectangle([0, 360 * K, W * K, H * K], fill=(36, 27, 21))
     for _ in range(60):
         x = r.choice([r.randint(430, 710), r.randint(40, 720)])
@@ -1381,12 +1376,19 @@ def ofrenda_del_viejo():
     """Seen from close: a flat natural rock with tied tobacco leaves, a dark round tapa de dulce and one coin."""
     s = forest(170)
     s.glow(384, 240, 300, (62, 60, 32), 170)
-    boulder(s, 384, 334, 330, 130, (112, 112, 100), 12, moss=False)
-    s.oval(376, 290, 268, 62, (134, 134, 120))
+    boulder(s, 100, 300, 120, 90, (78, 80, 72), 5)
+    boulder(s, 690, 296, 130, 104, (74, 76, 70), 6)
+    s.poly([(40, 330), (96, 276), (190, 262), (300, 248), (420, 254), (540, 244), (650, 268), (724, 316), (742, 352), (700, 440), (60, 440), (30, 380)], (62, 62, 54))
+    s.poly([(52, 328), (104, 280), (196, 266), (304, 253), (420, 259), (536, 249), (644, 272), (712, 316), (640, 352), (520, 372), (400, 366), (270, 380), (140, 362)], (104, 102, 90))
     r = random.Random(3)
-    for _ in range(26):
-        a = r.uniform(0.5, 6.0)
-        s.oval(376 + 292 * math.cos(a), 300 + 70 * math.sin(a), r.randint(12, 34), r.randint(5, 11), r.choice([MOSS, (84, 110, 52), (62, 86, 42)]))
+    for _ in range(170):
+        x, y = r.randint(70, 700), r.randint(262, 366)
+        s.oval(x, y, r.randint(4, 26), r.randint(2, 6), r.choice([(92, 90, 80), (116, 114, 100), (82, 82, 72), (96, 104, 74)]))
+    for pts in (((120, 300), (180, 320), (210, 356)), ((560, 262), (590, 300), (650, 320)), ((330, 262), (350, 280), (340, 300))):
+        s.line(pts, (48, 48, 42), 5)
+    for _ in range(60):
+        x = r.randint(40, 730)
+        s.oval(x, r.choice([r.randint(258, 280), r.randint(366, 424)]), r.randint(12, 40), r.randint(6, 14), r.choice([MOSS, (84, 110, 52), (62, 86, 42), (48, 68, 34)]))
     for k, (a, c) in enumerate(((-0.62, (112, 74, 36)), (-0.4, (150, 104, 50)), (-0.18, (128, 86, 40)), (0.04, (100, 66, 32)))):
         x, y = 268, 318
         q = lambda l, w: (x + l * math.cos(a) - w * math.sin(a), y + l * math.sin(a) * 0.8 + w * math.cos(a))
@@ -2187,6 +2189,9 @@ def relicario_poseido():
     for k in range(9):
         s.line([(k * 100 - 40, 300), (k * 120 - 90, H)], (44, 10, 20), 13)
     s.glow(384, 190, 280, (110, 16, 16), 210)
+    for x, w, h in ((70, 60, 300), (700, 64, 300)):
+        s.box(x - w, 0, x + w, h, 6, (34, 26, 34))
+        s.line([(x + (w - 12 if x < 384 else 12 - w), 0), (x + (w - 12 if x < 384 else 12 - w), h)], (62, 48, 58), 8)
     s.poly([(290, 390), (478, 390), (440, 352), (328, 352)], SILVER)
     s.line([(384, 356), (384, 290)], SILVER_DARK, 28)
     s.oval(384, 322, 34, 11, SILVER_LIGHT)
@@ -2201,11 +2206,12 @@ def relicario_poseido():
         s.oval(384 + math.cos(a) * 94, 180 + math.sin(a) * 94, 7, 7, SILVER_LIGHT)
     s.oval(384, 180, 82, 82, (34, 8, 14))  # dark behind the bone: on bright red it was painted as a flame
     s.add(lambda d: d.ellipse([318 * K, 114 * K, 450 * K, 246 * K], outline=(110, 14, 12), width=16 * K), 10)
-    s.line([(344, 194), (424, 166)], _tone(BONE, 0.6), 27)
-    s.line([(344, 190), (424, 162)], BONE, 21)
-    for x, y in ((338, 180), (344, 204), (424, 150), (432, 172)):
-        s.oval(x, y + 3, 16, 16, _tone(BONE, 0.6))
-        s.oval(x, y, 15, 15, BONE)
+    c = (176, 160, 122)  # a thin old finger bone, waisted and stained
+    s.poly([(334, 206), (344, 184), (362, 186), (386, 178), (406, 166), (418, 150), (434, 168), (424, 182), (408, 182), (388, 192), (366, 202), (352, 216)], _tone(c, 0.55))
+    s.poly([(334, 202), (344, 180), (362, 182), (386, 174), (406, 162), (418, 146), (432, 163), (422, 177), (406, 177), (386, 187), (364, 197), (350, 211)], c)
+    s.line([(352, 192), (384, 182), (414, 164)], (216, 204, 168), 5)
+    for x, y in ((372, 188), (398, 174), (346, 200)):
+        s.line([(x, y), (x + 7, y + 6)], (84, 64, 44), 3)
     s.line([(384, 40), (384, 8)], SILVER_LIGHT, 7)
     s.line([(370, 20), (398, 20)], SILVER_LIGHT, 7)
     return s.done()
