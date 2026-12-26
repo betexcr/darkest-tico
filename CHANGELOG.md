@@ -8,10 +8,11 @@ Add your lines under `## [Sin publicar]` in the same commit as the change.
 
 ## [0.8.3-beta] — 2026-12-26
 
-Versión chica: dibujos nuevos en las expediciones, tarjetas más cortas en la pelea y héroes que hablan más. Las partidas de la 0.8.2 siguen sirviendo igual.
+Versión chica: dibujos nuevos en las expediciones y en la Pulpería, tarjetas más cortas en la pelea y héroes que hablan más. Las partidas de la 0.8.2 siguen sirviendo igual.
 
 ### Para jugadores
 - **Nuevo:** cada trampa y cada curiosidad de las expediciones tiene su propio dibujo, al lado del texto.
+- **Cambio:** las 36 cosas de la Pulpería tienen dibujo nuevo, con el mismo estilo del equipo, y ahora cada una muestra lo que es: los fósforos ya no son puros, el cable ya no es un mecate y el gallo pinto por fin lleva arroz.
 - **Nuevo:** los héroes hablan mucho más y cada clase a su manera: más de mil frases nuevas. Ahora también dicen algo al empezar una pelea y al usar la habilidad que los distingue, y cada clase se quiebra, se encariña o se pelea con sus propias palabras.
 - **Cambio:** en la pelea, pasar el mouse sobre una acción muestra solo el nombre y lo esencial, debajo del botón y sin tapar a nadie. Con clic derecho (o la T, o R3 con control) sale la tarjeta completa.
 - **Cambio:** las habilidades que curan PV y también alivian estrés llevan los dos colores, verde y azul.
@@ -21,6 +22,7 @@ Versión chica: dibujos nuevos en las expediciones, tarjetas más cortas en la p
 
 ### Dev notes
 - P8-15: 121 pictures (87 curios, 34 traps) in `assets/curios/` and `assets/traps/`; the event panel takes one (`_open_event(title, text, picture)`).
+- P8-19: the 36 consumable icons, painted by `tools/sd_local.py` over the drawings in `tools/consumable_sketches.py`, like the equipment of P8-13.
 - P8-17: the d-pad stays in a scroll box while it has a stop further up or down (`scripts/ui/pad_nav.gd`); before, down from a lone gear chip on the hero sheet went to "Cerrar". No data or balance change since 0.8.2-beta. Save version 25 (unchanged).
 - P8-30: the actions of a fight show a short card on hover and the whole one with a right click, T or R3 (`scripts/ui/detail_card.gd`). P8-31: skills that heal PV and relieve stress (or boost) are half green, half blue (`SkillIcon.kind_of`).
 - P4-04d: 1,157 hero lines (at least 5 per class and moment) in Spanish and English; triggers `fight_start` and `signature`, `signatures` per class in `data/barks.json`. Text only. No balance or save change.
