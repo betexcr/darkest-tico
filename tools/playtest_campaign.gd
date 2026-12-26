@@ -46,6 +46,7 @@ extends SceneTree
 ##                     week each, so a tier is measured with the parties that really reach it there. The number of
 ##                     files is the number of expeditions (--missions N takes the first N of each region);
 ##   --stage S         first (default) | late
+##   --ghosts P        ghosts with an account (P10-06): kill (default) | settle | mixed (tools/sim_policy.gd)
 ##   --rows PATH       append one JSON line per expedition to PATH (tools/mission_report.py)
 ##   --real-ui         draw the whole expedition screen (about 50 times slower; tools/fast_expedition_screen.gd)
 ##   --party a,b,c,d   force the class mix (hero ids from data/heroes.json): every campaign
@@ -187,7 +188,7 @@ var _gs
 var _loader
 var _scene: PackedScene
 var _opts := {"checkpoints": "", "from": "", "stage": "first", "missions": 0, "campaigns": 3, "weeks": 8, "seed": 1, "route": "full", "difficulty": "aprendiz", "set": [], "party": [], "region": "",
-	"clauses": [], "start-level": 0, "start-ranks": 1, "start-gear": 0, "start-colones": -1, "quiet": false, "real-ui": false, "mission": "", "length": "", "tier": "", "rows": "", "trial": -1, "log": false}
+	"clauses": [], "start-level": 0, "start-ranks": 1, "start-gear": 0, "start-colones": -1, "quiet": false, "real-ui": false, "mission": "", "length": "", "tier": "", "rows": "", "trial": -1, "log": false, "ghosts": "kill"}
 var _finished: String = ""
 var _uses: Dictionary = {}
 ## P9-10e: the mission side of the bot, and the cells of --mission all: [type, length].
@@ -321,7 +322,7 @@ func _parse_args() -> void:
 			"--rotate":
 				ROTATE_AFTER = int(val)
 				k += 1
-			"--route", "--difficulty", "--region", "--mission", "--length", "--tier", "--rows", "--checkpoints", "--from", "--stage":
+			"--route", "--difficulty", "--region", "--mission", "--length", "--tier", "--rows", "--checkpoints", "--from", "--stage", "--ghosts":
 				_opts[flag.trim_prefix("--")] = val
 				k += 1
 			"--telemetry":
@@ -1301,6 +1302,7 @@ func _expedition(row: Dictionary) -> void:
 		screen._combat.logged.connect(func(t, _c): print("    ", t))
 	var policy = SimPolicyScript.new(screen._combat, _gs, "smart")
 	policy.use_items = true
+	policy.ghosts = str(_opts["ghosts"])
 	var fights: Array = []
 	var on_over := func(v: bool):
 		var ctx: Dictionary = _gs.combat_context
@@ -1397,6 +1399,7 @@ func _expedition(row: Dictionary) -> void:
 	row["camped"] = not camps.is_empty()
 	row["camps"] = camps.size()
 	_note_balance(row, before, mission)
+	row["settled"] = int(_gs.mission_ledger.get("settled", 0))
 	row["loot"] = int(_gs.mission_ledger.get("loot_colones", 0)) + int(_gs.mission_ledger.get("objective_colones", 0))
 	_bot.note_result(_gs.selected_mission_region_path, str(row["difficulty"]), _gs.party, str(row["mission"]), _finished == "objective")
 	screen.queue_free()
@@ -1459,7 +1462,7 @@ func _append_row(row: Dictionary) -> void:
 	var out: Dictionary = {"seed": int(_opts["seed"]), "route": str(_opts["route"])}
 	for k in ["campaign", "week", "party", "ending", "colones_end", "reliquias_end", "roster", "season", "paths", "bonds", "combos", "region", "difficulty", "mission", "length", "levels", "result", "fled_fight", "gave_up", "deaths", "rooms_total", "rooms_seen", "moves",
 			"max_stress", "stress_start", "stress_end", "stress_up", "breaks", "gained", "used", "bill", "xp", "reliquias", "fragmentos", "have", "need", "done", "pay_pct",
-			"tally", "guest_hp", "light_end", "unfed", "hunger", "camps"]:
+			"tally", "guest_hp", "light_end", "unfed", "hunger", "camps", "settled"]:
 		if row.has(k):
 			out[k] = row[k]
 	out["fights"] = row["fights"].size()

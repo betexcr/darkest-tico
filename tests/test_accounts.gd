@@ -173,6 +173,7 @@ func _peon() -> void:
 	gs.colones = 500
 	cc.settle(p)
 	_check(gs.colones == 380 and p["settled"] and won == [true], "120 colones, he leaves and the fight is won")
+	_check(gs.mission_nodes_index["t"]["enemy_ids"] == ["peon_penado"], "the room still says who was in it")
 	_check(cc.enemy_units[0].settled == 1 and cc.enemy_units[0].died == 0, "he goes in peace, with no death on the stage")
 	_check(log_lines.has(tr("Se acabó la pelea: el último se fue en paz.")), "the last line says so")
 	_check(gs.roll_drops(cc.enemies)["got"].is_empty(), "and he drops nothing")
@@ -418,15 +419,15 @@ func _screen() -> void:
 	for h in gs.party:
 		h["stress"] = 0
 	var hero: Dictionary = await _screen_turn(ex, {})
+	var ghost: Dictionary = ex._combat.enemies[0]
 	var b = ex._bar_kids().back()
 	_check(b.hotkey == "0" and not b.disabled and "Escuchar" in b.brief_title, "the last action is about the ghost: %s" % b.brief_title)
 	_check(b.focus_mode != Control.FOCUS_NONE and ex._bar_kids().size() == hero["skill_ids"].size() + 6, "and it can be reached like the others")
 	_check(ex._enemy_units[0].get_node_or_null("%Account") != null or not ex._enemy_units[0].find_children("Account", "", true, false).is_empty(), "the ghost carries its ledger")
 	_key(KEY_0)
-	for _k in 200:
+	var until: int = Time.get_ticks_msec() + 10000
+	while Time.get_ticks_msec() < until and not ex._combat.enemies[0].has("_listener"):
 		await process_frame
-		if ex._combat.enemies[0].has("_listener"):
-			break
 	await process_frame
 	_check(int(hero["stress"]) >= A.listen_stress() and not A.listener(ex._combat.enemies[0], gs.party).is_empty(), "0 hears it out")
 	await _screen_turn(ex, hero)
@@ -437,16 +438,17 @@ func _screen() -> void:
 	_key(KEY_0)
 	await process_frame
 	await _screen_turn(ex, {})
-	_check(bool(ex._combat.enemies[0].get("settled", false)) and gs.colones == 380, "0 closes the account")
+	_check(bool(ghost.get("settled", false)) and gs.colones == 380, "0 closes the account")
 	_check(ex._bar_kids().back().hotkey == "9", "with no ghosts left the button is gone")
-	ex._combat._apply_damage_to_enemy(ex._combat.enemies[1], 999)
+	ex._combat._apply_damage_to_enemy(ex._combat.enemies[0], 999)  # the settled one moved to the back
 	ex._combat._check_end()
 	await create_timer(1.0).timeout
 	ex.queue_free()
 
 
 func _screen_turn(ex, hero: Dictionary) -> Dictionary:
-	for _k in 600:
+	var until: int = Time.get_ticks_msec() + 20000
+	while Time.get_ticks_msec() < until:
 		var up: Dictionary = ex._combat.active_hero()
 		if not up.is_empty() and ex._combat._awaiting_hero:
 			if hero.is_empty() or is_same(up, hero):

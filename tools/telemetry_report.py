@@ -23,6 +23,7 @@ The game writes `user://telemetry.jsonl` (one JSON object per line, field "kind"
   - crash_detected (P8-02) the session before this one did not quit cleanly
   - campaign_end (bot, P6-51) how far a bot campaign got: regions cleared per difficulty,
                  portal components, Portón acts, ending, week, Reliquias spent / left
+  - ghost        (P10-07) a ghost with an account: met | heard | settled | killed, who it was, its interest
   - soak_session (tools/soak_campaigns.gd, P6-51) one bot campaign in its own process:
                  ok | crash | timeout | script_error; the report prints the crash-free rate
 Without a path it looks in Godot's user folder for this project (Linux, macOS, Windows).
@@ -241,6 +242,41 @@ def print_targets(rows: list) -> int:
     return fails
 
 
+def print_ghosts(rows: list) -> None:
+    """P10-07: what this player did with the ghosts, expedition by expedition, and the first one settled."""
+    print("## Ghosts with an account (P10)\n")
+    print("| Expedition | Met | Heard | Settled | Killed |")
+    print("|---:|---:|---:|---:|---:|")
+    trip, count, total, first = 1, Counter(), Counter(), None
+    kinds = defaultdict(Counter)
+
+    def flush() -> None:
+        if count:
+            print(f"| {trip} | {count['met']} | {count['heard']} | {count['settled']} | {count['killed']} |")
+
+    for r in rows:
+        if r.get("kind") == "ghost":
+            what = r.get("what", "?")
+            count[what] += 1
+            total[what] += 1
+            kinds[r.get("id", "?")][what] += 1
+            if what == "settled" and first is None:
+                first = (trip, r)
+        elif r.get("kind") == "mission_end":
+            flush()
+            trip, count = trip + 1, Counter()
+    flush()
+    print(f"| **all** | {total['met']} | {total['heard']} | {total['settled']} | {total['killed']} |")
+    print("\n| Ghost | Met | Heard | Settled | Killed |")
+    print("|---|---:|---:|---:|---:|")
+    for k, c in sorted(kinds.items()):
+        print(f"| {k} | {c['met']} | {c['heard']} | {c['settled']} | {c['killed']} |")
+    if first:
+        print(f"\nFirst settled: expedition {first[0]}, {first[1].get('person') or first[1].get('id')}.\n")
+    else:
+        print("\nNever settled one.\n")
+
+
 def main() -> int:
     args = [a for a in sys.argv[1:] if not a.startswith("--")]
     path = Path(args[0]) if args else default_path()
@@ -274,6 +310,9 @@ def main() -> int:
         print(f"| **all** | {n} | {total['objective']} | {total['defeat']} | {total['flee']} | **{pct(total['objective'], n)}** |")
         deaths = sum(sum(1 for h in m.get("party", []) if h.get("dead")) for m in missions)
         print(f"\nHeroes lost: {deaths} ({deaths / len(missions):.2f} per mission). Doc 04 target: 55–70% success.\n")
+
+    if by_kind["ghost"]:
+        print_ghosts(rows)
 
     spikes = by_kind["stress_spike"]
     if spikes:

@@ -6,6 +6,13 @@ Add your lines under `## [Sin publicar]` in the same commit as the change.
 
 ## [Sin publicar]
 
+### Para jugadores
+- **Nuevo:** a varias ánimas de los Sótanos se les debe algo. Ahora se puede escuchar qué quieren y saldarles la cuenta en vez de matarlas: se van en paz y no vuelven. Las que matan sí vuelven, y con intereses. Busque la libretita sobre el ánima y el último botón de la barra (tecla 0).
+- **Nuevo:** el Archivo Familiar tiene una página de Cuentas, con cada ánima que la familia dejó esperando.
+
+### Dev notes
+- P10-03 to P10-07 (doc 17): the Sótanos prototype, on `betomm/cuentas-pendientes` only. It becomes 0.9.0 if the owner approves it after the playtest (P10-08). Save version 26 (`records.accounts`; older saves load with no accounts).
+
 ## [0.8.3-beta] — 2026-12-26
 
 Versión chica: dibujos nuevos en las expediciones y en la Pulpería, tarjetas más cortas en la pelea y héroes que hablan más. Las partidas de la 0.8.2 siguen sirviendo igual.

@@ -1214,7 +1214,7 @@ func hear_account(enemy: Dictionary) -> void:
 
 
 ## The ghost left with its account closed: it is out of the room for good, also if the party retreats.
-## `others`: the enemies still standing.
+## `others`: the enemies still standing; with none the fight is won, and the room keeps its list.
 func close_account(enemy: Dictionary, others: Array) -> void:
 	var id: String = str(enemy["account"])
 	var who: String = str(enemy.get("person", ""))
@@ -1228,7 +1228,7 @@ func close_account(enemy: Dictionary, others: Array) -> void:
 	log_ghost("settled", enemy)
 	ledger_add("settled")
 	var nd: Dictionary = mission_nodes_index.get(str(combat_context.get("node_id", "")), {})
-	if bool(combat_context.get("is_ambush", false)) or not Array(nd.get("people", {}).get(id, [])).has(who):
+	if others.is_empty() or bool(combat_context.get("is_ambush", false)) or not Array(nd.get("people", {}).get(id, [])).has(who):
 		return
 	nd["people"][id].erase(who)
 	var at: int = nd["enemy_ids"].find(id)

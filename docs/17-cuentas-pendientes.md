@@ -1,6 +1,6 @@
 # 17 — Cuentas pendientes: settling ghosts instead of only killing them
 
-**Status: proposal (2026-12-26). Nothing here is built.** The owner asked for this doc before any prototype. Section 3 is detailed enough to build from; sections 4 to 6 are outlines. The questions for the owner are in section 9, each with the default used here. Tasks: [12-phase-plan.md](12-phase-plan.md), phase P10.
+**Status: the Sótanos prototype (section 3) is built on `betomm/cuentas-pendientes` and is in no release (2026-12-26).** The owner said yes to it that day: it becomes 0.9.0 if the playtest of section 7 convinces them. Sections 4 to 6 are outlines, nothing of them is built. Section 3.8 lists where the build differs from the first plan; the other texts of section 3 are already up to date. Tasks: [12-phase-plan.md](12-phase-plan.md), phase P10.
 
 ## 1. The idea
 
@@ -74,9 +74,10 @@ A ghost with an open account carries a small ledger badge. While one is alive, t
 
 Rules:
 
+- **Hearing it holds until something breaks it**: the same hero may settle on any later turn, not only the next one. A second hero can't take over a ghost that is being heard.
 - **Any PV the ghost loses breaks it**, including bleeding, poison, burns, ripostes and attacks on several enemies. Listening then has to start again. The target marker says "Lo están escuchando", so nobody breaks it by accident.
 - If the listener dies or falls Al Borde, it breaks. If the listener is stunned, it waits for their next turn.
-- One ghost at a time, any hero, from any position, unless the ghost asks for a position. Not a hero who is Al Borde.
+- Any hero, from any position, unless the ghost asks for a position. Not a hero who is Al Borde. Two ghosts can be heard at once by two heroes.
 - **No dice.** The button shows the whole price and, when it can't be used, what is missing. This keeps the owner's rule that costs are on the button.
 - **Killing always works**, exactly as today. No ghost ever needs to be settled to win, so no fight can stall; the stress of dragging fights applies as always.
 - Once heard, a kind's wish is known. Listening is still needed each time: it is the price, not a puzzle.
@@ -85,7 +86,7 @@ Rules:
 
 | Ghost | Says (draft) | Wants | Price | Quicker way |
 |---|---|---|---|---|
-| **Espanto del Sótano** | "¿Y ustedes saben cómo me llamo yo?" | His name, found on the map this expedition | 6 stress to the hero who says it | — |
+| **Espanto del Sótano** | "¿Y ustedes saben cómo me llamo yo?" | His name, found on the map (known for good from then on) | 6 stress to the hero who says it | — |
 | **Peón penado** | "Debo una cobija, dos candelas y la cadena. La cadena también me la cobraron." | His account closed | 120 colones | With the Mandador's ledger: one turn, free, and **every** peón in the fight leaves |
 | **Sombra de cuadrilla** (elite) | "¿Ya podemos subir?" | Someone who holds the light until they are out | 10 Luz; the hero stands in position 1 from listening to settling, with Luz 51 or more (Tenue or better) | — |
 | **Sirviente ahogado** | "Aquí está la botella, patrón." | Somebody to take it | The hero drinks: poison, 2 PV for 3 turns | After one was heard in this fight, the others take one turn |
@@ -103,9 +104,9 @@ So each ghost asks for a different thing from the fight:
 
 ### 3.3 Names and the ledger on the map
 
-- Four curios of the Sótanos can give a **name**, whatever else they do: `libreta_de_deudas`, `retrato_del_abuelo`, `procesion_de_animas`, `caja_abuelo`. The first one resolved in an expedition gives it. The generator puts at least one of them on about half the maps (the share used in the sim).
+- Four curios of the Sótanos can give a **name**, whatever else they do: `libreta_de_deudas`, `retrato_del_abuelo`, `procesion_de_animas`, `caja_abuelo`. Each one resolved gives one name that is still missing, of a ghost on this map if there is one. Half the maps with a nameless ghost are sure to have one (`accounts.name_map_share`), and more have one by chance.
 - `libreta_de_deudas` also gives the Mandador's ledger when it is opened.
-- With no name, the Espanto can still be heard. *Saldar* stays grey with "Nadie sabe cómo se llama. Alguien lo tuvo que anotar.", which tells the player to look on the map.
+- With no name, the Espanto can still be heard. *Saldar* stays grey with "Nadie sabe cómo se llama. En algún cuarto alguien lo tuvo que anotar.", which tells the player to look on the map.
 
 ### 3.4 Accounts: why it matters after the fight
 
@@ -119,11 +120,11 @@ The Sótanos have a short list of people, not an endless supply:
 | Mayordomo | himself, in three payments: one per difficulty |
 
 - **Settled:** that person is gone for the rest of the campaign. When all of a kind are settled, that kind no longer appears in the region; rats, bats and the cult take its place. The bots met about 0.9 peones and 0.4 espantos per expedition, so three peones is about four expeditions.
-- **Killed:** the account stays open and **earns interest**. That person comes back with +4% PV and damage for each time they were killed, up to +20%. The enemy card says so: "Ya lo mataron 2 veces: +8% de PV y daño."
+- **Killed:** the account stays open and **earns interest**. That person comes back with +4% PV and damage for each time they were killed, up to +20%. The enemy card says so: "Ya lo mataron antes: vuelve con intereses, +8% de PV y de daño."
 - **Neither:** a ghost left behind in a retreat stays as it was. One that was settled before the retreat doesn't come back to that room.
 - A new page in the Archivo Familiar, **Cuentas**, lists every person met, what they want, and whether it is paid. This is the campaign's visible progress on the idea.
 
-The interest and the list are first guesses. No sim has tried them.
+The people are shown by their own name once they were heard (and the espantos once named). Each turns up at most once per expedition.
 
 ### 3.5 Rewards
 
@@ -154,12 +155,11 @@ A settled elite, boss or hunted prey must count as beaten everywhere. Otherwise 
 {
   "kinds": {
     "peon_penado": {
-      "says": "Debo una cobija, dos candelas y la cadena. La cadena también me la cobraron.",
-      "wants": "Que le cierren la cuenta.",
-      "needs": {},
+      "text": "Debo una cobija, dos candelas y la cadena. La cadena también me la cobraron.",
+      "hint": "Que le cierren la cuenta: pagándola, o con la libreta del mandador.",
+      "after": "…",
       "price": { "colones": 120 },
-      "shortcut": { "has": "ledger", "all_of_kind": true },
-      "done": "…"
+      "shortcut": { "when": "ledger", "free": true, "all_of_kind": true }
     },
     "sombra_cuadrilla": { "needs": { "position": 1, "light_min": 51 }, "price": { "light": 10 } }
   },
@@ -173,7 +173,7 @@ A settled elite, boss or hunted prey must count as beaten everywhere. Otherwise 
 - A kind works only in a region that lists it.
 - Numbers shared by all ghosts go in `balance.json` `accounts.*`: listening stress, interest per kill, its cap, share of maps with a name.
 
-**Rules.** `scripts/domain/accounts.gd`, pure, built like `telegraph.gd`: `can_listen`, `listen`, `broken_by`, `missing` (what stops *Saldar*, as text), `price_lines`, `settle`, `interest`, `open_people`. Fight state lives on the enemy as `_listener` and `_heard`; clones and summons must not copy it.
+**Rules.** `scripts/domain/accounts.gd`, pure, built like `telegraph.gd`: `option` (what this hero can do, its price and what is missing, as text), `hurt`, `has_shortcut`, `leaving`, `interest`, `open_people`, `tally`. Fight state lives on the enemy as `_listener` and `_heard`; clones and summons must not copy it.
 
 **Combat controller.**
 
@@ -187,13 +187,20 @@ A settled elite, boss or hunted prey must count as beaten everywhere. Otherwise 
 **Saves.**
 
 - `GameState.records.accounts`: per region and person, `heard`, `settled`, `kills`. A new key, so it starts **v26**, and `tests/fixtures/save_v25.json` has to be made first.
-- The names and the ledger found in this expedition go in `RUN_VARS` of `run_state.gd`. A fight always resumes from its start, so nothing inside a fight is saved.
+- The names found are in `records.accounts` too. The ledger and who is already on this map (`mission_accounts`) go in `RUN_VARS` of `run_state.gd`. A fight always resumes from its start, so nothing inside a fight is saved.
 
 **Bots.** `tools/sim_policy.gd` needs three policies: `kill`, `settle` (every ghost it can) and `mixed` (settles when nobody is in danger and the price is under a share of the purse). Without them every balance tool only measures killing.
 
 **Tests.** `tests/test_accounts.gd`: each ghost settled and refused for each missing thing; listening broken by a hit, bleeding and a fallen listener; the last enemy settled wins the fight; a settled boss clears the region; a settled prey completes its mission; retreat; interest and its cap; a closed kind never appears; clones carry nothing. Plus `test_resume`, `test_save_migration`, gamepad and UI audit lines.
 
 **Validator.** Every kind and person in `accounts.json` exists, no person shares a hero's name, `needs` and `price` use known keys, and each region keeps enough of its pool when every kind is closed.
+
+### 3.8 What changed while building it
+
+- **A hunt is a hunt.** The roaming prey (*La Sombra Cobradora*: "No aceptan abonos") and the enemies a class story names have no account. A night ambush does. So no encargo can be met by settling, and nothing there had to learn about `settled`.
+- **The poison of the servant's bottle can't be resisted.** It is a price.
+- **A settled boss** can be settled again for free on a difficulty he was already paid on, and keeps coming back until he was paid on all three.
+- **What a settled ghost leaves in the room:** its place stays empty after a retreat, and nobody inherits the PV of an elite who left.
 
 **Not in a release.** Build it on its own branch. The beta releases keep going from the current one until the playtest says yes.
 
@@ -271,7 +278,7 @@ With so few people these are signs, not statistics. The owner decides.
 
 | # | Question | Default used here |
 |---|---|---|
-| 1 | Build the Sótanos prototype? | Waits for a yes |
+| 1 | Build the Sótanos prototype? | **Yes** (owner 2026-12-26), as 0.9.0 if approved after the playtest |
 | 2 | May a boss be settled, and does it count as beaten? | Yes to both |
 | 3 | Is a settled ghost gone for good, even if the region runs out of ghosts? | Yes |
 | 4 | Should settling cost the drop? | Yes, and nothing else |

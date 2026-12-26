@@ -79,7 +79,7 @@ Units are plain dictionaries everywhere. A hero is one dictionary that lives in 
 
 | Key | Contents |
 |---|---|
-| `version` | `GameState.SAVE_VERSION` (25) |
+| `version` | `GameState.SAVE_VERSION` (26) |
 | `colones`, `week` | Campaign money and week |
 | `roster` | Every hired hero dictionary (stats, PV, stress, equipment, skill ranks, `spec` = the path chosen (P9-31), Quebranto/Virtud, Resolve XP, `uid`; `busy` = Iglesia/Cantina booking, `town_buffs` = side-effect buffs waiting for the next expedition, `quirks` = quirks and diseases) |
 | `party_uids` | The expedition party in formation order (position 1 first) |
@@ -91,7 +91,7 @@ Units are plain dictionaries everywhere. A hero is one dictionary that lives in 
 | `graveyard`, `stolen_items` | The fallen (for resurrection) and items a town event took |
 | `bonds` | `{"<uid>:<uid>": "compadres" \| "pleito"}`, lower uid first (P9-11c, doc 01 §3.5). Empty when missing; pairs with an unknown hero or kind are dropped on load |
 | `inventory` | `[{id, qty}]`, the shared alforja |
-| `records` | What the hacienda remembers (P9, `scripts/domain/records.gd`): `log` and `totals` of the Bitácora, `since_week`, `fallen` and `flowers` of the Cementerio, `bestiary` (what is known of each enemy). Missing parts load empty |
+| `records` | What the hacienda remembers (P9, `scripts/domain/records.gd`): `log` and `totals` of the Bitácora, `since_week`, `fallen` and `flowers` of the Cementerio, `bestiary` (what is known of each enemy), `accounts` (v26, P10, doc 17: `names` found and, per region, kind and person, `heard`, `kills`, `settled` difficulties). Missing parts load empty |
 | `clauses` | The clauses signed for this campaign (P9-12a, doc 04 §10): ids of `data/clauses.json`. Unknown ids are dropped on load; a save without the key has none. The Condena is always recounted from them |
 | `residents` | The town's residents (P9-41, `scripts/domain/residents.gd`): `heard`, `chose`, `last`, this week's `offers` and `sales`. Missing: every story starts from the beginning, two conversations a week |
 | `week_colones` | `{in, out}`: colones gained and spent since the last week ended (telemetry) |
