@@ -1,18 +1,21 @@
 {
   "id": "item_venda_manta",
-  "prompt": "dark fantasy painting, whole rolled white linen bandage with a loose end unrolling, complete roll fully visible, small in frame, isolated object, plain black background, dark gothic oil painting, folk horror, dramatic rim lighting, deep shadows, muted earthy colors, painterly, game item icon",
-  "negative_prompt": "candle, candles, fire, flame, table, scenery, photograph, portrait photography, white background, sketch, pen drawing, lineart, signature, watermark, text, logo, photo, photorealistic, 3d render, anime, cartoon, blurry, lowres, deformed face, extra limbs, extra fingers, frame, border",
-  "seed": 6121,
+  "prompt": "dark fantasy painting, thick roll of cream cotton cloth bandage with a loose end, plain black background, dark gothic oil painting, folk horror, dramatic rim lighting, deep shadows, muted earthy colors, painterly, game item icon",
+  "negative_prompt": "candle, toilet paper, wood, barrel, cartoon, vector art, flat colors, clip art, text, letters, logo, person, face, hands, table, scenery, landscape, photograph, portrait photography, white background, sketch, pen drawing, lineart, signature, watermark, text, logo, photo, photorealistic, 3d render, anime, cartoon, blurry, lowres, deformed face, extra limbs, extra fingers, frame, border",
+  "seed": 6122,
   "steps": 25,
   "cfg_scale": 7.0,
   "sampler": "DPM++ 2M Karras",
   "resolution": "512x512",
   "output_resolution": "128x128",
   "post": {
-    "brightness": 1.4,
-    "contrast": 1.15
+    "brightness": 1.1,
+    "contrast": 1.1
   },
+  "sketch": "bandage_roll",
+  "sketch_strength": 0.6,
+  "precision": "bfloat16 (--bf16)",
   "model": "Lykon/dreamshaper-8",
   "generator": "tools/sd_local.py (diffusers)",
-  "timestamp": "2026-11-07T05:02:33+00:00"
+  "timestamp": "2026-12-26T12:41:08+00:00"
 }

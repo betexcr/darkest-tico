@@ -1,7 +1,7 @@
 {
   "id": "item_cajeta_de_coco",
-  "prompt": "dark fantasy painting, square pieces of coconut fudge candy, isolated object, close-up, plain black background, dark gothic oil painting, folk horror, dramatic rim lighting, deep shadows, muted earthy colors, painterly, game item icon",
-  "negative_prompt": "candle, candles, fire, flame, table, scenery, photograph, portrait photography, white background, sketch, pen drawing, lineart, signature, watermark, text, logo, photo, photorealistic, 3d render, anime, cartoon, blurry, lowres, deformed face, extra limbs, extra fingers, frame, border",
+  "prompt": "dark fantasy painting, four golden squares of coconut fudge with grated coconut, stacked on a green banana leaf, plain black background, dark gothic oil painting, folk horror, dramatic rim lighting, deep shadows, muted earthy colors, painterly, game item icon",
+  "negative_prompt": "cheese, soap, candle, cartoon, vector art, flat colors, clip art, text, letters, logo, person, face, hands, table, scenery, landscape, photograph, portrait photography, white background, sketch, pen drawing, lineart, signature, watermark, text, logo, photo, photorealistic, 3d render, anime, cartoon, blurry, lowres, deformed face, extra limbs, extra fingers, frame, border",
   "seed": 6303,
   "steps": 25,
   "cfg_scale": 7.0,
@@ -9,10 +9,13 @@
   "resolution": "512x512",
   "output_resolution": "128x128",
   "post": {
-    "brightness": 1.4,
-    "contrast": 1.15
+    "brightness": 1.12,
+    "contrast": 1.1
   },
+  "sketch": "coconut_fudge",
+  "sketch_strength": 0.55,
+  "precision": "bfloat16 (--bf16)",
   "model": "Lykon/dreamshaper-8",
   "generator": "tools/sd_local.py (diffusers)",
-  "timestamp": "2026-11-07T06:03:05+00:00"
+  "timestamp": "2026-12-26T12:46:27+00:00"
 }

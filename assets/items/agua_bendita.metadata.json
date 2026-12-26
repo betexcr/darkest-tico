@@ -1,18 +1,21 @@
 {
   "id": "item_agua_bendita",
-  "prompt": "dark fantasy painting, small glass vial of holy water with a tiny cross, isolated object, close-up, plain black background, dark gothic oil painting, folk horror, dramatic rim lighting, deep shadows, muted earthy colors, painterly, game item icon",
-  "negative_prompt": "candle, candles, fire, flame, table, scenery, photograph, portrait photography, white background, sketch, pen drawing, lineart, signature, watermark, text, logo, photo, photorealistic, 3d render, anime, cartoon, blurry, lowres, deformed face, extra limbs, extra fingers, frame, border",
-  "seed": 6108,
+  "prompt": "dark fantasy painting, small glass bottle of blue holy water with a white cross on it, cork stopper, plain black background, dark gothic oil painting, folk horror, dramatic rim lighting, deep shadows, muted earthy colors, painterly, game item icon",
+  "negative_prompt": "candle, person, cartoon, vector art, flat colors, clip art, text, letters, logo, person, face, hands, table, scenery, landscape, photograph, portrait photography, white background, sketch, pen drawing, lineart, signature, watermark, text, logo, photo, photorealistic, 3d render, anime, cartoon, blurry, lowres, deformed face, extra limbs, extra fingers, frame, border",
+  "seed": 6109,
   "steps": 25,
   "cfg_scale": 7.0,
   "sampler": "DPM++ 2M Karras",
   "resolution": "512x512",
   "output_resolution": "128x128",
   "post": {
-    "brightness": 1.4,
-    "contrast": 1.15
+    "brightness": 1.25,
+    "contrast": 1.1
   },
+  "sketch": "holy_water",
+  "sketch_strength": 0.55,
+  "precision": "bfloat16 (--bf16)",
   "model": "Lykon/dreamshaper-8",
   "generator": "tools/sd_local.py (diffusers)",
-  "timestamp": "2026-11-07T04:51:31+00:00"
+  "timestamp": "2026-12-26T12:42:24+00:00"
 }
