@@ -1316,11 +1316,12 @@ SKETCHES = {"domino": domino, "ace": ace, "horseshoe": horseshoe, "nail": nail, 
 
 
 def all_sketches():
-    """These, the weapons (weapon_sketches.py) and the accessories (accessory_sketches.py)."""
+    """These, the weapons (weapon_sketches.py), the accessories (accessory_sketches.py) and the scenes (scene_sketches.py)."""
     import accessory_sketches
+    import scene_sketches
     import weapon_sketches
 
-    return {**SKETCHES, **weapon_sketches.SKETCHES, **accessory_sketches.SKETCHES}
+    return {**SKETCHES, **weapon_sketches.SKETCHES, **accessory_sketches.SKETCHES, **scene_sketches.SKETCHES}
 
 
 if __name__ == "__main__":
@@ -1329,5 +1330,7 @@ if __name__ == "__main__":
     found = every()
     sheet = Image.new("RGB", (12 * 260, -(-len(found) // 12) * 260))
     for i, f in enumerate(found.values()):
-        sheet.paste(f().resize((256, 256)), ((i % 12) * 260, (i // 12) * 260))
+        im = f()
+        im.thumbnail((256, 256))
+        sheet.paste(im, ((i % 12) * 260, (i // 12) * 260))
     sheet.save(sys.argv[1])
