@@ -26,7 +26,13 @@ func _init(of: Control) -> void:
 	of.gui_input.connect(_on_input)
 	of.tree_exiting.connect(close)
 	of.visibility_changed.connect(func(): if not _of.is_visible_in_tree(): close())
-	Gamepad.device_changed.connect(func(pad: bool): if pad: close())
+	# (A method, not a lambda: a lambda would keep this object alive in the autoload for good.)
+	Gamepad.device_changed.connect(_on_device)
+
+
+func _on_device(pad: bool) -> void:
+	if pad:
+		close()
 
 
 func shows_full() -> bool:

@@ -17,6 +17,16 @@ Newest entry first. Every agent session ends by adding an entry here (rules: [..
 
 ---
 
+## 2026-12-26 (137) — P8-29 — P8-30 and P8-31 go into 0.8.3-beta; the tracker follows a fallen carrier
+- **Agent / branch:** Claude Code (owner's Windows PC) / `betomm/blissful-dijkstra-f06pdx`
+- **Status after session:** P8-29 done. P8-17 review: 0.8.3-beta is off GitHub (release and tag) until the cloud session rebuilds it with P8-19.
+- **Changed:** `GameState.guest_changed` also when a hero falls (`combat_controller._mourn`), and the tracker redraws on the last screen (`expedition_screen._show_end`); a check in `tests/test_resume.gd`. `CHANGELOG.md`: the lines of P8-29, P8-30 and P8-31 are under `[0.8.3-beta]`.
+- **Verified:** full suite with random seeds (776250, 898548, 659214, one per part): 74 of 75. `test_perf_budget` failed on a real leak of P8-30 (`detail_card.gd`: a lambda on the `Gamepad` autoload kept every button's card object); fixed, growth 189 → 45 objects of 150, with a check in `tests/test_action_cards.gd`. After that fix `test_perf_budget`, `test_action_cards`, `test_keyboard`, `test_ui` and `test_gamepad` ran again and pass. The new check fails without the fix. Validator 0 errors, 2 warnings (press pictures).
+- **Not verified / risks:** performance probe, soak and screenshot diff were not run again with these changes; they belong to the rebuild (doc 14 §2). The screenshot diff will show the fight's action bar and the skill icons.
+- **Decided for the owner:** one rebuild with everything, instead of one now and another after the pictures.
+- **Decisions needed:** still open: is the Sabanero's tan vest fine, or should it be blue? Repaint `ofrenda_del_viejo` once more for a clear coin?
+- **Next step:** finish P8-19, add its line to `[0.8.3-beta]` in the changelog, run doc 14 §2 on the head of this branch, then push it as `release/0.8.3-beta`. The owner tries the Windows zip and publishes.
+
 ## 2026-12-26 (136) — P8-30, P8-31 — short cards in a fight, two colours for skills that heal PV and stress
 - **Agent / branch:** Claude Code (owner's Windows PC) / `betomm/blissful-dijkstra-f06pdx`
 - **Status after session:** P8-30, P8-31 review. P8-29 new (`todo`). P4-04c (voices) runs in its own session and branch, `claude/p4-04c-voices-deb270`.

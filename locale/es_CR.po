@@ -1857,7 +1857,7 @@ msgid_plural "+%d espacios en la alforja"
 msgstr[0] ""
 msgstr[1] ""
 
-#: scripts/combat/combat_controller.gd:465 scripts/combat/combat_controller.gd:1945 scripts/expedition/expedition_screen.gd:851
+#: scripts/combat/combat_controller.gd:465 scripts/combat/combat_controller.gd:1946 scripts/expedition/expedition_screen.gd:851
 #, c-format
 msgid "+%d estrés"
 msgstr ""
@@ -4544,7 +4544,7 @@ msgstr ""
 msgid "Fijar — %d ₡"
 msgstr ""
 
-#: scripts/expedition/expedition_screen.gd:2304
+#: scripts/expedition/expedition_screen.gd:2305
 msgid "Fin de la expedición"
 msgstr ""
 
@@ -8264,7 +8264,7 @@ msgid ""
 "A las habilidades. Tecla: Esc"
 msgstr ""
 
-#: scripts/expedition/ending_screen.gd:143 scripts/expedition/expedition_screen.gd:2306 scripts/expedition/mission_flow.gd:166 scripts/expedition/mission_flow.gd:178
+#: scripts/expedition/ending_screen.gd:143 scripts/expedition/expedition_screen.gd:2307 scripts/expedition/mission_flow.gd:166 scripts/expedition/mission_flow.gd:178
 #: scripts/expedition/mission_flow.gd:262 scripts/expedition/victory_screen.gd:142
 msgid "Volver a la hacienda"
 msgstr ""

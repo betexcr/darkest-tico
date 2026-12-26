@@ -1302,9 +1302,9 @@ Broken down 2026-12-19 (same mandate). Doc 06 §5: a stable day-1 patch, a hotfi
 - Done when: [x] each cause is known; [ ] the suite passes on Windows and on GitHub
 
 ### P8-29 · S · The tracker still names a carrier who died in the last fight
-- Status: `todo` · Depends: — · Spec: `13` §3.9 (P8-19 is the Pulpería drawings; P8-20 to P8-28 are left for that session and the voices one, P4-04c)
+- Status: `done` (Claude Code, `betomm/blissful-dijkstra-f06pdx`, 2026-12-26) · Depends: — · Spec: `13` §3.9 (P8-19 is the Pulpería drawings; P8-20 to P8-28 are left for that session and the voices one, P4-04c)
 - Found by P8-30: `test_resume` failed once in three runs with the same seed. "Sacar a un vecino", at the end of the expedition: the screen says "La carga: Mariana." and, opened again, "Camina por su cuenta.", because `GameState._guest_carrier()` skips the dead and the tracker is not redrawn when the carrier dies. Only a text; nothing is lost.
-- Done when: [ ] the tracker redraws when the carrier dies; [ ] `tests/test_resume.gd` covers it
+- Done when: [x] the tracker redraws when the carrier dies (`combat_controller._mourn`, `expedition_screen._show_end`); [x] `tests/test_resume.gd` covers it (it fails without the fix)
 
 ### P8-31 · S · Two colours for skills that heal PV and stress
 - Status: `review` (Claude Code, `betomm/blissful-dijkstra-f06pdx`, 2026-12-26: the owner looks at it in the game) · Depends: — · Spec: owner request
@@ -1344,6 +1344,7 @@ Broken down 2026-12-19 (same mandate). Doc 06 §5: a stable day-1 patch, a hotfi
 ### P8-17 · S · 0.8.3-beta, the trap and curiosity pictures
 - Status: `review` (Claude Code, `release/0.8.3-beta`, 2026-12-26: the draft is up; the owner tries the Windows zip and publishes) · Depends: P8-14, P8-15 · Spec: `14` §2
 - Owner 2026-12-26: get the new pictures to the testers. 0.8.2-beta was already published, so its number is not used again (doc 14 §1). Save version 25, unchanged.
+- Owner 2026-12-26: the published 0.8.3-beta was taken down (release and tag) to rebuild it with the Pulpería pictures (P8-19), and it also takes the short cards and two-colour icons (P8-30, P8-31) and P8-29. The session that finishes P8-19 rebuilds it, once, from this branch.
 - The random-seed run found one real bug, fixed here (`scripts/ui/pad_nav.gd`: down from a gear chip left the hero sheet before its skills), and six tests that failed by themselves on some seeds.
 - Done when: [x] doc 14 §2 steps 1–6; [x] the draft release holds the three downloads; [ ] the owner opened the Windows zip and published it
 

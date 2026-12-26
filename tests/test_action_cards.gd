@@ -176,6 +176,15 @@ func _run() -> void:
 	await _key(KEY_T)
 	_check(not b.details.is_open(), "and T again closes it")
 
+	# Every button of every turn and bag has one: it has to go with its button.
+	var gone = SB.new()
+	root.add_child(gone)
+	gone.setup("machetazo", "attack", "Machetazo", "")
+	gone.set_brief("Machetazo", [])
+	var held: WeakRef = weakref(gone.details)
+	gone.free()
+	_check(held.get_ref() == null, "a button that goes takes its card's object along")
+
 	print("Alforja")
 	ex._show_combat_items(ex._combat.active_hero())
 	await _settle(4)

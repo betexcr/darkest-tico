@@ -2300,6 +2300,7 @@ func _end_expedition(reason: String, text: String) -> void:
 
 func _show_end(reason: String, text: String) -> void:
 	_mode = Mode.ENDED
+	_mission.refresh()
 	_clear_skills()
 	_open_event(tr("Fin de la expedición"), text)
 	_mode = Mode.ENDED
