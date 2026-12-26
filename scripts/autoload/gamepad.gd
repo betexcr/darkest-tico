@@ -29,6 +29,8 @@ const SETTLE_FRAMES := 2
 ## True while the player uses a gamepad.
 var active: bool = false
 var tips_on: bool = true
+## P8-30: R3 on a button of a fight: the short card, the whole one, none.
+var tips_full: bool = false
 
 var _held: Dictionary = {}  # source -> direction held
 var _dir := Vector2i.ZERO
@@ -263,7 +265,11 @@ func _press(action: String, win: Window) -> bool:
 		"pad_help":
 			_help(win, h)
 		"pad_tips":
-			tips_on = not tips_on
+			if tips_on and not tips_full and cur != null and "details" in cur and cur.details != null:
+				tips_full = true
+			else:
+				tips_on = not tips_on
+				tips_full = false
 			_card.close()
 	return false
 

@@ -4,7 +4,8 @@ extends Control
 ## picture without needing art files. If `res://assets/skills/<id>.png` exists it is
 ## drawn instead (drop-in for painted art later).
 ##
-## Background colour = kind (attack red, heal green, buff blue, guard steel, pass grey);
+## Background colour = kind (attack red, heal green, buff blue, guard steel, pass grey; half green
+## and half blue when it does both, see `kind_of`);
 ## the glyph says what the skill is (machete, boot, drone, candle…).
 
 const GLYPHS := {
@@ -81,6 +82,10 @@ const BG := {
 	"item": Color(0.36, 0.24, 0.1),
 }
 
+## P8-31 (owner 2026-12-26): it heals PV (green) and also does what a blue skill does, relieve stress
+## or boost.
+const BOTH := "heal_buff"
+
 const INK := Color(0.96, 0.9, 0.76)
 const DARK := Color(0.1, 0.07, 0.06)
 
@@ -88,6 +93,16 @@ var skill_id: String = ""
 var kind: String = "attack"
 var label: String = ""
 var _art: Texture2D = null
+
+
+## The kind to draw a skill with: its own, or BOTH when it heals PV and relieves stress (or is a boost
+## that also heals PV).
+static func kind_of(sk: Dictionary) -> String:
+	var kind_id: String = str(sk.get("kind", "attack"))
+	if kind_id in ["heal", "buff"] and int(sk.get("heal_max", 0)) > 0 \
+			and (kind_id == "buff" or int(sk.get("stress_relief", sk.get("self_stress_relief", 0))) > 0):
+		return BOTH
+	return kind_id
 
 
 func setup(p_skill_id: String, p_kind: String, p_label: String = "") -> void:
@@ -136,11 +151,13 @@ func _rect(x0: float, y0: float, x1: float, y1: float, c: Color = INK) -> void:
 func _draw() -> void:
 	var r := Rect2(Vector2.ZERO, size)
 	var sb := StyleBoxFlat.new()
-	sb.bg_color = BG.get(kind, BG["attack"])
+	sb.bg_color = BG["heal"] if kind == BOTH else BG.get(kind, BG["attack"])
 	sb.set_corner_radius_all(int(_w(0.12)))
 	sb.border_color = sb.bg_color.lightened(0.35)
 	sb.set_border_width_all(1)
 	draw_style_box(sb, r)
+	if kind == BOTH:
+		_draw_second_colour(r)
 	if _art != null:
 		draw_texture_rect(_art, r.grow(-2), false)
 	else:
@@ -155,14 +172,36 @@ func _draw() -> void:
 ## P7-10 (colour-blind safe): the kind is in the background colour and also in a small shape in
 ## the top-left corner: × attack, + heal, ^ buff (guard, pass and items have their own glyphs).
 func _kind_mark() -> void:
-	if not kind in ["attack", "heal", "buff"]:
-		return
-	var c := Vector2(_w(0.15), _w(0.15)) + _p(0, 0)
+	if kind == BOTH:
+		_mark("heal", 0.15)
+		_mark("buff", 0.37)
+	elif kind in ["attack", "heal", "buff"]:
+		_mark(kind, 0.15)
+
+
+## The blue half of a two-colour icon: under the diagonal from the top right to the bottom left.
+func _draw_second_colour(r: Rect2) -> void:
+	var rad: float = _w(0.12)
+	var pts := PackedVector2Array([r.position + Vector2(r.size.x - rad * 0.3, rad * 0.3)])
+	for corner in [[Vector2(r.end.x - rad, r.end.y - rad), 0.0], [Vector2(r.position.x + rad, r.end.y - rad), PI / 2.0]]:
+		for i in 7:
+			var a: float = float(corner[1]) + PI / 2.0 * i / 6.0
+			# The bottom left corner stops half way, where the diagonal comes in.
+			if corner[1] > 0.0 and i > 3:
+				break
+			pts.append((corner[0] as Vector2) + Vector2(cos(a), sin(a)) * rad)
+	draw_colored_polygon(pts, BG["buff"])
+	pts.append(pts[0])
+	draw_polyline(pts.slice(0, -1), BG["buff"].lightened(0.35), 1.0, true)
+
+
+func _mark(what: String, x: float) -> void:
+	var c := Vector2(_w(x), _w(0.15)) + _p(0, 0)
 	var rad: float = _w(0.12)
 	draw_circle(c, rad, DARK)
 	var w: float = maxf(1.5, _w(0.04))
 	var d: float = rad * 0.55
-	match kind:
+	match what:
 		"attack":
 			draw_line(c + Vector2(-d, -d), c + Vector2(d, d), INK, w, true)
 			draw_line(c + Vector2(-d, d), c + Vector2(d, -d), INK, w, true)

@@ -17,6 +17,21 @@ Newest entry first. Every agent session ends by adding an entry here (rules: [..
 
 ---
 
+## 2026-12-26 (136) — P8-30, P8-31 — short cards in a fight, two colours for skills that heal PV and stress
+- **Agent / branch:** Claude Code (owner's Windows PC) / `betomm/blissful-dijkstra-f06pdx`
+- **Status after session:** P8-30, P8-31 review. P8-29 new (`todo`). P4-04c (voices) runs in its own session and branch, `claude/p4-04c-voices-deb270`.
+- **Changed:**
+  - `scripts/ui/detail_card.gd` (new): the short card under the button on hover, the whole one with a right click or T. Used by `skill_button.gd` (`set_brief`, `brief_for`) and `inventory_slot.gd` (`set_compact`); drawn with `focus_card.gd`. R3 on the gamepad: short, whole, none (`Gamepad.tips_full`).
+  - `expedition_screen.gd`: every action of the bar has a short title and line; new help line; T. `expedition_pad.gd`: "R3 Detalles" in the prompts.
+  - Whole skill card: one row per status, the stress a skill costs its hero, and what it does to an enemy no longer in red (`text_card(…, good)`).
+  - `skill_icon.gd`: `kind_of(sk)`, half green and half blue; every caller uses it.
+  - `data/glossary.json` (new entry "Colores de las habilidades", T and R3), English texts, docs 10, `AGENTS.md`, `CHANGELOG.md`, `tests/test_action_cards.gd`, `tools/screens/action_cards_screenshot.gd`.
+- **Verified:** validator 0 errors, 2 warnings (press pictures). Full suite on Windows, three parts: 74 of 75; `test_resume` failed once and passed twice again with the same seed (P8-29, not from this change). The glossary was added after it: `test_action_cards`, `test_combos`, `test_contrast`, `test_glossary`, `test_symbol_font` run again, 5 of 5. Looked at on screen at text sizes 1.0 and 1.3 and at 1280x800 with the gamepad; `ui_audit` there: only the victory screen (P8-16).
+- **Not verified / risks:** not looked at in English on screen; nobody played it with a real gamepad. 0.8.3-beta does not have this.
+- **Decided for the owner:** the short card goes under the button, over the log; Vacuna de Refuerzo (a blue boost that also heals PV) has both colours too; the side panel's Alforja, the equipment and the status badges keep their usual cards.
+- **Decisions needed:** still open: is the Sabanero's tan vest fine, or should it be blue? Repaint `ofrenda_del_viejo` once more for a clear coin?
+- **Next step:** the owner tries the cards in a fight. Then P8-15's validator rule (a missing trap or curio picture is an error, `tools/validate_data.py`), P8-29, P8-16, P8-18.
+
 ## 2026-12-26 (135) — P8-17 — 0.8.3-beta, the trap and curiosity pictures for the testers
 - **Agent / branch:** Claude Code (cloud) / `release/0.8.3-beta`, same commit as `main` and `betomm/blissful-dijkstra-f06pdx`
 - **Status after session:** P8-17 review. The draft `v0.8.3-beta` is up, built from c5d66d3.

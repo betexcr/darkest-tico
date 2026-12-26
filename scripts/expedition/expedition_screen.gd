@@ -301,6 +301,9 @@ func _keyboard(key: InputEventKey) -> bool:
 					_view_hero(u.data)
 					return true
 		Mode.COMBAT:
+			# P8-30: T = the whole card of the action under the mouse, or of the one with the focus.
+			if key.keycode == KEY_T and _toggle_details():
+				return true
 			if not _pending.is_empty():
 				match key.keycode:
 					KEY_LEFT, KEY_UP:
@@ -345,6 +348,15 @@ func _keyboard(key: InputEventKey) -> bool:
 	if key.keycode == KEY_ESCAPE:
 		_menu.open()
 		return true
+	return false
+
+
+func _toggle_details() -> bool:
+	var cards: Array = _bar_kids().filter(func(c): return "details" in c and c.details != null)
+	for on in [cards.filter(func(c): return c.details.hovered), cards.filter(func(c): return c.has_focus())]:
+		if not on.is_empty():
+			on[0].details.toggle()
+			return true
 	return false
 
 
@@ -1863,7 +1875,7 @@ func _update_turn_label() -> void:
 	var hero: Dictionary = _combat.active_hero()
 	if hero.is_empty():
 		return
-	_help = func(): return Gamepad.say(tr("Turno de %s — habilidad, artículo de la alforja, o cambiar equipo (pierde el turno)."), tr("Turno de %s.")) % hero.get("name", "?")
+	_help = func(): return Gamepad.say(tr("Turno de %s: habilidad, artículo o equipo. Clic derecho o T: detalles."), tr("Turno de %s.")) % hero.get("name", "?")
 	refresh_help()
 
 
@@ -2009,16 +2021,19 @@ func _on_hero_turn(hero: Dictionary) -> void:
 		var side: String = {"enemy": "enemy", "ally": "ally"}.get(str(sk.get("target", "enemy" if str(sk.get("kind", "")) == "attack" else "self")), "")
 		var usable: bool = _combat.skill_usable(hero, sk)
 		var cursed: bool = CurseRulesScript.blocks_skill(hero, sk)  # P9-51
-		_bar_button(str(sid), str(sk.get("kind", "attack")), tr("%s (rango %d)") % [sk.get("name", sid), rank],
+		_bar_button(str(sid), SkillButtonScript.SkillIconScript.kind_of(sk), tr("%s (rango %d)") % [sk.get("name", sid), rank],
 			(tr("Maldición: en pelea solo puede usar habilidades de ataque") + "\n" if cursed else "") + _skill_tooltip(sk),
 			func(): _begin_pending({"side": side, "skill": sk}), usable, rank, SkillRanksScript.max_rank(), str(_bar_slot + 1),
-			CombosScript.ready_note(hero, sk, _combat.targets_for(sk)) if usable and str(sk.get("kind", "")) == "attack" else "")
+			CombosScript.ready_note(hero, sk, _combat.targets_for(sk)) if usable and str(sk.get("kind", "")) == "attack" else "",
+			str(sk.get("name", sid)), [SkillButtonScript.brief_for(sk),
+				tr("Maldición: solo ataques") if cursed else ("" if usable else tr("Desde la posición %d no alcanza") % _combat.position_of(hero))])
 		if not usable and not cursed:
 			blocked += 1
 	_bar_button("_items", "item", tr("Alforja"), tr("Usar un artículo (agua de pipa, venda, café...). Usarlo gasta el turno."),
-		_show_combat_items.bind(hero))
+		_show_combat_items.bind(hero), true, 0, 5, "", "", tr("Alforja"), [tr("Usar un artículo")])
 	_bar_button("_move", "guard", tr("Moverse"), tr("Cambia de lugar con el héroe de al lado (adelante o atrás). Gasta el turno."),
-		func(): _begin_pending({"side": "ally", "move": true}), not _combat.move_options(hero).is_empty())
+		func(): _begin_pending({"side": "ally", "move": true}), not _combat.move_options(hero).is_empty(),
+		0, 5, "", "", tr("Moverse"), [tr("Cambiar de lugar")])
 	var act := func(what: Callable) -> Callable:
 		return func():
 			GameState.equip_turn_hero = {}
@@ -2026,12 +2041,16 @@ func _on_hero_turn(hero: Dictionary) -> void:
 			what.call()
 	_bar_button("_guard", "guard", tr("Guardia"), tr("Se cubre: recibe la mitad del daño físico hasta su próximo turno.") if CurseRulesScript.can_guard(hero)
 			else tr("Maldición: no puede ponerse en guardia"),
-		act.call(_combat.guard), CurseRulesScript.can_guard(hero))
+		act.call(_combat.guard), CurseRulesScript.can_guard(hero), 0, 5, "", "", tr("Guardia"),
+		[tr("Mitad del daño físico") if CurseRulesScript.can_guard(hero) else tr("Maldición: no puede ponerse en guardia")])
 	_bar_button("_retreat", "pass", tr("Retirada"), tr("Sacar a la cuadrilla de la pelea: %d%% de salir (si falla, se pierde el turno). Todos ganan %d de estrés y vuelven a la sala anterior; los enemigos se quedan esperando.%s") % [
 		int(round(BalanceScript.num("combat.retreat_chance") * 100.0)), BalanceScript.int_of("combat.retreat_stress"),
 		_no_retreat_text()],
-		act.call(_combat.retreat), _combat.can_retreat())
-	_bar_button("_pass", "pass", tr("Pasar"), tr("No hace nada este turno."), act.call(_combat.pass_turn))
+		act.call(_combat.retreat), _combat.can_retreat(), 0, 5, "", "", tr("Retirada"),
+		[tr("%d%% de salir · +%d de estrés a todos") % [int(round(BalanceScript.num("combat.retreat_chance") * 100.0)), BalanceScript.int_of("combat.retreat_stress")]
+			if _combat.can_retreat() else _no_retreat_text().strip_edges()])
+	_bar_button("_pass", "pass", tr("Pasar"), tr("No hace nada este turno."), act.call(_combat.pass_turn),
+		true, 0, 5, "", "", tr("Pasar"), [])
 	_bar_end()
 	if blocked > 0:
 		var base: Callable = _help
@@ -2067,7 +2086,8 @@ func _bar_begin() -> void:
 
 
 func _bar_button(icon_id: String, kind: String, title: String, body: String, action: Callable,
-		enabled: bool = true, rank: int = 0, max_rank: int = 5, key: String = "", combo: String = "") -> void:
+		enabled: bool = true, rank: int = 0, max_rank: int = 5, key: String = "", combo: String = "",
+		brief_title: String = "", brief: Array = []) -> void:
 	var kids: Array = _bar_kids()
 	var b
 	if _bar_slot < kids.size():
@@ -2079,6 +2099,7 @@ func _bar_button(icon_id: String, kind: String, title: String, body: String, act
 	b.setup(icon_id, kind, title, body, rank, max_rank)
 	b.set_hotkey(key if key != "" else str(BAR_KEYS.get(icon_id, "")))
 	b.set_combo(combo)
+	b.set_brief(brief_title, brief)
 	b.action = action
 	b.disabled = not enabled
 	b.modulate = Color.WHITE if enabled else Color(1, 1, 1, 0.35)
@@ -2121,6 +2142,7 @@ func _show_combat_items(hero: Dictionary) -> void:
 		var b = InventorySlotScript.new()
 		b.setup(id, int(slot["qty"]))
 		b.custom_minimum_size = Vector2(52, 52)
+		b.set_compact()
 		b.tooltip_note = tr("Usarlo gasta el turno. Tecla: %d") % (shown + 1) if shown < 9 and not Gamepad.active else tr("Usarlo gasta el turno.")
 		b.used.connect(_on_item_pressed)
 		_skills.add_child(b)
