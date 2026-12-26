@@ -2969,7 +2969,7 @@ msgstr ""
 msgid "Clic "
 msgstr ""
 
-#: scripts/ui/controls.gd:41
+#: scripts/ui/controls.gd:40
 msgid "Clic derecho · T"
 msgstr ""
 
@@ -4155,19 +4155,15 @@ msgstr ""
 msgid "En la Clínica le quitan a %s lo de %s (-%d ₡). Se queda la semana en la Clínica."
 msgstr ""
 
-#: scripts/ui/controls.gd:42
+#: scripts/ui/controls.gd:41
 msgid "En la expedición: mapa, alforja, Bestiario."
 msgstr ""
 
 #: scripts/ui/controls.gd:39
-msgid "En la pelea: Alforja, Moverse, Guardia, Retirada, Pasar."
+msgid "En la pelea: Alforja, Moverse, Guardia, Retirada, Pasar; con el 0, escuchar a un ánima o saldarle la cuenta."
 msgstr ""
 
 #: scripts/ui/controls.gd:40
-msgid "En la pelea: escuchar a un ánima o saldarle la cuenta."
-msgstr ""
-
-#: scripts/ui/controls.gd:41
 msgid "En la pelea: la tarjeta completa de una acción."
 msgstr ""
 
@@ -4793,7 +4789,7 @@ msgid ""
 "Las reglas, los estados, los elementos, la Luz y los edificios, explicados."
 msgstr ""
 
-#: scripts/ui/controls.gd:43
+#: scripts/ui/controls.gd:42
 msgid "Glosario; en el pueblo, Archivo Familiar."
 msgstr ""
 
@@ -5073,7 +5069,7 @@ msgstr ""
 msgid "Inmune: %s"
 msgstr ""
 
-#: scripts/ui/archive_accounts_page.gd:80
+#: scripts/ui/archive_accounts_page.gd:81
 #, c-format
 msgid "Intereses: +%d%% de PV y de daño la próxima vez."
 msgstr ""
@@ -28962,7 +28958,7 @@ msgstr ""
 
 #: data/glossary.json
 msgctxt "data:glossary:entries.cuentas:bullets.3"
-msgid "La que matan vuelve con intereses: +{accounts.interest_pct}% de PV y de daño cada vez, hasta +{accounts.interest_max}%."
+msgid "La que matan vuelve con intereses: +{accounts.interest_pct}% de PV y de daño cada vez, hasta +{accounts.interest_max}%. Los jefes no cobran intereses."
 msgstr ""
 
 #: data/glossary.json

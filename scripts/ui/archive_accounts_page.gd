@@ -76,5 +76,6 @@ func fill(id: String) -> void:
 		text(tr("Este cobra una vez en cada dificultad."), 13, C.MUTED)
 	if int(row["kills"]) > 0:
 		text(I18n.tn("Lo han matado %d vez, y volvió.", "Lo han matado %d veces, y volvió.", int(row["kills"])) % int(row["kills"]), 13, C.MUTED)
-		if not AccountsScript.is_closed(book, at[0], at[1], at[2]):
-			text(tr("Intereses: +%d%% de PV y de daño la próxima vez.") % AccountsScript.interest(int(row["kills"])), 13, C.BAD)
+		var up: int = AccountsScript.interest(at[1], int(row["kills"]))
+		if up > 0 and not AccountsScript.is_closed(book, at[0], at[1], at[2]):
+			text(tr("Intereses: +%d%% de PV y de daño la próxima vez.") % up, 13, C.BAD)

@@ -3034,7 +3034,7 @@ msgstr "Armor Plating"
 msgid "Clic "
 msgstr "Click "
 
-#: scripts/ui/controls.gd:41
+#: scripts/ui/controls.gd:40
 msgid "Clic derecho · T"
 msgstr "Right click · T"
 
@@ -4249,19 +4249,15 @@ msgstr "The Clinic makes sure %s keeps %s: it is locked in for good (-%d ₡). T
 msgid "En la Clínica le quitan a %s lo de %s (-%d ₡). Se queda la semana en la Clínica."
 msgstr "The Clinic treats %s: %s is gone (-%d ₡). They spend the week at the Clinic."
 
-#: scripts/ui/controls.gd:42
+#: scripts/ui/controls.gd:41
 msgid "En la expedición: mapa, alforja, Bestiario."
 msgstr "On an expedition: map, saddlebag, Bestiary."
 
 #: scripts/ui/controls.gd:39
-msgid "En la pelea: Alforja, Moverse, Guardia, Retirada, Pasar."
-msgstr "In a fight: Saddlebag, Move, Guard, Retreat, Pass."
+msgid "En la pelea: Alforja, Moverse, Guardia, Retirada, Pasar; con el 0, escuchar a un ánima o saldarle la cuenta."
+msgstr "In a fight: Saddlebag, Move, Guard, Retreat, Pass; with 0, hear a soul out or settle its account."
 
 #: scripts/ui/controls.gd:40
-msgid "En la pelea: escuchar a un ánima o saldarle la cuenta."
-msgstr "In a fight: hear a soul out, or settle its account."
-
-#: scripts/ui/controls.gd:41
 msgid "En la pelea: la tarjeta completa de una acción."
 msgstr "In a fight: the full card of an action."
 
@@ -4897,7 +4893,7 @@ msgstr ""
 "Glossary (F1)\n"
 "The rules, statuses, elements, Light and buildings, explained."
 
-#: scripts/ui/controls.gd:43
+#: scripts/ui/controls.gd:42
 msgid "Glosario; en el pueblo, Archivo Familiar."
 msgstr "Glossary; in town, Family Archive."
 
@@ -5181,7 +5177,7 @@ msgstr "Immune to: %s"
 msgid "Inmune: %s"
 msgstr "Immune: %s"
 
-#: scripts/ui/archive_accounts_page.gd:80
+#: scripts/ui/archive_accounts_page.gd:81
 #, c-format
 msgid "Intereses: +%d%% de PV y de daño la próxima vez."
 msgstr "Interest: +%d%% HP and damage next time."
@@ -29140,8 +29136,8 @@ msgstr "One that leaves in peace drops no loot, but it doesn't come back either.
 
 #: data/glossary.json
 msgctxt "data:glossary:entries.cuentas:bullets.3"
-msgid "La que matan vuelve con intereses: +{accounts.interest_pct}% de PV y de daño cada vez, hasta +{accounts.interest_max}%."
-msgstr "One you kill comes back with interest: +{accounts.interest_pct}% HP and damage each time, up to +{accounts.interest_max}%."
+msgid "La que matan vuelve con intereses: +{accounts.interest_pct}% de PV y de daño cada vez, hasta +{accounts.interest_max}%. Los jefes no cobran intereses."
+msgstr "One you kill comes back with interest: +{accounts.interest_pct}% HP and damage each time, up to +{accounts.interest_max}%. Bosses charge no interest."
 
 #: data/glossary.json
 msgctxt "data:glossary:entries.cuentas:bullets.4"

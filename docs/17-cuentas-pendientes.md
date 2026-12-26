@@ -120,7 +120,7 @@ The Sótanos have a short list of people, not an endless supply:
 | Mayordomo | himself, in three payments: one per difficulty |
 
 - **Settled:** that person is gone for the rest of the campaign. When all of a kind are settled, that kind no longer appears in the region; rats, bats and the cult take its place. The bots met about 0.9 peones and 0.4 espantos per expedition, so three peones is about four expeditions.
-- **Killed:** the account stays open and **earns interest**. That person comes back with +4% PV and damage for each time they were killed, up to +20%. The enemy card says so: "Ya lo mataron antes: vuelve con intereses, +8% de PV y de daño."
+- **Killed:** the account stays open and **earns interest**. That person comes back with +4% PV and damage for each time they were killed, up to +20% (the Mayordomo earns none: 3.8). The enemy card says so: "Ya lo mataron antes: vuelve con intereses, +8% de PV y de daño."
 - **Neither:** a ghost left behind in a retreat stays as it was. One that was settled before the retreat doesn't come back to that room.
 - A new page in the Archivo Familiar, **Cuentas**, lists every person met, what they want, and whether it is paid. This is the campaign's visible progress on the idea.
 
@@ -199,6 +199,7 @@ A settled elite, boss or hunted prey must count as beaten everywhere. Otherwise 
 
 - **A hunt is a hunt.** The roaming prey (*La Sombra Cobradora*: "No aceptan abonos") and the enemies a class story names have no account. A night ambush does. So no encargo can be met by settling, and nothing there had to learn about `settled`.
 - **The poison of the servant's bottle can't be resisted.** It is a price.
+- **The Mayordomo earns no interest.** At Campeón, everyone killed five times (+20%) took the kill bots from 85% to 74% of chains cleared, and all of it was his fight; the other ghosts at +20% made no difference that could be measured.
 - **A settled boss** can be settled again for free on a difficulty he was already paid on, and keeps coming back until he was paid on all three.
 - **What a settled ghost leaves in the room:** its place stays empty after a retreat, and nobody inherits the PV of an elite who left.
 

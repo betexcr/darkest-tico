@@ -1186,7 +1186,7 @@ func _give_accounts(squad: Array, people: Dictionary) -> void:
 		var row: Dictionary = AccountsScript.row_of(records["accounts"], current_region_id, id, who)
 		en["account"] = id
 		en["person"] = who
-		en["interest"] = AccountsScript.interest(int(row["kills"]))
+		en["interest"] = AccountsScript.interest(id, int(row["kills"]))
 		if int(en["interest"]) > 0:
 			var up: float = 1.0 + int(en["interest"]) / 100.0
 			en["hp_max"] = int(ceil(int(en["hp_max"]) * up))

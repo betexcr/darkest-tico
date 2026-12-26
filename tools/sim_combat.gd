@@ -40,6 +40,7 @@ extends SceneTree
 ##   --season ID         with this season of data/modifiers.json on (P9-03; default: a normal week)
 ##   --ghosts P          ghosts with an account (P10-06): kill (default) | settle all they can | mixed (settle
 ##                       the cheap ones); prints the colones paid and what became of them
+##   --killed N          everyone with an account was already killed N times (interest, balance.json accounts.*)
 ##   --no-retreat        the smart policy fights to the end (it retreats by default, P5-05)
 ##   --bring a,b,...     skill ids (P3-17): each hero learns and brings the listed skills of its
 ##                       own class, filling its loadout from the last slot (the basic stays)
@@ -75,7 +76,7 @@ var _light0: int = 0
 var _rng := RandomNumberGenerator.new()
 var _opts := {"runs": 10000, "node": "all", "policy": "smart", "seed": 1, "chain": 0,
 	"region": "res://data/regions/sotanos.json", "difficulty": "aprendiz", "light": -1, "set": [], "log": false, "log-long": 0, "party": [],
-	"level": 0, "ranks": 1, "gear": false, "no-retreat": false, "reform": false, "bring": [], "act": 1, "wear": [], "spec": [], "bonds": "", "ghosts": "kill"}
+	"level": 0, "ranks": 1, "gear": false, "no-retreat": false, "reform": false, "bring": [], "act": 1, "wear": [], "spec": [], "bonds": "", "ghosts": "kill", "killed": 0}
 var _log_on: bool = false
 ## P10-06: colones spent on accounts, and what became of the ghosts.
 var _paid: int = 0
@@ -265,6 +266,8 @@ func _fresh_ledger() -> void:
 	for r in A.data()["regions"]:
 		for k in A.region(r):
 			for p in A.region(r)[k]:
+				if int(_opts["killed"]) > 0:
+					A.row_of(book, r, k, p, true)["kills"] = int(_opts["killed"])
 				if bool(A.kind(k).get("nameless", false)) and _rng.randf() < BalanceScript.num("accounts.name_map_share"):
 					book["names"].append(p)
 	_gs.records["accounts"] = book
@@ -372,7 +375,7 @@ func _parse_args() -> void:
 				_opts["no-retreat"] = true
 			"--reform":
 				_opts["reform"] = true
-			"--runs", "--seed", "--chain", "--light", "--log-long", "--level", "--ranks", "--act":
+			"--runs", "--seed", "--chain", "--light", "--log-long", "--level", "--ranks", "--act", "--killed":
 				_opts[flag.trim_prefix("--")] = int(val)
 				k += 1
 			"--node", "--policy", "--region", "--difficulty", "--bonds", "--ghosts":

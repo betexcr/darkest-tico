@@ -310,6 +310,10 @@ func _expedition(gs) -> void:
 	await _room_events(gs, ex)
 	for id in gs.mission_nodes_index:
 		if str(gs.mission_nodes_index[id].get("type", "")) == "combat":
+			# P10-05: with a ghost in the fight, so the bar has its ten buttons.
+			gs.mission_nodes_index[id]["enemy_ids"] = ["peon_penado", "vigia_porton"]
+			gs.mission_nodes_index[id].erase("people")
+			gs.mission_accounts["met"] = []
 			ex._start_combat(str(id))
 			break
 	for i in 900:

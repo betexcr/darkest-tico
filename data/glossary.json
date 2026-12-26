@@ -200,7 +200,7 @@
         "Escuchar gasta el turno y {accounts.listen_stress} de estrés. Desde el turno siguiente, ese mismo héroe le puede saldar la cuenta, mientras nada hiera al ánima.",
         "Saldar también gasta el turno, y cada una pide lo suyo: colones, su nombre, luz, compañía.",
         "La que se va en paz no deja botín, pero tampoco vuelve.",
-        "La que matan vuelve con intereses: +{accounts.interest_pct}% de PV y de daño cada vez, hasta +{accounts.interest_max}%.",
+        "La que matan vuelve con intereses: +{accounts.interest_pct}% de PV y de daño cada vez, hasta +{accounts.interest_max}%. Los jefes no cobran intereses.",
         "El Archivo Familiar lleva la lista de cuentas."
       ],
       "see": ["archivo", "retirada", "status_al_borde"]

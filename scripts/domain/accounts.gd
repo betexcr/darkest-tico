@@ -251,9 +251,10 @@ static func kind_heard(book: Dictionary, kind_id: String) -> bool:
 	return false
 
 
-## % of extra PV and damage of somebody already killed `kills` times.
-static func interest(kills: int) -> int:
-	return mini(kills * BalanceScript.int_of("accounts.interest_pct"), BalanceScript.int_of("accounts.interest_max"))
+## % of extra PV and damage of somebody already killed `kills` times. A boss earns none: he comes back
+## harder on each difficulty as it is (at Campeón +20% cost 10 points of cleared chains, all in his fight).
+static func interest(kind_id: String, kills: int) -> int:
+	return 0 if bool(kind(kind_id).get("per_difficulty", false)) else mini(kills * BalanceScript.int_of("accounts.interest_pct"), BalanceScript.int_of("accounts.interest_max"))
 
 
 ## [accounts closed, accounts there are] in a region, the servants left out.
