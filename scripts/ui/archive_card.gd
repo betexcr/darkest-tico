@@ -9,6 +9,7 @@ const C := preload("res://scripts/ui/tooltip_card.gd")
 const TABS := [  # i18n
 	["bitacora", "Bitácora", "res://scripts/ui/archive_log_page.gd"],
 	["bestiario", "Bestiario", "res://scripts/ui/archive_bestiary_page.gd"],
+	["cuentas", "Cuentas", "res://scripts/ui/archive_accounts_page.gd"],
 	["logros", "Logros", "res://scripts/ui/archive_achievements_page.gd"],
 ]
 const BODY_H := 440.0

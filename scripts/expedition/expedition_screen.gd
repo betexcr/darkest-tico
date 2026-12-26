@@ -35,6 +35,7 @@ const CardScript := preload("res://scripts/ui/tooltip_card.gd")
 const CombatControllerScript := preload("res://scripts/combat/combat_controller.gd")
 const ArenaChipScript := preload("res://scripts/ui/arena_chip.gd")
 const CombosScript := preload("res://scripts/domain/combos.gd")
+const AccountsScript := preload("res://scripts/domain/accounts.gd")
 const TelegraphScript := preload("res://scripts/domain/telegraph.gd")
 const ItemHoverScript := preload("res://scripts/ui/item_hover.gd")
 const ModifiersScript := preload("res://scripts/domain/modifiers.gd")
@@ -276,10 +277,10 @@ func _unhandled_input(event: InputEvent) -> void:
 
 # --- Keyboard (P7-10) ---------------------------------------------------------------
 ## Map: the arrows walk, 1–4 show that hero's card. Fight, a hero's turn: 1–4 the skills, 5
-## Alforja, 6 Moverse, 7 Guardia, 8 Retirada, 9 Pasar (BAR_KEYS; each button shows its key);
+## Alforja, 6 Moverse, 7 Guardia, 8 Retirada, 9 Pasar, 0 Escuchar / Saldar (BAR_KEYS; each button shows its key);
 ## ← → change the target. Picking a target: the arrows or Tab move the cursor, Enter or Space
 ## confirm, Esc cancels. Alforja: 1–9 the items, Esc back. Tab / Enter reach every button.
-const BAR_KEYS := {"_items": "5", "_move": "6", "_guard": "7", "_retreat": "8", "_pass": "9"}
+const BAR_KEYS := {"_items": "5", "_move": "6", "_guard": "7", "_retreat": "8", "_pass": "9", "_listen": "0", "_settle": "0"}
 ## Units the target cursor moves over (left to right on the stage) and the one it is on.
 var _cursor_units: Array = []
 var _cursor = null
@@ -327,7 +328,11 @@ func _keyboard(key: InputEventKey) -> bool:
 				return false
 			var kids: Array = _bar_kids()
 			var skill_bar: bool = not kids.is_empty() and kids.all(func(c): return c is SkillButtonScript)
-			if digit > 0:
+			if key.keycode in [KEY_0, KEY_KP_0] and skill_bar:
+				digit = 0
+			elif digit == 0:
+				digit = -1
+			if digit >= 0:
 				if skill_bar:
 					for b in kids:
 						if b.hotkey == str(digit):
@@ -510,6 +515,8 @@ func _select_enemy(e: Dictionary) -> void:
 		return
 	_selected_enemy = e
 	_combat.set_target(e)
+	if _pending.is_empty() and not _combat.active_hero().is_empty() and _bar_kids().all(func(c): return c is SkillButtonScript):
+		_account_button(e)
 
 
 ## The region's own background (P6-01: `background` / `combat_background` in its file), else `fallback`.
@@ -643,6 +650,9 @@ func _show_enemy_info(e: Dictionary) -> void:
 	var intent: PackedStringArray = TelegraphScript.lines(e)
 	if not intent.is_empty():
 		lines.append("[color=#ffb050][b]! %s[/b][/color]\n%s" % [TelegraphScript.title(e["_prepared"]), "\n".join(intent)])
+	# P10: its account, and what it wants.
+	if AccountsScript.has_account(e):
+		lines.append("[color=#d8c0ea][b]%s[/b][/color]\n%s" % [AccountsScript.title(e, GameState.party), "\n".join(AccountsScript.lines(e, GameState.party, GameState.account_known(e)))])
 	if bool(e.get("dead", false)):
 		lines.append(tr("Derrotado."))
 	elif not GameState.party_can_scout():
@@ -1490,6 +1500,8 @@ func _show_battle_result(title: String, pay: int, drops: Dictionary, then: Calla
 			any = true
 		if not any:
 			col.add_child(CardScript.label(tr("Nada esta vez."), 13, CardScript.MUTED, false))
+		for who in drops.get("settled", []):
+			col.add_child(_tone_label(ResultTone.good(tr("Cuenta saldada: %s") % who)))
 		col.add_child(CardScript.rule())
 		col.add_child(CardScript.section(tr("La cuadrilla")))
 		for h in GameState.party:
@@ -2059,13 +2071,52 @@ func _on_hero_turn(hero: Dictionary) -> void:
 			if _combat.can_retreat() else _no_retreat_text().strip_edges()])
 	_bar_button("_pass", "pass", tr("Pasar"), tr("No hace nada este turno."), act.call(_combat.pass_turn),
 		true, 0, 5, "", "", tr("Pasar"), [])
-	_bar_end()
+	_account_at = _bar_slot
+	_account_button()
 	if blocked > 0:
 		var base: Callable = _help
 		_help = func(): return base.call() + tr(" Desde la posición %d, %s.") % [_combat.position_of(hero),
 			tr("una habilidad no alcanza") if blocked == 1 else tr("%d habilidades no alcanzan") % blocked]
 		refresh_help()
 	_refresh_all()
+
+
+## P10: the tenth button, only with a ghost that has an account in the fight. It is about one ghost, by name:
+## `picked` when the player just chose it as the target.
+var _account_at: int = 0
+
+
+func _account_button(picked: Dictionary = {}) -> void:
+	_bar_slot = _account_at
+	var ghost: Dictionary = _combat.account_target(picked)
+	if not ghost.is_empty():
+		var o: Dictionary = _combat.account_option(ghost)
+		var settling: bool = str(o["action"]) == "settle"
+		var who: String = str(ghost.get("name", "?"))
+		var known: bool = GameState.account_known(ghost)
+		var body: PackedStringArray = []
+		if known:
+			body.append(tr("Quiere: %s") % AccountsScript.kind(str(ghost["account"])).get("hint", ""))
+		if settling:
+			body.append(tr("Se va en paz y no vuelve. No deja botín. Gasta el turno.") if not bool(AccountsScript.kind(str(ghost["account"])).get("per_difficulty", false))
+				else tr("Se va en paz por hoy: cobra una vez en cada dificultad. No deja botín. Gasta el turno."))
+		else:
+			body.append(tr("Cuenta qué quiere. Si nada lo hiere, este mismo héroe le puede saldar la cuenta en otro turno. Gasta el turno."))
+		var free: bool = settling and AccountsScript.price(ghost, _combat.account_shortcut(ghost)).is_empty()
+		var facts: Array = [str(o["price"][0]) if free else tr("Cuesta: %s") % ", ".join(PackedStringArray(o["price"]))]
+		facts.append_array(o["missing"].map(func(m): return tr("Falta: %s") % m))
+		body.append(" · ".join(PackedStringArray(facts)))
+		_bar_button("_settle" if settling else "_listen", "account", (tr("Saldar la cuenta de %s") if settling else tr("Escuchar a %s")) % who,
+			"\n".join(body), func():
+				GameState.equip_turn_hero = {}
+				_lock_skills()
+				if settling:
+					_combat.settle(ghost)
+				else:
+					_combat.listen(ghost), bool(o["ok"]), 0, 5, "", "",
+			(tr("Saldar: %s") if settling else tr("Escuchar: %s")) % who,
+			[", ".join(PackedStringArray(o["price"])) if o["ok"] else str(o["missing"][0])])
+	_bar_end()
 
 
 ## Why the Retirada button is off ("" when it works).
@@ -2272,13 +2323,15 @@ func _on_combat_over(victory: bool) -> void:
 	var drops: Dictionary = GameState.roll_drops(_combat.enemies)
 	drops["reliquias"] = won_rel
 	drops["bond"] = bond_line
+	drops["settled"] = _combat.enemies.filter(func(e): return bool(e.get("settled", false))).map(func(e): return str(e.get("name", "?")))
 	for id in drops["got"]:
 		_log_line(tr("Botín: %s.") % GameState.get_item(str(id)).get("name", id), "66aa66")
 	for id in drops["lost"]:
 		_log_line(tr("%s no cabe en la alforja.") % GameState.get_item(str(id)).get("name", id), "cc9944")
 	if not _combat_is_ambush and (bool(nd.get("is_boss", false)) or _combat_node_id == GameState.objective_node_id):
 		GameState.mission_boss_down()
-		_mission.open_done(tr("%s ha caído. La corrupción del sótano retrocede… por ahora.") % GameState.combat_context.get("enemies", [{}])[0].get("name", tr("El jefe")))
+		_mission.open_done((tr("%s se fue con su cuenta saldada. El sótano queda en silencio… por ahora.") if bool(GameState.combat_context.get("enemies", [{}])[0].get("settled", false))
+			else tr("%s ha caído. La corrupción del sótano retrocede… por ahora.")) % GameState.combat_context.get("enemies", [{}])[0].get("name", tr("El jefe")))
 		return
 	# The battle card (P5-10); after a roaming mini-boss in a curio or trap room, the room's
 	# own event is still there once it is closed.

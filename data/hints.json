@@ -28,6 +28,7 @@
     "fight_start": "a fight starts (combat_controller.gd start)",
     "boss": "a boss fight starts",
     "hero_turn": "a hero's turn starts",
+    "account": "a fight starts against a ghost whose account can be settled (combat_controller.gd start)",
     "arena": "a fight starts in one of the region's special places (combat_controller.gd start)",
     "combo": "a hero leaves a status a companion's combo can use (combat_controller.gd _strike)",
     "announce": "a boss or elite announces its big attack (combat_controller.gd _announce_next)",
@@ -275,6 +276,13 @@
       "title": "Alguien quiere conversar",
       "text": "El globito con «!» sobre un edificio dice que quien lo atiende tiene algo que contarle. Entre y toque su retrato, junto al nombre del edificio. No hay prisa: si no va hoy, ahí lo esperan.",
       "glossary": "vecinos"
+    },
+    {
+      "id": "cuentas",
+      "trigger": "account",
+      "title": "A este le deben algo",
+      "text": "La libretita junto a un ánima dice que tiene una cuenta pendiente. Se puede matar, pero vuelve con intereses. O alguien la escucha, averigua qué quiere y se lo da: entonces se va en paz. Para eso está el último botón de la barra.",
+      "glossary": "cuentas"
     },
     {
       "id": "cementerio",

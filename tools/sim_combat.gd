@@ -38,6 +38,8 @@ extends SceneTree
 ##   --reform            chains: the party lines up again between fights, as a player does for free
 ##                       on the map (P9-61; without it, a shuffled party fights the next one as it stands)
 ##   --season ID         with this season of data/modifiers.json on (P9-03; default: a normal week)
+##   --ghosts P          ghosts with an account (P10-06): kill (default) | settle all they can | mixed (settle
+##                       the cheap ones); prints the colones paid and what became of them
 ##   --no-retreat        the smart policy fights to the end (it retreats by default, P5-05)
 ##   --bring a,b,...     skill ids (P3-17): each hero learns and brings the listed skills of its
 ##                       own class, filling its loadout from the last slot (the basic stays)
@@ -73,8 +75,11 @@ var _light0: int = 0
 var _rng := RandomNumberGenerator.new()
 var _opts := {"runs": 10000, "node": "all", "policy": "smart", "seed": 1, "chain": 0,
 	"region": "res://data/regions/sotanos.json", "difficulty": "aprendiz", "light": -1, "set": [], "log": false, "log-long": 0, "party": [],
-	"level": 0, "ranks": 1, "gear": false, "no-retreat": false, "reform": false, "bring": [], "act": 1, "wear": [], "spec": [], "bonds": ""}
+	"level": 0, "ranks": 1, "gear": false, "no-retreat": false, "reform": false, "bring": [], "act": 1, "wear": [], "spec": [], "bonds": "", "ghosts": "kill"}
 var _log_on: bool = false
+## P10-06: colones spent on accounts, and what became of the ghosts.
+var _paid: int = 0
+var _ghosts := {"settled": 0, "killed": 0}
 ## --log-long: the current fight's log, printed once if the fight runs long.
 var _buffer: PackedStringArray = PackedStringArray()
 var _long_printed: bool = false
@@ -227,6 +232,7 @@ func _run() -> void:
 	# Hero choices: tools/sim_policy.gd (shared with tools/playtest_campaign.gd).
 	_policy = SimPolicyScript.new(_cc, _gs, str(_opts["policy"]))
 	_policy.retreats = not bool(_opts["no-retreat"])
+	_policy.ghosts = str(_opts["ghosts"])
 
 	var chain: int = int(_opts["chain"])
 	print("## Combat sim — %s, %d %s, policy %s, seed %d%s\n" % [
@@ -243,9 +249,27 @@ func _run() -> void:
 		_run_chains(chain)
 	else:
 		_run_fresh()
+	if _ghosts["settled"] + _ghosts["killed"] > 0:
+		print("Ghosts (%s): %d settled, %d killed; %.0f colones paid per %s.\n" % [_opts["ghosts"], _ghosts["settled"], _ghosts["killed"],
+			float(_paid) / maxi(int(_opts["runs"]), 1), "chain" if chain > 0 else "run"])
 	print("Done in %.1f s." % ((Time.get_ticks_msec() - t0) / 1000.0))
 	BalanceScript.reset()
 	quit(0)
+
+
+## P10-06: a new campaign's ledger before every fight (or chain), so nobody runs out and no interest piles
+## up. Each name is known already with the chance a map has of holding it.
+func _fresh_ledger() -> void:
+	var A = load("res://scripts/domain/accounts.gd")
+	var book: Dictionary = A.fresh()
+	for r in A.data()["regions"]:
+		for k in A.region(r):
+			for p in A.region(r)[k]:
+				if bool(A.kind(k).get("nameless", false)) and _rng.randf() < BalanceScript.num("accounts.name_map_share"):
+					book["names"].append(p)
+	_gs.records["accounts"] = book
+	_gs.mission_accounts = {"ledger": false, "met": []}
+	_gs.colones = 100000
 
 
 ## Every fight from the fresh starting party.
@@ -259,6 +283,7 @@ func _run_fresh() -> void:
 			_log_on = bool(_opts["log"]) and i == 0
 			if _log_on:
 				print("### First %s fight\n" % kind)
+			_fresh_ledger()
 			var r: Dictionary = _fight(kind, _template.duplicate(true))
 			_add(total, r)
 			var key: String = "%s: %s" % [kind, r["leader"]]
@@ -290,6 +315,7 @@ func _run_chains(n: int) -> void:
 	var cleared: int = 0
 	var deaths_on_clear: int = 0
 	for i in int(_opts["runs"]):
+		_fresh_ledger()
 		var party: Array = _template.duplicate(true)
 		var won_all: bool = true
 		for k in steps.size():
@@ -349,7 +375,7 @@ func _parse_args() -> void:
 			"--runs", "--seed", "--chain", "--light", "--log-long", "--level", "--ranks", "--act":
 				_opts[flag.trim_prefix("--")] = int(val)
 				k += 1
-			"--node", "--policy", "--region", "--difficulty", "--bonds":
+			"--node", "--policy", "--region", "--difficulty", "--bonds", "--ghosts":
 				_opts[flag.trim_prefix("--")] = val
 				k += 1
 			"--set", "--wear":
@@ -383,6 +409,7 @@ func _squad_for(kind: String) -> Dictionary:
 func _fight(kind: String, party: Array) -> Dictionary:
 	_gs.party = party
 	_gs.mission_light = _light0
+	var purse: int = _gs.colones
 	var nd: Dictionary = _squad_for(kind)
 	nd["type"] = "combat"
 	_gs.mission_nodes_index["sim"] = nd
@@ -426,6 +453,10 @@ func _fight(kind: String, party: Array) -> Dictionary:
 		_act(hero)
 		actions += 1
 		_note_borde(party, before, went_borde)
+	_paid += purse - int(_gs.colones)
+	for e in squad:
+		if e.has("account") and e.get("dead", false):
+			_ghosts["settled" if e.get("settled", false) else "killed"] += 1
 	_cc.combat_over.disconnect(on_over)
 	_cc.combat_fled.disconnect(on_fled)
 	if stalled:

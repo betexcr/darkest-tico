@@ -37,6 +37,7 @@ const KEY_ROWS := [  # i18n
 	["Flechas", "En el mapa, caminar. En la pelea, cambiar de objetivo."],
 	["1–4", "La ficha de cada héroe; en la pelea, las habilidades."],
 	["5–9", "En la pelea: Alforja, Moverse, Guardia, Retirada, Pasar."],
+	["0", "En la pelea: escuchar a un ánima o saldarle la cuenta."],
 	["Clic derecho · T", "En la pelea: la tarjeta completa de una acción."],
 	["M · I · B", "En la expedición: mapa, alforja, Bestiario."],
 	["F1 · F2", "Glosario; en el pueblo, Archivo Familiar."],

@@ -120,7 +120,8 @@ static func brief_card(title: String, lines: Array, call_out: String = "") -> Co
 static func is_bad_line(s: String) -> bool:
 	var t: String = s.strip_edges()
 	# "no va a la Iglesia Vieja": a refusal (quirks) is a drawback too.
-	if t.begins_with(I18n.t("no ")) or t.begins_with(I18n.t("Le cuesta ")):
+	# So is what settling an account costs, and what is still missing (P10).
+	if ["no ", "Le cuesta ", "Cuesta: ", "Falta: "].any(func(p): return t.begins_with(I18n.t(p))):  # i18n
 		return true
 	# A curse, a weakness or a lower resistance ("Resist. estrés % -15") is bad news too.
 	if t.begins_with(I18n.t("Maldito")) or t.begins_with(I18n.t("Maldición")) or t.begins_with(I18n.t("Débil a")):

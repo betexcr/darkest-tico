@@ -8,9 +8,11 @@ extends RefCounted
 ##   fallen      Cementerio (P9-40): one short row per dead hero, oldest first, never trimmed
 ##   flowers     {week, uid}: the last flowers left on a grave
 ##   bestiary    {enemy id: what is known}; Bestiario (P9-60), scripts/domain/bestiary.gd
+##   accounts    who has been heard, killed and settled; Cuentas (P10), scripts/domain/accounts.gd
 ## Older saves: sanitize() fills whatever is missing.
 
 const BalanceScript := preload("res://scripts/domain/balance.gd")
+const AccountsScript := preload("res://scripts/domain/accounts.gd")
 
 ## How an expedition may end (expedition_screen.gd _end_expedition).
 const RESULTS := ["objective", "defeat", "flee"]
@@ -19,7 +21,7 @@ const ROW_SUMS := ["fights", "elites", "bosses", "colones", "reliquias", "fragme
 
 
 static func fresh() -> Dictionary:
-	return {"since_week": 1, "log": [], "totals": {}, "fallen": [], "flowers": {}, "bestiary": {}}
+	return {"since_week": 1, "log": [], "totals": {}, "fallen": [], "flowers": {}, "bestiary": {}, "accounts": AccountsScript.fresh()}
 
 
 ## The saved records with today's shape: whole numbers as ints (JSON gives floats), wrong or
@@ -34,6 +36,7 @@ static func sanitize(raw: Variant, week: int) -> Dictionary:
 	for k in out:
 		if k != "since_week" and typeof(clean.get(k)) == typeof(out[k]):
 			out[k] = clean[k]
+	out["accounts"] = AccountsScript.sanitize(clean.get("accounts", null))  # v26
 	for k in ["log", "fallen"]:
 		out[k] = (out[k] as Array).filter(func(r): return r is Dictionary)
 	return out

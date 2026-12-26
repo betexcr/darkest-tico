@@ -39,6 +39,7 @@ from pathlib import Path
 
 import validate_records  # tools/validate_records.py (P9)
 import validate_residents  # tools/validate_residents.py (P9-41)
+import validate_accounts  # tools/validate_accounts.py (P10)
 import validate_town  # tools/validate_town.py (P9-42)
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -1358,6 +1359,7 @@ def main() -> int:
     check_story(errors)
     validate_records.check(errors)
     validate_residents.check(errors)
+    validate_accounts.check(errors)
     validate_town.check(errors)
     glossary_ids = check_glossary(errors)
     check_hints(errors, glossary_ids)
@@ -1705,6 +1707,8 @@ BALANCE_KEYS = {
     "combat.drag_stress_step": "int>=0", "combat.retreat_chance": "chance", "combat.retreat_stress": "int>=0",
     "telegraph.power_pct": "int>=0",
     "arenas.chance": "chance",
+    "accounts.listen_stress": "int>=0", "accounts.interest_pct": "pct", "accounts.interest_max": "pct",
+    "accounts.name_map_share": "chance",
     "town.repaired_share": "chance", "town.thriving_share": "chance",
     "crits.party_relief": "int>=0", "crits.enemy_crit_stress": "int>=0",
     "death.base": "pct", "death.check_penalty": "int>=0", "death.collapse_penalty": "int>=0",

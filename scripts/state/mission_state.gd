@@ -877,6 +877,9 @@ func _build_mission_fight(spec: Dictionary, option_id: String) -> void:
 	for _k in int(spec.get("extra", 0)):
 		ids.append(str(gen["enemy_pool"][Dice.randi() % gen["enemy_pool"].size()]))
 	nd["enemy_ids"] = ids
+	nd.erase("people")
+	if spec.has("enemy_ids"):
+		nd["people"] = {}  # P10: the ones a story names have their own ending
 	nd["is_elite"] = elite
 	var pay: Array = gen.get("elite_reward_colones" if elite else "reward_colones", [0, 0])
 	nd["reward_colones"] = Dice.randi_range(int(pay[0]), int(pay[1]))

@@ -1,0 +1,55 @@
+{
+  "_doc": "P10-03 (docs/17): ghosts whose account can be settled instead of killing them. kinds: per enemy id, `text` what it says when heard, `hint` what it wants, `after` its last line, `needs` (name, position, light_min, hp_max_pct, none_alive, none_killed) and `price` (stress, colones, light, applies) of settling, `shortcut` (ledger | heard_kind: one turn, no listening, no price if `free`; `all_of_kind`: everyone of its kind in the fight leaves). `per_difficulty`: a boss, one payment per difficulty; it keeps coming back. regions: who owes what where; an empty list = as many as come (servants a boss calls), else each person is there until settled. `name_curios` may hold a missing name, `ledger_curios` and the death of a `ledger_from` enemy give the ledger. Numbers for all of them: balance.json accounts.*",
+  "ledger_from": ["mandador_en_pena"],
+  "ledger_curios": ["libreta_de_deudas"],
+  "name_curios": ["libreta_de_deudas", "retrato_del_abuelo", "procesion_de_animas", "caja_abuelo"],
+  "kinds": {
+    "espanto": {
+      "text": "¿Y ustedes saben cómo me llamo yo?",
+      "hint": "Que alguien le diga su nombre.",
+      "missing_text": "Nadie sabe cómo se llama. En algún cuarto alguien lo tuvo que anotar.",
+      "after": "…Eso. Así me llamaba mi mamá.",
+      "nameless": true,
+      "needs": { "name": true },
+      "price": { "stress": 6 }
+    },
+    "peon_penado": {
+      "text": "Debo una cobija, dos candelas y la cadena. La cadena también me la cobraron.",
+      "hint": "Que le cierren la cuenta: pagándola, o con la libreta del mandador.",
+      "after": "¿Entonces ya no debo nada? Me voy antes de que cambien de opinión.",
+      "price": { "colones": 120 },
+      "shortcut": { "when": "ledger", "free": true, "all_of_kind": true }
+    },
+    "sombra_cuadrilla": {
+      "text": "¿Ya podemos subir?",
+      "hint": "Que alguien vaya adelante y les tenga la luz mientras salen.",
+      "after": "Suban, muchachos. Hay luz.",
+      "needs": { "position": 1, "light_min": 51 },
+      "price": { "light": 10 }
+    },
+    "sirviente_ahogado": {
+      "text": "Aquí está la botella, patrón. Perdone la tardanza.",
+      "hint": "Que alguien le reciba la botella, y se la tome.",
+      "after": "Con permiso. Que les aproveche.",
+      "price": { "applies": { "status": "veneno", "turns": 3, "value": 2 } },
+      "shortcut": { "when": "heard_kind", "free": false }
+    },
+    "mayordomo_hundido": {
+      "text": "¿Se les ofrece algo más?",
+      "hint": "Que lo despidan como se debe: cansado, sin servidumbre que atender y con su liquidación.",
+      "after": "—Nada más, don. Puede retirarse. —Con permiso, entonces.",
+      "per_difficulty": true,
+      "needs": { "hp_max_pct": 33, "none_alive": "sirviente_ahogado", "none_killed": "sirviente_ahogado" },
+      "price": { "colones": 400 }
+    }
+  },
+  "regions": {
+    "sotanos": {
+      "espanto": ["Práxedes Mena", "Casimiro Rojas"],
+      "peon_penado": ["Peón Nolasco", "Peón Hermógenes", "Peón Crisanto"],
+      "sombra_cuadrilla": ["La cuadrilla del 1911"],
+      "sirviente_ahogado": [],
+      "mayordomo_hundido": ["El Mayordomo Hundido"]
+    }
+  }
+}

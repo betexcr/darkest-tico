@@ -17,6 +17,7 @@ const TrapRulesScript := preload("res://scripts/domain/trap_rules.gd")
 const CombatResolverScript := preload("res://scripts/domain/combat_resolver.gd")
 const LightSystemScript := preload("res://scripts/domain/light_system.gd")
 const BestiaryScript := preload("res://scripts/domain/bestiary.gd")
+const AccountsScript := preload("res://scripts/domain/accounts.gd")
 
 
 ## Regions, their order and unlocks are data (P6-01): data/regions.json, rules in
@@ -88,6 +89,9 @@ var mission_roaming: Dictionary = {}
 ## What the party was sent to do (P9-10): plain data, filled by mission_state.gd _mission_started().
 ## {id, type ("jefe" = the boss hunt), length, region, pick, need, have, done, failed, …}; doc 13 §3.9.
 var mission: Dictionary = {}
+## Ghosts' accounts this expedition (P10): {ledger: the Mandador's book is in the bag, met: ["kind/person"
+## already on this map: nobody turns up twice]}.
+var mission_accounts: Dictionary = {}
 ## Per hero (by uid) at mission start: mental state, to spot new Quebrantos/Virtudes.
 var mission_start_snapshot: Dictionary = {}
 ## Lines from start_mission (under-leveled heroes) for the expedition log.
@@ -238,6 +242,7 @@ func pick_curio_option(option: Dictionary) -> Dictionary:
 	if item != "":
 		remove_item(item, 1)
 	colones -= int(option.get("cost", 0))
+	var clue: PackedStringArray = _account_clue(str(current_node().get("curio_id", "")))
 	var table: Array = option.get("outcomes", [])
 	var total: float = 0.0
 	for o in table:
@@ -246,8 +251,8 @@ func pick_curio_option(option: Dictionary) -> Dictionary:
 	for o in table:
 		roll -= float(o.get("weight", 1))
 		if roll <= 0.0:
-			return o
-	return table.back() if not table.is_empty() else {"text": tr("No pasa nada.")}
+			return _with_clue(o, clue)
+	return _with_clue(table.back() if not table.is_empty() else {"text": tr("No pasa nada.")}, clue)
 
 
 ## Applies an event outcome (curios.json, traps.json) to the party/mission. Returns log
@@ -261,6 +266,8 @@ func apply_event_outcome(outcome: Dictionary) -> PackedStringArray:
 			living.append(h)
 	# The hero a single-target effect lands on (the same one for damage and its status).
 	var victim: Dictionary = living[Dice.randi() % living.size()] if not living.is_empty() else {}
+	for l in outcome.get("clue", []):  # P10: a name or the ledger, found in a curio
+		logs.append(ResultTone.good(l))
 	if outcome.has("heal_party"):
 		for h in living:
 			h["hp"] = mini(int(h["hp"]) + CurseRulesScript.healed(h, int(outcome["heal_party"])), int(h["hp_max"]))
@@ -482,6 +489,7 @@ func start_mission(region_path: String = "") -> bool:
 		return false
 	# P6-42: in the Portón the boss room holds the next act's boss.
 	r = _mission_region(StoryScript.region_for_act(r, story_flags))
+	mission_accounts = {"ledger": false, "met": []}
 	_lay_out_map(r)
 	mission_light = mini(light_max(), int(r.get("initial_light", light_max())))
 	moves_since_meal = 0
@@ -514,6 +522,7 @@ func _lay_out_map(r: Dictionary) -> void:
 		for k in ["nodes", "edges", "start_node", "objective_node", "undirected", "seed"]:
 			r[k] = g[k]
 	mission_region_data = r
+	_place_people(r)
 	scouted_node_ids = []
 	for n in r.get("nodes", []):
 		if n is Dictionary and n.has("curio_id"):
@@ -732,6 +741,7 @@ func end_mission_abandon() -> void:
 	mission_region_data.clear()
 	mission_nodes_index.clear()
 	mission_roaming = {}
+	mission_accounts = {}
 	mission = {}
 	combat_context.clear()
 	combat_return_node_id = ""
@@ -889,6 +899,7 @@ func build_roaming_context(node_id: String) -> void:
 	nd["enemy_ids"] = [str(rc.get("enemy_id", "cadejo_negro"))] + Array(rc.get("escort", []))
 	nd.erase("is_boss")
 	nd["is_elite"] = true
+	nd["people"] = {}  # P10: a hunt is a hunt, nobody settles
 	nd["reward_colones"] = 0
 	build_combat_context_for_node(node_id)
 	nd.clear()
@@ -1096,6 +1107,195 @@ func mark_node_cleared(node_id: String) -> void:
 		cleared_node_ids.append(node_id)
 
 
+# --- Cuentas pendientes (P10, docs/17; rules in scripts/domain/accounts.gd) --------------
+
+## What the rules need to know from outside the fight.
+func account_ctx() -> Dictionary:
+	return {"ledger": bool(mission_accounts.get("ledger", false)), "light": mission_light, "colones": colones,
+		"names": records["accounts"]["names"]}
+
+
+## Every ghost of the map gets somebody from the region's list, once each per expedition, and half the
+## maps with a nameless one are sure to hold a curio with a name. Drawn from the map's own seed.
+func _place_people(r: Dictionary) -> void:
+	var here: Dictionary = AccountsScript.region(str(r.get("region_id", "")))
+	if here.is_empty():
+		return
+	current_region_id = str(r["region_id"])
+	var rng := RandomNumberGenerator.new()
+	rng.seed = hash([r.get("seed", 0), "cuentas"])
+	var pick := func(n: int) -> int: return rng.randi_range(0, n - 1)
+	var curios: Array = []
+	for n in r.get("nodes", []):
+		if n is Dictionary:
+			_name_people(n, pick)
+			if n.has("curio_id") and str(n.get("type", "")) == "curio":
+				curios.append(n)
+	var clues: Array = AccountsScript.data().get("name_curios", [])
+	var lost: bool = r.get("nodes", []).any(func(n): return n is Dictionary and n.get("people", {}).keys().any(func(k):
+		return bool(AccountsScript.kind(k).get("nameless", false)) and n["people"][k].any(func(p): return not records["accounts"]["names"].has(p))))
+	if lost and rng.randf() < BalanceScript.num("accounts.name_map_share") and not curios.is_empty() \
+			and not curios.any(func(n): return clues.has(str(n["curio_id"]))):
+		curios[pick.call(curios.size())]["curio_id"] = clues[pick.call(clues.size())]
+
+
+## Who the ghosts of a room are: node.people = {kind: [people]}. One too many for the list becomes another
+## enemy of the region.
+func _name_people(nd: Dictionary, pick: Callable) -> void:
+	var here: Dictionary = AccountsScript.region(current_region_id)
+	if here.is_empty() or Array(nd.get("enemy_ids", [])).is_empty():
+		return
+	var met: Array = mission_accounts.get("met", [])
+	var ids: Array = Array(nd["enemy_ids"]).duplicate()
+	var people: Dictionary = {}
+	for i in ids.size():
+		var id: String = str(ids[i])
+		if Array(here.get(id, [])).is_empty():
+			continue
+		if bool(AccountsScript.kind(id).get("per_difficulty", false)):
+			people[id] = [str(here[id][0])]
+			continue
+		var free: Array = AccountsScript.open_people(records["accounts"], current_region_id, id).filter(func(p): return not met.has("%s/%s" % [id, p]))
+		if free.is_empty():
+			var gen: Dictionary = mission_region_data.get("generator", {})
+			var pool: Array = gen.get("elite_pool" if i == 0 and bool(nd.get("is_elite", false)) else "enemy_pool", []).filter(func(x): return not here.has(str(x)) and enemy_size(str(x)) == 1)
+			if not pool.is_empty():
+				ids[i] = str(pool[pick.call(pool.size())])
+				if i == 0 and nd.has("enemy_id"):
+					nd["enemy_id"] = ids[i]
+			continue
+		var who: String = str(free[pick.call(free.size())])
+		met.append("%s/%s" % [id, who])
+		if not people.has(id):
+			people[id] = []
+		people[id].append(who)
+	mission_accounts["met"] = met
+	nd["enemy_ids"] = ids
+	nd["people"] = people
+
+
+## Writes on each ghost of the squad who it is and what being killed before has earned it.
+func _give_accounts(squad: Array, people: Dictionary) -> void:
+	var left: Dictionary = people.duplicate(true)
+	for en in squad:
+		var id: String = str(en["id"])
+		if Array(left.get(id, [])).is_empty():
+			continue
+		var who: String = str(left[id].pop_front())
+		var k: Dictionary = AccountsScript.kind(id)
+		var row: Dictionary = AccountsScript.row_of(records["accounts"], current_region_id, id, who)
+		en["account"] = id
+		en["person"] = who
+		en["interest"] = AccountsScript.interest(int(row["kills"]))
+		if int(en["interest"]) > 0:
+			var up: float = 1.0 + int(en["interest"]) / 100.0
+			en["hp_max"] = int(ceil(int(en["hp_max"]) * up))
+			en["hp"] = en["hp_max"]
+			en["dmg_mult"] = float(en.get("dmg_mult", 1.0)) * up
+		if bool(k.get("per_difficulty", false)):
+			en["paid_before"] = (row["settled"] as Array).has(str(mission_difficulty.get("id", "")))
+		elif bool(row["heard"]) and not bool(k.get("nameless", false)):
+			en["name"] = who
+
+
+func account_row(enemy: Dictionary, make: bool = false) -> Dictionary:
+	return AccountsScript.row_of(records["accounts"], current_region_id, str(enemy.get("account", "")), str(enemy.get("person", "")), make)
+
+
+## Whether what this kind wants is already written down.
+func account_known(enemy: Dictionary) -> bool:
+	return AccountsScript.kind_heard(records["accounts"], str(enemy.get("account", "")))
+
+
+func hear_account(enemy: Dictionary) -> void:
+	account_row(enemy, true)["heard"] = true
+	bestiary_note("heard", enemy)
+	log_ghost("heard", enemy)
+
+
+## The ghost left with its account closed: it is out of the room for good, also if the party retreats.
+## `others`: the enemies still standing.
+func close_account(enemy: Dictionary, others: Array) -> void:
+	var id: String = str(enemy["account"])
+	var who: String = str(enemy.get("person", ""))
+	if who != "":
+		var row: Dictionary = account_row(enemy, true)
+		row["heard"] = true
+		var diff: String = str(mission_difficulty.get("id", ""))
+		if not row["settled"].has(diff):
+			row["settled"].append(diff)
+	bestiary_note("settled", enemy)
+	log_ghost("settled", enemy)
+	ledger_add("settled")
+	var nd: Dictionary = mission_nodes_index.get(str(combat_context.get("node_id", "")), {})
+	if bool(combat_context.get("is_ambush", false)) or not Array(nd.get("people", {}).get(id, [])).has(who):
+		return
+	nd["people"][id].erase(who)
+	var at: int = nd["enemy_ids"].find(id)
+	if at == 0:
+		nd["leader_left"] = true
+	if at >= 0:
+		nd["enemy_ids"].remove_at(at)
+	if nd["enemy_ids"].is_empty():
+		nd["enemy_ids"] = others.map(func(e): return str(e.get("id", "")))
+
+
+## A fight was won: whoever was killed keeps the account open, with interest.
+func count_killed_ghosts(enemies: Array) -> void:
+	for e in enemies:
+		if str(e.get("account", "")) != "" and bool(e.get("dead", false)) and not bool(e.get("fled", false)):
+			if str(e.get("person", "")) != "":
+				account_row(e, true)["kills"] += 1
+			log_ghost("killed", e)
+
+
+## The Mandador fell: his ledger is the party's until the expedition ends. False if it already was.
+func take_ledger(enemy_id: String) -> bool:
+	if bool(mission_accounts.get("ledger", false)) or AccountsScript.region(current_region_id).is_empty() \
+			or not (AccountsScript.data().get("ledger_from", []) as Array).has(enemy_id):
+		return false
+	mission_accounts["ledger"] = true
+	return true
+
+
+## What a curio of the region has written in it: the name of a ghost nobody could call yet, the ledger.
+func _account_clue(curio_id: String) -> PackedStringArray:
+	var out := PackedStringArray()
+	var here: Dictionary = AccountsScript.region(current_region_id)
+	if here.is_empty():
+		return out
+	if (AccountsScript.data().get("name_curios", []) as Array).has(curio_id):
+		var known: Array = records["accounts"]["names"]
+		var lost: Array = []
+		for k in here:
+			if bool(AccountsScript.kind(str(k)).get("nameless", false)):
+				lost.append_array(AccountsScript.open_people(records["accounts"], current_region_id, str(k)).filter(func(p): return not known.has(p)))
+		# Somebody who is on this map first.
+		var near: Array = lost.filter(func(p): return (mission_accounts.get("met", []) as Array).any(func(m): return str(m).ends_with("/" + str(p))))
+		if not lost.is_empty():
+			var who: String = str((near if not near.is_empty() else lost)[0])
+			known.append(who)
+			out.append(tr("Hay un nombre anotado: %s.") % who)
+	if (AccountsScript.data().get("ledger_curios", []) as Array).has(curio_id) and not bool(mission_accounts.get("ledger", false)):
+		mission_accounts["ledger"] = true
+		out.append(tr("Se llevan la libreta: con ella se le cierra la cuenta a cualquier peón."))
+	return out
+
+
+static func _with_clue(outcome: Dictionary, clue: PackedStringArray) -> Dictionary:
+	if clue.is_empty():
+		return outcome
+	var out: Dictionary = outcome.duplicate()
+	out["clue"] = Array(clue)
+	return out
+
+
+## Telemetry of the P10 playtest (P10-07): met | heard | settled | killed.
+func log_ghost(what: String, enemy: Dictionary) -> void:
+	Telemetry.log_event("ghost", {"what": what, "id": str(enemy.get("account", "")), "person": str(enemy.get("person", "")),
+		"interest": int(enemy.get("interest", 0)), "region": current_region_id, "difficulty": str(mission_difficulty.get("id", ""))})
+
+
 # --- Building a fight (doc 13 §3.4) -----------------------------------------------------
 
 ## HP multiplier per member for a squad of n (fights stay short when 3-4 enemies show up).
@@ -1105,7 +1305,7 @@ func mark_node_cleared(node_id: String) -> void:
 func leader_hp_mult(nd: Dictionary) -> float:
 	if bool(nd.get("is_boss", false)):
 		return BalanceScript.num("enemies.boss_hp_mult")
-	if bool(nd.get("is_elite", false)):
+	if bool(nd.get("is_elite", false)) and not bool(nd.get("leader_left", false)):
 		return BalanceScript.num("enemies.elite_hp_mult")
 	return 1.0
 
@@ -1114,6 +1314,8 @@ func leader_hp_mult(nd: Dictionary) -> float:
 ## names get A/B/C. combat_context["enemy"] is the leader (kept for older callers).
 func build_combat_context_for_node(node_id: String) -> void:
 	var nd0: Dictionary = mission_nodes_index.get(node_id, {})
+	if not nd0.has("people"):
+		_name_people(nd0, func(n: int) -> int: return Dice.randi() % n)
 	var ids: Array = nd0.get("enemy_ids", [])
 	if ids.is_empty():
 		ids = [str(nd0.get("enemy_id", "espanto"))]
@@ -1133,6 +1335,7 @@ func build_combat_context_for_node(node_id: String) -> void:
 		if int(seen[str(en["id"])]) > 1:
 			counts[str(en["id"])] = int(counts.get(str(en["id"]), 0)) + 1
 			en["name"] = "%s %s" % [en.get("name", "?"), "ABCD"[int(counts[str(en["id"])]) - 1]]
+	_give_accounts(squad, nd0.get("people", {}))
 	_build_single_context(node_id)
 	var leader: Dictionary = squad[0]
 	# Formation (P1-03a): each enemy stands by its preferred positions ("ranks"); ties keep
@@ -1170,6 +1373,9 @@ func make_enemy(enemy_id: String, squad_size: int, hp_mult: float = 1.0) -> Dict
 	if er != 0 and en.get("status_resist", null) is Dictionary:
 		for rk in en["status_resist"]:
 			en["status_resist"][rk] = int(en["status_resist"][rk]) + er
+	# P10: servants a boss calls have an account too, but no name in the list.
+	if AccountsScript.region(current_region_id).get(enemy_id, null) == [] and not AccountsScript.kind(enemy_id).is_empty():
+		en["account"] = enemy_id
 	# P6-40: in a region already cleared, the mutations of every boss beaten so far.
 	StoryScript.apply_mutations(en, StoryScript.active_mutations(current_region_id, _region_is_cleared, story_flags))
 	return en
@@ -1356,6 +1562,7 @@ func build_ambush_context(node_id: String, count: Array = []) -> void:
 	var nd: Dictionary = mission_nodes_index.get(node_id, {})
 	var saved: Dictionary = nd.duplicate()
 	nd["enemy_ids"] = ids
+	nd.erase("people")
 	nd.erase("is_boss")
 	nd.erase("is_elite")
 	nd["reward_colones"] = 0

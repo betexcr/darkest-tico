@@ -27,6 +27,7 @@ const ItemEffectsScript := preload("res://scripts/domain/item_effects.gd")
 const StressSystemScript := preload("res://scripts/domain/stress_system.gd")
 const FormationScript := preload("res://scripts/domain/formation.gd")
 const CombosScript := preload("res://scripts/domain/combos.gd")
+const AccountsScript := preload("res://scripts/domain/accounts.gd")
 const TelegraphScript := preload("res://scripts/domain/telegraph.gd")
 
 ## Smart policy: heal an ally below this share of PV (or Al Borde)…
@@ -51,6 +52,10 @@ var use_items: bool = false
 ## Smart policy: leave a fight that has gone wrong (see _should_retreat).
 var retreats: bool = true
 ## The fight the policy is in (its enemies array) and how many heroes were dead when it began.
+## P10-06, what to do with ghosts that have an account: "kill" them like anybody, "settle" every one that
+## can be, or "mixed": settle when it is free or cheap (a calm hero, a ghost still whole), kill the rest.
+var ghosts: String = "kill"
+
 var _fight: Array = []
 var _dead_at_start: int = 0
 ## "<class> · <skill or action>" -> times used (for reports).
@@ -85,7 +90,11 @@ func act(hero: Dictionary) -> void:
 		_count(hero, "Guardia (ataque anunciado)")
 		cc.guard()
 		return
+	if ghosts != "kill" and _settle_ghost(hero):
+		return
 	if mode == "smart" and _smart_support(hero, usable):
+		return
+	if ghosts != "kill" and _hear_ghost(hero):
 		return
 	var best: Dictionary = {}
 	var best_t: Dictionary = {}
@@ -100,6 +109,11 @@ func act(hero: Dictionary) -> void:
 		if not _self_move_ok(hero, sk):
 			continue
 		var reach: Array = cc.targets_for(sk)
+		# P10-06: nobody hurts a ghost somebody is hearing out.
+		if reach.any(_is_heard):
+			if str(sk.get("target", "")) == "enemies":
+				continue
+			reach = reach.filter(func(t): return not _is_heard(t))
 		# P6-04: a multi-target attack is worth the sum over everyone it reaches.
 		var multi: bool = str(sk.get("target", "")) == "enemies"
 		var total: float = 0.0
@@ -143,6 +157,44 @@ func act(hero: Dictionary) -> void:
 
 ## P9-21: whether to Guard against an announced attack: only when the blow could drop a
 ## hero who is still standing and is big for them (a guard spends the turn).
+func _is_heard(e: Dictionary) -> bool:
+	return ghosts != "kill" and not AccountsScript.listener(e, cc.party).is_empty()
+
+
+func _settle_ghost(hero: Dictionary) -> bool:
+	for e in cc.targetable_enemies():
+		var o: Dictionary = cc.account_option(e)
+		if o["action"] == "settle" and o["ok"] and (_is_heard(e) or _worth_settling(hero, e)):
+			_count(hero, "Saldar")
+			cc.settle(e)
+			return true
+	return false
+
+
+## One ghost at a time, and only if this hero could close its account as things stand.
+func _hear_ghost(hero: Dictionary) -> bool:
+	if cc.enemies.any(func(e): return not e.get("dead", false) and _is_heard(e)):
+		return false
+	for e in cc.targetable_enemies():
+		var o: Dictionary = cc.account_option(e)
+		if o["action"] == "listen" and o["ok"] and _worth_settling(hero, e) \
+				and AccountsScript.missing(hero, e, cc.party, cc.enemies, gs.account_ctx()).is_empty() \
+				and not ["sangrado", "veneno", "quemado"].any(func(s): return StatusEffectsScript.has(e, s)):
+			_count(hero, "Escuchar")
+			cc.listen(e)
+			return true
+	return false
+
+
+func _worth_settling(hero: Dictionary, e: Dictionary) -> bool:
+	if ghosts == "settle":
+		return true
+	var k: Dictionary = AccountsScript.kind(str(e["account"]))
+	if bool(k.get("per_difficulty", false)) or cc.account_shortcut(e):
+		return true
+	return int(hero.get("stress", 0)) < CALM_AT and int(e["hp"]) * 2 > int(e["hp_max"])
+
+
 func _should_brace(hero: Dictionary) -> bool:
 	var hp: float = float(hero.get("hp", 0))
 	for e in cc.enemies:

@@ -22,7 +22,7 @@ static func data() -> Dictionary:
 	return _data
 
 
-## `what`: seen | killed | skill (detail = its id) | phase (detail = its index in the enemy's phases).
+## `what`: seen | killed | settled | heard | skill (detail = its id) | phase (detail = its index in the enemy's phases).
 static func note(rec: Dictionary, what: String, enemy: Dictionary, detail: Variant = null, region: String = "") -> void:
 	var id: String = str(enemy.get("id", ""))
 	if id == "" or bool(enemy.get("illusion", false)):
@@ -38,6 +38,11 @@ static func note(rec: Dictionary, what: String, enemy: Dictionary, detail: Varia
 				_add_once(row, "regions", region)
 			if what == "seen":
 				_note_tier(row, enemy)
+		"heard":  # P10: it told the party what it wants
+			row["heard"] = true
+		"settled":  # P10: gone in peace; for the page it counts like a kill
+			row["killed"] = int(row.get("killed", 0)) + 1
+			row["settled"] = int(row.get("settled", 0)) + 1
 		"skill":
 			_add_once(row, "skills", str(detail))
 		"phase":
@@ -82,6 +87,8 @@ static func needed(id: String, part: String) -> int:
 
 
 static func shows(rec: Dictionary, id: String, part: String) -> bool:
+	if part == "lore" and bool(row(rec, id).get("heard", false)):
+		return true
 	return killed(rec, id) >= needed(id, part)
 
 

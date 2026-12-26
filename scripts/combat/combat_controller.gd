@@ -26,6 +26,7 @@ const TelegraphScript := preload("res://scripts/domain/telegraph.gd")
 const ArenaScript := preload("res://scripts/domain/arena.gd")
 const CombosScript := preload("res://scripts/domain/combos.gd")
 const BondsScript := preload("res://scripts/domain/bonds.gd")
+const AccountsScript := preload("res://scripts/domain/accounts.gd")
 
 ## A hero is waiting for the player's choice.
 signal hero_turn_started(hero: Dictionary)
@@ -72,6 +73,9 @@ var camera = null
 var _phase_changes: Array = []
 ## Heroes an enemy crit just hit, for the camera.
 var _crit_heroes: Array = []
+
+## P10: the last enemy out of the fight left with its account settled (the victory line says so).
+var _left_in_peace: bool = false
 
 ## Forced moves from this action's hits ({unit, skill}), applied after the animations.
 var _queued_moves: Array = []
@@ -150,6 +154,7 @@ func start(p_party: Array, p_enemies: Array, p_hero_units: Array, p_enemy_units:
 	is_ambush = ambush
 	enemies_surprised = surprised_enemies and not ambush
 	_round = 0
+	_left_in_peace = false
 	TelegraphScript.arm(enemies, is_elite, is_boss)
 	# P9-22: an ordinary fight may happen in one of the region's special places.
 	arena = {} if elite or boss or ambush else ArenaScript.draw(str(GameState.mission_region_data.get("region_id", "")), Dice.randf(), Dice.randf())
@@ -200,6 +205,11 @@ func start(p_party: Array, p_enemies: Array, p_hero_units: Array, p_enemy_units:
 		_log("%s: %s %s" % [arena.get("name", "?"), arena.get("text", ""), arena.get("hint", "")], "9fc4e0")
 	_curses_at_start()
 	_hint("fight_start")
+	for e in enemies:
+		if AccountsScript.has_account(e):
+			GameState.log_ghost("met", e)
+	if enemies.any(func(e): return AccountsScript.has_account(e)):
+		_hint("account")
 	if not arena.is_empty():
 		_hint("arena")
 	if boss:
@@ -399,6 +409,96 @@ func move_hero(other: Dictionary) -> void:
 	if _check_end():
 		return
 	_process_turn()
+
+
+# --- Cuentas pendientes (P10, docs/17; rules in accounts.gd) ------------------------
+
+## What the acting hero can do for `enemy`'s account: {action, ok, missing, price} (accounts.gd option).
+func account_option(enemy: Dictionary) -> Dictionary:
+	return AccountsScript.option(active_hero(), enemy, party, enemies, GameState.account_ctx())
+
+
+## Whether it leaves without being heard first (the ledger, another of its kind heard).
+func account_shortcut(enemy: Dictionary) -> bool:
+	return AccountsScript.has_shortcut(enemy, enemies, GameState.account_ctx())
+
+
+## The ghost the action bar offers to hear or settle: the target if the player just `picked` it, else the
+## one this hero is hearing, the target, one that can leave already, or the first. {} with none in reach.
+func account_target(picked: Dictionary = {}) -> Dictionary:
+	var open: Array = targetable_enemies().filter(func(e): return AccountsScript.has_account(e))
+	var hero: Dictionary = active_hero()
+	for wanted in [func(e): return is_same(e, picked), func(e): return is_same(AccountsScript.listener(e, party), hero),
+			func(e): return is_same(e, target_enemy), func(e): return account_option(e)["action"] == "settle" and account_option(e)["ok"],
+			func(_e): return true]:
+		for e in open:
+			if wanted.call(e):
+				return e
+	return {}
+
+
+## The acting hero hears a ghost out: stress, and the turn. From then on they can settle its account on any
+## turn of theirs, until something hurts it.
+func listen(enemy: Dictionary) -> void:
+	var hero: Dictionary = active_hero()
+	var o: Dictionary = account_option(enemy)
+	if hero.is_empty() or str(o["action"]) != "listen" or not bool(o["ok"]):
+		return
+	_busy = true
+	_awaiting_hero = false
+	var enemy_before: Array = _enemy_snapshot()
+	var party_before: Array = _party_snapshot()
+	await _unit_for_hero(hero).play_action("cast")
+	enemy["_listener"] = int(hero.get("uid", -1))
+	enemy["_heard"] = true
+	GameState.hear_account(enemy)
+	_log(tr("%s se acerca a escuchar a %s.") % [hero.get("name", "?"), enemy.get("name", "?")], "9fc4e0")
+	_log("  «%s»" % AccountsScript.kind(str(enemy["account"])).get("text", ""), "e6e0c8")
+	_log_all(StressSystemScript.add_stress(hero, _stress_after_mods(hero, AccountsScript.listen_stress())))
+	_refresh_units()
+	enemy_changed.emit()
+	await _pause(0.6)
+	await _after_action(enemy_before, party_before)
+
+
+## The acting hero closes the ghost's account: pays, and it leaves the fight in peace (with every other of
+## its kind, when the ledger says so).
+func settle(enemy: Dictionary) -> void:
+	var hero: Dictionary = active_hero()
+	var ctx: Dictionary = GameState.account_ctx()
+	var o: Dictionary = account_option(enemy)
+	if hero.is_empty() or str(o["action"]) != "settle" or not bool(o["ok"]):
+		return
+	_busy = true
+	_awaiting_hero = false
+	var party_before: Array = _party_snapshot()
+	var cost: Dictionary = AccountsScript.price(enemy, account_shortcut(enemy))
+	var gone: Array = AccountsScript.leaving(enemy, enemies, ctx)
+	await _unit_for_hero(hero).play_action("cast")
+	_log(tr("%s le cierra la cuenta a %s. %s.") % [hero.get("name", "?"), enemy.get("name", "?"), ", ".join(PackedStringArray(o["price"]))], "9fc4e0")
+	GameState.colones -= int(cost.get("colones", 0))
+	GameState.mission_light = maxi(GameState.mission_light - int(cost.get("light", 0)), 0)
+	if int(cost.get("stress", 0)) > 0:
+		_log_all(StressSystemScript.add_stress(hero, _stress_after_mods(hero, int(cost["stress"]))))
+	for ap in _applies_list(cost.get("applies", null)):
+		_try_apply(hero, ap.merged({"sure": true}), false, "  ")
+	_log("  «%s»" % AccountsScript.kind(str(enemy["account"])).get("after", ""), "e6e0c8")
+	for e in gone:
+		e["settled"] = true
+		e["dead"] = true
+		e["fled"] = true
+		e["hp"] = maxi(int(e.get("hp", 0)), 1)
+		TelegraphScript.clear(e)
+	for e in gone:
+		GameState.close_account(e, FormationScript.living(enemies))
+	_left_in_peace = true
+	for e in gone:
+		var u = _unit_for_enemy(e)
+		if u != null and u.has_method("play_settled"):
+			await u.play_settled()
+	_refresh_markers()
+	enemy_changed.emit()
+	await _after_action(_enemy_snapshot(), party_before)
 
 
 ## Changing equipment mid-fight is allowed for the acting hero but spends the turn.
@@ -644,7 +744,11 @@ func _finish(victory: bool) -> void:
 	_sfx("victory" if victory else "defeat")
 	if victory:
 		_bark("victory")
-		_log(tr("Victoria. Cae el último enemigo."), "66aa66")
+		if FormationScript.living(enemies).is_empty() and _left_in_peace:
+			_log(tr("Se acabó la pelea: el último se fue en paz."), "66aa66")
+		else:
+			_log(tr("Victoria. Cae el último enemigo."), "66aa66")
+		GameState.count_killed_ghosts(enemies)
 	else:
 		_log(tr("Derrota. La hacienda guarda silencio."), "e06050")
 	await _pause(1.0)
@@ -668,6 +772,7 @@ func _close_fight() -> void:
 		StatusEffectsScript.clear(e)
 		TelegraphScript.clear(e)
 		CombosScript.clear(e)
+		AccountsScript.hurt(e)
 	ArenaScript.refresh({}, [party, enemies])
 	arena = {}
 	for u in hero_units:
@@ -979,6 +1084,8 @@ func _mark_moved(side: Array, new_order: Array) -> void:
 
 func _apply_damage_to_enemy(enemy: Dictionary, dmg: int) -> void:
 	enemy["hp"] = int(enemy["hp"]) - dmg
+	if dmg > 0 and AccountsScript.hurt(enemy) and int(enemy["hp"]) > 0:
+		_log(tr("Hirieron a %s: deja de hablar.") % enemy.get("name", "?"), "cc7744")
 	if int(enemy["hp"]) <= 0 and not bool(enemy.get("dead", false)):
 		enemy["hp"] = 0
 		enemy["dead"] = true
@@ -989,6 +1096,9 @@ func _apply_damage_to_enemy(enemy: Dictionary, dmg: int) -> void:
 			GameState.colones += stolen
 			enemy["stolen"] = 0
 			_log(tr("%s suelta los %d colones que se había robado.") % [enemy.get("name", "?"), stolen], "ddbb55")
+		_left_in_peace = false
+		if GameState.take_ledger(str(enemy.get("id", ""))):
+			_log(tr("A %s se le cae la libreta. Con ella se le cierra la cuenta a cualquier peón.") % enemy.get("name", "?"), "ddbb55")
 		_council_react(enemy)
 	elif int(enemy["hp"]) <= 0:
 		enemy["hp"] = 0
@@ -1074,7 +1184,7 @@ func _spawn_clones(enemy: Dictionary, spec: Dictionary) -> void:
 		if not enemy_spawner.is_valid() or FormationScript.slots_used(enemies) + FormationScript.size_of(enemy) > 4:
 			break
 		var c: Dictionary = enemy.duplicate(true)
-		for key in ["phases", "_phases_done", "summon", "cycle", "reinforce", "flee_after", "statuses", "grudge_uid", "grudge_stacks", "council", "ends_fight", "telegraph", "_prepared", "_announces", "_openings"]:
+		for key in ["phases", "_phases_done", "summon", "cycle", "reinforce", "flee_after", "statuses", "grudge_uid", "grudge_stacks", "council", "ends_fight", "telegraph", "_prepared", "_announces", "_openings", "account", "person", "interest", "_listener", "_heard"]:
 			c.erase(key)
 		# An image only copies the basic attack: the real one keeps its special tricks.
 		c["skills"] = (c.get("skills", []) as Array).filter(func(sk): return bool(sk.get("basic", false)))
@@ -1516,6 +1626,8 @@ func _try_apply(unit: Dictionary, ap: Dictionary, crit: bool, indent: String) ->
 	var opts: Dictionary = {"crit": crit}
 	if ap.has("mods"):
 		opts["mods"] = ap["mods"]
+	if bool(ap.get("sure", false)):
+		opts["ignore_resist"] = true  # a price is paid in full (P10)
 	var msg: String = StatusEffectsScript.apply(unit, str(ap.get("status", "")), int(ap.get("turns", 0)), int(ap.get("value", 0)), opts)
 	if msg != "":
 		var sid: String = str(ap.get("status", ""))
@@ -1982,12 +2094,14 @@ func _animate_party_changes(before: Array) -> void:
 
 
 func _enemy_snapshot() -> Array:
-	return enemies.map(func(e): return int(e.get("hp", 0)))
+	return enemies.map(func(e): return 0 if bool(e.get("dead", false)) else int(e.get("hp", 0)))
 
 
 func _animate_enemy_changes(before: Array) -> void:
 	for k in mini(enemies.size(), enemy_units.size()):
 		var e: Dictionary = enemies[k]
+		if bool(e.get("settled", false)):
+			continue  # P10: it left by itself, nobody hit it
 		# Enemies that appeared during the action (mirror images, summons) have no "before".
 		var was: int = int(before[k]) if k < before.size() else int(e.get("hp", 0))
 		var lost: int = was - int(e.get("hp", 0))

@@ -7,10 +7,10 @@ extends "res://scripts/state/descent_state.gd"
 const HintsScript := preload("res://scripts/domain/hints.gd")
 
 
-## v25 shipped in 0.8.1-beta, so it is closed. The next new key makes v26 (add the fixture
-## save_v25.json first), which then takes every new key until the next release (no
-## bump per task); each key must load with a safe default when it is missing.
-const SAVE_VERSION := 25
+## v26 (P10-04: records.accounts) is open: it takes every new key until the release that ships it (no
+## bump per task); each key must load with a safe default when it is missing. After that release the
+## next new key makes v27 (add the fixture save_v26.json first).
+const SAVE_VERSION := 26
 
 
 # --- Save and load (doc 13 §2) ----------------------------------------------------------

@@ -71,6 +71,8 @@ const GLYPHS := {
 	"_pass": "hourglass",
 	"_retreat": "retreat",
 	"_items": "bag",
+	"_listen": "ear",
+	"_settle": "ledger",
 }
 
 const BG := {
@@ -80,6 +82,7 @@ const BG := {
 	"guard": Color(0.26, 0.29, 0.33),
 	"pass": Color(0.22, 0.21, 0.2),
 	"item": Color(0.36, 0.24, 0.1),
+	"account": Color(0.3, 0.2, 0.36),
 }
 
 ## P8-31 (owner 2026-12-26): it heals PV (green) and also does what a blue skill does, relieve stress
@@ -210,6 +213,23 @@ func _mark(what: String, x: float) -> void:
 			draw_line(c + Vector2(0, -d), c + Vector2(0, d), INK, w, true)
 		"buff":
 			draw_polyline(PackedVector2Array([c + Vector2(-d, d * 0.5), c + Vector2(0, -d * 0.6), c + Vector2(d, d * 0.5)]), INK, w, true)
+
+
+## P10: an open ledger, with its lines.
+func _g_ledger() -> void:
+	_rect(0.14, 0.26, 0.86, 0.78)
+	draw_line(_p(0.5, 0.24), _p(0.5, 0.8), DARK, _w(0.045))
+	for y in [0.4, 0.52, 0.64]:
+		draw_line(_p(0.21, y), _p(0.43, y), DARK, _w(0.035))
+		draw_line(_p(0.57, y), _p(0.79, y), DARK, _w(0.035))
+
+
+## P10: a speech bubble with three dots, somebody being heard.
+func _g_ear() -> void:
+	_rect(0.16, 0.24, 0.84, 0.62)
+	_poly([_p(0.28, 0.6), _p(0.48, 0.6), _p(0.26, 0.82)])
+	for x in [0.32, 0.5, 0.68]:
+		draw_circle(_p(x, 0.43), _w(0.05), DARK)
 
 
 func _letter() -> void:

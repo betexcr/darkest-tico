@@ -25,6 +25,13 @@
     "_doc": "Announced attacks (P9-21, doc 05 §2.9): a boss or elite shows its strongest special one turn ahead and uses it on its next turn with power_pct % more damage (an enemy may set its own). Guard cuts its damage and stress by combat.guard_mult even if it is magical; stun or death cancels it; a hero who leaves its reach makes it miss.",
     "power_pct": 10
   },
+  "accounts": {
+    "_doc": "Settling ghosts (P10, docs/17): listen_stress for whoever hears one out; somebody killed comes back with interest_pct % more PV and damage per time, up to interest_max; name_map_share of the maps with a nameless ghost are sure to hold a curio with a name.",
+    "listen_stress": 8,
+    "interest_pct": 4,
+    "interest_max": 20,
+    "name_map_share": 0.5
+  },
   "arenas": {
     "_doc": "Fights where the place matters (P9-22, data/arenas.json): share of ordinary fights that happen in one of the region's special places.",
     "chance": 0.3

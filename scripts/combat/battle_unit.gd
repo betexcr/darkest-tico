@@ -60,12 +60,14 @@ const ContrastScript := preload("res://scripts/ui/contrast.gd")
 
 const StatusEffectsScript := preload("res://scripts/domain/status_effects.gd")
 const CampingSystemScript := preload("res://scripts/domain/camping_system.gd")
+const AccountBadgeScript := preload("res://scripts/ui/account_badge.gd")
 const IntentBadgeScript := preload("res://scripts/ui/intent_badge.gd")
 ## Status icons come from data/statuses.json (name, description, colour, letter); art in
 ## res://assets/status/<id>.png, or a coloured letter badge until it exists.
 ## Some effects share art: id -> icon file id.
 const ICON_ALIAS := {"cuidando": "guardia"}
 const ICON_SIZE := Vector2(24, 24)
+const COLOR_SETTLED := Color(0.95, 0.9, 0.7)
 const COLOR_DAMAGE := Color(1.0, 0.3, 0.25)
 const COLOR_CRIT := Color(1.0, 0.85, 0.2)
 const COLOR_HEAL := Color(0.45, 1.0, 0.5)
@@ -317,6 +319,9 @@ func _refresh_status_icons() -> void:
 	var badge: Control = IntentBadgeScript.for_enemy(data)
 	if badge != null:
 		_status_row.add_child(badge)
+	var account: Control = null if is_hero else AccountBadgeScript.for_enemy(data)  # P10
+	if account != null:
+		_status_row.add_child(account)
 	for e in StatusEffectsScript.entries(data):
 		_status_row.add_child(_make_status_icon(str(e["id"]), int(e["turns"]), int(e["value"]), int(e["stacks"])))
 	# Buffs and curses that last N fights (camp skills, curios, town events) show too, the whole
@@ -745,8 +750,29 @@ func play_death(amount: int = 0, crit: bool = false) -> void:
 	refresh()
 
 
+## P10: its account is closed. It goes up and fades, with no blow and no body.
+func play_settled() -> void:
+	_stop_idle()
+	Sfx.play("heal")
+	float_text(tr("Cuenta saldada"), COLOR_SETTLED, true)
+	var t := _fx_tween()
+	t.tween_property(_sprite, "modulate", Color(1.25, 1.2, 1.0, 1.0), 0.35)
+	await t.finished
+	var t2 := _fx_tween().set_parallel(true)
+	t2.tween_property(_sprite, "modulate", Color(1.25, 1.2, 1.0, 0.0), 0.9)
+	t2.tween_property(_sprite, "position:y", _sprite.position.y - 40.0, 0.9)
+	await t2.finished
+	refresh()
+
+
 func _apply_dead_look() -> void:
 	_stop_idle()
+	if bool(data.get("settled", false)):  # gone in peace: nothing lies there
+		_sprite.modulate = Color(1, 1, 1, 0)
+		z_index = DEAD_Z
+		mouse_filter = Control.MOUSE_FILTER_IGNORE
+		tooltip_text = ""
+		return
 	_show_state("dead")
 	if not _tex.has("dead"):
 		# No corpse sprite yet: tip the idle pose over.
