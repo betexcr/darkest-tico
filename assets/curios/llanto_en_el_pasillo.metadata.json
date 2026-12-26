@@ -1,0 +1,18 @@
+{
+  "id": "curio_llanto_en_el_pasillo",
+  "prompt": "dark fantasy painting, weeping ghost woman in a long white dress and black veil at the far end of a dark stone corridor, dark gothic oil painting, folk horror, lantern light, deep shadows, rich warm colors, painterly, game art",
+  "negative_prompt": "monochrome, sepia, grayscale, crowd, nudity, cleavage, skull, photograph, portrait photography, white background, sketch, pen drawing, lineart, signature, watermark, text, logo, photo, photorealistic, 3d render, anime, cartoon, blurry, lowres, deformed face, extra limbs, extra fingers, frame, border",
+  "seed": 7573,
+  "steps": 25,
+  "cfg_scale": 7.0,
+  "sampler": "DPM++ 2M Karras",
+  "resolution": "768x432",
+  "output_resolution": "640x360",
+  "post": null,
+  "sketch": "llanto_en_el_pasillo",
+  "sketch_strength": 0.55,
+  "precision": "bfloat16 (--bf16)",
+  "model": "Lykon/dreamshaper-8",
+  "generator": "tools/sd_local.py (diffusers)",
+  "timestamp": "2026-12-26T00:55:10+00:00"
+}

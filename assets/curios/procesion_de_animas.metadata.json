@@ -1,0 +1,18 @@
+{
+  "id": "curio_procesion_de_animas",
+  "prompt": "dark fantasy painting, line of floating candle flames moving alone through a dark corridor, faint transparent ghostly shrouds, mist, dark gothic oil painting, folk horror, lantern light, deep shadows, rich warm colors, painterly, game art",
+  "negative_prompt": "monochrome, sepia, grayscale, person, people, photograph, portrait photography, white background, sketch, pen drawing, lineart, signature, watermark, text, logo, photo, photorealistic, 3d render, anime, cartoon, blurry, lowres, deformed face, extra limbs, extra fingers, frame, border",
+  "seed": 7580,
+  "steps": 25,
+  "cfg_scale": 7.0,
+  "sampler": "DPM++ 2M Karras",
+  "resolution": "768x432",
+  "output_resolution": "640x360",
+  "post": null,
+  "sketch": "procesion_de_animas",
+  "sketch_strength": 0.55,
+  "precision": "bfloat16 (--bf16)",
+  "model": "Lykon/dreamshaper-8",
+  "generator": "tools/sd_local.py (diffusers)",
+  "timestamp": "2026-12-26T00:58:20+00:00"
+}
