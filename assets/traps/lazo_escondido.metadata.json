@@ -1,8 +1,8 @@
 {
   "id": "trap_lazo_escondido",
-  "prompt": "dark fantasy painting, rope snare loop lying on dead leaves tied to a bent sapling, forest trail, roots, dark misty jungle, moonlight, dark gothic oil painting, folk horror, dramatic light, deep shadows, rich warm colors, painterly, game art",
-  "negative_prompt": "monochrome, sepia, grayscale, cartoon, plain background, flat, person, people, signature, candle, fire, flames, rails, planks, wood frame, photograph, portrait photography, white background, sketch, pen drawing, lineart, signature, watermark, text, logo, photo, photorealistic, 3d render, anime, cartoon, blurry, lowres, deformed face, extra limbs, extra fingers, frame, border",
-  "seed": 7846,
+  "prompt": "dark fantasy painting, rope snare loop lying on dead leaves tied to a thin bent sapling, tree roots, dark misty jungle, moonlight, dark gothic oil painting, folk horror, dramatic light, deep shadows, rich warm colors, painterly, game art",
+  "negative_prompt": "monochrome, sepia, grayscale, cartoon, plain background, flat, person, people, signature, candle, fire, planks, boardwalk, wooden floor, road, fence, snake, pond, photograph, portrait photography, white background, sketch, pen drawing, lineart, signature, watermark, text, logo, photo, photorealistic, 3d render, anime, cartoon, blurry, lowres, deformed face, extra limbs, extra fingers, frame, border",
+  "seed": 8024,
   "steps": 25,
   "cfg_scale": 7.0,
   "sampler": "DPM++ 2M Karras",
@@ -18,5 +18,5 @@
   "precision": "bfloat16 (--bf16)",
   "model": "Lykon/dreamshaper-8",
   "generator": "tools/sd_local.py (diffusers)",
-  "timestamp": "2026-12-26T05:33:34+00:00"
+  "timestamp": "2026-12-26T07:21:13+00:00"
 }
