@@ -1,8 +1,8 @@
 {
   "id": "curio_relicario_poseido",
-  "prompt": "dark fantasy painting, ornate silver reliquary with a small bone behind glass glowing red, dark red velvet, candles, ruined chapel, dark gothic oil painting, folk horror, dramatic light, deep shadows, rich warm colors, painterly, game art",
-  "negative_prompt": "monochrome, sepia, grayscale, cartoon, plain background, flat, person, people, photograph, portrait photography, white background, sketch, pen drawing, lineart, signature, watermark, text, logo, photo, photorealistic, 3d render, anime, cartoon, blurry, lowres, deformed face, extra limbs, extra fingers, frame, border",
-  "seed": 7675,
+  "prompt": "dark fantasy painting, ornate tarnished silver reliquary with one old bone behind round glass, dark red velvet, faint red glow, ruined chapel, night, dark gothic oil painting, folk horror, dramatic light, deep shadows, rich warm colors, painterly, game art",
+  "negative_prompt": "monochrome, sepia, grayscale, cartoon, plain background, flat, person, people, signature, candle, candles, flame, fire, sword, clock, skull, toy, dog bone, photograph, portrait photography, white background, sketch, pen drawing, lineart, signature, watermark, text, logo, photo, photorealistic, 3d render, anime, cartoon, blurry, lowres, deformed face, extra limbs, extra fingers, frame, border",
+  "seed": 8034,
   "steps": 25,
   "cfg_scale": 7.0,
   "sampler": "DPM++ 2M Karras",
@@ -13,10 +13,10 @@
   "outline": 1.0,
   "outline_end": 0.8,
   "controlnet": "lllyasviel/control_v11p_sd15_scribble",
-  "sketch_strength": 0.77,
+  "sketch_strength": 0.7,
   "subject_weight": 1.3,
   "precision": "bfloat16 (--bf16)",
   "model": "Lykon/dreamshaper-8",
   "generator": "tools/sd_local.py (diffusers)",
-  "timestamp": "2026-12-26T03:15:44+00:00"
+  "timestamp": "2026-12-26T07:26:41+00:00"
 }
