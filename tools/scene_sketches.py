@@ -1035,7 +1035,7 @@ def pared_de_bahareque():
     s.oval(372, 176, 240, 150, mud)
     s.oval(350, 150, 150, 90, _tone(mud, 1.2))
     r = random.Random(8)
-    for x, y, w, h in ((600, 150, 150, 120), (96, 300, 96, 50)):
+    for x, y, w, h in ((590, 170, 150, 130),):
         hole = [(x + w * r.uniform(0.8, 1.1) * math.cos(t * math.pi / 7), y + h * r.uniform(0.8, 1.1) * math.sin(t * math.pi / 7)) for t in range(14)]
         s.poly(hole, (30, 20, 14))
         for u in range(int(x - w * 0.72), int(x + w * 0.72), 24):
@@ -1045,8 +1045,9 @@ def pared_de_bahareque():
             e = w * 0.9 * math.sqrt(1 - v * v)
             s.line([(x - e, y + v * h), (x + e, y + v * h + 3)], (146, 114, 66), 11)
         s.line(hole + hole[:1], _tone(mud, 1.3), 6)
-    for pts in (((250, 30), (262, 70), (246, 110), (270, 150), (260, 196), (284, 230)), ((262, 70), (300, 96), (318, 90)), ((270, 150), (222, 170), (200, 206)), ((420, 250), (396, 280), (404, 320), (384, 350)), ((396, 280), (350, 290))):
-        s.line(pts, (62, 42, 28), 4)  # thin: thick ones were painted as sticks
+    for _ in range(60):  # damp blotches; no crack lines, they were painted as branches
+        x, y = r.randint(20, 470), r.randint(10, 340)
+        s.add(lambda d: d.ellipse([(x - 30) * K, (y - 16) * K, (x + 30) * K, (y + 16) * K], fill=r.choice([(16, 11, 6), (24, 17, 10), (9, 6, 4)])), 8)
     s.d.rectangle([0, 356 * K, W * K, H * K], fill=(38, 28, 22))
     for _ in range(26):
         x = r.randint(60, 710)
