@@ -1351,12 +1351,12 @@ Broken down 2026-12-19 (same mandate). Doc 06 §5: a stable day-1 patch, a hotfi
 - Done when: [ ] the page focuses a choice; [ ] `tests/test_keyboard.gd` no longer has to press Tab there
 
 ### P8-17 · S · 0.8.3-beta, the trap and curiosity pictures
-- Status: `review` (Claude Code, `release/0.8.3-beta`, 2026-12-26: the draft is up; the owner tries the Windows zip and publishes) · Depends: P8-14, P8-15 · Spec: `14` §2
+- Status: `done` (Claude Code, `release/0.8.3-beta`, 2026-12-26: rebuilt with P8-19, P8-29 to P8-31 and P4-04d, and published by the owner) · Depends: P8-14, P8-15 · Spec: `14` §2
 - Owner 2026-12-26: get the new pictures to the testers. 0.8.2-beta was already published, so its number is not used again (doc 14 §1). Save version 25, unchanged.
 - Owner 2026-12-26: the published 0.8.3-beta was taken down (release and tag) to rebuild it with the Pulpería pictures (P8-19), and it also takes the short cards and two-colour icons (P8-30, P8-31) and P8-29. The session that finishes P8-19 rebuilds it, once, from this branch.
 - Owner 2026-12-26: the hero lines (P4-04d) go in it too, as text; the release does not wait for the voices (P4-04c). Merge `claude/p4-04c-voices-deb270` before the rebuild.
 - The random-seed runs found two real bugs, fixed here (an event whose first choice can't be taken held the keyboard focus, so Enter did nothing; and `scripts/ui/pad_nav.gd`: down from a gear chip left the hero sheet before its skills), and six tests that failed by themselves on some seeds.
-- Done when: [x] doc 14 §2 steps 1–6; [x] the draft release holds the three downloads; [ ] the owner opened the Windows zip and published it
+- Done when: [x] doc 14 §2 steps 1–6; [x] the draft release holds the three downloads; [x] the owner published it
 
 ### P8-14 · S · 0.8.2-beta, the new item icons
 - Status: `review` (Claude Code, `release/0.8.2-beta`, 2026-12-25. Published 2026-12-26) · Depends: P8-08, P8-12, P8-13 · Spec: `14` §2
