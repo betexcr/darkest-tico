@@ -1028,30 +1028,39 @@ def piso_hundido():
 
 @scene
 def pared_de_bahareque():
-    """The whole wall is mud, bulging in the middle; where it fell off, the woven cane shows."""
-    s = Scene((92, 64, 40), (70, 48, 30))
-    mud = (138, 98, 60)
-    s.oval(384, 180, 330, 200, _tone(mud, 0.86))
-    s.oval(372, 176, 240, 150, mud)
-    s.oval(350, 150, 150, 90, _tone(mud, 1.2))
+    """A mud wall between two rough posts, swollen in the middle; low on the right the mud has fallen off crooked, tied canes."""
+    s = Scene((74, 52, 34), (58, 40, 26))
+    mud = (134, 94, 58)
     r = random.Random(8)
-    for x, y, w, h in ((590, 170, 150, 130),):
-        hole = [(x + w * r.uniform(0.8, 1.1) * math.cos(t * math.pi / 7), y + h * r.uniform(0.8, 1.1) * math.sin(t * math.pi / 7)) for t in range(14)]
-        s.poly(hole, (30, 20, 14))
-        for u in range(int(x - w * 0.72), int(x + w * 0.72), 24):
-            e = h * 0.94 * math.sqrt(max(0, 1 - ((u - x) / w) ** 2))
-            s.line([(u, y - e), (u + 3, y + e)], (184, 156, 92), 12)
-        for v in (-0.45, 0.1, 0.55):
-            e = w * 0.9 * math.sqrt(1 - v * v)
-            s.line([(x - e, y + v * h), (x + e, y + v * h + 3)], (146, 114, 66), 11)
-        s.line(hole + hole[:1], _tone(mud, 1.3), 6)
-    for _ in range(60):  # damp blotches; no crack lines, they were painted as branches
-        x, y = r.randint(20, 470), r.randint(10, 340)
-        s.add(lambda d: d.ellipse([(x - 30) * K, (y - 16) * K, (x + 30) * K, (y + 16) * K], fill=r.choice([(16, 11, 6), (24, 17, 10), (9, 6, 4)])), 8)
-    s.d.rectangle([0, 356 * K, W * K, H * K], fill=(38, 28, 22))
-    for _ in range(26):
-        x = r.randint(60, 710)
-        s.oval(x, r.randint(356, 404), r.randint(9, 24), r.randint(6, 13), _tone(mud, r.uniform(0.6, 1.0)))
+    s.oval(350, 180, 330, 220, _tone(mud, 0.8))
+    s.oval(320, 176, 236, 170, _tone(mud, 0.98))
+    s.oval(292, 150, 150, 104, _tone(mud, 1.16))
+    for _ in range(150):  # trowel marks, straw and damp
+        x, y = r.randint(70, 700), r.randint(30, 350)
+        s.oval(x, y, r.randint(8, 34), r.randint(3, 10), _tone(mud, r.uniform(0.62, 1.15)))
+        if _ % 3 == 0:
+            s.line([(x, y), (x + r.randint(-12, 12), y + r.randint(-7, 7))], (186, 154, 92), 2)
+    hole = [(470, 196), (500, 160), (548, 172), (590, 138), (640, 158), (668, 210), (650, 262), (676, 316), (636, 352), (560, 350), (520, 330), (470, 340), (440, 296), (462, 250)]
+    s.poly([(x - 7, y - 7) for x, y in hole], _tone(mud, 1.25))
+    s.poly(hole, (24, 16, 11))
+    for k, x in enumerate(range(470, 672, 27)):
+        t = r.randint(-9, 9)
+        lo, hi = (206, 336) if k in (0, 7) else (178, 346)
+        s.line([(x, lo + r.randint(-8, 22)), (x + t, (lo + hi) / 2), (x + t / 2, hi - r.choice([0, 0, 60]))], r.choice([(150, 122, 70), (172, 142, 84), (126, 100, 58)]), 13)
+    for y in (216, 296):
+        s.line([(462, y), (560, y + 9), (660, y - 3)], (112, 86, 50), 12)
+        for x in range(484, 660, 54):
+            s.line([(x - 8, y - 9), (x + 8, y + 15)], (196, 170, 118), 4)
+    for x, y, w, h in ((500, 186, 30, 20), (640, 190, 26, 30), (560, 340, 60, 20), (462, 314, 24, 26), (654, 330, 26, 22), (580, 160, 26, 14)):
+        s.oval(x, y, w, h, _tone(mud, 0.85))
+    for x in (34, 734):
+        s.poly([(x - 34, 0), (x + 28, 0), (x + 34, 372), (x - 30, 372)], WOOD_DARK)
+        s.line([(x - 8, 0), (x - 4, 366)], WOOD, 16)
+    s.line([(0, 12), (384, 20), (768, 8)], WOOD_DARK, 34)
+    s.d.rectangle([0, 360 * K, W * K, H * K], fill=(36, 27, 21))
+    for _ in range(60):
+        x = r.choice([r.randint(430, 710), r.randint(40, 720)])
+        s.oval(x, r.randint(356, 414), r.randint(5, 26), r.randint(4, 14), _tone(mud, r.uniform(0.5, 1.0)))
     return s.done()
 
 
@@ -1206,6 +1215,27 @@ def rock(s, x, y, w, h, color=STONE, moss=True):
         s.oval(x - w * 0.66, y - h * 0.56, w * 0.2, h * 0.12, (92, 122, 54))
 
 
+def boulder(s, x, y, w, h, color, seed=1, moss=True):
+    """A rough natural rock: uneven outline, planes of light, cracks. `rock` has straight sides."""
+    r = random.Random(seed)
+    P = []
+    for k in range(22):
+        a = math.tau * k / 22
+        q = r.uniform(0.9, 1.06)
+        v = math.sin(a)
+        P.append((x + w * q * math.cos(a), y + (h * 0.45 if v > 0 else h) * q * v))
+    s.poly(P, _tone(color, 0.55))
+    s.poly([(x + (a - x) * 0.93 - w * 0.03, y + (b - y) * 0.93 - h * 0.03) for a, b in P], _tone(color, 0.85))
+    s.poly([(x - w * 0.8, y - h * 0.28), (x - w * 0.55, y - h * 0.74), (x - w * 0.1, y - h * 0.9), (x + w * 0.2, y - h * 0.76), (x - w * 0.05, y - h * 0.4), (x - w * 0.4, y - h * 0.2)], _tone(color, 1.15))
+    for _ in range(26):
+        a, q = r.random() * math.tau, r.random() ** 0.5 * 0.8
+        u, v = x + w * q * math.cos(a), y + h * q * math.sin(a) * (0.4 if math.sin(a) > 0 else 1)
+        s.oval(u, v, r.uniform(4, w * 0.09), r.uniform(3, h * 0.07), _tone(color, r.choice([0.65, 0.75, 1.05])))
+    if moss:
+        for _ in range(16):
+            s.oval(x + r.uniform(-0.75, 0.5) * w, y - h * r.uniform(0.5, 0.85), r.uniform(8, w * 0.14), r.uniform(4, h * 0.08), r.choice([MOSS, (84, 110, 52), (62, 86, 42)]))
+
+
 @scene
 def ojo_de_agua():
     s = forest(250)
@@ -1348,22 +1378,32 @@ def campamento_de_cazadores():
 
 @scene
 def ofrenda_del_viejo():
-    s = forest(230)
-    s.glow(384, 270, 250, (60, 58, 28), 150)
-    s.poly([(130, 330), (180, 262), (590, 256), (650, 328), (600, 396), (170, 398)], (70, 70, 62))
-    s.poly([(130, 326), (180, 258), (590, 252), (650, 324), (590, 350), (180, 354)], (126, 126, 112))
-    for x in (160, 610, 560):
-        s.oval(x, 350, 54, 16, MOSS)
-    for k, a in enumerate((-30, -8, 16)):
-        x = 268 + a
-        s.poly([(x - 50, 322), (x - 10, 296 - k * 6), (x + 58, 288 - k * 8), (x + 16, 322 - k * 4)], ((128, 88, 40), (152, 108, 50), (108, 74, 36))[k])
-        s.line([(x - 46, 320), (x + 50, 290 - k * 8)], (74, 48, 24), 3)
-    s.poly([(370, 318), (386, 262), (446, 262), (464, 318)], (124, 62, 26))
-    s.oval(416, 262, 31, 9, (176, 98, 44))
-    s.oval(417, 318, 47, 10, (100, 48, 22))
-    s.oval(530, 308, 30, 14, BRASS_DARK)
-    s.oval(530, 303, 30, 14, BRASS_LIGHT)
-    s.oval(530, 303, 19, 8, None, BRASS_DARK, 3)
+    """Seen from close: a flat natural rock with tied tobacco leaves, a dark round tapa de dulce and one coin."""
+    s = forest(170)
+    s.glow(384, 240, 300, (62, 60, 32), 170)
+    boulder(s, 384, 334, 330, 130, (112, 112, 100), 12, moss=False)
+    s.oval(376, 290, 268, 62, (134, 134, 120))
+    r = random.Random(3)
+    for _ in range(26):
+        a = r.uniform(0.5, 6.0)
+        s.oval(376 + 292 * math.cos(a), 300 + 70 * math.sin(a), r.randint(12, 34), r.randint(5, 11), r.choice([MOSS, (84, 110, 52), (62, 86, 42)]))
+    for k, (a, c) in enumerate(((-0.62, (112, 74, 36)), (-0.4, (150, 104, 50)), (-0.18, (128, 86, 40)), (0.04, (100, 66, 32)))):
+        x, y = 268, 318
+        q = lambda l, w: (x + l * math.cos(a) - w * math.sin(a), y + l * math.sin(a) * 0.8 + w * math.cos(a))
+        s.poly([q(-54, 0), (q(-10, -13)), q(40, -25), q(92, -18), q(140, 0), q(92, 17), q(40, 23), q(-10, 12)], c)
+        s.line([q(-60, 0), q(130, 0)], _tone(c, 0.6), 4)
+        for l in (24, 58, 92):
+            s.line([q(l, 0), q(l + 16, -14)], _tone(c, 0.7), 3)
+            s.line([q(l, 0), q(l + 16, 13)], _tone(c, 0.7), 3)
+    s.line([(252, 300), (260, 334)], (206, 182, 130), 9)
+    s.oval(474, 306, 66, 20, (52, 26, 14))
+    s.poly([(412, 300), (424, 240), (522, 240), (536, 300)], (104, 54, 26))
+    s.oval(474, 300, 62, 18, (104, 54, 26))
+    s.poly([(498, 240), (522, 240), (536, 300), (516, 312)], (72, 36, 18))
+    s.oval(473, 240, 49, 15, (152, 88, 46))
+    s.oval(588, 318, 30, 13, (96, 92, 84))
+    s.oval(588, 313, 30, 13, (190, 186, 168))
+    s.oval(588, 313, 20, 8, None, (110, 106, 96), 3)
     return s.done()
 
 
@@ -1393,30 +1433,29 @@ def colmena_de_jicotes():
 
 @scene
 def rebozo_en_la_quebrada():
-    """The shawl hangs over a pale boulder: straight hem, long fringe, folds. Few water lines, they turned it into rock."""
-    s = forest(180)
-    s.poly([(300, 180), (470, 180), (760, 432), (20, 432)], (44, 84, 92))
-    r = random.Random(4)
-    for _ in range(26):
-        y = r.randint(190, 260)
-        half = 70 + 1.3 * (y - 186)
-        x = 384 + r.uniform(-half, half)
-        s.line([(x, y), (x + r.randint(-10, 10), y + 26)], r.choice([(126, 176, 178), (176, 212, 210), (76, 126, 132)]), 5)
-    for x, y, w, h in ((130, 306, 76, 50), (664, 306, 76, 52)):
-        rock(s, x, y, w, h)
-    rock(s, 384, 352, 210, 150, (150, 150, 142), moss=False)
-    c = (34, 28, 40)
-    L = [(230, 372), (252, 300), (290, 256), (340, 232), (400, 228), (456, 240), (500, 268), (530, 312), (540, 366)]
-    hem = [(540, 366), (500, 384), (460, 376), (420, 392), (380, 382), (340, 396), (300, 384), (262, 392), (230, 372)]
-    s.poly(L + hem, c)
-    for a, b, m in (((300, 256), (270, 384), -14), ((340, 236), (322, 388), -10), ((384, 230), (384, 382), 6), ((430, 234), (440, 380), 10), ((476, 254), (496, 380), 14)):
-        s.line([a, ((a[0] + b[0]) / 2 + m, (a[1] + b[1]) / 2), b], (92, 80, 104), 7)
-        s.line([(a[0] + 9, a[1] + 4), ((a[0] + b[0]) / 2 + m + 10, (a[1] + b[1]) / 2), (b[0] + 10, b[1] - 4)], (14, 12, 18), 6)
-    s.line(hem, (110, 96, 122), 5)
-    for (x0, y0), (x1, y1) in zip(hem, hem[1:]):
+    """The shawl is caught on one side of a rough boulder and trails into the current."""
+    s = forest(170)
+    s.poly([(430, 164), (470, 168), (462, 190), (530, 212), (640, 236), (700, 282), (780, 312), (780, 440), (-10, 440), (-10, 356), (60, 320), (150, 292), (170, 262), (290, 236), (390, 208), (414, 186)], (34, 70, 78))
+    r = random.Random(14)
+    for _ in range(70):
+        x, y = r.randint(10, 750), r.randint(250, 424)
+        s.line([(x, y), (x + 14, y - 3), (x + r.randint(30, 74), y + r.randint(-4, 7))], r.choice([(78, 126, 130), (130, 172, 172), (52, 94, 100)]), 4)
+    for k, (x, y, w, h) in enumerate(((90, 300, 84, 58), (674, 280, 92, 64), (560, 236, 46, 34), (262, 252, 44, 30), (712, 398, 80, 56), (36, 408, 70, 50))):
+        boulder(s, x, y, w, h, (86, 90, 84), k + 3)
+    boulder(s, 400, 318, 222, 190, (112, 114, 106), 21)
+    for x in range(196, 640, 26):  # foam where the water meets the rock
+        s.oval(x, 396 - 40 * abs((x - 400) / 230) ** 2 + r.randint(-5, 5), 20, 6, (158, 190, 188))
+    c = (32, 27, 38)
+    top = [(296, 178), (334, 142), (392, 130), (448, 140), (494, 168)]
+    hem = [(506, 230), (478, 268), (446, 258), (420, 300), (384, 294), (352, 344), (318, 346), (280, 398), (222, 412), (164, 420), (204, 382), (236, 330), (258, 260)]
+    s.poly(top + hem, c)
+    for pts in (((330, 148), (300, 230), (268, 320), (206, 402)), ((368, 136), (340, 220), (322, 296), (262, 392)), ((408, 132), (388, 200), (376, 280)), ((446, 142), (436, 200), (440, 254)), ((478, 160), (482, 206), (486, 250))):
+        s.line(pts, (88, 78, 104), 7)
+        s.line([(x + 11, y + 3) for x, y in pts], (13, 11, 17), 7)
+    for (x0, y0), (x1, y1) in zip(hem[:-3], hem[1:-3]):
         for k in range(5):
             x, y = x0 + (x1 - x0) * k / 5, y0 + (y1 - y0) * k / 5
-            s.line([(x, y), (x - 2, y + 28)], c, 4)
+            s.line([(x, y), (x - 3, y + 14), (x - 9, y + 27)], c, 4)
     return s.done()
 
 
@@ -1620,22 +1659,31 @@ def nube_de_esporas():
 
 @scene
 def lazo_escondido():
-    s = forest(190, trail=True)
-    s.poly([(320, 190), (450, 190), (740, 432), (30, 432)], (78, 58, 38))
-    s.line([(690, 420), (700, 200), (640, 70), (520, 40), (440, 90)], (96, 74, 46), 20)
-    s.line([(440, 90), (430, 200), (440, 300)], (204, 176, 116), 8)
-    for w, c in ((15, (96, 74, 40)), (10, (222, 194, 132))):
-        s.oval(366, 334, 130, 46, None, c, w)
-        s.line([(440, 296), (452, 300), (470, 318)], c, w)
-    for k in range(4):
-        s.oval(446, 292 + k * 7, 12, 6, None, (222, 194, 132), 5)
-    for y, x0, x1 in ((392, 60, 300), (270, 120, 300), (400, 460, 700)):
-        s.line([(x0, y), ((x0 + x1) / 2, y - 22), (x1, y + 6)], (104, 76, 50), 22)
+    """A rope loop on dead leaves between roots; the trail wanders, straight edges were painted as planks."""
+    s = forest(170)
+    s.poly([(372, 170), (404, 172), (398, 200), (452, 226), (470, 256), (580, 290), (650, 340), (740, 380), (760, 440), (-10, 440), (30, 384), (140, 340), (176, 290), (300, 262), (338, 226), (356, 198)], (58, 44, 30))
     r = random.Random(7)
-    for _ in range(70):
-        a = r.random() * math.tau
-        x, y = 366 + math.cos(a) * r.randint(100, 220), 336 + math.sin(a) * r.randint(34, 80)
-        s.poly([(x - 17, y), (x, y - 7), (x + 17, y + 2), (x, y + 7)], r.choice([(134, 86, 40), (96, 100, 44), (164, 118, 54)]))
+    for _ in range(300):
+        y = r.randint(262, 426)
+        x = 384 + r.uniform(-1, 1) * (110 + (y - 250) * 1.7)
+        z = 7 + (y - 250) * 0.07
+        a = r.uniform(-0.8, 0.8)
+        s.poly([(x - z * math.cos(a), y - z * 0.5 * math.sin(a)), (x + 2, y - z * 0.42), (x + z * math.cos(a), y + z * 0.5 * math.sin(a)), (x - 2, y + z * 0.42)], r.choice([(118, 74, 36), (84, 82, 38), (146, 100, 48), (76, 52, 30), (96, 62, 34)]))
+    for pts, w in ((((-10, 330), (90, 322), (170, 352), (250, 340), (300, 372)), 26), (((780, 330), (690, 346), (610, 330), (560, 362)), 24), (((120, 440), (200, 404), (300, 416), (390, 398)), 20)):
+        s.line(pts, (52, 40, 28), w + 6)
+        s.line([(x, y - 4) for x, y in pts], (92, 72, 48), w - 6)
+    B = [(676 - 236 * t + 90 * math.sin(math.pi * t), 372 - 330 * math.sin(math.pi * t * 0.86)) for t in [k / 20 for k in range(21)]]
+    for k, (a, b) in enumerate(zip(B, B[1:])):  # the bent sapling, one smooth curve that thins out
+        s.line([a, b], (88, 74, 46), 24 - k * 0.8)
+    x, y = B[-1]
+    for u, v in ((-24, 26), (16, 30), (-6, 40)):
+        s.poly([(x, y), (x + u - 8, y + v - 8), (x + u * 1.7, y + v * 1.5), (x + u + 8, y + v - 2)], (62, 88, 42))
+    s.line([(x, y), (x - 6, (y + 300) / 2), (430, 306)], (206, 180, 122), 7)
+    for w, c in ((14, (92, 72, 40)), (9, (222, 196, 136))):
+        s.oval(350, 344, 122, 44, None, c, w)
+        s.line([(432, 302), (446, 312), (454, 326)], c, w)
+    for k in range(4):
+        s.oval(437, 298 + k * 7, 12, 6, None, (222, 196, 136), 5)
     return s.done()
 
 
@@ -2151,11 +2199,13 @@ def relicario_poseido():
     for k in range(16):
         a = math.tau * k / 16
         s.oval(384 + math.cos(a) * 94, 180 + math.sin(a) * 94, 7, 7, SILVER_LIGHT)
-    s.oval(384, 180, 78, 78, (90, 10, 14))
-    s.glow(384, 180, 90, (120, 26, 16))
-    s.line([(350, 206), (418, 154)], BONE, 15)
-    for x, y in ((344, 200), (354, 214), (412, 146), (424, 160)):
-        s.oval(x, y, 11, 11, BONE)
+    s.oval(384, 180, 82, 82, (34, 8, 14))  # dark behind the bone: on bright red it was painted as a flame
+    s.add(lambda d: d.ellipse([318 * K, 114 * K, 450 * K, 246 * K], outline=(110, 14, 12), width=16 * K), 10)
+    s.line([(344, 194), (424, 166)], _tone(BONE, 0.6), 27)
+    s.line([(344, 190), (424, 162)], BONE, 21)
+    for x, y in ((338, 180), (344, 204), (424, 150), (432, 172)):
+        s.oval(x, y + 3, 16, 16, _tone(BONE, 0.6))
+        s.oval(x, y, 15, 15, BONE)
     s.line([(384, 40), (384, 8)], SILVER_LIGHT, 7)
     s.line([(370, 20), (398, 20)], SILVER_LIGHT, 7)
     return s.done()
