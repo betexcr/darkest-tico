@@ -1341,9 +1341,9 @@ Broken down 2026-12-19 (same mandate). Doc 06 §5: a stable day-1 patch, a hotfi
 - Done when: [x] 87 curios; [x] 34 traps; [x] each one looked at: it shows the thing its text describes; [x] the event panel shows them (test, screenshots at text sizes 1.0 and 1.3 and at 1280x800); [ ] the validator fails on a missing picture; [ ] the owner looks at them in the game
 
 ### P8-19 · M · The Pulpería's goods in the style of the equipment
-- Status: `in-progress (Claude Code, betomm/blissful-dijkstra-f06pdx, 2026-12-26)` · Depends: P8-13 · Spec: `07` §5.2, `.cursor/rules/stable-diffusion-assets.mdc` step 4
+- Status: `review` (Claude Code, `betomm/blissful-dijkstra-f06pdx`, 2026-12-26: all 36 in; the owner looks at them in the game) · Depends: P8-13 · Spec: `07` §5.2, `.cursor/rules/stable-diffusion-assets.mdc` step 4
 - Owner 2026-12-26: the things sold at the Pulpería too, so that every item has the same format and style. That is the 36 consumables: dark, cropped at random, and many showed something else (the matches were cigars, the rosary hung on a woman, the salt was a black egg).
-- Done when: [ ] 36 icons painted over their own rough drawing in `tools/consumable_sketches.py`; [ ] each one looked at large and at icon size: it shows what its text says; [ ] the Pulpería page looked at in the game; [ ] tests and validator pass; [ ] the owner looks at them
+- Done when: [x] 36 icons painted over their own rough drawing in `tools/consumable_sketches.py`; [x] each one looked at large and at icon size: it shows what its text says; [x] the Pulpería page looked at in the game; [x] tests and validator pass; [ ] the owner looks at them in the game
 
 ### P8-18 · S · The camp's skills page focuses no choice for the keyboard
 - Status: `todo` · Depends: — · Spec: `10` "Accessibility" (P7-10)
@@ -1355,7 +1355,7 @@ Broken down 2026-12-19 (same mandate). Doc 06 §5: a stable day-1 patch, a hotfi
 - Owner 2026-12-26: get the new pictures to the testers. 0.8.2-beta was already published, so its number is not used again (doc 14 §1). Save version 25, unchanged.
 - Owner 2026-12-26: the published 0.8.3-beta was taken down (release and tag) to rebuild it with the Pulpería pictures (P8-19), and it also takes the short cards and two-colour icons (P8-30, P8-31) and P8-29. The session that finishes P8-19 rebuilds it, once, from this branch.
 - Owner 2026-12-26: the hero lines (P4-04d) go in it too, as text; the release does not wait for the voices (P4-04c). Merge `claude/p4-04c-voices-deb270` before the rebuild.
-- The random-seed run found one real bug, fixed here (`scripts/ui/pad_nav.gd`: down from a gear chip left the hero sheet before its skills), and six tests that failed by themselves on some seeds.
+- The random-seed runs found two real bugs, fixed here (an event whose first choice can't be taken held the keyboard focus, so Enter did nothing; and `scripts/ui/pad_nav.gd`: down from a gear chip left the hero sheet before its skills), and six tests that failed by themselves on some seeds.
 - Done when: [x] doc 14 §2 steps 1–6; [x] the draft release holds the three downloads; [ ] the owner opened the Windows zip and published it
 
 ### P8-14 · S · 0.8.2-beta, the new item icons
