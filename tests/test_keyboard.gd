@@ -7,6 +7,7 @@ extends SceneTree
 ## a simulated InputEventKey pushed into the root viewport.
 ##   godot --headless --path . -s tests/test_keyboard.gd
 
+const MapWalk := preload("res://tests/map_walk.gd")
 var TownBuildingScript
 
 var _fail: int = 0
@@ -118,23 +119,22 @@ func _run() -> void:
 		if int(ex._mode) == 2:  # Mode.COMBAT
 			break
 		if int(ex._mode) == 1:  # an event (curio, trap, hunger): Enter takes the focused first choice
+			# The camp's skills page focuses nothing by itself (P8-18): Tab goes there from the top bar.
+			for i in 20:
+				var f: Control = root.gui_get_focus_owner()
+				if f != null and ex._event_actions.is_ancestor_of(f):
+					break
+				await _key(KEY_TAB)
 			await _key(KEY_ENTER)
 			await _settle(4)
 			continue
 		var pick: int = -1
+		var goal: String = MapWalk.next_room(gs)
 		for k in dirs:
-			var nid: String = gs.neighbor_in_direction(dirs[k])
-			if nid != "" and str(gs.mission_nodes_index.get(nid, {}).get("type", "")) == "combat" and not gs.is_node_cleared(nid):
+			if goal != "" and gs.neighbor_in_direction(dirs[k]) == goal:
 				pick = k
 		if pick < 0:
-			for k in dirs:
-				var nid: String = gs.neighbor_in_direction(dirs[k])
-				if nid != "" and not gs.visited_node_ids.has(nid):
-					pick = k
-		if pick < 0:
-			for k in dirs:
-				if gs.neighbor_in_direction(dirs[k]) != "":
-					pick = k
+			break  # no fight left to walk to: the check below fails
 		var before: String = gs.current_node_id
 		await _key(pick)
 		await _settle(4)

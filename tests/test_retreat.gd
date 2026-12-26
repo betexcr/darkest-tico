@@ -3,6 +3,8 @@ extends SceneTree
 ## P5-04: retreat from a fight (as in Darkest Dungeon).
 ##   godot --headless --path . -s tests/test_retreat.gd
 
+const MapWalk := preload("res://tests/map_walk.gd")
+
 var _fail: int = 0
 
 
@@ -69,14 +71,7 @@ func _run() -> void:
 	var guard: int = 0
 	while fight_room == "" and guard < 60:
 		guard += 1
-		var moved: bool = false
-		for nid in gs.mission_neighbors():
-			if not gs.visited_node_ids.has(nid):
-				gs.move_to_node(str(nid))
-				moved = true
-				break
-		if not moved:
-			gs.move_to_node(str(gs.mission_neighbors()[0]))
+		gs.move_to_node(MapWalk.next_room(gs, ["combat", "boss"]))
 		var t: String = str(gs.current_node().get("type", ""))
 		if t == "combat" or t == "boss":
 			fight_room = gs.current_node_id

@@ -6,6 +6,7 @@ extends SceneTree
 ## between turns (P4-16), so a skill tooltip stays up while other units act.
 ##   godot --headless --path . -s tests/test_ui.gd
 
+const MapWalk := preload("res://tests/map_walk.gd")
 var _fail: int = 0
 
 
@@ -178,12 +179,7 @@ func _combat_bar(gs) -> void:
 				break
 		if fight_room != "":
 			break
-		var nxt: String = ""
-		for nid in gs.mission_neighbors():
-			if not gs.visited_node_ids.has(nid):
-				nxt = str(nid)
-				break
-		gs.move_to_node(nxt if nxt != "" else str(gs.mission_neighbors()[0]))
+		gs.move_to_node(MapWalk.next_room(gs))
 		gs.mark_node_cleared(gs.current_node_id)
 	var screen = load("res://scenes/expedition/expedition_screen.tscn").instantiate()
 	root.add_child(screen)
