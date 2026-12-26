@@ -1,7 +1,7 @@
 {
   "id": "curio_pozo_seco",
-  "prompt": "dark fantasy painting, round dry stone well in a dark cellar, frayed rope and wooden bucket, faint golden glint deep inside, dark gothic oil painting, folk horror, lantern light, deep shadows, rich warm colors, painterly, game art",
-  "negative_prompt": "monochrome, sepia, grayscale, person, people, candle, candles, water, photograph, portrait photography, white background, sketch, pen drawing, lineart, signature, watermark, text, logo, photo, photorealistic, 3d render, anime, cartoon, blurry, lowres, deformed face, extra limbs, extra fingers, frame, border",
+  "prompt": "dark fantasy painting, old round stone well with a rope and bucket, dry, dark vaulted stone cellar, rubble, faint golden glint inside the well, dark gothic oil painting, folk horror, dramatic light, deep shadows, rich warm colors, painterly, game art",
+  "negative_prompt": "monochrome, sepia, grayscale, cartoon, plain background, flat, person, people, photograph, portrait photography, white background, sketch, pen drawing, lineart, signature, watermark, text, logo, photo, photorealistic, 3d render, anime, cartoon, blurry, lowres, deformed face, extra limbs, extra fingers, frame, border",
   "seed": 7508,
   "steps": 25,
   "cfg_scale": 7.0,
@@ -10,9 +10,13 @@
   "output_resolution": "640x360",
   "post": null,
   "sketch": "pozo_seco",
-  "sketch_strength": 0.55,
+  "outline": 1.0,
+  "outline_end": 0.8,
+  "controlnet": "lllyasviel/control_v11p_sd15_scribble",
+  "sketch_strength": 0.77,
+  "subject_weight": 1.3,
   "precision": "bfloat16 (--bf16)",
   "model": "Lykon/dreamshaper-8",
   "generator": "tools/sd_local.py (diffusers)",
-  "timestamp": "2026-12-26T00:29:12+00:00"
+  "timestamp": "2026-12-26T02:09:38+00:00"
 }

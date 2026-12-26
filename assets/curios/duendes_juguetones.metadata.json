@@ -1,7 +1,7 @@
 {
   "id": "curio_duendes_juguetones",
-  "prompt": "dark fantasy painting, three small laughing gnomes with pointed ears and wide straw hats peeking from behind wooden barrels in a dark cellar, dark gothic oil painting, folk horror, lantern light, deep shadows, rich warm colors, painterly, game art",
-  "negative_prompt": "monochrome, sepia, grayscale, tall people, drums, beard, photograph, portrait photography, white background, sketch, pen drawing, lineart, signature, watermark, text, logo, photo, photorealistic, 3d render, anime, cartoon, blurry, lowres, deformed face, extra limbs, extra fingers, frame, border",
+  "prompt": "dark fantasy painting, three sinister laughing goblins with pointed ears and straw hats hiding behind barrels, dark stone cellar, long shadows, dark gothic oil painting, folk horror, dramatic light, deep shadows, rich warm colors, painterly, game art",
+  "negative_prompt": "monochrome, sepia, grayscale, cartoon, plain background, flat, human, cute, photograph, portrait photography, white background, sketch, pen drawing, lineart, signature, watermark, text, logo, photo, photorealistic, 3d render, anime, cartoon, blurry, lowres, deformed face, extra limbs, extra fingers, frame, border",
   "seed": 7577,
   "steps": 25,
   "cfg_scale": 7.0,
@@ -10,9 +10,13 @@
   "output_resolution": "640x360",
   "post": null,
   "sketch": "duendes_juguetones",
-  "sketch_strength": 0.55,
+  "outline": 1.0,
+  "outline_end": 0.8,
+  "controlnet": "lllyasviel/control_v11p_sd15_scribble",
+  "sketch_strength": 0.77,
+  "subject_weight": 1.3,
   "precision": "bfloat16 (--bf16)",
   "model": "Lykon/dreamshaper-8",
   "generator": "tools/sd_local.py (diffusers)",
-  "timestamp": "2026-12-26T00:57:11+00:00"
+  "timestamp": "2026-12-26T02:33:09+00:00"
 }
