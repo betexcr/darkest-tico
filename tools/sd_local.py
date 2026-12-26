@@ -77,7 +77,7 @@ def outline(image, size):
 
 def load_outline_pipeline(pipe):
     """The same model plus ControlNet scribble. Steps past `guidance_end` skip the ControlNet, which saves a fifth of the time."""
-    from diffusers import ControlNetModel, StableDiffusionControlNetPipeline
+    from diffusers import ControlNetModel, StableDiffusionControlNetImg2ImgPipeline, StableDiffusionControlNetPipeline
 
     net = ControlNetModel.from_pretrained(SCRIBBLE, variant="fp16", torch_dtype=pipe.unet.dtype).to(pipe.device)
     run, last = net.forward, {}
@@ -90,9 +90,11 @@ def load_outline_pipeline(pipe):
         return down, mid
 
     net.forward = forward
-    guided = StableDiffusionControlNetPipeline(**pipe.components, controlnet=net, requires_safety_checker=False)
-    guided.set_progress_bar_config(disable=True)
-    return guided
+    kinds = (StableDiffusionControlNetPipeline, StableDiffusionControlNetImg2ImgPipeline)
+    pair = [kind(**pipe.components, controlnet=net, requires_safety_checker=False) for kind in kinds]
+    for guided in pair:
+        guided.set_progress_bar_config(disable=True)
+    return pair
 
 
 def main() -> int:
@@ -164,14 +166,13 @@ def main() -> int:
             from item_sketches import all_sketches
 
             guided = guided or load_outline_pipeline(pipe)
-            image = guided(
-                image=outline(all_sketches()[a["sketch"]](), (w, h)),
-                width=w,
-                height=h,
-                controlnet_conditioning_scale=float(a["outline"]),
-                control_guidance_end=float(a.get("outline_end", 0.6)),
-                **common,
-            ).images[0]
+            start = all_sketches()[a["sketch"]]().resize((w, h)).convert("RGB")
+            shape = outline(start, (w, h))
+            hold = dict(controlnet_conditioning_scale=float(a["outline"]), control_guidance_end=float(a.get("outline_end", 0.6)), **common)
+            if a.get("sketch_strength"):  # its colours too, for subjects the words lose
+                image = guided[1](image=start, control_image=shape, strength=float(a["sketch_strength"]), **hold).images[0]
+            else:
+                image = guided[0](image=shape, width=w, height=h, **hold).images[0]
         elif a.get("sketch"):
             # Paint over a rough drawing (tools/item_sketches.py, weapon_, accessory_, scene_sketches.py) instead of starting from noise.
             from diffusers import StableDiffusionImg2ImgPipeline
@@ -213,6 +214,7 @@ def main() -> int:
             "post": post or None,
             **({"sketch": a["sketch"], "sketch_strength": float(a.get("sketch_strength", 0.55))} if a.get("sketch") and not outlined else {}),
             **({"sketch": a["sketch"], "outline": float(a["outline"]), "outline_end": float(a.get("outline_end", 0.6)), "controlnet": SCRIBBLE} if outlined else {}),
+            **({"sketch_strength": float(a["sketch_strength"])} if outlined and a.get("sketch_strength") else {}),
             **({"precision": "bfloat16 (--bf16)"} if args.bf16 and device == "cpu" else {}),
             "model": manifest["model"],
             "generator": "tools/sd_local.py (diffusers)",
