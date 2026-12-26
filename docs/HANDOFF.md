@@ -27,8 +27,9 @@ Newest entry first. Every agent session ends by adding an entry here (rules: [..
 - **Verified:** validator 0 errors, 2 warnings (press pictures); the 74 tests and the smoke expedition pass, 75 of 75, on the merged code; every line at most 60 characters in both languages, no repeats, `{name}` in both.
 - **Not verified / risks:** nobody has read the lines in the game; how often heroes talk now (fight start 40%, signature 35%) is a guess. The release checks of doc 14 §2 have to run again on the merged code.
 - **Decided for the owner:** the 6 class lines for a Quebranto are 2 frightened, 2 hopeless and 2 loud, so each fits its Quebranto; nobody speaks at the start of a fight against a single enemy; one signature skill per class (doc 03).
-- **Decisions needed:** the owner reads the lines. The Chamán Bribri has 72 new ones: a Bribri reader has to see them before release (doc 08 §6). Does 0.8.3-beta wait for the voices?
-- **Next step:** bring this branch into the one 0.8.3-beta is built from (it already contains fde85a0), run doc 14 §2, rebuild the draft. Then P4-04c: propose how to make the audio and ask before any download.
+- **Owner decided:** 0.8.3-beta ships with the text and does not wait for the voices.
+- **Decisions needed:** the owner reads the lines. The Chamán Bribri has 72 new ones: a Bribri reader has to see them before release (doc 08 §6).
+- **Next step:** the session that finishes P8-19 merges this branch into `betomm/blissful-dijkstra-f06pdx` (it already contains fde85a0) before the one rebuild of 0.8.3-beta, and runs doc 14 §2 on the result. Then P4-04c: propose how to make the audio and ask before any download.
 
 ## 2026-12-26 (137) — P8-29 — P8-30 and P8-31 go into 0.8.3-beta; the tracker follows a fallen carrier
 - **Agent / branch:** Claude Code (owner's Windows PC) / `betomm/blissful-dijkstra-f06pdx`
