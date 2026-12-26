@@ -1,7 +1,7 @@
 {
   "id": "item_cafe_chorreado",
-  "prompt": "dark fantasy painting, tin cup of black coffee next to a cloth coffee sock filter, isolated object, close-up, plain black background, dark gothic oil painting, folk horror, dramatic rim lighting, deep shadows, muted earthy colors, painterly, game item icon",
-  "negative_prompt": "candle, candles, fire, flame, table, scenery, photograph, portrait photography, white background, sketch, pen drawing, lineart, signature, watermark, text, logo, photo, photorealistic, 3d render, anime, cartoon, blurry, lowres, deformed face, extra limbs, extra fingers, frame, border",
+  "prompt": "dark fantasy painting, wooden stand with a limp wrinkled cream cotton cloth bag hanging from it, wet coffee stained tip, coffee dripping into a white cup, plain black background, dark gothic oil painting, folk horror, dramatic rim lighting, deep shadows, muted earthy colors, painterly, game item icon",
+  "negative_prompt": "glass funnel, transparent, picture frame, hourglass, lantern, glass, cartoon, vector art, flat colors, clip art, text, letters, logo, person, face, hands, table, scenery, landscape, photograph, portrait photography, white background, sketch, pen drawing, lineart, signature, watermark, text, logo, photo, photorealistic, 3d render, anime, cartoon, blurry, lowres, deformed face, extra limbs, extra fingers, frame, border",
   "seed": 6104,
   "steps": 25,
   "cfg_scale": 7.0,
@@ -9,10 +9,13 @@
   "resolution": "512x512",
   "output_resolution": "128x128",
   "post": {
-    "brightness": 1.4,
-    "contrast": 1.15
+    "brightness": 1.25,
+    "contrast": 1.1
   },
+  "sketch": "cloth_coffee_maker",
+  "sketch_strength": 0.48,
+  "precision": "bfloat16 (--bf16)",
   "model": "Lykon/dreamshaper-8",
   "generator": "tools/sd_local.py (diffusers)",
-  "timestamp": "2026-11-07T04:09:58+00:00"
+  "timestamp": "2026-12-26T13:09:05+00:00"
 }
