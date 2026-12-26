@@ -144,6 +144,11 @@ func get_curio(curio_id: String) -> Dictionary:
 	return _curios_by_id.get(curio_id, {})
 
 
+## Its picture on the event panel (P8-15).
+func curio_image_path(curio: Dictionary) -> String:
+	return "res://assets/curios/%s.png" % str(curio.get("id", ""))
+
+
 ## What a curio room offers besides leaving (P2-02): the key item (only when carried), then
 ## either its `choices` (choice events, doc 07 §5) or "Examinar" (the blind table).
 ## Each option: {label, enabled, reason, item, cost, outcomes, text}.

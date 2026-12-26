@@ -13,6 +13,12 @@ func _check(cond: bool, what: String) -> void:
 		_fail += 1
 
 
+## The picture on the event panel ("" = none).
+func _event_art(screen) -> String:
+	var frame: Node = screen._event_row.get_node_or_null("EventPicture")
+	return "" if frame == null else str(frame.get_node("Picture").texture.resource_path)
+
+
 func _initialize() -> void:
 	_run.call_deferred()
 
@@ -454,6 +460,22 @@ func _test_room_events(gs) -> void:
 	screen._open_curio()
 	var labels: Array = screen._event_actions.get_children().filter(func(b): return not b.is_queued_for_deletion()).map(func(b): return str(b.text))
 	_check(labels == ["Sentarse a jugar", "Dejar la partida"], "the screen lists the choices (%s)" % str(labels))
+	# P8-15: the art of a curio or a trap stands beside the text; an event without art shows none.
+	var art: String = gs.curio_image_path(gs.get_curio("mesa_de_domino"))
+	_check(art == "res://assets/curios/mesa_de_domino.png" and _event_art(screen) == (art if ResourceLoader.exists(art) else ""), "a curio opens with its picture")
+	gs.mission_nodes_index["sim_choice"] = {"id": "sim_choice", "type": "trap", "trap_id": "cepo_oxidado", "label": "Cepo oxidado"}
+	screen._open_trap()
+	art = "res://assets/traps/cepo_oxidado.png"
+	_check(_event_art(screen) == (art if ResourceLoader.exists(art) else ""), "a trap opens with its picture")
+	art = "res://assets/events/forastero.png"
+	screen._open_event("Prueba", "Con dibujo.", art)
+	screen._open_event("Prueba", "Con dibujo.", art)
+	_check(_event_art(screen) == art and screen._event_row.get_child_count() == 2, "one picture, left of the text")
+	screen._open_event("Prueba", "Sin dibujo.")
+	var plain: float = screen._event_panel.offset_left
+	_check(_event_art(screen) == "" and is_equal_approx(plain, -260.0), "the next event without one goes back to the plain panel")
+	screen._open_event("Prueba", "Archivo que no existe.", "res://assets/curios/no_existe.png")
+	_check(_event_art(screen) == "" and is_equal_approx(screen._event_panel.offset_left, plain), "a missing file leaves the text only")
 	screen.queue_free()
 	for i in 5:
 		await process_frame

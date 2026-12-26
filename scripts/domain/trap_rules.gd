@@ -32,6 +32,11 @@ static func get_trap(id: String) -> Dictionary:
 	return _by_id.get(id, {})
 
 
+## Its picture on the event panel (P8-15).
+static func image_path(trap: Dictionary) -> String:
+	return "res://assets/traps/%s.png" % str(trap.get("id", ""))
+
+
 ## A number from the top of traps.json (strict).
 static func num(key: String) -> int:
 	return int(BalanceScript.req(data(), key, "traps.json"))

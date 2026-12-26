@@ -83,7 +83,7 @@ Built (P2-02, 2026-11-16) as **choice events**: curio rooms with `choices` in `d
 
 ## 5.2) Event count (P6-30)
 
-There are 121 dungeon events: 87 curios and 34 traps. Every one of them is in at least one region's pool. The validator requires at least 120 in total, a pool of at least 25 per region (Sótanos 36, the other regions 26–27), and no event left out of every pool. Curios and traps show no picture; only town events have one (`assets/events/`).
+There are 121 dungeon events: 87 curios and 34 traps. Every one of them is in at least one region's pool. The validator requires at least 120 in total, a pool of at least 25 per region (Sótanos 36, the other regions 26–27), and no event left out of every pool. Each one has a picture (P8-15), like the town events: `assets/curios/<id>.png` and `assets/traps/<id>.png`, manifest ids `curio_<id>` / `trap_<id>`. The event panel shows it at the left of the text (`EVENT_PICTURE` in `expedition_screen.gd`); an event without a picture (camp, hunger, mission rooms) keeps the plain panel. A new curio or trap needs its picture.
 
 ## 6) Ambush rules
 

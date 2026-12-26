@@ -307,6 +307,7 @@ func _expedition(gs) -> void:
 	ex._menu.open()
 	await _audit("Mapa · menú")
 	await _close_windows(ex)
+	await _room_events(gs, ex)
 	for id in gs.mission_nodes_index:
 		if str(gs.mission_nodes_index[id].get("type", "")) == "combat":
 			ex._start_combat(str(id))
@@ -333,6 +334,34 @@ func _expedition(gs) -> void:
 	ex.queue_free()
 	await _settle(2)
 	gs.end_mission_abandon()
+
+
+## The event panel with its picture (P8-15): the curio with the most to read and press, and a trap.
+func _room_events(gs, ex) -> void:
+	var fullest: String = ""
+	var most: int = -1
+	for id in gs._curios_by_id:
+		var c: Dictionary = gs.get_curio(id)
+		var size: int = str(c.get("text", "")).length()
+		for o in gs.curio_options(c):
+			size += 20 + str(o["label"]).length()
+		if size > most and not c.has("requires"):
+			most = size
+			fullest = str(id)
+	var was: String = gs.current_node_id
+	gs.current_node_id = "audit_event"
+	gs.mission_nodes_index["audit_event"] = {"id": "audit_event", "type": "curio", "curio_id": fullest, "label": fullest}
+	ex._open_curio()
+	await _audit("Evento · curiosidad")
+	await _shot("event_curio")
+	gs.mission_nodes_index["audit_event"] = {"id": "audit_event", "type": "trap", "trap_id": "puente_de_bejucos", "label": "Puente de bejucos"}
+	ex._open_trap()
+	await _audit("Evento · trampa")
+	await _shot("event_trap")
+	ex._close_event()
+	ex._mode = ex.Mode.EXPLORE
+	gs.mission_nodes_index.erase("audit_event")
+	gs.current_node_id = was
 
 
 func _victory(gs) -> void:

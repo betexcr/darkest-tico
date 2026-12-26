@@ -52,6 +52,8 @@ const HeroCardScript := preload("res://scripts/ui/hero_card.gd")
 
 ## Characters from which an event's text counts as long (P9-30).
 const LONG_EVENT_TEXT := 180
+## The picture of a trap or a curio (P8-15), beside the event's text.
+const EVENT_PICTURE := Vector2(380, 214)
 const BG_EXPLORE := "res://assets/ui_bg/expedition_bg.png"
 const BG_COMBAT := "res://assets/ui_bg/combat_bg.png"
 
@@ -74,9 +76,10 @@ var _battle_start: Dictionary = {}
 @onready var _enemy_row: HFlowContainer = $Stage/EnemyRow
 @onready var _narration: Label = $Stage/Narration
 @onready var _event_panel: PanelContainer = $Stage/EventPanel
-@onready var _event_title: Label = $Stage/EventPanel/Margin/VBox/EventTitle
-@onready var _event_text: Label = $Stage/EventPanel/Margin/VBox/EventText
-@onready var _event_actions: HFlowContainer = $Stage/EventPanel/Margin/VBox/EventActions
+@onready var _event_row: HBoxContainer = $Stage/EventPanel/Margin/Row
+@onready var _event_title: Label = $Stage/EventPanel/Margin/Row/VBox/EventTitle
+@onready var _event_text: Label = $Stage/EventPanel/Margin/Row/VBox/EventText
+@onready var _event_actions: HFlowContainer = $Stage/EventPanel/Margin/Row/VBox/EventActions
 @onready var _hero_portrait: TextureRect = $BottomPanel/Row/HeroCard/HeroPortrait
 @onready var _hero_name: Label = $BottomPanel/Row/HeroInfo/HeroName
 @onready var _hero_stats: Label = $BottomPanel/Row/HeroInfo/HeroStats
@@ -1286,7 +1289,9 @@ func _hunger_meal(fed: int) -> void:
 
 # --- Events (trap / curio / camp) -----------------------------------------------------
 
-func _open_event(title: String, text: String) -> void:
+## `picture`: the art of a trap or a curio (P8-15), at the left of the text; the panel then grows
+## toward the empty side of the stage. "" or a missing file: text only.
+func _open_event(title: String, text: String, picture: String = "") -> void:
 	_mode = Mode.EVENT
 	_event_title.text = title
 	_event_text.text = text
@@ -1295,9 +1300,29 @@ func _open_event(title: String, text: String) -> void:
 	CardScript.set_font_size(_event_text, 14 if long else 16)
 	_event_panel.offset_left = -400.0 if long else -260.0
 	_event_panel.offset_right = 250.0 if long else 260.0
+	_event_panel.grow_horizontal = Control.GROW_DIRECTION_BOTH
+	_drop_event_picture()
+	if picture != "" and ResourceLoader.exists(picture):
+		var art: Control = CardScript.banner(picture, EVENT_PICTURE)
+		art.name = "EventPicture"
+		art.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		art.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		_event_row.add_child(art)
+		_event_row.move_child(art, 0)
+		_event_panel.offset_left = -620.0
+		# The text column widens with the text size, so a long text doesn't outgrow the stage.
+		_event_panel.offset_right = -190.0 + CardScript.scaled(360)
+		_event_panel.grow_horizontal = Control.GROW_DIRECTION_END  # large text: never past the left edge
 	for c in _event_actions.get_children():
 		c.queue_free()
 	_event_panel.visible = true
+
+
+func _drop_event_picture() -> void:
+	var old: Node = _event_row.get_node_or_null("EventPicture")
+	if old != null:
+		_event_row.remove_child(old)
+		old.queue_free()
 
 
 func _event_button(text: String, cb: Callable) -> void:
@@ -1495,9 +1520,7 @@ func _open_trap() -> void:
 	var careful_light: int = TrapRulesScript.num("careful_light")
 	var careful_pct: int = TrapRulesScript.num("careful_trigger_pct")
 	# Owner 2026-11-22: event choices never show odds or outcomes; the result shows after the pick.
-	_open_event(str(trap.get("name", tr("Trampa"))), tr("%s
-
-%s la vio primero.") % [trap.get("text", ""), spotter.get("name", tr("Alguien"))])
+	_open_event(str(trap.get("name", tr("Trampa"))), tr("%s\n\n%s la vio primero.") % [trap.get("text", ""), spotter.get("name", tr("Alguien"))], TrapRulesScript.image_path(trap))
 	_event_button(tr("Desarmar"), func():
 		if Dice.randi() % 100 < chance:
 			var relief: int = TrapRulesScript.num("disarm_relief")
@@ -1538,7 +1561,7 @@ func _open_curio() -> void:
 		_open_event(tr("Lugar extraño"), tr("%s. Algo te llama.") % GameState.current_node().get("label", ""))
 		_event_button(tr("Dejarlo"), func(): _resolve_event(tr("Siguen adelante sin mirar atrás.")))
 		return
-	_open_event(str(curio.get("name", tr("Lugar extraño"))), str(curio.get("text", "")))
+	_open_event(str(curio.get("name", tr("Lugar extraño"))), str(curio.get("text", "")), GameState.curio_image_path(curio))
 	for opt in GameState.curio_options(curio):
 		_event_button(str(opt["label"]), func():
 			var o: Dictionary = GameState.pick_curio_option(opt)

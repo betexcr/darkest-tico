@@ -6,6 +6,12 @@ Add your lines under `## [Sin publicar]` in the same commit as the change.
 
 ## [Sin publicar]
 
+### Para jugadores
+- **Nuevo:** cada trampa y cada curiosidad de las expediciones tiene su propio dibujo, al lado del texto.
+
+### Dev notes
+- P8-15: 121 pictures (87 curios, 34 traps) in `assets/curios/` and `assets/traps/`; the event panel takes one (`_open_event(title, text, picture)`).
+
 ## [0.8.2-beta] — 2026-12-25
 
 Versión chica: solo cambian los dibujos del equipo. Las partidas de la 0.8.1 siguen sirviendo igual.

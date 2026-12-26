@@ -17,6 +17,20 @@ Newest entry first. Every agent session ends by adding an entry here (rules: [..
 
 ---
 
+## 2026-12-25 (133) — P8-15 — the event panel shows a picture; the 121 pictures are being drawn
+- **Agent / branch:** Claude Code (owner's Windows PC) / `betomm/blissful-dijkstra-f06pdx`
+- **Status after session:** P8-15 in-progress: the screen is done, a cloud session draws the pictures on this same branch. P8-16 new (`todo`).
+- **Changed:**
+  - `tools/art_manifest.json`: 121 prompts, `curio_<id>` (87) and `trap_<id>` (34).
+  - `expedition_screen.tscn` / `.gd`: `_open_event(title, text, picture)`; the picture stands at the left of the text and the panel grows toward the empty side of the stage, its text column widening with the text size. No picture or no file: the plain panel, as before. Paths from `TrapRules.image_path` and `GameState.curio_image_path`.
+  - The trap text used a line break inside the string, which a Windows checkout doubled; it is `\n` now, same translation key.
+  - `tools/ui_audit.gd` opens the fullest curio and a trap; `tests/test_expedition_systems.gd` checks the picture; docs 07 §5.2, `AGENTS.md`, `CHANGELOG.md`, `locale/` (line references only).
+- **Verified:** full suite 74 of 74 on Windows (three parts at once); validator 0 errors, 123 warnings (121 of them the pictures not drawn yet); `ui_audit` with town-event pictures as stand-ins at text sizes 1.0, 1.15 and 1.3, 1280x720 and 1280x800, Spanish and English: nothing on the event panel.
+- **Not verified / risks:** the real pictures on screen.
+- **Decided for the owner:** the picture is on the event panel only, not on the result card that follows.
+- **Decisions needed:** still open from 127: is the Sabanero's tan vest fine, or should it be blue?
+- **Next step:** when every picture is in, make a missing one an error in `tools/validate_data.py` (the curios and traps loops, as town events do), run `ui_audit.gd -- --shots <dir>` and look at `event_curio` / `event_trap`, then the owner looks at them in the game. After that P8-16.
+
 ## 2026-12-25 (132) — P8-14 — 0.8.2-beta, the new item icons for the testers
 - **Agent / branch:** Claude Code (cloud) / `release/0.8.2-beta`, same commit as `main` and `betomm/blissful-dijkstra-f06pdx`
 - **Status after session:** P8-14 review. The draft `v0.8.2-beta` is up, built from 8e369c9.

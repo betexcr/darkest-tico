@@ -169,24 +169,29 @@ theme_override_constants/margin_top = 12
 theme_override_constants/margin_right = 14
 theme_override_constants/margin_bottom = 12
 
-[node name="VBox" type="VBoxContainer" parent="Stage/EventPanel/Margin"]
+[node name="Row" type="HBoxContainer" parent="Stage/EventPanel/Margin"]
 layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="VBox" type="VBoxContainer" parent="Stage/EventPanel/Margin/Row"]
+layout_mode = 2
+size_flags_horizontal = 3
 theme_override_constants/separation = 10
 
-[node name="EventTitle" type="Label" parent="Stage/EventPanel/Margin/VBox"]
+[node name="EventTitle" type="Label" parent="Stage/EventPanel/Margin/Row/VBox"]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.95, 0.82, 0.55, 1)
 theme_override_font_sizes/font_size = 18
 horizontal_alignment = 1
 text = ""
 
-[node name="EventText" type="Label" parent="Stage/EventPanel/Margin/VBox"]
+[node name="EventText" type="Label" parent="Stage/EventPanel/Margin/Row/VBox"]
 layout_mode = 2
 size_flags_vertical = 3
 autowrap_mode = 3
 text = ""
 
-[node name="EventActions" type="HFlowContainer" parent="Stage/EventPanel/Margin/VBox"]
+[node name="EventActions" type="HFlowContainer" parent="Stage/EventPanel/Margin/Row/VBox"]
 layout_mode = 2
 theme_override_constants/h_separation = 8
 theme_override_constants/v_separation = 6
