@@ -76,12 +76,15 @@ static func shown_rect(c: Control) -> Rect2:
 	return r
 
 
-## The best stop from `cur` toward `dir`, or null.
+## The best stop from `cur` toward `dir`, or null. Up and down stay in a scroll box while it has a
+## stop that way, even one off to the side: what is below its edge must not lose to a button under it.
 static func next(cur: Control, dir: Vector2i, roots: Array) -> Control:
 	var from: Rect2 = cur.get_global_rect()
 	var box: ScrollContainer = scroll_of(cur)
 	var best: Control = null
 	var best_score: float = INF
+	var in_box: Control = null
+	var in_box_score: float = INF
 	var list: Array = stops(roots)
 	var lit: Dictionary = {}  # scroll boxes with a stop in sight
 	for c in list:
@@ -105,7 +108,10 @@ static func next(cur: Control, dir: Vector2i, roots: Array) -> Control:
 		if s < best_score:
 			best_score = s
 			best = c
-	return best
+		if dir.y != 0 and box != null and box.is_ancestor_of(c) and s < in_box_score:
+			in_box_score = s
+			in_box = c
+	return in_box if in_box != null else best
 
 
 static func score(from: Rect2, to: Rect2, dir: Vector2i) -> float:

@@ -12,6 +12,7 @@ Versión chica: dibujos nuevos en las expediciones. Las partidas de la 0.8.2 sig
 
 ### Para jugadores
 - **Nuevo:** cada trampa y cada curiosidad de las expediciones tiene su propio dibujo, al lado del texto.
+- **Arreglado:** con control, en la hoja de algunos héroes la cruceta se brincaba las habilidades. Ahora llega a todas.
 
 ### Dev notes
 - P8-15: 121 pictures (87 curios, 34 traps) in `assets/curios/` and `assets/traps/`; the event panel takes one (`_open_event(title, text, picture)`).
