@@ -716,10 +716,10 @@ Goal: roadmap Phase 2 scope. 1 region, 8 classes, 1 apex boss + 1 mini-boss, 30�
 - Done when: [x] audio buses (Master, SFX, UI, Music, Voice) and `Sfx.play(id)` from data (50 ids, 109 files from 5 CC0 packs, `assets/audio/CREDITS.md`); [x] every button clicks (hover tick, "no" when disabled); [x] combat, expedition and hub events have sounds; [x] volume slider + mute remembered in `user://settings.cfg`; [x] validator checks files, metadata and ids; [x] tests (`test_sfx`); [ ] the owner's ear (mix and choices)
 
 ### P4-04b · M · Music (owner: later)
-- Status: `todo` · Depends: P4-04a (the Music bus and the volume card)
+- Status: `todo` · Depends: P4-04a (the Music bus and the volume card), P10-19 (at the very end, owner 2026-12-26)
 
 ### P4-04c · M · Narrator lines and voices
-- Status: `todo` (the owner asked for it on 2026-12-26; the texts first, P4-04d) · Depends: P4-04a (the Voice bus), P4-04d · Spec: `08`
+- Status: `todo` (the owner asked for it on 2026-12-26; the texts first, P4-04d) · Depends: P4-04a (the Voice bus), P4-04d, and P10-01 to P10-18 (audio at the very end, owner 2026-12-26) · Spec: `08`
 
 ### P4-04d · M · Class lines for the moments that had none (owner 2026-12-26, before any voice)
 - Status: `review` (Claude Code, `claude/p4-04c-voices-deb270`, 2026-12-26: the owner has to read the lines) · Depends: P9-11 · Spec: `08` §2.1, `03` "Voices"
@@ -1803,3 +1803,118 @@ Every P9 task follows AGENTS §2 and §4, and also:
 ### P9-99 · S · P9 sign-off (owner)
 - Status: `todo` · Depends: all P9
 - Done when: [ ] the owner plays the new missions, a resumed run and a won campaign's new modes
+
+## P10 — Cuentas pendientes: a game of its own (owner 2026-12-26)
+
+Owner 2026-12-26, on what would make the game stand out from Darkest Dungeon: "Design doc first", then "add all your other ideas to a future plan too so we can have them in the todo list". The design is in [17-cuentas-pendientes.md](17-cuentas-pendientes.md).
+
+**This phase is for later and in order.** Nobody starts a P10 task because it is the next `todo`: P10-02 is the owner's yes to the prototype, and P10-08 (the playtest) decides whether P10-09 to P10-13 get built at all. The look and name tasks (P10-14 to P10-18) don't all need the prototype, but each waits for the owner to ask for it. Audio and hiring an artist come last of all (P10-19, P10-20). Until P10-08 says otherwise: no new regions, classes or statuses, and no features copied from Darkest Dungeon.
+
+P10 tasks follow the same rules as P9 (texts, validator, tests, saves). The prototype (P10-03 to P10-07) is built on its own branch and stays out of the releases.
+
+### The prototype
+
+### P10-01 · S · Design doc
+- Status: `review` (Claude Code, `betomm/blissful-dijkstra-f06pdx`, 2026-12-26: written; the owner has to read it) · Spec: `17`
+- Done when: [x] the Sótanos prototype described in enough detail to build; [x] the price of settling measured against killing; [x] the other ideas outlined; [ ] read by the owner
+
+### P10-02 · S · The owner decides on the prototype
+- Status: `todo` (owner) · Depends: P10-01 · Spec: `17` §9
+- Done when: [ ] yes or no to the prototype; [ ] the seven questions of doc 17 §9 answered, or their defaults accepted
+
+### P10-03 · L · Rules: listen and settle
+- Status: `todo` · Depends: P10-02 · Spec: `17` §3.1–3.3, 3.5, 3.7
+- `data/accounts.json`, `scripts/domain/accounts.gd`, `listen` and `settle` in the combat controller, the names and the Mandador's ledger on the map, the four ghosts and the servant.
+- Done when: [ ] each one can be settled and is refused with the reason for every missing thing; [ ] a hit, bleeding or a fallen listener breaks it; [ ] a settled elite, boss or prey counts as beaten everywhere; [ ] validator and `tests/test_accounts.gd`; [ ] killing works exactly as before
+
+### P10-04 · M · Accounts: people, interest, saves
+- Status: `todo` · Depends: P10-03 · Spec: `17` §3.4, 3.7
+- `GameState.records.accounts` (starts save v26; make `save_v25.json` first), who appears in a squad, interest on whoever was killed, a closed kind leaving the region.
+- Done when: [ ] a settled person never returns; [ ] a killed one returns with the interest shown on its card; [ ] the region still fills its rooms with every kind closed; [ ] resume and migration tests
+
+### P10-05 · M · Settling on screen
+- Status: `todo` · Depends: P10-03, P10-04 · Spec: `17` §3.4, 3.6
+- Badge, the tenth button and its hotkey, the ghost's leaving moment, the log, the *Cuentas* page of the Archivo Familiar, a hint and a Glosario entry.
+- Done when: [ ] the button always says the price or what is missing; [ ] UI audit at 1280×800 and text size 1.3, Spanish and English; [ ] every step with keyboard and gamepad
+
+### P10-06 · M · Bots that settle, and the numbers
+- Status: `todo` · Depends: P10-04 · Spec: `17` §2, 3.7
+- `kill`, `settle` and `mixed` policies in `tools/sim_policy.gd`, for `sim_combat.gd` and `playtest_campaign.gd`. The rows of doc 17 §2 again with the real rules, interest and lost drops included.
+- Done when: [ ] no policy is best at everything in the Sótanos at any difficulty; [ ] the `mixed` policy inside the tier bands; [ ] report in `docs/playtests/`
+
+### P10-07 · S · Playtest kit
+- Status: `todo` · Depends: P10-05, P10-06 · Spec: `17` §7
+- Telemetry for ghosts met, heard, settled and killed; a build for the testers; the three questions on one page.
+- Done when: [ ] the report tool shows the counts per player; [ ] the owner has tried the build
+
+### P10-08 · M · Playtest with 5–10 people (human)
+- Status: `todo` (owner) · Depends: P10-07 · Spec: `17` §7
+- Done when: [ ] everyone's answers written down in `docs/playtests/`; [ ] the owner decides: go on to P10-09, change and test again, or stop
+
+### If the playtest says yes
+
+### P10-09 · L · Settling in the other regions
+- Status: `todo` · Depends: P10-08 · Spec: `17` §1, `05`
+- What each of the other espantos and penados wants (29 in all with the Sótanos' ones), La Llorona and the other ghost bosses among them. Bestias, culto and infernales are still fought. Folklore figures keep their dignity (doc 08).
+- Done when: [ ] a table in doc 17 with every ghost's wish and price, approved by the owner before building; [ ] built, tested and measured region by region
+
+### P10-10 · L · The notary at the death roll
+- Status: `todo` · Depends: P10-08 · Spec: `17` §4
+- A hero about to die: let it roll, or sign a clause that saves them and stays with the hacienda. The notaries appear from week 1.
+- Done when: [ ] full design in doc 17, open questions answered by the owner; [ ] works in fights, traps and curios; [ ] tier bands measured again
+
+### P10-11 · M · The final boss is the contract you signed
+- Status: `todo` · Depends: P10-10 · Spec: `17` §4, `data/story.json` `finale`
+- *El Pacto del Abuelo* takes its phases and skills from the clauses signed in the campaign; the three endings read them too.
+- Done when: [ ] a campaign with no clause, with some and with the most possible each gives a fight that can be won
+
+### P10-12 · L · Your dead come back as creditors
+- Status: `todo` · Depends: P10-08 · Spec: `17` §5
+- A fallen hero can be met as an ánima where they died, with name, class skills and a wish that fits their death. Settling one closes their grave in the Cementerio.
+- Done when: [ ] full design in doc 17, open questions answered; [ ] fallen rows save the skills; [ ] no hero is alive and a ghost at once (*Día de los Difuntos*)
+
+### P10-13 · L · La quincena: payday
+- Status: `todo` · Depends: P10-10 · Spec: `17`, `04`
+- Every two weeks the notaries come to collect for the open accounts and signed clauses. It gives the campaign a clock, and the accounts a weight in town.
+- Done when: [ ] design in doc 17 (what they collect, what happens when you can't pay, how it never ends a campaign without a way out); [ ] owner's yes; [ ] bot campaigns measured with it
+
+### Look and name
+
+### P10-14 · M · A name of its own
+- Status: `todo` (owner) · Depends: the owner asks for it; before the store page (P8-04) is published · Spec: `17` §6
+- *Darkest Tico* says "clone", and DARKEST DUNGEON is a registered trademark. Working title: **Cuentas Pendientes** (*Unsettled Accounts*).
+- Done when: [ ] the owner picks a name; [ ] a lawyer checks it; [ ] a follow-up task lists every place to rename (game, store texts, repo, builds, save folder: `user://` must keep finding old saves)
+
+### P10-15 · M · Enemies as estampitas
+- Status: `todo` · Depends: P10-05 for "kept when settled"; the owner's yes to a mock-up · Spec: `17` §6, `08`
+- Enemy portraits framed as prayer cards. Killed: the card burns. Settled: it is kept in *Cuentas*.
+- Done when: [ ] mock-up approved; [ ] every enemy, large ones and phases included, reads well at 1280×800
+
+### P10-16 · M · Oxcart ornament for frames and menus
+- Status: `todo` · Depends: the owner's yes to a mock-up · Spec: `17` §6
+- Ornament inspired by the painted carts of Sarchí in the shared theme (`ui_theme.gd`, `tooltip_card.gd`) instead of dark metal.
+- Done when: [ ] mock-up approved; [ ] `test_contrast` and the UI audit pass
+
+### P10-17 · M · The town tells it as gossip
+- Status: `todo` · Depends: the owner's yes · Spec: `17` §6, `08`
+- The narrator's lines rewritten as the town talking ("no es por contar, pero…") instead of one grave voice.
+- Done when: [ ] twenty sample lines approved; [ ] all narrator lines rewritten in Spanish and English
+
+### P10-18 · S · Store page around the pitch
+- Status: `todo` · Depends: P10-08, P10-14 · Spec: `17` §1, `06`
+- The page and trailer open with the creditors who are right, not with the genre.
+- Done when: [ ] texts, picture order and trailer script approved by the owner
+
+### Last of all: audio and the artist (owner 2026-12-26)
+
+Owner 2026-12-26: "leave anything audio related for the very end, also the hiring of the artist". That includes the music (P4-04b) and the recorded voices (P4-04c): neither starts before the rest of P10 is done or cut.
+
+### P10-19 · S · Marimba: what the music should be
+- Status: `todo` · Depends: P10-01 to P10-18 · Spec: `17` §6
+- The direction for P4-04b, which stays the task for the music itself: slow, slightly out-of-tune marimba. One short brief per place (town, exploring, fight, boss, a ghost leaving).
+- Done when: [ ] the brief is written and approved; [ ] the owner decides who makes it
+
+### P10-20 · M · A paid artist for the key art and the frames
+- Status: `todo` (owner) · Depends: P10-01 to P10-18 · Spec: `17` §6
+- Steam asks games to say when players see AI-made art. A person's cover and frames change the first impression.
+- Done when: [ ] budget and artist chosen by the owner; [ ] art delivered with its rights in writing; [ ] the store's AI notice matches what is in the game

@@ -17,6 +17,17 @@ Newest entry first. Every agent session ends by adding an entry here (rules: [..
 
 ---
 
+## 2026-12-26 (139) — P10-01 — design doc: settling ghosts instead of only killing them; the ideas for later in the plan
+- **Agent / branch:** Claude Code (owner's Windows PC) / `betomm/blissful-dijkstra-f06pdx`
+- **Status after session:** P10-01 review (the owner has to read it). New phase P10, all `todo`. No game code or data changed.
+- **Changed:** `docs/17-cuentas-pendientes.md` (new), `docs/12-phase-plan.md` (P10-01 to P10-20), `docs/README.md` (index row).
+- **Verified:** validator 0 errors, 2 warnings (press pictures). Killing against settling was measured with a throwaway script on `tools/sim_combat.gd`; the tables are in doc 17 §2 and the script is not in the repo.
+- **Not verified / risks:** the interest, the list of people and the rewards are first guesses that no sim has tried. The sims use bots that settle every ghost they can. Godot tests not run: only docs changed.
+- **Decided for the owner:** the defaults in doc 17 §9. The other ideas are `todo`, each waiting on the task it depends on, so nobody picks one up by accident.
+- **Owner decided:** everything audio (P10-19, and with it P4-04b and P4-04c) and hiring an artist (P10-20) come at the very end, after the rest of P10. This replaces the "Then P4-04c" of entry (138).
+- **Decisions needed:** the seven questions of doc 17 §9, first of all whether to build the Sótanos prototype.
+- **Next step:** nothing in P10 until the owner answers P10-02. Then P10-03 on its own branch, starting with `scripts/domain/telegraph.gd` as the model for `scripts/domain/accounts.gd`. The 0.8.3-beta release goes on as entry (137) says.
+
 ## 2026-12-26 (138) — P4-04d — every class has at least 5 lines of its own for every moment
 - **Agent / branch:** Claude Code (owner's Windows PC) / `claude/p4-04c-voices-deb270`, with `betomm/blissful-dijkstra-f06pdx` (fde85a0) merged in
 - **Status after session:** P4-04d review. P4-04c (voices) `todo`: the owner wanted to see and extend the texts first.
