@@ -615,10 +615,10 @@
       },
       "seed": 6102,
       "sketch": "rice_and_beans",
-      "sketch_strength": 0.5,
-      "subject": "mound of brown rice and black beans with bits of red pepper on a green banana leaf, still life, plain black background",
-      "style": "dark painted game item icon, single object, centered, muted earthy colors, painterly",
-      "negative_extra": "candle, fire, meat, text, letters, logo, person, face, hands, table, scenery, landscape"
+      "sketch_strength": 0.55,
+      "subject": "mound of brown rice and black beans with bits of red pepper on a green banana leaf, plain black background",
+      "style": "dark gothic oil painting, folk horror, dramatic rim lighting, deep shadows, muted earthy colors, painterly, game item icon",
+      "negative_extra": "smoke, light beam, eggplant, banana, candle, meat, cartoon, vector art, flat colors, clip art, text, letters, logo, person, face, hands, table, scenery, landscape"
     },
     {
       "id": "item_candela_sebo",
@@ -637,10 +637,10 @@
       },
       "seed": 6102,
       "sketch": "tallow_candle",
-      "sketch_strength": 0.5,
-      "subject": "thick yellow tallow candle burning on a brass saucer with a handle, melted wax runs, bright flame, still life, plain black background",
-      "style": "dark painted game item icon, single object, centered, muted earthy colors, painterly",
-      "negative_extra": "text, letters, logo, person, face, hands, table, scenery, landscape"
+      "sketch_strength": 0.55,
+      "subject": "thick yellow tallow candle burning on a brass saucer with a handle, melted wax runs, bright flame, plain black background",
+      "style": "dark gothic oil painting, folk horror, dramatic rim lighting, deep shadows, muted earthy colors, painterly, game item icon",
+      "negative_extra": "cartoon, vector art, flat colors, clip art, text, letters, logo, person, face, hands, table, scenery, landscape"
     },
     {
       "id": "item_agua_pipa",
@@ -659,10 +659,10 @@
       },
       "seed": 6103,
       "sketch": "coconut_water",
-      "sketch_strength": 0.5,
-      "subject": "fresh green coconut with the top cut off, white flesh, red striped drinking straw, still life, plain black background",
-      "style": "dark painted game item icon, single object, centered, muted earthy colors, painterly",
-      "negative_extra": "brown coconut, watermelon, text, letters, logo, person, face, hands, table, scenery, landscape"
+      "sketch_strength": 0.6,
+      "subject": "fresh green coconut with the top cut off, white flesh, red striped drinking straw, plain black background",
+      "style": "dark gothic oil painting, folk horror, dramatic rim lighting, deep shadows, muted earthy colors, painterly, game item icon",
+      "negative_extra": "brown coconut, watermelon, cartoon, vector art, flat colors, clip art, text, letters, logo, person, face, hands, table, scenery, landscape"
     },
     {
       "id": "item_cafe_chorreado",
@@ -681,10 +681,10 @@
       },
       "seed": 6104,
       "sketch": "cloth_coffee_maker",
-      "sketch_strength": 0.5,
-      "subject": "wooden stand holding a cloth coffee filter bag dripping coffee into a small white enamel cup, still life, plain black background",
-      "style": "dark painted game item icon, single object, centered, muted earthy colors, painterly",
-      "negative_extra": "hourglass, lantern, glass, text, letters, logo, person, face, hands, table, scenery, landscape"
+      "sketch_strength": 0.48,
+      "subject": "wooden stand with a limp wrinkled cream cotton cloth bag hanging from it, wet coffee stained tip, coffee dripping into a white cup, plain black background",
+      "style": "dark gothic oil painting, folk horror, dramatic rim lighting, deep shadows, muted earthy colors, painterly, game item icon",
+      "negative_extra": "glass funnel, transparent, picture frame, hourglass, lantern, glass, cartoon, vector art, flat colors, clip art, text, letters, logo, person, face, hands, table, scenery, landscape"
     },
     {
       "id": "item_guaro_contrabando",
@@ -703,10 +703,10 @@
       },
       "seed": 6105,
       "sketch": "moonshine",
-      "sketch_strength": 0.5,
-      "subject": "clear glass bottle of moonshine liquor stopped with a corn cob, twine around the neck, still life, plain black background",
-      "style": "dark painted game item icon, single object, centered, muted earthy colors, painterly",
-      "negative_extra": "label, candle, text, letters, logo, person, face, hands, table, scenery, landscape"
+      "sketch_strength": 0.55,
+      "subject": "glass bottle full of clear liquor with a rough yellow stopper, twine around the neck, plain black background",
+      "style": "dark gothic oil painting, folk horror, dramatic rim lighting, deep shadows, muted earthy colors, painterly, game item icon",
+      "negative_extra": "corn, plant, pineapple, label, candle, cartoon, vector art, flat colors, clip art, text, letters, logo, person, face, hands, table, scenery, landscape"
     },
     {
       "id": "item_venda_manta",
@@ -725,10 +725,10 @@
       },
       "seed": 6121,
       "sketch": "bandage_roll",
-      "sketch_strength": 0.5,
-      "subject": "thick roll of cream cotton cloth bandage with a loose end, still life, plain black background",
-      "style": "dark painted game item icon, single object, centered, muted earthy colors, painterly",
-      "negative_extra": "candle, toilet paper, wood, barrel, text, letters, logo, person, face, hands, table, scenery, landscape"
+      "sketch_strength": 0.6,
+      "subject": "thick roll of cream cotton cloth bandage with a loose end, plain black background",
+      "style": "dark gothic oil painting, folk horror, dramatic rim lighting, deep shadows, muted earthy colors, painterly, game item icon",
+      "negative_extra": "candle, toilet paper, wood, barrel, cartoon, vector art, flat colors, clip art, text, letters, logo, person, face, hands, table, scenery, landscape"
     },
     {
       "id": "item_bombeta",
@@ -748,9 +748,9 @@
       "seed": 6107,
       "sketch": "firecracker",
       "sketch_strength": 0.5,
-      "subject": "big red paper firecracker with a burning fuse, bright sparks, yellow paper bands, still life, plain black background",
-      "style": "dark painted game item icon, single object, centered, muted earthy colors, painterly",
-      "negative_extra": "candle, drum, bomb, text, letters, logo, person, face, hands, table, scenery, landscape"
+      "subject": "big red paper firecracker with a burning fuse, bright sparks, yellow paper bands, plain black background",
+      "style": "dark gothic oil painting, folk horror, dramatic rim lighting, deep shadows, muted earthy colors, painterly, game item icon",
+      "negative_extra": "candle, drum, bomb, cartoon, vector art, flat colors, clip art, text, letters, logo, person, face, hands, table, scenery, landscape"
     },
     {
       "id": "item_agua_bendita",
@@ -769,10 +769,10 @@
       },
       "seed": 6108,
       "sketch": "holy_water",
-      "sketch_strength": 0.5,
-      "subject": "small glass bottle of blue holy water with a white cross on it, cork stopper, still life, plain black background",
-      "style": "dark painted game item icon, single object, centered, muted earthy colors, painterly",
-      "negative_extra": "candle, person, text, letters, logo, person, face, hands, table, scenery, landscape"
+      "sketch_strength": 0.55,
+      "subject": "small glass bottle of blue holy water with a white cross on it, cork stopper, plain black background",
+      "style": "dark gothic oil painting, folk horror, dramatic rim lighting, deep shadows, muted earthy colors, painterly, game item icon",
+      "negative_extra": "candle, person, cartoon, vector art, flat colors, clip art, text, letters, logo, person, face, hands, table, scenery, landscape"
     },
     {
       "id": "item_ramo_ruda",
@@ -791,10 +791,10 @@
       },
       "seed": 6109,
       "sketch": "rue_bunch",
-      "sketch_strength": 0.5,
-      "subject": "bunch of green rue herb with small round leaves and tiny yellow flowers, tied with a red ribbon, still life, plain black background",
-      "style": "dark painted game item icon, single object, centered, muted earthy colors, painterly",
-      "negative_extra": "roses, vase, tree, text, letters, logo, person, face, hands, table, scenery, landscape"
+      "sketch_strength": 0.55,
+      "subject": "bunch of green rue herb with small round leaves and tiny yellow flowers, tied with a red ribbon, plain black background",
+      "style": "dark gothic oil painting, folk horror, dramatic rim lighting, deep shadows, muted earthy colors, painterly, game item icon",
+      "negative_extra": "roses, vase, tree, cartoon, vector art, flat colors, clip art, text, letters, logo, person, face, hands, table, scenery, landscape"
     },
     {
       "id": "item_llave_abuelo",
@@ -814,9 +814,9 @@
       "seed": 6110,
       "sketch": "grandfather_key",
       "sketch_strength": 0.5,
-      "subject": "big old brass skeleton key with a clover shaped bow, still life, plain black background",
-      "style": "dark painted game item icon, single object, centered, muted earthy colors, painterly",
-      "negative_extra": "sword, lock, gun, text, letters, logo, person, face, hands, table, scenery, landscape"
+      "subject": "big old brass skeleton key with a clover shaped bow, plain black background",
+      "style": "dark gothic oil painting, folk horror, dramatic rim lighting, deep shadows, muted earthy colors, painterly, game item icon",
+      "negative_extra": "sword, lock, gun, cartoon, vector art, flat colors, clip art, text, letters, logo, person, face, hands, table, scenery, landscape"
     },
     {
       "id": "item_mecate",
@@ -836,9 +836,9 @@
       "seed": 6111,
       "sketch": "rope",
       "sketch_strength": 0.5,
-      "subject": "coil of thick straw colored sisal rope, one loose end, still life, plain black background",
-      "style": "dark painted game item icon, single object, centered, muted earthy colors, painterly",
-      "negative_extra": "basket, snake, bread, text, letters, logo, person, face, hands, table, scenery, landscape"
+      "subject": "coil of thick straw colored sisal rope, one loose end, plain black background",
+      "style": "dark gothic oil painting, folk horror, dramatic rim lighting, deep shadows, muted earthy colors, painterly, game item icon",
+      "negative_extra": "basket, snake, bread, cartoon, vector art, flat colors, clip art, text, letters, logo, person, face, hands, table, scenery, landscape"
     },
     {
       "id": "item_bateria_radio",
@@ -858,9 +858,9 @@
       "seed": 6112,
       "sketch": "radio_battery",
       "sketch_strength": 0.5,
-      "subject": "big old cylinder battery with a copper top, dark blue body, red band and a yellow lightning bolt, still life, plain black background",
-      "style": "dark painted game item icon, single object, centered, muted earthy colors, painterly",
-      "negative_extra": "bottle, can, candle, text, letters, logo, person, face, hands, table, scenery, landscape"
+      "subject": "big old cylinder battery with a copper top, dark blue body, red band and a yellow lightning bolt, plain black background",
+      "style": "dark gothic oil painting, folk horror, dramatic rim lighting, deep shadows, muted earthy colors, painterly, game item icon",
+      "negative_extra": "bottle, can, candle, cartoon, vector art, flat colors, clip art, text, letters, logo, person, face, hands, table, scenery, landscape"
     },
     {
       "id": "item_machete_cartago",
@@ -1751,10 +1751,10 @@
       },
       "seed": 6301,
       "sketch": "tamal",
-      "sketch_strength": 0.5,
-      "subject": "two tamales wrapped in green banana leaves tied together with white string and a bow, still life, plain black background",
-      "style": "dark painted game item icon, single object, centered, muted earthy colors, painterly",
-      "negative_extra": "gift box, ribbon, candle, text, letters, logo, person, face, hands, table, scenery, landscape"
+      "sketch_strength": 0.55,
+      "subject": "two tamales wrapped in green banana leaves tied together with white string and a bow, plain black background",
+      "style": "dark gothic oil painting, folk horror, dramatic rim lighting, deep shadows, muted earthy colors, painterly, game item icon",
+      "negative_extra": "gift box, ribbon, candle, cartoon, vector art, flat colors, clip art, text, letters, logo, person, face, hands, table, scenery, landscape"
     },
     {
       "id": "item_agua_dulce",
@@ -1773,10 +1773,10 @@
       },
       "seed": 6302,
       "sketch": "sugar_water",
-      "sketch_strength": 0.5,
-      "subject": "white enamel mug with a green rim full of hot golden brown drink, steam, small piece of brown sugar, still life, plain black background",
-      "style": "dark painted game item icon, single object, centered, muted earthy colors, painterly",
-      "negative_extra": "candle, spoon, text, letters, logo, person, face, hands, table, scenery, landscape"
+      "sketch_strength": 0.55,
+      "subject": "white enamel mug with a green rim full of hot golden brown drink, steam, small piece of brown sugar, plain black background",
+      "style": "dark gothic oil painting, folk horror, dramatic rim lighting, deep shadows, muted earthy colors, painterly, game item icon",
+      "negative_extra": "candle, spoon, cartoon, vector art, flat colors, clip art, text, letters, logo, person, face, hands, table, scenery, landscape"
     },
     {
       "id": "item_cajeta_de_coco",
@@ -1795,10 +1795,10 @@
       },
       "seed": 6303,
       "sketch": "coconut_fudge",
-      "sketch_strength": 0.5,
-      "subject": "four golden squares of coconut fudge with grated coconut, stacked on a green banana leaf, still life, plain black background",
-      "style": "dark painted game item icon, single object, centered, muted earthy colors, painterly",
-      "negative_extra": "cheese, soap, candle, text, letters, logo, person, face, hands, table, scenery, landscape"
+      "sketch_strength": 0.55,
+      "subject": "four golden squares of coconut fudge with grated coconut, stacked on a green banana leaf, plain black background",
+      "style": "dark gothic oil painting, folk horror, dramatic rim lighting, deep shadows, muted earthy colors, painterly, game item icon",
+      "negative_extra": "cheese, soap, candle, cartoon, vector art, flat colors, clip art, text, letters, logo, person, face, hands, table, scenery, landscape"
     },
     {
       "id": "item_te_de_tilo",
@@ -1817,10 +1817,10 @@
       },
       "seed": 6304,
       "sketch": "linden_tea",
-      "sketch_strength": 0.5,
-      "subject": "white porcelain teacup of yellow linden tea on a saucer, small blue painted flowers, green leaves, steam, still life, plain black background",
-      "style": "dark painted game item icon, single object, centered, muted earthy colors, painterly",
-      "negative_extra": "candle, spoon, teapot, text, letters, logo, person, face, hands, table, scenery, landscape"
+      "sketch_strength": 0.55,
+      "subject": "white porcelain teacup of yellow linden tea on a saucer, small blue painted flowers, green leaves, steam, plain black background",
+      "style": "dark gothic oil painting, folk horror, dramatic rim lighting, deep shadows, muted earthy colors, painterly, game item icon",
+      "negative_extra": "candle, spoon, teapot, cartoon, vector art, flat colors, clip art, text, letters, logo, person, face, hands, table, scenery, landscape"
     },
     {
       "id": "item_rosario_de_semillas",
@@ -1839,10 +1839,10 @@
       },
       "seed": 6305,
       "sketch": "seed_rosary",
-      "sketch_strength": 0.5,
-      "subject": "rosary of red seeds with a plain wooden cross, hanging on an iron hook, dark wall, still life, plain black background",
-      "style": "dark painted game item icon, single object, centered, muted earthy colors, painterly",
-      "negative_extra": "neck, woman, crucifix figure, candle, text, letters, logo, person, face, hands, table, scenery, landscape"
+      "sketch_strength": 0.48,
+      "subject": "rosary of red seeds with a plain wooden cross, hanging on an iron hook, dark wall, plain black background",
+      "style": "dark gothic oil painting, folk horror, dramatic rim lighting, deep shadows, muted earthy colors, painterly, game item icon",
+      "negative_extra": "neck, woman, crucifix figure, candle, cartoon, vector art, flat colors, clip art, text, letters, logo, person, face, hands, table, scenery, landscape"
     },
     {
       "id": "item_unguento_de_la_abuela",
@@ -1861,10 +1861,10 @@
       },
       "seed": 6306,
       "sketch": "salve",
-      "sketch_strength": 0.5,
-      "subject": "small open clay pot of green herbal ointment, twine, red checkered cloth, green leaves, still life, plain black background",
-      "style": "dark painted game item icon, single object, centered, muted earthy colors, painterly",
-      "negative_extra": "candle, soup, plant pot, text, letters, logo, person, face, hands, table, scenery, landscape"
+      "sketch_strength": 0.55,
+      "subject": "small open clay pot of green herbal ointment, twine, red checkered cloth, green leaves, plain black background",
+      "style": "dark gothic oil painting, folk horror, dramatic rim lighting, deep shadows, muted earthy colors, painterly, game item icon",
+      "negative_extra": "candle, soup, plant pot, cartoon, vector art, flat colors, clip art, text, letters, logo, person, face, hands, table, scenery, landscape"
     },
     {
       "id": "item_caja_de_fosforos",
@@ -1883,10 +1883,10 @@
       },
       "seed": 6307,
       "sketch": "matchbox",
-      "sketch_strength": 0.5,
-      "subject": "open blue matchbox full of wooden matches with red heads, yellow label with a red flame, still life, plain black background",
-      "style": "dark painted game item icon, single object, centered, muted earthy colors, painterly",
-      "negative_extra": "cigarettes, pencils, crayons, candles, text, letters, logo, person, face, hands, table, scenery, landscape"
+      "sketch_strength": 0.48,
+      "subject": "open blue matchbox full of wooden matches with red heads, yellow label with a red flame, plain black background",
+      "style": "dark gothic oil painting, folk horror, dramatic rim lighting, deep shadows, muted earthy colors, painterly, game item icon",
+      "negative_extra": "cigarettes, pencils, crayons, candles, cartoon, vector art, flat colors, clip art, text, letters, logo, person, face, hands, table, scenery, landscape"
     },
     {
       "id": "item_sal_de_puntarenas",
@@ -1905,10 +1905,10 @@
       },
       "seed": 6308,
       "sketch": "sea_salt_sack",
-      "sketch_strength": 0.5,
-      "subject": "open burlap sack heaped with coarse white sea salt, blue painted wave, seashell, still life, plain black background",
-      "style": "dark painted game item icon, single object, centered, muted earthy colors, painterly",
-      "negative_extra": "popcorn, flour, eggs, text, letters, logo, person, face, hands, table, scenery, landscape"
+      "sketch_strength": 0.55,
+      "subject": "open burlap sack heaped with coarse white sea salt, blue painted wave, seashell, plain black background",
+      "style": "dark gothic oil painting, folk horror, dramatic rim lighting, deep shadows, muted earthy colors, painterly, game item icon",
+      "negative_extra": "popcorn, flour, eggs, cartoon, vector art, flat colors, clip art, text, letters, logo, person, face, hands, table, scenery, landscape"
     },
     {
       "id": "item_balde_agua_de_pila",
@@ -1927,10 +1927,10 @@
       },
       "seed": 6309,
       "sketch": "water_bucket",
-      "sketch_strength": 0.5,
-      "subject": "galvanized steel bucket full of cold blue water, wooden grip, splashing drops, still life, plain black background",
-      "style": "dark painted game item icon, single object, centered, muted earthy colors, painterly",
-      "negative_extra": "candle, wood barrel, text, letters, logo, person, face, hands, table, scenery, landscape"
+      "sketch_strength": 0.6,
+      "subject": "galvanized steel bucket full of cold blue water, wooden grip, splashing drops, plain black background",
+      "style": "dark gothic oil painting, folk horror, dramatic rim lighting, deep shadows, muted earthy colors, painterly, game item icon",
+      "negative_extra": "candle, wood barrel, cartoon, vector art, flat colors, clip art, text, letters, logo, person, face, hands, table, scenery, landscape"
     },
     {
       "id": "item_cable_pelado",
@@ -1949,10 +1949,10 @@
       },
       "seed": 6310,
       "sketch": "bare_wire",
-      "sketch_strength": 0.5,
-      "subject": "coil of orange electric cable with two bare copper wire ends, blue electric sparks, still life, plain black background",
-      "style": "dark painted game item icon, single object, centered, muted earthy colors, painterly",
-      "negative_extra": "snake, hose, basket, rope, text, letters, logo, person, face, hands, table, scenery, landscape"
+      "sketch_strength": 0.48,
+      "subject": "coil of orange electric cable with two bare copper wire ends, blue electric sparks, plain black background",
+      "style": "dark gothic oil painting, folk horror, dramatic rim lighting, deep shadows, muted earthy colors, painterly, game item icon",
+      "negative_extra": "snake, hose, basket, rope, cartoon, vector art, flat colors, clip art, text, letters, logo, person, face, hands, table, scenery, landscape"
     },
     {
       "id": "item_tierra_de_camposanto",
@@ -1972,9 +1972,9 @@
       "seed": 6311,
       "sketch": "grave_soil",
       "sketch_strength": 0.5,
-      "subject": "heap of dark brown grave soil on an open cloth with a small white wooden cross stuck in it, still life, plain black background",
-      "style": "dark painted game item icon, single object, centered, muted earthy colors, painterly",
-      "negative_extra": "coffee beans, meatballs, church, figure on cross, text, letters, logo, person, face, hands, table, scenery, landscape"
+      "subject": "heap of dark brown grave soil on an open cloth with a small white wooden cross stuck in it, plain black background",
+      "style": "dark gothic oil painting, folk horror, dramatic rim lighting, deep shadows, muted earthy colors, painterly, game item icon",
+      "negative_extra": "coffee beans, meatballs, church, figure on cross, cartoon, vector art, flat colors, clip art, text, letters, logo, person, face, hands, table, scenery, landscape"
     },
     {
       "id": "item_chile_panameno",
@@ -1993,10 +1993,10 @@
       },
       "seed": 6312,
       "sketch": "hot_pepper",
-      "sketch_strength": 0.5,
-      "subject": "two whole habanero chili peppers, one red and one orange, green stems, glossy, still life, plain black background",
-      "style": "dark painted game item icon, single object, centered, muted earthy colors, painterly",
-      "negative_extra": "strawberry, apple, tomato, heart, text, letters, logo, person, face, hands, table, scenery, landscape"
+      "sketch_strength": 0.55,
+      "subject": "two whole habanero chili peppers, one red and one orange, green stems, glossy, plain black background",
+      "style": "dark gothic oil painting, folk horror, dramatic rim lighting, deep shadows, muted earthy colors, painterly, game item icon",
+      "negative_extra": "strawberry, apple, tomato, heart, cartoon, vector art, flat colors, clip art, text, letters, logo, person, face, hands, table, scenery, landscape"
     },
     {
       "id": "item_punal_del_porton",
@@ -3028,10 +3028,10 @@
       },
       "seed": 6681,
       "sketch": "ginger_lime_drink",
-      "sketch_strength": 0.5,
-      "subject": "tall glass of amber brown iced drink with a slice of lime on the rim, ice cubes, ginger root, still life, plain black background",
-      "style": "dark painted game item icon, single object, centered, muted earthy colors, painterly",
-      "negative_extra": "beer, candle, frog, text, letters, logo, person, face, hands, table, scenery, landscape"
+      "sketch_strength": 0.55,
+      "subject": "tall glass of amber brown iced drink with a slice of lime on the rim, ice cubes, ginger root, plain black background",
+      "style": "dark gothic oil painting, folk horror, dramatic rim lighting, deep shadows, muted earthy colors, painterly, game item icon",
+      "negative_extra": "beer, candle, frog, cartoon, vector art, flat colors, clip art, text, letters, logo, person, face, hands, table, scenery, landscape"
     },
     {
       "id": "item_resbaladera",
@@ -3050,10 +3050,10 @@
       },
       "seed": 6691,
       "sketch": "rice_drink",
-      "sketch_strength": 0.5,
-      "subject": "tall glass of creamy white rice drink with ground cinnamon on top and two cinnamon sticks, still life, plain black background",
-      "style": "dark painted game item icon, single object, centered, muted earthy colors, painterly",
-      "negative_extra": "candle, beer, coffee, text, letters, logo, person, face, hands, table, scenery, landscape"
+      "sketch_strength": 0.55,
+      "subject": "tall glass of creamy white rice drink with ground cinnamon on top and two cinnamon sticks, plain black background",
+      "style": "dark gothic oil painting, folk horror, dramatic rim lighting, deep shadows, muted earthy colors, painterly, game item icon",
+      "negative_extra": "candle, beer, coffee, cartoon, vector art, flat colors, clip art, text, letters, logo, person, face, hands, table, scenery, landscape"
     },
     {
       "id": "item_vela_de_la_negrita",
@@ -3073,9 +3073,9 @@
       "seed": 6701,
       "sketch": "negrita_candle",
       "sketch_strength": 0.5,
-      "subject": "tall white candle burning with a blue ribbon bow and a round golden medal, still life, plain black background",
-      "style": "dark painted game item icon, single object, centered, muted earthy colors, painterly",
-      "negative_extra": "cake, person, doll, statue, text, letters, logo, person, face, hands, table, scenery, landscape"
+      "subject": "tall white candle burning with a blue ribbon bow and a round golden medal, plain black background",
+      "style": "dark gothic oil painting, folk horror, dramatic rim lighting, deep shadows, muted earthy colors, painterly, game item icon",
+      "negative_extra": "cake, person, doll, statue, cartoon, vector art, flat colors, clip art, text, letters, logo, person, face, hands, table, scenery, landscape"
     },
     {
       "id": "item_tapa_de_dulce",
@@ -3094,10 +3094,10 @@
       },
       "seed": 6711,
       "sketch": "panela",
-      "sketch_strength": 0.5,
-      "subject": "cone shaped block of solid dark brown cane sugar with a piece broken off, dry corn husks, still life, plain black background",
-      "style": "dark painted game item icon, single object, centered, muted earthy colors, painterly",
-      "negative_extra": "cake, pudding, flower pot, wood stump, bucket, text, letters, logo, person, face, hands, table, scenery, landscape"
+      "sketch_strength": 0.55,
+      "subject": "cone shaped block of solid dark brown cane sugar with a piece broken off, dry corn husks, plain black background",
+      "style": "dark gothic oil painting, folk horror, dramatic rim lighting, deep shadows, muted earthy colors, painterly, game item icon",
+      "negative_extra": "cake, pudding, flower pot, wood stump, bucket, cartoon, vector art, flat colors, clip art, text, letters, logo, person, face, hands, table, scenery, landscape"
     },
     {
       "id": "status_trampa",
@@ -3136,10 +3136,10 @@
       },
       "seed": 6731,
       "sketch": "salt_scoop",
-      "sketch_strength": 0.5,
-      "subject": "round wooden scoop heaped with big white salt crystals, still life, plain black background",
-      "style": "dark painted game item icon, single object, centered, muted earthy colors, painterly",
-      "negative_extra": "popcorn, marshmallows, garlic, pan, text, letters, logo, person, face, hands, table, scenery, landscape"
+      "sketch_strength": 0.55,
+      "subject": "round wooden scoop heaped with big white salt crystals, plain black background",
+      "style": "dark gothic oil painting, folk horror, dramatic rim lighting, deep shadows, muted earthy colors, painterly, game item icon",
+      "negative_extra": "popcorn, marshmallows, garlic, pan, cartoon, vector art, flat colors, clip art, text, letters, logo, person, face, hands, table, scenery, landscape"
     },
     {
       "id": "item_agua_florida",
@@ -3158,10 +3158,10 @@
       },
       "seed": 6741,
       "sketch": "florida_water",
-      "sketch_strength": 0.5,
-      "subject": "slim glass bottle of yellow green cologne with a golden cap and a paper label painted with flowers, still life, plain black background",
-      "style": "dark painted game item icon, single object, centered, muted earthy colors, painterly",
-      "negative_extra": "wine, candle, text, letters, logo, person, face, hands, table, scenery, landscape"
+      "sketch_strength": 0.55,
+      "subject": "slim glass bottle of yellow green cologne with a golden cap and a paper label painted with flowers, plain black background",
+      "style": "dark gothic oil painting, folk horror, dramatic rim lighting, deep shadows, muted earthy colors, painterly, game item icon",
+      "negative_extra": "wine, candle, cartoon, vector art, flat colors, clip art, text, letters, logo, person, face, hands, table, scenery, landscape"
     },
     {
       "id": "item_cafe_cargado",
@@ -3180,10 +3180,10 @@
       },
       "seed": 6751,
       "sketch": "strong_coffee",
-      "sketch_strength": 0.5,
-      "subject": "blue enamel mug of black coffee on a white saucer, coffee beans, steam, still life, plain black background",
-      "style": "dark painted game item icon, single object, centered, muted earthy colors, painterly",
-      "negative_extra": "candle, spoon, milk, text, letters, logo, person, face, hands, table, scenery, landscape"
+      "sketch_strength": 0.55,
+      "subject": "blue enamel mug of black coffee on a white saucer, coffee beans, steam, plain black background",
+      "style": "dark gothic oil painting, folk horror, dramatic rim lighting, deep shadows, muted earthy colors, painterly, game item icon",
+      "negative_extra": "candle, spoon, milk, cartoon, vector art, flat colors, clip art, text, letters, logo, person, face, hands, table, scenery, landscape"
     },
     {
       "id": "item_guarapo",
@@ -3202,10 +3202,10 @@
       },
       "seed": 6761,
       "sketch": "cane_juice",
-      "sketch_strength": 0.5,
-      "subject": "tall glass of cloudy yellow green sugarcane juice beside two lengths of sugarcane, still life, plain black background",
-      "style": "dark painted game item icon, single object, centered, muted earthy colors, painterly",
-      "negative_extra": "candle, beer, bamboo flute, text, letters, logo, person, face, hands, table, scenery, landscape"
+      "sketch_strength": 0.55,
+      "subject": "tall glass of cloudy yellow green sugarcane juice beside two lengths of sugarcane, plain black background",
+      "style": "dark gothic oil painting, folk horror, dramatic rim lighting, deep shadows, muted earthy colors, painterly, game item icon",
+      "negative_extra": "candle, beer, bamboo flute, cartoon, vector art, flat colors, clip art, text, letters, logo, person, face, hands, table, scenery, landscape"
     },
     {
       "id": "item_chicharron_de_olla",
@@ -3224,10 +3224,10 @@
       },
       "seed": 6771,
       "sketch": "pork_rinds",
-      "sketch_strength": 0.5,
-      "subject": "black iron pot heaped with crispy golden fried pork chunks, steam, still life, plain black background",
-      "style": "dark painted game item icon, single object, centered, muted earthy colors, painterly",
-      "negative_extra": "bread, potatoes, fire, candle, text, letters, logo, person, face, hands, table, scenery, landscape"
+      "sketch_strength": 0.55,
+      "subject": "black iron pot heaped with crispy golden fried pork chunks, steam, plain black background",
+      "style": "dark gothic oil painting, folk horror, dramatic rim lighting, deep shadows, muted earthy colors, painterly, game item icon",
+      "negative_extra": "bread, potatoes, fire, candle, cartoon, vector art, flat colors, clip art, text, letters, logo, person, face, hands, table, scenery, landscape"
     },
     {
       "id": "item_chilero_casero",
@@ -3246,10 +3246,10 @@
       },
       "seed": 6781,
       "sketch": "hot_sauce_jar",
-      "sketch_strength": 0.5,
-      "subject": "glass jar of pickled red and green chili peppers, carrots and onion rings, red metal lid, still life, plain black background",
-      "style": "dark painted game item icon, single object, centered, muted earthy colors, painterly",
-      "negative_extra": "candy, flowers, fish, text, letters, logo, person, face, hands, table, scenery, landscape"
+      "sketch_strength": 0.55,
+      "subject": "glass jar of pickled red and green chili peppers, carrots and onion rings, red metal lid, plain black background",
+      "style": "dark gothic oil painting, folk horror, dramatic rim lighting, deep shadows, muted earthy colors, painterly, game item icon",
+      "negative_extra": "candy, flowers, fish, cartoon, vector art, flat colors, clip art, text, letters, logo, person, face, hands, table, scenery, landscape"
     },
     {
       "id": "item_agua_de_la_negrita",
@@ -3269,9 +3269,9 @@
       "seed": 6791,
       "sketch": "negrita_water",
       "sketch_strength": 0.5,
-      "subject": "round blue glass flask of glowing holy water with a golden stopper and a golden cross with sun rays, still life, plain black background",
-      "style": "dark painted game item icon, single object, centered, muted earthy colors, painterly",
-      "negative_extra": "clock, watch, person, perfume, text, letters, logo, person, face, hands, table, scenery, landscape"
+      "subject": "round blue glass flask of glowing holy water with a golden stopper and a golden cross with sun rays, plain black background",
+      "style": "dark gothic oil painting, folk horror, dramatic rim lighting, deep shadows, muted earthy colors, painterly, game item icon",
+      "negative_extra": "clock, watch, person, perfume, cartoon, vector art, flat colors, clip art, text, letters, logo, person, face, hands, table, scenery, landscape"
     },
     {
       "id": "item_cuchara_de_albanil",
@@ -6676,10 +6676,10 @@
       },
       "seed": 6312,
       "sketch": "aloe",
-      "sketch_strength": 0.5,
-      "subject": "two cut pieces of a thick green aloe vera leaf with small thorns, clear gel dripping from the cut ends, still life, plain black background",
-      "style": "dark painted game item icon, single object, centered, muted earthy colors, painterly",
-      "negative_extra": "cactus pot, candle, animal, text, letters, logo, person, face, hands, table, scenery, landscape"
+      "sketch_strength": 0.48,
+      "subject": "two thick fleshy green aloe vera leaves with thorny edges, cut across at the bottom, pale wet gel, plain black background",
+      "style": "dark gothic oil painting, folk horror, dramatic rim lighting, deep shadows, muted earthy colors, painterly, game item icon",
+      "negative_extra": "window, forest, wings, cactus pot, candle, cartoon, vector art, flat colors, clip art, text, letters, logo, person, face, hands, table, scenery, landscape"
     },
     {
       "id": "enemy_monje_del_filo",

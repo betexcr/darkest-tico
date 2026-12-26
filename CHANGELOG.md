@@ -6,23 +6,25 @@ Add your lines under `## [Sin publicar]` in the same commit as the change.
 
 ## [Sin publicar]
 
-### Para jugadores
-- **Nuevo:** los héroes hablan más y cada clase con su propia voz: al empezar una pelea, al usar la habilidad que los distingue, al quebrarse y mientras siguen quebrados, y al hacerse compadres o agarrarse en pleito.
-
-### Dev notes
-- P4-04d: 197 hero lines (12 per class, 5 shared) in Spanish and English; triggers `fight_start` and `signature`, `signatures` per class in `data/barks.json`. Text only. No balance or save change.
-
 ## [0.8.3-beta] — 2026-12-26
 
-Versión chica: dibujos nuevos en las expediciones. Las partidas de la 0.8.2 siguen sirviendo igual.
+Versión chica: dibujos nuevos en las expediciones, tarjetas más cortas en la pelea y héroes que hablan más. Las partidas de la 0.8.2 siguen sirviendo igual.
 
 ### Para jugadores
 - **Nuevo:** cada trampa y cada curiosidad de las expediciones tiene su propio dibujo, al lado del texto.
+- **Nuevo:** los héroes hablan mucho más y cada clase a su manera: más de mil frases nuevas. Ahora también dicen algo al empezar una pelea y al usar la habilidad que los distingue, y cada clase se quiebra, se encariña o se pelea con sus propias palabras.
+- **Cambio:** en la pelea, pasar el mouse sobre una acción muestra solo el nombre y lo esencial, debajo del botón y sin tapar a nadie. Con clic derecho (o la T, o R3 con control) sale la tarjeta completa.
+- **Cambio:** las habilidades que curan PV y también alivian estrés llevan los dos colores, verde y azul.
 - **Arreglado:** con control, en la hoja de algunos héroes la cruceta se brincaba las habilidades. Ahora llega a todas.
+- **Arreglado:** la tarjeta de una habilidad dice cuánto estrés le cuesta al héroe, y lo que le quita al enemigo ya no sale en rojo como si fuera malo para usted.
+- **Arreglado:** si cae el héroe que carga al vecino, el encargo ya no sigue diciendo que lo lleva.
 
 ### Dev notes
 - P8-15: 121 pictures (87 curios, 34 traps) in `assets/curios/` and `assets/traps/`; the event panel takes one (`_open_event(title, text, picture)`).
 - P8-17: the d-pad stays in a scroll box while it has a stop further up or down (`scripts/ui/pad_nav.gd`); before, down from a lone gear chip on the hero sheet went to "Cerrar". No data or balance change since 0.8.2-beta. Save version 25 (unchanged).
+- P8-30: the actions of a fight show a short card on hover and the whole one with a right click, T or R3 (`scripts/ui/detail_card.gd`). P8-31: skills that heal PV and relieve stress (or boost) are half green, half blue (`SkillIcon.kind_of`).
+- P4-04d: 1,157 hero lines (at least 5 per class and moment) in Spanish and English; triggers `fight_start` and `signature`, `signatures` per class in `data/barks.json`. Text only. No balance or save change.
+- P8-29: the mission tracker redraws when a hero falls; it was also why `test_resume` failed now and then.
 - P8-17: six tests failed by themselves on some random seeds (keyboard, retreat, ui, gamepad, rename, resume); fixed, with `tests/map_walk.gd` for walking to a fight.
 - Verified (doc 14 §2): validator 0 errors, 2 known picture warnings; 74/74 tests with the fixed seed and with six random seeds each (518 runs); performance probe within budget; soak 48 whole campaigns, 2,625 expeditions over every region and difficulty, 100% crash-free; screenshot diff against 0.8.2-beta: 29 of 29 screens the same (the set has no trap or curio; those two were looked at apart, at the largest text on 1280x800). Not verified: a real player save, a person playing the builds.
 

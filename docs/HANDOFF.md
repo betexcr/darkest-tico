@@ -17,6 +17,44 @@ Newest entry first. Every agent session ends by adding an entry here (rules: [..
 
 ---
 
+## 2026-12-26 (138) — P4-04d — every class has at least 5 lines of its own for every moment
+- **Agent / branch:** Claude Code (owner's Windows PC) / `claude/p4-04c-voices-deb270`, with `betomm/blissful-dijkstra-f06pdx` (fde85a0) merged in
+- **Status after session:** P4-04d review. P4-04c (voices) `todo`: the owner wanted to see and extend the texts first.
+- **Changed:**
+  - `data/barks.json`: 1,157 new lines (72 per class, 5 shared), 1,533 in all, 87 per class. New triggers `fight_start` (two enemies or more, not a boss) and `signature` (the skill of `signatures`). `affliction` may be a list.
+  - `scripts/domain/barks.gd` (`signature`, lists in `fits`), two calls in `combat_controller.gd`, `check_barks` in `tools/validate_data.py` (5 per class and trigger; `signatures`), `tests/test_barks.gd`, `locale/` (English for all), docs 03, 08, 10, `AGENTS.md`.
+  - `CHANGELOG.md`: under `[0.8.3-beta]`, because the owner wants everything of this session in that release.
+- **Verified:** validator 0 errors, 2 warnings (press pictures); the 74 tests and the smoke expedition pass, 75 of 75, on the merged code; every line at most 60 characters in both languages, no repeats, `{name}` in both.
+- **Not verified / risks:** nobody has read the lines in the game; how often heroes talk now (fight start 40%, signature 35%) is a guess. The release checks of doc 14 §2 have to run again on the merged code.
+- **Decided for the owner:** the 6 class lines for a Quebranto are 2 frightened, 2 hopeless and 2 loud, so each fits its Quebranto; nobody speaks at the start of a fight against a single enemy; one signature skill per class (doc 03).
+- **Decisions needed:** the owner reads the lines. The Chamán Bribri has 72 new ones: a Bribri reader has to see them before release (doc 08 §6). Does 0.8.3-beta wait for the voices?
+- **Next step:** bring this branch into the one 0.8.3-beta is built from (it already contains fde85a0), run doc 14 §2, rebuild the draft. Then P4-04c: propose how to make the audio and ask before any download.
+
+## 2026-12-26 (137) — P8-29 — P8-30 and P8-31 go into 0.8.3-beta; the tracker follows a fallen carrier
+- **Agent / branch:** Claude Code (owner's Windows PC) / `betomm/blissful-dijkstra-f06pdx`
+- **Status after session:** P8-29 done. P8-17 review: 0.8.3-beta is off GitHub (release and tag) until the cloud session rebuilds it with P8-19.
+- **Changed:** `GameState.guest_changed` also when a hero falls (`combat_controller._mourn`), and the tracker redraws on the last screen (`expedition_screen._show_end`); a check in `tests/test_resume.gd`. `CHANGELOG.md`: the lines of P8-29, P8-30 and P8-31 are under `[0.8.3-beta]`.
+- **Verified:** full suite with random seeds (776250, 898548, 659214, one per part): 74 of 75. `test_perf_budget` failed on a real leak of P8-30 (`detail_card.gd`: a lambda on the `Gamepad` autoload kept every button's card object); fixed, growth 189 → 45 objects of 150, with a check in `tests/test_action_cards.gd`. After that fix `test_perf_budget`, `test_action_cards`, `test_keyboard`, `test_ui` and `test_gamepad` ran again and pass. The new check fails without the fix. Validator 0 errors, 2 warnings (press pictures).
+- **Not verified / risks:** performance probe, soak and screenshot diff were not run again with these changes; they belong to the rebuild (doc 14 §2). The screenshot diff will show the fight's action bar and the skill icons.
+- **Decided for the owner:** one rebuild with everything, instead of one now and another after the pictures.
+- **Decisions needed:** still open: is the Sabanero's tan vest fine, or should it be blue? Repaint `ofrenda_del_viejo` once more for a clear coin?
+- **Next step:** finish P8-19, add its line to `[0.8.3-beta]` in the changelog, run doc 14 §2 on the head of this branch, then push it as `release/0.8.3-beta`. The owner tries the Windows zip and publishes.
+
+## 2026-12-26 (136) — P8-30, P8-31 — short cards in a fight, two colours for skills that heal PV and stress
+- **Agent / branch:** Claude Code (owner's Windows PC) / `betomm/blissful-dijkstra-f06pdx`
+- **Status after session:** P8-30, P8-31 review. P8-29 new (`todo`). P4-04c (voices) runs in its own session and branch, `claude/p4-04c-voices-deb270`.
+- **Changed:**
+  - `scripts/ui/detail_card.gd` (new): the short card under the button on hover, the whole one with a right click or T. Used by `skill_button.gd` (`set_brief`, `brief_for`) and `inventory_slot.gd` (`set_compact`); drawn with `focus_card.gd`. R3 on the gamepad: short, whole, none (`Gamepad.tips_full`).
+  - `expedition_screen.gd`: every action of the bar has a short title and line; new help line; T. `expedition_pad.gd`: "R3 Detalles" in the prompts.
+  - Whole skill card: one row per status, the stress a skill costs its hero, and what it does to an enemy no longer in red (`text_card(…, good)`).
+  - `skill_icon.gd`: `kind_of(sk)`, half green and half blue; every caller uses it.
+  - `data/glossary.json` (new entry "Colores de las habilidades", T and R3), English texts, docs 10, `AGENTS.md`, `CHANGELOG.md`, `tests/test_action_cards.gd`, `tools/screens/action_cards_screenshot.gd`.
+- **Verified:** validator 0 errors, 2 warnings (press pictures). Full suite on Windows, three parts: 74 of 75; `test_resume` failed once and passed twice again with the same seed (P8-29, not from this change). The glossary was added after it: `test_action_cards`, `test_combos`, `test_contrast`, `test_glossary`, `test_symbol_font` run again, 5 of 5. Looked at on screen at text sizes 1.0 and 1.3 and at 1280x800 with the gamepad; `ui_audit` there: only the victory screen (P8-16).
+- **Not verified / risks:** not looked at in English on screen; nobody played it with a real gamepad. 0.8.3-beta does not have this.
+- **Decided for the owner:** the short card goes under the button, over the log; Vacuna de Refuerzo (a blue boost that also heals PV) has both colours too; the side panel's Alforja, the equipment and the status badges keep their usual cards.
+- **Decisions needed:** still open: is the Sabanero's tan vest fine, or should it be blue? Repaint `ofrenda_del_viejo` once more for a clear coin?
+- **Next step:** the owner tries the cards in a fight. Then P8-15's validator rule (a missing trap or curio picture is an error, `tools/validate_data.py`), P8-29, P8-16, P8-18.
+
 ## 2026-12-26 (135) — P8-17 — 0.8.3-beta, the trap and curiosity pictures for the testers
 - **Agent / branch:** Claude Code (cloud) / `release/0.8.3-beta`, same commit as `main` and `betomm/blissful-dijkstra-f06pdx`
 - **Status after session:** P8-17 review. The draft `v0.8.3-beta` is up, built from c5d66d3.

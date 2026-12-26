@@ -369,7 +369,7 @@ From Resolución 4 (`quests.min_level`) a hero has something to tell. The town s
 
 ## Voices (P9-11b)
 
-How each class talks in `data/barks.json` (27 lines each, on top of the shared ones; P4-04d added the last 12). Rules for the lines: doc 08 §2.1. Usted unless noted.
+How each class talks in `data/barks.json` (87 lines each since P4-04d, at least 5 for every moment, on top of the shared ones). Rules for the lines: doc 08 §2.1. Usted unless noted.
 
 | Class | Voice | Talks about |
 |---|---|---|

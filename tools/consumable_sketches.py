@@ -3,12 +3,35 @@ Each thing stands whole and centred, seen a little from above."""
 import math
 import random
 
+from PIL import Image, ImageChops, ImageDraw, ImageFilter
+
 from accessory_sketches import CHERRY, GOLD, GOLD_DARK, GOLD_LIGHT, LEAF, _beads, _cord, _hook, _leaf, _loop
-from item_sketches import BRASS, BRASS_DARK, BRASS_LIGHT, INK, IRON, IRON_DARK, IRON_LIGHT, K, Pad, _tone
+from item_sketches import BRASS, BRASS_DARK, BRASS_LIGHT, INK, IRON, IRON_DARK, IRON_LIGHT, K, _tone
+from item_sketches import Pad as _Pad
 from weapon_sketches import WOOD, WOOD_DARK, WOOD_LIGHT, _arc, _bolt, _drop, _flame, _glow, _smoke, _soft
 
 CLOTH, SACK, STEAM = (226, 214, 184), (176, 142, 92), (190, 188, 184)
 SALT, PANELA, GLASS = (236, 238, 240), (140, 78, 34), (150, 176, 180)
+
+
+class Pad(_Pad):
+    """These are smooth, round things: flat colours come out as a cartoon. So done() adds what a painter would: light
+    from the upper left, a shadow side, worn patches and brush grain, and softer edges."""
+
+    def done(self, angle=0.0):
+        im = super().done(angle)
+        rnd = random.Random(11)
+        light = Image.new("L", (512, 512), 0)
+        ImageDraw.Draw(light).ellipse([-60, -90, 400, 400], fill=150)
+        light = light.filter(ImageFilter.GaussianBlur(95))
+        im = ImageChops.multiply(im, Image.merge("RGB", [light.point(lambda v, k=k: min(255, k + v)) for k in (112, 104, 100)]))
+        for size, depth in ((22, 80), (64, 62), (170, 44)):  # patches, then strokes, then grain
+            spots = Image.new("L", (size, size))
+            spots.putdata([255 - rnd.randint(0, depth) for _ in range(size * size)])
+            spots = spots.resize((512, 512), Image.BICUBIC).rotate(33, resample=Image.BICUBIC, fillcolor=235)
+            im = ImageChops.multiply(im, Image.merge("RGB", [spots] * 3))
+        im = im.point(lambda v: min(255, int(v * 1.42)))
+        return im.filter(ImageFilter.GaussianBlur(1.6))
 
 
 def _crumbs(p, inside, n, sizes, colors, seed=3):
@@ -110,7 +133,6 @@ def rice_and_beans():
     _crumbs(p, inside, 44, (12, 15), [bean, (78, 34, 30)], 8)
     _crumbs(p, inside, 14, (7, 10), [(206, 44, 34)], 9)  # sweet pepper and coriander
     _crumbs(p, inside, 18, (6, 9), [(84, 154, 64)], 10)
-    _smoke(p, 226, 140, 6, 1, STEAM)
     return p.done()
 
 
@@ -274,11 +296,14 @@ def cloth_coffee_maker():
     p.box(84, 440, 428, 480, 7, WOOD_DARK)
     p.box(88, 440, 424, 470, 6, WOOD)
     p.line([(98, 448), (412, 448)], WOOD_LIGHT, 5)
-    p.poly([(174, 92), (338, 92), (322, 210), (284, 296), (256, 320), (228, 296), (190, 210)], _tone(CLOTH, 0.5))
-    p.poly([(180, 94), (332, 94), (316, 206), (280, 290), (256, 312), (232, 290), (196, 206)], CLOTH)
-    p.poly([(194, 190), (318, 190), (280, 290), (256, 312), (232, 290)], (120, 74, 44))  # stained by the coffee
-    p.line([(206, 110), (214, 190), (238, 270)], (250, 244, 224), 9)
-    p.line([(300, 110), (294, 200), (270, 280)], (150, 122, 88), 9)
+    # the bag: a limp sock of cloth gathered on a ring, folds down its length, wet and brown only at the tip
+    bag = [(172, 92), (340, 92), (336, 150), (318, 206), (304, 262), (276, 312), (250, 326), (228, 306), (206, 256), (192, 200), (176, 146)]
+    p.poly([(256 + (x - 256) * 1.05, y + 3) for x, y in bag], _tone(CLOTH, 0.4))
+    p.poly(bag, CLOTH)
+    _soft(p, (112, 66, 38), 13, lambda d: d.polygon([(v[0] * K, v[1] * K) for v in ((212, 250), (300, 246), (276, 308), (250, 322), (230, 304))], fill=235))
+    for x0, x1, x2, k in ((196, 214, 240, 0.62), (228, 236, 248, 0.74), (262, 262, 256, 0.6), (292, 284, 264, 0.72), (320, 304, 272, 0.55)):
+        p.line([(x0, 100), (x0 + 5, 160), (x1, 220), (x2, 296)], _tone(CLOTH, k), 8)
+        p.line([(x0 + 10, 100), (x0 + 14, 160), (x1 + 6, 214)], (248, 242, 222), 6)
     p.box(100, 66, 412, 100, 7, WOOD_DARK)
     p.box(104, 68, 408, 94, 6, WOOD)
     p.oval(256, 84, 80, 14, IRON_LIGHT)

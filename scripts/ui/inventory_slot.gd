@@ -7,9 +7,15 @@ signal used(item_id: String)
 
 const CardScript := preload("res://scripts/ui/tooltip_card.gd")
 const ItemTooltipScript := preload("res://scripts/ui/item_tooltip.gd")
+const DetailCardScript := preload("res://scripts/ui/detail_card.gd")
+## Effects named in the short card.
+const BRIEF_EFFECTS := 2
 
 ## Extra hint at the bottom of the tooltip card ("Usarlo gasta el turno.").
 var tooltip_note: String = ""
+
+## P8-30: set in a fight's Alforja, where hovering shows only the name and what it does.
+var details: DetailCardScript = null
 
 var item_id: String = ""
 var qty: int = 0
@@ -67,9 +73,22 @@ func setup_load(picture: String, tip: String) -> void:
 	add_theme_color_override("icon_disabled_color", Color(1.0, 0.95, 0.85))
 
 
+## P8-30: the short card on hover; a right click, or T, shows the whole one.
+func set_compact() -> void:
+	details = DetailCardScript.new(self)
+
+
+func _get_tooltip(_at_position: Vector2) -> String:
+	return "" if details != null else tooltip_text
+
+
 func _make_custom_tooltip(_for_text: String) -> Object:
 	if item_id == "":
 		return null
+	if details != null and not details.shows_full():
+		var p: Dictionary = GameState.item_tooltip_parts(item_id)
+		var stats: Array = (p.get("stats", []) as Array).slice(0, BRIEF_EFFECTS)
+		return CardScript.brief_card(str(p.get("name", item_id)), [" · ".join(PackedStringArray(stats))] if not stats.is_empty() else [])
 	return ItemTooltipScript.build(item_id, tooltip_note, "", qty)
 
 

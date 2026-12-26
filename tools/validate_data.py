@@ -2051,7 +2051,7 @@ BARK_TRIGGER_KEYS = {"priority", "chance", "who", "mood", "where"}
 BARK_SETTINGS = {"cooldown_s", "gather_s", "urgent_priority", "recent", "class_weight", "mood_chance",
                  "read_base_s", "read_per_char_s", "read_floor_base_s", "read_floor_per_char_s"}
 BARK_MAX = 60  # characters: one line across the heroes' half at the largest text size
-BARK_CLASS_MIN = 24  # lines of its own per class, for a man and for a woman (P9-11b, P4-04d)
+BARK_CLASS_MIN = 5  # lines of its own per class and trigger, for a man and for a woman (owner 2026-12-26, P4-04d)
 BARK_NAMED = {"ally_dead", "bond_compadres", "bond_pleito"}  # triggers whose lines may use {name}
 BARK_BY = {"quebranto": "affliction", "quebrado": "affliction"}  # lines only for one of these
 # "estoy cansado / cansada": a line for both sexes can't give the speaker's away.
@@ -2138,9 +2138,10 @@ def check_barks(errors: list, classes: set) -> None:
                     errors.append(f"barks.json: '{cls}' {tid}: {m} lines for men, {f} for women (write both)")
     for cls in sorted(classes):
         for sex in ("m", "f"):
-            own = [l for l in ok if l.get("class") == cls and l.get("sex", sex) == sex]
-            if len(own) < BARK_CLASS_MIN:
-                errors.append(f"barks.json: '{cls}' ({sex}) has {len(own)} lines of its own (needs {BARK_CLASS_MIN})")
+            for tid in trig:
+                own = [l for l in ok if l["trigger"] == tid and l.get("class") == cls and l.get("sex", sex) == sex]
+                if len(own) < BARK_CLASS_MIN:
+                    errors.append(f"barks.json: '{cls}' ({sex}) has {len(own)} lines of its own for {tid} (needs {BARK_CLASS_MIN})")
     # P4-04d: the skill each class is known for: one it has from the start, not the basic attack.
     signs = bd.get("signatures") if isinstance(bd.get("signatures"), dict) else {}
     heroes = {h.get("id"): h for h in (load(DATA / "heroes.json") or {}).get("heroes", [])}

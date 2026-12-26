@@ -72,7 +72,8 @@ static func from_text(text: String) -> Control:
 
 ## Generic card: optional gold `title`, body `lines`, `bullets` (one effect per row) and
 ## a `hint` at the bottom. Short content keeps its natural width; long content wraps.
-static func text_card(title: String, lines: Array, bullets: Array = [], hint: String = "") -> Control:
+## `good` = the bullets that are good news whatever `is_bad_line` says.
+static func text_card(title: String, lines: Array, bullets: Array = [], hint: String = "", good: Array = []) -> Control:
 	var longest: int = title.length() + 4
 	for l in lines:
 		longest = maxi(longest, str(l).length())
@@ -93,9 +94,24 @@ static func text_card(title: String, lines: Array, bullets: Array = [], hint: St
 		var is_hint: bool = HINT_PREFIXES.any(func(p): return s.begins_with(I18n.t(p)))
 		col.add_child(label(s, 12 if is_hint else 13, HINT if is_hint else TEXT, wide, inner))
 	if not bullets.is_empty():
-		col.add_child(bullet_list(bullets, wide))
+		col.add_child(bullet_list(bullets, wide, good))
 	if hint != "":
 		col.add_child(label(hint, 12, HINT, wide, inner))
+	return made[0]
+
+
+## The smallest card (P8-30, a fight's action bar): the name, one or two short lines and, in gold,
+## `call_out` ("¡Combo listo!").
+static func brief_card(title: String, lines: Array, call_out: String = "") -> Control:
+	var made: Array = new_card(false)
+	var col: VBoxContainer = made[1]
+	(made[0] as PanelContainer).add_theme_stylebox_override("panel", card_box(5))
+	col.add_theme_constant_override("separation", 1)
+	col.add_child(title_label(title, 13, 0.0))
+	if call_out != "":
+		col.add_child(label(call_out, 12, GOLD, false))
+	for l in lines:
+		col.add_child(label(str(l), 12, TEXT, false))
 	return made[0]
 
 
@@ -104,7 +120,7 @@ static func text_card(title: String, lines: Array, bullets: Array = [], hint: St
 static func is_bad_line(s: String) -> bool:
 	var t: String = s.strip_edges()
 	# "no va a la Iglesia Vieja": a refusal (quirks) is a drawback too.
-	if t.begins_with(I18n.t("no ")):
+	if t.begins_with(I18n.t("no ")) or t.begins_with(I18n.t("Le cuesta ")):
 		return true
 	# A curse, a weakness or a lower resistance ("Resist. estrés % -15") is bad news too.
 	if t.begins_with(I18n.t("Maldito")) or t.begins_with(I18n.t("Maldición")) or t.begins_with(I18n.t("Débil a")):
@@ -121,13 +137,13 @@ static func is_bad_line(s: String) -> bool:
 
 
 ## One row per entry with a small diamond; bad entries (is_bad_line) are red.
-static func bullet_list(entries: Array, wrap: bool = true) -> Control:
+static func bullet_list(entries: Array, wrap: bool = true, good: Array = []) -> Control:
 	var list := VBoxContainer.new()
 	list.add_theme_constant_override("separation", 2)
 	for s in entries:
 		var row := HBoxContainer.new()
 		row.add_theme_constant_override("separation", 6)
-		var negative: bool = is_bad_line(str(s))
+		var negative: bool = is_bad_line(str(s)) and not good.has(s)
 		# P7-10: a bad line has a down triangle, not only a red diamond (colour-blind safe).
 		row.add_child(label(MARK_BAD if negative else "◆", 9, BAD if negative else GOOD, false))
 		var l := label(str(s), 14, BAD if negative else TEXT, wrap, INNER - 20.0)

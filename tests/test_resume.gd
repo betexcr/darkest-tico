@@ -559,6 +559,22 @@ func _test_moments() -> void:
 	_check(_finished == "defeat" and not gs.mission_active, "…and there is only the way home")
 	await _close_screen()
 
+	# P8-29: whoever carries the neighbour falls: the tracker says so at once, as it does after a reopening.
+	_in_room("vecino", "combat")
+	gs._rescue(20)
+	gs.set_guest_carrier(int(gs.party[0]["uid"]))
+	await _open_screen()
+	await _until(_my_turn)
+	_check(" ".join(_texts(ex._mission.tracker)).contains(str(gs.party[0]["name"])), "the tracker names who carries the neighbour")
+	gs.party[0]["hp"] = 0
+	gs.party[0]["dead"] = true
+	ex._combat._mourn()
+	_check(not " ".join(_texts(ex._mission.tracker)).contains(str(gs.party[0]["name"])), "…and no longer once they fall")
+	for h in gs.party:
+		h["hp"] = 0
+		h["dead"] = true
+	await _close_screen()
+
 
 ## Wins the fight on screen (enemies with 1 PV), up to its card.
 func _win() -> void:

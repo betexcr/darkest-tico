@@ -23,6 +23,7 @@ Text only, no audio. A line shows in a bubble over the hero and in the log.
 - Deaths are not a joke on the dead. The humour is in what is left undone ("Ay, {name}… y ni almorzó").
 - A Quebranto is a frightened or furious person, not a diagnosis: no jokes about mental illness.
 - **Broken heroes** (P4-04d): a class has one voice for fear (Paranoia, Cobardía, Nervios), one for giving up (Desesperanza, Fatalismo) and one for shouting (Ira ciega, Bravata), so its line has to fit every Quebranto of its list. The class's trade stays; its jokes mostly don't.
+- Every class has at least **5 lines of its own for every moment** (owner 2026-12-26), about its trade and in Tico Spanish; the validator checks.
 - Write at least 2 lines per trigger a hero can say (the validator checks), so none repeats back to back.
 
 ## 3) Satire guardrails

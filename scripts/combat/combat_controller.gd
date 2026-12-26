@@ -1937,6 +1937,7 @@ func _mourn() -> void:
 		for l in BondsScript.mourn(GameState.bonds, party, _stress_after_mods):
 			_log(l, "aa88cc")
 		BondsScript.arm(GameState.bonds, party)
+		GameState.guest_changed.emit()  # P8-29: they may have been carrying the neighbour
 
 
 func _animate_party_changes(before: Array) -> void:

@@ -1142,7 +1142,7 @@ func _skill_column(h: Dictionary, sid: String, known: bool) -> VBoxContainer:
 	var top := HBoxContainer.new()
 	top.add_theme_constant_override("separation", 6)
 	var icon = SkillButtonScript.new()
-	icon.setup(sid, str(sk.get("kind", "attack")), tr("%s (rango %d)") % [sk.get("name", sid), rank],
+	icon.setup(sid, SkillButtonScript.SkillIconScript.kind_of(sk), tr("%s (rango %d)") % [sk.get("name", sid), rank],
 		SkillButtonScript.body_for(sk), rank if known else 0, SkillRanksScript.max_rank())
 	if not known:
 		icon.modulate = Color(1, 1, 1, 0.45)
@@ -1304,7 +1304,7 @@ func _recruit_row(i: int, h: Dictionary, closed: bool) -> Control:
 		if sk.is_empty():
 			continue
 		var icon = SkillButtonScript.new()
-		icon.setup(str(sid), str(sk.get("kind", "attack")), tr("%s (rango %d)") % [sk.get("name", sid), int(sk.get("rank", 1))],
+		icon.setup(str(sid), SkillButtonScript.SkillIconScript.kind_of(sk), tr("%s (rango %d)") % [sk.get("name", sid), int(sk.get("rank", 1))],
 			SkillButtonScript.body_for(sk), int(sk.get("rank", 1)), SkillRanksScript.max_rank())
 		icon.custom_minimum_size = Vector2(36, 36)
 		skills.add_child(icon)
@@ -1527,7 +1527,7 @@ func _show_hero_sheet(h: Dictionary) -> void:
 		var srow := HBoxContainer.new()
 		srow.add_theme_constant_override("separation", 10)
 		var icon = SkillButtonScript.new()
-		icon.setup(str(sid), str(sk.get("kind", "attack")), tr("%s (rango %d)") % [sk.get("name", sid), rank],
+		icon.setup(str(sid), SkillButtonScript.SkillIconScript.kind_of(sk), tr("%s (rango %d)") % [sk.get("name", sid), rank],
 			SkillButtonScript.body_for(sk), rank, SkillRanksScript.max_rank())
 		icon.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 		srow.add_child(icon)

@@ -259,7 +259,7 @@ func prompts() -> Array:
 		return [[["move"], tr("Elegir")], [["ui_accept"], tr("Confirmar")]]
 	var out: Array = []
 	if _mode() == COMBAT:
-		out = [[["pad_tab_prev", "pad_tab_next"], tr("Objetivo")], [["pad_x"], tr("Alforja")], [["pad_y"], tr("Ficha")]]
+		out = [[["pad_tab_prev", "pad_tab_next"], tr("Objetivo")], [["pad_x"], tr("Alforja")], [["pad_y"], tr("Ficha")], [["pad_tips"], tr("Detalles")]]
 	elif cur == null:
 		out = [[["move"], tr("Caminar")], [["pad_x"], tr("Alforja")], [["pad_y"], tr("Ficha")], [["pad_tab_prev", "pad_tab_next"], tr("Héroe")]]
 	else:
