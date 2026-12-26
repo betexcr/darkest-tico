@@ -1,0 +1,22 @@
+{
+  "id": "curio_nido_de_quetzal",
+  "prompt": "dark fantasy painting, green quetzal bird with red belly and very long tail feathers beside a dark hollow in a mossy tree, misty cloud forest, moonlight, dark gothic oil painting, folk horror, dramatic light, deep shadows, rich warm colors, painterly, game art",
+  "negative_prompt": "monochrome, sepia, grayscale, cartoon, plain background, flat, person, people, fire, lamp, photograph, portrait photography, white background, sketch, pen drawing, lineart, signature, watermark, text, logo, photo, photorealistic, 3d render, anime, cartoon, blurry, lowres, deformed face, extra limbs, extra fingers, frame, border",
+  "seed": 7582,
+  "steps": 25,
+  "cfg_scale": 7.0,
+  "sampler": "DPM++ 2M Karras",
+  "resolution": "768x432",
+  "output_resolution": "640x360",
+  "post": null,
+  "sketch": "nido_de_quetzal",
+  "outline": 1.0,
+  "outline_end": 0.8,
+  "controlnet": "lllyasviel/control_v11p_sd15_scribble",
+  "sketch_strength": 0.72,
+  "subject_weight": 1.3,
+  "precision": "bfloat16 (--bf16)",
+  "model": "Lykon/dreamshaper-8",
+  "generator": "tools/sd_local.py (diffusers)",
+  "timestamp": "2026-12-26T04:46:40+00:00"
+}

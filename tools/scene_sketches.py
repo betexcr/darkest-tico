@@ -336,20 +336,22 @@ def barrel(s, x, y, w, h):
 
 @scene
 def altar_roto():
-    """A massive stone block split down the middle, each half sunk towards the crack."""
-    s = cellar(330)
-    s.oval(384, 408, 270, 18, (14, 11, 10))
+    """A massive stone block broken in two: the halves lean away from a wide gap, small candles stand on top."""
+    s = cellar(300)
+    s.oval(384, 410, 300, 20, (14, 11, 10))
+    top = _tone(STONE_LIGHT, 0.95)
     for sg in (-1, 1):
-        P = lambda *q: [(384 + sg * (u + 9), v + (12 - u * 0.05)) for u, v in q]
-        s.poly(P((14, 262), (188, 262), (188, 396), (4, 396), (20, 330)), STONE)
-        s.poly(P((150, 262), (188, 262), (188, 396), (150, 396)), _tone(STONE, 0.7))
-        s.poly(P((2, 226), (222, 226), (222, 264), (16, 264)), _tone(STONE_LIGHT, 1.1))
-        s.poly(P((2, 226), (30, 190), (196, 190), (222, 226)), _tone(STONE_LIGHT, 1.35))
-        s.poly(P((56, 288), (128, 288), (128, 372), (56, 372)), _tone(STONE, 0.75))
-    s.poly([(388, 196), (404, 200), (396, 250), (408, 300), (392, 350), (402, 408), (366, 408), (376, 350), (364, 300), (380, 250), (372, 200)], (6, 5, 6))
-    for x, y, h in ((216, 214, 58), (268, 218, 84), (330, 216, 48), (450, 216, 72), (548, 214, 52)):
-        s.line([(x - 5, y), (x - 6, y + 64)], (20, 17, 20), 11)
-        candle(s, x, y, h, 13, (26, 22, 27))
+        P = lambda *q: [(384 + sg * (u + 26), v + (u - 100) * -0.13) for u, v in q]
+        s.poly(P((0, 250), (30, 290), (10, 330), (26, 392), (232, 404), (232, 250)), STONE)
+        s.poly(P((186, 250), (232, 250), (232, 404), (186, 402)), _tone(STONE, 0.65))
+        s.poly(P((-6, 206), (14, 226), (2, 252), (254, 252), (254, 214), (240, 206)), top)
+        for u in (60, 120):
+            s.line(P((u, 262), (u + 4, 392)), _tone(STONE, 0.7), 4)
+    for x, y, z in ((372, 404, 22), (398, 400, 17), (350, 412, 14), (424, 412, 15)):
+        rock(s, x, y, z, z, STONE_LIGHT, False)
+    for x, y, h in ((186, 230, 40), (236, 222, 58), (288, 214, 34), (486, 216, 52), (552, 226, 36)):
+        s.line([(x - 4, y), (x - 5, y + 34)], (20, 17, 20), 9)
+        candle(s, x, y, h, 9, (24, 20, 25))
     return s.done()
 
 
@@ -589,10 +591,13 @@ def pila_de_lavar():
     s.poly([(196, 196), (572, 196), (626, 262), (142, 262)], _tone(c, 1.2))
     s.poly([(226, 206), (440, 206), (458, 252), (186, 252)], (22, 34, 40))
     s.glow(324, 230, 70, (60, 84, 88), 26)
-    s.oval(324, 228, 46, 20, (176, 204, 204))
-    s.oval(308, 223, 9, 5, INK)
-    s.oval(340, 223, 9, 5, INK)
-    s.oval(324, 238, 8, 5, INK)
+    s.oval(324, 229, 40, 21, (120, 150, 156))  # a pale face looking up from under the water
+    s.oval(324, 229, 34, 17, (150, 178, 180))
+    for x in (312, 337):
+        s.oval(x, 225, 6, 4, (20, 28, 34))
+    s.oval(324, 237, 7, 3, (20, 28, 34))
+    s.poly([(284, 220), (268, 246), (292, 250), (290, 232)], (30, 40, 46))
+    s.poly([(364, 220), (382, 246), (356, 250), (358, 232)], (30, 40, 46))
     s.poly([(470, 206), (560, 206), (596, 252), (482, 252)], c)
     for k in range(6):
         s.line([(474 + k * 2, 212 + k * 7), (564 + k * 6, 212 + k * 7)], _tone(c, 0.6), 3)
@@ -1212,11 +1217,10 @@ def cruz_de_camino():
     s.line([(276, 388), (276, 86)], WOOD, 8)
     s.oval(270, 156, 34, 30, None, (120, 96, 56), 9)
     r = random.Random(5)
-    for _ in range(26):
-        x = r.randint(190, 350)
-        s.line([(x, 396), (x + r.randint(-16, 16), 366)], (92, 78, 44), 4)
-        s.oval(x + r.randint(-12, 12), 362, 9, 7, r.choice([(150, 96, 60), (170, 130, 80), (132, 62, 58)]))
-    candle(s, 400, 394, 50, 12, (214, 204, 170), lit=False)
+    for _ in range(34):  # a low heap of dry flowers; thin stalks turned into letters
+        x = r.randint(200, 340)
+        s.oval(x, 392 - r.randint(0, 22) * (1 - abs(x - 270) / 90), 13, 9, r.choice([(150, 96, 60), (170, 130, 80), (132, 62, 58)]))
+    candle(s, 392, 396, 50, 12, (214, 204, 170), lit=False)
     return s.done()
 
 
