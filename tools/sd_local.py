@@ -191,7 +191,7 @@ def main() -> int:
             else:
                 image = guided[0](image=shape, width=w, height=h, **hold).images[0]
         elif a.get("sketch"):
-            # Paint over a rough drawing (tools/item_sketches.py, weapon_, accessory_, scene_sketches.py) instead of starting from noise.
+            # Paint over a rough drawing (tools/item_sketches.py, weapon_, accessory_, consumable_, scene_sketches.py) instead of starting from noise.
             from diffusers import StableDiffusionImg2ImgPipeline
             from item_sketches import all_sketches
 

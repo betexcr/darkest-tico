@@ -1316,12 +1316,13 @@ SKETCHES = {"domino": domino, "ace": ace, "horseshoe": horseshoe, "nail": nail, 
 
 
 def all_sketches():
-    """These, the weapons (weapon_sketches.py), the accessories (accessory_sketches.py) and the scenes (scene_sketches.py)."""
+    """These, the weapons (weapon_sketches.py), the accessories (accessory_sketches.py), the Pulpería's goods (consumable_sketches.py) and the scenes (scene_sketches.py)."""
     import accessory_sketches
+    import consumable_sketches
     import scene_sketches
     import weapon_sketches
 
-    return {**SKETCHES, **weapon_sketches.SKETCHES, **accessory_sketches.SKETCHES, **scene_sketches.SKETCHES}
+    return {**SKETCHES, **weapon_sketches.SKETCHES, **accessory_sketches.SKETCHES, **consumable_sketches.SKETCHES, **scene_sketches.SKETCHES}
 
 
 if __name__ == "__main__":

@@ -1313,6 +1313,11 @@ Broken down 2026-12-19 (same mandate). Doc 06 §5: a stable day-1 patch, a hotfi
 - Screen: the event panel shows the picture beside the text, toward the empty side of the stage; without a picture it looks as before.
 - Done when: [x] 87 curios; [x] 34 traps; [x] each one looked at: it shows the thing its text describes; [x] the event panel shows them (test, screenshots at text sizes 1.0 and 1.3 and at 1280x800); [ ] the validator fails on a missing picture; [ ] the owner looks at them in the game
 
+### P8-19 · M · The Pulpería's goods in the style of the equipment
+- Status: `in-progress (Claude Code, betomm/blissful-dijkstra-f06pdx, 2026-12-26)` · Depends: P8-13 · Spec: `07` §5.2, `.cursor/rules/stable-diffusion-assets.mdc` step 4
+- Owner 2026-12-26: the things sold at the Pulpería too, so that every item has the same format and style. That is the 36 consumables: dark, cropped at random, and many showed something else (the matches were cigars, the rosary hung on a woman, the salt was a black egg).
+- Done when: [ ] 36 icons painted over their own rough drawing in `tools/consumable_sketches.py`; [ ] each one looked at large and at icon size: it shows what its text says; [ ] the Pulpería page looked at in the game; [ ] tests and validator pass; [ ] the owner looks at them
+
 ### P8-18 · S · The camp's skills page focuses no choice for the keyboard
 - Status: `todo` · Depends: — · Spec: `10` "Accessibility" (P7-10)
 - Found by P8-17: after the meal, "Fogata — respiro" builds its own buttons (`_camp_respite_menu`) and none takes the focus, so Enter does nothing and Tab starts at the top bar. Every other event page focuses its first choice (`_event_button`). Decide which one: "Dormir" ends the camp if a player keeps pressing Enter.
