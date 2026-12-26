@@ -1861,10 +1861,10 @@
       },
       "seed": 6306,
       "sketch": "salve",
-      "sketch_strength": 0.55,
-      "subject": "small open clay pot of green herbal ointment, twine, red checkered cloth, green leaves, plain black background",
+      "sketch_strength": 0.45,
+      "subject": "small open clay jar of smooth pale olive herbal balm, twine around it, red checkered cloth, green leaves, plain black background",
       "style": "dark gothic oil painting, folk horror, dramatic rim lighting, deep shadows, muted earthy colors, painterly, game item icon",
-      "negative_extra": "candle, soup, plant pot, cartoon, vector art, flat colors, clip art, text, letters, logo, person, face, hands, table, scenery, landscape"
+      "negative_extra": "slime, basket, candle, soup, plant, cartoon, vector art, flat colors, clip art, text, letters, logo, person, face, hands, table, scenery, landscape"
     },
     {
       "id": "item_caja_de_fosforos",
@@ -1905,10 +1905,10 @@
       },
       "seed": 6308,
       "sketch": "sea_salt_sack",
-      "sketch_strength": 0.55,
-      "subject": "open burlap sack heaped with coarse white sea salt, blue painted wave, seashell, plain black background",
+      "sketch_strength": 0.43,
+      "subject": "open burlap sack full of loose white salt crystals in a heap, blue painted wave, seashell, plain black background",
       "style": "dark gothic oil painting, folk horror, dramatic rim lighting, deep shadows, muted earthy colors, painterly, game item icon",
-      "negative_extra": "popcorn, flour, eggs, cartoon, vector art, flat colors, clip art, text, letters, logo, person, face, hands, table, scenery, landscape"
+      "negative_extra": "white cloth, inner bag, drawstring, popcorn, flour, eggs, cartoon, vector art, flat colors, clip art, text, letters, logo, person, face, hands, table, scenery, landscape"
     },
     {
       "id": "item_balde_agua_de_pila",
@@ -1971,10 +1971,10 @@
       },
       "seed": 6311,
       "sketch": "grave_soil",
-      "sketch_strength": 0.5,
-      "subject": "heap of dark brown grave soil on an open cloth with a small white wooden cross stuck in it, plain black background",
+      "sketch_strength": 0.42,
+      "subject": "heap of loose dark brown earth clods and pebbles with a small white wooden cross stuck in it, plain black background",
       "style": "dark gothic oil painting, folk horror, dramatic rim lighting, deep shadows, muted earthy colors, painterly, game item icon",
-      "negative_extra": "coffee beans, meatballs, church, figure on cross, cartoon, vector art, flat colors, clip art, text, letters, logo, person, face, hands, table, scenery, landscape"
+      "negative_extra": "roots, hair, straw, cloth, coffee beans, meatballs, church, figure on cross, cartoon, vector art, flat colors, clip art, text, letters, logo, person, face, hands, table, scenery, landscape"
     },
     {
       "id": "item_chile_panameno",
@@ -3050,10 +3050,10 @@
       },
       "seed": 6691,
       "sketch": "rice_drink",
-      "sketch_strength": 0.55,
-      "subject": "tall glass of creamy white rice drink with ground cinnamon on top and two cinnamon sticks, plain black background",
+      "sketch_strength": 0.42,
+      "subject": "tall glass of smooth creamy milky white drink with ground cinnamon on top and two cinnamon sticks, plain black background",
       "style": "dark gothic oil painting, folk horror, dramatic rim lighting, deep shadows, muted earthy colors, painterly, game item icon",
-      "negative_extra": "candle, beer, coffee, cartoon, vector art, flat colors, clip art, text, letters, logo, person, face, hands, table, scenery, landscape"
+      "negative_extra": "rice grains, popcorn, ice, lumps, candle, beer, coffee, cartoon, vector art, flat colors, clip art, text, letters, logo, person, face, hands, table, scenery, landscape"
     },
     {
       "id": "item_vela_de_la_negrita",
@@ -3094,10 +3094,10 @@
       },
       "seed": 6711,
       "sketch": "panela",
-      "sketch_strength": 0.55,
-      "subject": "cone shaped block of solid dark brown cane sugar with a piece broken off, dry corn husks, plain black background",
+      "sketch_strength": 0.45,
+      "subject": "solid cone shaped block of dark brown raw cane sugar and one broken lump of it, plain black background",
       "style": "dark gothic oil painting, folk horror, dramatic rim lighting, deep shadows, muted earthy colors, painterly, game item icon",
-      "negative_extra": "cake, pudding, flower pot, wood stump, bucket, cartoon, vector art, flat colors, clip art, text, letters, logo, person, face, hands, table, scenery, landscape"
+      "negative_extra": "hollow, glass, wood grain, cake, pudding, flower pot, wood stump, bucket, cartoon, vector art, flat colors, clip art, text, letters, logo, person, face, hands, table, scenery, landscape"
     },
     {
       "id": "status_trampa",
@@ -3202,10 +3202,10 @@
       },
       "seed": 6761,
       "sketch": "cane_juice",
-      "sketch_strength": 0.55,
-      "subject": "tall glass of cloudy yellow green sugarcane juice beside two lengths of sugarcane, plain black background",
+      "sketch_strength": 0.45,
+      "subject": "tall glass of cloudy yellow green sugarcane juice beside two cut sugarcane stalks with pale round ends, plain black background",
       "style": "dark gothic oil painting, folk horror, dramatic rim lighting, deep shadows, muted earthy colors, painterly, game item icon",
-      "negative_extra": "candle, beer, bamboo flute, cartoon, vector art, flat colors, clip art, text, letters, logo, person, face, hands, table, scenery, landscape"
+      "negative_extra": "brush, broom, candle, beer, bamboo flute, cartoon, vector art, flat colors, clip art, text, letters, logo, person, face, hands, table, scenery, landscape"
     },
     {
       "id": "item_chicharron_de_olla",
@@ -3224,10 +3224,10 @@
       },
       "seed": 6771,
       "sketch": "pork_rinds",
-      "sketch_strength": 0.55,
-      "subject": "black iron pot heaped with crispy golden fried pork chunks, steam, plain black background",
+      "sketch_strength": 0.45,
+      "subject": "black iron pot heaped with big crispy golden brown fried pork belly chunks, steam, plain black background",
       "style": "dark gothic oil painting, folk horror, dramatic rim lighting, deep shadows, muted earthy colors, painterly, game item icon",
-      "negative_extra": "bread, potatoes, fire, candle, cartoon, vector art, flat colors, clip art, text, letters, logo, person, face, hands, table, scenery, landscape"
+      "negative_extra": "cookies, crumbs, bread, potatoes, fire, candle, cartoon, vector art, flat colors, clip art, text, letters, logo, person, face, hands, table, scenery, landscape"
     },
     {
       "id": "item_chilero_casero",
@@ -3246,10 +3246,10 @@
       },
       "seed": 6781,
       "sketch": "hot_sauce_jar",
-      "sketch_strength": 0.55,
-      "subject": "glass jar of pickled red and green chili peppers, carrots and onion rings, red metal lid, plain black background",
+      "sketch_strength": 0.43,
+      "subject": "glass jar packed with small pickled red and green chili peppers, carrot slices and onion rings, red lid, plain black background",
       "style": "dark gothic oil painting, folk horror, dramatic rim lighting, deep shadows, muted earthy colors, painterly, game item icon",
-      "negative_extra": "candy, flowers, fish, cartoon, vector art, flat colors, clip art, text, letters, logo, person, face, hands, table, scenery, landscape"
+      "negative_extra": "whole carrots, stems, candy, flowers, fish, cartoon, vector art, flat colors, clip art, text, letters, logo, person, face, hands, table, scenery, landscape"
     },
     {
       "id": "item_agua_de_la_negrita",
