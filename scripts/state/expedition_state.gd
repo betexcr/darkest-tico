@@ -1112,7 +1112,7 @@ func mark_node_cleared(node_id: String) -> void:
 ## What the rules need to know from outside the fight.
 func account_ctx() -> Dictionary:
 	return {"ledger": bool(mission_accounts.get("ledger", false)), "light": mission_light, "colones": colones,
-		"names": records["accounts"]["names"]}
+		"names": records["accounts"]["names"], "difficulty": str(mission_difficulty.get("id", ""))}
 
 
 ## Every ghost of the map gets somebody from the region's list, once each per expedition, and half the

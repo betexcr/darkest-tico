@@ -27,6 +27,8 @@ Three linked changes move that idea from the texts into the rules:
 
 ## 2. What the numbers say today
 
+**Measured again with the real rules in P10-06: [playtests/2026-12-26-p10-06.md](playtests/2026-12-26-p10-06.md).** What follows is the estimate the prototype was decided on.
+
 Measured on 2026-12-26 with a throwaway script on top of `tools/sim_combat.gd` (real controller, bot heroes, first region). The bot settles every ghost it can, never saves up, and the script does not model debts that come back or the drops that settling gives up.
 
 **First try: one turn to listen, a second hero can settle at once, 4 stress, everyone calms by 3.** Level 0 party, Aprendiz, 1,000 fights a row. Settling was better at everything, so nobody would ever kill:
@@ -89,7 +91,7 @@ Rules:
 | **Espanto del Sótano** | "¿Y ustedes saben cómo me llamo yo?" | His name, found on the map (known for good from then on) | 6 stress to the hero who says it | — |
 | **Peón penado** | "Debo una cobija, dos candelas y la cadena. La cadena también me la cobraron." | His account closed | 120 colones | With the Mandador's ledger: one turn, free, and **every** peón in the fight leaves |
 | **Sombra de cuadrilla** (elite) | "¿Ya podemos subir?" | Someone who holds the light until they are out | 10 Luz; the hero stands in position 1 from listening to settling, with Luz 51 or more (Tenue or better) | — |
-| **Sirviente ahogado** | "Aquí está la botella, patrón." | Somebody to take it | The hero drinks: poison, 2 PV for 3 turns | After one was heard in this fight, the others take one turn |
+| **Sirviente ahogado** | "Aquí está la botella, patrón." | Somebody to take it | The hero drinks: poison, 2 PV for 3 turns | After one was heard in this fight, the others take one turn. **Not at Campeón**, where he calls more of them (3.8) |
 | **El Mayordomo Hundido** (boss) | "¿Se les ofrece algo más?" | To be dismissed properly: "Nada más, don. Puede retirarse." | 400 colones, his *liquidación* | None. He must be at a third of his PV or less, with no servant alive and **none killed in this fight** |
 
 The Mandador en pena is not settled in the prototype. He keeps the books: he has to be beaten, and when he falls the party has his **ledger** until the expedition ends. That makes the authored squad *peón, Mandador, Susurro* the lesson of the whole mechanic: leave the peón alone, reach the man behind him, then free the peón.
@@ -200,6 +202,7 @@ A settled elite, boss or hunted prey must count as beaten everywhere. Otherwise 
 - **A hunt is a hunt.** The roaming prey (*La Sombra Cobradora*: "No aceptan abonos") and the enemies a class story names have no account. A night ambush does. So no encargo can be met by settling, and nothing there had to learn about `settled`.
 - **The poison of the servant's bottle can't be resisted.** It is a price.
 - **The Mayordomo earns no interest.** At Campeón, everyone killed five times (+20%) took the kill bots from 85% to 74% of chains cleared, and all of it was his fight; the other ghosts at +20% made no difference that could be measured.
+- **At Campeón every servant has to be heard.** With the one-turn shortcut, bots that settle cleared 80% of Campeón hunts in the Sótanos and bots that kill 57%. Six rules were tried ([report](playtests/2026-12-26-p10-06.md)).
 - **A settled boss** can be settled again for free on a difficulty he was already paid on, and keeps coming back until he was paid on all three.
 - **What a settled ghost leaves in the room:** its place stays empty after a retreat, and nobody inherits the PV of an elite who left.
 

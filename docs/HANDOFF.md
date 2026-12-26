@@ -17,6 +17,19 @@ Newest entry first. Every agent session ends by adding an entry here (rules: [..
 
 ---
 
+## 2026-12-26 (141) — P10-02 to P10-07 — the Sótanos prototype: hear ghosts out and settle their accounts
+- **Agent / branch:** Claude Code (owner's Windows PC) / `betomm/cuentas-pendientes` (from `betomm/blissful-dijkstra-f06pdx` 57f3d40). **In no release:** it becomes 0.9.0 if the owner approves it after the playtest. Don't merge it into the beta line before that.
+- **Status after session:** P10-01 to P10-04 done; P10-05, P10-06 and P10-07 review; P10-08 (the playtest, human) is next.
+- **Changed:**
+  - Rules: `data/accounts.json`, `scripts/domain/accounts.gd`, `listen` / `settle` in `combat_controller.gd`, people and interest in `expedition_state.gd`, save v26 (`records.accounts`, `mission_accounts`), `tools/validate_accounts.py`, fixture `save_v25.json`.
+  - Screen: the tenth button (key 0), the ledger over the ghost, how it leaves, the *Cuentas* page of the Archivo, a hint, a Glosario entry, English for all of it.
+  - Bots `--ghosts kill|settle|mixed` and `--killed N`; the ghosts part of `tools/telemetry_report.py`; `tools/play_prototype.cmd`; `docs/playtests/p10-playtest-kit.md` and `2026-12-26-p10-06.md`; doc 17 §3.8 (what differs from the first plan).
+- **Verified:** 74 tests in seven parts, then the performance test and the smoke expedition alone: 76 of 76 pass on the final code. Validator 0 errors, 2 warnings (press pictures). UI audit at 1280×800, text sizes 1.0 and 1.3, Spanish with the gamepad's prompts and English: its one finding (a lone "0" in Controles) is fixed. Hearing and settling with the keyboard and with a gamepad alone are in `tests/test_accounts.gd`. 80 whole campaigns per bot.
+- **Not verified / risks:** no person has played it. The mixed bot clears 54 ± 3% at Campeón (band 55–70). Settling is quicker than killing in single fights at Aprendiz; whether that makes people always settle is what the playtest has to show. The launcher was checked headless (it uses its own user folder), not by playing.
+- **Decided for the owner:** the Mayordomo earns no interest; at Campeón every servant has to be heard; hunted prey and the enemies of class stories have no account; listening holds until the ghost is hurt (doc 17 §3.8).
+- **Decisions needed:** may an agent download Godot's official export templates (`tools/build.sh` fetches them) to make a zip for testers with their own PC? Without it, testers play on the owner's PC.
+- **Next step:** the owner runs `tools\play_prototype.cmd` and plays a Sótanos hunt, then P10-08 with the kit. After the answers: P10-09 on a yes, or doc 17 §7's table for what to change.
+
 ## 2026-12-26 (140) — P8-19, P8-17 — the Pulpería's 36 icons repainted; 0.8.3-beta rebuilt with everything
 - **Agent / branch:** Claude Code / `betomm/blissful-dijkstra-f06pdx`, `release/0.8.3-beta` (moved up to the same commit)
 - **Status after session:** P8-19 review, P8-17 done (the owner published 0.8.3-beta on 2026-12-26).

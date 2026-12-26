@@ -72,6 +72,9 @@ def check(errors: list) -> None:
             err(k, "price.applies: unknown status")
         if short and short.get("when") not in SHORTCUTS:
             err(k, f"unknown shortcut '{short.get('when')}'")
+        tiers = {d["id"] for d in json.loads((DATA / "progression.json").read_text(encoding="utf-8"))["difficulties"]}
+        if set(short.get("except", [])) - tiers:
+            err(k, "shortcut.except: unknown difficulty")
 
     for r, here in data["regions"].items():
         if r not in regions:

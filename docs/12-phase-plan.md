@@ -1835,17 +1835,17 @@ P10 tasks follow the same rules as P9 (texts, validator, tests, saves). The prot
 ### P10-05 · M · Settling on screen
 - Status: `review` (Claude Code, `betomm/cuentas-pendientes`, 2026-12-26: the owner has to see it) · Depends: P10-03, P10-04 · Spec: `17` §3.4, 3.6
 - Badge, the tenth button and its hotkey, the ghost's leaving moment, the log, the *Cuentas* page of the Archivo Familiar, a hint and a Glosario entry.
-- Done when: [ ] the button always says the price or what is missing; [ ] UI audit at 1280×800 and text size 1.3, Spanish and English; [ ] every step with keyboard and gamepad
+- Done when: [x] the button always says the price or what is missing; [x] UI audit at 1280×800 and text size 1.3, Spanish and English; [x] every step with keyboard and gamepad
 
 ### P10-06 · M · Bots that settle, and the numbers
-- Status: `todo` · Depends: P10-04 · Spec: `17` §2, 3.7
+- Status: `review` (Claude Code, `betomm/cuentas-pendientes`, 2026-12-26: the mixed bot is on the lower edge at Campeón, 54 ± 3 against 55–70) · Depends: P10-04 · Spec: `17` §2, 3.7
 - `kill`, `settle` and `mixed` policies in `tools/sim_policy.gd`, for `sim_combat.gd` and `playtest_campaign.gd`. The rows of doc 17 §2 again with the real rules, interest and lost drops included.
-- Done when: [ ] no policy is best at everything in the Sótanos at any difficulty; [ ] the `mixed` policy inside the tier bands; [ ] report in `docs/playtests/`
+- Done when: [x] no policy is best at everything in the Sótanos at any difficulty; [ ] the `mixed` policy inside the tier bands (Aprendiz 85, Veterano 74, Campeón 54 ± 3: one point under); [x] report in `docs/playtests/` ([2026-12-26-p10-06.md](playtests/2026-12-26-p10-06.md))
 
 ### P10-07 · S · Playtest kit
-- Status: `todo` · Depends: P10-05, P10-06 · Spec: `17` §7
+- Status: `review` (Claude Code, `betomm/cuentas-pendientes`, 2026-12-26: [the kit](playtests/p10-playtest-kit.md); it runs from the checkout with `tools\play_prototype.cmd`, there is no zip yet) · Depends: P10-05, P10-06 · Spec: `17` §7
 - Telemetry for ghosts met, heard, settled and killed; a build for the testers; the three questions on one page.
-- Done when: [ ] the report tool shows the counts per player; [ ] the owner has tried the build
+- Done when: [x] the report tool shows the counts per player; [ ] the owner has tried the build
 
 ### P10-08 · M · Playtest with 5–10 people (human)
 - Status: `todo` (owner) · Depends: P10-07 · Spec: `17` §7

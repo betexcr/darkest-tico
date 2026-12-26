@@ -141,7 +141,8 @@ func _run() -> void:
 	_clues()
 	_records()
 	_images()
-	await _screen()
+	await _screen(false)
+	await _screen(true)
 	BalanceScript.reset()
 	print("FAILED: %d" % _fail if _fail else "all ok")
 	quit(1 if _fail else 0)
@@ -236,6 +237,10 @@ func _servants_and_boss() -> void:
 	_check(str(s1.get("account", "")) != "" and str(s1.get("person", "")) == "", "his servants have an account and no name in the list")
 	var h: Dictionary = _listen(s1)
 	_check(cc.account_option(s2)["action"] == "settle", "once one was heard, the other needs no hearing")
+	var tier: String = gs.mission_difficulty["id"]
+	gs.mission_difficulty["id"] = "campeon"
+	_check(cc.account_option(s2)["action"] == "listen", "but at Campeón each one has to be heard")
+	gs.mission_difficulty["id"] = tier
 	var other: Dictionary = cc.active_hero()
 	cc.settle(s2)
 	_check(s2["settled"] and (other["statuses"].has("veneno") or int(other["hp"]) < int(other["hp_max"])), "whoever takes the bottle drinks it")
@@ -399,12 +404,13 @@ func _records() -> void:
 	_check(RecordsScript.sanitize({"log": []}, 3)["accounts"] == A.fresh(), "an older save starts with none")
 
 
-## The whole thing from the keyboard on the real screen: 0 hears, 0 settles, and the card names who left.
-func _screen() -> void:
-	print("On screen")
+## The whole thing on the real screen, from the keyboard (0 hears, 0 settles) or with a gamepad alone (P10-05).
+func _screen(pad: bool) -> void:
+	print("On screen, with %s" % ("a gamepad" if pad else "the keyboard"))
 	_fresh_book()
-	cc.queue_free()
-	cc = null
+	if cc != null:
+		cc.queue_free()
+		cc = null
 	gs.end_mission_abandon()
 	gs.start_mission(SOTANOS)
 	gs.colones = 500
@@ -425,26 +431,51 @@ func _screen() -> void:
 	_check(b.hotkey == "0" and not b.disabled and "Escuchar" in b.brief_title, "the last action is about the ghost: %s" % b.brief_title)
 	_check(b.focus_mode != Control.FOCUS_NONE and ex._bar_kids().size() == hero["skill_ids"].size() + 6, "and it can be reached like the others")
 	_check(ex._enemy_units[0].get_node_or_null("%Account") != null or not ex._enemy_units[0].find_children("Account", "", true, false).is_empty(), "the ghost carries its ledger")
-	_key(KEY_0)
+	await _ask(ex, pad)
 	var until: int = Time.get_ticks_msec() + 10000
 	while Time.get_ticks_msec() < until and not ex._combat.enemies[0].has("_listener"):
 		await process_frame
 	await process_frame
-	_check(int(hero["stress"]) >= A.listen_stress() and not A.listener(ex._combat.enemies[0], gs.party).is_empty(), "0 hears it out")
+	_check(int(hero["stress"]) >= A.listen_stress() and not A.listener(ex._combat.enemies[0], gs.party).is_empty(), "%s hears it out" % ("A" if pad else "0"))
 	await _screen_turn(ex, hero)
 	b = ex._bar_kids().back()
 	_check("Saldar" in b.brief_title and "120" in str(b.brief_lines), "on that hero's next turn it is for settling: %s" % str(b.brief_lines))
 	ex._select_enemy(ex._combat.enemies[1])
 	_check("Saldar" in ex._bar_kids().back().brief_title, "picking an enemy with no account changes nothing")
-	_key(KEY_0)
+	await _ask(ex, pad)
 	await process_frame
 	await _screen_turn(ex, {})
-	_check(bool(ghost.get("settled", false)) and gs.colones == 380, "0 closes the account")
+	_check(bool(ghost.get("settled", false)) and gs.colones == 380, "%s closes the account" % ("A" if pad else "0"))
 	_check(ex._bar_kids().back().hotkey == "9", "with no ghosts left the button is gone")
 	ex._combat._apply_damage_to_enemy(ex._combat.enemies[0], 999)  # the settled one moved to the back
 	ex._combat._check_end()
 	await create_timer(1.0).timeout
 	ex.queue_free()
+
+
+## The last action of the bar: its key, or walked to with the d-pad and A.
+func _ask(ex, pad: bool) -> void:
+	if not pad:
+		_key(KEY_0)
+		return
+	for i in 14:
+		if root.gui_get_focus_owner() == ex._bar_kids().back():
+			break
+		await _pad(JOY_BUTTON_DPAD_RIGHT)
+	_check(root.gui_get_focus_owner() == ex._bar_kids().back(), "the d-pad reaches the last action")
+	await _pad(JOY_BUTTON_A)
+
+
+func _pad(button: int) -> void:
+	for on in [true, false]:
+		var ev := InputEventJoypadButton.new()
+		ev.button_index = button
+		ev.pressed = on
+		ev.pressure = 1.0 if on else 0.0
+		Input.parse_input_event(ev)
+		await process_frame
+	for i in 4:
+		await process_frame
 
 
 func _screen_turn(ex, hero: Dictionary) -> Dictionary:

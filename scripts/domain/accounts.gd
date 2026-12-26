@@ -63,8 +63,13 @@ static func hurt(enemy: Dictionary) -> bool:
 
 
 ## Whether the ghost leaves without being heard first (the ledger, or another of its kind heard).
+## `except`: the difficulties without it. At Campeón the Mayordomo calls more servants, and one turn for each
+## let parties that could not beat him pay their way through (P10-06).
 static func has_shortcut(enemy: Dictionary, enemies: Array, ctx: Dictionary) -> bool:
-	match str(kind(str(enemy.get("account", ""))).get("shortcut", {}).get("when", "")):
+	var way: Dictionary = kind(str(enemy.get("account", ""))).get("shortcut", {})
+	if (way.get("except", []) as Array).has(str(ctx.get("difficulty", ""))):
+		return false
+	match str(way.get("when", "")):
 		"ledger":
 			return bool(ctx.get("ledger", false))
 		"heard_kind":

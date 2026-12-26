@@ -1,5 +1,5 @@
 {
-  "_doc": "P10-03 (docs/17): ghosts whose account can be settled instead of killing them. kinds: per enemy id, `text` what it says when heard, `hint` what it wants, `after` its last line, `needs` (name, position, light_min, hp_max_pct, none_alive, none_killed) and `price` (stress, colones, light, applies) of settling, `shortcut` (ledger | heard_kind: one turn, no listening, no price if `free`; `all_of_kind`: everyone of its kind in the fight leaves). `per_difficulty`: a boss, one payment per difficulty; it keeps coming back, with no interest. regions: who owes what where; an empty list = as many as come (servants a boss calls), else each person is there until settled. `name_curios` may hold a missing name, `ledger_curios` and the death of a `ledger_from` enemy give the ledger. Numbers for all of them: balance.json accounts.*",
+  "_doc": "P10-03 (docs/17): ghosts whose account can be settled instead of killing them. kinds: per enemy id, `text` what it says when heard, `hint` what it wants, `after` its last line, `needs` (name, position, light_min, hp_max_pct, none_alive, none_killed) and `price` (stress, colones, light, applies) of settling, `shortcut` (ledger | heard_kind: one turn, no listening, no price if `free`; `all_of_kind`: everyone of its kind in the fight leaves; `except`: difficulties without it). `per_difficulty`: a boss, one payment per difficulty; it keeps coming back, with no interest. regions: who owes what where; an empty list = as many as come (servants a boss calls), else each person is there until settled. `name_curios` may hold a missing name, `ledger_curios` and the death of a `ledger_from` enemy give the ledger. Numbers for all of them: balance.json accounts.*",
   "ledger_from": ["mandador_en_pena"],
   "ledger_curios": ["libreta_de_deudas"],
   "name_curios": ["libreta_de_deudas", "retrato_del_abuelo", "procesion_de_animas", "caja_abuelo"],
@@ -32,7 +32,7 @@
       "hint": "Que alguien le reciba la botella, y se la tome.",
       "after": "Con permiso. Que les aproveche.",
       "price": { "applies": { "status": "veneno", "turns": 3, "value": 2 } },
-      "shortcut": { "when": "heard_kind", "free": false }
+      "shortcut": { "when": "heard_kind", "free": false, "except": ["campeon"] }
     },
     "mayordomo_hundido": {
       "text": "¿Se les ofrece algo más?",

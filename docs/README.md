@@ -19,7 +19,7 @@ Index of design documents implementing the Tico Gothic Roguelike plan. Do not ed
 | [14-release-process.md](14-release-process.md) | Versions, changelog, release candidate, 72-hour hotfix, save compatibility, rollback, content patches |
 | [15-feedback-triage.md](15-feedback-triage.md) | Player reports, issue forms, severity S1–S4, labels, weekly triage, reports → plan tasks |
 | [16-english-glossary.md](16-english-glossary.md) | English translation: fixed terms, what stays in Spanish, voice, how to fill `locale/en.po` |
-| [17-cuentas-pendientes.md](17-cuentas-pendientes.md) | **Proposal**: settle ghosts instead of only killing them; Sótanos prototype, playtest, decisions for the owner |
+| [17-cuentas-pendientes.md](17-cuentas-pendientes.md) | Settle ghosts instead of only killing them: the Sótanos prototype (built, in no release), the playtest, the ideas that wait on it |
 | [12-phase-plan.md](12-phase-plan.md) | **Working backlog**: agent-sized tasks per phase, status, acceptance |
 | [HANDOFF.md](HANDOFF.md) | **Handoff log**: newest entry = current state + next step |
 
