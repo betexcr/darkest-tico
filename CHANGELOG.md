@@ -6,6 +6,12 @@ Add your lines under `## [Sin publicar]` in the same commit as the change.
 
 ## [Sin publicar]
 
+### Para jugadores
+- **Arreglado:** en la Ofrenda al Viejo del Monte ahora se ven bien la moneda y la tapa de dulce.
+
+### Dev notes
+- P8-20: `curio_ofrenda_del_viejo` repainted from a new drawing in `tools/scene_sketches.py`.
+
 ## [0.8.3-beta] — 2026-12-26
 
 Versión chica: dibujos nuevos en las expediciones y en la Pulpería, tarjetas más cortas en la pelea y héroes que hablan más. Las partidas de la 0.8.2 siguen sirviendo igual.

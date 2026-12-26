@@ -1,8 +1,8 @@
 {
   "id": "curio_ofrenda_del_viejo",
-  "prompt": "dark fantasy painting, dried brown tobacco leaves and a round brown sugar loaf on a big rough mossy rock, one old silver coin, dark misty forest, dark gothic oil painting, folk horror, dramatic light, deep shadows, rich warm colors, painterly, game art",
-  "negative_prompt": "monochrome, sepia, grayscale, cartoon, plain background, flat, person, people, signature, plate, dish, bowl, tray, table, tree stump, maple, feathers, candle, mushroom, metal, photograph, portrait photography, white background, sketch, pen drawing, lineart, signature, watermark, text, logo, photo, photorealistic, 3d render, anime, cartoon, blurry, lowres, deformed face, extra limbs, extra fingers, frame, border",
-  "seed": 8033,
+  "prompt": "dark fantasy painting, smooth solid cone shaped block of brown raw cane sugar and a broken lump of it, one big old silver coin with a worn head, dried tobacco leaves, flat mossy rock, dark misty forest, dark gothic oil painting, folk horror, dramatic light, deep shadows, rich warm colors, painterly, game art",
+  "negative_prompt": "monochrome, cartoon, plain background, flat, person, people, signature, bucket, rust, pot, tree stump, wood, bark, hollow, red, box, cake, ornate, jar, plate, bowl, tray, table, candle, mushroom, clock, photograph, portrait photography, white background, sketch, pen drawing, lineart, signature, watermark, text, logo, photo, photorealistic, 3d render, anime, cartoon, blurry, lowres, deformed face, extra limbs, extra fingers, frame, border",
+  "seed": 8034,
   "steps": 25,
   "cfg_scale": 7.0,
   "sampler": "DPM++ 2M Karras",
@@ -13,10 +13,10 @@
   "outline": 1.0,
   "outline_end": 0.8,
   "controlnet": "lllyasviel/control_v11p_sd15_scribble",
-  "sketch_strength": 0.62,
+  "sketch_strength": 0.56,
   "subject_weight": 1.3,
   "precision": "bfloat16 (--bf16)",
   "model": "Lykon/dreamshaper-8",
   "generator": "tools/sd_local.py (diffusers)",
-  "timestamp": "2026-12-26T07:25:44+00:00"
+  "timestamp": "2026-12-26T15:07:30+00:00"
 }

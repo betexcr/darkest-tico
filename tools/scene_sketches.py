@@ -1373,39 +1373,53 @@ def campamento_de_cazadores():
 
 @scene
 def ofrenda_del_viejo():
-    """Seen from close: a flat natural rock with tied tobacco leaves, a dark round tapa de dulce and one coin."""
-    s = forest(170)
-    s.glow(384, 240, 300, (62, 60, 32), 170)
-    boulder(s, 100, 300, 120, 90, (78, 80, 72), 5)
-    boulder(s, 690, 296, 130, 104, (74, 76, 70), 6)
-    s.poly([(40, 330), (96, 276), (190, 262), (300, 248), (420, 254), (540, 244), (650, 268), (724, 316), (742, 352), (700, 440), (60, 440), (30, 380)], (62, 62, 54))
-    s.poly([(52, 328), (104, 280), (196, 266), (304, 253), (420, 259), (536, 249), (644, 272), (712, 316), (640, 352), (520, 372), (400, 366), (270, 380), (140, 362)], (104, 102, 90))
+    """Seen from close: a flat rock with dry tobacco leaves, a plain brown tapa de dulce and one big old silver coin
+    standing against it, turned to us (lying flat it was only a pale smudge)."""
+    s = forest(150)
+    for y, h in ((150, 60), (176, 50)):  # mist over the edge of the clearing, or it turns into a wall
+        s.mist(y, h, (44, 62, 58), 12)
+    s.glow(400, 230, 300, (62, 60, 32), 190)
+    s.poly([(0, 336), (70, 286), (190, 268), (400, 262), (590, 268), (710, 290), (768, 330), (768, 432), (0, 432)], (66, 66, 58))
+    s.poly([(0, 350), (84, 296), (196, 276), (400, 270), (584, 276), (700, 300), (768, 342), (768, 404), (560, 418), (240, 418), (0, 404)], (108, 106, 94))
     r = random.Random(3)
-    for _ in range(170):
-        x, y = r.randint(70, 700), r.randint(262, 366)
-        s.oval(x, y, r.randint(4, 26), r.randint(2, 6), r.choice([(92, 90, 80), (116, 114, 100), (82, 82, 72), (96, 104, 74)]))
-    for pts in (((120, 300), (180, 320), (210, 356)), ((560, 262), (590, 300), (650, 320)), ((330, 262), (350, 280), (340, 300))):
-        s.line(pts, (48, 48, 42), 5)
-    for _ in range(60):
-        x = r.randint(40, 730)
-        s.oval(x, r.choice([r.randint(258, 280), r.randint(366, 424)]), r.randint(12, 40), r.randint(6, 14), r.choice([MOSS, (84, 110, 52), (62, 86, 42), (48, 68, 34)]))
-    for k, (a, c) in enumerate(((-0.62, (112, 74, 36)), (-0.4, (150, 104, 50)), (-0.18, (128, 86, 40)), (0.04, (100, 66, 32)))):
-        x, y = 268, 318
+    for _ in range(190):
+        x, y = r.randint(20, 748), r.randint(290, 408)
+        s.oval(x, y, r.randint(6, 30), r.randint(2, 7), r.choice([(96, 94, 84), (120, 118, 104), (86, 86, 76), (100, 108, 78)]))
+    for _ in range(46):  # moss on its edges
+        x = r.choice([r.randint(0, 150), r.randint(620, 768), r.randint(0, 768)])
+        s.oval(x, r.randint(270, 290) if 150 < x < 620 else r.randint(286, 420), r.randint(12, 40), r.randint(6, 13), r.choice([MOSS, (84, 110, 52), (62, 86, 42)]))
+    s.oval(230, 368, 150, 20, (62, 60, 52))
+    for a, c in ((-0.62, (112, 74, 36)), (-0.4, (150, 104, 50)), (-0.18, (128, 86, 40)), (0.04, (100, 66, 32))):  # tobacco
+        x, y = 128, 356
         q = lambda l, w: (x + l * math.cos(a) - w * math.sin(a), y + l * math.sin(a) * 0.8 + w * math.cos(a))
-        s.poly([q(-54, 0), (q(-10, -13)), q(40, -25), q(92, -18), q(140, 0), q(92, 17), q(40, 23), q(-10, 12)], c)
-        s.line([q(-60, 0), q(130, 0)], _tone(c, 0.6), 4)
-        for l in (24, 58, 92):
-            s.line([q(l, 0), q(l + 16, -14)], _tone(c, 0.7), 3)
-            s.line([q(l, 0), q(l + 16, 13)], _tone(c, 0.7), 3)
-    s.line([(252, 300), (260, 334)], (206, 182, 130), 9)
-    s.oval(474, 306, 66, 20, (52, 26, 14))
-    s.poly([(412, 300), (424, 240), (522, 240), (536, 300)], (104, 54, 26))
-    s.oval(474, 300, 62, 18, (104, 54, 26))
-    s.poly([(498, 240), (522, 240), (536, 300), (516, 312)], (72, 36, 18))
-    s.oval(473, 240, 49, 15, (152, 88, 46))
-    s.oval(588, 318, 30, 13, (96, 92, 84))
-    s.oval(588, 313, 30, 13, (190, 186, 168))
-    s.oval(588, 313, 20, 8, None, (110, 106, 96), 3)
+        s.poly([q(-54, 0), q(-10, -16), q(50, -32), q(120, -24), q(184, 0), q(120, 22), q(50, 29), q(-10, 15)], c)
+        s.line([q(-60, 0), q(172, 0)], _tone(c, 0.6), 5)
+        for l in (30, 74, 118):
+            s.line([q(l, 0), q(l + 20, -18)], _tone(c, 0.7), 3)
+            s.line([q(l, 0), q(l + 20, 16)], _tone(c, 0.7), 3)
+    c = (134, 74, 34)  # the tapa de dulce: smooth solid sugar, soft shadows (stripes turn it into a bucket or a stump)
+    s.oval(424, 368, 112, 22, (50, 44, 38))
+    for k in range(40):  # one round block, light from the left
+        t = k / 39
+        x = 324 + t * 182
+        top = 352 + (x - 324) * 126 / 182
+        s.poly([(top - 2, 228), (top + 5, 228), (x + 7, 358 + 18 * math.sin(math.pi * t)), (x - 3, 358 + 18 * math.sin(math.pi * t))], _tone(c, 1.45 - 1.0 * t if t > 0.18 else 1.05 + 1.2 * t))
+    s.oval(414, 228, 65, 17, _tone(c, 1.5))
+    s.oval(408, 226, 48, 11, _tone(c, 1.7))
+    for x, y, w in ((300, 372, 30), (346, 388, 19), (268, 390, 13)):  # a broken lump and crumbs
+        s.oval(x + 3, y + w * 0.6, w * 1.2, w * 0.3, (50, 44, 38))
+        s.poly([(x - w, y + w * 0.4), (x - w * 0.7, y - w * 0.6), (x + w * 0.2, y - w * 0.9), (x + w, y - w * 0.2), (x + w * 0.8, y + w * 0.6), (x - w * 0.2, y + w * 0.7)], _tone(c, 1.0))
+        s.poly([(x - w * 0.7, y - w * 0.6), (x + w * 0.2, y - w * 0.9), (x + w, y - w * 0.2), (x, y - w * 0.05)], _tone(c, 1.6))
+    cx, cy = 566, 316  # the coin
+    s.oval(cx + 8, 374, 74, 13, (46, 44, 40))
+    s.oval(cx + 7, cy + 2, 60, 63, (84, 88, 94))
+    s.oval(cx, cy, 60, 63, (186, 192, 198))
+    s.oval(cx, cy, 51, 54, (128, 134, 142))
+    s.oval(cx, cy, 47, 50, (198, 204, 208))
+    s.oval(cx - 2, cy - 16, 17, 20, (132, 138, 146))  # an old worn head on it
+    s.poly([(cx - 30, cy + 36), (cx - 22, cy + 12), (cx - 2, cy + 4), (cx + 18, cy + 12), (cx + 27, cy + 36), (cx, cy + 45)], (132, 138, 146))
+    s.line([(cx - 44, cy - 28), (cx - 52, cy), (cx - 46, cy + 26)], (244, 248, 250), 6)
+    s.glow(cx - 20, cy - 24, 60, (52, 54, 56))
     return s.done()
 
 

@@ -17,6 +17,15 @@ Newest entry first. Every agent session ends by adding an entry here (rules: [..
 
 ---
 
+## 2026-12-26 (141) — P8-20 — a clear coin in the old man's offering
+- **Agent / branch:** Claude Code / `betomm/blissful-dijkstra-f06pdx`
+- **Status after session:** P8-20 review (the owner looks at it).
+- **Changed:** `assets/curios/ofrenda_del_viejo.png` + metadata, its drawing in `tools/scene_sketches.py` (coin standing up and turned to us, a smooth tapa de dulce, mist behind), `tools/art_manifest.json`, `CHANGELOG.md` under `[Sin publicar]`.
+- **Verified:** validator 0 errors, 2 warnings (press pictures); import clean; 75 of 75 tests with the fixed seed; looked at in the event panel at 1280x720.
+- **Not verified / risks:** none known. It is not in the published 0.8.3-beta; it goes in the next version.
+- **Decisions needed:** still open: is the Sabanero's tan vest fine, or should it be blue? Who reads the Chamán Bribri's 72 new lines (doc 08 §6)? They are public since 0.8.3-beta.
+- **Next step:** P8-18 (the camp skills page focuses no choice for the keyboard): `_camp_respite_menu` in `scripts/expedition/expedition_screen.gd` can call `_focus_first_choice`, which has to look inside the hero rows too; then drop the Tab workaround in `tests/test_keyboard.gd`.
+
 ## 2026-12-26 (140) — P8-19, P8-17 — the Pulpería's 36 icons repainted; 0.8.3-beta rebuilt with everything
 - **Agent / branch:** Claude Code / `betomm/blissful-dijkstra-f06pdx`, `release/0.8.3-beta` (moved up to the same commit)
 - **Status after session:** P8-19 review, P8-17 done (the owner published 0.8.3-beta on 2026-12-26).

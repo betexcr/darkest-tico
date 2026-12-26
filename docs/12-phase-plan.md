@@ -1340,6 +1340,11 @@ Broken down 2026-12-19 (same mandate). Doc 06 §5: a stable day-1 patch, a hotfi
 - Screen: the event panel shows the picture beside the text, toward the empty side of the stage; without a picture it looks as before.
 - Done when: [x] 87 curios; [x] 34 traps; [x] each one looked at: it shows the thing its text describes; [x] the event panel shows them (test, screenshots at text sizes 1.0 and 1.3 and at 1280x800); [ ] the validator fails on a missing picture; [ ] the owner looks at them in the game
 
+### P8-20 · S · A clear coin in the old man's offering
+- Status: `review` (Claude Code, `betomm/blissful-dijkstra-f06pdx`, 2026-12-26: the owner looks at it) · Depends: P8-15 · Spec: `.cursor/rules/stable-diffusion-assets.mdc` step 5
+- Owner 2026-12-26: "repaint the old man's offering so the coin is clear". The coin was a pale smudge and the tapa de dulce a red ornate box.
+- Done when: [x] the coin, the tapa de dulce and the tobacco can be told at a glance; [x] seen in the game's event panel; [ ] the owner looks at it
+
 ### P8-19 · M · The Pulpería's goods in the style of the equipment
 - Status: `review` (Claude Code, `betomm/blissful-dijkstra-f06pdx`, 2026-12-26: all 36 in; the owner looks at them in the game) · Depends: P8-13 · Spec: `07` §5.2, `.cursor/rules/stable-diffusion-assets.mdc` step 4
 - Owner 2026-12-26: the things sold at the Pulpería too, so that every item has the same format and style. That is the 36 consumables: dark, cropped at random, and many showed something else (the matches were cigars, the rosary hung on a woman, the salt was a black egg).
