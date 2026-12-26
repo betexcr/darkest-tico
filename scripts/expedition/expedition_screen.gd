@@ -1347,10 +1347,18 @@ func _event_button(text: String, cb: Callable) -> void:
 		cb.call()
 	)
 	_event_actions.add_child(b)
-	# P7-10: the first choice takes the keyboard focus (hidden until Tab is used), so Enter
-	# answers it and the arrows / Tab move between the choices.
 	if _event_actions.get_children().filter(func(c): return not c.is_queued_for_deletion()).size() == 1:
-		b.grab_focus.call_deferred(true)
+		_focus_first_choice.call_deferred()
+
+
+## P7-10: the first choice that can be taken gets the keyboard focus (hidden until Tab is used), so Enter
+## answers it and the arrows / Tab move between the choices. Deferred: a choice that asks for something
+## the party doesn't carry is disabled right after it is added (P8-17).
+func _focus_first_choice() -> void:
+	for c in _event_actions.get_children():
+		if c is Button and not c.disabled and not c.is_queued_for_deletion():
+			c.grab_focus(true)
+			return
 
 
 func _close_event() -> void:

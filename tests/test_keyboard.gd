@@ -113,6 +113,18 @@ func _run() -> void:
 	var ex = load("res://scenes/expedition/expedition_screen.tscn").instantiate()
 	root.add_child(ex)
 	await _settle(6)
+	# A first choice that can't be taken (it asks for an item nobody carries) must not hold the focus (P8-17).
+	var taken: Array = [""]
+	ex._open_event("Prueba", "")
+	ex._event_button("Con algo que no llevan", func(): taken[0] = "first")
+	ex._event_actions.get_child(ex._event_actions.get_child_count() - 1).disabled = true
+	ex._event_button("Seguir", func(): taken[0] = "second")
+	await _settle(2)
+	await _key(KEY_ENTER)
+	_check(taken[0] == "second", "Enter takes the first choice that can be taken")
+	ex._close_event()
+	ex._mode = 0  # Mode.EXPLORE
+	await _settle(2)
 	var dirs := {KEY_UP: Vector2i.UP, KEY_DOWN: Vector2i.DOWN, KEY_LEFT: Vector2i.LEFT, KEY_RIGHT: Vector2i.RIGHT}
 	var walked: bool = false
 	for step in 40:
