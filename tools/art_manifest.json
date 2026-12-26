@@ -3045,8 +3045,8 @@
         128
       ],
       "post": {
-        "brightness": 1.08,
-        "contrast": 1.1
+        "brightness": 0.92,
+        "contrast": 1.08
       },
       "seed": 6691,
       "sketch": "rice_drink",
@@ -3222,7 +3222,7 @@
         "brightness": 1.25,
         "contrast": 1.1
       },
-      "seed": 6771,
+      "seed": 6774,
       "sketch": "pork_rinds",
       "sketch_strength": 0.5,
       "subject": "black iron pot heaped with strips of crispy fried pork belly, golden crackling skin, dark meat, steam, plain black background",
@@ -3244,7 +3244,7 @@
         "brightness": 1.15,
         "contrast": 1.1
       },
-      "seed": 6781,
+      "seed": 6782,
       "sketch": "hot_sauce_jar",
       "sketch_strength": 0.5,
       "subject": "glass jar packed full of small pickled red and green chili peppers, carrot slices and onion rings, red lid, plain black background",
