@@ -18,6 +18,8 @@ class Pad(_Pad):
     """These are smooth, round things: flat colours come out as a cartoon. So done() adds what a painter would: light
     from the upper left, a shadow side, worn patches and brush grain, and softer edges."""
 
+    patches = True
+
     def done(self, angle=0.0):
         im = super().done(angle)
         rnd = random.Random(11)
@@ -25,7 +27,7 @@ class Pad(_Pad):
         ImageDraw.Draw(light).ellipse([-60, -90, 400, 400], fill=150)
         light = light.filter(ImageFilter.GaussianBlur(95))
         im = ImageChops.multiply(im, Image.merge("RGB", [light.point(lambda v, k=k: min(255, k + v)) for k in (112, 104, 100)]))
-        for size, depth in ((22, 80), (64, 62), (170, 44)):  # patches, then strokes, then grain
+        for size, depth in ((22, 80), (64, 62), (170, 44)) if self.patches else ((170, 24),):  # patches, then strokes, then grain
             spots = Image.new("L", (size, size))
             spots.putdata([255 - rnd.randint(0, depth) for _ in range(size * size)])
             spots = spots.resize((512, 512), Image.BICUBIC).rotate(33, resample=Image.BICUBIC, fillcolor=235)
@@ -212,14 +214,21 @@ def pork_rinds():
     p.oval(256, 262, 162, 46, IRON_LIGHT)
     p.oval(256, 264, 150, 38, (34, 20, 14))
     rnd = random.Random(12)
-    spots = [(150, 256), (214, 270), (292, 272), (360, 256), (180, 222), (250, 232), (326, 222), (214, 180), (290, 184), (252, 146)]
-    for x, y in spots:  # golden chunks of pork, crisp skin on one side
-        w, h, a = rnd.randint(42, 52), rnd.randint(30, 38), rnd.uniform(-0.5, 0.5)
-        pts = [(x + w * math.cos(t) * rnd.uniform(0.88, 1.12) + a * 14, y + h * math.sin(t) * rnd.uniform(0.85, 1.15)) for t in [i * math.pi / 5 for i in range(10)]]
-        p.poly([(u, v + 6) for u, v in pts], (74, 34, 14))
-        p.poly(pts, (196, 112, 46))
-        p.poly([(x + (u - x) * 0.66 - 5, y + (v - y) * 0.6 - 7) for u, v in pts], (232, 162, 84))
-        p.line([(x - w * 0.6, y + h * 0.55), (x + w * 0.5, y + h * 0.62)], (138, 58, 24), 9)
+    spots = [(140, 250, -25), (376, 248, 30), (206, 262, 12), (310, 264, -14), (166, 212, 40), (346, 210, -38), (256, 236, 4), (214, 184, -30), (304, 178, 24), (252, 158, -58), (262, 206, 62)]
+    for x, y, deg in spots:  # crackling rind, a band of fat, dark meat, thrown in every which way
+        a, w = math.radians(deg), rnd.randint(50, 62)
+        ux, uy = math.cos(a), math.sin(a)
+        edge = [(t / 6 * 2 - 1, rnd.uniform(-5, 5)) for t in range(7)]
+
+        def band(v0, v1):
+            return [(x + u * w * ux - (v0 + n) * uy, y + u * w * uy + (v0 + n) * ux) for u, n in edge] + [(x + u * w * ux - (v1 + n) * uy, y + u * w * uy + (v1 + n) * ux) for u, n in edge[::-1]]
+
+        p.poly(band(-27, 33), (52, 24, 12))
+        p.poly(band(-23, -6), (214, 128, 48))
+        p.poly(band(-6, 7), (240, 206, 148))
+        p.poly(band(7, 28), (132, 62, 30))
+        for u, n in edge[1:6]:  # blisters of the rind
+            p.oval(x + u * w * ux + 16 * uy, y + u * w * uy - 16 * ux, 7, 5, (250, 184, 92))
     _smoke(p, 246, 108, 5, 1, STEAM)
     return p.done()
 
@@ -245,21 +254,25 @@ def hot_pepper():
 def hot_sauce_jar():
     p = Pad()
     p.box(128, 134, 384, 474, 47, _tone(GLASS, 0.5))
-    p.box(134, 138, 378, 468, 43, (206, 176, 96))  # vinegar
-    pieces = [(CHERRY, 1), ((226, 122, 34), 1), ((92, 142, 58), 1), ((238, 232, 214), 0), ((232, 128, 36), 0)]
+    p.box(134, 138, 378, 468, 43, (128, 100, 48))  # vinegar
     rnd = random.Random(6)
-    for row in range(5):  # chillies, onion and carrot
-        for col in range(4):
-            c, long = pieces[(row * 3 + col * 2 + row // 2) % 5]
-            x, y = 174 + col * 55 + rnd.randint(-7, 7), 204 + row * 55 + rnd.randint(-6, 6)
-            if long:
-                dx = rnd.choice((-1, 1)) * 21
-                p.line([(x - dx, y - 23), (x, y + 2), (x + dx * 0.5, y + 25)], _tone(c, 0.5), 29)
-                p.line([(x - dx, y - 23), (x, y + 2), (x + dx * 0.5, y + 25)], c, 22)
-                p.line([(x - dx - 4, y - 20), (x - 6, y + 2)], tuple(min(255, v + 60) for v in c), 5)
-            else:
-                p.oval(x, y, 25, 21, c, _tone(c, 0.55), 5)
-                p.oval(x, y, 12, 9, None, _tone(c, 0.75), 4)
+    spots = sorted((rnd.uniform(196, 448), rnd.uniform(160, 352)) for _ in range(64))
+    for n, (y, x) in enumerate(spots):  # packed full: chillies, onion, carrot
+        kind = n % 5
+        c = _tone([(186, 34, 28), (84, 124, 50), (222, 214, 190), (206, 104, 30), (200, 60, 30)][kind], rnd.uniform(0.7, 1.1))
+        a = rnd.uniform(0, math.pi)
+        if kind == 2:  # a curl of onion
+            p.line(_arc(x, y, 23, 17, math.degrees(a), math.degrees(a) + 210), _tone(c, 0.5), 13)
+            p.line(_arc(x, y, 23, 17, math.degrees(a), math.degrees(a) + 210), c, 8)
+        elif kind == 3:  # a slice of carrot
+            p.oval(x, y, 20, 15, c, _tone(c, 0.5), 4)
+            p.oval(x, y, 8, 6, _tone(c, 1.25))
+        else:  # a small whole chilli, pointed at one end
+            ux, uy = math.cos(a), math.sin(a)
+            body = [(x - 29 * ux, y - 29 * uy), (x - 14 * ux - 12 * uy, y - 14 * uy + 12 * ux), (x + 12 * ux - 10 * uy, y + 12 * uy + 10 * ux), (x + 34 * ux, y + 34 * uy), (x + 12 * ux + 10 * uy, y + 12 * uy - 10 * ux), (x - 14 * ux + 12 * uy, y - 14 * uy - 12 * ux)]
+            p.poly([(x + (u - x) * 1.2, y + (v - y) * 1.2) for u, v in body], _tone(c, 0.35))
+            p.poly(body, c)
+            p.line([(x - 14 * ux + 4 * uy, y - 14 * uy - 4 * ux), (x + 12 * ux + 3 * uy, y + 12 * uy - 3 * ux)], tuple(min(255, v + 70) for v in c), 4)
     p.line([(156, 186), (156, 420)], (246, 248, 238), 12)
     p.box(142, 74, 370, 146, 13, _tone(CHERRY, 0.4))
     p.box(148, 78, 364, 140, 11, (178, 44, 38))
@@ -396,6 +409,7 @@ def ginger_lime_drink():
 
 def rice_drink():
     p = Pad()
+    p.patches = False  # they turn into marble veins in a white drink
     for dx in (0, 25):  # sticks of cinnamon, standing in it
         p.line([(292 + dx, 220), (350 + dx, 42)], (74, 36, 18), 27)
         p.line([(292 + dx, 220), (350 + dx, 42)], (160, 88, 44), 20)
