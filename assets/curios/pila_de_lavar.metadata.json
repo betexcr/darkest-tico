@@ -1,8 +1,8 @@
 {
   "id": "curio_pila_de_lavar",
-  "prompt": "dark fantasy painting, old concrete wash basin full of still dark water with a pale ghostly face reflected in it, iron tap, stone cellar, dark gothic oil painting, folk horror, lantern light, deep shadows, rich warm colors, painterly, game art",
-  "negative_prompt": "monochrome, sepia, grayscale, person, people, candle, candles, photograph, portrait photography, white background, sketch, pen drawing, lineart, signature, watermark, text, logo, photo, photorealistic, 3d render, anime, cartoon, blurry, lowres, deformed face, extra limbs, extra fingers, frame, border",
-  "seed": 7537,
+  "prompt": "dark fantasy painting, pale ghost face under the dark water of an old concrete wash basin, iron tap, damp stone cellar, dark gothic oil painting, folk horror, dramatic light, deep shadows, rich warm colors, painterly, game art",
+  "negative_prompt": "monochrome, sepia, grayscale, cartoon, plain background, flat, signature, bathtub, bowl, plate, dish, photograph, portrait photography, white background, sketch, pen drawing, lineart, signature, watermark, text, logo, photo, photorealistic, 3d render, anime, cartoon, blurry, lowres, deformed face, extra limbs, extra fingers, frame, border",
+  "seed": 7954,
   "steps": 25,
   "cfg_scale": 7.0,
   "sampler": "DPM++ 2M Karras",
@@ -10,9 +10,13 @@
   "output_resolution": "640x360",
   "post": null,
   "sketch": "pila_de_lavar",
+  "outline": 1.0,
+  "outline_end": 0.8,
+  "controlnet": "lllyasviel/control_v11p_sd15_scribble",
   "sketch_strength": 0.55,
+  "subject_weight": 1.3,
   "precision": "bfloat16 (--bf16)",
   "model": "Lykon/dreamshaper-8",
   "generator": "tools/sd_local.py (diffusers)",
-  "timestamp": "2026-12-26T00:39:36+00:00"
+  "timestamp": "2026-12-26T05:49:47+00:00"
 }
