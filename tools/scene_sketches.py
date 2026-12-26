@@ -132,12 +132,13 @@ def cane(s, x, y, h, color=CANE, lean=0, leaves=True, w=8):
             s.line([(x + lean, y - h + 6), (x + lean + 26 * a, y - h - 30), (x + lean + 62 * a, y - h - 8)], _tone(color, 0.8), 4)
 
 
-def field(floor=290, sky=(18, 28, 54), glow=(60, 40, 24), wall=True, gap=(200, 568), seed=3):
+def field(floor=290, sky=(18, 28, 54), glow=(60, 40, 24), wall=True, gap=(200, 568), seed=3, moon=True):
     """A sugarcane field at night with a clearing in front."""
     s = Scene(sky, (44, 34, 30))
     r = random.Random(seed)
-    s.oval(610, 66, 30, 30, MOON)
-    s.glow(610, 66, 130, (40, 48, 62))
+    if moon:
+        s.oval(610, 66, 30, 30, MOON)
+        s.glow(610, 66, 130, (40, 48, 62))
     if wall:
         for x in range(-10, W + 20, 15):
             cane(s, x, floor + 6, r.randint(110, 160), (44, 56, 34), r.randint(-14, 14), w=6)
@@ -2036,8 +2037,7 @@ def trampa_del_culto():
 
 @scene
 def nido_de_avispas():
-    s = field(330, gap=(150, 618))
-    s.oval(610, 66, 64, 64, (16, 24, 46))  # no moon: the nest turned into one
+    s = field(330, gap=(150, 618), moon=False)  # the nest turned into one
     for x, l in ((330, 30), (384, 0), (440, -30)):
         cane(s, x, 440, 420, (104, 114, 52), l, w=14)
     c = (142, 116, 88)
