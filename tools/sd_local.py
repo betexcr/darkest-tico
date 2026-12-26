@@ -7,7 +7,7 @@ Every PNG gets a sibling .metadata.json (see .cursor/rules/stable-diffusion-asse
 
 Setup (one time, outside the repo, e.g. a venv):
   pip install --index-url https://download.pytorch.org/whl/cpu torch   # or the CUDA build
-  pip install diffusers transformers accelerate safetensors pillow
+  pip install diffusers transformers accelerate safetensors pillow opencv-python-headless
 
 Usage (from repo root):
   python tools/sd_local.py                      # generate everything missing
@@ -32,6 +32,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 MANIFEST = ROOT / "tools" / "art_manifest.json"
+SCRIBBLE = "lllyasviel/control_v11p_sd15_scribble"
 
 
 def load_pipeline(model: str, bf16: bool = False):
@@ -56,6 +57,42 @@ def load_pipeline(model: str, bf16: bool = False):
     if device == "cpu":
         torch.set_num_threads(max(1, torch.get_num_threads()))
     return pipe, device, torch
+
+
+def outline(image, size):
+    """White contours of a rough drawing on black, for ControlNet scribble. Brick, grain and other small marks are left out."""
+    import cv2
+    import numpy as np
+    from PIL import Image
+
+    a = np.asarray(image.resize(size).convert("RGB")).astype(np.float32) / 255
+    a = (cv2.GaussianBlur(a**0.5, (0, 0), 1.8) * 255).astype(np.uint8)  # the drawings are dark: lift the shadows first
+    edges = np.max([cv2.Canny(a[:, :, c], 24, 80) for c in range(3)], axis=0)
+    count, labels, stats, _ = cv2.connectedComponentsWithStats(edges, connectivity=8)
+    for k in range(1, count):
+        if stats[k, cv2.CC_STAT_WIDTH] + stats[k, cv2.CC_STAT_HEIGHT] < 70:
+            edges[labels == k] = 0
+    return Image.fromarray(cv2.dilate(edges, np.ones((3, 3), np.uint8))).convert("RGB")
+
+
+def load_outline_pipeline(pipe):
+    """The same model plus ControlNet scribble. Steps past `guidance_end` skip the ControlNet, which saves a fifth of the time."""
+    from diffusers import ControlNetModel, StableDiffusionControlNetPipeline
+
+    net = ControlNetModel.from_pretrained(SCRIBBLE, variant="fp16", torch_dtype=pipe.unet.dtype).to(pipe.device)
+    run, last = net.forward, {}
+
+    def forward(*a, conditioning_scale=1.0, **k):
+        if conditioning_scale == 0 and last:
+            return last["down"], last["mid"]
+        down, mid = run(*a, conditioning_scale=conditioning_scale, **k)
+        last.update(down=[d * 0 for d in down], mid=mid * 0)
+        return down, mid
+
+    net.forward = forward
+    guided = StableDiffusionControlNetPipeline(**pipe.components, controlnet=net, requires_safety_checker=False)
+    guided.set_progress_bar_config(disable=True)
+    return guided
 
 
 def main() -> int:
@@ -112,6 +149,7 @@ def main() -> int:
         else:
             jobs.append((a, int(a["seed"]), ROOT / a["out"]))
 
+    guided = None
     for i, (a, seed, out) in enumerate(jobs, 1):
         template = manifest.get("prompt_template", "{subject}, {style}")
         prompt = template.format(subject=a["subject"], style=a.get("style", manifest["style_suffix"]))
@@ -120,7 +158,21 @@ def main() -> int:
         t0 = time.time()
         gen = torch.Generator(device="cpu").manual_seed(seed)
         common = dict(prompt=prompt, negative_prompt=negative, num_inference_steps=steps, guidance_scale=cfg, generator=gen)
-        if a.get("sketch"):
+        outlined = bool(a.get("sketch") and a.get("outline"))
+        if outlined:
+            # Paint a whole scene from the words; the rough drawing only says where its main shapes go.
+            from item_sketches import all_sketches
+
+            guided = guided or load_outline_pipeline(pipe)
+            image = guided(
+                image=outline(all_sketches()[a["sketch"]](), (w, h)),
+                width=w,
+                height=h,
+                controlnet_conditioning_scale=float(a["outline"]),
+                control_guidance_end=float(a.get("outline_end", 0.6)),
+                **common,
+            ).images[0]
+        elif a.get("sketch"):
             # Paint over a rough drawing (tools/item_sketches.py, weapon_, accessory_, scene_sketches.py) instead of starting from noise.
             from diffusers import StableDiffusionImg2ImgPipeline
             from item_sketches import all_sketches
@@ -159,7 +211,8 @@ def main() -> int:
             "resolution": f"{w}x{h}",
             "output_resolution": f"{image.width}x{image.height}",
             "post": post or None,
-            **({"sketch": a["sketch"], "sketch_strength": float(a.get("sketch_strength", 0.55))} if a.get("sketch") else {}),
+            **({"sketch": a["sketch"], "sketch_strength": float(a.get("sketch_strength", 0.55))} if a.get("sketch") and not outlined else {}),
+            **({"sketch": a["sketch"], "outline": float(a["outline"]), "outline_end": float(a.get("outline_end", 0.6)), "controlnet": SCRIBBLE} if outlined else {}),
             **({"precision": "bfloat16 (--bf16)"} if args.bf16 and device == "cpu" else {}),
             "model": manifest["model"],
             "generator": "tools/sd_local.py (diffusers)",
