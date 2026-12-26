@@ -1311,7 +1311,7 @@ Broken down 2026-12-19 (same mandate). Doc 06 §5: a stable day-1 patch, a hotfi
 - Owner 2026-12-25: add art, in the style of the rest, for the traps and curiosities. That is 87 curios and 34 traps, which showed only text.
 - Pictures: `assets/curios/<id>.png` and `assets/traps/<id>.png`, 640×360 with metadata, manifest ids `curio_<id>` / `trap_<id>`. Same painted style and shape as the town events; the light in `style` follows the region (Sótanos lantern, Bosque misty moon, Cañaverales moon and fire, Pueblo cold moon, Ruinas embers). Drawn in the cloud with `sd_local.py --bf16`, never on the owner's PC (handoff 128).
 - Screen: the event panel shows the picture beside the text, toward the empty side of the stage; without a picture it looks as before.
-- Done when: [ ] 87 curios; [ ] 34 traps; [ ] each one looked at: it shows the thing its text describes; [x] the event panel shows them (test, screenshots at text sizes 1.0 and 1.3 and at 1280x800); [ ] the validator fails on a missing picture; [ ] the owner looks at them in the game
+- Done when: [x] 87 curios; [x] 34 traps; [x] each one looked at: it shows the thing its text describes; [x] the event panel shows them (test, screenshots at text sizes 1.0 and 1.3 and at 1280x800); [ ] the validator fails on a missing picture; [ ] the owner looks at them in the game
 
 ### P8-14 · S · 0.8.2-beta, the new item icons
 - Status: `review` (Claude Code, `release/0.8.2-beta`, 2026-12-25: the draft is up; the owner tries the Windows zip and publishes) · Depends: P8-08, P8-12, P8-13 · Spec: `14` §2

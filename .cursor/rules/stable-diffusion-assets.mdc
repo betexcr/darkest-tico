@@ -105,6 +105,12 @@ Style suffix, prompt template, and negative prompt live in **`tools/art_manifest
    * `--try-seeds N --preview-dir <dir>` also keeps each try at 512 px in `<dir>/full`. Judge at 512 and at 128.
    * `post` brightness is applied after drawing: about 1.1 for white, yellow and gold things, 1.25 for most, 1.4 to 1.6 for black ones.
 
+5. Scenes: traps and curiosities (P8-15). They must look like the town events: full painted scenes with depth, strong light and shadow. Painting over a flat drawing at a low strength looks like a cartoon (the owner sent those back). The way that works:
+   * Draw the scene roughly in `tools/scene_sketches.py` (`python tools/scene_sketches.py sheet.png <names>`; no names draws all), then in the entry: `"sketch"`, `"sketch_strength"` 0.77, `"outline"` 1.0 and `"outline_end"` 0.8 (ControlNet scribble holds the shapes, needs `opencv-python-headless`), `"subject_weight"` 1.3 (weighs the text before the first comma, so put only the thing there and the place after it).
+   * The thing gets lost: `sketch_strength` 0.55 to 0.68, and what it turned into goes in `negative_extra`. Words like "candlelight" or "lantern" put lamps everywhere; "dramatic light" does not.
+   * Straight edges become walls, boxes and boardwalks, thin crack lines become branches, stripes become balloons: draw loose, rough shapes. Cracks, smoke and clouds come out better without `outline`.
+   * About 75 to 90 s per picture on a cloud CPU with `--bf16`; try 2 or 3 seeds and look at each one next to its Spanish text.
+
 ### Framing (owner 2026-11-28)
 
 Character and enemy portraits show the figure from about the knees or waist up, with some of its setting around it. **Never an extreme close-up** where the face fills the frame. Write the framing into `subject` ("three-quarter length figure …, standing …" or "waist-up figure …") and put `close-up, extreme close-up, face only, cropped head` in `negative_extra`. If buildings take over the picture, add building words (`cathedral, spires, tower, landscape`) to the negative; don't fix it by asking for a close-up.
