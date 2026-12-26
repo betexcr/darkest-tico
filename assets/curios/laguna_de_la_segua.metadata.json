@@ -1,8 +1,8 @@
 {
   "id": "curio_laguna_de_la_segua",
-  "prompt": "dark fantasy painting, horse hoofprints in the mud beside a still black lagoon, low fog, dark twisted trees at night, moon reflected in the water, dark gothic oil painting, folk horror, dramatic light, deep shadows, rich warm colors, painterly, game art",
-  "negative_prompt": "monochrome, sepia, grayscale, cartoon, plain background, flat, person, people, horse, boat, photograph, portrait photography, white background, sketch, pen drawing, lineart, signature, watermark, text, logo, photo, photorealistic, 3d render, anime, cartoon, blurry, lowres, deformed face, extra limbs, extra fingers, frame, border",
-  "seed": 7603,
+  "prompt": "dark fantasy painting, row of horse hoofprints in wet mud on the shore of a still black lagoon, low fog, dark twisted trees at night, dark gothic oil painting, folk horror, dramatic light, deep shadows, rich warm colors, painterly, game art",
+  "negative_prompt": "monochrome, sepia, grayscale, cartoon, plain background, flat, person, people, signature, candle, fire, flames, holes, pits, stones, rings, photograph, portrait photography, white background, sketch, pen drawing, lineart, signature, watermark, text, logo, photo, photorealistic, 3d render, anime, cartoon, blurry, lowres, deformed face, extra limbs, extra fingers, frame, border",
+  "seed": 7604,
   "steps": 25,
   "cfg_scale": 7.0,
   "sampler": "DPM++ 2M Karras",
@@ -13,10 +13,10 @@
   "outline": 1.0,
   "outline_end": 0.8,
   "controlnet": "lllyasviel/control_v11p_sd15_scribble",
-  "sketch_strength": 0.77,
+  "sketch_strength": 0.64,
   "subject_weight": 1.3,
   "precision": "bfloat16 (--bf16)",
   "model": "Lykon/dreamshaper-8",
   "generator": "tools/sd_local.py (diffusers)",
-  "timestamp": "2026-12-26T02:42:54+00:00"
+  "timestamp": "2026-12-26T05:17:54+00:00"
 }
