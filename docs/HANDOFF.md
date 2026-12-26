@@ -17,6 +17,19 @@ Newest entry first. Every agent session ends by adding an entry here (rules: [..
 
 ---
 
+## 2026-12-26 (140) — P8-19, P8-17 — the Pulpería's 36 icons repainted; 0.8.3-beta rebuilt with everything
+- **Agent / branch:** Claude Code / `betomm/blissful-dijkstra-f06pdx`, `release/0.8.3-beta` (moved up to the same commit)
+- **Status after session:** P8-19 review, P8-17 review (the owner tries the draft and publishes it).
+- **Changed:**
+  - `assets/items/` (36 consumables), `tools/consumable_sketches.py` (new: their drawings, with light and grain so they don't come out as a cartoon), `tools/item_sketches.py`, `tools/art_manifest.json`, `.cursor/rules/stable-diffusion-assets.mdc` step 4.
+  - `scripts/expedition/expedition_screen.gd` (`_focus_first_choice`): an event whose first choice can't be taken held the keyboard focus and Enter did nothing. `tests/test_keyboard.gd` checks it.
+  - `tests/test_final_arc.gd`: seeds `Dice`, not the global generator.
+  - `CHANGELOG.md` `[0.8.3-beta]`: also P8-29, P8-30, P8-31 and P4-04d, which the owner wanted in it.
+- **Verified:** doc 14 §2 steps 3 to 6, the numbers are in the changelog's "Verified" line. The first 0.8.3-beta was published for minutes; the owner deleted the release and the tag, its only download was theirs.
+- **Not verified / risks:** a person playing the builds; the Pulpería icons seen by the owner in the game.
+- **Decisions needed:** the owner tries the Windows zip and publishes. The Chamán Bribri's 72 new lines have not been read by a Bribri reader (doc 08 §6). `main` is still at the first 0.8.3-beta (c5d66d3).
+- **Next step:** once the owner has published, mark P8-17 done and P8-19 done if they like the icons. Then P8-18 (the camp skills page focuses no choice for the keyboard).
+
 ## 2026-12-26 (139) — P10-01 — design doc: settling ghosts instead of only killing them; the ideas for later in the plan
 - **Agent / branch:** Claude Code (owner's Windows PC) / `betomm/blissful-dijkstra-f06pdx`
 - **Status after session:** P10-01 review (the owner has to read it). New phase P10, all `todo`. No game code or data changed.

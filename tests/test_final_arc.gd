@@ -158,7 +158,8 @@ func _run() -> void:
 	var heart: Dictionary = cc.enemies[1]
 	var order_before: Array = gs.party.map(func(h): return int(h["uid"]))
 	gs.mission_light = 80
-	seed(3)
+	# The expedition rolls with Dice, not the global generator: a fair shuffle leaves four heroes as they were 1 time in 24.
+	load("res://scripts/domain/dice.gd").start(3)
 	cc._apply_damage_to_enemy(heart, int(heart["hp_max"]) - int(heart["hp_max"]) * 49 / 100)
 	_check(gs.mission_light == 65, "at half PV the Luz drops 15 (%d)" % gs.mission_light)
 	_check(gs.party.map(func(h): return int(h["uid"])) != order_before or gs.party.size() < 2, "at 75% the party is shuffled")

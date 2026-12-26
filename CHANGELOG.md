@@ -30,7 +30,8 @@ Versión chica: dibujos nuevos en las expediciones y en la Pulpería, tarjetas m
 - P8-29: the mission tracker redraws when a hero falls; it was also why `test_resume` failed now and then.
 - P8-17: the event panel focuses the first choice that is not disabled (`_focus_first_choice` in `expedition_screen.gd`); found by `test_keyboard` on seed 351554.
 - P8-17: six tests failed by themselves on some random seeds (keyboard, retreat, ui, gamepad, rename, resume); fixed, with `tests/map_walk.gd` for walking to a fight.
-- Verified (doc 14 §2): validator 0 errors, 2 known picture warnings; 74/74 tests with the fixed seed and with six random seeds each (518 runs); performance probe within budget; soak 48 whole campaigns, 2,625 expeditions over every region and difficulty, 100% crash-free; screenshot diff against 0.8.2-beta: 29 of 29 screens the same (the set has no trap or curio; those two were looked at apart, at the largest text on 1280x800). Not verified: a real player save, a person playing the builds.
+- P8-17: `test_final_arc` failed 1 time in 24 by itself (a fair shuffle may leave the party as it was); it now seeds the expedition's own dice.
+- Verified (doc 14 §2): validator 0 errors, 2 known picture warnings; 75 tests with the fixed seed and with nine random seeds (300 runs on the final game code: 298 passed, the other 2 were `test_final_arc`, whose fix then passed on 50 seeds); performance probe within budget; soak 72 whole campaigns, 3,718 expeditions over every region and difficulty, 100% crash-free; screenshot diff against 0.8.2-beta: 27 of 29 screens the same, the Pulpería (new icons) and the Casa Comunal (two-colour skills) changed; UI audit at the largest text on 1280x800: only the known P8-16. Not verified: a real player save, a person playing the builds, a Bribri reader for the Chamán's 72 new lines (doc 08 §6).
 
 ## [0.8.2-beta] — 2026-12-25
 
