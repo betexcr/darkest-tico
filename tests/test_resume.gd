@@ -268,9 +268,14 @@ func _kind() -> String:
 func _close_and_compare() -> String:
 	var before: Dictionary = _sight()
 	var bytes: PackedByteArray = _run_bytes()
+	var at_curio: bool = _kind() == "panel: curio"
 	await _close_screen()
 	if not _reopen() or not gs.mission_active:
 		return "not resumed at '%s'" % gs.run_point.get("at", "")
+	if at_curio:
+		# The save is from the way in, before a choice event out of its moment became its fallback;
+		# opening the room does that again. The player's view is compared below.
+		gs.room_curio()
 	var bad: String = "" if ex_mode_is_fight(before) else _diff(bytes, _run_bytes())
 	await _open_screen()
 	for i in 30:
@@ -314,7 +319,9 @@ func _play(often: int) -> String:
 		if fighting:
 			turns += 1
 		# In a fight only once per expedition, some turns into it (it starts over each time).
-		if turns == 4 if fighting else (not _closed_at.has(kind) or steps % often == 0):
+		# Not while the camp asks "¿a quién?": nothing is chosen yet, so it comes back to the camp's menu.
+		var asking: bool = kind == "camp respite" and ex._event_panel.visible and str(ex._event_text.text).contains(ex.tr("%s: ¿a quién? %s").get_slice("%s", 1))
+		if turns == 4 if fighting else (not asking and (not _closed_at.has(kind) or steps % often == 0)):
 			_closed_at[kind] = int(_closed_at.get(kind, 0)) + 1
 			var bad: String = await _close_and_compare()
 			if bad != "":

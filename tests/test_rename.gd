@@ -167,9 +167,18 @@ func _run() -> void:
 	quit(1 if _fail > 0 else 0)
 
 
+## The room's title is the one text that may shrink to "…" beside a long name (P9-03), as long as
+## its tooltip has it whole.
+func _title_gave_way(finding: Dictionary) -> bool:
+	if not str(finding["path"]).ends_with("Stage/TopBar/RoomLabel"):
+		return false
+	var title: Label = root.get_node("ExpeditionScreen/Stage/TopBar/RoomLabel")
+	return title.text_overrun_behavior == TextServer.OVERRUN_TRIM_ELLIPSIS and title.tooltip_text == title.text
+
+
 func _audit(lib, screen: String) -> void:
 	await _settle()
-	var bad: Array = lib.audit(root, screen).filter(func(f): return f["kind"] != "ok")
+	var bad: Array = lib.audit(root, screen).filter(func(f): return f["kind"] != "ok" and not _title_gave_way(f))
 	for f in bad:
 		print("       [%s] %s — %s" % [f["kind"], f["path"], f["detail"]])
 	_check(bad.is_empty(), "%s: nothing clipped" % screen)
