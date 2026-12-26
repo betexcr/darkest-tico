@@ -6,6 +6,10 @@ Add your lines under `## [Sin publicar]` in the same commit as the change.
 
 ## [Sin publicar]
 
+## [0.8.3-beta] — 2026-12-26
+
+Versión chica: dibujos nuevos en las expediciones. Las partidas de la 0.8.2 siguen sirviendo igual.
+
 ### Para jugadores
 - **Nuevo:** cada trampa y cada curiosidad de las expediciones tiene su propio dibujo, al lado del texto.
 

@@ -1313,8 +1313,13 @@ Broken down 2026-12-19 (same mandate). Doc 06 §5: a stable day-1 patch, a hotfi
 - Screen: the event panel shows the picture beside the text, toward the empty side of the stage; without a picture it looks as before.
 - Done when: [x] 87 curios; [x] 34 traps; [x] each one looked at: it shows the thing its text describes; [x] the event panel shows them (test, screenshots at text sizes 1.0 and 1.3 and at 1280x800); [ ] the validator fails on a missing picture; [ ] the owner looks at them in the game
 
+### P8-17 · S · 0.8.3-beta, the trap and curiosity pictures
+- Status: `in-progress (Claude Code, release/0.8.3-beta, 2026-12-26)` · Depends: P8-14, P8-15 · Spec: `14` §2
+- Owner 2026-12-26: get the new pictures to the testers. 0.8.2-beta was already published, so its number is not used again (doc 14 §1). Save version 25, unchanged.
+- Done when: [ ] doc 14 §2 steps 1–6; [ ] the draft release holds the three downloads; [ ] the owner opened the Windows zip and published it
+
 ### P8-14 · S · 0.8.2-beta, the new item icons
-- Status: `review` (Claude Code, `release/0.8.2-beta`, 2026-12-25: the draft is up; the owner tries the Windows zip and publishes) · Depends: P8-08, P8-12, P8-13 · Spec: `14` §2
+- Status: `review` (Claude Code, `release/0.8.2-beta`, 2026-12-25. Published 2026-12-26) · Depends: P8-08, P8-12, P8-13 · Spec: `14` §2
 - Owner 2026-12-25: get the new icons to the testers. 0.8.1-beta was already published, so its number is not used again (doc 14 §1). Only pictures changed since 0.8.1; save version 25, unchanged.
 - Done when: [x] doc 14 §2 steps 1–6; [x] the draft release holds the three downloads; [ ] the owner opened the Windows zip and published it
 
