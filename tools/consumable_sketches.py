@@ -3,12 +3,35 @@ Each thing stands whole and centred, seen a little from above."""
 import math
 import random
 
+from PIL import Image, ImageChops, ImageDraw, ImageFilter
+
 from accessory_sketches import CHERRY, GOLD, GOLD_DARK, GOLD_LIGHT, LEAF, _beads, _cord, _hook, _leaf, _loop
-from item_sketches import BRASS, BRASS_DARK, BRASS_LIGHT, INK, IRON, IRON_DARK, IRON_LIGHT, K, Pad, _tone
+from item_sketches import BRASS, BRASS_DARK, BRASS_LIGHT, INK, IRON, IRON_DARK, IRON_LIGHT, K, _tone
+from item_sketches import Pad as _Pad
 from weapon_sketches import WOOD, WOOD_DARK, WOOD_LIGHT, _arc, _bolt, _drop, _flame, _glow, _smoke, _soft
 
 CLOTH, SACK, STEAM = (226, 214, 184), (176, 142, 92), (190, 188, 184)
 SALT, PANELA, GLASS = (236, 238, 240), (140, 78, 34), (150, 176, 180)
+
+
+class Pad(_Pad):
+    """These are smooth, round things: flat colours come out as a cartoon. So done() adds what a painter would: light
+    from the upper left, a shadow side, worn patches and brush grain, and softer edges."""
+
+    def done(self, angle=0.0):
+        im = super().done(angle)
+        rnd = random.Random(11)
+        light = Image.new("L", (512, 512), 0)
+        ImageDraw.Draw(light).ellipse([-60, -90, 400, 400], fill=150)
+        light = light.filter(ImageFilter.GaussianBlur(95))
+        im = ImageChops.multiply(im, Image.merge("RGB", [light.point(lambda v, k=k: min(255, k + v)) for k in (112, 104, 100)]))
+        for size, depth in ((22, 80), (64, 62), (170, 44)):  # patches, then strokes, then grain
+            spots = Image.new("L", (size, size))
+            spots.putdata([255 - rnd.randint(0, depth) for _ in range(size * size)])
+            spots = spots.resize((512, 512), Image.BICUBIC).rotate(33, resample=Image.BICUBIC, fillcolor=235)
+            im = ImageChops.multiply(im, Image.merge("RGB", [spots] * 3))
+        im = im.point(lambda v: min(255, int(v * 1.42)))
+        return im.filter(ImageFilter.GaussianBlur(1.6))
 
 
 def _crumbs(p, inside, n, sizes, colors, seed=3):
