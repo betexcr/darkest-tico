@@ -50,6 +50,11 @@ static func trigger(id: String) -> Dictionary:
 	return t if t is Dictionary else {}
 
 
+## The skill `class_id` is known for (P4-04d): using it fires "signature".
+static func signature(class_id: String) -> String:
+	return str(data().get("signatures", {}).get(class_id, ""))
+
+
 ## A number of `settings` (seconds, counts, weights; the validator checks they are there).
 static func setting(key: String) -> float:
 	return float(data().get("settings", {}).get(key, 0))
@@ -58,10 +63,13 @@ static func setting(key: String) -> float:
 # --- Lines --------------------------------------------------------------------------------
 
 ## Whether `hero` can say `line`: their class, sex, Quebranto and Virtud, and the bond with
-## the other hero ("" when there is none).
+## the other hero ("" when there is none). A line may list several Quebrantos (P4-04d).
 static func fits(line: Dictionary, hero: Dictionary, bond: String = "") -> bool:
 	for pair in [["class", "hero_id"], ["sex", "sex"], ["affliction", "affliction_id"], ["virtud", "virtud_id"]]:
-		if line.has(pair[0]) and str(line[pair[0]]) != str(hero.get(pair[1], "")):
+		if not line.has(pair[0]):
+			continue
+		var wants: Array = line[pair[0]] if line[pair[0]] is Array else [line[pair[0]]]
+		if not wants.has(str(hero.get(pair[1], ""))):
 			return false
 	return not line.has("bond") or str(line["bond"]) == bond
 

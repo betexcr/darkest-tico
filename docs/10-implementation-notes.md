@@ -254,6 +254,7 @@ python3 tools/telemetry_report.py <log>
 What the heroes say, in text (owner: no audio). Data: `data/barks.json`; rules: `scripts/domain/barks.gd` (pure); bubble: `scripts/ui/bark_layer.gd`, one layer on the expedition's `Stage`.
 
 - **Triggers** have a `priority`, a `chance` and who speaks (`self`, `other` = a companion, `any`). The combat controller calls `_bark("<trigger>", hero)` (signal `barked`; nothing in `instant` fights); the screen calls `_barks.say("<trigger>")` for hunger and the fogata, and `_barks.watch(fighting)` on every refresh for the Luz and for what traps and curios do. To add one: a row in `triggers`, its lines, and the call (the validator checks all three).
+- **P4-04d (2026-12-26):** `fight_start` (two enemies or more, never a boss) and `signature` (the skill in `signatures`, fired in `use_skill`; a skill the class has when hired, never the basic attack). A line's `affliction` may be a list. Every class has a line of its own for every moment (`tests/test_barks.gd`).
 - **Never spam:** what happens within `gather_s` competes and the highest priority speaks; a bubble on screen gives way only to a higher priority; then `cooldown_s` of silence, which priorities from `urgent_priority` up skip.
 - **No repeats:** the last `recent` lines don't come back while another fits. Class lines weigh `class_weight` times a shared one. A hero with a Quebranto answers a `mood` trigger with a `quebrado` line `mood_chance` of the time.
 - **Dice:** the lines have their own random generator, so they never change a fight's rolls.

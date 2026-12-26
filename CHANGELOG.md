@@ -6,6 +6,12 @@ Add your lines under `## [Sin publicar]` in the same commit as the change.
 
 ## [Sin publicar]
 
+### Para jugadores
+- **Nuevo:** los héroes hablan más y cada clase con su propia voz: al empezar una pelea, al usar la habilidad que los distingue, al quebrarse y mientras siguen quebrados, y al hacerse compadres o agarrarse en pleito.
+
+### Dev notes
+- P4-04d: 197 hero lines (12 per class, 5 shared) in Spanish and English; triggers `fight_start` and `signature`, `signatures` per class in `data/barks.json`. Text only. No balance or save change.
+
 ## [0.8.3-beta] — 2026-12-26
 
 Versión chica: dibujos nuevos en las expediciones. Las partidas de la 0.8.2 siguen sirviendo igual.

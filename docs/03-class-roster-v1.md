@@ -369,7 +369,7 @@ From Resolución 4 (`quests.min_level`) a hero has something to tell. The town s
 
 ## Voices (P9-11b)
 
-How each class talks in `data/barks.json` (15 lines each, on top of the shared ones). Rules for the lines: doc 08 §2.1. Usted unless noted.
+How each class talks in `data/barks.json` (27 lines each, on top of the shared ones; P4-04d added the last 12). Rules for the lines: doc 08 §2.1. Usted unless noted.
 
 | Class | Voice | Talks about |
 |---|---|---|
@@ -389,6 +389,8 @@ How each class talks in `data/barks.json` (15 lines each, on top of the shared o
 | Cafetalera | Tired, warm, always has coffee | Cajuela, dawn, bosses |
 | Pescador | Easygoing, "primo" | Tides, the panga, churchill |
 | Sabanero | Shouts to the plain, sayings of the bajura | Cattle, the lasso, marimba |
+
+**Signature skills** (P4-04d, `signatures` in `data/barks.json`): using the skill a class is known for may get a line of its own. Campesino Machetero: *Golpe de Faena* · Abuelo Sabio: *Sopa Milagrosa* · Tecnólogo Errante: *Dron Casero* · Montador de Toros: *Entrada Brava* · Guachimán Jubilado: *Escudo de Barrio* · Médico Josefino: *Triage Urbano* · Curandero Nicoyano: *Rezo de Nicoya* · Exorcista de Barrio: *Círculo de Tiza* · Chamán Bribri: *Raíces Vivas* · Maestro de Escuela Rural: *Lista de Asistencia* · Pistero de Motocross: *Derrape* · Cazador de Cerro: *Marca de Presa* · Artesano de Sarchí: *Brochazo de Carreta* · Cafetalero: *Café Chorreado* · Pescador del Pacífico: *Churchill del Paseo* · Sabanero de Guanacaste: *Canto de Arreo*.
 
 ## Team Composition Guidelines
 

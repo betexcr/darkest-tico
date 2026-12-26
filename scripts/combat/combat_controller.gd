@@ -9,6 +9,7 @@ const COLOR_CRIT := Color(1.0, 0.82, 0.3)
 const COLOR_MOVE := Color(0.55, 0.75, 0.9)
 const COLOR_HEAL := Color(0.45, 1.0, 0.5)
 const COLOR_WARN := Color(1.0, 0.72, 0.3)
+const BarksScript := preload("res://scripts/domain/barks.gd")
 const CombatResolverScript := preload("res://scripts/domain/combat_resolver.gd")
 const StressSystemScript := preload("res://scripts/domain/stress_system.gd")
 const ItemEffectsScript := preload("res://scripts/domain/item_effects.gd")
@@ -204,6 +205,8 @@ func start(p_party: Array, p_enemies: Array, p_hero_units: Array, p_enemy_units:
 	if boss:
 		_hint("boss")
 		_bark("boss")
+	elif enemies.size() > 1:
+		_bark("fight_start")  # P4-04d: the lines speak to several
 	_start_round()
 
 
@@ -237,6 +240,8 @@ func use_skill(skill: Dictionary, ally: Dictionary = {}) -> void:
 		_log(tr("%s (paranoia) desconfía y no usa %s.") % [hero.get("name", "?"), skill.get("name", "?")], "cc7744")
 		await _after_action(enemy_before, party_before)
 		return
+	if str(skill.get("id", "")) == BarksScript.signature(str(hero.get("hero_id", ""))):
+		_bark("signature", hero)
 	_fx("cast", [_unit_for_hero(hero), skill, hero])
 	await _unit_for_hero(hero).play_action("attack" if kind == "attack" else "cast")
 	# P6-04: a hero who changed position since their last action gets the skill's after_move bonus.

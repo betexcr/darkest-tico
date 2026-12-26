@@ -66,7 +66,7 @@ msgstr "  %s %+d stress."
 msgid "  %s %+d PV."
 msgstr "  %s %+d HP."
 
-#: scripts/combat/combat_controller.gd:957
+#: scripts/combat/combat_controller.gd:962
 #, c-format
 msgid "  %s %s a la posición %d."
 msgstr "  %s %s to position %d."
@@ -81,72 +81,72 @@ msgstr "  %s %s: %s for %d fights."
 msgid "  %s (paranoia) no se deja ayudar."
 msgstr "  %s (paranoia) won't let anyone help."
 
-#: scripts/combat/combat_controller.gd:704 scripts/combat/combat_controller.gd:877
+#: scripts/combat/combat_controller.gd:709 scripts/combat/combat_controller.gd:882
 #, c-format
 msgid "  %s +%d PV"
 msgstr "  %s +%d HP"
 
-#: scripts/combat/combat_controller.gd:1750
+#: scripts/combat/combat_controller.gd:1755
 #, c-format
 msgid "  %s aguanta el empujón y no se mueve."
 msgstr "  %s stands firm against the shove."
 
-#: scripts/combat/combat_controller.gd:716
+#: scripts/combat/combat_controller.gd:721
 #, c-format
 msgid "  %s cuida a %s (recibe sus golpes)."
 msgstr "  %s guards %s (takes their hits)."
 
-#: scripts/combat/combat_controller.gd:1129
+#: scripts/combat/combat_controller.gd:1134
 #, c-format
 msgid "  %s es inmune a %s."
 msgstr "  %s is immune to %s."
 
-#: scripts/combat/combat_controller.gd:1295
+#: scripts/combat/combat_controller.gd:1300
 #, c-format
 msgid "  %s esquiva."
 msgstr "  %s dodges."
 
-#: scripts/combat/combat_controller.gd:720 scripts/combat/combat_controller.gd:937
+#: scripts/combat/combat_controller.gd:725 scripts/combat/combat_controller.gd:942
 #, c-format
 msgid "  %s estrés -%d"
 msgstr "  %s stress -%d"
 
-#: scripts/combat/combat_controller.gd:952 scripts/combat/combat_controller.gd:1746
+#: scripts/combat/combat_controller.gd:957 scripts/combat/combat_controller.gd:1751
 #, c-format
 msgid "  %s está amarrado: no se mueve."
 msgstr "  %s is tied down and can't move."
 
-#: scripts/combat/combat_controller.gd:1447
+#: scripts/combat/combat_controller.gd:1452
 #, c-format
 msgid "  %s está embargado: no se cura."
 msgstr "  %s is repossessed and can't be healed."
 
-#: scripts/combat/combat_controller.gd:736
+#: scripts/combat/combat_controller.gd:741
 #, c-format
 msgid "  %s no lleva accesorios que pulir."
 msgstr "  %s wears no accessories to polish."
 
-#: scripts/combat/combat_controller.gd:1758
+#: scripts/combat/combat_controller.gd:1763
 #, c-format
 msgid "  %s pasa a la posición %d (%s)."
 msgstr "  %s goes to position %d (%s)."
 
-#: scripts/combat/combat_controller.gd:1045
+#: scripts/combat/combat_controller.gd:1050
 #, c-format
 msgid "  %s pierde %d%% de protección."
 msgstr "  %s loses %d%% protection."
 
-#: scripts/combat/combat_controller.gd:1221
+#: scripts/combat/combat_controller.gd:1226
 #, c-format
 msgid "  %s pierde el hilo: no hay %s."
 msgstr "  %s loses the thread: no %s."
 
-#: scripts/combat/combat_controller.gd:731
+#: scripts/combat/combat_controller.gd:736
 #, c-format
 msgid "  %s queda en guardia"
 msgstr "  %s is on guard"
 
-#: scripts/combat/combat_controller.gd:728
+#: scripts/combat/combat_controller.gd:733
 #, c-format
 msgid "  %s queda limpio: %s"
 msgstr "  %s is cleansed: %s"
@@ -156,37 +156,37 @@ msgstr "  %s is cleansed: %s"
 msgid "  %s queda limpio: %s."
 msgstr "  %s is cleansed: %s."
 
-#: scripts/combat/combat_controller.gd:1325
+#: scripts/combat/combat_controller.gd:1330
 #, c-format
 msgid "  %s recibe %d."
 msgstr "  %s takes %d."
 
-#: scripts/combat/combat_controller.gd:1133
+#: scripts/combat/combat_controller.gd:1138
 #, c-format
 msgid "  %s resiste %s."
 msgstr "  %s resists %s."
 
-#: scripts/combat/combat_controller.gd:478
+#: scripts/combat/combat_controller.gd:483
 #, c-format
 msgid "  %s se cubre y no le pasa nada."
 msgstr "  %s takes cover and comes out untouched."
 
-#: scripts/combat/combat_controller.gd:1043
+#: scripts/combat/combat_controller.gd:1048
 #, c-format
 msgid "  %s se endurece: +%d%% protección."
 msgstr "  %s hardens: +%d%% protection."
 
-#: scripts/combat/combat_controller.gd:933
+#: scripts/combat/combat_controller.gd:938
 #, c-format
 msgid "  %s se repone: +%d PV"
 msgstr "  %s recovers: +%d HP"
 
-#: scripts/combat/combat_controller.gd:776
+#: scripts/combat/combat_controller.gd:781
 #, c-format
 msgid "  %s viene en movimiento: %s."
 msgstr "  %s comes in at a run: %s."
 
-#: scripts/combat/combat_controller.gd:724
+#: scripts/combat/combat_controller.gd:729
 #, c-format
 msgid "  %s ya no está %s"
 msgstr "  %s is no longer %s"
@@ -201,57 +201,57 @@ msgstr "  %s is no longer %s."
 msgid "  %s: %s por %d peleas."
 msgstr "  %s: %s for %d fights."
 
-#: scripts/combat/combat_controller.gd:499
+#: scripts/combat/combat_controller.gd:504
 #, c-format
 msgid "  %s: -%d PV"
 msgstr "  %s: -%d HP"
 
-#: scripts/combat/combat_controller.gd:739
+#: scripts/combat/combat_controller.gd:744
 #, c-format
 msgid "  %s: accesorios pulidos (%s)"
 msgstr "  %s: accessories polished (%s)"
 
-#: scripts/combat/combat_controller.gd:351 scripts/combat/combat_controller.gd:463 scripts/combat/combat_controller.gd:1343
+#: scripts/combat/combat_controller.gd:356 scripts/combat/combat_controller.gd:468 scripts/combat/combat_controller.gd:1348
 #, c-format
 msgid "  %s: estrés +%d"
 msgstr "  %s: stress +%d"
 
-#: scripts/combat/combat_controller.gd:785
+#: scripts/combat/combat_controller.gd:790
 #, c-format
 msgid "  %s: estrés +%d (costo)"
 msgstr "  %s: stress +%d (cost)"
 
-#: scripts/combat/combat_controller.gd:1083
+#: scripts/combat/combat_controller.gd:1088
 #, c-format
 msgid "  Aparece %s."
 msgstr "  %s appears."
 
-#: scripts/combat/combat_controller.gd:1487
+#: scripts/combat/combat_controller.gd:1492
 #, c-format
 msgid "  El crítico anima a la cuadrilla: estrés -%d a todos."
 msgstr "  The critical hit lifts the crew: stress -%d for everyone."
 
-#: scripts/combat/combat_controller.gd:1333
+#: scripts/combat/combat_controller.gd:1338
 #, c-format
 msgid "  Las alas apagan un poco la luz (%d)."
 msgstr "  The wings put out some of the light (%d)."
 
-#: scripts/combat/combat_controller.gd:1062
+#: scripts/combat/combat_controller.gd:1067
 #, c-format
 msgid "  Llega %s."
 msgstr "  %s arrives."
 
-#: scripts/combat/combat_controller.gd:1131
+#: scripts/combat/combat_controller.gd:1136
 #, c-format
 msgid "  ¡%s es débil a %s!"
 msgstr "  %s is weak to %s!"
 
-#: scripts/combat/combat_controller.gd:1318
+#: scripts/combat/combat_controller.gd:1323
 #, c-format
 msgid "  ¡CRÍTICO de %s!"
 msgstr "  CRITICAL HIT by %s!"
 
-#: scripts/combat/combat_controller.gd:847
+#: scripts/combat/combat_controller.gd:852
 #, c-format
 msgid "  ¡Era un reflejo! %s se asusta."
 msgstr "  It was a reflection! %s takes fright."
@@ -325,7 +325,7 @@ msgstr " (uses up %s)"
 msgid " (ideal %s)"
 msgstr " (ideal %s)"
 
-#: scripts/combat/combat_controller.gd:1287
+#: scripts/combat/combat_controller.gd:1292
 msgid " (mágico)"
 msgstr " (magical)"
 
@@ -876,7 +876,7 @@ msgstr ""
 msgid "%s %s (%d pts.)%s — %s"
 msgstr "%s %s (%d pts)%s — %s"
 
-#: scripts/combat/combat_controller.gd:1654
+#: scripts/combat/combat_controller.gd:1659
 #, c-format
 msgid "%s %s: llega %s."
 msgstr "%s %s: %s arrives."
@@ -911,12 +911,12 @@ msgstr "%s (%s) joins the hacienda."
 msgid "%s (%s, Resolución %d) espera en la terminal."
 msgstr "%s (%s, Resolve %d) is waiting at the terminal."
 
-#: scripts/combat/combat_controller.gd:1262
+#: scripts/combat/combat_controller.gd:1267
 #, c-format
 msgid "%s (abnegación) se interpone por %s."
 msgstr "%s (selflessness) steps in front of %s."
 
-#: scripts/combat/combat_controller.gd:771
+#: scripts/combat/combat_controller.gd:776
 #, c-format
 msgid "%s (bravata) agita la candela para lucirse: Luz -%d."
 msgstr "%s (bravado) waves the candle about to show off: Light -%d."
@@ -941,7 +941,7 @@ msgstr "%s (cleared)."
 msgid "%s (esperanza) anima a la cuadrilla: -%d estrés."
 msgstr "%s (hope) lifts the crew: -%d stress."
 
-#: scripts/combat/combat_controller.gd:765
+#: scripts/combat/combat_controller.gd:770
 #, c-format
 msgid "%s (ira ciega) hiere a %s por %d"
 msgstr "%s (blind rage) wounds %s for %d"
@@ -956,7 +956,7 @@ msgstr "%s (bad)"
 msgid "%s (nivel %d)"
 msgstr "%s (level %d)"
 
-#: scripts/combat/combat_controller.gd:237
+#: scripts/combat/combat_controller.gd:240
 #, c-format
 msgid "%s (paranoia) desconfía y no usa %s."
 msgstr "%s (paranoia) doesn't trust it and won't use %s."
@@ -972,7 +972,7 @@ msgstr "%s (HP %d/%d, stress %d)"
 msgid "%s (rango %d)"
 msgstr "%s (rank %d)"
 
-#: scripts/combat/combat_controller.gd:1080
+#: scripts/combat/combat_controller.gd:1085
 #, c-format
 msgid "%s (reflejo)"
 msgstr "%s (reflection)"
@@ -992,12 +992,12 @@ msgstr "%s is now called %s."
 msgid "%s Ahora: %s."
 msgstr "%s Now: %s."
 
-#: scripts/combat/combat_controller.gd:1435
+#: scripts/combat/combat_controller.gd:1440
 #, c-format
 msgid "%s bloquea con su guardia: daño reducido a %d."
 msgstr "%s blocks with their guard: damage cut to %d."
 
-#: scripts/combat/combat_controller.gd:339
+#: scripts/combat/combat_controller.gd:344
 #, c-format
 msgid "%s busca por dónde salir, pero les cierran el paso: no hay retirada este turno."
 msgstr "%s looks for a way out, but it is blocked: no retreat this turn."
@@ -1032,7 +1032,7 @@ msgstr "%s has to carry the gossip: +%d stress."
 msgid "%s compra %s al %d%% del precio"
 msgstr "%s buys %s at %d%% of the price"
 
-#: scripts/combat/combat_controller.gd:1272
+#: scripts/combat/combat_controller.gd:1277
 #, c-format
 msgid "%s cubre a %s."
 msgstr "%s covers %s."
@@ -1077,7 +1077,7 @@ msgstr "%s is immune: can't be %s."
 msgid "%s escoge su camino: %s."
 msgstr "%s chooses a path: %s."
 
-#: scripts/combat/combat_controller.gd:366
+#: scripts/combat/combat_controller.gd:371
 #, c-format
 msgid "%s espera."
 msgstr "%s waits."
@@ -1112,7 +1112,7 @@ msgstr "%s is repossessed and can't be healed."
 msgid "%s está ocupado en %s esta semana."
 msgstr "%s is busy at the %s this week."
 
-#: scripts/combat/combat_controller.gd:797
+#: scripts/combat/combat_controller.gd:802
 #, c-format
 msgid "%s falla %s."
 msgstr "%s misses %s."
@@ -1127,7 +1127,7 @@ msgstr "%s has fallen."
 msgid "%s ha caído. La corrupción del sótano retrocede… por ahora."
 msgstr "%s has fallen. The rot in the cellar pulls back… for now."
 
-#: scripts/combat/combat_controller.gd:1599
+#: scripts/combat/combat_controller.gd:1604
 #, c-format
 msgid "%s le guarda rencor a %s por curar (+%d%% de daño contra él)."
 msgstr "%s holds a grudge against %s for healing (+%d%% damage against them)."
@@ -1149,7 +1149,7 @@ msgid_plural "%s Mejoras del edificio (%d/%d) — %d Reliquias del Abuelo"
 msgstr[0] "%s Building upgrades (%d/%d) — %d Grandfather's Relic"
 msgstr[1] "%s Building upgrades (%d/%d) — %d Grandfather's Relics"
 
-#: scripts/combat/combat_controller.gd:597
+#: scripts/combat/combat_controller.gd:602
 #, c-format
 msgid "%s no actúa (cobardía)."
 msgstr "%s does nothing (cowardice)."
@@ -1159,12 +1159,12 @@ msgstr "%s does nothing (cowardice)."
 msgid "%s no aguantó. El encargo se perdió."
 msgstr "%s didn't hold on. The job is lost."
 
-#: scripts/combat/combat_controller.gd:1177
+#: scripts/combat/combat_controller.gd:1182
 #, c-format
 msgid "%s no alcanza a nadie y espera."
 msgstr "%s can't reach anyone and waits."
 
-#: scripts/combat/combat_controller.gd:1180
+#: scripts/combat/combat_controller.gd:1185
 #, c-format
 msgid "%s no alcanza a nadie y se reacomoda (posición %d)."
 msgstr "%s can't reach anyone and shuffles over (position %d)."
@@ -1189,7 +1189,7 @@ msgstr "%s doesn't need the EBAIS."
 msgid "%s no quiere ir a una expedición tan fácil: suba la dificultad o cambie la cuadrilla."
 msgstr "%s won't go on such an easy expedition: raise the difficulty or change the crew."
 
-#: scripts/combat/combat_controller.gd:263 scripts/expedition/expedition_screen.gd:1089
+#: scripts/combat/combat_controller.gd:268 scripts/expedition/expedition_screen.gd:1089
 #, c-format
 msgid "%s no se usa en combate."
 msgstr "%s can't be used in combat."
@@ -1234,7 +1234,7 @@ msgstr "%s doesn't go in that slot."
 msgid "%s no volvió. Lo que había que hacer se hizo; contarlo le toca a los demás."
 msgstr "%s didn't come back. What had to be done got done; telling it falls to the others."
 
-#: scripts/combat/combat_controller.gd:388
+#: scripts/combat/combat_controller.gd:393
 #, c-format
 msgid "%s pasa a la posición %d (%s, a la %d)."
 msgstr "%s goes to position %d (%s, to %d)."
@@ -1284,7 +1284,7 @@ msgstr "%s loses %d HP."
 msgid "%s pierde a %s: estrés +%d."
 msgstr "%s loses %s: stress +%d."
 
-#: scripts/combat/combat_controller.gd:1620
+#: scripts/combat/combat_controller.gd:1625
 #, c-format
 msgid "%s pita, pero no cabe nadie más."
 msgstr "%s whistles, but there's no room for anyone else."
@@ -1299,7 +1299,7 @@ msgstr "%s is %s and stops guarding."
 msgid "%s queda limpio de todo mal%s."
 msgstr "%s is cleansed of every ill%s."
 
-#: scripts/combat/combat_controller.gd:283
+#: scripts/combat/combat_controller.gd:288
 #, c-format
 msgid "%s recibe %d de daño."
 msgstr "%s takes %d damage."
@@ -1324,22 +1324,22 @@ msgstr "%s hangs on, On the Brink (%d%%)."
 msgid "%s resiste: no queda %s."
 msgstr "%s resists: not %s."
 
-#: scripts/combat/combat_controller.gd:1536 scripts/combat/combat_controller.gd:1553
+#: scripts/combat/combat_controller.gd:1541 scripts/combat/combat_controller.gd:1558
 #, c-format
 msgid "%s responde el golpe: %d a %s."
 msgstr "%s hits back: %d to %s."
 
-#: scripts/combat/combat_controller.gd:1453
+#: scripts/combat/combat_controller.gd:1458
 #, c-format
 msgid "%s sale de Al Borde, pero queda convaleciente."
 msgstr "%s is no longer On the Brink, but still convalescent."
 
-#: scripts/combat/combat_controller.gd:1279
+#: scripts/combat/combat_controller.gd:1284
 #, c-format
 msgid "%s sale de las sombras."
 msgstr "%s steps out of the shadows."
 
-#: scripts/combat/combat_controller.gd:759
+#: scripts/combat/combat_controller.gd:764
 #, c-format
 msgid "%s sale de su escondite."
 msgstr "%s comes out of hiding."
@@ -1354,7 +1354,7 @@ msgstr "%s gets over their breakdown."
 msgid "%s se aferra a la vida tras el colapso (%d%%)."
 msgstr "%s clings to life after the collapse (%d%%)."
 
-#: scripts/combat/combat_controller.gd:405
+#: scripts/combat/combat_controller.gd:410
 #, c-format
 msgid "%s se cambia el equipo y pierde el turno."
 msgstr "%s changes gear and loses the turn."
@@ -1369,12 +1369,12 @@ msgstr "%s says goodbye to the hacienda and takes the bus."
 msgid "%s se escapó, pero va dejando rastro: quedó marcado en el mapa."
 msgstr "%s got away, but it's leaving a trail: it is marked on the map."
 
-#: scripts/combat/combat_controller.gd:1256
+#: scripts/combat/combat_controller.gd:1261
 #, c-format
 msgid "%s se interpone y recibe el golpe dirigido a %s."
 msgstr "%s steps in and takes the hit meant for %s."
 
-#: scripts/combat/combat_controller.gd:316
+#: scripts/combat/combat_controller.gd:321
 #, c-format
 msgid "%s se pone en guardia (mitad de daño físico hasta su próximo turno)."
 msgstr "%s goes on guard (half physical damage until their next turn)."
@@ -1416,12 +1416,12 @@ msgstr "%s reaches Resolve %d."
 msgid "%s sube a resolución %d."
 msgstr "%s reaches Resolve %d."
 
-#: scripts/combat/combat_controller.gd:1416
+#: scripts/combat/combat_controller.gd:1421
 #, c-format
 msgid "%s suelta %s, pero %s ya no está ahí."
 msgstr "%s lets loose %s, but %s isn't there anymore."
 
-#: scripts/combat/combat_controller.gd:986
+#: scripts/combat/combat_controller.gd:991
 #, c-format
 msgid "%s suelta los %d colones que se había robado."
 msgstr "%s drops the %d colones it had stolen."
@@ -1451,27 +1451,27 @@ msgstr "%s has something to tell you."
 msgid "%s tiene susto: estrés +%d."
 msgstr "%s is spooked: stress +%d."
 
-#: scripts/combat/combat_controller.gd:1194
+#: scripts/combat/combat_controller.gd:1199
 #, c-format
 msgid "%s usa %s contra %s: -%d PV."
 msgstr "%s uses %s on %s: -%d HP."
 
-#: scripts/combat/combat_controller.gd:698
+#: scripts/combat/combat_controller.gd:703
 #, c-format
 msgid "%s usa %s → %s"
 msgstr "%s uses %s → %s"
 
-#: scripts/combat/combat_controller.gd:1582
+#: scripts/combat/combat_controller.gd:1587
 #, c-format
 msgid "%s usa %s → %s."
 msgstr "%s uses %s → %s."
 
-#: scripts/combat/combat_controller.gd:1287
+#: scripts/combat/combat_controller.gd:1292
 #, c-format
 msgid "%s usa %s%s."
 msgstr "%s uses %s%s."
 
-#: scripts/combat/combat_controller.gd:271 scripts/domain/camping_system.gd:249
+#: scripts/combat/combat_controller.gd:276 scripts/domain/camping_system.gd:249
 #, c-format
 msgid "%s usa %s."
 msgstr "%s uses %s."
@@ -1606,7 +1606,7 @@ msgstr "%s · rank %d/%d"
 msgid "%s — %s (%s, OpenGameArt)"
 msgstr "%s — %s (%s, OpenGameArt)"
 
-#: scripts/combat/combat_controller.gd:850
+#: scripts/combat/combat_controller.gd:855
 #, c-format
 msgid "%s — %s a %s ¡CRÍTICO! %d"
 msgstr "%s — %s on %s CRITICAL! %d"
@@ -1631,12 +1631,12 @@ msgstr "%s — %s, -%d–%d stress"
 msgid "%s — clic para ver"
 msgstr "%s — click to see it"
 
-#: scripts/combat/combat_controller.gd:175
+#: scripts/combat/combat_controller.gd:176
 #, c-format
 msgid "%s%s bloquea el paso."
 msgstr "%s%s blocks the way."
 
-#: scripts/combat/combat_controller.gd:175
+#: scripts/combat/combat_controller.gd:176
 #, c-format
 msgid "%s%s bloquean el paso."
 msgstr "%s%s block the way."
@@ -1884,7 +1884,7 @@ msgid_plural "+%d espacios en la alforja"
 msgstr[0] "+%d saddlebag slot"
 msgstr[1] "+%d saddlebag slots"
 
-#: scripts/combat/combat_controller.gd:465 scripts/combat/combat_controller.gd:1945 scripts/expedition/expedition_screen.gd:839
+#: scripts/combat/combat_controller.gd:470 scripts/combat/combat_controller.gd:1950 scripts/expedition/expedition_screen.gd:839
 #, c-format
 msgid "+%d estrés"
 msgstr "+%d stress"
@@ -2246,7 +2246,7 @@ msgstr "Sharpen"
 msgid "Agua"
 msgstr "Water"
 
-#: scripts/combat/combat_controller.gd:1752
+#: scripts/combat/combat_controller.gd:1757
 msgid "Aguanta"
 msgstr "Holds"
 
@@ -2579,7 +2579,7 @@ msgstr "Tend to %s"
 msgid "Atrás →"
 msgstr "Back →"
 
-#: scripts/combat/combat_controller.gd:957
+#: scripts/combat/combat_controller.gd:962
 msgid "avanza"
 msgstr "moves up"
 
@@ -3589,11 +3589,11 @@ msgstr "Leave it for later"
 msgid "Dentro y fuera de combate (en combate gasta el turno)"
 msgstr "In and out of combat (in combat it uses the turn)"
 
-#: scripts/combat/combat_controller.gd:638 scripts/domain/records.gd:111
+#: scripts/combat/combat_controller.gd:643 scripts/domain/records.gd:111
 msgid "Derrota"
 msgstr "Defeat"
 
-#: scripts/combat/combat_controller.gd:644
+#: scripts/combat/combat_controller.gd:649
 msgid "Derrota. La hacienda guarda silencio."
 msgstr "Defeat. The hacienda keeps its silence."
 
@@ -4192,7 +4192,7 @@ msgstr "They light the campfire (-1 firewood)."
 msgid "Encuentran: %s."
 msgstr "Found: %s."
 
-#: scripts/combat/combat_controller.gd:170
+#: scripts/combat/combat_controller.gd:171
 msgid "Enemigo de élite. "
 msgstr "Elite enemy. "
 
@@ -4359,7 +4359,7 @@ msgstr "Dodge"
 msgid "Esq %d"
 msgstr "Dodge %d"
 
-#: scripts/autoload/game_state.gd:236 scripts/combat/combat_controller.gd:1298 scripts/hacienda/hacienda_hub.gd:1468
+#: scripts/autoload/game_state.gd:236 scripts/combat/combat_controller.gd:1303 scripts/hacienda/hacienda_hub.gd:1468
 msgid "Esquiva"
 msgstr "Dodge"
 
@@ -4513,7 +4513,7 @@ msgstr "F1 opens and closes it"
 msgid "F2 abre y cierra · 1–%d cambian de libro · flechas, la lista"
 msgstr "F2 opens and closes · 1–%d switch books · arrows, the list"
 
-#: scripts/combat/combat_controller.gd:800 scripts/combat/combat_controller.gd:1418
+#: scripts/combat/combat_controller.gd:805 scripts/combat/combat_controller.gd:1423
 msgid "Falla"
 msgstr "Miss"
 
@@ -5296,7 +5296,7 @@ msgstr "The key is complete. Region bosses still to beat: %d (%d so far)."
 msgid "La lleva"
 msgstr "Equipped"
 
-#: scripts/combat/combat_controller.gd:1358
+#: scripts/combat/combat_controller.gd:1363
 #, c-format
 msgid "La luz baja a %d."
 msgstr "The light drops to %d."
@@ -5395,11 +5395,11 @@ msgstr "The game saves itself."
 msgid "La pelea empieza de nuevo desde la primera ronda."
 msgstr "The fight starts over from the first round."
 
-#: scripts/combat/combat_controller.gd:454
+#: scripts/combat/combat_controller.gd:459
 msgid "La pelea se alarga y los nervios no dan más."
 msgstr "The fight drags on and nerves are giving out."
 
-#: scripts/combat/combat_controller.gd:452
+#: scripts/combat/combat_controller.gd:457
 msgid "La pelea se está alargando: la cuadrilla empieza a desesperarse."
 msgstr "The fight is dragging on: the crew is starting to lose hope."
 
@@ -5520,7 +5520,7 @@ msgstr "Firewood: %d. Making camp uses one: they eat, use camp skills (%d respit
 msgid "Listo"
 msgstr "Done"
 
-#: scripts/combat/combat_controller.gd:1654
+#: scripts/combat/combat_controller.gd:1659
 msgid "llama refuerzos"
 msgstr "calls for reinforcements"
 
@@ -5657,7 +5657,7 @@ msgstr "Enemies drop loot %s often"
 msgid "Los logros quedan guardados aparte: valen para todas las campañas."
 msgstr "Achievements are kept separately: they count for every campaign."
 
-#: scripts/combat/combat_controller.gd:1117
+#: scripts/combat/combat_controller.gd:1122
 msgid "Los reflejos se deshacen en la niebla."
 msgstr "The reflections melt into the fog."
 
@@ -7335,11 +7335,11 @@ msgstr "Resolve [b]%d[/b] · %s (%s)"
 msgid "Resultado"
 msgstr "Result"
 
-#: scripts/combat/combat_controller.gd:356 scripts/expedition/expedition_screen.gd:2030
+#: scripts/combat/combat_controller.gd:361 scripts/expedition/expedition_screen.gd:2030
 msgid "Retirada"
 msgstr "Retreat"
 
-#: scripts/combat/combat_controller.gd:957
+#: scripts/combat/combat_controller.gd:962
 msgid "retrocede"
 msgstr "falls back"
 
@@ -7520,7 +7520,7 @@ msgstr[1] "It is keeping %d to itself."
 msgid "se le pegó"
 msgstr "picked up"
 
-#: scripts/combat/combat_controller.gd:1364
+#: scripts/combat/combat_controller.gd:1369
 #, c-format
 msgid "Se llevó %d colones."
 msgstr "Took %d colones."
@@ -7687,7 +7687,7 @@ msgstr "Mute"
 msgid "Sin %s no hay historia: tiene que ir en la cuadrilla."
 msgstr "Without %s there is no story: they have to be in the crew."
 
-#: scripts/combat/combat_controller.gd:1099
+#: scripts/combat/combat_controller.gd:1104
 #, c-format
 msgid "Sin %s, los demás se deshacen en ceniza."
 msgstr "Without %s, the rest crumble into ash."
@@ -8064,7 +8064,7 @@ msgstr "%s's turn — a skill, an item from the saddlebag, or a change of gear (
 msgid "Turno de %s."
 msgstr "%s's turn."
 
-#: scripts/combat/combat_controller.gd:559 scripts/combat/combat_controller.gd:603
+#: scripts/combat/combat_controller.gd:564 scripts/combat/combat_controller.gd:608
 #, c-format
 msgid "Turno: %s"
 msgstr "Turn: %s"
@@ -8314,11 +8314,11 @@ msgstr "Newer version"
 msgid "Veterano"
 msgstr "Veteran"
 
-#: scripts/combat/combat_controller.gd:638
+#: scripts/combat/combat_controller.gd:643
 msgid "Victoria"
 msgstr "Victory"
 
-#: scripts/combat/combat_controller.gd:642
+#: scripts/combat/combat_controller.gd:647
 msgid "Victoria. Cae el último enemigo."
 msgstr "Victory. The last enemy falls."
 
@@ -8551,50 +8551,50 @@ msgstr "Everything on the stall is sold. Next week the Market brings other acces
 msgid "Ya sobrevivió %d golpe(s) de gracia en esta expedición."
 msgstr "Already survived a Last Breath roll %d time(s) this expedition."
 
-#: scripts/combat/combat_controller.gd:1147
+#: scripts/combat/combat_controller.gd:1152
 msgid "Zarpazo"
 msgstr "Claw Swipe"
 
-#: scripts/combat/combat_controller.gd:1428
+#: scripts/combat/combat_controller.gd:1433
 #, c-format
 msgid "¡%s estaba santiguado: el golpe no le hace nada!"
 msgstr "%s was warded: the blow does nothing!"
 
-#: scripts/combat/combat_controller.gd:1622
+#: scripts/combat/combat_controller.gd:1627
 #, c-format
 msgid "¡%s pitó: llegan refuerzos! %s."
 msgstr "%s whistled and here come reinforcements! %s."
 
-#: scripts/combat/combat_controller.gd:1402
+#: scripts/combat/combat_controller.gd:1407
 #, c-format
 msgid "¡%s prepara %s! %s"
 msgstr "%s is winding up %s! %s"
 
-#: scripts/combat/combat_controller.gd:1636
+#: scripts/combat/combat_controller.gd:1641
 #, c-format
 msgid "¡%s se escapa! Ya no lo van a alcanzar."
 msgstr "%s gets away! There is no catching it now."
 
-#: scripts/combat/combat_controller.gd:827
+#: scripts/combat/combat_controller.gd:832
 #, c-format
 msgid "¡%s se santiguó: el golpe no le hace nada!"
 msgstr "%s was warded: the blow does nothing!"
 
-#: scripts/combat/combat_controller.gd:278
+#: scripts/combat/combat_controller.gd:283
 #, c-format
 msgid "¡%s se santiguó: no le hace nada!"
 msgstr "%s was warded: it does nothing!"
 
-#: scripts/combat/combat_controller.gd:1196
+#: scripts/combat/combat_controller.gd:1201
 #, c-format
 msgid "¡A %s!"
 msgstr "At %s!"
 
-#: scripts/combat/combat_controller.gd:960
+#: scripts/combat/combat_controller.gd:965
 msgid "¡Atrás!"
 msgstr "Back!"
 
-#: scripts/combat/combat_controller.gd:960
+#: scripts/combat/combat_controller.gd:965
 msgid "¡Avanza!"
 msgstr "Forward!"
 
@@ -8613,21 +8613,21 @@ msgstr "They hunted down the %s!"
 msgid "¡Combo listo! «%s» contra %s."
 msgstr "Combo ready! \"%s\" on %s."
 
-#: scripts/combat/combat_controller.gd:869
+#: scripts/combat/combat_controller.gd:874
 #, c-format
 msgid "¡Combo! %s"
 msgstr "Combo! %s"
 
-#: scripts/combat/combat_controller.gd:866
+#: scripts/combat/combat_controller.gd:871
 #, c-format
 msgid "¡Combo! %s: %s."
 msgstr "Combo! %s: %s."
 
-#: scripts/combat/combat_controller.gd:1322
+#: scripts/combat/combat_controller.gd:1327
 msgid "¡Crítico!"
 msgstr "Critical!"
 
-#: scripts/combat/combat_controller.gd:166
+#: scripts/combat/combat_controller.gd:167
 msgid "¡Emboscada nocturna! "
 msgstr "Night ambush! "
 
@@ -8639,15 +8639,15 @@ msgstr "Night ambush! Something steps out of the dark."
 msgid "¡Emboscada!"
 msgstr "Ambush!"
 
-#: scripts/combat/combat_controller.gd:1757
+#: scripts/combat/combat_controller.gd:1762
 msgid "¡Empujado!"
 msgstr "Shoved!"
 
-#: scripts/combat/combat_controller.gd:1757
+#: scripts/combat/combat_controller.gd:1762
 msgid "¡Jalado!"
 msgstr "Pulled!"
 
-#: scripts/combat/combat_controller.gd:168
+#: scripts/combat/combat_controller.gd:169
 msgid "¡Jefe! "
 msgstr "Boss! "
 
@@ -8664,19 +8664,19 @@ msgstr "The trap springs!"
 msgid "¡Los agarraron desprevenidos en la %s!"
 msgstr "Caught off guard! Light: %s."
 
-#: scripts/combat/combat_controller.gd:1407
+#: scripts/combat/combat_controller.gd:1412
 msgid "¡Prepara algo!"
 msgstr "Winding up!"
 
-#: scripts/combat/combat_controller.gd:343
+#: scripts/combat/combat_controller.gd:348
 msgid "¡Retirada! La cuadrilla sale de la pelea como puede."
 msgstr "Retreat! The crew gets out of the fight any way it can."
 
-#: scripts/combat/combat_controller.gd:1757
+#: scripts/combat/combat_controller.gd:1762
 msgid "¡Revuelto!"
 msgstr "Shuffled!"
 
-#: scripts/combat/combat_controller.gd:1639
+#: scripts/combat/combat_controller.gd:1644
 msgid "¡Se escapó!"
 msgstr "It got away!"
 
@@ -8734,7 +8734,7 @@ msgstr "Last played: %s"
 msgid "Últimas flores: semana %d."
 msgstr "Last flowers: week %d."
 
-#: scripts/combat/combat_controller.gd:532
+#: scripts/combat/combat_controller.gd:537
 #, c-format
 msgid "— Ronda %d —"
 msgstr "— Round %d —"
@@ -10013,6 +10013,31 @@ msgid "{name}, yo le iba a pedir perdón. Mañana."
 msgstr "{name}, I was going to say I'm sorry. Tomorrow."
 
 #: data/barks.json
+msgctxt "data:barks:lines.todos_fight_start_1:text"
+msgid "Ahí vienen. Y ni saludaron."
+msgstr "Here they come. Not even a hello."
+
+#: data/barks.json
+msgctxt "data:barks:lines.todos_fight_start_2:text"
+msgid "Bueno. Otra vez con lo mismo."
+msgstr "Well. Here we go again."
+
+#: data/barks.json
+msgctxt "data:barks:lines.todos_fight_start_3:text"
+msgid "Nadie haga bulla. Ah, ya nos vieron."
+msgstr "Nobody make a sound. Ah, they've seen us."
+
+#: data/barks.json
+msgctxt "data:barks:lines.todos_fight_start_4:text"
+msgid "¿Y si les decimos que nos equivocamos de casa?"
+msgstr "What if we say we got the wrong house?"
+
+#: data/barks.json
+msgctxt "data:barks:lines.todos_fight_start_5:text"
+msgid "Cierren filas, que esto se pone feo."
+msgstr "Close ranks, this is about to get ugly."
+
+#: data/barks.json
 msgctxt "data:barks:lines.campesino_crit_dealt_1:text"
 msgid "¡Chapeado, y sin cobrar el jornal!"
 msgstr "Field cleared, and I haven't even been paid!"
@@ -10086,6 +10111,66 @@ msgstr "I've worked for worse foremen."
 msgctxt "data:barks:lines.campesino_virtud_1:text"
 msgid "A mí me ha llovido más feo, y coseché."
 msgstr "I've seen worse rain, and I got the crop in."
+
+#: data/barks.json
+msgctxt "data:barks:lines.campesino_fight_start_1:text"
+msgid "Otro lote que chapear. Vamos, pues."
+msgstr "Another lot to clear. Let's get to it."
+
+#: data/barks.json
+msgctxt "data:barks:lines.campesino_fight_start_2:text"
+msgid "Buenas. ¿Vienen a trabajar o a estorbar?"
+msgstr "Morning. Here to work, or to get in the way?"
+
+#: data/barks.json
+msgctxt "data:barks:lines.campesino_signature_1:text"
+msgid "Esto se hace despacio y una sola vez."
+msgstr "You do this slowly, and only once."
+
+#: data/barks.json
+msgctxt "data:barks:lines.campesino_signature_2:text"
+msgid "Jornada larga, golpe corto."
+msgstr "Long day, short swing."
+
+#: data/barks.json
+msgctxt "data:barks:lines.campesino_quebranto_1:text"
+msgid "El machete me tiembla. Y eso que no hay viento."
+msgstr "The machete is shaking. And there's no wind."
+
+#: data/barks.json
+msgctxt "data:barks:lines.campesino_quebranto_2:text"
+msgid "Siembre lo que siembre, aquí solo sale piedra."
+msgstr "Whatever I plant, all that comes up is stone."
+
+#: data/barks.json
+msgctxt "data:barks:lines.campesino_quebranto_3:text"
+msgid "¡Me deben veinte años de jornal! ¡Los cobro hoy!"
+msgstr "I'm owed twenty years of wages! I collect today!"
+
+#: data/barks.json
+msgctxt "data:barks:lines.campesino_quebrado_1:text"
+msgid "Algo anda en la milpa. No voy a ver qué."
+msgstr "Something's in the cornfield. I'm not going to look."
+
+#: data/barks.json
+msgctxt "data:barks:lines.campesino_quebrado_2:text"
+msgid "Otro surco. ¿Y para quién?"
+msgstr "Another furrow. And who for?"
+
+#: data/barks.json
+msgctxt "data:barks:lines.campesino_quebrado_3:text"
+msgid "¡Chapeo parejo! ¡No pregunto de quién es!"
+msgstr "I'm clearing it all! I don't ask whose it is!"
+
+#: data/barks.json
+msgctxt "data:barks:lines.campesino_bond_compadres_1:text"
+msgid "{name} jala parejo. Con gente así se siembra."
+msgstr "{name} pulls their weight. You can plant with that."
+
+#: data/barks.json
+msgctxt "data:barks:lines.campesino_bond_pleito_1:text"
+msgid "{name} deja el surco a medias. Yo eso no lo tapo."
+msgstr "{name} leaves the row half done. I won't cover for it."
 
 #: data/barks.json
 msgctxt "data:barks:lines.abuela_crit_dealt_1:text"
@@ -10163,6 +10248,66 @@ msgid "Yo crié a siete. Esto es un martes."
 msgstr "I raised seven. This is a Tuesday."
 
 #: data/barks.json
+msgctxt "data:barks:lines.abuela_fight_start_1:text"
+msgid "¿Y esa facha? ¿Así salen a la calle?"
+msgstr "Dressed like that? You go out like that?"
+
+#: data/barks.json
+msgctxt "data:barks:lines.abuela_fight_start_2:text"
+msgid "Límpiense los pies antes de venir a asustar."
+msgstr "Wipe your feet before you come in here haunting."
+
+#: data/barks.json
+msgctxt "data:barks:lines.abuela_signature_1:text"
+msgid "¡A comer! Y nadie se me levanta sin terminar."
+msgstr "Time to eat! Nobody gets up until they finish."
+
+#: data/barks.json
+msgctxt "data:barks:lines.abuela_signature_2:text"
+msgid "Sopita caliente. Soplen, que quema."
+msgstr "Nice hot soup. Blow on it, it burns."
+
+#: data/barks.json
+msgctxt "data:barks:lines.abuela_quebranto_1:text"
+msgid "Los cuento y me falta uno. Siempre me falta uno."
+msgstr "I count them and one is missing. Always one missing."
+
+#: data/barks.json
+msgctxt "data:barks:lines.abuela_quebranto_2:text"
+msgid "Puse la mesa para todos. Ya no va a venir nadie."
+msgstr "I set the table for everyone. No one is coming now."
+
+#: data/barks.json
+msgctxt "data:barks:lines.abuela_quebranto_3:text"
+msgid "¡Se acabó el cariño! ¡Hagan fila, malcriados!"
+msgstr "No more sweetness! Line up, you brats!"
+
+#: data/barks.json
+msgctxt "data:barks:lines.abuela_quebrado_1:text"
+msgid "No abran. Esa no es voz de la familia."
+msgstr "Don't open it. That voice isn't family."
+
+#: data/barks.json
+msgctxt "data:barks:lines.abuela_quebrado_2:text"
+msgid "Se me enfrió la olla. Y las ganas."
+msgstr "The pot went cold on me. So did I."
+
+#: data/barks.json
+msgctxt "data:barks:lines.abuela_quebrado_3:text"
+msgid "¡A mí no me levanten la voz! ¡Ni la sábana!"
+msgstr "Don't you raise your voice at me! Or your bedsheet!"
+
+#: data/barks.json
+msgctxt "data:barks:lines.abuela_bond_compadres_1:text"
+msgid "{name}, venga, que le guardé el plato más lleno."
+msgstr "{name}, come here, I saved you the fullest plate."
+
+#: data/barks.json
+msgctxt "data:barks:lines.abuela_bond_pleito_1:text"
+msgid "{name}, a usted hoy le toca la sopa fría."
+msgstr "{name}, you get the cold soup today."
+
+#: data/barks.json
 msgctxt "data:barks:lines.tecnologo_crit_dealt_1:text"
 msgid "¡Crítico en producción, mae!"
 msgstr "Critical in production, mae!"
@@ -10236,6 +10381,66 @@ msgstr "Mae, who gave that thing admin rights?"
 msgctxt "data:barks:lines.tecnologo_virtud_1:text"
 msgid "Reinicié por dentro. Ahora sí corro fino."
 msgstr "Rebooted myself. Running smooth now."
+
+#: data/barks.json
+msgctxt "data:barks:lines.tecnologo_fight_start_1:text"
+msgid "Mae, ¿esto venía en los términos y condiciones?"
+msgstr "Mae, was this in the terms and conditions?"
+
+#: data/barks.json
+msgctxt "data:barks:lines.tecnologo_fight_start_2:text"
+msgid "Escaneando… Sí, feos. Confirmado."
+msgstr "Scanning… Yes, ugly. Confirmed."
+
+#: data/barks.json
+msgctxt "data:barks:lines.tecnologo_signature_1:text"
+msgid "Despegá, chiquito. Y no te me caigás."
+msgstr "Take off, little guy. And don't you crash on me."
+
+#: data/barks.json
+msgctxt "data:barks:lines.tecnologo_signature_2:text"
+msgid "Dron arriba. Sonrían, que esto va para la nube."
+msgstr "Drone's up. Smile, this is going to the cloud."
+
+#: data/barks.json
+msgctxt "data:barks:lines.tecnologo_quebranto_1:text"
+msgid "Nos están escuchando, mae. Apaguen todo. ¡Todo!"
+msgstr "They're listening to us, mae. Turn it all off. All!"
+
+#: data/barks.json
+msgctxt "data:barks:lines.tecnologo_quebranto_2:text"
+msgid "No hay respaldo, mae. Nunca hubo respaldo."
+msgstr "There's no backup, mae. There never was a backup."
+
+#: data/barks.json
+msgctxt "data:barks:lines.tecnologo_quebranto_3:text"
+msgid "¡Subo a producción sin probar! ¡¿Y qué?!"
+msgstr "I'm pushing to production untested! So what?!"
+
+#: data/barks.json
+msgctxt "data:barks:lines.tecnologo_quebrado_1:text"
+msgid "Esa sombra va con retraso, mae. No es la mía."
+msgstr "That shadow is lagging, mae. It isn't mine."
+
+#: data/barks.json
+msgctxt "data:barks:lines.tecnologo_quebrado_2:text"
+msgid "Cargando… cargando… ¿para qué?"
+msgstr "Loading… loading… what for?"
+
+#: data/barks.json
+msgctxt "data:barks:lines.tecnologo_quebrado_3:text"
+msgid "¡Todo en mayúsculas, mae! ¡Todo!"
+msgstr "All caps, mae! Everything!"
+
+#: data/barks.json
+msgctxt "data:barks:lines.tecnologo_bond_compadres_1:text"
+msgid "{name}, te paso la clave del wifi. Esto va en serio."
+msgstr "{name}, here's my wifi password. This is serious."
+
+#: data/barks.json
+msgctxt "data:barks:lines.tecnologo_bond_pleito_1:text"
+msgid "{name}, te silencié. Por tiempo indefinido."
+msgstr "{name}, I muted you. Indefinitely."
 
 #: data/barks.json
 msgctxt "data:barks:lines.montador_crit_dealt_1:text"
@@ -10313,6 +10518,66 @@ msgid "Se me quitó el temblor. ¡Abran el portón!"
 msgstr "I've stopped shaking. Open the gate!"
 
 #: data/barks.json
+msgctxt "data:barks:lines.montador_fight_start_1:text"
+msgid "¡Señoras y señores, la primera monta!"
+msgstr "Ladies and gentlemen, the first ride!"
+
+#: data/barks.json
+msgctxt "data:barks:lines.montador_fight_start_2:text"
+msgid "¿Quién compró boleto? ¡Esto apenas empieza!"
+msgstr "Who bought a ticket? We're just getting started!"
+
+#: data/barks.json
+msgctxt "data:barks:lines.montador_signature_1:text"
+msgid "¡Suéltenlo, que ya me monté!"
+msgstr "Let him loose, I'm already on!"
+
+#: data/barks.json
+msgctxt "data:barks:lines.montador_signature_2:text"
+msgid "¡Agárrense el sombrero, que voy de frente!"
+msgstr "Hold on to your hats, I'm going straight in!"
+
+#: data/barks.json
+msgctxt "data:barks:lines.montador_quebranto_1:text"
+msgid "Ese toro ya me conoce. Me está esperando a mí."
+msgstr "That bull knows me. It's me he's waiting for."
+
+#: data/barks.json
+msgctxt "data:barks:lines.montador_quebranto_2:text"
+msgid "Ya no oigo al público. Creo que se fueron todos."
+msgstr "I can't hear the crowd. I think they all went home."
+
+#: data/barks.json
+msgctxt "data:barks:lines.montador_quebranto_3:text"
+msgid "¡Suelten los toros! ¡Todos! ¡Todos juntos!"
+msgstr "Turn the bulls loose! All of them! All at once!"
+
+#: data/barks.json
+msgctxt "data:barks:lines.montador_quebrado_1:text"
+msgid "¿Y la barrera? ¿Dónde quedó la barrera?"
+msgstr "Where's the fence? Where did the fence go?"
+
+#: data/barks.json
+msgctxt "data:barks:lines.montador_quebrado_2:text"
+msgid "Ocho segundos. Y después, nada."
+msgstr "Eight seconds. And after that, nothing."
+
+#: data/barks.json
+msgctxt "data:barks:lines.montador_quebrado_3:text"
+msgid "¡Más duro! ¡Que la gradería no oye!"
+msgstr "Louder! The stands can't hear you!"
+
+#: data/barks.json
+msgctxt "data:barks:lines.montador_bond_compadres_1:text"
+msgid "{name} me quitó el toro de encima. ¡Un aplauso!"
+msgstr "{name} got the bull off me. Give them a hand!"
+
+#: data/barks.json
+msgctxt "data:barks:lines.montador_bond_pleito_1:text"
+msgid "{name} me abrió el portón antes de tiempo. Lo vi."
+msgstr "{name} opened my gate too early. I saw it."
+
+#: data/barks.json
 msgctxt "data:barks:lines.guachiman_crit_dealt_1:text"
 msgid "¡Circulando! ¡Aquí no se puede parquear!"
 msgstr "Move along! No parking here!"
@@ -10386,6 +10651,66 @@ msgstr "Good evening. And you're here with…?"
 msgctxt "data:barks:lines.guachiman_virtud_1:text"
 msgid "Turno doble. Esto ya ni me asusta: me aburre."
 msgstr "Double shift. This doesn't scare me now: it bores me."
+
+#: data/barks.json
+msgctxt "data:barks:lines.guachiman_fight_start_1:text"
+msgid "Alto ahí. ¿Motivo de la visita?"
+msgstr "Stop right there. Reason for your visit?"
+
+#: data/barks.json
+msgctxt "data:barks:lines.guachiman_fight_start_2:text"
+msgid "Propiedad privada. Se me retiran, por favor."
+msgstr "Private property. Move along, please."
+
+#: data/barks.json
+msgctxt "data:barks:lines.guachiman_signature_1:text"
+msgid "Detrás de mí, jefe. Esta zona está vigilada."
+msgstr "Behind me, chief. This area is under watch."
+
+#: data/barks.json
+msgctxt "data:barks:lines.guachiman_signature_2:text"
+msgid "Por aquí no pasa nadie. Ni con cita."
+msgstr "Nobody gets through here. Not even by appointment."
+
+#: data/barks.json
+msgctxt "data:barks:lines.guachiman_quebranto_1:text"
+msgid "Hay un nombre de más en la lista. Y es mi letra."
+msgstr "There's an extra name on the list. In my handwriting."
+
+#: data/barks.json
+msgctxt "data:barks:lines.guachiman_quebranto_2:text"
+msgid "Treinta años cuidando, y nunca hubo nada adentro."
+msgstr "Thirty years on guard, and there was nothing inside."
+
+#: data/barks.json
+msgctxt "data:barks:lines.guachiman_quebranto_3:text"
+msgid "¡Se cerró el portón! ¡De aquí no sale nadie!"
+msgstr "The gate is shut! Nobody leaves!"
+
+#: data/barks.json
+msgctxt "data:barks:lines.guachiman_quebrado_1:text"
+msgid "Alguien firmó la bitácora. Hoy. A esta hora."
+msgstr "Someone signed the logbook. Today. At this hour."
+
+#: data/barks.json
+msgctxt "data:barks:lines.guachiman_quebrado_2:text"
+msgid "Nadie viene a relevarme. Ya ni pregunto."
+msgstr "No one's coming to relieve me. I've stopped asking."
+
+#: data/barks.json
+msgctxt "data:barks:lines.guachiman_quebrado_3:text"
+msgid "¡Yo soy la autoridad! ¡La única que queda!"
+msgstr "I'm the authority! The only one left!"
+
+#: data/barks.json
+msgctxt "data:barks:lines.guachiman_bond_compadres_1:text"
+msgid "{name} entra sin cédula. Orden mía, jefe."
+msgstr "{name} gets in without ID. My orders, chief."
+
+#: data/barks.json
+msgctxt "data:barks:lines.guachiman_bond_pleito_1:text"
+msgid "{name}, queda en el reporte. Con hora y firma."
+msgstr "{name}, this goes in the report. Timed and signed."
 
 #: data/barks.json
 msgctxt "data:barks:lines.medica_josefina_crit_dealt_1:text"
@@ -10463,6 +10788,66 @@ msgid "Pulso firme. Que pase el siguiente."
 msgstr "Steady hands. Send in the next one."
 
 #: data/barks.json
+msgctxt "data:barks:lines.medica_josefina_fight_start_1:text"
+msgid "Siguiente. ¿Trae orden de referencia?"
+msgstr "Next. Do you have a referral?"
+
+#: data/barks.json
+msgctxt "data:barks:lines.medica_josefina_fight_start_2:text"
+msgid "Cuadro clínico: feo, hostil y sin cita."
+msgstr "Clinical picture: ugly, hostile and no appointment."
+
+#: data/barks.json
+msgctxt "data:barks:lines.medica_josefina_signature_1:text"
+msgid "Respire. Esto arde, y es buena señal."
+msgstr "Breathe. This stings, and that's a good sign."
+
+#: data/barks.json
+msgctxt "data:barks:lines.medica_josefina_signature_2:text"
+msgid "Quédese conmigo. Es orden médica."
+msgstr "Stay with me. Doctor's orders."
+
+#: data/barks.json
+msgctxt "data:barks:lines.medica_josefina_quebranto_1:text"
+msgid "Ya me lavé las manos. Me las lavé. Me las lavé."
+msgstr "I washed my hands. I washed them. I washed them."
+
+#: data/barks.json
+msgctxt "data:barks:lines.medica_josefina_quebranto_2:text"
+msgid "Todos los pronósticos me dan lo mismo: no."
+msgstr "Every prognosis comes out the same: no."
+
+#: data/barks.json
+msgctxt "data:barks:lines.medica_josefina_quebranto_3:text"
+msgid "¡Opero aquí mismo! ¡Y sin anestesia!"
+msgstr "I'm operating right here! And no anesthesia!"
+
+#: data/barks.json
+msgctxt "data:barks:lines.medica_josefina_quebrado_1:text"
+msgid "¿De quién es ese pulso? Me sobra uno."
+msgstr "Whose pulse is that? I have one too many."
+
+#: data/barks.json
+msgctxt "data:barks:lines.medica_josefina_quebrado_2:text"
+msgid "Suturo y se abre. Suturo y se abre."
+msgstr "I stitch and it opens. I stitch and it opens."
+
+#: data/barks.json
+msgctxt "data:barks:lines.medica_josefina_quebrado_3:text"
+msgid "¡Bisturí! ¡No, el grande!"
+msgstr "Scalpel! No, the big one!"
+
+#: data/barks.json
+msgctxt "data:barks:lines.medica_josefina_bond_compadres_1:text"
+msgid "{name} tiene mi número personal. Nadie lo tiene."
+msgstr "{name} has my private number. Nobody has it."
+
+#: data/barks.json
+msgctxt "data:barks:lines.medica_josefina_bond_pleito_1:text"
+msgid "{name}, para usted hay cita en ocho meses."
+msgstr "{name}, I can fit you in eight months from now."
+
+#: data/barks.json
 msgctxt "data:barks:lines.curandero_crit_dealt_1:text"
 msgid "¡Andaba salado, y ahora además golpeado!"
 msgstr "You were jinxed before. Now you're jinxed and bruised!"
@@ -10536,6 +10921,66 @@ msgstr "Ooh. One cleansing won't be enough for that one."
 msgctxt "data:barks:lines.curandero_virtud_1:text"
 msgid "Se me quitó el peso. Alguien rezó por mí."
 msgstr "The weight is gone. Somebody prayed for me."
+
+#: data/barks.json
+msgctxt "data:barks:lines.curandero_fight_start_1:text"
+msgid "Uy, qué vibra más fea. Eso se cobra aparte."
+msgstr "Ooh, what a nasty vibe. That costs extra."
+
+#: data/barks.json
+msgctxt "data:barks:lines.curandero_fight_start_2:text"
+msgid "Traigo ruda, guaro y muy poca paciencia."
+msgstr "I've got rue, guaro and very little patience."
+
+#: data/barks.json
+msgctxt "data:barks:lines.curandero_signature_1:text"
+msgid "Un rezo largo, que el corto no pega."
+msgstr "A long prayer. The short one doesn't take."
+
+#: data/barks.json
+msgctxt "data:barks:lines.curandero_signature_2:text"
+msgid "Repitan conmigo. Quien se ría paga doble."
+msgstr "Repeat after me. Anyone who laughs pays double."
+
+#: data/barks.json
+msgctxt "data:barks:lines.curandero_quebranto_1:text"
+msgid "Me hicieron un trabajo. Lo huelo en la ropa."
+msgstr "Someone put a hex on me. I smell it in my clothes."
+
+#: data/barks.json
+msgctxt "data:barks:lines.curandero_quebranto_2:text"
+msgid "Nadie me dijo quién cura a quien cura."
+msgstr "No one ever told me who heals the healer."
+
+#: data/barks.json
+msgctxt "data:barks:lines.curandero_quebranto_3:text"
+msgid "¡Ahora el mal de ojo lo echo yo!"
+msgstr "Now I'm the one giving the evil eye!"
+
+#: data/barks.json
+msgctxt "data:barks:lines.curandero_quebrado_1:text"
+msgid "No pisen esa sombra. No es de nosotros."
+msgstr "Don't step on that shadow. It isn't ours."
+
+#: data/barks.json
+msgctxt "data:barks:lines.curandero_quebrado_2:text"
+msgid "Ni la ruda prende. Con eso les digo todo."
+msgstr "Even the rue won't light. That says it all."
+
+#: data/barks.json
+msgctxt "data:barks:lines.curandero_quebrado_3:text"
+msgid "¡Que vengan! ¡Tengo conjuros sin estrenar!"
+msgstr "Let them come! I've got spells I've never used!"
+
+#: data/barks.json
+msgctxt "data:barks:lines.curandero_bond_compadres_1:text"
+msgid "A {name} no le cobro la limpia. Casi nunca."
+msgstr "I don't charge {name} for a cleansing. Hardly ever."
+
+#: data/barks.json
+msgctxt "data:barks:lines.curandero_bond_pleito_1:text"
+msgid "{name}, para usted la consulta subió."
+msgstr "{name}, my rates just went up. For you."
 
 #: data/barks.json
 msgctxt "data:barks:lines.exorcista_crit_dealt_1:text"
@@ -10613,6 +11058,66 @@ msgid "Dudas tengo. Miedo ya no."
 msgstr "Doubts I have. Fear, not anymore."
 
 #: data/barks.json
+msgctxt "data:barks:lines.exorcista_fight_start_1:text"
+msgid "En el nombre del barrio: desalojen."
+msgstr "In the name of the neighborhood: clear out."
+
+#: data/barks.json
+msgctxt "data:barks:lines.exorcista_fight_start_2:text"
+msgid "¿Cuántos son? Traje agua bendita para dos."
+msgstr "How many? I brought holy water for two."
+
+#: data/barks.json
+msgctxt "data:barks:lines.exorcista_signature_1:text"
+msgid "Nadie pise la raya. Lo digo en serio."
+msgstr "Nobody step on the line. I mean it."
+
+#: data/barks.json
+msgctxt "data:barks:lines.exorcista_signature_2:text"
+msgid "Círculo cerrado. Que toquen, si quieren."
+msgstr "Circle's closed. Let them knock, if they like."
+
+#: data/barks.json
+msgctxt "data:barks:lines.exorcista_quebranto_1:text"
+msgid "Toqué la puerta. Me contestó mi propia voz."
+msgstr "I knocked on the door. My own voice answered."
+
+#: data/barks.json
+msgctxt "data:barks:lines.exorcista_quebranto_2:text"
+msgid "Recé toda la noche. Del otro lado colgaron."
+msgstr "I prayed all night. The other end hung up."
+
+#: data/barks.json
+msgctxt "data:barks:lines.exorcista_quebranto_3:text"
+msgid "¡Se acabó el agua bendita! ¡Ahora va a mano!"
+msgstr "We're out of holy water! Now it's by hand!"
+
+#: data/barks.json
+msgctxt "data:barks:lines.exorcista_quebrado_1:text"
+msgid "No digan mi nombre. Aquí no."
+msgstr "Don't say my name. Not here."
+
+#: data/barks.json
+msgctxt "data:barks:lines.exorcista_quebrado_2:text"
+msgid "Amén. O lo que sea que sirva."
+msgstr "Amen. Or whatever still works."
+
+#: data/barks.json
+msgctxt "data:barks:lines.exorcista_quebrado_3:text"
+msgid "¡Todos de rodillas! ¡Vivos y muertos, me da igual!"
+msgstr "On your knees! Living or dead, I don't care!"
+
+#: data/barks.json
+msgctxt "data:barks:lines.exorcista_bond_compadres_1:text"
+msgid "{name} reza mal, pero se queda. Con eso basta."
+msgstr "{name} prays badly, but stays. That's enough."
+
+#: data/barks.json
+msgctxt "data:barks:lines.exorcista_bond_pleito_1:text"
+msgid "{name} me borró la tiza. Que Dios perdone. Yo, luego."
+msgstr "{name} smudged my chalk. God forgives. Me, later."
+
+#: data/barks.json
 msgctxt "data:barks:lines.chaman_bribri_crit_dealt_1:text"
 msgid "El bosque también sabe defenderse."
 msgstr "The forest, too, knows how to defend itself."
@@ -10686,6 +11191,66 @@ msgstr "Its sickness is an old one: it wanted everything."
 msgctxt "data:barks:lines.chaman_bribri_virtud_1:text"
 msgid "Sibú puso cada cosa en su lugar. Este es el mío."
 msgstr "Sibú put each thing in its place. This one is mine."
+
+#: data/barks.json
+msgctxt "data:barks:lines.chaman_bribri_fight_start_1:text"
+msgid "Váyanse en paz. Lo digo una vez."
+msgstr "Go in peace. I say it once."
+
+#: data/barks.json
+msgctxt "data:barks:lines.chaman_bribri_fight_start_2:text"
+msgid "Ese ruido no es del bosque."
+msgstr "That noise is not the forest's."
+
+#: data/barks.json
+msgctxt "data:barks:lines.chaman_bribri_signature_1:text"
+msgid "El monte recuerda por dónde pisó usted."
+msgstr "The forest remembers where you stepped."
+
+#: data/barks.json
+msgctxt "data:barks:lines.chaman_bribri_signature_2:text"
+msgid "La raíz no tiene prisa, y llega."
+msgstr "The root is in no hurry, and it gets there."
+
+#: data/barks.json
+msgctxt "data:barks:lines.chaman_bribri_quebranto_1:text"
+msgid "El monte se quedó callado. Nunca se calla."
+msgstr "The forest went quiet. It never goes quiet."
+
+#: data/barks.json
+msgctxt "data:barks:lines.chaman_bribri_quebranto_2:text"
+msgid "Cortaron tanto que ya no oigo el río."
+msgstr "They cut so much down that I can't hear the river."
+
+#: data/barks.json
+msgctxt "data:barks:lines.chaman_bribri_quebranto_3:text"
+msgid "¡Basta! ¡Ya se llevaron demasiado!"
+msgstr "Enough! You have taken too much already!"
+
+#: data/barks.json
+msgctxt "data:barks:lines.chaman_bribri_quebrado_1:text"
+msgid "No oigo pájaros. Ninguno."
+msgstr "I hear no birds. Not one."
+
+#: data/barks.json
+msgctxt "data:barks:lines.chaman_bribri_quebrado_2:text"
+msgid "Un árbol solo no hace bosque."
+msgstr "One tree alone doesn't make a forest."
+
+#: data/barks.json
+msgctxt "data:barks:lines.chaman_bribri_quebrado_3:text"
+msgid "¡Esta tierra no es de ustedes!"
+msgstr "This land is not yours!"
+
+#: data/barks.json
+msgctxt "data:barks:lines.chaman_bribri_bond_compadres_1:text"
+msgid "Con {name} se camina bien, aun en silencio."
+msgstr "{name} is good to walk with, even in silence."
+
+#: data/barks.json
+msgctxt "data:barks:lines.chaman_bribri_bond_pleito_1:text"
+msgid "{name} habla mucho y escucha poco."
+msgstr "{name} talks a lot and listens little."
 
 #: data/barks.json
 msgctxt "data:barks:lines.maestra_rural_crit_dealt_1:text"
@@ -10763,6 +11328,66 @@ msgid "He dado clases sin techo y sin tiza. Puedo con esto."
 msgstr "I've taught with no roof and no chalk. I can do this."
 
 #: data/barks.json
+msgctxt "data:barks:lines.maestra_rural_fight_start_1:text"
+msgid "Guarden silencio. Vamos a empezar."
+msgstr "Quiet, please. We're about to begin."
+
+#: data/barks.json
+msgctxt "data:barks:lines.maestra_rural_fight_start_2:text"
+msgid "¿Quién les dio permiso de entrar al aula?"
+msgstr "Who gave you permission to come into my classroom?"
+
+#: data/barks.json
+msgctxt "data:barks:lines.maestra_rural_signature_1:text"
+msgid "¿Estamos todos? Contesten fuerte: ¡presente!"
+msgstr "Are we all here? Say it loud: present!"
+
+#: data/barks.json
+msgctxt "data:barks:lines.maestra_rural_signature_2:text"
+msgid "Paso lista. Quien falte, que traiga nota."
+msgstr "Roll call. If you're missing, bring a note."
+
+#: data/barks.json
+msgctxt "data:barks:lines.maestra_rural_quebranto_1:text"
+msgid "Conté los pupitres. Hay uno que no es nuestro."
+msgstr "I counted the desks. One of them isn't ours."
+
+#: data/barks.json
+msgctxt "data:barks:lines.maestra_rural_quebranto_2:text"
+msgid "Borro la pizarra y mañana dice lo mismo."
+msgstr "I wipe the board and tomorrow it says the same."
+
+#: data/barks.json
+msgctxt "data:barks:lines.maestra_rural_quebranto_3:text"
+msgid "¡Se quedan todos sin recreo! ¡Para siempre!"
+msgstr "No recess for any of you! Ever again!"
+
+#: data/barks.json
+msgctxt "data:barks:lines.maestra_rural_quebrado_1:text"
+msgid "¿Quién habló? Nadie levantó la mano."
+msgstr "Who said that? Nobody raised their hand."
+
+#: data/barks.json
+msgctxt "data:barks:lines.maestra_rural_quebrado_2:text"
+msgid "Ya sonó la campana. No vino nadie."
+msgstr "The bell already rang. Nobody came."
+
+#: data/barks.json
+msgctxt "data:barks:lines.maestra_rural_quebrado_3:text"
+msgid "¡Silencio! ¡Dije silencio! ¡SILENCIO!"
+msgstr "Quiet! I said quiet! QUIET!"
+
+#: data/barks.json
+msgctxt "data:barks:lines.maestra_rural_bond_compadres_1:text"
+msgid "{name} presta los colores. Eso dice mucho."
+msgstr "{name} shares their crayons. That says a lot."
+
+#: data/barks.json
+msgctxt "data:barks:lines.maestra_rural_bond_pleito_1:text"
+msgid "{name}, nos vemos después de clases."
+msgstr "{name}, see me after class."
+
+#: data/barks.json
 msgctxt "data:barks:lines.pistero_motocross_crit_dealt_1:text"
 msgid "¡A fondo, mae! ¡Ni frené!"
 msgstr "Flat out, mae! Didn't even brake!"
@@ -10836,6 +11461,66 @@ msgstr "Mae, that's not a rival: that's an eighteen-wheeler."
 msgctxt "data:barks:lines.pistero_motocross_virtud_1:text"
 msgid "Se me limpió el visor. Ya vi por dónde."
 msgstr "My visor's clear. I can see the line now."
+
+#: data/barks.json
+msgctxt "data:barks:lines.pistero_motocross_fight_start_1:text"
+msgid "¡Prendan motores, maes! ¡Luz verde!"
+msgstr "Start your engines, maes! Green light!"
+
+#: data/barks.json
+msgctxt "data:barks:lines.pistero_motocross_fight_start_2:text"
+msgid "Mae, esta gente se parqueó mal."
+msgstr "Mae, these people are badly parked."
+
+#: data/barks.json
+msgctxt "data:barks:lines.pistero_motocross_signature_1:text"
+msgid "¡De lado, mae, que así se entra!"
+msgstr "Sideways, mae, that's how you go in!"
+
+#: data/barks.json
+msgctxt "data:barks:lines.pistero_motocross_signature_2:text"
+msgid "¡Abran cancha, que no traigo freno!"
+msgstr "Make way, I've got no brakes!"
+
+#: data/barks.json
+msgctxt "data:barks:lines.pistero_motocross_quebranto_1:text"
+msgid "Mae, me vienen siguiendo. Sin luces."
+msgstr "Mae, someone's following me. Lights off."
+
+#: data/barks.json
+msgctxt "data:barks:lines.pistero_motocross_quebranto_2:text"
+msgid "Por aquí ya pasamos, mae. Esta calle no sale."
+msgstr "We've been past here, mae. This road goes nowhere."
+
+#: data/barks.json
+msgctxt "data:barks:lines.pistero_motocross_quebranto_3:text"
+msgid "¡Se me pegó el acelerador, mae! ¡Y no lo suelto!"
+msgstr "The throttle's stuck, mae! And I'm not letting go!"
+
+#: data/barks.json
+msgctxt "data:barks:lines.pistero_motocross_quebrado_1:text"
+msgid "¿Oyeron esa moto? La mía está apagada."
+msgstr "Did you hear that bike? Mine is switched off."
+
+#: data/barks.json
+msgctxt "data:barks:lines.pistero_motocross_quebrado_2:text"
+msgid "Voy en neutro, mae. Que me lleve la bajada."
+msgstr "I'm in neutral, mae. Let the hill take me."
+
+#: data/barks.json
+msgctxt "data:barks:lines.pistero_motocross_quebrado_3:text"
+msgid "¡Más gas! ¡Los frenos son para otros!"
+msgstr "More gas! Brakes are for other people!"
+
+#: data/barks.json
+msgctxt "data:barks:lines.pistero_motocross_bond_compadres_1:text"
+msgid "{name}, mae, vos vas conmigo en la moto."
+msgstr "{name}, mae, you ride with me."
+
+#: data/barks.json
+msgctxt "data:barks:lines.pistero_motocross_bond_pleito_1:text"
+msgid "{name}, mae, me cerraste en la curva. Eso no se hace."
+msgstr "{name}, mae, you cut me off on the curve. Not cool."
 
 #: data/barks.json
 msgctxt "data:barks:lines.cazadora_cerro_crit_dealt_1:text"
@@ -10913,6 +11598,66 @@ msgid "Aquí la presa ya no soy yo."
 msgstr "I'm not the prey here anymore."
 
 #: data/barks.json
+msgctxt "data:barks:lines.cazadora_cerro_fight_start_1:text"
+msgid "Quietos. Ya nos olieron."
+msgstr "Hold still. They've caught our scent."
+
+#: data/barks.json
+msgctxt "data:barks:lines.cazadora_cerro_fight_start_2:text"
+msgid "Viento a favor. Ahora."
+msgstr "Wind's with us. Now."
+
+#: data/barks.json
+msgctxt "data:barks:lines.cazadora_cerro_signature_1:text"
+msgid "Ya lo vi. Que corra."
+msgstr "I see it. Let it run."
+
+#: data/barks.json
+msgctxt "data:barks:lines.cazadora_cerro_signature_2:text"
+msgid "Ese. Ese es mío."
+msgstr "That one. That one's mine."
+
+#: data/barks.json
+msgctxt "data:barks:lines.cazadora_cerro_quebranto_1:text"
+msgid "Nos rastrean. Desde ayer."
+msgstr "We're being tracked. Since yesterday."
+
+#: data/barks.json
+msgctxt "data:barks:lines.cazadora_cerro_quebranto_2:text"
+msgid "No queda cerro al cual volver."
+msgstr "There's no hill left to go back to."
+
+#: data/barks.json
+msgctxt "data:barks:lines.cazadora_cerro_quebranto_3:text"
+msgid "¡Que corran! ¡Así me gusta más!"
+msgstr "Let them run! I like it better that way!"
+
+#: data/barks.json
+msgctxt "data:barks:lines.cazadora_cerro_quebrado_1:text"
+msgid "Esa rama no se movió sola."
+msgstr "That branch didn't move by itself."
+
+#: data/barks.json
+msgctxt "data:barks:lines.cazadora_cerro_quebrado_2:text"
+msgid "Queda un cartucho. Y mucha noche."
+msgstr "One cartridge left. And a lot of night."
+
+#: data/barks.json
+msgctxt "data:barks:lines.cazadora_cerro_quebrado_3:text"
+msgid "¡Salgan! ¡Yo sé dónde duermen!"
+msgstr "Come out! I know where you sleep!"
+
+#: data/barks.json
+msgctxt "data:barks:lines.cazadora_cerro_bond_compadres_1:text"
+msgid "{name} pisa quedito. Me sirve."
+msgstr "{name} walks softly. That'll do."
+
+#: data/barks.json
+msgctxt "data:barks:lines.cazadora_cerro_bond_pleito_1:text"
+msgid "{name} espanta la caza. Y a mí."
+msgstr "{name} scares off the game. And me."
+
+#: data/barks.json
 msgctxt "data:barks:lines.artesano_sarchi_crit_dealt_1:text"
 msgid "¡Tallado a mano y sin garantía!"
 msgstr "Hand-carved, and no warranty!"
@@ -10986,6 +11731,66 @@ msgstr "It's rotten inside. The whole thing has to come down."
 msgctxt "data:barks:lines.artesano_sarchi_virtud_1:text"
 msgid "Despacio y parejo. Así se hace una rueda."
 msgstr "Slow and even. That's how you make a wheel."
+
+#: data/barks.json
+msgctxt "data:barks:lines.artesano_sarchi_fight_start_1:text"
+msgid "Material feo, pero algo se le saca."
+msgstr "Ugly material, but I can get something out of it."
+
+#: data/barks.json
+msgctxt "data:barks:lines.artesano_sarchi_fight_start_2:text"
+msgid "¿Regatean, o pasamos directo al mazo?"
+msgstr "Care to haggle, or straight to the mallet?"
+
+#: data/barks.json
+msgctxt "data:barks:lines.artesano_sarchi_signature_1:text"
+msgid "¡Rojo, amarillo y una florcita!"
+msgstr "Red, yellow and a little flower!"
+
+#: data/barks.json
+msgctxt "data:barks:lines.artesano_sarchi_signature_2:text"
+msgid "¡No se mueva, que la pintura está fresca!"
+msgstr "Don't move, the paint's still wet!"
+
+#: data/barks.json
+msgctxt "data:barks:lines.artesano_sarchi_quebranto_1:text"
+msgid "Esa rueda gira sola. Yo no la puse ahí."
+msgstr "That wheel turns by itself. I didn't put it there."
+
+#: data/barks.json
+msgctxt "data:barks:lines.artesano_sarchi_quebranto_2:text"
+msgid "Toda la vida lijando, y adentro había comején."
+msgstr "A lifetime of sanding, and it was termites inside."
+
+#: data/barks.json
+msgctxt "data:barks:lines.artesano_sarchi_quebranto_3:text"
+msgid "¡Hoy no tallo! ¡Hoy hago leña!"
+msgstr "No carving today! Today I make firewood!"
+
+#: data/barks.json
+msgctxt "data:barks:lines.artesano_sarchi_quebrado_1:text"
+msgid "Esa madera cruje como si respirara."
+msgstr "That wood creaks as if it were breathing."
+
+#: data/barks.json
+msgctxt "data:barks:lines.artesano_sarchi_quebrado_2:text"
+msgid "Píntenlo del color que quieran. Igual se pudre."
+msgstr "Paint it any color you like. It still rots."
+
+#: data/barks.json
+msgctxt "data:barks:lines.artesano_sarchi_quebrado_3:text"
+msgid "¡Ni medidas ni nada! ¡A puro mazo!"
+msgstr "No measuring, no nothing! Just the mallet!"
+
+#: data/barks.json
+msgctxt "data:barks:lines.artesano_sarchi_bond_compadres_1:text"
+msgid "{name} es madera buena. De la que no se raja."
+msgstr "{name} is good wood. The kind that doesn't split."
+
+#: data/barks.json
+msgctxt "data:barks:lines.artesano_sarchi_bond_pleito_1:text"
+msgid "{name} agarró mis gubias. Para abrir una lata."
+msgstr "{name} took my gouges. To open a can."
 
 #: data/barks.json
 msgctxt "data:barks:lines.cafetalera_crit_dealt_1:text"
@@ -11063,6 +11868,66 @@ msgid "Tengo café por dentro. Nada me tumba."
 msgstr "I'm coffee on the inside. Nothing knocks me down."
 
 #: data/barks.json
+msgctxt "data:barks:lines.cafetalera_fight_start_1:text"
+msgid "Ni terminé el café, y ya vienen estos."
+msgstr "I haven't finished my coffee, and here they come."
+
+#: data/barks.json
+msgctxt "data:barks:lines.cafetalera_fight_start_2:text"
+msgid "Arremánguense, que la mata viene cargada."
+msgstr "Roll up your sleeves, the branches are heavy."
+
+#: data/barks.json
+msgctxt "data:barks:lines.cafetalera_signature_1:text"
+msgid "Tomen, que frío no les sirve ni a los muertos."
+msgstr "Drink up. Cold, it's no good even to the dead."
+
+#: data/barks.json
+msgctxt "data:barks:lines.cafetalera_signature_2:text"
+msgid "Primero un cafecito. Que esperen ellos."
+msgstr "Coffee first. They can wait."
+
+#: data/barks.json
+msgctxt "data:barks:lines.cafetalera_quebranto_1:text"
+msgid "Alguien movió los sacos. Anoche estaban llenos."
+msgstr "Someone moved the sacks. They were full last night."
+
+#: data/barks.json
+msgctxt "data:barks:lines.cafetalera_quebranto_2:text"
+msgid "Este canasto no tiene fondo. Nunca lo tuvo."
+msgstr "This basket has no bottom. It never did."
+
+#: data/barks.json
+msgctxt "data:barks:lines.cafetalera_quebranto_3:text"
+msgid "¡Hoy le tumbo el cafetal al patrón! ¡Entero!"
+msgstr "Today I tear down the boss's coffee field! All of it!"
+
+#: data/barks.json
+msgctxt "data:barks:lines.cafetalera_quebrado_1:text"
+msgid "Hay pasos entre las matas. Van a mi ritmo."
+msgstr "Footsteps among the plants. They match mine."
+
+#: data/barks.json
+msgctxt "data:barks:lines.cafetalera_quebrado_2:text"
+msgid "Amanece y es lo mismo. Ni el café sabe."
+msgstr "Dawn comes and it's the same. No taste, even coffee."
+
+#: data/barks.json
+msgctxt "data:barks:lines.cafetalera_quebrado_3:text"
+msgid "¡Arranco con todo! ¡Con mata y raíz!"
+msgstr "I'm pulling it all up! Plant, root and all!"
+
+#: data/barks.json
+msgctxt "data:barks:lines.cafetalera_bond_compadres_1:text"
+msgid "{name} sabe cómo tomo el café. Con eso me basta."
+msgstr "{name} knows how I take my coffee. Enough for me."
+
+#: data/barks.json
+msgctxt "data:barks:lines.cafetalera_bond_pleito_1:text"
+msgid "{name} dejó la cafetera vacía. Y no dijo nada."
+msgstr "{name} left the pot empty. And didn't say a word."
+
+#: data/barks.json
 msgctxt "data:barks:lines.pescador_pacifico_crit_dealt_1:text"
 msgid "¡Picó! ¡Y era de los grandes!"
 msgstr "Got a bite! And it was a big one!"
@@ -11138,6 +12003,66 @@ msgid "Se me calmó el mar por dentro."
 msgstr "The sea's gone calm inside me."
 
 #: data/barks.json
+msgctxt "data:barks:lines.pescador_pacifico_fight_start_1:text"
+msgid "Hay movimiento en el agua, primo."
+msgstr "Something's moving in the water, cousin."
+
+#: data/barks.json
+msgctxt "data:barks:lines.pescador_pacifico_fight_start_2:text"
+msgid "Tiren la red, que vienen en cardumen."
+msgstr "Cast the net, here comes the whole school."
+
+#: data/barks.json
+msgctxt "data:barks:lines.pescador_pacifico_signature_1:text"
+msgid "¡Churchill para todos, con leche en polvo!"
+msgstr "Churchills all round, with powdered milk!"
+
+#: data/barks.json
+msgctxt "data:barks:lines.pescador_pacifico_signature_2:text"
+msgid "Coman rápido, primo, que se derrite."
+msgstr "Eat fast, cousin, it's melting."
+
+#: data/barks.json
+msgctxt "data:barks:lines.pescador_pacifico_quebranto_1:text"
+msgid "Algo grande pasó debajo. Y aquí no hay agua."
+msgstr "Something big passed below. And there's no water here."
+
+#: data/barks.json
+msgctxt "data:barks:lines.pescador_pacifico_quebranto_2:text"
+msgid "Ya no se ve la costa. Ni para qué remar."
+msgstr "I can't see the shore. No point in rowing."
+
+#: data/barks.json
+msgctxt "data:barks:lines.pescador_pacifico_quebranto_3:text"
+msgid "¡Quemen la panga! ¡Yo no me devuelvo!"
+msgstr "Burn the boat! I'm not going back!"
+
+#: data/barks.json
+msgctxt "data:barks:lines.pescador_pacifico_quebrado_1:text"
+msgid "La cuerda está jalando sola, primo."
+msgstr "The line is pulling by itself, cousin."
+
+#: data/barks.json
+msgctxt "data:barks:lines.pescador_pacifico_quebrado_2:text"
+msgid "Red vacía. Otra vez. Siempre."
+msgstr "Empty net. Again. Always."
+
+#: data/barks.json
+msgctxt "data:barks:lines.pescador_pacifico_quebrado_3:text"
+msgid "¡Que venga el tiburón! ¡Yo lo muerdo!"
+msgstr "Bring on the shark! I'll bite him!"
+
+#: data/barks.json
+msgctxt "data:barks:lines.pescador_pacifico_bond_compadres_1:text"
+msgid "Con {name} salgo a la mar hasta en temporal, primo."
+msgstr "I'd sail with {name} even in a storm, cousin."
+
+#: data/barks.json
+msgctxt "data:barks:lines.pescador_pacifico_bond_pleito_1:text"
+msgid "{name} me enredó la cuerda, primo. Y a propósito."
+msgstr "{name} tangled my line, cousin. On purpose."
+
+#: data/barks.json
 msgctxt "data:barks:lines.sabanero_guanacaste_crit_dealt_1:text"
 msgid "¡Uyuyuy, bajura!"
 msgstr "Uyuyuy, bajura!"
@@ -11211,6 +12136,66 @@ msgstr "Old bull, drooping horn. I know that one's tricks."
 msgctxt "data:barks:lines.sabanero_guanacaste_virtud_1:text"
 msgid "Rienda corta y vista larga. Vamos."
 msgstr "Short rein, long eyes. Let's go."
+
+#: data/barks.json
+msgctxt "data:barks:lines.sabanero_guanacaste_fight_start_1:text"
+msgid "¡Se metió ganado ajeno al potrero!"
+msgstr "There's stray cattle in the pasture!"
+
+#: data/barks.json
+msgctxt "data:barks:lines.sabanero_guanacaste_fight_start_2:text"
+msgid "Abran bien, que vienen sueltos."
+msgstr "Spread out, they're running loose."
+
+#: data/barks.json
+msgctxt "data:barks:lines.sabanero_guanacaste_signature_1:text"
+msgid "¡Uepa, y que retumbe la bajura!"
+msgstr "Uepa! Let the lowlands ring!"
+
+#: data/barks.json
+msgctxt "data:barks:lines.sabanero_guanacaste_signature_2:text"
+msgid "¡Esta se canta a galope! ¡Síganme el paso!"
+msgstr "This one's sung at a gallop! Keep up!"
+
+#: data/barks.json
+msgctxt "data:barks:lines.sabanero_guanacaste_quebranto_1:text"
+msgid "Los caballos no quieren entrar. Y saben por qué."
+msgstr "The horses won't go in. And they know why."
+
+#: data/barks.json
+msgctxt "data:barks:lines.sabanero_guanacaste_quebranto_2:text"
+msgid "Se secó el pozo. Falta que lleguen los zopilotes."
+msgstr "The well ran dry. All that's missing is the vultures."
+
+#: data/barks.json
+msgctxt "data:barks:lines.sabanero_guanacaste_quebranto_3:text"
+msgid "¡Suéltenme la rienda! ¡Hoy atropello parejo!"
+msgstr "Let go of my reins! I'm trampling everything today!"
+
+#: data/barks.json
+msgctxt "data:barks:lines.sabanero_guanacaste_quebrado_1:text"
+msgid "Algo camina detrás del ganado. En dos patas."
+msgstr "Something walks behind the cattle. On two legs."
+
+#: data/barks.json
+msgctxt "data:barks:lines.sabanero_guanacaste_quebrado_2:text"
+msgid "Mucha sabana y ninguna sombra."
+msgstr "So much plain, and no shade."
+
+#: data/barks.json
+msgctxt "data:barks:lines.sabanero_guanacaste_quebrado_3:text"
+msgid "¡A espuela y sin montura! ¡Uepa!"
+msgstr "All spurs and no saddle! Uepa!"
+
+#: data/barks.json
+msgctxt "data:barks:lines.sabanero_guanacaste_bond_compadres_1:text"
+msgid "Con {name} cruzo la sabana entera. ¡Uepa!"
+msgstr "I'd cross the whole plain with {name}. Uepa!"
+
+#: data/barks.json
+msgctxt "data:barks:lines.sabanero_guanacaste_bond_pleito_1:text"
+msgid "{name} me soltó el caballo. Y se rió."
+msgstr "{name} turned my horse loose. And laughed."
 
 #: data/bestiary.json
 msgctxt "data:bestiary:lore.espanto:text"

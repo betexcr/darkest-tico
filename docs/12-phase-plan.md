@@ -718,8 +718,17 @@ Goal: roadmap Phase 2 scope. 1 region, 8 classes, 1 apex boss + 1 mini-boss, 30�
 ### P4-04b · M · Music (owner: later)
 - Status: `todo` · Depends: P4-04a (the Music bus and the volume card)
 
-### P4-04c · M · Narrator lines and voices (owner: later)
-- Status: `todo` · Depends: P4-04a (the Voice bus) · Spec: `08`
+### P4-04c · M · Narrator lines and voices
+- Status: `todo` (the owner asked for it on 2026-12-26; the texts first, P4-04d) · Depends: P4-04a (the Voice bus), P4-04d · Spec: `08`
+
+### P4-04d · M · Class lines for the moments that had none (owner 2026-12-26, before any voice)
+- Status: `in-progress (Claude Code, claude/p4-04c-voices-deb270, 2026-12-26)` · Depends: P9-11 · Spec: `08` §2.1, `03` "Voices"
+- The owner saw what the heroes say and when, and asked for more class lines before recording. No class had a line of its own for a Quebranto, a broken hero's turn, a new compadres or a new pleito, and nobody spoke when an ordinary fight started or a signature skill was used.
+- Files: `data/barks.json`, `scripts/domain/barks.gd`, `scripts/combat/combat_controller.gd`, `tools/validate_data.py`, `tests/test_barks.gd`, `locale/`
+- Done when:
+  - [ ] Every class has its own lines for those six moments, right for a man or a woman, in Spanish and English
+  - [ ] Validator and tests pass
+  - [ ] The owner read the lines
 
 ---
 

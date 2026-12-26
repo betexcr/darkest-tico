@@ -40,18 +40,28 @@ func _run() -> void:
 	var fam: Dictionary = {}
 	for c in classes:
 		for sex in ["m", "f"]:
-			for t in ["crit_dealt", "crit_taken", "al_borde", "ally_dead", "light_low", "hunger", "camp", "victory", "retreat", "boss"]:
+			for t in ["crit_dealt", "crit_taken", "al_borde", "ally_dead", "light_low", "hunger", "camp", "victory", "retreat", "boss", "fight_start", "signature"]:
 				if Barks.pool(t, _hero(c, sex)).size() < 2:
 					fam["%s %s %s" % [c, sex, t]] = true
 	_check(fam.is_empty(), "every class, man or woman, has 2 lines or more per trigger %s" % [fam.keys()])
 	var par: Dictionary = _hero("campesino", "f", {"affliction_id": "paranoia"})
-	_check(Barks.pool("quebranto", par).all(func(l): return l["affliction"] == "paranoia"), "a Quebranto's lines are its own")
+	_check(Barks.pool("quebranto", par).all(func(l): return Array(l["affliction"] if l["affliction"] is Array else [l["affliction"]]).has("paranoia")), "a Quebranto's lines are its own")
 	_check(Barks.pool("quebranto", _hero("campesino")).is_empty(), "…and nobody else says them")
 	_check(not Barks.fits({"sex": "f"}, _hero("abuela", "m")) and Barks.fits({"sex": "f"}, _hero("abuela", "f")), "a line can be for one sex")
 	_check(not Barks.fits({"class": "abuela"}, _hero("campesino")), "a class's line is only for that class")
 
-	var few: Array = classes.filter(func(c): return Barks.lines().filter(func(l): return str(l.get("class", "")) == c).size() < 12)
-	_check(few.is_empty(), "12 lines or more of its own per class %s" % [few])
+	var few: Array = classes.filter(func(c): return Barks.lines().filter(func(l): return str(l.get("class", "")) == c).size() < 24)
+	_check(few.is_empty(), "24 lines or more of its own per class %s" % [few])
+	# P4-04d: a class line for every moment, whatever the Quebranto.
+	var mute: Array = []
+	for c in classes:
+		var moments: Array = Barks.triggers().keys().filter(func(t): return t != "quebranto" and t != "quebrado").map(func(t): return [t, ""])
+		for a in load("res://scripts/domain/stress_system.gd").AFFLICTIONS:
+			moments.append_array([["quebranto", a], ["quebrado", a]])
+		for m in moments:
+			if not Barks.pool(m[0], _hero(c, "f", {"affliction_id": m[1]})).any(func(l): return l.has("class")):
+				mute.append([c, m])
+	_check(mute.is_empty(), "every class has a line of its own for every moment %s" % [mute.slice(0, 3)])
 
 	print("Choosing")
 	var b = Barks.new()
@@ -190,6 +200,9 @@ func _run() -> void:
 	_check(layer._waiting.is_empty(), "in a fight it only takes note (the controller says it)")
 	gs.party[2]["affliction_id"] = ""
 
+	print("Fight start and signature skills (P4-04d)")
+	await _test_fight(gs)
+
 	print("Setting, sims, reduced motion")
 	st.set_value("hero_barks", false)
 	layer.say("al_borde", gs.party[0])
@@ -253,6 +266,47 @@ func _run() -> void:
 
 	print("\n%s" % ("ALL PASSED" if _fail == 0 else "%d FAILED" % _fail))
 	quit(1 if _fail > 0 else 0)
+
+
+## A real fight tells when it starts (against several, not a boss) and when a hero uses the
+## skill their class is known for.
+func _test_fight(gs) -> void:
+	var Unit: GDScript = load("res://tests/test_expedition_systems.gd").StubUnit
+	# A controller that tells even in `instant` fights (built here: it needs the autoloads).
+	var Loud := GDScript.new()
+	Loud.source_code = "extends \"res://scripts/combat/combat_controller.gd\"\nfunc _bark(trigger: String, hero: Dictionary = {}) -> void:\n\tbarked.emit(trigger, hero)\n"
+	Loud.reload()
+	var bal = load("res://scripts/domain/balance.gd")
+	bal.override("arenas.chance", 0.0)
+	var foe := func(): return {"id": "x", "name": "Bicho", "hp": 900, "hp_max": 900, "speed": -50, "dodge": 0, "accuracy": 0, "ranks": [1, 2, 3, 4],
+		"skills": [{"name": "Nada", "basic": true, "damage": [0, 0], "target_ranks": [1, 2, 3, 4]}]}
+	for how in ["several", "one", "boss"]:
+		var con = Loud.new()
+		con.instant = true
+		root.add_child(con)
+		var heard: Array = []
+		con.barked.connect(func(t, _h): heard.append(t))
+		var foes: Array = [foe.call()] if how == "one" else [foe.call(), foe.call()]
+		var party: Array = [gs.party[0]]
+		con.start(party, foes, [Unit.new(party[0])], foes.map(func(e): return Unit.new(e)), false, how == "boss", false, true)
+		_check(heard.has("fight_start") == (how == "several") and heard.has("boss") == (how == "boss"), "%s: %s" % [how, heard])
+		if how == "several":
+			var me: Dictionary = con.active_hero()
+			var sign: String = Barks.signature(str(me.get("hero_id", "")))
+			heard.clear()
+			con.use_skill(gs.hero_skill(me, str(me["skill_ids"][0])))
+			_check(not heard.has("signature"), "the basic attack isn't a signature")
+			for i in 20:
+				if not con.active_hero().is_empty():
+					break
+				await process_frame
+			var it: Array = []
+			con.barked.connect(func(t, h): it.append([t, h]))
+			con.use_skill(gs.hero_skill(me, sign))
+			_check(it.any(func(x): return x[0] == "signature" and is_same(x[1], me)), "%s uses %s and may say something" % [me.get("hero_id", "?"), sign])
+		con._ended = true
+		con.queue_free()
+	bal.reset()
 
 
 ## Says `trigger` with nothing in the way and waits until its bubble is up.

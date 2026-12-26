@@ -2051,7 +2051,7 @@ BARK_TRIGGER_KEYS = {"priority", "chance", "who", "mood", "where"}
 BARK_SETTINGS = {"cooldown_s", "gather_s", "urgent_priority", "recent", "class_weight", "mood_chance",
                  "read_base_s", "read_per_char_s", "read_floor_base_s", "read_floor_per_char_s"}
 BARK_MAX = 60  # characters: one line across the heroes' half at the largest text size
-BARK_CLASS_MIN = 12  # lines of its own per class, for a man and for a woman (P9-11b)
+BARK_CLASS_MIN = 24  # lines of its own per class, for a man and for a woman (P9-11b, P4-04d)
 BARK_NAMED = {"ally_dead", "bond_compadres", "bond_pleito"}  # triggers whose lines may use {name}
 BARK_BY = {"quebranto": "affliction", "quebrado": "affliction"}  # lines only for one of these
 # "estoy cansado / cansada": a line for both sexes can't give the speaker's away.
@@ -2105,8 +2105,10 @@ def check_barks(errors: list, classes: set) -> None:
             errors.append(f"barks.json: '{lid}' trigger '{l.get('trigger')}' is not in triggers")
             continue
         for key, options in known.items():
-            if key in l and l[key] not in options:
-                errors.append(f"barks.json: '{lid}' has unknown {key} '{l[key]}'")
+            # P4-04d: `affliction` may be a list, for a line that fits several Quebrantos.
+            for v in (l[key] if key == "affliction" and isinstance(l.get(key), list) else [l[key]] if key in l else []):
+                if v not in options:
+                    errors.append(f"barks.json: '{lid}' has unknown {key} '{v}'")
         need = BARK_BY.get(l["trigger"])
         if need and need not in l:
             errors.append(f"barks.json: '{lid}' ({l['trigger']}) must say which {need}")
@@ -2122,7 +2124,8 @@ def check_barks(errors: list, classes: set) -> None:
     # (per Quebranto / Virtud too), the same number of lines for men and women.
     def pool(tid, cls, sex, **mind):
         return [l for l in ok if l["trigger"] == tid and l.get("class", cls) == cls and l.get("sex", sex) == sex
-                and all(l.get(k, mind.get(k)) == mind.get(k) for k in ("affliction", "virtud", "bond"))]
+                and all(mind.get(k) in l[k] if isinstance(l.get(k), list) else l.get(k, mind.get(k)) == mind.get(k)
+                        for k in ("affliction", "virtud", "bond"))]
     for tid in trig:
         minds = [{BARK_BY[tid]: v} for v in sorted(known[BARK_BY[tid]])] if tid in BARK_BY else \
             ([{"virtud": v} for v in sorted(known["virtud"])] if tid == "virtud" else [{}])
@@ -2138,6 +2141,12 @@ def check_barks(errors: list, classes: set) -> None:
             own = [l for l in ok if l.get("class") == cls and l.get("sex", sex) == sex]
             if len(own) < BARK_CLASS_MIN:
                 errors.append(f"barks.json: '{cls}' ({sex}) has {len(own)} lines of its own (needs {BARK_CLASS_MIN})")
+    # P4-04d: the skill each class is known for: one it has from the start, not the basic attack.
+    signs = bd.get("signatures") if isinstance(bd.get("signatures"), dict) else {}
+    heroes = {h.get("id"): h for h in (load(DATA / "heroes.json") or {}).get("heroes", [])}
+    for cls in sorted(classes | set(signs)):
+        if signs.get(cls) not in (heroes.get(cls) or {}).get("skill_ids", [])[1:]:
+            errors.append(f"barks.json: signatures '{cls}' must be a skill the class has when hired, not its basic attack")
     # Every trigger is fired by the game, and the game fires only known triggers.
     fired = {"quebrado"} if any(t.get("mood") for t in trig.values() if isinstance(t, dict)) else set()
     for gd in (ROOT / "scripts").rglob("*.gd"):
