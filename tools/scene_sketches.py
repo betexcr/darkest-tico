@@ -967,17 +967,25 @@ def vigas_inestables():
 
 @scene
 def alambre_de_pua():
-    s = cellar(240, (0.5, 0.6))
-    for y0, y1 in ((262, 286), (322, 300)):
-        s.line([(20, y0), (260, y0 + 12), (510, y1 + 10), (750, y1)], IRON_DARK, 12)
-        s.line([(20, y0), (260, y0 + 12), (510, y1 + 10), (750, y1)], (170, 96, 54), 7)
-        for i, x in enumerate(range(70, 740, 74)):
-            y = y0 + (y1 - y0) * x / 750 + 10
-            for a in (-1, 1):
-                s.line([(x - 15, y - a * 19), (x + 15, y + a * 19)], (196, 122, 72), 5)
-            s.oval(x, y, 9, 9, (140, 74, 40))
-    for x in (30, 738):
-        s.box(x - 17, 200, x + 17, 392, 4, WOOD, WOOD_DARK, 3)
+    """Three thin sagging wires with small barbs across a passage that goes back into the dark."""
+    s = cellar(270, (0.5, 0.5))
+    s.box(250, 60, 518, 300, 120, (12, 10, 10))
+    s.d.rectangle([250 * K, 180 * K, 518 * K, 300 * K], fill=(12, 10, 10))
+    s.glow(384, 330, 260, (74, 44, 18), 160)
+    r = random.Random(3)
+    for y0, sag in ((262, 26), (304, 34), (350, 22)):
+        f = lambda x: y0 + sag * (1 - ((x - 384) / 330) ** 2) + 3 * math.sin(x / 23)
+        s.line([(x, f(x)) for x in range(54, 716, 12)], (150, 84, 46), 5)
+        s.line([(x, f(x) - 3) for x in range(54, 716, 12)], (206, 140, 92), 2)
+        for x in range(84 + r.randint(0, 30), 700, 62):
+            y = f(x)
+            for _ in range(2):
+                a = r.uniform(0.7, 2.4)
+                s.line([(x - 13 * math.cos(a), y - 13 * math.sin(a)), (x + 13 * math.cos(a), y + 13 * math.sin(a))], (206, 140, 92), 3)
+            s.oval(x, y, 5, 5, (120, 64, 36))
+    for x in (44, 724):
+        s.poly([(x - 20, 206), (x + 16, 196), (x + 22, 410), (x - 24, 410)], WOOD)
+        s.line([(x + 10, 210), (x + 14, 404)], WOOD_DARK, 9)
     return s.done()
 
 
@@ -1027,7 +1035,7 @@ def pared_de_bahareque():
     s.oval(372, 176, 240, 150, mud)
     s.oval(350, 150, 150, 90, _tone(mud, 1.2))
     r = random.Random(8)
-    for x, y, w, h in ((110, 96, 104, 80), (656, 108, 104, 92), (128, 296, 110, 62), (640, 300, 116, 60)):
+    for x, y, w, h in ((600, 150, 150, 120), (96, 300, 96, 50)):
         hole = [(x + w * r.uniform(0.8, 1.1) * math.cos(t * math.pi / 7), y + h * r.uniform(0.8, 1.1) * math.sin(t * math.pi / 7)) for t in range(14)]
         s.poly(hole, (30, 20, 14))
         for u in range(int(x - w * 0.72), int(x + w * 0.72), 24):
@@ -1037,8 +1045,8 @@ def pared_de_bahareque():
             e = w * 0.9 * math.sqrt(1 - v * v)
             s.line([(x - e, y + v * h), (x + e, y + v * h + 3)], (146, 114, 66), 11)
         s.line(hole + hole[:1], _tone(mud, 1.3), 6)
-    for pts in (((300, 40), (330, 100), (310, 170), (352, 236), (338, 300)), ((470, 50), (446, 120), (474, 196), (440, 270)), ((310, 170), (262, 190), (238, 230)), ((474, 196), (520, 206))):
-        s.line(pts, (40, 26, 18), 8)
+    for pts in (((250, 30), (262, 70), (246, 110), (270, 150), (260, 196), (284, 230)), ((262, 70), (300, 96), (318, 90)), ((270, 150), (222, 170), (200, 206)), ((420, 250), (396, 280), (404, 320), (384, 350)), ((396, 280), (350, 290))):
+        s.line(pts, (62, 42, 28), 4)  # thin: thick ones were painted as sticks
     s.d.rectangle([0, 356 * K, W * K, H * K], fill=(38, 28, 22))
     for _ in range(26):
         x = r.randint(60, 710)
@@ -2063,19 +2071,23 @@ def nido_de_avispas():
     s = field(330, gap=(150, 618), moon=False)  # the nest turned into one
     for x, l in ((330, 30), (384, 0), (440, -30)):
         cane(s, x, 440, 420, (104, 114, 52), l, w=14)
-    c = (142, 116, 88)
-    s.glow(384, 210, 190, (50, 40, 26))
-    s.oval(388, 206, 122, 142, _tone(c, 0.6))
-    s.oval(380, 200, 112, 132, c)
-    for k in range(9):
-        y = 90 + k * 27
-        half = 112 * math.sqrt(max(0, 1 - ((y - 200) / 132) ** 2))
-        s.line([(380 - half + 4, y), (380 - half / 2, y + 13), (380, y + 5), (380 + half / 2, y + 15), (380 + half - 4, y + 2)], (84, 62, 46) if k % 2 else (190, 164, 126), 6)
-    s.oval(390, 312, 25, 17, (14, 10, 10))
+    c = (128, 118, 104)
+    s.glow(384, 210, 220, (60, 46, 26))
+    nest = [(384, 44), (430, 66), (482, 120), (500, 186), (486, 250), (446, 304), (400, 338), (360, 332), (312, 290), (278, 232), (272, 170), (296, 108), (340, 62)]
+    s.poly([(x + 8, y + 8) for x, y in nest], _tone(c, 0.45))
+    s.poly(nest, _tone(c, 0.8))
+    s.oval(366, 170, 78, 96, c)
+    q = random.Random(9)
+    for _ in range(120):  # torn paper scales, no stripes: stripes were painted as a balloon
+        x, y = q.randint(284, 486), q.randint(70, 316)
+        if ((x - 386) / 100) ** 2 + ((y - 192) / 128) ** 2 < 1:
+            w = q.randint(12, 26)
+            s.d.arc([(x - w) * K, (y - w * 0.6) * K, (x + w) * K, (y + w * 0.6) * K], 10, 170, fill=q.choice([(92, 80, 68), (168, 156, 136), (74, 62, 52)]), width=3 * K)
+    s.oval(394, 306, 24, 17, (12, 9, 9))
     r = random.Random(5)
-    for _ in range(26):
+    for _ in range(34):
         x, y = 384 + r.choice((-1, 1)) * r.randint(110, 270), r.randint(70, 390)
-        q = r.uniform(0.9, 1.6)
+        q = r.uniform(0.5, 1.0)
         for a in (-1, 1):
             s.oval(x + a * 6 * q, y - 9 * q, 5 * q, 11 * q, (120, 128, 130))
         s.oval(x - 9 * q, y, 10 * q, 5 * q, INK)
