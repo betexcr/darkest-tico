@@ -27,7 +27,7 @@ Newest entry first. Every agent session ends by adding an entry here (rules: [..
   - `CHANGELOG.md` `[0.8.3-beta]`: also P8-29, P8-30, P8-31 and P4-04d, which the owner wanted in it.
 - **Verified:** doc 14 §2 steps 3 to 6, the numbers are in the changelog's "Verified" line. The first 0.8.3-beta was published for minutes; the owner deleted the release and the tag, its only download was theirs.
 - **Not verified / risks:** a person playing the builds; the Pulpería icons seen by the owner in the game.
-- **Decisions needed:** the owner tries the Windows zip and publishes. The Chamán Bribri's 72 new lines have not been read by a Bribri reader (doc 08 §6). `main` is still at the first 0.8.3-beta (c5d66d3).
+- **Decisions needed:** the owner tries the Windows zip and publishes. The Chamán Bribri's 72 new lines have not been read by a Bribri reader (doc 08 §6). `main` was moved up to the rebuilt 0.8.3-beta (8c1ae0d) with the owner's yes.
 - **Next step:** once the owner has published, mark P8-17 done and P8-19 done if they like the icons. Then P8-18 (the camp skills page focuses no choice for the keyboard).
 
 ## 2026-12-26 (139) — P10-01 — design doc: settling ghosts instead of only killing them; the ideas for later in the plan
