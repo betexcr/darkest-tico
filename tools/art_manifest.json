@@ -618,7 +618,7 @@
       "sketch_strength": 0.55,
       "subject": "mound of brown rice and black beans with bits of red pepper on a green banana leaf, plain black background",
       "style": "dark gothic oil painting, folk horror, dramatic rim lighting, deep shadows, muted earthy colors, painterly, game item icon",
-      "negative_extra": "candle, fire, meat, cartoon, vector art, flat colors, clip art, text, letters, logo, person, face, hands, table, scenery, landscape"
+      "negative_extra": "smoke, light beam, eggplant, banana, candle, meat, cartoon, vector art, flat colors, clip art, text, letters, logo, person, face, hands, table, scenery, landscape"
     },
     {
       "id": "item_candela_sebo",
@@ -682,9 +682,9 @@
       "seed": 6104,
       "sketch": "cloth_coffee_maker",
       "sketch_strength": 0.48,
-      "subject": "wooden stand with a hanging cream cloth coffee sock stained brown, coffee dripping into a small white cup, plain black background",
+      "subject": "wooden stand with a limp wrinkled cream cotton cloth bag hanging from it, wet coffee stained tip, coffee dripping into a white cup, plain black background",
       "style": "dark gothic oil painting, folk horror, dramatic rim lighting, deep shadows, muted earthy colors, painterly, game item icon",
-      "negative_extra": "picture frame, paper, hourglass, lantern, glass, cartoon, vector art, flat colors, clip art, text, letters, logo, person, face, hands, table, scenery, landscape"
+      "negative_extra": "glass funnel, transparent, picture frame, hourglass, lantern, glass, cartoon, vector art, flat colors, clip art, text, letters, logo, person, face, hands, table, scenery, landscape"
     },
     {
       "id": "item_guaro_contrabando",
