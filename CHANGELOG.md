@@ -16,6 +16,9 @@ Versión chica: dibujos nuevos en las expediciones. Las partidas de la 0.8.2 sig
 
 ### Dev notes
 - P8-15: 121 pictures (87 curios, 34 traps) in `assets/curios/` and `assets/traps/`; the event panel takes one (`_open_event(title, text, picture)`).
+- P8-17: the d-pad stays in a scroll box while it has a stop further up or down (`scripts/ui/pad_nav.gd`); before, down from a lone gear chip on the hero sheet went to "Cerrar". No data or balance change since 0.8.2-beta. Save version 25 (unchanged).
+- P8-17: six tests failed by themselves on some random seeds (keyboard, retreat, ui, gamepad, rename, resume); fixed, with `tests/map_walk.gd` for walking to a fight.
+- Verified (doc 14 §2): validator 0 errors, 2 known picture warnings; 74/74 tests with the fixed seed and with six random seeds each (518 runs); performance probe within budget; soak 48 whole campaigns, 2,625 expeditions over every region and difficulty, 100% crash-free; screenshot diff against 0.8.2-beta: 29 of 29 screens the same (the set has no trap or curio; those two were looked at apart, at the largest text on 1280x800). Not verified: a real player save, a person playing the builds.
 
 ## [0.8.2-beta] — 2026-12-25
 

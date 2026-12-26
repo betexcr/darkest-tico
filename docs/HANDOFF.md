@@ -17,6 +17,16 @@ Newest entry first. Every agent session ends by adding an entry here (rules: [..
 
 ---
 
+## 2026-12-26 (135) — P8-17 — 0.8.3-beta, the trap and curiosity pictures for the testers
+- **Agent / branch:** Claude Code (cloud) / `release/0.8.3-beta`, same commit as `main` and `betomm/blissful-dijkstra-f06pdx`
+- **Status after session:** P8-17 in-progress until GitHub leaves the draft; then the owner tries it and publishes.
+- **Changed:** version 0.8.3-beta in `project.godot`, `export_presets.cfg`, the bug report form and the press kit; `CHANGELOG.md`; plan (P8-17, P8-18 new; P8-14 notes that 0.8.2-beta was published on 2026-12-26). One bug fix in the game: `scripts/ui/pad_nav.gd`, up and down stay in a scroll box while it has a stop that way (the d-pad skipped the skills on the sheet of a hero wearing only armor; also in 0.8.2-beta). Tests: new `tests/map_walk.gd`; `test_keyboard`, `test_retreat`, `test_ui`, `test_gamepad`, `test_rename`, `test_resume` no longer fail on some random seeds.
+- **Verified (doc 14 §2 steps 1–6):** validator 0 errors, 2 warnings (press pictures); 74 of 74 with the fixed seed and with six random seeds each (518 runs, no SCRIPT ERROR); performance probe PASS; soak 48 whole campaigns, 2,625 expeditions, every region at every difficulty, 48 ok; screenshot diff against 0.8.2-beta: 29 of 29 the same; a trap and a curio looked at with text 1.3 at 1280x800. After the probe, the last soak and the screenshots only two test files changed.
+- **Not verified / risks:** no real player save was loaded (the save shape is the same as in 0.8.2). `ui_audit --scale 1.3` still finds the victory screen too wide (P8-16). Nobody has played the Mac build on a real Mac.
+- **Decided for the owner:** the d-pad fix goes in this release, because doc 14 §2 asks for a clean random-seed run first.
+- **Decisions needed:** is the Sabanero's tan vest fine, or should it be blue? Repaint `ofrenda_del_viejo` once more for a clear coin?
+- **Next step:** check that the "Release build" run of `release/0.8.3-beta` is green and the draft `v0.8.3-beta` holds the three downloads. The owner tries the Windows zip (doc 14 §2.8) and presses Publish release. Then P8-15's validator rule, and P8-16 / P8-18.
+
 ## 2026-12-26 (134) — P8-15 — the 121 trap and curiosity pictures are painted
 - **Agent / branch:** Claude Code (cloud, CPU) / `betomm/blissful-dijkstra-f06pdx`
 - **Status after session:** P8-15 in-progress: every picture is in; the validator rule and the owner's look in the game are left.
